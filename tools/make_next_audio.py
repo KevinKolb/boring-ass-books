@@ -4,6 +4,9 @@ State lives in /home/claude/frank: state.json, chunks/chunk_NNN.flac. Output: fr
 Run:  python3 /home/claude/frank/make_next.py
 """
 import os, re, sys, json, glob, subprocess, urllib.request, multiprocessing as mp
+from pathlib import Path
+
+COVER = Path(__file__).resolve().parents[1] / 'assets/frankenstein-cover.jpg'
 D = '/home/claude/frank'
 os.chdir(D)
 os.makedirs('chunks', exist_ok=True)
@@ -104,6 +107,8 @@ def main():
     files = sorted(glob.glob('chunks/chunk_*.flac'))
     open('list.txt', 'w').write(''.join(f"file '{D}/{f}'\n" for f in files))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt',
+                    '-i', str(COVER), '-map', '0:a', '-map', '1:v', '-c:v', 'copy',
+                    '-disposition:v:0', 'attached_pic', '-metadata:s:v:0', 'comment=Cover (front)',
                     '-af', 'lowpass=f=6500,highpass=f=70', '-b:a', '96k',
                     '-metadata', 'title=Frankenstein (sleep reading)', '-metadata', 'artist=Mary Shelley',
                     'frankenstein-sleep-full.mp3'], check=True)

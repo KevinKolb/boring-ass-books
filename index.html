@@ -47,6 +47,7 @@ header,main,footer{position:relative;z-index:1}
 .card:hover{transform:translateY(-3px);border-color:rgba(143,155,255,.45);background:rgba(255,255,255,.065)}
 .cover{flex:none;width:104px;aspect-ratio:2/3;border-radius:8px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;color:#f6efdc;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14)}
 .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.22),transparent 45%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover .a{font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;position:relative}
 .cover .t{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:.98rem;line-height:1.08;position:relative}
 .cover .y{font-size:.55rem;opacity:.75;position:relative}
@@ -118,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-s
 <footer><div class="wrap">© Boring Ass Books. All titles are public domain in the United States. Source texts: Project Gutenberg. The audio is AI-generated.</div></footer>
 
 <script>
-const BOOKS=[{"t": "Pride and Prejudice", "a": "Jane Austen", "y": 1813, "c": "linear-gradient(160deg,#8a3a55,#3d1730)", "h": "Five sisters, one inheritance problem, and a lot of very polite insults.", "tags": ["Romance", "Satire", "Regency"], "files": {"pdf": "768 KB", "epub": "758 KB"}}, {"t": "Frankenstein", "a": "Mary Shelley", "y": 1818, "c": "linear-gradient(160deg,#3c6a63,#13262a)", "h": "A scientist builds a man, then refuses to deal with it. Far more lakes than lightning.", "tags": ["Gothic", "Science fiction", "Horror"], "files": {"pdf": "454 KB", "epub": "453 KB", "mp3": "13.6 MB"}}, {"t": "Dracula", "a": "Bram Stoker", "y": 1897, "c": "linear-gradient(160deg,#5a3a78,#1a1030)", "h": "A vampire, told entirely through diaries, letters and newspaper clippings.", "tags": ["Gothic", "Horror", "Vampires"], "files": {"pdf": "921 KB", "epub": "901 KB"}}, {"t": "Moby-Dick", "a": "Herman Melville", "y": 1851, "c": "linear-gradient(160deg,#2c5b92,#0e1d36)", "h": "A man chases a whale. Also forty chapters about rope. Secretly great.", "tags": ["Adventure", "Sea", "Whale"], "files": {"pdf": "1.3 MB", "epub": "1.4 MB"}}, {"t": "The Strange Case of Dr Jekyll and Mr Hyde", "a": "Robert Louis Stevenson", "y": 1886, "c": "linear-gradient(160deg,#6a6a38,#23230f)", "h": "A short one about a doctor with a roommate problem. Foggy London, one very bad potion.", "tags": ["Gothic", "Short", "Mystery"], "files": {"pdf": "153 KB", "epub": "153 KB"}}];
+const BOOKS=[{"t": "Pride and Prejudice", "a": "Jane Austen", "y": 1813, "c": "linear-gradient(160deg,#8a3a55,#3d1730)", "h": "Five sisters, one inheritance problem, and a lot of very polite insults.", "tags": ["Romance", "Satire", "Regency"], "files": {"pdf": "768 KB", "epub": "758 KB"}}, {"t": "Frankenstein", "cover": "assets/frankenstein-cover.jpg", "a": "Mary Shelley", "y": 1818, "c": "linear-gradient(160deg,#3c6a63,#13262a)", "h": "A scientist builds a man, then refuses to deal with it. Far more lakes than lightning.", "tags": ["Gothic", "Science fiction", "Horror"], "files": {"pdf": "718 KB", "epub": "721 KB", "mp3": "13.8 MB"}}, {"t": "Dracula", "a": "Bram Stoker", "y": 1897, "c": "linear-gradient(160deg,#5a3a78,#1a1030)", "h": "A vampire, told entirely through diaries, letters and newspaper clippings.", "tags": ["Gothic", "Horror", "Vampires"], "files": {"pdf": "921 KB", "epub": "901 KB"}}, {"t": "Moby-Dick", "a": "Herman Melville", "y": 1851, "c": "linear-gradient(160deg,#2c5b92,#0e1d36)", "h": "A man chases a whale. Also forty chapters about rope. Secretly great.", "tags": ["Adventure", "Sea", "Whale"], "files": {"pdf": "1.3 MB", "epub": "1.4 MB"}}, {"t": "The Strange Case of Dr Jekyll and Mr Hyde", "a": "Robert Louis Stevenson", "y": 1886, "c": "linear-gradient(160deg,#6a6a38,#23230f)", "h": "A short one about a doctor with a roommate problem. Foggy London, one very bad potion.", "tags": ["Gothic", "Short", "Mystery"], "files": {"pdf": "153 KB", "epub": "153 KB"}}];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LBL={pdf:"PDF",epub:"Ebook",mp3:"Audio"};
@@ -129,7 +130,9 @@ function card(b){
     if(b.files[k]){const f=encodeURI("library/"+b.t+"."+k);return `<a href="${f}" download="${esc(b.t)}.${k}">${LBL[k]} <small>${esc(b.files[k])}</small></a>`}
     return `<span title="Not recorded yet">Audio soon</span>`}).join("");
   return `<article class="card">
-    <div class="cover" style="background:${b.c}" aria-hidden="true"><div class="a">${esc(b.a)}</div><div class="t">${esc(b.t)}</div><div class="y">${b.y}</div></div>
+    <div class="cover" style="background:${b.c}" aria-hidden="true">${b.cover
+      ? `<img src="${esc(b.cover)}" alt="" width="104" height="156">`
+      : `<div class="a">${esc(b.a)}</div><div class="t">${esc(b.t)}</div><div class="y">${b.y}</div>`}</div>
     <div class="body"><h2>${esc(b.t)}</h2><p class="by">${esc(b.a)}, ${b.y}</p>
     <p class="hook">${esc(b.h)}</p>
     <div class="tags">${b.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>

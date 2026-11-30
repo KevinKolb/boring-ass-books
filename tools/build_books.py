@@ -2,13 +2,15 @@
 """Build PDF + EPUB for each public domain title from Project Gutenberg plain text.
 Usage: python3 tools/build_books.py SRC_DIR OUT_DIR   (SRC_DIR has pride.txt moby.txt drac.txt jekyll.txt frank.txt)"""
 import re, sys, os
+from pathlib import Path
 from reportlab.lib.pagesizes import A5
-from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak
+from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak, NextPageTemplate
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from ebooklib import epub
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+FRANKENSTEIN_COVER = Path(__file__).resolve().parents[1] / 'assets/frankenstein-cover.jpg'
 os.makedirs(OUT, exist_ok=True)
 HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
 
@@ -21,7 +23,7 @@ def is_head(p):
 
 BOOKS = [
  dict(src='pride.txt', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
- dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley',
+ dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=FRANKENSTEIN_COVER,
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'Letter 1'][-1]),
  dict(src='drac.txt', title='Dracula', author='Bram Stoker',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1]),
@@ -55,15 +57,25 @@ tit = ParagraphStyle('t', fontName='Times-Bold', fontSize=26, leading=30, alignm
 sub = ParagraphStyle('s', fontName='Times-Italic', fontSize=14, leading=18, alignment=TA_CENTER, spaceAfter=6)
 
 def make_pdf(b, ps, path):
+    cover = b.get('cover')
+    def draw_cover(c, d):
+        c.setFillColorRGB(0.04, 0.04, 0.04)
+        c.rect(0, 0, *A5, stroke=0, fill=1)
+        c.drawImage(str(cover), 0, 0, *A5, preserveAspectRatio=True)
     def foot(c, d):
-        c.setFont('Times-Roman', 8); c.drawCentredString(A5[0] / 2, 22, f'Boring Ass Books  ·  {d.page}')
+        page = d.page - int(bool(cover))
+        c.setFont('Times-Roman', 8); c.drawCentredString(A5[0] / 2, 22, f'Boring Ass Books  ·  {page}')
     doc = BaseDocTemplate(path, pagesize=A5, leftMargin=40, rightMargin=40, topMargin=45, bottomMargin=48,
                           title=b['title'], author=b['author'])
+    if cover:
+        doc.addPageTemplates([PageTemplate(id='cover', frames=[Frame(0, 0, *A5)], onPage=draw_cover)])
     doc.addPageTemplates([PageTemplate(id='p', frames=[Frame(40, 48, A5[0] - 80, A5[1] - 93)], onPage=foot)])
     st = [Spacer(1, 120), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub),
           Spacer(1, 90), Paragraph('Free download from Boring Ass Books.<br/>Public domain.', ParagraphStyle('n', parent=sub, fontSize=10)), PageBreak()]
     for p in ps:
         st.append(Paragraph(esc(p), head if is_head(p) else base))
+    if cover:
+        st[:0] = [NextPageTemplate('p'), Spacer(1, 1), PageBreak()]
     doc.build(st)
 
 def make_epub(b, ps, path):
@@ -83,6 +95,9 @@ def make_epub(b, ps, path):
     flush()
     for c in chapters: bk.add_item(c)
     bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = ['nav'] + chapters
+    if cover := b.get('cover'):
+        bk.set_cover('cover.jpg', cover.read_bytes())
+        bk.spine.insert(0, 'cover')
     epub.write_epub(path, bk)
 
 for b in BOOKS:
