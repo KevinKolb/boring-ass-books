@@ -113,7 +113,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .dx{position:sticky;display:block;z-index:10;top:12px;margin:12px 12px -52px auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}.dx:hover{background:rgba(255,255,255,.12)}
 .dhead{display:flex;gap:28px;align-items:flex-start;padding:36px 64px 10px 36px;background:linear-gradient(180deg,rgba(234,211,162,.07),transparent)}.dhead img{width:180px;height:270px;object-fit:contain;border-radius:8px;background:#0a121b;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.55)}.dtxt{min-width:0;padding-top:6px}
 .dhead h2{font:700 2.3rem/1.1 Fraunces,Georgia,serif;margin:0 0 8px;color:#fff6e0}.dhead .by{margin:0 0 14px;font-size:1rem;color:var(--gold)}.dhead .hook{margin:0;font-size:1.02rem;line-height:1.55;color:#cfd3dc}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 36px 32px}.opts #o-read,.opts #o-listen{grid-column:1/-1}.opts #o-order.solo{grid-column:1/-1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 36px 32px}.opts #o-read,.opts #o-listen{grid-column:1/-1}.opts #o-order.solo{grid-column:1/-1}.opts .grp{grid-column:1/-1;margin:8px 0 -4px;font:600 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.opts .grp:first-child{margin-top:0}
 .opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03)}.opt.hl{border-color:var(--gold);background:rgba(234,211,162,.07)}
 .opt h3{margin:0 0 4px;font:600 1.1rem Fraunces,Georgia,serif;color:#fff6e0}.opt p{margin:0 0 10px;color:var(--mute);font-size:.86rem}
 .obtns{display:flex;gap:8px;flex-wrap:wrap}.obtns a{font:600 .85rem Inter,sans-serif;text-decoration:none;border-radius:9px;padding:10px 14px;background:var(--gold);color:#0a0f26}.obtns a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.obtns a:hover{filter:brightness(1.1)}
@@ -300,12 +300,12 @@ function slpArm(au){
 const DEV=[["iphone","iPhone or iPad"],["mac","Mac"],["android","Android"],["windows","Windows PC"],["kindle","Kindle"],["other","Kobo or other e-reader"]];
 const HOP="Not on that device right now? Open this page there and tap the same button, or email the file to yourself and open it on that device.";
 const STEPS={
- iphone:{ol:["Tap <b>Get the ebook</b> to download it.","When it finishes, tap the downloaded file and choose <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
- mac:{ol:["Click <b>Get the ebook</b> to download it.","Open the file from your Downloads folder. It opens in <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
- android:{ol:["Tap <b>Get the ebook</b> to download it.","Open the downloaded file and choose <b>Play Books</b> or the ebook app you use.","It's saved in that app, ready to read any time."],note:HOP},
- windows:{ol:["Click <b>Get the ebook</b> to download it.","Open it with a free ebook app such as <b>Calibre</b> or <b>Thorium Reader</b>. Windows doesn't include one.","Add it to the app's library to read any time."],note:HOP+" Or skip the download and use Read Right Here Right Now."},
- kindle:{ol:["Tap <b>Get the ebook</b> to save the file.","Go to <b>amazon.com/sendtokindle</b>, sign in, and upload the file. (You can also email it to your Send to Kindle address.)","In a few minutes it shows up in your Kindle library."],note:"You can do this from any phone or computer, then read on the Kindle. Amazon's Send to Kindle works with current Kindles and the Kindle app.",link:["https://www.amazon.com/sendtokindle","Open Send to Kindle"]},
- other:{ol:["Tap <b>Get the ebook</b> to save the file on a computer.","Plug your e-reader into the computer with its cable.","Drag the file onto the e-reader's storage and eject it."],note:"Kobo, Nook and most other e-readers accept this kind of file."}
+ iphone:{ol:["Tap <b>Download the free ebook</b> to download it.","When it finishes, tap the downloaded file and choose <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
+ mac:{ol:["Click <b>Download the free ebook</b> to download it.","Open the file from your Downloads folder. It opens in <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
+ android:{ol:["Tap <b>Download the free ebook</b> to download it.","Open the downloaded file and choose <b>Play Books</b> or the ebook app you use.","It's saved in that app, ready to read any time."],note:HOP},
+ windows:{ol:["Click <b>Download the free ebook</b> to download it.","Open it with a free ebook app such as <b>Calibre</b> or <b>Thorium Reader</b>. Windows doesn't include one.","Add it to the app's library to read any time."],note:HOP+" Or skip the download and use Read Right Here Right Now."},
+ kindle:{ol:["Tap <b>Download the free ebook</b> to save the file.","Go to <b>amazon.com/sendtokindle</b>, sign in, and upload the file. (You can also email it to your Send to Kindle address.)","In a few minutes it shows up in your Kindle library."],note:"You can do this from any phone or computer, then read on the Kindle. Amazon's Send to Kindle works with current Kindles and the Kindle app.",link:["https://www.amazon.com/sendtokindle","Open Send to Kindle"]},
+ other:{ol:["Tap <b>Download the free ebook</b> to save the file on a computer.","Plug your e-reader into the computer with its cable.","Drag the file onto the e-reader's storage and eject it."],note:"Kobo, Nook and most other e-readers accept this kind of file."}
 };
 function printNow(u){
   const touch=matchMedia("(pointer:coarse)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
@@ -327,7 +327,7 @@ function wireScreen(i,b){
   pn.querySelectorAll("[data-dev]").forEach(c=>c.addEventListener("click",()=>{
     const d=STEPS[c.dataset.dev];
     pn.querySelectorAll("[data-dev]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-    st.innerHTML=`<ol>${d.ol.map(x=>`<li>${x}</li>`).join("")}</ol>${d.note?`<p class="note">${d.note}</p>`:""}<div class="obtns"><a href="${url(b,"epub")}" download="${esc(b.t)}.epub">Get the ebook (${esc(b.files.epub)})</a>${d.link?`<a class="alt" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]}</a>`:""}</div>`;
+    st.innerHTML=`<ol>${d.ol.map(x=>`<li>${x}</li>`).join("")}</ol>${d.note?`<p class="note">${d.note}</p>`:""}<div class="obtns"><a href="${url(b,"epub")}" download="${esc(b.t)}.epub">Download the free ebook (${esc(b.files.epub)})</a>${d.link?`<a class="alt" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]}</a>`:""}</div>`;
     st.hidden=false;
   }));
 }
@@ -409,10 +409,10 @@ function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
   const PB=(k,l)=>b.buy&&b.buy[k]?`<a href="${esc(b.buy[k])}" target="_blank" rel="noopener">${l}</a>`:`<span class="soon">${l}: coming soon</span>`;
-  const read=(b.files.pdf||b.files.epub)?`<section class="opt" id="o-read"><h3>Read</h3><p>On your phone, tablet, computer or Kindle.</p>
-    <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Send to e-Reader</a>`:""}${B("epub","Buy the ebook")}</div>
+  const read=(b.files.pdf||b.files.epub)?`<section class="opt" id="o-read"><h3>Online or as an ebook</h3><p>On your phone, tablet, computer or Kindle.</p>
+    <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Get it as an ebook</a>`:""}${B("epub","Buy the ebook")}</div>
     <div class="picker" hidden><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></section>`:"";
-  const listen=b.files.mp3?`<section class="opt" id="o-listen"><h3>Listen</h3>${b.audioNote?`<p>${esc(b.audioNote)}</p>`:""}
+  const listen=b.files.mp3?`<section class="opt" id="o-listen"><h3>Audiobook</h3>${b.audioNote?`<p>${esc(b.audioNote)}</p>`:""}
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
     <details class="sleepd"><summary>Sleep timer and background sounds</summary>
       <div class="asec"><div class="ambh">Background sound <span>plays softly under the narration</span></div>
@@ -423,14 +423,15 @@ function openBook(i,fmt,noPush){
     </details>
     <div class="obtns"><a class="ytb" href="${b.yt||"https://www.youtube.com/@boringbooks"}" target="_blank" rel="noopener">Listen on YouTube</a><a class="alt" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Download MP3 (${esc(b.files.mp3)})</a>${B("audio","Buy the audiobook")}</div>
     <p class="tip"><b>Best for sleeping:</b> with full YouTube Premium (not Premium Lite) it keeps playing in the mobile app with your screen off, and there are no ads. Free YouTube shows ads and stops when the screen locks.</p></section>`
-    :`<section class="opt off" id="o-listen"><h3>Listen</h3><p>Not recorded yet. Check back soon.</p></section>`;
+    :`<section class="opt off" id="o-listen"><h3>Audiobook</h3><p>Not recorded yet. Check back soon.</p></section>`;
   const diy=b.files.pdf?`<section class="opt" id="o-print"><h3>Print at home</h3><p>Free, apart from your ink and paper.</p>
     <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print later (${esc(b.files.pdf)})</a></div></section>`:"";
   const paper=`<section class="opt${b.files.pdf?"":" solo"}" id="o-order"><h3>Order a printed copy</h3><p>A real book, mailed to your door.</p>
     <div class="obtns">${PB("hardcover","Hardcover")}${PB("paperback","Paperback")}</div></section>`;
+  const G=t=>`<h4 class="grp">${t}</h4>`;
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}</h2><p class="by">${esc(b.a)} <span aria-hidden="true">&middot;</span> ${b.y}</p><p class="hook">${esc(b.h)}</p></div></header>
-    <div class="opts">${paper+diy+read+listen}</div>`;
+    <div class="opts">${G("Read on paper")+paper+diy+G("Read on a screen")+read+G("Listen")+listen}</div>`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
