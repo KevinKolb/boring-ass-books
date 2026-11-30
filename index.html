@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boring Books">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <title>Boring Ass Books: classics for late nights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,28 +207,51 @@ const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"O
 const dlg=$("#dlg");
 function url(b,k){return encodeURI("library/"+b.t+"."+k)}
 const AMB=[["none","None"],["rain_gentle","Gentle rain"],["rain_heavy","Heavy rain"],["rain_tin_roof","Tin roof"],["thunderstorm","Thunderstorm"],["ocean_waves","Ocean waves"],["wind","Wind"],["fireplace","Fireplace"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"]];
-const amb={ctx:null,src:null,gain:null,cur:"none",vol:50,want:false,tok:0,buf:{}};
+const amb={cur:"none",vol:50,want:false,canVol:false};
 try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol}catch(e){}
 function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol}))}catch(e){}}
 const ambLevel=()=>Math.pow(amb.vol/100,2);
-function ambStop(fade){
-  amb.tok++;const s=amb.src,g=amb.gain;amb.src=amb.gain=null;if(!s)return;
-  try{g.gain.cancelScheduledValues(amb.ctx.currentTime);g.gain.setTargetAtTime(0,amb.ctx.currentTime,fade?.7:.01)}catch(e){}
-  setTimeout(()=>{try{s.stop();s.disconnect();g.disconnect()}catch(e){}},fade?3000:60);
+/* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
+const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
+try{ambEl.volume=.5;amb.canVol=ambEl.volume===.5;ambEl.volume=1}catch(e){}
+let ambFade=null;
+function ambRamp(to,ms,done){
+  clearInterval(ambFade);if(!amb.canVol){if(done)done();return}
+  const from=ambEl.volume,t0=Date.now();
+  ambFade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{ambEl.volume=Math.max(0,Math.min(1,from+(to-from)*k))}catch(e){}
+    if(k>=1){clearInterval(ambFade);if(done)done()}},50);
 }
-async function ambStart(){
-  ambStop(false);if(amb.cur==="none"||!amb.want)return;
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  amb.ctx=amb.ctx||new AC();try{await amb.ctx.resume()}catch(e){}
-  const tok=++amb.tok,key=amb.cur;
+function ambStop(fade){
+  clearInterval(ambFade);if(ambEl.paused)return;
+  if(fade&&amb.canVol)ambRamp(0,1500,()=>ambEl.pause());else ambEl.pause();
+}
+function ambStart(){
+  clearInterval(ambFade);
+  if(amb.cur==="none"||!amb.want){ambEl.pause();return}
+  if(ambEl.dataset.k!==amb.cur){ambEl.src="audio/ambience/"+amb.cur+".mp3";ambEl.dataset.k=amb.cur}
+  if(amb.canVol)ambEl.volume=0;
+  const p=ambEl.play();if(p&&p.catch)p.catch(()=>{});
+  ambRamp(ambLevel(),2000);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&amb.want&&ambEl.paused&&amb.cur!=="none")ambStart()});
+/* Lock-screen / notification controls */
+function msSet(b,au){
+  if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;
   try{
-    if(!amb.buf[key]){const r=await fetch("audio/ambience/"+key+".mp3");amb.buf[key]=await amb.ctx.decodeAudioData(await r.arrayBuffer())}
-    if(tok!==amb.tok||!amb.want)return;
-    const src=amb.ctx.createBufferSource(),g=amb.ctx.createGain();
-    src.buffer=amb.buf[key];src.loop=true;g.gain.value=0;src.connect(g);g.connect(amb.ctx.destination);src.start();
-    g.gain.setTargetAtTime(ambLevel(),amb.ctx.currentTime,1);
-    amb.src=src;amb.gain=g;
+    navigator.mediaSession.metadata=new MediaMetadata({title:b.t,artist:b.a,album:"Boring Ass Books",artwork:b.cover?[{src:new URL(b.cover,location.href).href,sizes:"512x768",type:"image/jpeg"}]:[]});
+    const H=(n,f)=>{try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+    H("play",()=>au.play());H("pause",()=>au.pause());
+    H("seekbackward",d=>{au.currentTime=Math.max(0,au.currentTime-(d&&d.seekOffset||15))});
+    H("seekforward",d=>{au.currentTime=Math.min(au.duration||1e9,au.currentTime+(d&&d.seekOffset||15))});
+    H("seekto",d=>{if(d&&d.seekTime!=null)au.currentTime=d.seekTime});
+    H("stop",()=>au.pause());
   }catch(e){}
+}
+let msLast=0;
+function msPos(au){
+  if(!("mediaSession" in navigator)||!navigator.mediaSession.setPositionState)return;
+  const n=Date.now();if(n-msLast<4000)return;msLast=n;
+  try{if(isFinite(au.duration)&&au.duration>0)navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:au.playbackRate||1})}catch(e){}
 }
 const slp={mins:0,end:0,t:null};
 const FADE=45;
@@ -237,7 +268,7 @@ function slpArm(au){
       dlg.querySelectorAll(".ac[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));slpLabel("(timer finished, goodnight)");return}
     const m=Math.ceil(left/60);slpLabel(left>60?`(${m} min left)`:`(fading out, ${Math.ceil(left)}s)`);
     if(left<FADE){const f=left/FADE;try{au.volume=f}catch(e){}
-      if(amb.gain)amb.gain.gain.setTargetAtTime(ambLevel()*f,amb.ctx.currentTime,.3)}
+      if(amb.canVol&&!ambEl.paused){clearInterval(ambFade);try{ambEl.volume=Math.max(0,Math.min(1,ambLevel()*f))}catch(e){}}}
   };
   tick();slp.t=setInterval(tick,1000);
 }
@@ -250,7 +281,7 @@ function openBook(i,fmt){
   const mp3=b.files.mp3?`<div class="opt${hl("mp3")}"><h3>Listen</h3><p>Audio, ${esc(b.files.mp3)}. ${esc(b.audioNote||"")}</p>
     <div class="amb"><div class="ambh">Background sound <span>(optional, starts and stops with the narration)</span></div>
     <div class="ambchips" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="ac" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
-    <label class="ambvol"${amb.cur==="none"?" hidden":""}>Background volume <input type="range" min="0" max="100" value="${amb.vol}" aria-label="Background volume"></label></div>
+    <label class="ambvol"${amb.cur==="none"||!amb.canVol?" hidden":""}>Background volume <input type="range" min="0" max="100" value="${amb.vol}" aria-label="Background volume"></label></div>
     <div class="amb"><div class="ambh">Sleep timer <span id="slst">(fades out and stops)</span></div>
     <div class="ambchips" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="ac" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></div>
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
@@ -263,13 +294,14 @@ function openBook(i,fmt){
   const au=dlg.querySelector("audio");
   slpClear();slp.mins=0;
   if(au){
-    au.addEventListener("play",()=>{amb.want=true;ambStart();if(slp.mins&&!slp.end)slpArm(au)});
+    au.addEventListener("play",()=>{amb.want=true;ambStart();msSet(b,au);if(slp.mins&&!slp.end)slpArm(au)});
     au.addEventListener("pause",()=>{amb.want=false;ambStop(true)});
+    au.addEventListener("timeupdate",()=>msPos(au));
     au.addEventListener("ended",()=>{amb.want=false;ambStop(true)});
     dlg.querySelectorAll(".ac[data-amb]").forEach(c=>c.addEventListener("click",()=>{
       amb.cur=c.dataset.amb;ambSave();
       dlg.querySelectorAll(".ac[data-amb]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-      dlg.querySelector(".ambvol").hidden=amb.cur==="none";
+      dlg.querySelector(".ambvol").hidden=amb.cur==="none"||!amb.canVol;
       if(amb.cur==="none"){ambStop(true)}else if(!au.paused){amb.want=true;ambStart()}
     }));
     dlg.querySelectorAll(".ac[data-sl]").forEach(c=>c.addEventListener("click",()=>{
@@ -279,7 +311,7 @@ function openBook(i,fmt){
     }));
     dlg.querySelector(".ambvol input").addEventListener("input",e=>{
       amb.vol=+e.target.value;ambSave();
-      if(amb.gain)amb.gain.gain.setTargetAtTime(ambLevel(),amb.ctx.currentTime,.1);
+      if(amb.canVol&&!ambEl.paused){clearInterval(ambFade);ambEl.volume=ambLevel()}
     });
   }
   const h=dlg.querySelector(".hl");if(h)h.scrollIntoView({block:"nearest"});
@@ -322,6 +354,7 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()
     s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${4+Math.random()*7}s;--l:-${Math.random()*10}s`;
     sky.appendChild(s);}})();
 render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
