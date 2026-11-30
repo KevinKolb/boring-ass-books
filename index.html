@@ -267,7 +267,9 @@ function slpArm(au){
   };
   tick();slp.t=setInterval(tick,1000);
 }
-function openBook(i,fmt){
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const bookHash=i=>"#book/"+slug(BOOKS[i].t);
+function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
   const paper=!(b.buy&&b.buy.print)?"":`<div class="opt"><h3>Paper</h3><p>A real printed book, made for you and mailed to your door.</p>
@@ -289,7 +291,8 @@ function openBook(i,fmt){
   $("#dbody").innerHTML=`<div class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div><h2 id="dtitle">${esc(b.t)}</h2><p class="by">${esc(b.a)}, ${b.y}</p><p class="hook">${esc(b.h)}</p></div></div>
     <div class="opts">${paper+diy+screen+mp3}</div>`;
-  dlg.showModal();
+  dlg.dataset.i=i;dlg.showModal();
+  if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
   slpClear();slp.mins=0;
   if(au){
@@ -328,7 +331,7 @@ $("#grid").addEventListener("click",e=>{
 });
 dlg.querySelector(".dx").addEventListener("click",closeBook);
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeBook()});
-dlg.addEventListener("close",()=>{dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0});
+dlg.addEventListener("close",()=>{if(location.hash.startsWith("#book/"))history.replaceState(null,"",location.pathname+location.search);dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0});
 function render(){
   const q=norm($("#q").value.trim()), words=q.split(/\s+/).filter(Boolean);
   const hits=BOOKS.filter(b=>{
@@ -358,6 +361,17 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()
     s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${4+Math.random()*7}s;--l:-${Math.random()*10}s`;
     sky.appendChild(s);}})();
 render();
+function routeBook(){
+  const m=location.hash.match(/^#book\/(.+)$/);
+  if(!m){if(dlg.open){dlg.close()}return}
+  const i=BOOKS.findIndex(b=>slug(b.t)===decodeURIComponent(m[1]));
+  if(i<0){if(dlg.open)dlg.close();return}
+  if(dlg.open&&dlg.dataset.i==i)return;
+  if(dlg.open)dlg.close();
+  openBook(i,null,true);
+}
+window.addEventListener("popstate",routeBook);
+routeBook();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
