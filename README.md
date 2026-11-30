@@ -10,7 +10,7 @@ Free classic books for late nights. Modern dark "night sky" homepage with live s
 - `robots.txt` and a `noindex` tag ask search engines not to list the site.
 
 ## Titles
-Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Jekyll and Mr Hyde, Walden. Source texts: Project Gutenberg. Audio is AI-generated; only the first part of Frankenstein is recorded so far.
+Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Jekyll and Mr Hyde, Walden, Wuthering Heights. Source texts: Project Gutenberg. Audio is AI-generated; only the first part of Frankenstein is recorded so far.
 
 ## Add a book
 Add the plain text to a source folder, add an entry in `tools/build_books.py` and in the `BOOKS` list in `index.html`, run the build, and drop the files in `library/`.

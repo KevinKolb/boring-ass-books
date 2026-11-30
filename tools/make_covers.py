@@ -19,6 +19,7 @@ COVERS = [
     dict(art='pride.png', out='pride-and-prejudice-cover.jpg', top=['PRIDE AND', 'PREJUDICE'], small=None, author='JANE AUSTEN'),
     dict(art='moby.png', out='moby-dick-cover.jpg', top=['MOBY-DICK'], small=None, author='HERMAN MELVILLE'),
     dict(art='hyde.png', out='jekyll-and-hyde-cover.jpg', top=['DR JEKYLL', 'AND MR HYDE'], small='THE STRANGE CASE OF', author='ROBERT LOUIS STEVENSON'),
+    dict(art='wuthering', out='wuthering-heights-cover.jpg', top=['WUTHERING','HEIGHTS'], small=None, author='EMILY BRONTË'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -98,8 +99,59 @@ def walden_art():
         d.rounded_rectangle([xx, yy, xx + random.randint(90, 230), yy + 2], 1, fill=(160, 200, 205, 36))
     return im.convert('RGB')
 
+def wuthering_art():
+    """Original moor artwork: stormy dark sky, pale moon behind cloud, heather hills, lone house with one lit window."""
+    import random
+    random.seed(11)
+    im = Image.new('RGB', (W, H))
+    px = im.load()
+    horizon = int(H * 0.66)
+    for y in range(H):
+        t = min(1, y / horizon)
+        c = (int(18 + 40 * t), int(20 + 38 * t), int(34 + 46 * t)) if y < horizon else (int(18 - 6 * ((y-horizon)/(H-horizon))), int(16 - 4 * ((y-horizon)/(H-horizon))), int(22 - 6 * ((y-horizon)/(H-horizon))))
+        for x in range(W): px[x, y] = c
+    mx, my = 640, 520
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([mx-260, my-260, mx+260, my+260], fill=(210, 215, 235, 80))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(70)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([mx-70, my-70, mx+70, my+70], fill=(236, 236, 242, 255))
+    clouds = Image.new('RGBA', im.size, (0, 0, 0, 0)); cd = ImageDraw.Draw(clouds)
+    for _ in range(46):
+        x, y = random.randint(-100, W), random.randint(300, 760)
+        w, h = random.randint(260, 560), random.randint(26, 60)
+        cd.ellipse([x, y, x+w, y+h], fill=(14, 15, 26, random.randint(120, 200)))
+    im = Image.alpha_composite(im, clouds.filter(ImageFilter.GaussianBlur(22)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # rolling hills (far to near)
+    for base, amp, col in ((horizon-40, 50, (24, 22, 36)), (horizon+10, 70, (15, 14, 24)), (horizon+120, 90, (9, 9, 15))):
+        pts = [(0, H)]
+        ph = random.random() * 6
+        import math
+        for x in range(0, W + 8, 8):
+            pts.append((x, base - amp * (0.5 + 0.5 * math.sin(x / 190 + ph)) - amp * 0.3 * math.sin(x / 61 + ph * 2)))
+        pts.append((W, H))
+        d.polygon(pts, fill=col + (255,))
+    # house on the far ridge
+    hx, hy = 300, horizon - 62
+    d.polygon([(hx-70, hy+62), (hx-70, hy), (hx, hy-48), (hx+70, hy), (hx+70, hy+62)], fill=(6, 6, 11, 255))
+    d.rectangle([hx+36, hy-52, hx+52, hy-8], fill=(6, 6, 11, 255))
+    d.rectangle([hx-14, hy+14, hx+6, hy+36], fill=(244, 190, 96, 255))
+    wg = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(wg).ellipse([hx-60, hy-20, hx+50, hy+70], fill=(244, 190, 96, 70))
+    im = Image.alpha_composite(im, wg.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # bent lone tree
+    d.line([(840, H-300), (850, H-420), (810, H-520)], fill=(4, 4, 8, 255), width=16)
+    for a, b in (((850, H-420), (930, H-480)), ((830, H-480), (760, H-540)), ((820, H-520), (880, H-590))):
+        d.line([a, b], fill=(4, 4, 8, 255), width=8)
+    # heather specks
+    for _ in range(900):
+        x, y = random.randint(0, W), random.randint(horizon+40, H-120)
+        d.ellipse([x, y, x+3, y+2], fill=(90, 60, 110, random.randint(40, 110)))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 420 if two else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

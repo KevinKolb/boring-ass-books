@@ -40,6 +40,8 @@ BOOKS = [
              'The Bean-Field', 'The Village', 'The Ponds', 'Baker Farm', 'Higher Laws', 'Brute Neighbors',
              'House-Warming', 'Former Inhabitants and Winter Visitors', 'Winter Animals', 'The Pond in Winter',
              'Spring', 'Conclusion'}),
+ dict(src='wuth.txt', cover=ASSETS / 'wuthering-heights-cover.jpg', title='Wuthering Heights', author='Emily Brontë',
+      start=lambda ps: ps.index('CHAPTER I')),
 ]
 
 def load(b):
