@@ -76,6 +76,7 @@ header,main,footer{position:relative;z-index:1}
 .about{border-top:1px solid var(--line);padding:46px 0 56px}
 .about h3{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin:0 0 10px}
 .about p{max-width:620px;color:var(--mute);margin:0 0 10px}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "q";gap:0}.aboutgrid h3{grid-area:t}.aboutgrid>p{grid-area:p}.aboutgrid .bq{grid-area:q}@media(min-width:900px){.aboutgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t q" "p q";column-gap:56px;align-items:start}.aboutgrid .bq{margin-top:2px}}
 .bq{max-width:620px;margin:26px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--gold)}.bq blockquote{margin:0;font:italic 400 1.02rem/1.65 Fraunces,Georgia,serif;color:var(--ink)}.bq figcaption{margin-top:10px;font:500 .82rem Inter,sans-serif;color:var(--mute)}.bq figcaption i{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-size:.82rem}
 :focus-visible{outline:2px solid var(--peri);outline-offset:3px}
@@ -188,10 +189,9 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
   <div class="empty" id="empty"><b>Nothing by that name.</b>Try a title, an author, or a word like "gothic" or "whale".</div>
 </div></section>
 
-<section class="about" id="about"><div class="wrap">
+<section class="about" id="about"><div class="wrap aboutgrid">
   <h3>What is this place?</h3>
   <p>A small library of classic books, old enough to be free of copyright. The words are the ones you'd find anywhere. We just set them up to read comfortably on your phone, in an ebook app or on paper, and slowly record a few of them in a quiet voice for falling asleep.</p>
-  <p>More titles are coming. The shelves stay boring on purpose.</p>
   <figure class="bq" id="bq" hidden><blockquote></blockquote><figcaption></figcaption></figure>
 </div></section>
 </main>
