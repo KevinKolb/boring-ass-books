@@ -296,7 +296,18 @@ const STEPS={
  other:{ol:["Tap <b>Get the ebook</b> to save the file on a computer.","Plug your e-reader into the computer with its cable.","Drag the file onto the e-reader's storage and eject it."],note:"Kobo, Nook and most other e-readers accept this kind of file."},
  computer:{ol:["Tap <b>Get the ebook</b> to download it.","Open it with an ebook app such as Calibre, or Apple Books on a Mac."],note:"Or skip the download and use Read right here."}
 };
+function printNow(u){
+  const touch=matchMedia("(pointer:coarse)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
+  const tab=()=>{const w=window.open(u,"_blank");if(!w)location.href=u};
+  if(touch){tab();return}
+  try{
+    const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){tab()}setTimeout(()=>f.remove(),60000)};
+    f.src=u;document.body.appendChild(f);
+  }catch(e){tab()}
+}
 function wireScreen(i,b){
+  const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
   const pk=dlg.querySelector('[data-act=picker]'),pn=dlg.querySelector(".picker");
   if(!pk||!pn)return;
@@ -389,7 +400,7 @@ function openBook(i,fmt,noPush){
   const paper=`<div class="opt"><h3>Paper</h3><p>A real printed book, made for you and mailed to your door.</p>
     <div class="obtns">${b.buy&&b.buy.print?B("print","Order the printed book"):`<span class="soon">Coming soon</span>`}</div></div>`;
   const diy=b.files.pdf?`<div class="opt"><h3>DIY Paper</h3><p>Printed at home. It's free, well, kind of. You're paying for the ink and paper (${esc(b.files.pdf)}).</p>
-    <div class="obtns"><a href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print</a></div></div>`:"";
+    <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print later</a></div></div>`:"";
   const screen=(b.files.pdf||b.files.epub)?`<div class="opt"><h3>Screen</h3><p>Read it on any screen: phone, tablet, computer or Kindle.</p>
     <div class="obtns"><a href="#" role="button" data-act="read">Read right here</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Use an e-reader</a>`:""}${B("epub","Buy the ebook")}</div>
     <div class="picker" hidden><p class="ph">What do you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></div>`:"";
