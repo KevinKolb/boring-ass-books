@@ -2,7 +2,7 @@
 
 Free classic books for late nights. Modern dark "night sky" homepage with live search and format filters. Everything here is public domain and free to download.
 
-- `index.html`: the whole site (single page, no build step). Search by title, author or mood; filter by PDF, ebook or audio; every book is a direct download.
+- `index.html`: the whole site (single page, no build step). Search by title, author or mood; every book can be read in the browser, downloaded as an ebook or PDF, and some have audio.
 - `assets/`: images such as book covers (`frankenstein-cover.jpg`).
 - `library/`: all product files in one folder, named by title. The extension says what it is: `.pdf`, `.epub` (ebook), `.mp3` (audiobook).
 - `tools/build_books.py`: builds the PDF and EPUB for every title from public domain plain text.
