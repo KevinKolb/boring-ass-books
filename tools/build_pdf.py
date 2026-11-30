@@ -27,7 +27,7 @@ def foot(c,d):
 doc=BaseDocTemplate('/home/claude/pdfbuild/Frankenstein-Boring-Ass-Books.pdf',pagesize=A5,leftMargin=40,rightMargin=40,topMargin=45,bottomMargin=48,title='Frankenstein; or, The Modern Prometheus',author='Mary Wollstonecraft Shelley')
 doc.addPageTemplates([PageTemplate(id='p',frames=[Frame(40,48,A5[0]-80,A5[1]-93)],onPage=foot)])
 st=[Spacer(1,120),Paragraph('FRANKENSTEIN',title),Paragraph('or, The Modern Prometheus',sub),Spacer(1,16),Paragraph('Mary Wollstonecraft Shelley',sub),Spacer(1,90),
-    Paragraph('Free download from Boring Ass Books.<br/>Public domain.',ParagraphStyle('n',parent=sub,fontSize=10)),PageBreak()]
+    Paragraph('This public domain work is brought to you by<br/>Boring Ass Books.',ParagraphStyle('n',parent=sub,fontSize=10)),PageBreak()]
 idx=[i for i,p in enumerate(paras) if p=='Letter 1'][-1]
 for p in paras[idx:]:
     if p.startswith('End of the Project') or p.startswith('End of Project'): break
