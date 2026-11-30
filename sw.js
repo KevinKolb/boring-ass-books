@@ -1,5 +1,5 @@
 // Minimal service worker: makes the site installable. Pages load from the network and fall back to the last copy when offline.
-const C="bab-shell-v1";
+const C="bab-shell-v2";
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener("fetch",e=>{

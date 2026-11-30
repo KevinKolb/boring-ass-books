@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070b1d">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Boring Books">
@@ -30,7 +31,7 @@ header,main,footer{position:relative;z-index:1}
 .nav{position:sticky;top:0;z-index:5;background:rgba(7,11,29,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
-.logo svg{width:22px;height:22px}
+.logo img{height:2em;width:auto}
 .logo b{color:var(--gold);font-weight:600}
 .pill{font-size:.78rem;color:var(--mute);border:1px solid var(--line);padding:5px 11px;border-radius:99px;background:var(--surface)}
 .hero{padding:76px 0 28px;position:relative}
@@ -154,7 +155,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Boring Ass Books home">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="#f2d08c"/></svg>
+    <img src="assets/logo.png" alt="" width="22" height="26">
     Boring Ass <b>Books</b></a>
   <nav class="navlinks" aria-label="Main">
     <a href="#library" data-nav="all">Books</a>
