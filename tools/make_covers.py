@@ -24,6 +24,8 @@ COVERS = [
     dict(art='great.png', out='great-expectations-cover.jpg', top=['GREAT','EXPECTATIONS'], small=None, author='CHARLES DICKENS'),
     dict(art='dorian.png', out='dorian-gray-cover.jpg', top=['THE PICTURE OF','DORIAN GRAY'], small=None, author='OSCAR WILDE'),
     dict(art='oz.png', out='wizard-of-oz-cover.jpg', top=['THE WONDERFUL','WIZARD OF OZ'], small=None, bottom=True, author='L. FRANK BAUM'),
+    dict(art='carmilla', out='carmilla-cover.jpg', top=['CARMILLA'], small=None, author='J. SHERIDAN LE FANU'),
+    dict(art='time', out='the-time-machine-cover.jpg', top=['THE TIME','MACHINE'], small=None, author='H. G. WELLS'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -359,8 +361,111 @@ def oz_art():
         d.ellipse([x-r, y-r, x+r, y+r], fill=(220, 40, 50, 230))
     return im.convert('RGB')
 
+def carmilla_art():
+    """Original: huge pale moon, castle on a crag with one blood-red window, pines, ground mist."""
+    import random, math
+    random.seed(11)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    for y in range(H):
+        t = y / H
+        c = (int(10 + 34 * t ** 2), int(14 + 14 * t ** 2), int(30 + 30 * t ** 1.5))
+        for x in range(W): px[x, y] = c
+    im = im.convert('RGBA')
+    mx, my, mr = 640, 560, 210
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([mx-380, my-380, mx+380, my+380], fill=(190, 205, 235, 110))
+    im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(80)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    for _ in range(140):
+        x, y = random.randint(0, W), random.randint(0, 900)
+        if (x-mx)**2 + (y-my)**2 > (mr+60)**2:
+            r = random.choice((1, 1, 2)); d.ellipse([x-r, y-r, x+r, y+r], fill=(230, 235, 255, random.randint(90, 220)))
+    d.ellipse([mx-mr, my-mr, mx+mr, my+mr], fill=(232, 236, 245, 255))
+    for cx, cy, r in ((mx-70, my-50, 44), (mx+60, my+40, 58), (mx-20, my+100, 30), (mx+90, my-90, 26)):
+        d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=(206, 212, 226, 255))
+    ink = (6, 8, 16, 255)
+    # crag and castle
+    d.polygon([(120, 1250), (200, 980), (300, 900), (420, 880), (520, 960), (600, 1250)], fill=ink)
+    d.rectangle([250, 700, 330, 900], fill=ink); d.polygon([(240, 700), (290, 610), (340, 700)], fill=ink)
+    d.rectangle([340, 760, 470, 900], fill=ink)
+    for tx in (340, 380, 420, 456): d.rectangle([tx, 740, tx+14, 764], fill=ink)
+    d.rectangle([160, 780, 230, 930], fill=ink); d.polygon([(150, 780), (195, 710), (240, 780)], fill=ink)
+    d.rectangle([282, 760, 296, 790], fill=(214, 40, 48, 255))
+    d.rectangle([186, 830, 196, 852], fill=(240, 190, 90, 220))
+    d.rectangle([380, 810, 392, 836], fill=(240, 190, 90, 200))
+    # pine forest
+    def pine(x, base, h):
+        w = h * 0.34
+        for i in range(5):
+            top = base - h + i * h * 0.17; bw = w * (0.35 + i * 0.17)
+            d.polygon([(x, top), (x - bw, top + h * 0.28), (x + bw, top + h * 0.28)], fill=ink)
+        d.rectangle([x-5, base-10, x+5, base+20], fill=ink)
+    for x in range(-20, W + 40, 46):
+        pine(x + random.randint(-10, 10), random.randint(1270, 1330), random.randint(220, 380))
+    d.rectangle([0, 1320, W, H], fill=ink)
+    ml = Image.new('RGBA', im.size, (0, 0, 0, 0)); md = ImageDraw.Draw(ml)
+    for _ in range(26):
+        x, y = random.randint(-200, W), random.randint(1130, 1330)
+        md.ellipse([x, y, x+random.randint(300, 640), y+random.randint(30, 70)], fill=(200, 205, 225, random.randint(35, 75)))
+    im = Image.alpha_composite(im, ml.filter(ImageFilter.GaussianBlur(26)))
+    return im.convert('RGB')
+
+def time_art():
+    """Original: star trails wheeling over a far-future dusk, white sphinx on a pedestal, glowing clock rings."""
+    import random, math
+    random.seed(5)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    hz = int(H * 0.74)
+    for y in range(H):
+        if y < hz:
+            t = y / hz
+            c = (int(12 + 200 * t ** 3), int(18 + 110 * t ** 2.4), int(46 + 40 * t))
+        else:
+            t = (y - hz) / (H - hz)
+            c = (int(30 - 18 * t), int(34 - 20 * t), int(40 - 20 * t))
+        for x in range(W): px[x, y] = c
+    im = im.convert('RGBA')
+    cx, cy = 512, 520
+    tr = Image.new('RGBA', im.size, (0, 0, 0, 0)); td = ImageDraw.Draw(tr)
+    for i in range(70):
+        r = random.randint(60, 900); a0 = random.uniform(0, 360); span = random.uniform(30, 110)
+        td.arc([cx-r, cy-r, cx+r, cy+r], a0, a0 + span, fill=(235, 225, 190, random.randint(60, 190)), width=random.choice((1, 2, 2, 3)))
+    for r in (150, 230, 310):
+        td.ellipse([cx-r, cy-r, cx+r, cy+r], outline=(255, 210, 120, 120), width=3)
+    for k in range(12):
+        a = k * math.pi / 6
+        td.line([(cx + 150*math.cos(a), cy + 150*math.sin(a)), (cx + 310*math.cos(a), cy + 310*math.sin(a))], fill=(255, 210, 120, 110), width=3)
+    td.line([(cx, cy), (cx + 120*math.cos(-1.2), cy + 120*math.sin(-1.2))], fill=(255, 230, 160, 230), width=8)
+    td.line([(cx, cy), (cx + 200*math.cos(0.5), cy + 200*math.sin(0.5))], fill=(255, 230, 160, 230), width=5)
+    td.ellipse([cx-12, cy-12, cx+12, cy+12], fill=(255, 235, 170, 255))
+    im = Image.alpha_composite(im, tr.filter(ImageFilter.GaussianBlur(1.2)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    ink = (8, 8, 14, 255)
+    pts = [(0, H), (0, hz + 30)]
+    for x in range(0, W + 16, 16): pts.append((x, hz + 30 + 16 * math.sin(x / 150) + 8 * math.sin(x / 47)))
+    pts += [(W, H)]; d.polygon(pts, fill=ink)
+    # white sphinx on a pedestal
+    px0, py0 = 690, hz + 18
+    d.rectangle([px0-90, py0-70, px0+90, py0+10], fill=(222, 220, 214, 255))
+    d.rectangle([px0-70, py0-100, px0+70, py0-70], fill=(236, 234, 228, 255))
+    d.rounded_rectangle([px0-60, py0-150, px0+50, py0-100], 18, fill=(238, 236, 230, 255))
+    d.ellipse([px0+14, py0-196, px0+64, py0-146], fill=(238, 236, 230, 255))
+    d.polygon([(px0-60, py0-150), (px0-100, py0-120), (px0-100, py0-100), (px0-60, py0-100)], fill=(226, 224, 218, 255))
+    d.polygon([(px0+10, py0-150), (px0+80, py0-196), (px0+90, py0-170), (px0+40, py0-146)], fill=(226, 224, 218, 255))
+    # lone traveller with machine
+    mx, my = 250, hz + 56
+    d.rectangle([mx-46, my-44, mx+46, my+6], fill=(26, 24, 22, 255))
+    d.line([(mx-46, my-44), (mx-46, my-92)], fill=(26, 24, 22, 255), width=6)
+    d.line([(mx+46, my-44), (mx+46, my-92)], fill=(26, 24, 22, 255), width=6)
+    d.ellipse([mx-52, my-100, mx+52, my-86], outline=(220, 170, 90, 255), width=4)
+    ml = Image.new('RGBA', im.size, (0, 0, 0, 0)); md = ImageDraw.Draw(ml)
+    for _ in range(18):
+        x, y = random.randint(-200, W), random.randint(hz-30, hz+90)
+        md.ellipse([x, y, x+random.randint(300, 600), y+random.randint(24, 54)], fill=(235, 210, 190, random.randint(30, 60)))
+    im = Image.alpha_composite(im, ml.filter(ImageFilter.GaussianBlur(24)))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

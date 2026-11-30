@@ -25,6 +25,21 @@ def is_head(p):
     return len(letters) >= 3 and p.upper() == p and len(p) < 60 and not p.endswith(('.', ',', '"', ';')) or \
         (len(letters) >= 3 and p.upper() == p and p.endswith('.') and len(p) < 40)
 
+def fix_carmilla(ps):
+    ps = ps[:[i for i, p in enumerate(ps) if p.startswith('Other books by')][-1] - 1]  # drop the trailing ad list
+    ps = [(p.replace('_', '', 1) if p.startswith('_') else p[::-1].replace('_', '', 1)[::-1]) if p.count('_') % 2 else p for p in ps]
+    return merge_numerals(ps)
+
+def merge_numerals(ps):
+    """Join a lone roman-numeral paragraph with the chapter title that follows it ('I', 'Introduction' -> 'I. Introduction')."""
+    out, i = [], 0
+    while i < len(ps):
+        if re.fullmatch(r'[IVX]+', ps[i]) and i + 1 < len(ps):
+            h = f"{ps[i]}. {ps[i+1].strip('_')}"; EXTRA_HEADS.add(h); out.append(h); i += 2
+        else:
+            out.append(ps[i]); i += 1
+    return out
+
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
@@ -52,6 +67,10 @@ BOOKS = [
  dict(src='oz.txt', cover=ASSETS / 'wizard-of-oz-cover.jpg', title='The Wonderful Wizard of Oz', author='L. Frank Baum',
       start=lambda ps: ps.index('Introduction'),
       heads={'Introduction', 'THE WONDERFUL WIZARD OF OZ', '1. The Cyclone', '2. The Council with the Munchkins', '3. How Dorothy Saved the Scarecrow', '4. The Road Through the Forest', '5. The Rescue of the Tin Woodman', '6. The Cowardly Lion', '7. The Journey to the Great Oz', '8. The Deadly Poppy Field', '9. The Queen of the Field Mice', '10. The Guardian of the Gates', '11. The Emerald City of Oz', '12. The Search for the Wicked Witch', '13. The Rescue', '14. The Winged Monkeys', '15. The Discovery of Oz the Terrible', '16. The Magic Art of the Great Humbug', '17. How the Balloon Was Launched', '18. Away to the South', '19. Attacked by the Fighting Trees', '20. The Dainty China Country', '21. The Lion Becomes the King of Beasts', '22. The Country of the Quadlings', "23. Glinda The Good Witch Grants Dorothy's Wish", '24. Home Again'}),
+ dict(src='carm.txt', cover=ASSETS / 'carmilla-cover.jpg', title='Carmilla', author='J. Sheridan Le Fanu',
+      start=lambda ps: ps.index('PROLOGUE'), fix=fix_carmilla, heads={'PROLOGUE'}),
+ dict(src='time.txt', cover=ASSETS / 'the-time-machine-cover.jpg', title='The Time Machine', subtitle='An Invention', author='H. G. Wells',
+      start=lambda ps: ps.index('I'), fix=merge_numerals, heads={'Epilogue', 'EPILOGUE'}),
 ]
 
 def load(b):
@@ -61,6 +80,7 @@ def load(b):
     ps = [re.sub(r'\s+', ' ', p).strip() for p in body.split('\n\n') if p.strip()]
     stop = b['end'](ps) if 'end' in b else len(ps)
     ps = ps[b['start'](ps):stop]
+    if 'fix' in b: ps = b['fix'](ps)
     out = []
     for p in ps:
         if p.startswith(('End of the Project', 'End of Project')): break

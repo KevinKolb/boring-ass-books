@@ -59,4 +59,15 @@ CONTEXT = {
   ('Published 1900', [('United States', 'William McKinley won re-election over William Jennings Bryan in November, and a hurricane destroyed much of Galveston, Texas, in September.')]),
   ('Set in Kansas, year never named', [('United States', 'Baum drew on the drought-struck, debt-ridden Great Plains of the 1890s, when farmers were organizing in the Populist movement.')]),
  ],
+ 'Carmilla': [
+  ('Published 1871–72', [('Ireland / Britain', 'The Church of Ireland was disestablished on 1 January 1871, ending its status as the official church, and the Ballot Act of 1872 introduced the secret ballot.'),
+                         ('United States', 'The Great Chicago Fire burned in October 1871, and Yellowstone became the first national park in March 1872.')]),
+  ('Set in Styria (Austria), year never named', [('Austria', 'The story takes place in a remote castle in the Habsburg lands, a sprawling empire where Balkan vampire folklore was still told as local fact.'),
+                                                  ('', 'The year is never given, so it could be any point in the 1800s, a generation or two before Le Fanu wrote it.')]),
+ ],
+ 'The Time Machine': [
+  ('Published 1895', [('England', 'Oscar Wilde’s trials played out in April and May, and Lord Salisbury’s Conservatives won the general election in July.'),
+                      ('United States', 'The Supreme Court struck down the federal income tax in May, and the country was still working through the Panic of 1893.')]),
+  ('Set in Victorian London, year never named', [('England', 'The dinner-party scenes play out in Wells’s own day, so the news above applies to them too. The far-future scenes jump to the year 802,701.')]),
+ ],
 }
