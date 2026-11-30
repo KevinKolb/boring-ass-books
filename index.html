@@ -101,6 +101,7 @@ body{background:var(--bg);background-attachment:scroll}.sky{display:none}.nav{ba
 .actions a:focus-visible{outline:2px solid var(--peri);outline-offset:3px}.actions .play{display:inline-flex;align-items:center;gap:8px}.actions .play svg{width:14px;height:14px}
 .hero p.eyebrow{color:var(--gold)}
 .library{padding-top:10px}.library .search{max-width:620px;margin-top:18px}.library-title{margin-top:44px}
+@media(max-width:400px){.logo{font-size:.7rem!important}.navlinks{gap:9px!important;font-size:.72rem!important}.nav .wrap{padding-left:14px;padding-right:14px}}
 @media(max-width:560px){.logo{white-space:nowrap;font-size:.8rem;letter-spacing:0}.logo svg{display:none}.nav .wrap{height:64px}.navlinks{font-size:.78rem;gap:12px}}
 
 .dl button{font:600 .78rem Inter,sans-serif;border:0;cursor:pointer;border-radius:9px;padding:8px 11px;display:inline-flex;gap:6px;align-items:baseline;line-height:1;background:var(--gold);color:#0a0f26;transition:filter .2s,transform .2s}
@@ -126,6 +127,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .meteor{position:absolute;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 80%,#fff);box-shadow:0 0 8px 1px rgba(255,255,255,.65);opacity:0;transform:rotate(22deg);animation:meteor var(--t,23s) linear var(--d,4s) infinite}
 @keyframes meteor{0%{opacity:0;transform:translate(0,0) rotate(22deg)}1.2%{opacity:1}5.5%{opacity:0;transform:translate(440px,178px) rotate(22deg)}100%{opacity:0}}
 .dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dl button,.dl span{text-align:center;justify-content:center;white-space:nowrap;min-width:0;padding:9px 2px;font-size:.72rem}.dl span{grid-column:1/-1}
+.yt{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.yt .ytb{display:inline-block;font:600 .85rem Inter,sans-serif;text-decoration:none;border-radius:9px;padding:10px 14px;border:1px solid var(--line);color:var(--ink)}.yt .ytb:hover{border-color:var(--gold);color:var(--gold)}.yt p{margin:8px 0 0;font:400 .8rem/1.5 Inter,sans-serif;color:var(--mute)}
 .obtns .soon{font:500 .8rem Inter,sans-serif;color:var(--mute);border:1px dashed var(--line);border-radius:9px;padding:10px 14px}
 .picker{margin-top:12px}.picker .ph{margin:0 0 8px;font:600 .85rem Inter,sans-serif;color:var(--ink)}.pchips{display:flex;flex-wrap:wrap;gap:6px}
 .psteps{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.psteps ol{margin:0 0 12px;padding-left:1.2em;color:var(--mute);font-size:.86rem;line-height:1.5}.psteps li{margin-bottom:4px}.psteps .note{color:var(--mute);font-size:.8rem;margin:0 0 10px}
@@ -160,6 +162,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
     <a href="#library" data-nav="all">Books</a>
     <a href="#library" data-nav="mp3">Audio</a>
     <a href="#about">About</a>
+    <a href="https://www.youtube.com/@boringbooks" target="_blank" rel="noopener">YouTube</a>
     <a class="navsearch" href="#library" data-nav="search" aria-label="Search books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   </nav>
 </div></header>
@@ -414,7 +417,8 @@ function openBook(i,fmt,noPush){
     <div class="amb"><div class="ambh">Sleep timer <span id="slst">(fades out and stops)</span></div>
     <div class="ambchips" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="ac" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></div>
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
-    <div class="obtns"><a class="alt" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Save the audio (${esc(b.files.mp3)})</a>${B("audio","Buy the audiobook")}</div></div>`
+    <div class="obtns"><a class="alt" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Save the audio (${esc(b.files.mp3)})</a>${B("audio","Buy the audiobook")}</div>
+    <div class="yt"><a class="ytb" href="${b.yt||"https://www.youtube.com/@boringbooks"}" target="_blank" rel="noopener">Listen on YouTube</a><p>Best for sleeping. With YouTube Premium, YouTube keeps playing with your phone locked or the screen off, and there are no ads to wake you up. Free YouTube plays ads and may stop when the screen turns off.</p></div></div>`
     :`<div class="opt off"><h3>Audio</h3><p>Not recorded yet. Check back soon.</p></div>`;
   $("#dbody").innerHTML=`<div class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div><h2 id="dtitle">${esc(b.t)}</h2><p class="by">${esc(b.a)}, ${b.y}</p><p class="hook">${esc(b.h)}</p></div></div>
