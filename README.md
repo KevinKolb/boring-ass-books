@@ -1,14 +1,15 @@
 # Boring Ass Books
 
-A storefront for public domain books, ebooks and audiobooks. Dark, sleepy, nighttime theme.
+Free classic books for late nights. Modern dark "night sky" homepage with live search and format filters. Everything here is public domain and free to download.
 
-- `index.html`: the whole site (single page, no build step). Shows 5 starter titles with paperback, ebook and audiobook options and a cart. Checkout is a prototype and charges nothing.
-- `library/`: every product file in one folder, named by title (e.g. `Frankenstein.pdf`). The file extension says what it is: `.pdf` or `.epub` for books and ebooks, `.mp3` for audiobooks. `library/Frankenstein.pdf` is the free 201-page PDF built from the Project Gutenberg text.
-- `tools/make_next_audio.py`: appends the next ~5 pages of *Frankenstein* as quiet female narration (Kokoro TTS) and rebuilds one combined MP3. Run on a schedule; state is kept in `state.json` and `chunks/`.
-- `tools/build_pdf.py`: builds the PDF from the Gutenberg text (reportlab).
+- `index.html`: the whole site (single page, no build step). Search by title, author or mood; filter by PDF, ebook or audio; every book is a direct download.
+- `library/`: all product files in one folder, named by title. The extension says what it is: `.pdf`, `.epub` (ebook), `.mp3` (audiobook).
+- `tools/build_books.py`: builds the PDF and EPUB for every title from Project Gutenberg plain text.
+- `tools/make_next_audio.py`: appends the next ~5 pages of Frankenstein as quiet female narration (Kokoro TTS).
+- `robots.txt` and a `noindex` tag ask search engines not to list the site.
 
-## Starter titles (all public domain)
-Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Jekyll and Mr Hyde. Source texts: Project Gutenberg.
+## Titles
+Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Jekyll and Mr Hyde. Source texts: Project Gutenberg. Audio is AI-generated; only the first part of Frankenstein is recorded so far.
 
-## Host it
-Enable GitHub Pages on the main branch (root) and the site is live.
+## Add a book
+Add the plain text to a source folder, add an entry in `tools/build_books.py` and in the `BOOKS` list in `index.html`, run the build, and drop the files in `library/`.

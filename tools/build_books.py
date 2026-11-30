@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Build PDF + EPUB for each public domain title from Project Gutenberg plain text.
+Usage: python3 tools/build_books.py SRC_DIR OUT_DIR   (SRC_DIR has pride.txt moby.txt drac.txt jekyll.txt frank.txt)"""
+import re, sys, os
+from reportlab.lib.pagesizes import A5
+from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from ebooklib import epub
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
+
+def is_head(p):
+    if len(p) > 70: return False
+    if HEAD.match(p): return True
+    letters = [c for c in p if c.isalpha()]
+    return len(letters) >= 3 and p.upper() == p and len(p) < 60 and not p.endswith(('.', ',', '"', ';')) or \
+        (len(letters) >= 3 and p.upper() == p and p.endswith('.') and len(p) < 40)
+
+BOOKS = [
+ dict(src='pride.txt', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
+ dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Letter 1'][-1]),
+ dict(src='drac.txt', title='Dracula', author='Bram Stoker',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1]),
+ dict(src='moby.txt', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
+ dict(src='jekyll.txt', title='The Strange Case of Dr Jekyll and Mr Hyde', author='Robert Louis Stevenson',
+      start=lambda ps: ps.index('STORY OF THE DOOR')),
+]
+
+def load(b):
+    t = open(os.path.join(SRC, b['src']), encoding='utf-8-sig', errors='replace').read()
+    s = t.find('*** START'); s = t.find('\n', s) if s != -1 else 0
+    e = t.find('*** END'); body = t[s:e if e != -1 else None]
+    ps = [re.sub(r'\s+', ' ', p).strip() for p in body.split('\n\n') if p.strip()]
+    ps = ps[b['start'](ps):]
+    out = []
+    for p in ps:
+        if p.startswith(('End of the Project', 'End of Project')): break
+        p = re.sub(r'\{pg \d+\}', '', p)
+        p = re.sub(r'\[Illustration[^\]]*\]', '', p).strip()
+        p = p.replace('—', ', ') if False else p
+        if p: out.append(p)
+    return out
+
+def esc(x):
+    x = x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return re.sub(r'_(.+?)_', r'<i>\1</i>', x)
+
+base = ParagraphStyle('b', fontName='Times-Roman', fontSize=10.5, leading=15, alignment=TA_JUSTIFY, spaceAfter=7, firstLineIndent=14)
+head = ParagraphStyle('h', fontName='Times-Bold', fontSize=15, leading=19, alignment=TA_CENTER, spaceBefore=26, spaceAfter=14)
+tit = ParagraphStyle('t', fontName='Times-Bold', fontSize=26, leading=30, alignment=TA_CENTER, spaceAfter=10)
+sub = ParagraphStyle('s', fontName='Times-Italic', fontSize=14, leading=18, alignment=TA_CENTER, spaceAfter=6)
+
+def make_pdf(b, ps, path):
+    def foot(c, d):
+        c.setFont('Times-Roman', 8); c.drawCentredString(A5[0] / 2, 22, f'Boring Ass Books  ·  {d.page}')
+    doc = BaseDocTemplate(path, pagesize=A5, leftMargin=40, rightMargin=40, topMargin=45, bottomMargin=48,
+                          title=b['title'], author=b['author'])
+    doc.addPageTemplates([PageTemplate(id='p', frames=[Frame(40, 48, A5[0] - 80, A5[1] - 93)], onPage=foot)])
+    st = [Spacer(1, 120), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub),
+          Spacer(1, 90), Paragraph('Free download from Boring Ass Books.<br/>Public domain.', ParagraphStyle('n', parent=sub, fontSize=10)), PageBreak()]
+    for p in ps:
+        st.append(Paragraph(esc(p), head if is_head(p) else base))
+    doc.build(st)
+
+def make_epub(b, ps, path):
+    bk = epub.EpubBook(); bk.set_identifier('bab-' + re.sub(r'\W+', '-', b['title'].lower()))
+    bk.set_title(b['title']); bk.set_language('en'); bk.add_author(b['author'])
+    chapters, cur, name = [], [], b['title']
+    def flush():
+        if cur:
+            c = epub.EpubHtml(title=name, file_name=f'c{len(chapters):04d}.xhtml', lang='en')
+            c.content = f'<h2>{esc(name)}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in cur)
+            chapters.append(c)
+    for p in ps:
+        if is_head(p) and len(p) < 60:
+            flush(); cur, name = [], p
+        else:
+            cur.append(p)
+    flush()
+    for c in chapters: bk.add_item(c)
+    bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = ['nav'] + chapters
+    epub.write_epub(path, bk)
+
+for b in BOOKS:
+    ps = load(b)
+    make_pdf(b, ps, os.path.join(OUT, b['title'] + '.pdf'))
+    make_epub(b, ps, os.path.join(OUT, b['title'] + '.epub'))
+    print(b['title'], len(ps), 'paragraphs')
