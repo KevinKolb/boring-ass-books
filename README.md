@@ -5,7 +5,7 @@ Free classic books for late nights. Modern dark "night sky" homepage with live s
 - `index.html`: the whole site (single page, no build step). Search by title, author or mood; filter by PDF, ebook or audio; every book is a direct download.
 - `assets/`: images such as book covers (`frankenstein-cover.jpg`).
 - `library/`: all product files in one folder, named by title. The extension says what it is: `.pdf`, `.epub` (ebook), `.mp3` (audiobook).
-- `tools/build_books.py`: builds the PDF and EPUB for every title from Project Gutenberg plain text.
+- `tools/build_books.py`: builds the PDF and EPUB for every title from public domain plain text.
 - `tools/make_next_audio.py`: appends the next ~5 pages of Frankenstein as quiet female narration (Kokoro TTS).
 - `robots.txt` and a `noindex` tag ask search engines not to list the site.
 
