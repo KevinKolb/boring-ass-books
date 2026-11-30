@@ -222,6 +222,25 @@ async function ambStart(){
     amb.src=src;amb.gain=g;
   }catch(e){}
 }
+const slp={mins:0,end:0,t:null};
+const FADE=45;
+function slpClear(){clearInterval(slp.t);slp.t=null;slp.end=0;const au=dlg.querySelector("audio");if(au)try{au.volume=1}catch(e){}}
+function slpLabel(txt){const e=$("#slst");if(e)e.textContent=txt}
+function slpArm(au){
+  clearInterval(slp.t);slp.end=0;try{au.volume=1}catch(e){}
+  if(!slp.mins){slpLabel("(fades out and stops)");return}
+  if(au.paused){slpLabel("(starts when you press play)");return}
+  slp.end=Date.now()+slp.mins*60000;
+  const tick=()=>{
+    const left=(slp.end-Date.now())/1000;
+    if(left<=0){slpClear();slp.mins=0;au.pause();try{au.volume=1}catch(e){}
+      dlg.querySelectorAll(".ac[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));slpLabel("(timer finished, goodnight)");return}
+    const m=Math.ceil(left/60);slpLabel(left>60?`(${m} min left)`:`(fading out, ${Math.ceil(left)}s)`);
+    if(left<FADE){const f=left/FADE;try{au.volume=f}catch(e){}
+      if(amb.gain)amb.gain.gain.setTargetAtTime(ambLevel()*f,amb.ctx.currentTime,.3)}
+  };
+  tick();slp.t=setInterval(tick,1000);
+}
 function openBook(i,fmt){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const pdf=b.files.pdf?`<div class="opt${hl("pdf")}"><h3>Read it now or print it</h3><p>Printable, ${esc(b.files.pdf)}. Works on any phone, tablet or computer.</p>
@@ -232,6 +251,8 @@ function openBook(i,fmt){
     <div class="amb"><div class="ambh">Background sound <span>(optional, starts and stops with the narration)</span></div>
     <div class="ambchips" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="ac" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
     <label class="ambvol"${amb.cur==="none"?" hidden":""}>Background volume <input type="range" min="0" max="100" value="${amb.vol}" aria-label="Background volume"></label></div>
+    <div class="amb"><div class="ambh">Sleep timer <span id="slst">(fades out and stops)</span></div>
+    <div class="ambchips" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="ac" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></div>
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
     <div class="obtns"><a class="alt" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Save MP3 (narration only)</a></div></div>`
     :`<div class="opt off"><h3>Listen</h3><p>Not recorded yet. Check back soon.</p></div>`;
@@ -240,15 +261,21 @@ function openBook(i,fmt){
     <div class="opts">${pdf}${epub}${mp3}</div>`;
   dlg.showModal();
   const au=dlg.querySelector("audio");
+  slpClear();slp.mins=0;
   if(au){
-    au.addEventListener("play",()=>{amb.want=true;ambStart()});
+    au.addEventListener("play",()=>{amb.want=true;ambStart();if(slp.mins&&!slp.end)slpArm(au)});
     au.addEventListener("pause",()=>{amb.want=false;ambStop(true)});
     au.addEventListener("ended",()=>{amb.want=false;ambStop(true)});
-    dlg.querySelectorAll(".ac").forEach(c=>c.addEventListener("click",()=>{
+    dlg.querySelectorAll(".ac[data-amb]").forEach(c=>c.addEventListener("click",()=>{
       amb.cur=c.dataset.amb;ambSave();
-      dlg.querySelectorAll(".ac").forEach(x=>x.setAttribute("aria-pressed",x===c));
+      dlg.querySelectorAll(".ac[data-amb]").forEach(x=>x.setAttribute("aria-pressed",x===c));
       dlg.querySelector(".ambvol").hidden=amb.cur==="none";
       if(amb.cur==="none"){ambStop(true)}else if(!au.paused){amb.want=true;ambStart()}
+    }));
+    dlg.querySelectorAll(".ac[data-sl]").forEach(c=>c.addEventListener("click",()=>{
+      slp.mins=+c.dataset.sl;
+      dlg.querySelectorAll(".ac[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x===c));
+      slpArm(au);
     }));
     dlg.querySelector(".ambvol input").addEventListener("input",e=>{
       amb.vol=+e.target.value;ambSave();
@@ -257,7 +284,7 @@ function openBook(i,fmt){
   }
   const h=dlg.querySelector(".hl");if(h)h.scrollIntoView({block:"nearest"});
 }
-function closeBook(){dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);dlg.close()}
+function closeBook(){dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0;dlg.close()}
 $("#grid").addEventListener("click",e=>{
   const btn=e.target.closest("button[data-fmt]"), card=e.target.closest(".card");
   if(btn)return openBook(+btn.dataset.id,btn.dataset.fmt);
@@ -265,7 +292,7 @@ $("#grid").addEventListener("click",e=>{
 });
 dlg.querySelector(".dx").addEventListener("click",closeBook);
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeBook()});
-dlg.addEventListener("close",()=>{dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false)});
+dlg.addEventListener("close",()=>{dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0});
 function render(){
   const q=norm($("#q").value.trim()), words=q.split(/\s+/).filter(Boolean);
   const hits=BOOKS.filter(b=>{
