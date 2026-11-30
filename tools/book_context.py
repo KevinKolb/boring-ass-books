@@ -70,4 +70,26 @@ CONTEXT = {
                       ('United States', 'The Supreme Court struck down the federal income tax in May, and the country was still working through the Panic of 1893.')]),
   ('Set in Victorian London, year never named', [('England', 'The dinner-party scenes play out in Wells’s own day, so the news above applies to them too. The far-future scenes jump to the year 802,701.')]),
  ],
+ 'Alice’s Adventures in Wonderland': [
+  ('Published 1865', [('England', 'Lord Palmerston died in October, and William Booth founded the group that became the Salvation Army, while Joseph Lister performed his first antiseptic surgery in August.'),
+                      ('United States', 'Lee surrendered at Appomattox in April, Lincoln was assassinated days later, and the Thirteenth Amendment ending slavery was ratified in December.')]),
+  ('Set in Victorian England, year never named (first told on a boat trip, 4 July 1862)', [('England', 'Cotton mills in Lancashire were starving for lack of American cotton, and the International Exhibition opened in London.'),
+                      ('United States', 'The Civil War raged: Antietam was fought in September and Lincoln announced the Emancipation Proclamation soon after.')]),
+ ],
+ 'The Wind in the Willows': [
+  ('Published 1908', [('England', 'H. H. Asquith became Prime Minister in April, and London hosted the Summer Olympics.'),
+                      ('United States', 'Ford began selling the Model T in October, and William Howard Taft won the presidency in November.')]),
+  ('Set in the English countryside, year never named', [('England', 'Motor-cars were a noisy new danger on country roads, which is the whole joke behind Mr. Toad. The story plays out in Grahame’s own Edwardian day.')]),
+ ],
+ 'The Secret Garden': [
+  ('Published 1911', [('England', 'George V was crowned in June, and Parliament curbed the House of Lords’ veto with the Parliament Act in August.'),
+                      ('United States', 'A fire at the Triangle Shirtwaist factory in New York killed 146 workers in March, and the Supreme Court ordered Standard Oil broken up in May.')]),
+  ('Set in British India and Yorkshire, year never named', [('England', 'The story belongs to the Edwardian years of the 1900s, when families like Mary’s lived in India for the Empire and sent their children home.'),
+                      ('India', 'Britain ruled the subcontinent, and cholera outbreaks like the one that opens the book were a regular danger.')]),
+ ],
+ 'Grimms’ Fairy Tales': [
+  ('First published 1812–15', [('Germany', 'Napoleon’s armies occupied much of the German lands, and the Grimms gathered these old tales while the old order was falling apart.'),
+                      ('United States', 'Congress declared war on Britain in June 1812, starting the War of 1812.')]),
+  ('Set long ago in the forests of Germany, no year named', [('', 'These are folk tales passed down by word of mouth for centuries, so they come with no year. Think woodcutters, castles and very large forests.')]),
+ ],
 }

@@ -26,6 +26,10 @@ COVERS = [
     dict(art='oz.png', out='wizard-of-oz-cover.jpg', top=['THE WONDERFUL','WIZARD OF OZ'], small=None, bottom=True, author='L. FRANK BAUM'),
     dict(art='carmilla.png', out='carmilla-cover.jpg', top=['CARMILLA'], small=None, author='J. SHERIDAN LE FANU'),
     dict(art='time.png', out='the-time-machine-cover.jpg', top=['THE TIME','MACHINE'], small=None, bottom=True, author='H. G. WELLS'),
+    dict(art='alice.png', bottom=True, out='alice-in-wonderland-cover.jpg', top=['ALICE’S ADVENTURES','IN WONDERLAND'], small=None, author='LEWIS CARROLL'),
+    dict(art='wind.png', bottom=True, out='wind-in-the-willows-cover.jpg', top=['THE WIND IN','THE WILLOWS'], small=None, author='KENNETH GRAHAME'),
+    dict(art='garden.png', bottom=True, out='secret-garden-cover.jpg', top=['THE SECRET','GARDEN'], small=None, author='FRANCES HODGSON BURNETT'),
+    dict(art='grimm.png', bottom=True, out='grimms-fairy-tales-cover.jpg', top=['GRIMMS’','FAIRY TALES'], small=None, author='THE BROTHERS GRIMM'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -464,8 +468,191 @@ def time_art():
     im = Image.alpha_composite(im, ml.filter(ImageFilter.GaussianBlur(24)))
     return im.convert('RGB')
 
+def _grad(top, bot, hz=None):
+    im = Image.new('RGB', (W, H)); px = im.load(); hz = hz or H
+    for y in range(H):
+        t = min(1, y / hz)
+        c = tuple(int(a + (b - a) * t) for a, b in zip(top, bot))
+        for x in range(W): px[x, y] = c
+    return im
+
+def _blur_layer(im, draw_fn, radius):
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); draw_fn(ImageDraw.Draw(lay))
+    return Image.alpha_composite(im.convert('RGBA'), lay.filter(ImageFilter.GaussianBlur(radius)))
+
+def alice_art():
+    """Original: giant brass pocket watch among falling playing cards, deep violet-to-teal well."""
+    import random, math
+    random.seed(21)
+    im = _grad((26, 14, 52), (16, 70, 82), H)
+    im = _blur_layer(im, lambda d: d.ellipse([112, 420, 912, 1220], fill=(255, 205, 120, 70)), 90)
+    d = ImageDraw.Draw(im, 'RGBA')
+    cx, cy, R = 512, 840, 300
+    d.ellipse([cx-60, cy-R-130, cx+60, cy-R-10], outline=(212, 170, 80, 255), width=14)
+    d.rectangle([cx-26, cy-R-20, cx+26, cy-R+10], fill=(212, 170, 80, 255))
+    d.ellipse([cx-R-22, cy-R-22, cx+R+22, cy+R+22], fill=(176, 132, 52, 255))
+    d.ellipse([cx-R, cy-R, cx+R, cy+R], fill=(244, 234, 208, 255))
+    d.ellipse([cx-R+26, cy-R+26, cx+R-26, cy+R-26], outline=(120, 90, 40, 255), width=4)
+    for k in range(60):
+        a = k * math.pi / 30; r0 = R - 34 - (30 if k % 5 == 0 else 14)
+        d.line([(cx + r0*math.cos(a), cy + r0*math.sin(a)), (cx + (R-34)*math.cos(a), cy + (R-34)*math.sin(a))], fill=(60, 40, 20, 255), width=6 if k % 5 == 0 else 3)
+    for ang, ln, w in ((-2.9, 150, 14), (-1.35, 215, 9)):
+        d.line([(cx, cy), (cx + ln*math.cos(ang), cy + ln*math.sin(ang))], fill=(40, 28, 20, 255), width=w)
+    d.ellipse([cx-16, cy-16, cx+16, cy+16], fill=(40, 28, 20, 255))
+    def card(x, y, ang, sc):
+        w, h = 120*sc, 176*sc
+        pts = [(-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2)]
+        c, sn = math.cos(ang), math.sin(ang)
+        d.polygon([(x + px*c - py*sn, y + px*sn + py*c) for px, py in pts], fill=(246, 240, 228, 235), outline=(40, 30, 40, 255))
+        r = 20*sc
+        for ox in (-r*0.55, r*0.55):
+            hx, hy = x + ox*c, y + ox*sn
+            d.ellipse([hx-r*0.6, hy-r*0.7, hx+r*0.6, hy+r*0.5], fill=(190, 30, 50, 255))
+        d.polygon([(x - r*1.15*c + r*0.1*sn, y - r*1.15*sn - r*0.1*c), (x + r*1.15*c + r*0.1*sn, y + r*1.15*sn - r*0.1*c), (x - r*0.3*sn, y + r*1.35*c)], fill=(190, 30, 50, 255))
+    for x, y, a, sc in ((150, 640, .5, .9), (880, 560, -.6, 1.0), (110, 1180, -.4, .8), (900, 1130, .7, 1.1), (840, 920, .2, .6), (200, 920, -.8, .6), (700, 1330, -.3, .8), (330, 1360, .5, .7)):
+        card(x, y, a, sc)
+    return im.convert('RGB')
+
+def wind_art():
+    """Original: willows over a calm river at dusk, a little rowing boat with a lantern."""
+    import random, math
+    random.seed(8)
+    hz = int(H * 0.62)
+    im = _grad((30, 52, 86), (238, 170, 120), hz)
+    px = im.load()
+    for y in range(hz, H):
+        t = (y - hz) / (H - hz)
+        c = (int(70 - 50 * t), int(86 - 56 * t), int(110 - 60 * t))
+        for x in range(W): px[x, y] = c
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([650, hz-130, 810, hz+30], fill=(255, 224, 170, 255))
+    for col, base, amp in (((70, 88, 112, 255), hz-10, 60), ((40, 58, 70, 255), hz+10, 40)):
+        pts = [(0, hz+20)]
+        for x in range(0, W+20, 20): pts.append((x, base - amp * (0.5 + 0.5*math.sin(x/170 + base))))
+        pts += [(W, hz+20)]; d.polygon(pts, fill=col)
+    for k in range(60):
+        y = hz + 20 + k * 11
+        for _ in range(5):
+            x = random.randint(0, W); l = random.randint(40, 160)
+            d.line([(x, y), (x+l, y)], fill=(255, 220, 180, 30 + int(40 * (1 - k/60))), width=2)
+    ink = (14, 26, 28, 255)
+    def willow(x, base, h, side):
+        d.polygon([(x-18, base), (x+18, base), (x+8, base-h), (x-8, base-h)], fill=ink)
+        for _ in range(70):
+            a = random.uniform(-1.2, 1.2); ox = x + a * 120 * side * 0 + random.uniform(-30, 30)
+            pts = []; sx, sy = x + random.uniform(-14, 14), base - h + random.uniform(0, 80)
+            dx = random.uniform(40, 150) * (1 if random.random() > .5 else -1)
+            for t in range(0, 11):
+                pts.append((sx + dx * math.sin(t/10 * 1.4), sy + t * random.uniform(24, 34)))
+            d.line(pts, fill=(18, 34, 30, 255), width=3)
+    willow(110, hz+130, 560, 1); willow(930, hz+110, 500, -1)
+    # reeds
+    for _ in range(46):
+        x = random.choice([random.randint(0, 260), random.randint(780, W)]); y = random.randint(H-300, H-140)
+        d.line([(x, y), (x + random.randint(-12, 12), y-random.randint(120, 260))], fill=ink, width=4)
+    # boat + lantern
+    bx, by = 520, H - 330
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([bx-170, by-230, bx+170, by+110], fill=(255, 200, 110, 120))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(40)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.polygon([(bx-170, by-20), (bx+170, by-20), (bx+120, by+40), (bx-120, by+40)], fill=(58, 34, 24, 255))
+    d.line([(bx-170, by-20), (bx+170, by-20)], fill=(120, 80, 50, 255), width=6)
+    d.line([(bx+60, by-20), (bx+60, by-120)], fill=(30, 20, 16, 255), width=6)
+    d.rectangle([bx+44, by-170, bx+76, by-124], fill=(255, 214, 130, 255), outline=(30, 20, 16, 255), width=4)
+    d.line([(bx-60, by-20), (bx-210, by+80)], fill=(30, 20, 16, 255), width=6)
+    return im.convert('RGB')
+
+def garden_art():
+    """Original: ivy-covered brick wall with a small arched green door, a robin, roses, twilight."""
+    import random, math
+    random.seed(13)
+    im = _grad((36, 40, 78), (232, 176, 128), int(H * 0.45))
+    d = ImageDraw.Draw(im, 'RGBA')
+    wall_top, wall_bot = 520, 1250
+    d.rectangle([0, wall_top, W, wall_bot], fill=(104, 58, 48, 255))
+    for row, y in enumerate(range(wall_top, wall_bot, 44)):
+        d.line([(0, y), (W, y)], fill=(60, 30, 28, 255), width=3)
+        for x in range((row % 2) * 45, W, 90): d.line([(x, y), (x, y+44)], fill=(60, 30, 28, 255), width=3)
+    for _ in range(260):
+        x, y = random.randint(0, W), random.randint(wall_top, wall_bot); w = random.randint(30, 80)
+        d.rectangle([x, y, x+w, y+random.randint(10, 30)], fill=(random.randint(110, 150), random.randint(60, 80), random.randint(50, 66), 90))
+    dx, dy, dw, dh = 392, 760, 240, 490
+    d.rectangle([dx-26, dy-10, dx+dw+26, wall_bot], fill=(70, 40, 34, 255))
+    d.rectangle([dx, dy+dw//2, dx+dw, wall_bot], fill=(34, 74, 54, 255)); d.ellipse([dx, dy, dx+dw, dy+dw], fill=(34, 74, 54, 255))
+    for k in range(4): d.line([(dx+30+k*60, dy+90), (dx+30+k*60, wall_bot)], fill=(24, 54, 40, 255), width=4)
+    d.ellipse([dx+dw-60, 1020, dx+dw-30, 1050], fill=(214, 170, 80, 255)); d.rectangle([dx+dw-48, 1044, dx+dw-42, 1076], fill=(214, 170, 80, 255))
+    d.rectangle([0, wall_bot, W, H], fill=(24, 40, 30, 255))
+    def leaf(x, y, r, c):
+        d.polygon([(x, y-r), (x+r*.7, y), (x, y+r*1.3), (x-r*.7, y)], fill=c)
+    for _ in range(900):
+        side = random.random()
+        x = random.randint(0, W)
+        near_door = abs(x - (dx + dw/2)) < dw/2 + 70
+        y = random.randint(wall_top-30, wall_top + 140) if random.random() < .55 else random.randint(wall_top, wall_bot - 80)
+        if near_door and y > dy - 20 and random.random() < .9: continue
+        if not near_door and y > wall_top + 150 and (x > 330 and x < 700): continue
+        if y > wall_top + 150 and random.random() < .7 and not (x < 300 or x > 740): continue
+        g = random.randint(70, 130); leaf(x, y, random.randint(14, 30), (random.randint(20, 50), g, random.randint(40, 70), 255))
+    for _ in range(60):
+        x = random.choice([random.randint(0, 330), random.randint(700, W)]); y = random.randint(wall_top-10, wall_bot-60)
+        d.ellipse([x-12, y-12, x+12, y+12], fill=(226, 120, 140, 255))
+    # robin on a branch in front
+    d.line([(600, 1320), (1024, 1260)], fill=(40, 26, 20, 255), width=14)
+    bx, by = 800, 1230
+    d.ellipse([bx-52, by-48, bx+52, by+46], fill=(122, 88, 62, 255)); d.ellipse([bx-36, by-6, bx+40, by+44], fill=(214, 88, 54, 255))
+    d.ellipse([bx-58, by-76, bx-6, by-24], fill=(122, 88, 62, 255)); d.ellipse([bx-52, by-56, bx-18, by-18], fill=(214, 88, 54, 255))
+    d.ellipse([bx-42, by-64, bx-34, by-56], fill=(10, 10, 10, 255)); d.polygon([(bx-58, by-52), (bx-80, by-46), (bx-58, by-44)], fill=(30, 24, 20, 255))
+    d.polygon([(bx+40, by+10), (bx+112, by+30), (bx+40, by+30)], fill=(96, 70, 50, 255))
+    return im.convert('RGB')
+
+def grimm_art():
+    """Original: moonlit forest, winding path to a lit cottage, a crow, red-capped toadstools."""
+    import random, math
+    random.seed(34)
+    im = _grad((10, 14, 34), (46, 54, 84), int(H * 0.7))
+    im = _blur_layer(im, lambda d: d.ellipse([520, 200, 960, 640], fill=(190, 200, 235, 90)), 70)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([650, 300, 830, 480], fill=(236, 238, 246, 255))
+    for _ in range(120):
+        x, y = random.randint(0, W), random.randint(0, 800); r = random.choice((1, 1, 2)); d.ellipse([x-r, y-r, x+r, y+r], fill=(230, 235, 255, random.randint(80, 200)))
+    ink = (6, 8, 12, 255)
+    hz = 1120
+    d.polygon([(0, hz-60), (240, hz-110), (520, hz-40), (800, hz-120), (W, hz-50), (W, H), (0, H)], fill=(14, 20, 24, 255))
+    def tree(x, base, h, w):
+        d.polygon([(x-w, base), (x+w, base), (x+w*.45, base-h), (x-w*.45, base-h)], fill=ink)
+        def br(bx, by, ang, ln, depth):
+            if depth == 0 or ln < 14: return
+            ex, ey = bx + ln*math.cos(ang), by - ln*math.sin(ang)
+            d.line([(bx, by), (ex, ey)], fill=ink, width=max(2, depth*3))
+            br(ex, ey, ang + random.uniform(.3, .7), ln*.7, depth-1); br(ex, ey, ang - random.uniform(.3, .7), ln*.7, depth-1)
+        for k in range(6): br(x + random.uniform(-w*.4, w*.4), base - h + random.uniform(0, h*.3), math.pi/2 + random.uniform(-1.1, 1.1), random.uniform(110, 190), 5)
+    for x, b, h, w in ((40, 1180, 760, 34), (190, 1150, 620, 26), (930, 1180, 780, 36), (820, 1140, 560, 24), (990, 1100, 440, 20)):
+        tree(x, b, h, w)
+    # cottage
+    cx, cy = 470, hz - 60
+    d.rectangle([cx-110, cy-120, cx+110, cy+20], fill=(30, 24, 22, 255)); d.polygon([(cx-140, cy-120), (cx, cy-240), (cx+140, cy-120)], fill=ink)
+    d.rectangle([cx+50, cy-230, cx+80, cy-160], fill=ink)
+    for wx in (cx-70, cx+30):
+        d.rectangle([wx, cy-90, wx+44, cy-40], fill=(255, 200, 110, 255))
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    for wx in (cx-70, cx+30): gd.ellipse([wx-50, cy-140, wx+94, cy+10], fill=(255, 190, 100, 110))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(24)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # path
+    d.polygon([(cx-18, cy+20), (cx+18, cy+20), (700, H), (260, H)], fill=(72, 66, 70, 200))
+    # crow on a stump
+    d.polygon([(130, 1040), (210, 1040), (200, 1180), (140, 1180)], fill=ink)
+    d.ellipse([140, 990, 210, 1050], fill=(8, 8, 12, 255)); d.ellipse([196, 990, 228, 1018], fill=(8, 8, 12, 255)); d.polygon([(224, 1002), (252, 1010), (224, 1014)], fill=(200, 170, 90, 255))
+    d.polygon([(140, 1030), (92, 1070), (150, 1050)], fill=(8, 8, 12, 255))
+    # toadstools
+    for x, y, r in ((800, 1290, 64), (900, 1330, 42), (700, 1335, 36)):
+        d.rectangle([x-r*.25, y, x+r*.25, y+r*1.1], fill=(228, 220, 200, 255))
+        d.pieslice([x-r, y-r*.8, x+r, y+r*.8], 180, 360, fill=(190, 36, 44, 255))
+        for ox, oy, rr in ((-.45, -.25, .13), (.15, -.5, .12), (.5, -.2, .1)): d.ellipse([x+ox*r-rr*r, y+oy*r-rr*r, x+ox*r+rr*r, y+oy*r+rr*r], fill=(246, 240, 228, 255))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

@@ -30,6 +30,15 @@ def fix_carmilla(ps):
     ps = [(p.replace('_', '', 1) if p.startswith('_') else p[::-1].replace('_', '', 1)[::-1]) if p.count('_') % 2 else p for p in ps]
     return merge_numerals(ps)
 
+def fix_garden(ps):
+    out, i = [], 0
+    while i < len(ps):
+        if re.fullmatch(r'CHAPTER [IVXL]+', ps[i]) and i + 1 < len(ps):
+            h = f"{ps[i].split()[1]}. {ps[i+1]}"; EXTRA_HEADS.add(h); out.append(h); i += 2
+        else:
+            out.append(ps[i]); i += 1
+    return out
+
 def merge_numerals(ps):
     """Join a lone roman-numeral paragraph with the chapter title that follows it ('I', 'Introduction' -> 'I. Introduction')."""
     out, i = [], 0
@@ -71,6 +80,14 @@ BOOKS = [
       start=lambda ps: ps.index('PROLOGUE'), fix=fix_carmilla, heads={'PROLOGUE'}),
  dict(src='time.txt', cover=ASSETS / 'the-time-machine-cover.jpg', title='The Time Machine', subtitle='An Invention', author='H. G. Wells',
       start=lambda ps: ps.index('I'), fix=merge_numerals, heads={'Epilogue', 'EPILOGUE'}),
+ dict(src='alice.txt', cover=ASSETS / 'alice-in-wonderland-cover.jpg', title='Alice’s Adventures in Wonderland', author='Lewis Carroll',
+      start=lambda ps: ps.index('CHAPTER I. Down the Rabbit-Hole')),
+ dict(src='wind.txt', cover=ASSETS / 'wind-in-the-willows-cover.jpg', title='The Wind in the Willows', author='Kenneth Grahame',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'I. THE RIVER BANK'][-1]),
+ dict(src='garden.txt', cover=ASSETS / 'secret-garden-cover.jpg', title='The Secret Garden', author='Frances Hodgson Burnett',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1], fix=fix_garden),
+ dict(src='grimm.txt', cover=ASSETS / 'grimms-fairy-tales-cover.jpg', title='Grimms’ Fairy Tales', author='The Brothers Grimm',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'THE GOLDEN BIRD'][-1]),
 ]
 
 def load(b):
