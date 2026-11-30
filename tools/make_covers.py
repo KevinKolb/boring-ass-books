@@ -23,7 +23,7 @@ COVERS = [
     dict(art='peter.png', out='peter-pan-cover.jpg', top=['PETER PAN'], small=None, author='J. M. BARRIE'),
     dict(art='great.png', out='great-expectations-cover.jpg', top=['GREAT','EXPECTATIONS'], small=None, author='CHARLES DICKENS'),
     dict(art='dorian.png', out='dorian-gray-cover.jpg', top=['THE PICTURE OF','DORIAN GRAY'], small=None, author='OSCAR WILDE'),
-    dict(art='oz', out='wizard-of-oz-cover.jpg', top=['THE WONDERFUL','WIZARD OF OZ'], small=None, author='L. FRANK BAUM'),
+    dict(art='oz.png', out='wizard-of-oz-cover.jpg', top=['THE WONDERFUL','WIZARD OF OZ'], small=None, bottom=True, author='L. FRANK BAUM'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -362,15 +362,15 @@ def oz_art():
 for c in COVERS:
     im = (oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
-    im = scrim(im, 440 if (two or c.get('below')) else 300, 260)
+    im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))
     for layer, fill in ((shadow, (0, 0, 0, 200)), (None, CREAM)):
         img = layer if layer is not None else Image.new('RGBA', im.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        y = 52
+        y = (H - 120 - 20 - 100 * len(c['top']) - 18) if c.get('bottom') else 52
         if c['small']:
             s = draw_spaced(d, c['small'], W / 2, y, 36, 0.28, 760, fill); y += 62
-        sz = 124 if not two else 112
+        sz = 124 if not two else (92 if c.get('bottom') else 112)
         for line in c['top']:
             s = draw_spaced(d, line, W / 2, y, sz, 0.1, 900, fill); y += int(s * 1.18)
         if c.get('below'):
