@@ -113,7 +113,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .dx{position:sticky;display:block;z-index:10;top:12px;margin:12px 12px -52px auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}.dx:hover{background:rgba(255,255,255,.12)}
 .dhead{display:flex;gap:28px;align-items:flex-start;padding:36px 64px 10px 36px;background:linear-gradient(180deg,rgba(234,211,162,.07),transparent)}.dhead img{width:180px;height:270px;object-fit:contain;border-radius:8px;background:#0a121b;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.55)}.dtxt{min-width:0;padding-top:6px}
 .dhead h2{font:700 2.3rem/1.1 Fraunces,Georgia,serif;margin:0 0 8px;color:#fff6e0}.dhead .by{margin:0 0 14px;font-size:1rem;color:var(--gold)}.dhead .hook{margin:0;font-size:1.02rem;line-height:1.55;color:#cfd3dc}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 36px 32px}.opts #o-read,.opts #o-listen{grid-column:1/-1}.opts #o-order:nth-child(odd){grid-column:1/-1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 36px 32px}.opts #o-read,.opts #o-listen{grid-column:1/-1}.opts #o-order:last-child{grid-column:1/-1}
 .opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03)}.opt.hl{border-color:var(--gold);background:rgba(234,211,162,.07)}
 .opt h3{margin:0 0 4px;font:600 1.1rem Fraunces,Georgia,serif;color:#fff6e0}.opt p{margin:0 0 10px;color:var(--mute);font-size:.86rem}
 .obtns{display:flex;gap:8px;flex-wrap:wrap}.obtns a{font:600 .85rem Inter,sans-serif;text-decoration:none;border-radius:9px;padding:10px 14px;background:var(--gold);color:#0a0f26}.obtns a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.obtns a:hover{filter:brightness(1.1)}
@@ -429,7 +429,7 @@ function openBook(i,fmt,noPush){
     <div class="obtns">${PB("hardcover","Hardcover")}${PB("paperback","Paperback")}</div></section>`;
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}</h2><p class="by">${esc(b.a)} <span aria-hidden="true">&middot;</span> ${b.y}</p><p class="hook">${esc(b.h)}</p></div></header>
-    <div class="opts">${read+listen+diy+paper}</div>`;
+    <div class="opts">${read+listen+paper+diy}</div>`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
