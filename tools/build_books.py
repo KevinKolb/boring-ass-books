@@ -10,7 +10,7 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from ebooklib import epub
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-FRANKENSTEIN_COVER = Path(__file__).resolve().parents[1] / 'assets/frankenstein-cover.jpg'
+ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 os.makedirs(OUT, exist_ok=True)
 HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
 
@@ -22,13 +22,13 @@ def is_head(p):
         (len(letters) >= 3 and p.upper() == p and p.endswith('.') and len(p) < 40)
 
 BOOKS = [
- dict(src='pride.txt', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
- dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=FRANKENSTEIN_COVER,
+ dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
+ dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'Letter 1'][-1]),
- dict(src='drac.txt', title='Dracula', author='Bram Stoker',
+ dict(src='drac.txt', cover=ASSETS / 'dracula-cover.jpg', title='Dracula', author='Bram Stoker',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1]),
- dict(src='moby.txt', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
- dict(src='jekyll.txt', title='The Strange Case of Dr Jekyll and Mr Hyde', author='Robert Louis Stevenson',
+ dict(src='moby.txt', cover=ASSETS / 'moby-dick-cover.jpg', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
+ dict(src='jekyll.txt', cover=ASSETS / 'jekyll-and-hyde-cover.jpg', title='The Strange Case of Dr Jekyll and Mr Hyde', author='Robert Louis Stevenson',
       start=lambda ps: ps.index('STORY OF THE DOOR')),
 ]
 
@@ -114,8 +114,13 @@ def make_epub(b, ps, path):
     for c in chapters: bk.add_item(c)
     bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = ['nav'] + chapters
     if cover := b.get('cover'):
-        bk.set_cover('cover.jpg', cover.read_bytes())
-        bk.spine.insert(0, 'cover')
+        # create_page=False plus our own cover page: ebooklib's built-in cover page has empty content and
+        # makes write_epub silently drop the nav and cover files.
+        bk.set_cover('cover.jpg', cover.read_bytes(), create_page=False)
+        cp = epub.EpubHtml(title='Cover', file_name='cover.xhtml', lang='en')
+        cp.content = '<div style="text-align:center"><img src="cover.jpg" alt="Cover" style="max-width:100%;height:auto"/></div>'
+        bk.add_item(cp)
+        bk.spine.insert(0, cp)
     epub.write_epub(path, bk)
 
 for b in BOOKS:
