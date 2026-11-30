@@ -14,7 +14,7 @@ CREAM = (244, 235, 214)
 W, H = 1024, 1536
 
 COVERS = [
-    dict(art=None, out='walden-cover.jpg', top=['WALDEN'], small='OR, LIFE IN THE WOODS', author='HENRY DAVID THOREAU'),
+    dict(art='walden.png', out='walden-cover.jpg', top=['WALDEN'], small='OR, LIFE IN THE WOODS', author='HENRY DAVID THOREAU'),
     dict(art='dracula.png', out='dracula-cover.jpg', top=['DRACULA'], small=None, author='BRAM STOKER'),
     dict(art='pride.png', out='pride-and-prejudice-cover.jpg', top=['PRIDE AND', 'PREJUDICE'], small=None, author='JANE AUSTEN'),
     dict(art='moby.png', out='moby-dick-cover.jpg', top=['MOBY-DICK'], small=None, author='HERMAN MELVILLE'),
