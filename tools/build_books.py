@@ -34,7 +34,7 @@ BOOKS = [
  dict(src='moby.txt', cover=ASSETS / 'moby-dick-cover.jpg', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
  dict(src='jekyll.txt', cover=ASSETS / 'jekyll-and-hyde-cover.jpg', title='The Strange Case of Dr Jekyll and Mr Hyde', author='Robert Louis Stevenson',
       start=lambda ps: ps.index('STORY OF THE DOOR')),
- dict(src='walden.txt', cover=ASSETS / 'walden-cover.jpg', title='Walden', author='Henry David Thoreau',
+ dict(src='walden.txt', cover=ASSETS / 'walden-cover.jpg', title='Walden', subtitle='or, Life in the Woods', author='Henry David Thoreau',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'Economy'][-1],
       end=lambda ps: [i for i, p in enumerate(ps) if p == 'ON THE DUTY OF CIVIL DISOBEDIENCE'][-1],
       heads={'Economy', 'Where I Lived, and What I Lived For', 'Reading', 'Sounds', 'Solitude', 'Visitors',
@@ -127,7 +127,7 @@ def make_pdf(b, ps, path):
     nm = ParagraphStyle('n', parent=sub, fontSize=13, leading=16)
     st = [Spacer(1, 70), Paragraph('Boring Ass Books', nm), Paragraph('Public domain.', ParagraphStyle('n2', parent=sub, fontSize=9, spaceBefore=4)),
           Spacer(1, 30)] + ctx + [PageBreak(),
-          Spacer(1, 170), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub), PageBreak()]
+          Spacer(1, 170), Paragraph(esc(b['title']).upper(), tit)] + ([Spacer(1, 8), Paragraph(esc(b['subtitle']), sub)] if b.get('subtitle') else []) + [Spacer(1, 16), Paragraph(esc(b['author']), sub), PageBreak()]
     for p in ps:
         st.append(Paragraph(esc(p), head if is_head(p) else base))
     if cover:
@@ -154,7 +154,7 @@ def make_epub(b, ps, path):
                   + ''.join(f'<p style="font-size:0.9em"><b>{l}</b><br/>{t}</p>' for l, t in ctx_html(b['title'])) + '</div>')
     bk.add_item(bp)
     tp = epub.EpubHtml(title='Title page', file_name='title.xhtml', lang='en')
-    tp.content = f'<div style="text-align:center;margin-top:30%"><h1>{esc(b["title"])}</h1><p>{esc(b["author"])}</p></div>'
+    tp.content = f'<div style="text-align:center;margin-top:30%"><h1>{esc(b["title"])}</h1>' + (f'<p><i>{esc(b["subtitle"])}</i></p>' if b.get('subtitle') else '') + f'<p>{esc(b["author"])}</p></div>'
     bk.add_item(tp)
     for c in chapters: bk.add_item(c)
     bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = [bp, tp, 'nav'] + chapters

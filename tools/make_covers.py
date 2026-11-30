@@ -14,7 +14,7 @@ CREAM = (244, 235, 214)
 W, H = 1024, 1536
 
 COVERS = [
-    dict(art='walden.png', out='walden-cover.jpg', top=['WALDEN'], small='OR, LIFE IN THE WOODS', author='HENRY DAVID THOREAU'),
+    dict(art='walden.png', out='walden-cover.jpg', top=['WALDEN'], small=None, below='OR, LIFE IN THE WOODS', author='HENRY DAVID THOREAU'),
     dict(art='dracula.png', out='dracula-cover.jpg', top=['DRACULA'], small=None, author='BRAM STOKER'),
     dict(art='pride.png', out='pride-and-prejudice-cover.jpg', top=['PRIDE AND', 'PREJUDICE'], small=None, author='JANE AUSTEN'),
     dict(art='moby.png', out='moby-dick-cover.jpg', top=['MOBY-DICK'], small=None, author='HERMAN MELVILLE'),
@@ -303,7 +303,7 @@ def dorian_art():
 for c in COVERS:
     im = (great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
-    im = scrim(im, 420 if two else 300, 260)
+    im = scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))
     for layer, fill in ((shadow, (0, 0, 0, 200)), (None, CREAM)):
         img = layer if layer is not None else Image.new('RGBA', im.size, (0, 0, 0, 0))
@@ -314,6 +314,8 @@ for c in COVERS:
         sz = 124 if not two else 112
         for line in c['top']:
             s = draw_spaced(d, line, W / 2, y, sz, 0.1, 900, fill); y += int(s * 1.18)
+        if c.get('below'):
+            draw_spaced(d, c['below'], W / 2, y + 6, 46, 0.24, 840, fill)
         draw_spaced(d, c['author'], W / 2, H - 120, 58, 0.22, 900, fill)
         if layer is not None:
             shadow = img.filter(ImageFilter.GaussianBlur(6))
