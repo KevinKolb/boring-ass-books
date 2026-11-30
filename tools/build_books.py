@@ -260,7 +260,7 @@ def make_pdf(b, ps, path):
     for label, body in ctx_html(b['title']):
         ctx += [Paragraph('<b>' + label.upper() + '</b>', cl), Paragraph(body, cb)]
     nm = ParagraphStyle('n', parent=sub, fontSize=13, leading=16)
-    st = [Spacer(1, 70), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=sub, fontSize=9, spaceAfter=5)), Paragraph('Boring Ass Books', nm),
+    st = [Spacer(1, 70), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=sub, fontSize=9, spaceAfter=5)), Paragraph('BoringAssBooks.com', nm),
           Spacer(1, 30)] + ctx + [PageBreak(),
           Spacer(1, 170), Paragraph(esc(b['title']).upper(), tit)] + ([Spacer(1, 8), Paragraph(esc(b['subtitle']), sub)] if b.get('subtitle') else []) + [Spacer(1, 16), Paragraph(esc(b['author']), sub), PageBreak()]
     for p in ps:
@@ -284,8 +284,8 @@ def make_epub(b, ps, path):
         else:
             cur.append(p)
     flush()
-    bp = epub.EpubHtml(title='Boring Ass Books', file_name='bab.xhtml', lang='en')
-    bp.content = ('<div style="text-align:center"><p>This public domain work is brought to you by</p><h1>Boring Ass Books</h1>'
+    bp = epub.EpubHtml(title='BoringAssBooks.com', file_name='bab.xhtml', lang='en')
+    bp.content = ('<div style="text-align:center"><p>This public domain work is brought to you by</p><h1>BoringAssBooks.com</h1>'
                   + ''.join(f'<p style="font-size:0.9em"><b>{l}</b><br/>{t}</p>' for l, t in ctx_html(b['title'])) + '</div>')
     bk.add_item(bp)
     tp = epub.EpubHtml(title='Title page', file_name='title.xhtml', lang='en')
@@ -312,7 +312,7 @@ for b in BOOKS:
     import json
     slug = re.sub(r'[^a-z0-9]+', '-', b['title'].lower()).strip('-')
     os.makedirs(os.path.join(OUT, 'read'), exist_ok=True)
-    json.dump({'t': b['title'], 'a': b['author'], 'items': [['h' if is_head(p) else 'p', p] for p in ps]},
+    json.dump({'t': b['title'], 'a': b['author'], 'ctx': ctx_html(b['title']), 'items': [['h' if is_head(p) else 'p', p] for p in ps]},
               open(os.path.join(OUT, 'read', slug + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if os.environ.get('TEXT_ONLY'):
         print(b['title'], len(ps), 'paragraphs (text only)'); continue
