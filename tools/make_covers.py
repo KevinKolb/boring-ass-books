@@ -936,3 +936,14 @@ for c in COVERS:
     OUT.mkdir(exist_ok=True)
     im.save(OUT / c['out'], quality=90)
     print('wrote', c['out'])
+
+# Small grid thumbnails (the full covers are ~400 KB each and too heavy for a phone grid)
+def make_thumbs():
+    import glob, os
+    from PIL import Image as _I
+    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
+    os.makedirs(os.path.join(out, 'thumbs'), exist_ok=True)
+    for f in glob.glob(os.path.join(out, '*-cover.jpg')):
+        im = _I.open(f).convert('RGB'); im.thumbnail((400, 600), _I.LANCZOS)
+        im.save(os.path.join(out, 'thumbs', os.path.basename(f)), quality=78, optimize=True, progressive=True)
+make_thumbs()
