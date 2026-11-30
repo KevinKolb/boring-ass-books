@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
 
 def is_head(p):
-    if len(p) > 70: return False
+    if len(p) > 70 or p[0] in '"\u201c\u2018\'[(': return False
     if HEAD.match(p): return True
     letters = [c for c in p if c.isalpha()]
     return len(letters) >= 3 and p.upper() == p and len(p) < 60 and not p.endswith(('.', ',', '"', ';')) or \
@@ -62,16 +62,34 @@ def make_pdf(b, ps, path):
         c.setFillColorRGB(0.04, 0.04, 0.04)
         c.rect(0, 0, *A5, stroke=0, fill=1)
         c.drawImage(str(cover), 0, 0, *A5, preserveAspectRatio=True)
+    use_caps = not any(HEAD.match(p) for p in ps if is_head(p))  # books with no 'Chapter N' headings (Jekyll) use caps titles
+    class Doc(BaseDocTemplate):
+        # Track chapter headings so the running footer shows the chapter (or the book title) on each page.
+        first_on_page = None
+        last_head = None
+        def afterFlowable(self, fl):
+            if isinstance(fl, Paragraph) and fl.style.name == 'h':
+                txt = re.sub(r'<[^>]+>', '', fl.text).strip()
+                if not (HEAD.match(txt) or use_caps):
+                    return
+                if self.first_on_page is None:
+                    self.first_on_page = txt
+                self.last_head = txt
     def foot(c, d):
-        page = d.page - int(bool(cover))
-        c.setFont('Times-Roman', 8); c.drawCentredString(A5[0] / 2, 22, f'Boring Ass Books  ·  {page}')
-    doc = BaseDocTemplate(path, pagesize=A5, leftMargin=40, rightMargin=40, topMargin=45, bottomMargin=48,
-                          title=b['title'], author=b['author'])
+        label = d.first_on_page or d.last_head or b['title']
+        d.first_on_page = None
+        if d.page == 1 + int(bool(cover)):
+            return  # title page carries the Boring Ass Books name; no running footer
+        label = label if len(label) <= 48 else label[:47] + '\u2026'
+        c.setFont('Times-Roman', 8)
+        c.drawCentredString(A5[0] / 2, 22, f'{label}  \u00b7  {d.page - int(bool(cover))}')
+    doc = Doc(path, pagesize=A5, leftMargin=40, rightMargin=40, topMargin=45, bottomMargin=48,
+              title=b['title'], author=b['author'])
     if cover:
         doc.addPageTemplates([PageTemplate(id='cover', frames=[Frame(0, 0, *A5)], onPage=draw_cover)])
-    doc.addPageTemplates([PageTemplate(id='p', frames=[Frame(40, 48, A5[0] - 80, A5[1] - 93)], onPage=foot)])
+    doc.addPageTemplates([PageTemplate(id='p', frames=[Frame(40, 48, A5[0] - 80, A5[1] - 93)], onPageEnd=foot)])
     st = [Spacer(1, 120), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub),
-          Spacer(1, 90), Paragraph('Free download from Boring Ass Books.<br/>Public domain.', ParagraphStyle('n', parent=sub, fontSize=10)), PageBreak()]
+          Spacer(1, 90), Paragraph('Boring Ass Books<br/>Public domain.', ParagraphStyle('n', parent=sub, fontSize=10)), PageBreak()]
     for p in ps:
         st.append(Paragraph(esc(p), head if is_head(p) else base))
     if cover:
