@@ -187,10 +187,6 @@ let fmt="all";
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function card(b){
   const i=BOOKS.indexOf(b);
-  const links=["rn","ln"].map(k=>{
-    const ok=k==="rn"?(b.files.pdf||b.files.epub):b.files.mp3;
-    if(ok)return `<button type="button" data-id="${i}" data-fmt="${k}">${LBL[k]}</button>`;
-    return k==="ln"?`<span title="Not recorded yet">Audio coming soon</span>`:""}).join("");
   return `<article class="card" data-id="${i}">
     <div class="cover" style="background:${b.c}" aria-hidden="true">${b.cover
       ? `<img src="${esc(b.cover).replace("assets/","assets/thumbs/")}${CV}" alt="" width="400" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`
@@ -198,7 +194,7 @@ function card(b){
     <div class="body"><h2><button type="button" class="title-btn" data-id="${i}">${esc(b.t)}</button></h2><p class="by">${esc(b.a)}, ${b.y}</p>
     <p class="hook">${esc(b.h)}</p>
     <div class="tags">${b.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-    <div class="dl">${links}</div></div></article>`;
+    </div></article>`;
 }
 const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isAndroid=/Android/.test(ua);
 const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"Opens in Google Play Books or whichever reading app you use.":"Opens in Apple Books, or any ebook app such as Calibre.";
