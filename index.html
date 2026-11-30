@@ -407,7 +407,7 @@ function openBook(i,fmt,noPush){
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
   const PB=(k,l)=>b.buy&&b.buy[k]?`<a href="${esc(b.buy[k])}" target="_blank" rel="noopener">${l}</a>`:`<span class="soon">${l}: coming soon</span>`;
   const read=(b.files.pdf||b.files.epub)?`<section class="opt" id="o-read"><h3>Read</h3><p>On your phone, tablet, computer or Kindle.</p>
-    <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Use an e-reader</a>`:""}${B("epub","Buy the ebook")}</div>
+    <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Send to e-Reader</a>`:""}${B("epub","Buy the ebook")}</div>
     <div class="picker" hidden><p class="ph">What do you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></section>`:"";
   const listen=b.files.mp3?`<section class="opt" id="o-listen"><h3>Listen</h3>${b.audioNote?`<p>${esc(b.audioNote)}</p>`:""}
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
