@@ -23,6 +23,7 @@ COVERS = [
     dict(art='peter.png', out='peter-pan-cover.jpg', top=['PETER PAN'], small=None, author='J. M. BARRIE'),
     dict(art='great.png', out='great-expectations-cover.jpg', top=['GREAT','EXPECTATIONS'], small=None, author='CHARLES DICKENS'),
     dict(art='dorian.png', out='dorian-gray-cover.jpg', top=['THE PICTURE OF','DORIAN GRAY'], small=None, author='OSCAR WILDE'),
+    dict(art='oz', out='wizard-of-oz-cover.jpg', top=['THE WONDERFUL','WIZARD OF OZ'], small=None, author='L. FRANK BAUM'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -300,8 +301,66 @@ def dorian_art():
     d.ellipse([fx-9, fy-9, fx+9, fy+9], fill=(214, 170, 70, 255))
     return im.convert('RGB')
 
+def oz_art():
+    """Original Emerald City cover: twilight sky, glowing green towers, winding yellow brick road, poppies."""
+    import random, math
+    random.seed(21)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    hz = int(H * 0.60)
+    for y in range(H):
+        if y < hz:
+            t = y / hz
+            c = (int(10 + 20 * t), int(40 + 90 * t), int(70 + 60 * t))
+        else:
+            t = (y - hz) / (H - hz)
+            c = (int(30 - 14 * t), int(70 - 30 * t), int(34 - 14 * t))
+        for x in range(W): px[x, y] = c
+    d = ImageDraw.Draw(im, 'RGBA')
+    for _ in range(90):
+        x, y, r = random.randint(0, W), random.randint(0, hz - 120), random.choice([1, 1, 2])
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 255, 255, random.randint(80, 220)))
+    cx = W // 2
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([cx-380, hz-420, cx+380, hz+80], fill=(90, 255, 170, 120))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(70)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # emerald city towers
+    base = hz + 6
+    for x0, w, h, spire in ((cx-250, 70, 190, 70), (cx-170, 60, 270, 90), (cx-100, 80, 340, 120), (cx-10, 20, 480, 0), (cx+20, 80, 330, 110), (cx+110, 60, 260, 90), (cx+180, 70, 190, 70)):
+        col = (44, 190, 120, 255)
+        d.rectangle([x0, base - h, x0 + w, base], fill=col)
+        d.polygon([(x0 - 4, base - h), (x0 + w // 2, base - h - spire), (x0 + w + 4, base - h)], fill=(70, 225, 150, 255))
+        for k in range(4):
+            wy = base - h + 30 + k * max(30, h // 5)
+            if wy < base - 20: d.rectangle([x0 + w // 2 - 5, wy, x0 + w // 2 + 5, wy + 16], fill=(255, 245, 190, 230))
+    d.polygon([(cx-5, base-480), (cx+25, base-420), (cx-5, base-380)], fill=(250, 220, 90, 255))
+    # fields
+    d.rectangle([0, hz, W, H], fill=(26, 62, 34, 255))
+    # winding yellow brick road in perspective
+    pts_l, pts_r = [], []
+    for i in range(0, 101):
+        t = i / 100
+        y = hz + 6 + (H - hz) * t ** 1.5
+        wdt = 14 + 330 * t ** 1.6
+        x = cx + math.sin(t * 5.2) * 160 * (1 - t) ** 0.9 + (t * 0) 
+        pts_l.append((x - wdt / 2, y)); pts_r.append((x + wdt / 2, y))
+    d.polygon(pts_l + pts_r[::-1], fill=(232, 190, 60, 255))
+    for i in range(6, 100, 3):
+        a, b = pts_l[i], pts_r[i]
+        d.line([a, b], fill=(160, 112, 30, 150), width=2)
+    # poppies
+    for _ in range(420):
+        y = random.randint(hz + 30, H - 140)
+        x = random.randint(0, W)
+        t = (y - hz) / (H - hz)
+        i = min(100, max(0, int(100 * (t ** (1 / 1.5)))))
+        if pts_l[i][0] - 20 < x < pts_r[i][0] + 20: continue
+        r = 2 + int(7 * t)
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(220, 40, 50, 230))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

@@ -55,4 +55,8 @@ CONTEXT = {
                              ('United States', 'The Sherman Antitrust Act became law in July, and the Wounded Knee massacre came in December.')]),
   ('Set in London around 1890 (no year named)', [('', 'The story plays out in Wilde’s own day, so the news above applies to it too.')]),
  ],
+ 'The Wonderful Wizard of Oz': [
+  ('Published 1900', [('United States', 'William McKinley won re-election over William Jennings Bryan in November, and a hurricane destroyed much of Galveston, Texas, in September.')]),
+  ('Set in Kansas, year never named', [('United States', 'Baum drew on the drought-struck, debt-ridden Great Plains of the 1890s, when farmers were organizing in the Populist movement.')]),
+ ],
 }

@@ -49,6 +49,9 @@ BOOKS = [
       start=lambda ps: ps.index('Chapter I')),
  dict(src='dorian.txt', cover=ASSETS / 'dorian-gray-cover.jpg', title='The Picture of Dorian Gray', author='Oscar Wilde',
       start=lambda ps: ps.index('THE PREFACE')),
+ dict(src='oz.txt', cover=ASSETS / 'wizard-of-oz-cover.jpg', title='The Wonderful Wizard of Oz', author='L. Frank Baum',
+      start=lambda ps: ps.index('Introduction'),
+      heads={'Introduction', 'THE WONDERFUL WIZARD OF OZ', '1. The Cyclone', '2. The Council with the Munchkins', '3. How Dorothy Saved the Scarecrow', '4. The Road Through the Forest', '5. The Rescue of the Tin Woodman', '6. The Cowardly Lion', '7. The Journey to the Great Oz', '8. The Deadly Poppy Field', '9. The Queen of the Field Mice', '10. The Guardian of the Gates', '11. The Emerald City of Oz', '12. The Search for the Wicked Witch', '13. The Rescue', '14. The Winged Monkeys', '15. The Discovery of Oz the Terrible', '16. The Magic Art of the Great Humbug', '17. How the Balloon Was Launched', '18. Away to the South', '19. Attacked by the Fighting Trees', '20. The Dainty China Country', '21. The Lion Becomes the King of Beasts', '22. The Country of the Quadlings', "23. Glinda The Good Witch Grants Dorothy's Wish", '24. Home Again'}),
 ]
 
 def load(b):
