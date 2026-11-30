@@ -207,9 +207,9 @@ const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"O
 const dlg=$("#dlg");
 function url(b,k){return encodeURI("library/"+b.t+"."+k)}
 const AMB=[["none","None"],["rain_gentle","Gentle rain"],["rain_heavy","Heavy rain"],["rain_tin_roof","Tin roof"],["thunderstorm","Thunderstorm"],["ocean_waves","Ocean waves"],["wind","Wind"],["fireplace","Fireplace"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"]];
-const amb={cur:"none",vol:50,want:false,canVol:false};
-try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol}catch(e){}
-function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol}))}catch(e){}}
+const amb={cur:"none",vol:50,lvl:1,want:false,canVol:false};
+try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl}catch(e){}
+function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol,lvl:amb.lvl}))}catch(e){}}
 const ambLevel=()=>Math.pow(amb.vol/100,2);
 /* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
 const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
@@ -228,7 +228,8 @@ function ambStop(fade){
 function ambStart(){
   clearInterval(ambFade);
   if(amb.cur==="none"||!amb.want){ambEl.pause();return}
-  if(ambEl.dataset.k!==amb.cur){ambEl.src="audio/ambience/"+amb.cur+".mp3";ambEl.dataset.k=amb.cur}
+  const k=amb.cur+(amb.canVol?"":["_q","_m",""][amb.lvl]);
+  if(ambEl.dataset.k!==k){ambEl.src="audio/ambience/"+k+".mp3";ambEl.dataset.k=k}
   if(amb.canVol)ambEl.volume=0;
   const p=ambEl.play();if(p&&p.catch)p.catch(()=>{});
   ambRamp(ambLevel(),2000);
@@ -281,6 +282,7 @@ function openBook(i,fmt){
   const mp3=b.files.mp3?`<div class="opt${hl("mp3")}"><h3>Listen</h3><p>Audio, ${esc(b.files.mp3)}. ${esc(b.audioNote||"")}</p>
     <div class="amb"><div class="ambh">Background sound <span>(optional, starts and stops with the narration)</span></div>
     <div class="ambchips" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="ac" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
+    <div class="ambchips amblvl" role="group" aria-label="Background volume"${amb.cur==="none"||amb.canVol?" hidden":""}>${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="ac" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div>
     <label class="ambvol"${amb.cur==="none"||!amb.canVol?" hidden":""}>Background volume <input type="range" min="0" max="100" value="${amb.vol}" aria-label="Background volume"></label></div>
     <div class="amb"><div class="ambh">Sleep timer <span id="slst">(fades out and stops)</span></div>
     <div class="ambchips" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="ac" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></div>
@@ -301,8 +303,13 @@ function openBook(i,fmt){
     dlg.querySelectorAll(".ac[data-amb]").forEach(c=>c.addEventListener("click",()=>{
       amb.cur=c.dataset.amb;ambSave();
       dlg.querySelectorAll(".ac[data-amb]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-      dlg.querySelector(".ambvol").hidden=amb.cur==="none"||!amb.canVol;
+      dlg.querySelector(".ambvol").hidden=amb.cur==="none"||!amb.canVol;dlg.querySelector(".amblvl").hidden=amb.cur==="none"||amb.canVol;
       if(amb.cur==="none"){ambStop(true)}else if(!au.paused){amb.want=true;ambStart()}
+    }));
+    dlg.querySelectorAll(".ac[data-lv]").forEach(c=>c.addEventListener("click",()=>{
+      amb.lvl=+c.dataset.lv;ambSave();
+      dlg.querySelectorAll(".ac[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===c));
+      if(!au.paused){const t=ambEl.currentTime;amb.want=true;ambStart();try{ambEl.addEventListener("loadedmetadata",()=>{try{ambEl.currentTime=t}catch(e){}},{once:true})}catch(e){}}
     }));
     dlg.querySelectorAll(".ac[data-sl]").forEach(c=>c.addEventListener("click",()=>{
       slp.mins=+c.dataset.sl;
