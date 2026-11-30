@@ -186,13 +186,13 @@ const BOOKS=[{"t": "Pride and Prejudice", "cover": "assets/pride-and-prejudice-c
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CV="?v=20261130b";const cov=b=>esc(b.cover)+CV;
-const LBL={rn:"Read now",rl:"Read later",ln:"Listen now",ll:"Listen later"};
+const LBL={rn:"Read",ln:"Listen"};
 let fmt="all";
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function card(b){
   const i=BOOKS.indexOf(b);
-  const links=["rn","rl","ln","ll"].map(k=>{
-    const ok=(k==="rn"||k==="rl")?(b.files.pdf||b.files.epub):b.files.mp3;
+  const links=["rn","ln"].map(k=>{
+    const ok=k==="rn"?(b.files.pdf||b.files.epub):b.files.mp3;
     if(ok)return `<button type="button" data-id="${i}" data-fmt="${k}">${LBL[k]}</button>`;
     return k==="ln"?`<span title="Not recorded yet">Audio coming soon</span>`:""}).join("");
   return `<article class="card" data-id="${i}">
@@ -278,15 +278,15 @@ function slpArm(au){
 function openBook(i,fmt){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:`<span class="soon" title="Ordering opens soon">${d} (coming soon)</span>`;
-  const rdb=b.files.pdf?`<div class="opt${hl("rn")}"><h3>Read in your browser</h3><p>Opens right away. Nothing to install.</p>
+  const rdb=b.files.pdf?`<div class="opt${hl("rn")}"><h3>Read it now</h3><p>Opens in your browser right away. Nothing to install.</p>
     <div class="obtns"><a href="${url(b,"pdf")}" target="_blank" rel="noopener">Open and read</a></div></div>`:"";
   const rde=b.files.epub?`<div class="opt"><h3>Read in an ebook app</h3><p>Kindle-style reading with adjustable text (${esc(b.files.epub)}). ${EPUB_HINT}</p>
     <div class="obtns"><a class="alt" href="${url(b,"epub")}" download="${esc(b.t)}.epub">Get ebook (EPUB)</a></div></div>`:"";
-  const dlE=b.files.epub?`<div class="opt${hl("rl")}"><h3>Ebook (EPUB)</h3><p>Best for Kindle, Apple Books and other reading apps (${esc(b.files.epub)}). ${EPUB_HINT}</p>
+  const dlE=b.files.epub?`<div class="opt${hl("rn")}"><h3>Ebook</h3><p>Best for Kindle, Apple Books and other reading apps (${esc(b.files.epub)}). ${EPUB_HINT}</p>
     <div class="obtns"><a href="${url(b,"epub")}" download="${esc(b.t)}.epub">Download ebook</a>${B("epub","Buy the ebook")}</div></div>`:"";
-  const dlP=b.files.pdf?`<div class="opt${hl("rl")}"><h3>PDF</h3><p>Best for printing or keeping a copy (${esc(b.files.pdf)}).</p>
+  const dlP=b.files.pdf?`<div class="opt${hl("rn")}"><h3>PDF</h3><p>Best for printing or keeping a copy (${esc(b.files.pdf)}).</p>
     <div class="obtns"><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download PDF</a>${B("print","Buy the printed book")}</div></div>`:"";
-  const dlA=b.files.mp3?`<div class="opt${hl("ll")}"><h3>Audiobook (MP3)</h3><p>Narration only, ${esc(b.files.mp3)}. Save it to listen offline in any audio app.</p>
+  const dlA=b.files.mp3?`<div class="opt${hl("ln")}"><h3>Save the audio for later</h3><p>MP3, narration only (${esc(b.files.mp3)}). Listen offline in any audio app.</p>
     <div class="obtns"><a href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Download audio</a>${B("audio","Buy audiobook")}</div></div>`:"";
   const mp3=b.files.mp3?`<div class="opt${hl("ln")}"><h3>Listen here</h3><p>${esc(b.audioNote||"")}</p>
     <div class="amb"><div class="ambh">Background sound <span>(optional, starts and stops with the narration)</span></div>
@@ -299,7 +299,7 @@ function openBook(i,fmt){
     :`<div class="opt off"><h3>Listen</h3><p>Not recorded yet. Check back soon.</p></div>`;
   $("#dbody").innerHTML=`<div class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div><h2 id="dtitle">${esc(b.t)}</h2><p class="by">${esc(b.a)}, ${b.y}</p><p class="hook">${esc(b.h)}</p></div></div>
-    <div class="opts">${fmt==="rn"?rdb+rde:fmt==="rl"?dlE+dlP:fmt==="ln"?mp3:fmt==="ll"?dlA:rdb+rde+mp3+dlE+dlP+dlA}</div>`;
+    <div class="opts">${fmt==="rn"?rdb+dlE+dlP:fmt==="ln"?mp3+dlA:rdb+mp3+dlE+dlP+dlA}</div>`;
   dlg.showModal();
   const au=dlg.querySelector("audio");
   slpClear();slp.mins=0;
