@@ -14,7 +14,10 @@ ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 os.makedirs(OUT, exist_ok=True)
 HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
 
+EXTRA_HEADS = set()
+
 def is_head(p):
+    if p in EXTRA_HEADS: return True
     if len(p) > 70 or p[0] in '"\u201c\u2018\'[(': return False
     if HEAD.match(p): return True
     letters = [c for c in p if c.isalpha()]
@@ -30,6 +33,13 @@ BOOKS = [
  dict(src='moby.txt', cover=ASSETS / 'moby-dick-cover.jpg', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
  dict(src='jekyll.txt', cover=ASSETS / 'jekyll-and-hyde-cover.jpg', title='The Strange Case of Dr Jekyll and Mr Hyde', author='Robert Louis Stevenson',
       start=lambda ps: ps.index('STORY OF THE DOOR')),
+ dict(src='walden.txt', cover=ASSETS / 'walden-cover.jpg', title='Walden', author='Henry David Thoreau',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Economy'][-1],
+      end=lambda ps: [i for i, p in enumerate(ps) if p == 'ON THE DUTY OF CIVIL DISOBEDIENCE'][-1],
+      heads={'Economy', 'Where I Lived, and What I Lived For', 'Reading', 'Sounds', 'Solitude', 'Visitors',
+             'The Bean-Field', 'The Village', 'The Ponds', 'Baker Farm', 'Higher Laws', 'Brute Neighbors',
+             'House-Warming', 'Former Inhabitants and Winter Visitors', 'Winter Animals', 'The Pond in Winter',
+             'Spring', 'Conclusion'}),
 ]
 
 def load(b):
@@ -37,7 +47,8 @@ def load(b):
     s = t.find('*** START'); s = t.find('\n', s) if s != -1 else 0
     e = t.find('*** END'); body = t[s:e if e != -1 else None]
     ps = [re.sub(r'\s+', ' ', p).strip() for p in body.split('\n\n') if p.strip()]
-    ps = ps[b['start'](ps):]
+    stop = b['end'](ps) if 'end' in b else len(ps)
+    ps = ps[b['start'](ps):stop]
     out = []
     for p in ps:
         if p.startswith(('End of the Project', 'End of Project')): break
@@ -124,6 +135,7 @@ def make_epub(b, ps, path):
     epub.write_epub(path, bk)
 
 for b in BOOKS:
+    EXTRA_HEADS.clear(); EXTRA_HEADS.update(b.get('heads', ()))
     ps = load(b)
     make_pdf(b, ps, os.path.join(OUT, b['title'] + '.pdf'))
     make_epub(b, ps, os.path.join(OUT, b['title'] + '.epub'))
