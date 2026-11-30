@@ -39,6 +39,37 @@ def fix_garden(ps):
             out.append(ps[i]); i += 1
     return out
 
+def _merge_next(ps, pat, label):
+    """Join a bare chapter-number paragraph with the title paragraph after it into one heading."""
+    out, i = [], 0
+    while i < len(ps):
+        m = re.fullmatch(pat, ps[i])
+        if m and i + 1 < len(ps):
+            h = label(ps[i], ps[i+1]); EXTRA_HEADS.add(h); out.append(h); i += 2
+        else:
+            out.append(ps[i]); i += 1
+    return out
+
+def fix_tarzan(ps):
+    cut = [i for i, p in enumerate(ps) if p.startswith('FOR THE FURTHER ADVENTURES')]
+    return _merge_next(ps[:cut[0]] if cut else ps, r'Chapter [IVXL]+', lambda a, b: f"{a.split()[1]}. {b}")
+def fix_treasure(ps): return _merge_next(ps, r'\d+', lambda a, b: f"{a}. {b}")
+def fix_sherlock(ps): return ['* * *' if re.fullmatch(r'[IVX]+\.', p) else p for p in ps]
+def fix_gatsby(ps):
+    out = []
+    for p in ps:
+        if re.fullmatch(r'[IVX]+', p): p = f'Chapter {p}'; EXTRA_HEADS.add(p)
+        out.append(p)
+    return out
+def fix_pooh(ps):
+    out, i = [], 0
+    while i < len(ps):
+        out.append(ps[i])
+        if re.fullmatch(r'CHAPTER [IVXL]+', ps[i]) and i + 1 < len(ps) and ps[i+1].startswith('IN WHICH'):
+            out.append('_In' + ps[i+1][2:] + '_'); i += 1
+        i += 1
+    return out
+
 def merge_numerals(ps):
     """Join a lone roman-numeral paragraph with the chapter title that follows it ('I', 'Introduction' -> 'I. Introduction')."""
     out, i = [], 0
@@ -88,6 +119,18 @@ BOOKS = [
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1], fix=fix_garden),
  dict(src='grimm.txt', cover=ASSETS / 'grimms-fairy-tales-cover.jpg', title='Grimms’ Fairy Tales', author='The Brothers Grimm',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'THE GOLDEN BIRD'][-1]),
+ dict(src='sherlock.txt', cover=ASSETS / 'sherlock-holmes-cover.jpg', title='The Adventures of Sherlock Holmes', author='Sir Arthur Conan Doyle',
+      start=lambda ps: ps.index('ADVENTURE I. A SCANDAL IN BOHEMIA'), fix=fix_sherlock),
+ dict(src='carol.txt', cover=ASSETS / 'christmas-carol-cover.jpg', title='A Christmas Carol', subtitle='In Prose, Being a Ghost Story of Christmas', author='Charles Dickens',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.upper().startswith('STAVE I:')][-1]),
+ dict(src='treasure.txt', cover=ASSETS / 'treasure-island-cover.jpg', title='Treasure Island', author='Robert Louis Stevenson',
+      start=lambda ps: ps.index('PART ONE--The Old Buccaneer'), fix=fix_treasure),
+ dict(src='gatsby.txt', cover=ASSETS / 'great-gatsby-cover.jpg', title='The Great Gatsby', author='F. Scott Fitzgerald',
+      start=lambda ps: ps.index('I'), fix=fix_gatsby),
+ dict(src='pooh.txt', cover=ASSETS / 'winnie-the-pooh-cover.jpg', title='Winnie-the-Pooh', author='A. A. Milne',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'INTRODUCTION'][-1], fix=fix_pooh),
+ dict(src='tarzan.txt', cover=ASSETS / 'tarzan-of-the-apes-cover.jpg', title='Tarzan of the Apes', author='Edgar Rice Burroughs',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Chapter I'][-1], fix=fix_tarzan),
 ]
 
 def load(b):

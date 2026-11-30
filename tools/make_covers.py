@@ -30,6 +30,12 @@ COVERS = [
     dict(art='wind.png', bottom=True, out='wind-in-the-willows-cover.jpg', top=['THE WIND IN','THE WILLOWS'], small=None, author='KENNETH GRAHAME'),
     dict(art='garden.png', bottom=True, out='secret-garden-cover.jpg', top=['THE SECRET','GARDEN'], small=None, author='FRANCES HODGSON BURNETT'),
     dict(art='grimm.png', bottom=True, out='grimms-fairy-tales-cover.jpg', top=['GRIMMS’','FAIRY TALES'], small=None, author='THE BROTHERS GRIMM'),
+    dict(art='sherlock', out='sherlock-holmes-cover.jpg', top=['THE ADVENTURES OF','SHERLOCK HOLMES'], small=None, author='SIR ARTHUR CONAN DOYLE'),
+    dict(art='carol', out='christmas-carol-cover.jpg', top=['A CHRISTMAS','CAROL'], small=None, author='CHARLES DICKENS'),
+    dict(art='treasure', out='treasure-island-cover.jpg', top=['TREASURE','ISLAND'], small=None, author='ROBERT LOUIS STEVENSON'),
+    dict(art='gatsby', out='great-gatsby-cover.jpg', top=['THE GREAT','GATSBY'], small=None, author='F. SCOTT FITZGERALD'),
+    dict(art='pooh', out='winnie-the-pooh-cover.jpg', top=['WINNIE-THE-POOH'], small=None, author='A. A. MILNE'),
+    dict(art='tarzan', out='tarzan-of-the-apes-cover.jpg', top=['TARZAN OF','THE APES'], small=None, author='EDGAR RICE BURROUGHS'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -651,8 +657,262 @@ def grimm_art():
         for ox, oy, rr in ((-.45, -.25, .13), (.15, -.5, .12), (.5, -.2, .1)): d.ellipse([x+ox*r-rr*r, y+oy*r-rr*r, x+ox*r+rr*r, y+oy*r+rr*r], fill=(246, 240, 228, 255))
     return im.convert('RGB')
 
+def _flakes(d, n, seed, ymax=H, alpha=(120, 230)):
+    import random
+    r = random.Random(seed)
+    for _ in range(n):
+        x, y, rad = r.randint(0, W), r.randint(0, ymax), r.choice((1, 2, 2, 3, 4))
+        d.ellipse([x-rad, y-rad, x+rad, y+rad], fill=(240, 244, 255, r.randint(*alpha)))
+
+def sherlock_art():
+    """Original: foggy gaslit London night, a gas lamp, and a magnifying glass over a footprint."""
+    import random, math
+    random.seed(2)
+    im = _grad((14, 20, 36), (70, 78, 92), int(H * 0.8))
+    im = _blur_layer(im, lambda d: d.ellipse([560, 260, 900, 600], fill=(230, 226, 200, 150)), 60)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([620, 320, 840, 540], fill=(238, 232, 206, 255))
+    ink = (10, 12, 18, 255)
+    x = 0
+    while x < W:
+        w, h = random.randint(70, 150), random.randint(220, 420)
+        d.rectangle([x, 1000-h, x+w, 1100], fill=ink)
+        for cx in range(x+10, x+w-20, 30):
+            if random.random() < .25: d.rectangle([cx, 1000-h+random.randint(20, h-80), cx+12, 1000-h+random.randint(20, h-80)+22], fill=(250, 200, 110, 230))
+        if random.random() < .6: d.rectangle([x+w*.3, 1000-h-60, x+w*.3+16, 1000-h], fill=ink)
+        x += w - 8
+    d.rectangle([0, 1090, W, H], fill=(18, 20, 26, 255))
+    for k in range(12):
+        y = 1100 + k * 34
+        for _ in range(6): xx = random.randint(-100, W); d.line([(xx, y), (xx + random.randint(120, 300), y)], fill=(70, 74, 86, 120), width=3)
+    lx = 150
+    d.rectangle([lx-8, 640, lx+8, 1110], fill=ink); d.polygon([(lx-30, 640), (lx+30, 640), (lx+22, 540), (lx-22, 540)], fill=(255, 214, 130, 255), outline=ink)
+    d.polygon([(lx-34, 540), (lx+34, 540), (lx, 500)], fill=ink)
+    im = _blur_layer(im, lambda g: g.ellipse([lx-170, 440, lx+170, 800], fill=(255, 200, 110, 120)), 50)
+    d = ImageDraw.Draw(im, 'RGBA')
+    # footprint seen through a magnifying glass
+    cx, cy, r = 600, 1210, 190
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=(120, 110, 90, 255))
+    d.ellipse([cx-r+14, cy-r+14, cx+r-14, cy+r-14], fill=(214, 200, 168, 255))
+    d.ellipse([cx-40, cy-10, cx+60, cy+120], fill=(110, 90, 66, 255)); d.ellipse([cx-52, cy-90, cx+8, cy-40], fill=(110, 90, 66, 255))
+    for ox, oy, rr in ((-10, -118, 14), (18, -112, 12), (42, -100, 11), (60, -80, 10), (72, -52, 9)): d.ellipse([cx+ox-rr, cy+oy-rr, cx+ox+rr, cy+oy+rr], fill=(110, 90, 66, 255))
+    d.line([(cx-60, cy-120), (cx-90, cy-150)], fill=(255, 255, 255, 120), width=10)
+    a = math.radians(40)
+    d.line([(cx + r*math.cos(a), cy + r*math.sin(a)), (cx + (r+260)*math.cos(a), cy + (r+260)*math.sin(a))], fill=(60, 36, 22, 255), width=34)
+    d.ellipse([cx-r-14, cy-r-14, cx+r+14, cy+r+14], outline=(150, 118, 60, 255), width=22)
+    return im.convert('RGB')
+
+def carol_art():
+    """Original: snowy Victorian street at night with glowing windows and a gas lamp."""
+    import random, math
+    random.seed(12)
+    im = _grad((8, 24, 40), (40, 70, 96), int(H * 0.7))
+    d = ImageDraw.Draw(im, 'RGBA')
+    _flakes(d, 220, 5, 1100)
+    ink = (10, 14, 22, 255)
+    hz = 1160
+    xs = [0, 210, 420, 640, 860, W + 40]
+    for i in range(len(xs) - 1):
+        x0, x1 = xs[i], xs[i+1]; h = random.randint(520, 760)
+        d.rectangle([x0, hz-h, x1, hz], fill=(24, 20, 28, 255))
+        d.polygon([(x0-10, hz-h), ((x0+x1)//2, hz-h-110), (x1+10, hz-h)], fill=(22, 26, 40, 255))
+        d.polygon([(x0-10, hz-h), ((x0+x1)//2, hz-h-110), (x1+10, hz-h)], outline=(235, 240, 250, 255), width=10)
+        d.rectangle([x0+30, hz-h-70, x0+54, hz-h-10], fill=(30, 30, 40, 255))
+        for wy in range(hz-h+50, hz-120, 130):
+            for wx in range(x0+28, x1-60, 80):
+                lit = random.random() < .65
+                d.rectangle([wx, wy, wx+44, wy+70], fill=(255, 196, 100, 255) if lit else (30, 40, 56, 255))
+                if lit: d.line([(wx+22, wy), (wx+22, wy+70)], fill=(120, 70, 30, 255), width=3)
+        d.rectangle([x0+(x1-x0)//2-26, hz-140, x0+(x1-x0)//2+26, hz], fill=(90, 30, 28, 255))
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    for i in range(len(xs) - 1):
+        for wy in range(300, 1000, 130): gd.rectangle([xs[i]+10, wy-20, xs[i+1]-10, wy+90], fill=(255, 170, 80, 18))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(40)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.rectangle([0, hz, W, H], fill=(214, 224, 238, 255))
+    for k in range(40):
+        y = hz + k * 10; d.line([(0, y), (W, y)], fill=(180, 194, 214, 60), width=2)
+    d.polygon([(380, H), (640, H), (560, hz), (480, hz)], fill=(168, 180, 200, 255))
+    lx = 790
+    im = _blur_layer(im, lambda g: g.ellipse([lx-230, 640, lx+230, 1100], fill=(255, 205, 120, 130)), 50)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.rectangle([lx-8, 820, lx+8, hz+60], fill=ink); d.polygon([(lx-30, 820), (lx+30, 820), (lx+22, 720), (lx-22, 720)], fill=(255, 220, 140, 255), outline=ink)
+    d.polygon([(lx-34, 720), (lx+34, 720), (lx, 680)], fill=ink)
+    _flakes(d, 120, 9, H, (160, 255))
+    return im.convert('RGB')
+
+def treasure_art():
+    """Original: aged parchment map of an island with a dotted trail to a red X, compass rose, ship."""
+    import random, math
+    random.seed(4)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    for y in range(H):
+        for x in range(W):
+            e = min(x, W - x, y, H - y) / 260
+            e = min(1, e) ** .6
+            base = (228, 200, 150)
+            px[x, y] = tuple(int(c * (0.45 + 0.55 * e)) for c in base)
+    d = ImageDraw.Draw(im, 'RGBA')
+    for _ in range(90):
+        x, y = random.randint(0, W), random.randint(0, H); r = random.randint(20, 90)
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(150, 108, 60, random.randint(10, 26)))
+    cx, cy = 500, 800
+    pts = []
+    for k in range(48):
+        a = k * math.tau / 48; rr = 300 + 60 * math.sin(3*a) + 40 * math.sin(5*a + 1)
+        pts.append((cx + rr * 1.05 * math.cos(a), cy + rr * .85 * math.sin(a)))
+    d.polygon(pts, fill=(206, 182, 120, 255), outline=(74, 48, 24, 255))
+    for off, al in ((22, 120), (44, 70)):
+        d.polygon([(cx + (x-cx)*(1+off/340), cy + (y-cy)*(1+off/340)) for x, y in pts], outline=(74, 48, 24, al), width=3)
+    for k in range(14):
+        x, y = cx - 150 + k * 22, cy - 60 - 70 * math.sin(k / 3.2)
+        d.polygon([(x-22, y+30), (x, y-34), (x+22, y+30)], fill=(150, 126, 82, 255), outline=(74, 48, 24, 255))
+    for x, y in ((380, 920), (610, 880), (300, 760), (680, 700)):
+        d.line([(x, y), (x+8, y-60)], fill=(70, 46, 24, 255), width=8)
+        for a in range(-2, 3): d.line([(x+8, y-60), (x+8 + 46*math.cos(a*0.55 - 1.2), y-60 + 40*math.sin(a*0.55 - 1.2) + 18)], fill=(40, 90, 50, 255), width=7)
+    trail = [(330, 960), (400, 900), (470, 920), (540, 860), (520, 790), (590, 740), (650, 780)]
+    for (x0, y0), (x1, y1) in zip(trail, trail[1:]):
+        n = int(math.hypot(x1-x0, y1-y0) / 18)
+        for i in range(n): d.ellipse([x0+(x1-x0)*i/n-4, y0+(y1-y0)*i/n-4, x0+(x1-x0)*i/n+4, y0+(y1-y0)*i/n+4], fill=(120, 30, 24, 255))
+    x, y = 650, 780
+    d.line([(x-30, y-30), (x+30, y+30)], fill=(170, 24, 24, 255), width=16); d.line([(x-30, y+30), (x+30, y-30)], fill=(170, 24, 24, 255), width=16)
+    for _ in range(10):
+        wx, wy = random.randint(90, 330), random.randint(1000, 1360)
+        d.arc([wx, wy, wx+70, wy+30], 200, 340, fill=(74, 48, 24, 200), width=4)
+    for _ in range(10):
+        wx, wy = random.randint(700, 900), random.randint(500, 700)
+        d.arc([wx, wy, wx+70, wy+30], 200, 340, fill=(74, 48, 24, 200), width=4)
+    # compass rose
+    rx, ry = 820, 1230
+    for a in range(0, 360, 90):
+        t = math.radians(a)
+        d.polygon([(rx + 110*math.cos(t), ry + 110*math.sin(t)), (rx + 22*math.cos(t+1.57), ry + 22*math.sin(t+1.57)), (rx + 22*math.cos(t-1.57), ry + 22*math.sin(t-1.57))], fill=(74, 48, 24, 230))
+    d.ellipse([rx-124, ry-124, rx+124, ry+124], outline=(74, 48, 24, 255), width=5)
+    # ship
+    sx, sy = 190, 1180
+    d.polygon([(sx-70, sy), (sx+80, sy), (sx+50, sy+40), (sx-50, sy+40)], fill=(74, 48, 24, 255))
+    d.line([(sx, sy), (sx, sy-150)], fill=(74, 48, 24, 255), width=7)
+    d.polygon([(sx+4, sy-146), (sx+4, sy-30), (sx+70, sy-40)], fill=(236, 224, 190, 255), outline=(74, 48, 24, 255))
+    d.polygon([(sx-4, sy-130), (sx-4, sy-40), (sx-56, sy-50)], fill=(236, 224, 190, 255), outline=(74, 48, 24, 255))
+    return im
+
+def gatsby_art():
+    """Original: art-deco sunburst and skyline over dark water, with a single green light at the end of a dock."""
+    import random, math
+    random.seed(6)
+    im = _grad((6, 12, 30), (18, 30, 56), int(H * 0.7))
+    d = ImageDraw.Draw(im, 'RGBA')
+    cx, cy = 640, 1010
+    for k in range(-14, 15):
+        a0 = math.radians(270 + k * 6.2 - 2.6); a1 = math.radians(270 + k * 6.2 + 2.6)
+        d.polygon([(cx, cy), (cx + 1700*math.cos(a0), cy + 1700*math.sin(a0)), (cx + 1700*math.cos(a1), cy + 1700*math.sin(a1))], fill=(214, 170, 80, 38 if k % 2 else 70))
+    gold = (222, 180, 90, 255)
+    for r in (150, 230, 310, 390):
+        d.arc([cx-r, cy-r, cx+r, cy+r], 180, 360, fill=gold, width=8)
+    ink = (4, 8, 18, 255)
+    x = 0
+    while x < W:
+        w, h = random.randint(50, 120), random.randint(180, 520)
+        d.rectangle([x, 1030-h, x+w, 1100], fill=ink)
+        d.polygon([(x, 1030-h), (x+w//2, 1030-h-random.choice((0, 30, 60))), (x+w, 1030-h)], fill=ink)
+        for wy in range(1030-h+24, 1060, 36):
+            for wx in range(x+10, x+w-14, 22):
+                if random.random() < .35: d.rectangle([wx, wy, wx+8, wy+14], fill=(250, 214, 130, 230))
+        x += w + random.randint(-4, 14)
+    d.rectangle([0, 1100, W, H], fill=(8, 18, 36, 255))
+    for k in range(34):
+        y = 1110 + k * 14
+        for _ in range(5):
+            xx = random.randint(0, W); d.line([(xx, y), (xx + random.randint(40, 200), y)], fill=(200, 170, 100, random.randint(20, 70) if abs(xx - cx) < 340 else 14), width=3)
+    d.polygon([(0, 1290), (560, 1250), (560, 1272), (0, 1330)], fill=(20, 16, 14, 255))
+    gx, gy = 556, 1226
+    im = _blur_layer(im, lambda g: g.ellipse([gx-130, gy-130, gx+130, gy+130], fill=(60, 255, 150, 150)), 36)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.line([(gx, gy+22), (gx, gy-26)], fill=(20, 16, 14, 255), width=8); d.ellipse([gx-14, gy-44, gx+14, gy-16], fill=(150, 255, 200, 255))
+    for k in range(5):
+        for ox in (-1, 1):
+            d.line([(cx + ox*(40 + k*0), 1400 + k*0), (cx + ox*(40 + k*0), 1400)], fill=gold)
+    _flakes(d, 70, 8, 700, (80, 200))
+    return im.convert('RGB')
+
+def pooh_art():
+    """Original: golden-hour oak with a hollow, a swarm of bees, and a honey pot dripping in the grass."""
+    import random, math
+    random.seed(9)
+    im = _grad((250, 214, 150), (150, 170, 90), int(H * 0.75))
+    im = _blur_layer(im, lambda d: d.ellipse([560, 80, 1000, 520], fill=(255, 244, 200, 190)), 70)
+    d = ImageDraw.Draw(im, 'RGBA')
+    for col, base, amp in (((136, 168, 96, 255), 980, 70), ((98, 140, 70, 255), 1060, 50)):
+        pts = [(0, H)]
+        for x in range(0, W+20, 20): pts.append((x, base - amp * (0.5 + 0.5*math.sin(x/190 + base))))
+        pts += [(W, H)]; d.polygon(pts, fill=col)
+    bark = (82, 54, 34, 255)
+    tx = 330
+    d.polygon([(tx-110, 1250), (tx+120, 1250), (tx+60, 900), (tx+40, 560), (tx-30, 560), (tx-60, 900)], fill=bark)
+    for k in range(7):
+        d.line([(tx-40+k*18, 600), (tx-70+k*30, 1240)], fill=(60, 38, 24, 160), width=4)
+    d.ellipse([tx-34, 740, tx+54, 880], fill=(30, 18, 12, 255))
+    for bx, by, r in ((tx-30, 540, 190), (tx+120, 500, 170), (tx-170, 600, 150), (tx+40, 420, 160), (tx+230, 620, 130)):
+        d.ellipse([bx-r, by-r*.75, bx+r, by+r*.75], fill=(70, 120, 58, 255)); d.ellipse([bx-r*.8, by-r*.6, bx+r*.7, by+r*.5], fill=(92, 144, 70, 255))
+    def bee(x, y, a):
+        c, sn = math.cos(a), math.sin(a)
+        d.ellipse([x-17, y-11, x+17, y+11], fill=(250, 200, 40, 255), outline=(30, 20, 10, 255))
+        for k in (-6, 3): d.line([(x+k, y-10), (x+k, y+10)], fill=(30, 20, 10, 255), width=4)
+        d.ellipse([x-22, y-34, x-2, y-12], fill=(255, 255, 255, 190)); d.ellipse([x-4, y-34, x+16, y-12], fill=(255, 255, 255, 190))
+    for _ in range(26):
+        t = random.random() * 6.28; rr = random.uniform(30, 280)
+        bx, by = tx + 10 + rr * math.cos(t) * 1.1 + 150, 800 + rr * math.sin(t) * .8
+        for k in range(1, 4): d.ellipse([bx-k*34-3, by-3, bx-k*34+3, by+3], fill=(60, 40, 20, 40))
+        bee(bx, by, 0)
+    # honey pot
+    px0, py0 = 720, 1290
+    d.polygon([(px0-150, py0-70), (px0+150, py0-70), (px0+190, py0+120), (px0+120, py0+190), (px0-120, py0+190), (px0-190, py0+120)], fill=(150, 80, 40, 255))
+    d.ellipse([px0-168, py0-110, px0+168, py0-30], fill=(110, 56, 28, 255)); d.ellipse([px0-150, py0-100, px0+150, py0-44], fill=(236, 160, 30, 255))
+    d.polygon([(px0-60, py0-60), (px0-30, py0-60), (px0-34, py0+60), (px0-62, py0+84), (px0-84, py0+56)], fill=(240, 170, 40, 255))
+    d.polygon([(px0+60, py0-60), (px0+94, py0-60), (px0+86, py0+20), (px0+66, py0+34)], fill=(240, 170, 40, 255))
+    d.line([(px0-120, py0+40), (px0-90, py0+120)], fill=(255, 220, 160, 90), width=14)
+    for _ in range(70):
+        x, y = random.randint(0, W), random.randint(1240, H); d.line([(x, y), (x + random.randint(-14, 14), y - random.randint(30, 70))], fill=(60, 110, 50, 255), width=4)
+    return im.convert('RGB')
+
+def tarzan_art():
+    """Original: dense jungle canopy with sunbeams, hanging vines and big leaves. No figures."""
+    import random, math
+    random.seed(14)
+    im = _grad((8, 36, 24), (30, 84, 48), H)
+    d = ImageDraw.Draw(im, 'RGBA')
+    beams = Image.new('RGBA', im.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(beams)
+    for k in range(6):
+        x = 100 + k * 170; bd.polygon([(x, 0), (x + 80, 0), (x + 380, H), (x + 160, H)], fill=(255, 240, 160, 34))
+    im = Image.alpha_composite(im.convert('RGBA'), beams.filter(ImageFilter.GaussianBlur(24)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    for x, w, c in ((120, 90, (16, 30, 20)), (420, 70, (20, 40, 26)), (700, 110, (14, 28, 18)), (950, 80, (18, 34, 22))):
+        d.polygon([(x-w, H), (x+w, H), (x+w*.5, 0), (x-w*.5, 0)], fill=c + (255,))
+        for _ in range(30): yy = random.randint(0, H); d.line([(x-w*.4, yy), (x+w*.4, yy+30)], fill=(10, 20, 12, 120), width=3)
+    def vine(x0, y0, length, sway, col):
+        pts = [(x0 + sway * math.sin(t / 9) + t * 0.6, y0 + t * length / 60) for t in range(61)]
+        d.line(pts, fill=col, width=random.choice((6, 8, 10)))
+        for k in range(4, 60, 9): lx, ly = pts[k]; d.polygon([(lx, ly), (lx+36, ly+12), (lx+8, ly+36)], fill=(50, 130, 60, 230))
+    for _ in range(18): vine(random.randint(0, W), random.randint(-40, 40), random.randint(500, 1200), random.randint(20, 80), (34, 60, 30, 255))
+    def leaf(cx, cy, ln, ang, col):
+        pts = []
+        for t in range(0, 21):
+            f = t / 20; w = math.sin(f * math.pi) * ln * .24
+            pts.append((cx + math.cos(ang) * ln * f - math.sin(ang) * w, cy + math.sin(ang) * ln * f + math.cos(ang) * w))
+        for t in range(20, -1, -1):
+            f = t / 20; w = math.sin(f * math.pi) * ln * .24
+            pts.append((cx + math.cos(ang) * ln * f + math.sin(ang) * w, cy + math.sin(ang) * ln * f - math.cos(ang) * w))
+        d.polygon(pts, fill=col); d.line([(cx, cy), (cx + math.cos(ang) * ln, cy + math.sin(ang) * ln)], fill=(20, 60, 30, 255), width=4)
+    for base_x, base_y, rng_a in ((-30, H + 20, (-1.3, -0.2)), (W + 30, H + 20, (-2.9, -1.8))):
+        for _ in range(16): leaf(base_x, base_y, random.randint(500, 900), random.uniform(*rng_a), (random.randint(20, 50), random.randint(90, 150), random.randint(40, 70), 255))
+    for _ in range(26): leaf(random.choice((-20, W+20)), random.randint(-20, 500), random.randint(260, 520), random.uniform(.4, 1.2) if random.random() < .5 else random.uniform(1.9, 2.8), (random.randint(20, 50), random.randint(80, 140), random.randint(40, 70), 255))
+    mist = Image.new('RGBA', im.size, (0, 0, 0, 0)); md = ImageDraw.Draw(mist)
+    for _ in range(20): x, y = random.randint(-200, W), random.randint(H-500, H-100); md.ellipse([x, y, x+random.randint(300, 620), y+random.randint(40, 90)], fill=(200, 230, 200, random.randint(30, 70)))
+    im = Image.alpha_composite(im, mist.filter(ImageFilter.GaussianBlur(28)))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

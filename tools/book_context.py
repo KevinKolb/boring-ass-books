@@ -92,4 +92,36 @@ CONTEXT = {
                       ('United States', 'Congress declared war on Britain in June 1812, starting the War of 1812.')]),
   ('Set long ago in the forests of Germany, no year named', [('', 'These are folk tales passed down by word of mouth for centuries, so they come with no year. Think woodcutters, castles and very large forests.')]),
  ],
+ 'The Adventures of Sherlock Holmes': [
+  ('Published 1892', [('England', 'Gladstone returned as Prime Minister for the fourth time in August, and Tennyson died in October.'),
+                      ('United States', 'Ellis Island opened to immigrants on 1 January, the Homestead steel strike turned violent in July, and Grover Cleveland won back the presidency in November.')]),
+  ('Set in Victorian London, mostly the late 1880s and early 1890s', [('England', 'Queen Victoria celebrated her Golden Jubilee in 1887, and the Whitechapel murders of 1888 had the whole city on edge.'),
+                      ('United States', 'The Statue of Liberty was dedicated in 1886, and the Great Blizzard of 1888 buried the Northeast.')]),
+ ],
+ 'A Christmas Carol': [
+  ('Published 1843', [('England', 'Workhouses and child labour were part of daily life, and the first commercial Christmas card was sold in London that year.'),
+                      ('United States', 'Thousands of settlers set out on the Oregon Trail, and Congress funded Samuel Morse’s first telegraph line in March.')]),
+  ('Set on Christmas Eve in London, year never named', [('England', 'The story plays out in Dickens’s own day, the hungry 1840s, so the news above applies to it too.')]),
+ ],
+ 'Treasure Island': [
+  ('Published 1883', [('England', 'Krakatoa erupted in August and tinted sunsets red across the world for months, and Parliament passed the Corrupt Practices Act.'),
+                      ('United States', 'The Brooklyn Bridge opened in May, and the railroads introduced standard time zones in November.')]),
+  ('Set in the mid-1700s (the year is given only as 17—)', [('England', 'Britain was a great naval power, with the Seven Years’ War against France beginning in 1756.'),
+                      ('United States', 'The thirteen colonies were still under British rule, and Benjamin Franklin was experimenting with electricity.')]),
+ ],
+ 'The Great Gatsby': [
+  ('Published 1925', [('United States', 'Calvin Coolidge was inaugurated in March, Prohibition was still the law, and the Scopes trial over teaching evolution made headlines in July.')]),
+  ('Set in New York in the summer of 1922', [('United States', 'Warren Harding was president, Prohibition kept bootleggers busy, and the Lincoln Memorial was dedicated in May.')]),
+ ],
+ 'Winnie-the-Pooh': [
+  ('Published 1926', [('England', 'The General Strike shut down Britain for nine days in May.'),
+                      ('United States', 'Gertrude Ederle became the first woman to swim the English Channel in August, and Houdini died on Halloween.')]),
+  ('Set in an English forest, year never named', [('England', 'The stories belong to Milne’s own 1920s, in a countryside where the biggest news is a missing tail or an upcoming birthday.')]),
+ ],
+ 'Tarzan of the Apes': [
+  ('Published 1912', [('England', 'The Titanic sank in April, and suffragettes were smashing shop windows in London.'),
+                      ('United States', 'Woodrow Wilson won the presidency in November, and New Mexico and Arizona became states.')]),
+  ('Set in 1888, on the African coast and in England', [('Africa', 'European powers were carving up the continent into colonies after the Berlin Conference of 1884–85.'),
+                      ('United States', 'The Great Blizzard hit the Northeast in March, and Benjamin Harrison won the presidency in November.')]),
+ ],
 }
