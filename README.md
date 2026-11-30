@@ -3,8 +3,7 @@
 A storefront for public domain books, ebooks and audiobooks. Dark, sleepy, nighttime theme.
 
 - `index.html`: the whole site (single page, no build step). Shows 5 starter titles with paperback, ebook and audiobook options and a cart. Checkout is a prototype and charges nothing.
-- `books/`: paperback and PDF files. `books/frankenstein.pdf` is the free 201-page PDF of *Frankenstein* built from the Project Gutenberg text (public domain).
-- `ebooks/` and `audiobooks/`: homes for ebook and audiobook files as they're added.
+- `library/`: every product file in one folder, named by title (e.g. `Frankenstein.pdf`). The file extension says what it is: `.pdf` or `.epub` for books and ebooks, `.mp3` for audiobooks. `library/Frankenstein.pdf` is the free 201-page PDF built from the Project Gutenberg text.
 - `tools/make_next_audio.py`: appends the next ~5 pages of *Frankenstein* as quiet female narration (Kokoro TTS) and rebuilds one combined MP3. Run on a schedule; state is kept in `state.json` and `chunks/`.
 - `tools/build_pdf.py`: builds the PDF from the Gutenberg text (reportlab).
 
