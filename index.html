@@ -274,7 +274,7 @@ function openBook(i,fmt,noPush){
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
   const paper=!(b.buy&&b.buy.print)?"":`<div class="opt"><h3>Paper</h3><p>A real printed book, made for you and mailed to your door.</p>
     <div class="obtns">${B("print","Buy the printed book")}</div></div>`;
-  const diy=b.files.pdf?`<div class="opt"><h3>DIY Paper</h3><p>Printed at home. It's free, all it costs is your ink and paper (${esc(b.files.pdf)}).</p>
+  const diy=b.files.pdf?`<div class="opt"><h3>DIY Paper</h3><p>Printed at home. It's free, well, kind of. You're paying for the ink and paper (${esc(b.files.pdf)}).</p>
     <div class="obtns"><a href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print</a></div></div>`:"";
   const screen=(b.files.pdf||b.files.epub)?`<div class="opt"><h3>Screen</h3><p>Read it on any screen: phone, tablet, computer or Kindle.${b.files.epub?" "+EPUB_HINT:""}</p>
     <div class="obtns">${b.files.pdf?`<a href="${url(b,"pdf")}" target="_blank" rel="noopener">Read in your browser</a>`:""}${b.files.epub?`<a class="alt" href="${url(b,"epub")}" download="${esc(b.t)}.epub">Get the ebook (${esc(b.files.epub)})</a>`:""}${B("epub","Buy the ebook")}</div></div>`:"";
