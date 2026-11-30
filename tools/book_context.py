@@ -124,4 +124,16 @@ CONTEXT = {
   ('Set in 1888, on the African coast and in England', [('Africa', 'European powers were carving up the continent into colonies after the Berlin Conference of 1884–85.'),
                       ('United States', 'The Great Blizzard hit the Northeast in March, and Benjamin Harrison won the presidency in November.')]),
  ],
+ 'The Adventures of Tom Sawyer': [
+  ('Published 1876', [('United States', 'The country was celebrating its centennial, and Alexander Graham Bell patented the telephone in March.'),
+                      ('England', 'Parliament passed the act that made Queen Victoria Empress of India.')]),
+  ('Set in the 1840s, in a small Mississippi River town', [('United States', 'The nation was pushing westward, and the Mexican–American War began in 1846.'),
+                      ('Missouri', 'Steamboats ruled the river, and Missouri was a slave state.')]),
+ ],
+ 'Adventures of Huckleberry Finn': [
+  ('Published 1884 and 1885', [('England', 'The first edition came out in London in December 1884.'),
+                      ('United States', 'Grover Cleveland won the presidency in November 1884, and the American edition followed in February 1885.')]),
+  ('Set in the 1840s, along the Mississippi River', [('United States', 'Slavery was legal in Missouri, where the story begins, and the river was the nation’s main highway.'),
+                      ('Missouri', 'Towns along the river lived by steamboat traffic and trade.')]),
+ ],
 }

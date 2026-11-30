@@ -36,6 +36,8 @@ COVERS = [
     dict(art='gatsby.png', bottom=True, out='great-gatsby-cover.jpg', top=['THE GREAT','GATSBY'], small=None, author='F. SCOTT FITZGERALD'),
     dict(art='pooh.png', bottom=True, out='winnie-the-pooh-cover.jpg', top=['WINNIE-THE-POOH'], small=None, author='A. A. MILNE'),
     dict(art='tarzan.png', bottom=True, out='tarzan-of-the-apes-cover.jpg', top=['TARZAN OF','THE APES'], small=None, author='EDGAR RICE BURROUGHS'),
+    dict(art='tom', bottom=True, out='tom-sawyer-cover.jpg', top=['TOM SAWYER'], small=None, author='MARK TWAIN'),
+    dict(art='huck', bottom=True, out='huckleberry-finn-cover.jpg', top=['HUCKLEBERRY','FINN'], small=None, author='MARK TWAIN'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -911,8 +913,53 @@ def tarzan_art():
     im = Image.alpha_composite(im, mist.filter(ImageFilter.GaussianBlur(28)))
     return im.convert('RGB')
 
+def tom_art():
+    """Original: whitewashed picket fence at golden hour, paint bucket and brush, river haze behind."""
+    import random, math
+    random.seed(21)
+    im = _grad((250, 190, 110), (120, 60, 40), int(H * .72))
+    d = ImageDraw.Draw(im, 'RGBA')
+    for r, a in ((260, 60), (170, 90), (90, 140)): d.ellipse([W*.5-r, 520-r, W*.5+r, 520+r], fill=(255, 235, 170, a))
+    d.polygon([(0, 780), (300, 740), (620, 770), (1024, 730), (1024, H), (0, H)], fill=(52, 70, 40, 255))
+    for x in range(-20, W + 60, 112):
+        top = 900 + (x % 3) * 8
+        d.polygon([(x, top + 40), (x + 40, top), (x + 80, top + 40), (x + 80, 1380), (x, 1380)], fill=(242, 238, 224, 255))
+        d.line([(x + 40, top + 4), (x + 40, 1380)], fill=(210, 204, 186, 255), width=3)
+    for y in (1010, 1250): d.rectangle([0, y, W, y + 34], fill=(226, 220, 202, 255))
+    d.rectangle([0, 1380, W, H], fill=(70, 96, 52, 255))
+    d.polygon([(700, 1380), (790, 1380), (780, 1500), (710, 1500)], fill=(120, 76, 40, 255))
+    d.ellipse([700, 1366, 790, 1396], fill=(250, 250, 244, 255)); d.line([(780, 1390), (860, 1230)], fill=(110, 70, 40, 255), width=10)
+    d.polygon([(850, 1230), (890, 1226), (874, 1176), (846, 1190)], fill=(230, 214, 160, 255))
+    im = _blur_layer(im, lambda dd: [dd.ellipse([x, y, x + 560, y + 120], fill=(255, 210, 150, 50)) for x, y in ((-120, 700), (300, 760), (620, 690), (80, 840), (500, 860))], 30)
+    return im.convert('RGB')
+
+def huck_art():
+    """Original: raft with a lantern and fishing pole drifting on a wide river at dusk, willows and mist."""
+    import random, math
+    random.seed(33)
+    im = _grad((30, 40, 80), (240, 150, 90), int(H * .55))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([W*.5-70, 760-70, W*.5+70, 760+70], fill=(255, 226, 160, 255))
+    d.rectangle([0, 800, W, H], fill=(24, 42, 58, 255))
+    for k in range(40):
+        y = 810 + k * 16; d.line([(0, y), (W, y)], fill=(255, 190, 120, max(0, 90 - k * 3)), width=3)
+    d.polygon([(0, 790), (260, 760), (520, 800), (1024, 770), (1024, 830), (0, 830)], fill=(14, 28, 30, 255))
+    for x0 in (60, 940):
+        for _ in range(9):
+            sx = x0 + random.randint(-40, 40); d.line([(sx, 700), (sx + random.randint(-110, 110), random.randint(980, 1220))], fill=(18, 44, 34, 255), width=5)
+    d.polygon([(330, 1170), (700, 1170), (730, 1210), (300, 1210)], fill=(70, 46, 28, 255))
+    for x in range(310, 720, 52): d.line([(x, 1170), (x - 8, 1210)], fill=(40, 26, 16, 255), width=4)
+    d.rectangle([420, 1090, 520, 1170], fill=(92, 62, 36, 255)); d.polygon([(410, 1090), (470, 1050), (530, 1090)], fill=(60, 40, 24, 255))
+    d.ellipse([616, 1120, 646, 1150], fill=(255, 214, 120, 255)); d.line([(631, 1120), (631, 1170)], fill=(60, 40, 24, 255), width=4)
+    d.line([(660, 1168), (820, 1040)], fill=(80, 56, 32, 255), width=5); d.line([(820, 1040), (836, 1120)], fill=(220, 210, 190, 160), width=2)
+    mist = Image.new('RGBA', im.size, (0, 0, 0, 0)); md = ImageDraw.Draw(mist)
+    for _ in range(14): x, y = random.randint(-200, W), random.randint(840, 1100); md.ellipse([x, y, x + random.randint(300, 700), y + random.randint(40, 90)], fill=(255, 220, 190, random.randint(26, 60)))
+    im = Image.alpha_composite(im.convert('RGBA'), mist.filter(ImageFilter.GaussianBlur(26)))
+    _flakes(ImageDraw.Draw(im, 'RGBA'), 40, 5, 600, (60, 140))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (tom_art() if c['art']=='tom' else huck_art() if c['art']=='huck' else sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

@@ -131,6 +131,10 @@ BOOKS = [
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'INTRODUCTION'][-1], fix=fix_pooh),
  dict(src='tarzan.txt', cover=ASSETS / 'tarzan-of-the-apes-cover.jpg', title='Tarzan of the Apes', author='Edgar Rice Burroughs',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'Chapter I'][-1], fix=fix_tarzan),
+ dict(src='tom.txt', cover=ASSETS / 'tom-sawyer-cover.jpg', title='The Adventures of Tom Sawyer', author='Mark Twain',
+      start=lambda ps: ps.index('PREFACE'), fix=lambda ps: [{'THE AUTHOR.': 'The Author.', 'HARTFORD, 1876.': 'Hartford, 1876.'}.get(p, p) for p in ps]),
+ dict(src='huck.txt', cover=ASSETS / 'huckleberry-finn-cover.jpg', title='Adventures of Huckleberry Finn', author='Mark Twain',
+      start=lambda ps: ps.index('EXPLANATORY'), fix=lambda ps: [{'THE AUTHOR.': 'The Author.', 'THE END. YOURS TRULY, _HUCK FINN_.': 'The end. Yours truly, _Huck Finn_.'}.get(p, p) for p in ps if p != 'HUCKLEBERRY FINN']),
 ]
 
 def load(b):
