@@ -6,7 +6,7 @@ Run:  python3 /home/claude/frank/make_next.py
 import os, re, sys, json, glob, subprocess, urllib.request, multiprocessing as mp
 from pathlib import Path
 
-COVER = Path(__file__).resolve().parents[1] / 'assets/frankenstein-cover.jpg'
+COVER_URL = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/assets/frankenstein-cover.jpg'
 D = '/home/claude/frank'
 os.chdir(D)
 os.makedirs('chunks', exist_ok=True)
@@ -14,6 +14,15 @@ SR = 24000
 TXT_URL = 'https://raw.githubusercontent.com/GITenberg/Frankenstein_84/master/84-0.txt'
 REL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 TARGET_WORDS = 1500
+
+
+def cover_file():
+    """Always embed the most recent cover art from the repo (resized to 600x900)."""
+    from PIL import Image
+    urllib.request.urlretrieve(COVER_URL, 'cover_raw.jpg')
+    im = Image.open('cover_raw.jpg').convert('RGB'); im.thumbnail((600, 900))
+    im.save('cover.jpg', quality=88)
+    return 'cover.jpg'
 
 
 def fetch(url, dest):
@@ -107,10 +116,10 @@ def main():
     files = sorted(glob.glob('chunks/chunk_*.flac'))
     open('list.txt', 'w').write(''.join(f"file '{D}/{f}'\n" for f in files))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt',
-                    '-i', str(COVER), '-map', '0:a', '-map', '1:v', '-c:v', 'copy',
+                    '-i', cover_file(), '-map', '0:a', '-map', '1:v', '-c:v', 'copy',
                     '-disposition:v:0', 'attached_pic', '-metadata:s:v:0', 'comment=Cover (front)',
                     '-af', 'lowpass=f=6500,highpass=f=70', '-b:a', '96k',
-                    '-metadata', 'title=Frankenstein (sleep reading)', '-metadata', 'artist=Mary Shelley',
+                    '-metadata', 'title=Frankenstein (sleep reading)', '-metadata', 'artist=Mary Shelley', '-metadata', 'album=Boring Ass Books',
                     'frankenstein-sleep-full.mp3'], check=True)
     print('DONE chunks=%d next_para=%d of %d' % (st['chunks'], st['next_para'], len(ps)))
 
