@@ -504,10 +504,15 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 
 /* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */
 const QUOTES=[
-["\u201cEvery instant that you have wasted on those books is utterly and entirely lost. You have burdened your memory with exploded systems and useless names. Good God! In what desert land have you lived, where no one was kind enough to inform you that these fancies which you have so greedily imbibed are a thousand years old and as musty as they are ancient? I little expected, in this enlightened and scientific age, to find a disciple of Albertus Magnus and Paracelsus. My dear sir, you must begin your studies entirely anew.\u201d","M. Krempe","Frankenstein"]
+["\u201cEvery instant that you have wasted on those books is utterly and entirely lost. You have burdened your memory with exploded systems and useless names. Good God! In what desert land have you lived, where no one was kind enough to inform you that these fancies which you have so greedily imbibed are a thousand years old and as musty as they are ancient? I little expected, in this enlightened and scientific age, to find a disciple of Albertus Magnus and Paracelsus. My dear sir, you must begin your studies entirely anew.\u201d","M. Krempe","Frankenstein"],
+["\u201cI declare after all there is no enjoyment like reading! How much sooner one tires of anything than of a book!\u201d","Miss Bingley","Pride and Prejudice"],
+["\u201cAnd what is the use of a book,\u201d thought Alice, \u201cwithout pictures or conversations?\u201d","Alice","Alice\u2019s Adventures in Wonderland"],
+["\u201cThere is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.\u201d","Oscar Wilde, in the preface to ","The Picture of Dorian Gray"],
+["\u201cTom\u2019s getting very profound. He reads deep books with long words in them.\u201d","Daisy","The Great Gatsby"],
+["\u201cI bought a dozen volumes on banking and credit and investment securities, and they stood on my shelf in red and gold like new money from the mint, promising to unfold the shining secrets that only Midas and Morgan and Maecenas knew.\u201d","Nick Carraway","The Great Gatsby"]
 ];
 (function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
-f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+", ");const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
+f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
 </body>
 </html>
