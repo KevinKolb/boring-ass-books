@@ -20,6 +20,7 @@ COVERS = [
     dict(art='moby.png', out='moby-dick-cover.jpg', top=['MOBY-DICK'], small=None, author='HERMAN MELVILLE'),
     dict(art='hyde.png', out='jekyll-and-hyde-cover.jpg', top=['DR JEKYLL', 'AND MR HYDE'], small='THE STRANGE CASE OF', author='ROBERT LOUIS STEVENSON'),
     dict(art='wuthering', out='wuthering-heights-cover.jpg', top=['WUTHERING','HEIGHTS'], small=None, author='EMILY BRONTË'),
+    dict(art='peter', out='peter-pan-cover.jpg', top=['PETER PAN'], small=None, author='J. M. BARRIE'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -150,8 +151,64 @@ def wuthering_art():
         d.ellipse([x, y, x+3, y+2], fill=(90, 60, 110, random.randint(40, 110)))
     return im.convert('RGB')
 
+def peter_art():
+    """Original Neverland night: deep blue sky, big moon, second star, clouds, pirate ship silhouette, London rooftops."""
+    import random, math
+    random.seed(5)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    for y in range(H):
+        t = y / H
+        c = (int(8 + 30 * t), int(16 + 44 * t), int(48 + 66 * t))
+        for x in range(W): px[x, y] = c
+    d = ImageDraw.Draw(im, 'RGBA')
+    for _ in range(220):
+        x, y, r = random.randint(0, W), random.randint(0, 1000), random.choice([1, 1, 2, 2, 3])
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 255, 255, random.randint(80, 240)))
+    mx, my = 640, 700
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([mx-300, my-300, mx+300, my+300], fill=(255, 236, 180, 90))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(70)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([mx-110, my-110, mx+110, my+110], fill=(250, 240, 205, 255))
+    # second star to the right
+    sx, sy = 880, 420
+    for r, a in ((46, 40), (26, 90), (12, 255)):
+        d.ellipse([sx-r, sy-r, sx+r, sy+r], fill=(255, 250, 220, a))
+    d.polygon([(sx, sy-60), (sx+8, sy-8), (sx+60, sy), (sx+8, sy+8), (sx, sy+60), (sx-8, sy+8), (sx-60, sy), (sx-8, sy-8)], fill=(255, 252, 230, 255))
+    # clouds
+    cl = Image.new('RGBA', im.size, (0, 0, 0, 0)); cd = ImageDraw.Draw(cl)
+    for _ in range(30):
+        x, y = random.randint(-100, W), random.randint(780, 1180)
+        cd.ellipse([x, y, x+random.randint(240, 520), y+random.randint(30, 70)], fill=(120, 140, 190, random.randint(40, 90)))
+    im = Image.alpha_composite(im, cl.filter(ImageFilter.GaussianBlur(20)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # pirate ship in front of the moon
+    ink = (6, 10, 24, 255)
+    bx, by = 600, 790
+    d.polygon([(bx-190, by), (bx+190, by), (bx+140, by+60), (bx-140, by+60)], fill=ink)
+    d.line([(bx+190, by), (bx+250, by-40)], fill=ink, width=10)
+    for mxx, mh in ((bx-90, 300), (bx+10, 360), (bx+110, 290)):
+        d.line([(mxx, by), (mxx, by-mh)], fill=ink, width=8)
+        d.polygon([(mxx-5, by-mh+20), (mxx-70, by-mh+60), (mxx-70, by-60), (mxx-5, by-70)], fill=ink)
+        d.polygon([(mxx+5, by-mh+20), (mxx+70, by-mh+60), (mxx+70, by-60), (mxx+5, by-70)], fill=ink)
+    d.polygon([(bx+10, by-360), (bx+60, by-345), (bx+10, by-330)], fill=ink)
+    # rooftops of London
+    pts = [(0, H)]
+    x = 0; y = 1250
+    while x < W:
+        w = random.randint(70, 150); h = random.randint(0, 80)
+        pts += [(x, y - h), (x + w//2, y - h - random.randint(30, 60)), (x + w, y - h)]; x += w
+    pts += [(W, H)]
+    d.polygon(pts, fill=(4, 6, 14, 255))
+    for cx in (140, 430, 760, 930):
+        d.rectangle([cx, 1150, cx+26, 1260], fill=(4, 6, 14, 255))
+    for _ in range(14):
+        x, y = random.randint(20, W-40), random.randint(1290, 1380)
+        d.rectangle([x, y, x+10, y+14], fill=(244, 196, 110, 220))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 420 if two else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))

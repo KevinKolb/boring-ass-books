@@ -42,6 +42,8 @@ BOOKS = [
              'Spring', 'Conclusion'}),
  dict(src='wuth.txt', cover=ASSETS / 'wuthering-heights-cover.jpg', title='Wuthering Heights', author='Emily Brontë',
       start=lambda ps: ps.index('CHAPTER I')),
+ dict(src='peter.txt', cover=ASSETS / 'peter-pan-cover.jpg', title='Peter Pan', author='J. M. Barrie',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('Chapter 1 PETER')][-1]),
 ]
 
 def load(b):
