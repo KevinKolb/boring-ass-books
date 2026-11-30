@@ -1,6 +1,6 @@
 # Boring Ass Books
 
-Free classic books for late nights. Modern dark "night sky" homepage with live search and format filters. Everything here is public domain and free to download.
+Now you can fall asleep to them all over again. Free classic books. Modern dark "night sky" homepage with live search and format filters. Everything here is public domain and free to download.
 
 - `index.html`: the whole site (single page, no build step). Search by title, author or mood; every book can be read in the browser, downloaded as an ebook or PDF, and some have audio.
 - `assets/`: images such as book covers (`frankenstein-cover.jpg`).
