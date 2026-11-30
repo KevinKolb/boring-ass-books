@@ -60,7 +60,7 @@ def worker(shard, n, items, outdir):
         f = f'{outdir}/{i:04d}_{pi}.wav'
         if i % n != shard or os.path.exists(f):
             continue
-        a, _ = k.create(s, voice='af_nicole', speed=0.78, lang='en-us')
+        a, _ = k.create(s, voice='af_nicole', speed=0.92, lang='en-us')
         sf.write(f, a, SR)
         print(shard, i, len(items), flush=True)
 
@@ -94,7 +94,7 @@ def main():
     for n, (pi, s) in enumerate(items):
         a, _ = sf.read(f'{outdir}/{n:04d}_{pi}.wav', dtype='float32')
         if prev is not None:
-            out.append(sil(1.4 if pi != prev else 0.5))
+            out.append(sil(1.2 if pi != prev else 0.4))
         out.append(a); prev = pi
     out.append(sil(2))
     y = np.concatenate(out)
