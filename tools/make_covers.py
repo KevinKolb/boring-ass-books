@@ -36,8 +36,8 @@ COVERS = [
     dict(art='gatsby.png', bottom=True, out='great-gatsby-cover.jpg', top=['THE GREAT','GATSBY'], small=None, author='F. SCOTT FITZGERALD'),
     dict(art='pooh.png', bottom=True, out='winnie-the-pooh-cover.jpg', top=['WINNIE-THE-POOH'], small=None, author='A. A. MILNE'),
     dict(art='tarzan.png', bottom=True, out='tarzan-of-the-apes-cover.jpg', top=['TARZAN OF','THE APES'], small=None, author='EDGAR RICE BURROUGHS'),
-    dict(art='tom', bottom=True, out='tom-sawyer-cover.jpg', top=['TOM SAWYER'], small=None, author='MARK TWAIN'),
-    dict(art='huck', bottom=True, out='huckleberry-finn-cover.jpg', top=['HUCKLEBERRY','FINN'], small=None, author='MARK TWAIN'),
+    dict(art='tom.png', bottom=True, out='tom-sawyer-cover.jpg', top=['TOM SAWYER'], small=None, author='MARK TWAIN'),
+    dict(art='huck.png', bottom=True, out='huckleberry-finn-cover.jpg', top=['HUCKLEBERRY','FINN'], small=None, author='MARK TWAIN'),
 ]
 
 def spaced_width(d, text, font, track):
