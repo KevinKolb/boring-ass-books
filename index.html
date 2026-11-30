@@ -397,8 +397,9 @@ const bookHash=i=>"#book/"+slug(BOOKS[i].t);
 function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
-  const paper=`<div class="opt"><h3>Paper</h3><p>A real printed book, made for you and mailed to your door.</p>
-    <div class="obtns">${b.buy&&b.buy.print?B("print","Order the printed book"):`<span class="soon">Coming soon</span>`}</div></div>`;
+  const PB=(k,l)=>b.buy&&b.buy[k]?`<a href="${esc(b.buy[k])}" target="_blank" rel="noopener">${l}</a>`:`<span class="soon">${l}: coming soon</span>`;
+  const paper=`<div class="opt"><h3>Paper</h3><p>A real printed book, mailed to your door. Choose a hardcover or a paperback.</p>
+    <div class="obtns">${PB("hardcover","Hardcover")}${PB("paperback","Paperback")}</div></div>`;
   const diy=b.files.pdf?`<div class="opt"><h3>DIY Paper</h3><p>Printed at home. It's free, well, kind of. You're paying for the ink and paper (${esc(b.files.pdf)}).</p>
     <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print later</a></div></div>`:"";
   const screen=(b.files.pdf||b.files.epub)?`<div class="opt"><h3>Screen</h3><p>Read it on any screen: phone, tablet, computer or Kindle.</p>
