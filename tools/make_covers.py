@@ -30,12 +30,12 @@ COVERS = [
     dict(art='wind.png', bottom=True, out='wind-in-the-willows-cover.jpg', top=['THE WIND IN','THE WILLOWS'], small=None, author='KENNETH GRAHAME'),
     dict(art='garden.png', bottom=True, out='secret-garden-cover.jpg', top=['THE SECRET','GARDEN'], small=None, author='FRANCES HODGSON BURNETT'),
     dict(art='grimm.png', bottom=True, out='grimms-fairy-tales-cover.jpg', top=['GRIMMS’','FAIRY TALES'], small=None, author='THE BROTHERS GRIMM'),
-    dict(art='sherlock', out='sherlock-holmes-cover.jpg', top=['THE ADVENTURES OF','SHERLOCK HOLMES'], small=None, author='SIR ARTHUR CONAN DOYLE'),
-    dict(art='carol', out='christmas-carol-cover.jpg', top=['A CHRISTMAS','CAROL'], small=None, author='CHARLES DICKENS'),
-    dict(art='treasure', out='treasure-island-cover.jpg', top=['TREASURE','ISLAND'], small=None, author='ROBERT LOUIS STEVENSON'),
-    dict(art='gatsby', out='great-gatsby-cover.jpg', top=['THE GREAT','GATSBY'], small=None, author='F. SCOTT FITZGERALD'),
-    dict(art='pooh', out='winnie-the-pooh-cover.jpg', top=['WINNIE-THE-POOH'], small=None, author='A. A. MILNE'),
-    dict(art='tarzan', out='tarzan-of-the-apes-cover.jpg', top=['TARZAN OF','THE APES'], small=None, author='EDGAR RICE BURROUGHS'),
+    dict(art='sherlock.png', bottom=True, out='sherlock-holmes-cover.jpg', top=['THE ADVENTURES OF','SHERLOCK HOLMES'], small=None, author='SIR ARTHUR CONAN DOYLE'),
+    dict(art='carol.png', out='christmas-carol-cover.jpg', top=['A CHRISTMAS','CAROL'], small=None, author='CHARLES DICKENS'),
+    dict(art='treasure.png', bottom=True, out='treasure-island-cover.jpg', top=['TREASURE','ISLAND'], small=None, author='ROBERT LOUIS STEVENSON'),
+    dict(art='gatsby.png', bottom=True, out='great-gatsby-cover.jpg', top=['THE GREAT','GATSBY'], small=None, author='F. SCOTT FITZGERALD'),
+    dict(art='pooh.png', bottom=True, out='winnie-the-pooh-cover.jpg', top=['WINNIE-THE-POOH'], small=None, author='A. A. MILNE'),
+    dict(art='tarzan.png', bottom=True, out='tarzan-of-the-apes-cover.jpg', top=['TARZAN OF','THE APES'], small=None, author='EDGAR RICE BURROUGHS'),
 ]
 
 def spaced_width(d, text, font, track):
