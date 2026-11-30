@@ -122,6 +122,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .hero{overflow:hidden}.hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0}.hero .wrap{z-index:1}
 .meteor{position:absolute;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 80%,#fff);box-shadow:0 0 8px 1px rgba(255,255,255,.65);opacity:0;transform:rotate(22deg);animation:meteor var(--t,23s) linear var(--d,4s) infinite}
 @keyframes meteor{0%{opacity:0;transform:translate(0,0) rotate(22deg)}1.2%{opacity:1}5.5%{opacity:0;transform:translate(440px,178px) rotate(22deg)}100%{opacity:0}}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dl button,.dl span{text-align:center;justify-content:center;white-space:nowrap;min-width:0;padding:9px 2px;font-size:.72rem}.dl span{grid-column:1/-1}
 </style>
 </head>
 <body>
