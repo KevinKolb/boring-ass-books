@@ -116,7 +116,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .amb{margin:2px 0 12px}.amb .ambh{font:600 .8rem Inter,sans-serif;color:var(--ink);margin-bottom:6px}.amb .ambh span{color:var(--mute);font-weight:400}
 .ambchips{display:flex;flex-wrap:wrap;gap:6px}.ac{font:500 .8rem Inter,sans-serif;color:var(--mute);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
 .ac[aria-pressed=true]{color:#16110a;background:var(--gold);border-color:var(--gold)}
-.ambvol{display:flex;align-items:center;gap:10px;margin-top:10px;font:500 .8rem Inter,sans-serif;color:var(--mute)}.ambvol input{flex:1;accent-color:var(--gold)}.ambvol[hidden]{display:none}.opt.off{opacity:.6}.opt.off p{margin:0}
+.abox{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px}.ambgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.ambgrid .ac{text-align:center;padding:8px 6px;border-radius:9px}.ambvolrow{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.ambvolrow[hidden]{display:none}.ambvolrow .vl{font:600 .8rem Inter,sans-serif;color:var(--ink)}.seg{display:flex;flex:1;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg .ac{flex:1;border:0;border-radius:0;background:transparent;padding:8px 4px;text-align:center}.seg .ac+.ac{border-left:1px solid var(--line)}.seg .ac[aria-pressed=true]{background:var(--gold);color:#16110a}.ambvol{display:flex;align-items:center;gap:10px;margin-top:10px;font:500 .8rem Inter,sans-serif;color:var(--mute)}.ambvol input{flex:1;accent-color:var(--gold)}.ambvol[hidden]{display:none}.opt.off{opacity:.6}.opt.off p{margin:0}
 @media(max-width:560px){dialog#dlg{margin:auto auto 0;width:100vw;max-height:92vh;border-radius:18px 18px 0 0}.dhead img{width:70px;height:105px}}
 
 .hero{overflow:hidden}.hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0}.hero .wrap{z-index:1}
@@ -221,11 +221,11 @@ const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.plat
 const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"Opens in Google Play Books or whichever reading app you use.":"Opens in Apple Books, or any ebook app such as Calibre.";
 const dlg=$("#dlg");
 function url(b,k){return encodeURI("library/"+b.t+"."+k)}
-const AMB=[["none","None"],["rain_gentle","Gentle rain"],["rain_heavy","Heavy rain"],["rain_tin_roof","Tin roof"],["thunderstorm","Thunderstorm"],["ocean_waves","Ocean waves"],["wind","Wind"],["fireplace","Fireplace"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"]];
+const AMB=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rain_tin_roof","Tin roof"],["thunderstorm","Storm"],["ocean_waves","Ocean"],["wind","Wind"],["fireplace","Fire"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"]];
 const amb={cur:"none",vol:50,lvl:1,want:false,canVol:false};
 try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl}catch(e){}
 function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol,lvl:amb.lvl}))}catch(e){}}
-const ambLevel=()=>Math.pow(amb.vol/100,2);
+const ambLevel=()=>[.12,.32,.65][amb.lvl];
 /* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
 const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
 try{ambEl.volume=.5;amb.canVol=ambEl.volume===.5;ambEl.volume=1}catch(e){}
@@ -406,10 +406,9 @@ function openBook(i,fmt,noPush){
     <div class="obtns"><a href="#" role="button" data-act="read">Read right here</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Use an e-reader</a>`:""}${B("epub","Buy the ebook")}</div>
     <div class="picker" hidden><p class="ph">What do you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></div>`:"";
   const mp3=b.files.mp3?`<div class="opt"><h3>Audio</h3><p>${esc(b.audioNote||"")}</p>
-    <div class="amb"><div class="ambh">Background sound <span>(optional, starts and stops with the narration)</span></div>
-    <div class="ambchips" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="ac" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
-    <div class="ambchips amblvl" role="group" aria-label="Background volume"${amb.cur==="none"||amb.canVol?" hidden":""}>${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="ac" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div>
-    <label class="ambvol"${amb.cur==="none"||!amb.canVol?" hidden":""}>Background volume <input type="range" min="0" max="100" value="${amb.vol}" aria-label="Background volume"></label></div>
+    <div class="amb abox"><div class="ambh">Background sound <span>plays along with the narration</span></div>
+    <div class="ambgrid" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="ac" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
+    <div class="ambvolrow"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="seg" role="group" aria-label="Background volume">${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="ac" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></div>
     <div class="amb"><div class="ambh">Sleep timer <span id="slst">(fades out and stops)</span></div>
     <div class="ambchips" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="ac" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></div>
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
@@ -430,23 +429,20 @@ function openBook(i,fmt,noPush){
     dlg.querySelectorAll(".ac[data-amb]").forEach(c=>c.addEventListener("click",()=>{
       amb.cur=c.dataset.amb;ambSave();
       dlg.querySelectorAll(".ac[data-amb]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-      dlg.querySelector(".ambvol").hidden=amb.cur==="none"||!amb.canVol;dlg.querySelector(".amblvl").hidden=amb.cur==="none"||amb.canVol;
+      dlg.querySelector(".ambvolrow").hidden=amb.cur==="none";
       if(amb.cur==="none"){ambStop(true)}else if(!au.paused){amb.want=true;ambStart()}
     }));
     dlg.querySelectorAll(".ac[data-lv]").forEach(c=>c.addEventListener("click",()=>{
       amb.lvl=+c.dataset.lv;ambSave();
       dlg.querySelectorAll(".ac[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-      if(!au.paused){const t=ambEl.currentTime;amb.want=true;ambStart();try{ambEl.addEventListener("loadedmetadata",()=>{try{ambEl.currentTime=t}catch(e){}},{once:true})}catch(e){}}
+      if(amb.canVol){if(!ambEl.paused){clearInterval(ambFade);ambEl.volume=ambLevel()}}
+      else if(!au.paused){const t=ambEl.currentTime;amb.want=true;ambStart();try{ambEl.addEventListener("loadedmetadata",()=>{try{ambEl.currentTime=t}catch(e){}},{once:true})}catch(e){}}
     }));
     dlg.querySelectorAll(".ac[data-sl]").forEach(c=>c.addEventListener("click",()=>{
       slp.mins=+c.dataset.sl;
       dlg.querySelectorAll(".ac[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x===c));
       slpArm(au);
     }));
-    dlg.querySelector(".ambvol input").addEventListener("input",e=>{
-      amb.vol=+e.target.value;ambSave();
-      if(amb.canVol&&!ambEl.paused){clearInterval(ambFade);ambEl.volume=ambLevel()}
-    });
   }
   const h=dlg.querySelector(".hl");if(h)h.scrollIntoView({block:"nearest"});
 }
