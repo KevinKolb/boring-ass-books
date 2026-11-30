@@ -254,6 +254,14 @@ def make_epub(b, ps, path):
 for b in BOOKS:
     EXTRA_HEADS.clear(); EXTRA_HEADS.update(b.get('heads', ()))
     ps = load(b)
+    # text for the on-site reader: [["h"|"p", text], ...]
+    import json
+    slug = re.sub(r'[^a-z0-9]+', '-', b['title'].lower()).strip('-')
+    os.makedirs(os.path.join(OUT, 'read'), exist_ok=True)
+    json.dump({'t': b['title'], 'a': b['author'], 'items': [['h' if is_head(p) else 'p', p] for p in ps]},
+              open(os.path.join(OUT, 'read', slug + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if os.environ.get('TEXT_ONLY'):
+        print(b['title'], len(ps), 'paragraphs (text only)'); continue
     make_pdf(b, ps, os.path.join(OUT, b['title'] + '.pdf'))
     make_epub(b, ps, os.path.join(OUT, b['title'] + '.epub'))
     print(b['title'], len(ps), 'paragraphs')
