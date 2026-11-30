@@ -19,8 +19,10 @@ COVERS = [
     dict(art='pride.png', out='pride-and-prejudice-cover.jpg', top=['PRIDE AND', 'PREJUDICE'], small=None, author='JANE AUSTEN'),
     dict(art='moby.png', out='moby-dick-cover.jpg', top=['MOBY-DICK'], small=None, author='HERMAN MELVILLE'),
     dict(art='hyde.png', out='jekyll-and-hyde-cover.jpg', top=['DR JEKYLL', 'AND MR HYDE'], small='THE STRANGE CASE OF', author='ROBERT LOUIS STEVENSON'),
-    dict(art='wuthering', out='wuthering-heights-cover.jpg', top=['WUTHERING','HEIGHTS'], small=None, author='EMILY BRONTË'),
+    dict(art='wuthering.png', out='wuthering-heights-cover.jpg', top=['WUTHERING','HEIGHTS'], small=None, author='EMILY BRONTË'),
     dict(art='peter', out='peter-pan-cover.jpg', top=['PETER PAN'], small=None, author='J. M. BARRIE'),
+    dict(art='great.png', out='great-expectations-cover.jpg', top=['GREAT','EXPECTATIONS'], small=None, author='CHARLES DICKENS'),
+    dict(art='dorian.png', out='dorian-gray-cover.jpg', top=['THE PICTURE OF','DORIAN GRAY'], small=None, author='OSCAR WILDE'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -207,8 +209,99 @@ def peter_art():
         d.rectangle([x, y, x+10, y+14], fill=(244, 196, 110, 220))
     return im.convert('RGB')
 
+def great_art():
+    """Original misty marsh at dusk: pale low sun, mist, tombstones, gibbet post, river, lone figure."""
+    import random, math
+    random.seed(3)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    horizon = int(H * 0.68)
+    for y in range(H):
+        if y < horizon:
+            t = y / horizon
+            c = (int(40 + 150 * t ** 2), int(44 + 100 * t ** 2), int(62 + 50 * t ** 2))
+        else:
+            t = (y - horizon) / (H - horizon)
+            c = (int(40 - 24 * t), int(40 - 22 * t), int(44 - 24 * t))
+        for x in range(W): px[x, y] = c
+    d = ImageDraw.Draw(im, 'RGBA')
+    sx, sy = 300, horizon - 20
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([sx-260, sy-260, sx+260, sy+260], fill=(255, 210, 150, 120))
+    im = Image.alpha_composite(im.convert('RGBA'), glow.filter(ImageFilter.GaussianBlur(60)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([sx-55, sy-55, sx+55, sy+55], fill=(255, 226, 180, 255))
+    # river band
+    d.rectangle([0, horizon, W, horizon + 40], fill=(120, 120, 130, 255))
+    pts = [(0, H)]
+    for x in range(0, W + 8, 8):
+        pts.append((x, horizon + 40 + 18 * math.sin(x / 130) + 9 * math.sin(x / 41)))
+    pts.append((W, H)); d.polygon(pts, fill=(22, 22, 26, 255))
+    ink = (10, 10, 14, 255)
+    # gibbet on the far shore
+    gx, gy = 780, horizon + 6
+    d.line([(gx, gy), (gx, gy-190)], fill=ink, width=10)
+    d.line([(gx-8, gy-190), (gx-90, gy-190)], fill=ink, width=8)
+    d.line([(gx, gy-140), (gx-50, gy-190)], fill=ink, width=5)
+    d.line([(gx-86, gy-190), (gx-86, gy-150)], fill=ink, width=3)
+    # tombstones
+    for x, y, w, h in ((140, 1180, 70, 130), (260, 1230, 60, 100), (860, 1210, 80, 140), (700, 1290, 56, 90), (470, 1330, 90, 150)):
+        d.rounded_rectangle([x, y, x+w, y+h], 22, fill=ink)
+        d.rectangle([x, y+h//2, x+w, y+h], fill=ink)
+    # lone small figure with cap
+    fx, fy = 560, 1150
+    d.ellipse([fx-14, fy-62, fx+14, fy-34], fill=ink)
+    d.polygon([(fx-22, fy-34), (fx+22, fy-34), (fx+30, fy+70), (fx-30, fy+70)], fill=ink)
+    # mist
+    ml = Image.new('RGBA', im.size, (0, 0, 0, 0)); md = ImageDraw.Draw(ml)
+    for _ in range(28):
+        x, y = random.randint(-200, W), random.randint(horizon-90, horizon+160)
+        md.ellipse([x, y, x+random.randint(300, 640), y+random.randint(30, 70)], fill=(210, 205, 200, random.randint(40, 80)))
+    im = Image.alpha_composite(im, ml.filter(ImageFilter.GaussianBlur(26)))
+    return im.convert('RGB')
+
+
+def dorian_art():
+    """Original gilded portrait: ornate gold frame holding a dark, shadowed figure, deep green wall, candle glow."""
+    import random, math
+    random.seed(9)
+    im = Image.new('RGB', (W, H)); px = im.load()
+    for y in range(H):
+        for x in range(W):
+            r = math.hypot(x - W/2, y - H*0.52) / 900
+            px[x, y] = (int(14 + 20 * max(0, 1 - r)), int(36 + 44 * max(0, 1 - r)), int(30 + 34 * max(0, 1 - r)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    L, T, R, B = 190, 330, 834, 1210
+    for i, col in enumerate(((120, 84, 28), (196, 152, 62), (240, 206, 118), (150, 108, 40), (210, 170, 78))):
+        o = i * 14
+        d.rounded_rectangle([L+o-40, T+o-40, R-o+40, B-o+40], 18, outline=col + (255,), width=14)
+    d.rectangle([L+34, T+34, R-34, B-34], fill=(10, 8, 8, 255))
+    # canvas: dark gradient and a shadowed figure, face softly lit
+    cv = Image.new('RGBA', im.size, (0, 0, 0, 0)); cd = ImageDraw.Draw(cv)
+    cx, cy = W // 2, 640
+    cd.ellipse([cx-210, cy-210, cx+210, cy+210], fill=(150, 90, 40, 70))
+    im = Image.alpha_composite(im.convert('RGBA'), cv.filter(ImageFilter.GaussianBlur(70)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.polygon([(cx-210, B-34), (cx-170, 900), (cx-70, 820), (cx+70, 820), (cx+170, 900), (cx+210, B-34)], fill=(24, 20, 22, 255))
+    d.ellipse([cx-76, 560, cx+76, 760], fill=(168, 124, 96, 255))
+    d.chord([cx-84, 540, cx+84, 700], 180, 360, fill=(40, 28, 20, 255))
+    d.rectangle([cx-26, 740, cx+26, 830], fill=(150, 108, 84, 255))
+    shade = Image.new('RGBA', im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
+    sd.ellipse([cx-8, 540, cx+120, 800], fill=(0, 0, 0, 150))
+    im = Image.alpha_composite(im, shade.filter(ImageFilter.GaussianBlur(20)))
+    d = ImageDraw.Draw(im, 'RGBA')
+    # a creeping crack of decay across the lower canvas
+    for k in range(5):
+        x = cx - 150 + k * 70
+        d.line([(x, B-34), (x+random.randint(-30, 30), 1020), (x+random.randint(-40, 40), 940)], fill=(90, 70, 40, 90), width=3)
+    # white flower lying at the foot of the frame
+    fx, fy = 300, 1275
+    for a in range(0, 360, 60):
+        px_, py_ = fx + 22 * math.cos(math.radians(a)), fy + 22 * math.sin(math.radians(a))
+        d.ellipse([px_-16, py_-16, px_+16, py_+16], fill=(240, 236, 224, 255))
+    d.ellipse([fx-9, fy-9, fx+9, fy+9], fill=(214, 170, 70, 255))
+    return im.convert('RGB')
+
 for c in COVERS:
-    im = (peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 420 if two else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))
