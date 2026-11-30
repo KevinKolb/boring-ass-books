@@ -76,6 +76,7 @@ header,main,footer{position:relative;z-index:1}
 .about{border-top:1px solid var(--line);padding:46px 0 56px}
 .about h3{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin:0 0 10px}
 .about p{max-width:620px;color:var(--mute);margin:0 0 10px}
+.bq{max-width:620px;margin:26px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--gold)}.bq blockquote{margin:0;font:italic 400 1.02rem/1.65 Fraunces,Georgia,serif;color:var(--ink)}.bq figcaption{margin-top:10px;font:500 .82rem Inter,sans-serif;color:var(--mute)}.bq figcaption i{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-size:.82rem}
 :focus-visible{outline:2px solid var(--peri);outline-offset:3px}
 @media(max-width:560px){.hero{padding-top:56px}.moon{opacity:.55;width:84px;top:18px}.card{flex-direction:row}.search kbd{display:none}.search input{padding-right:16px}}
@@ -191,6 +192,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
   <h3>What is this place?</h3>
   <p>A small library of classic books, old enough to be free of copyright. The words are the ones you'd find anywhere. We just set them up to read comfortably on your phone, in an ebook app or on paper, and slowly record a few of them in a quiet voice for falling asleep.</p>
   <p>More titles are coming. The shelves stay boring on purpose.</p>
+  <figure class="bq" id="bq" hidden><blockquote></blockquote><figcaption></figcaption></figure>
 </div></section>
 </main>
 
@@ -499,6 +501,13 @@ function routeBook(){
 window.addEventListener("popstate",routeBook);
 routeBook();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */
+const QUOTES=[
+["\u201cEvery instant that you have wasted on those books is utterly and entirely lost. You have burdened your memory with exploded systems and useless names. Good God! In what desert land have you lived, where no one was kind enough to inform you that these fancies which you have so greedily imbibed are a thousand years old and as musty as they are ancient? I little expected, in this enlightened and scientific age, to find a disciple of Albertus Magnus and Paracelsus. My dear sir, you must begin your studies entirely anew.\u201d","M. Krempe","Frankenstein"]
+];
+(function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
+f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+", ");const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
 </body>
 </html>
