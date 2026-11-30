@@ -80,6 +80,43 @@ def merge_numerals(ps):
             out.append(ps[i]); i += 1
     return out
 
+def _title_case(t):
+    small = {'of', 'the', 'and', 'in', 'to', 'a', 'an', 'with', 'by', 'for', 'on', 'at', 'from', 'his', 'her', 'is', 'as', 'or', 'which', 'that', 'into'}
+    words = t.lower().split(' ')
+    out = [w if (i and w in small) else w[:1].upper() + w[1:] for i, w in enumerate(words)]
+    r = ' '.join(out)
+    r = re.sub(r"(\w)'S\b", lambda m: m.group(1) + "'s", r)
+    r = re.sub(r"'(\w)", lambda m: "'" + m.group(1).upper(), r) if False else r
+    return r
+
+def _chapter_then_title(ps, pat):
+    """A bare 'CHAPTER N' paragraph followed by an ALL-CAPS title paragraph -> heading + italic title line."""
+    out, i = [], 0
+    while i < len(ps):
+        m = re.fullmatch(pat, ps[i])
+        if m and i + 1 < len(ps) and ps[i+1].upper() == ps[i+1] and len(ps[i+1]) > 8:
+            out.append(re.sub(r'\.$', '', ps[i])); out.append('_' + _title_case(ps[i+1]) + '_'); i += 2
+        else:
+            out.append(ps[i]); i += 1
+    return out
+
+def fix_quixote(ps):
+    ps = [p for p in ps if p != '===']
+    try:
+        a = [i for i, p in enumerate(ps) if p == 'END OF PART I.'][0]
+        b = [i for i, p in enumerate(ps) if p == 'PART II.'][0]
+        ps = ps[:a + 1] + ps[b:]
+    except IndexError:
+        pass
+    return _chapter_then_title(ps, r'CHAPTER [IVXLC]+\.')
+
+def fix_eighty(ps): return _chapter_then_title(ps, r'Chapter [IVXL]+')
+
+def fix_monte(ps):
+    cut = [i for i, p in enumerate(ps) if p == 'FOOTNOTES:' or re.match(r'\d+ \(return\) \[', p)]
+    if cut: ps = ps[:cut[0]]
+    return [p for p in ps if not re.fullmatch(r'\d{4}m', p)]
+
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
@@ -135,6 +172,17 @@ BOOKS = [
       start=lambda ps: ps.index('PREFACE'), fix=lambda ps: [{'THE AUTHOR.': 'The Author.', 'HARTFORD, 1876.': 'Hartford, 1876.'}.get(p, p) for p in ps]),
  dict(src='huck.txt', cover=ASSETS / 'huckleberry-finn-cover.jpg', title='Adventures of Huckleberry Finn', author='Mark Twain',
       start=lambda ps: ps.index('EXPLANATORY'), fix=lambda ps: [{'THE AUTHOR.': 'The Author.', 'THE END. YOURS TRULY, _HUCK FINN_.': 'The end. Yours truly, _Huck Finn_.'}.get(p, p) for p in ps if p != 'HUCKLEBERRY FINN']),
+
+ dict(src='med.txt', cover=ASSETS / 'meditations-cover.jpg', title='Meditations', subtitle='The Thoughts of the Emperor Marcus Aurelius Antoninus', author='Marcus Aurelius',
+      start=lambda ps: ps.index('THE FIRST BOOK'), end=lambda ps: [i for i, p in enumerate(ps) if p == 'APPENDIX'][-1]),
+ dict(src='quixote.txt', cover=ASSETS / 'don-quixote-cover.jpg', title='Don Quixote', author='Miguel de Cervantes',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'VOLUME I.'][0], fix=fix_quixote),
+ dict(src='eighty.txt', cover=ASSETS / 'around-the-world-in-80-days-cover.jpg', title='Around the World in 80 Days', author='Jules Verne',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Chapter I'][0], fix=fix_eighty),
+ dict(src='monte.txt', cover=ASSETS / 'count-of-monte-cristo-cover.jpg', title='The Count of Monte Cristo', author='Alexandre Dumas',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('Chapter 1. Marseilles')][-1] - 1, fix=fix_monte),
+ dict(src='crime.txt', cover=ASSETS / 'crime-and-punishment-cover.jpg', title='Crime and Punishment', author='Fyodor Dostoevsky',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'PART I'][0]),
 ]
 
 def load(b):
@@ -255,7 +303,9 @@ def make_epub(b, ps, path):
         bk.spine.insert(0, cp)
     epub.write_epub(path, bk)
 
+ONLY = os.environ.get('ONLY')
 for b in BOOKS:
+    if ONLY and b['src'] not in ONLY.split(','): continue
     EXTRA_HEADS.clear(); EXTRA_HEADS.update(b.get('heads', ()))
     ps = load(b)
     # text for the on-site reader: [["h"|"p", text], ...]

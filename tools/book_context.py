@@ -136,4 +136,29 @@ CONTEXT = {
   ('Set in the 1840s, along the Mississippi River', [('United States', 'Slavery was legal in Missouri, where the story begins, and the river was the nation’s main highway.'),
                       ('Missouri', 'Towns along the river lived by steamboat traffic and trade.')]),
  ],
+ 'Meditations': [
+  ('Written around AD 170–180', [('Roman Empire', 'Marcus spent much of these years on the Danube frontier fighting the Marcomanni and Quadi, while the Antonine Plague swept through the empire.'),
+                      ('China', 'Chinese records describe an embassy from the Roman emperor reaching the Han court in 166.')]),
+ ],
+ 'Don Quixote': [
+  ('Published 1605 and 1615', [('Spain', 'Philip III was king, and between the two parts the Moriscos were expelled from the country, starting in 1609.'),
+                      ('England', 'Guy Fawkes and his fellow plotters tried to blow up Parliament in November 1605.')]),
+  ('Set in Spain, year never named', [('', 'The story plays out in Cervantes’s own day, among villages and inns in La Mancha.')]),
+ ],
+ 'Around the World in 80 Days': [
+  ('Published 1872–73', [('France', 'Adolphe Thiers was president of the young Third Republic, and the newspaper Le Temps ran the story as a serial from November 1872.'),
+                      ('United States', 'Ulysses S. Grant won re-election in November 1872, and the Mary Celeste was found drifting in the Atlantic in December.')]),
+  ('Set October to December 1872', [('World', 'The Suez Canal and the American transcontinental railroad had both opened in 1869, which is what makes the trip possible.')]),
+ ],
+ 'The Count of Monte Cristo': [
+  ('Published 1844–46', [('France', 'Louis-Philippe was king, and the story ran as a serial in the newspaper Journal des Débats.'),
+                      ('United States', 'Samuel Morse sent the first telegraph message from Washington to Baltimore in May 1844, and James K. Polk won the presidency that November.')]),
+  ('Set 1815–1838', [('France', 'Napoleon escaped from Elba in February 1815 and lost at Waterloo that June. The story opens just days before he lands in France.'),
+                      ('United States', 'The Cherokee were forced from their homes on the Trail of Tears in 1838.')]),
+ ],
+ 'Crime and Punishment': [
+  ('Published 1866', [('Russia', 'A would-be assassin fired at Tsar Alexander II in St Petersburg in April, and the novel ran in The Russian Messenger through the year.'),
+                      ('United States', 'Congress passed the Civil Rights Act over Andrew Johnson’s veto, and the transatlantic telegraph cable was completed in July.')]),
+  ('Set in St Petersburg in summer, year never named (usually placed in the mid-1860s)', [('Russia', 'Serfdom had been abolished in 1861, and the capital was filling with people looking for work.')]),
+ ],
 }
