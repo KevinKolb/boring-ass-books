@@ -1,0 +1,7 @@
+frank/
+*.onnx
+voices.bin
+seg_*/
+chunks/
+state.json
+__pycache__/
