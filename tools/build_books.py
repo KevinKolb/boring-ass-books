@@ -7,6 +7,7 @@ from reportlab.lib.pagesizes import A5
 from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak, NextPageTemplate
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from reportlab.lib import colors
 from ebooklib import epub
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -75,6 +76,16 @@ head = ParagraphStyle('h', fontName='Times-Bold', fontSize=15, leading=19, align
 tit = ParagraphStyle('t', fontName='Times-Bold', fontSize=26, leading=30, alignment=TA_CENTER, spaceAfter=10)
 sub = ParagraphStyle('s', fontName='Times-Italic', fontSize=14, leading=18, alignment=TA_CENTER, spaceAfter=6)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from book_context import CONTEXT
+
+def ctx_html(title):
+    out = []
+    for label, items in CONTEXT.get(title, []):
+        body = ' '.join((f'<i>{esc(pl)}:</i> ' if pl else '') + esc(tx) for pl, tx in items)
+        out.append((esc(label), body))
+    return out
+
 def make_pdf(b, ps, path):
     cover = b.get('cover')
     def draw_cover(c, d):
@@ -97,18 +108,26 @@ def make_pdf(b, ps, path):
     def foot(c, d):
         label = d.first_on_page or d.last_head or b['title']
         d.first_on_page = None
-        if d.page == 1 + int(bool(cover)):
-            return  # title page carries the Boring Ass Books name; no running footer
+        front = 2 + int(bool(cover))
+        if d.page <= front:
+            return  # Boring Ass Books page and title page: no running footer
         label = label if len(label) <= 48 else label[:47] + '\u2026'
         c.setFont('Times-Roman', 8)
-        c.drawCentredString(A5[0] / 2, 22, f'{label}  \u00b7  {d.page - int(bool(cover))}')
+        c.drawCentredString(A5[0] / 2, 22, f'{label}  \u00b7  {d.page - front}')
     doc = Doc(path, pagesize=A5, leftMargin=40, rightMargin=40, topMargin=45, bottomMargin=48,
               title=b['title'], author=b['author'])
     if cover:
         doc.addPageTemplates([PageTemplate(id='cover', frames=[Frame(0, 0, *A5)], onPage=draw_cover)])
     doc.addPageTemplates([PageTemplate(id='p', frames=[Frame(40, 48, A5[0] - 80, A5[1] - 93)], onPageEnd=foot)])
-    st = [Spacer(1, 120), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub),
-          Spacer(1, 90), Paragraph('Boring Ass Books<br/>Public domain.', ParagraphStyle('n', parent=sub, fontSize=10)), PageBreak()]
+    cl = ParagraphStyle('cl', parent=sub, fontSize=7.5, leading=9, spaceBefore=7, textColor=colors.HexColor('#444444'))
+    cb = ParagraphStyle('cb', parent=sub, fontSize=8.5, leading=11.5, textColor=colors.HexColor('#222222'))
+    ctx = []
+    for label, body in ctx_html(b['title']):
+        ctx += [Paragraph('<b>' + label.upper() + '</b>', cl), Paragraph(body, cb)]
+    nm = ParagraphStyle('n', parent=sub, fontSize=13, leading=16)
+    st = [Spacer(1, 70), Paragraph('Boring Ass Books', nm), Paragraph('Public domain.', ParagraphStyle('n2', parent=sub, fontSize=9, spaceBefore=4)),
+          Spacer(1, 30)] + ctx + [PageBreak(),
+          Spacer(1, 170), Paragraph(esc(b['title']).upper(), tit), Spacer(1, 16), Paragraph(esc(b['author']), sub), PageBreak()]
     for p in ps:
         st.append(Paragraph(esc(p), head if is_head(p) else base))
     if cover:
@@ -130,8 +149,15 @@ def make_epub(b, ps, path):
         else:
             cur.append(p)
     flush()
+    bp = epub.EpubHtml(title='Boring Ass Books', file_name='bab.xhtml', lang='en')
+    bp.content = ('<div style="text-align:center"><h1>Boring Ass Books</h1><p>Public domain.</p>'
+                  + ''.join(f'<p style="font-size:0.9em"><b>{l}</b><br/>{t}</p>' for l, t in ctx_html(b['title'])) + '</div>')
+    bk.add_item(bp)
+    tp = epub.EpubHtml(title='Title page', file_name='title.xhtml', lang='en')
+    tp.content = f'<div style="text-align:center;margin-top:30%"><h1>{esc(b["title"])}</h1><p>{esc(b["author"])}</p></div>'
+    bk.add_item(tp)
     for c in chapters: bk.add_item(c)
-    bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = ['nav'] + chapters
+    bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = [bp, tp, 'nav'] + chapters
     if cover := b.get('cover'):
         # create_page=False plus our own cover page: ebooklib's built-in cover page has empty content and
         # makes write_epub silently drop the nav and cover files.
