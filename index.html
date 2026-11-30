@@ -72,6 +72,25 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-s
 :focus-visible{outline:2px solid var(--peri);outline-offset:3px}
 @media(max-width:560px){.hero{padding-top:56px}.moon{opacity:.55;width:84px;top:18px}.card{flex-direction:row}.search kbd{display:none}.search input{padding-right:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.star{opacity:.55}}
+
+/* Night redesign */
+:root{--bg:#080f18;--ink:#f5efdf;--mute:#b5bdc8;--gold:#ead3a2;--peri:#b6c8df;--line:#ffffff20}
+body{background:var(--bg);background-attachment:scroll}.sky{display:none}.nav{background:#080f18f5}.nav .wrap{height:76px}.wrap{max-width:1440px;padding-inline:clamp(20px,5vw,76px)}
+.logo{font-family:Fraunces,Georgia,serif;font-size:clamp(1rem,2.4vw,1.65rem);text-transform:uppercase;letter-spacing:.025em}.logo b{color:inherit}.navlinks{display:flex;gap:20px}.navlinks a{color:var(--ink);text-decoration:none}
+.hero{padding:clamp(65px,9vw,135px) 0 65px;background:radial-gradient(ellipse at 82% 30%,#29435c 0%,#142739 24%,transparent 62%),linear-gradient(110deg,#080f18 25%,#101e2d 80%);border-bottom:1px solid var(--line)}
+.hero.has-photo{background:linear-gradient(90deg,#080f18f5 0%,#080f18b0 42%,#080f1820 100%),url('assets/night-hero.webp') center right/cover no-repeat}.hero.has-photo .moon{display:none}
+.hero .wrap{position:relative}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);max-width:720px;font-weight:500}.hero p{color:var(--ink)}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:.75rem;margin-bottom:20px}.moon{right:8%;top:0;animation:none;opacity:.65;pointer-events:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 32px}.actions a{padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;background:var(--gold);color:#101722}.actions a+a{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.search{display:block}.library-title{font:500 2rem Fraunces,Georgia,serif;margin:40px 0 0}.meta{margin-top:12px}#library,#about{scroll-margin-top:90px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:24px}.card{flex-direction:column;padding:0;gap:0;overflow:hidden;background:#101a25;border-radius:12px}.cover{width:100%;height:auto;aspect-ratio:2/3;border-radius:0;box-shadow:none}.cover img{object-fit:contain}.body{padding:15px;gap:3px}.hook{font-size:.82rem;color:var(--mute)}.tags{display:none}
+@media(max-width:560px){.navlinks{gap:10px;font-size:.8rem}.hero h1{max-width:100%}.moon{right:0;top:-30px;opacity:.2}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:10px}.body h2{font-size:1rem}.hook{display:none}.dl a,.dl span{padding:7px 6px}.nav .wrap{gap:10px}.logo{gap:4px}.logo svg{flex:none}.hero.has-photo{background-image:linear-gradient(90deg,#080f18ed,#080f1890),url('assets/night-hero.webp')}}
+
+.navlinks{align-items:center}.navlinks a:hover{color:var(--gold)}.navsearch{display:inline-flex;color:var(--ink)}.navsearch svg{width:20px;height:20px}
+.hero .tagline{font-family:Fraunces,Georgia,serif;font-size:clamp(1.15rem,2.4vw,1.6rem);max-width:640px;margin:0 0 28px}
+.actions a:focus-visible{outline:2px solid var(--peri);outline-offset:3px}.actions .play{display:inline-flex;align-items:center;gap:8px}.actions .play svg{width:14px;height:14px}
+.hero p.eyebrow{color:var(--gold)}
+.library{padding-top:10px}.library .search{max-width:620px;margin-top:18px}.library-title{margin-top:44px}
+@media(max-width:560px){.logo{white-space:nowrap;font-size:.8rem;letter-spacing:0}.logo svg{display:none}.nav .wrap{height:64px}.navlinks{font-size:.78rem;gap:12px}}
 </style>
 </head>
 <body>
@@ -81,13 +100,28 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-s
   <a class="logo" href="#top" aria-label="Boring Ass Books home">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="#f2d08c"/></svg>
     Boring Ass <b>Books</b></a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="#library" data-nav="all">Books</a>
+    <a href="#library" data-nav="mp3">Audio</a>
+    <a href="#about">About</a>
+    <a class="navsearch" href="#library" data-nav="search" aria-label="Search books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </nav>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
   <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="cm"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="40" r="36" fill="#000"/></mask></defs><circle cx="46" cy="50" r="38" fill="#f4e6bf" mask="url(#cm)"/><circle cx="30" cy="42" r="4" fill="#e3d1a1" mask="url(#cm)"/><circle cx="36" cy="64" r="6" fill="#e3d1a1" mask="url(#cm)"/></svg>
-  <h1>Classic books for <em>late nights</em>.</h1>
-  <p>Old, slow, wonderfully boring. Pick one up as a PDF, an ebook, or audio to fall asleep to.</p>
+  <p class="eyebrow">CLASSIC LITERATURE</p>
+  <h1>The Classics You Pretended to Read.</h1>
+  <p class="tagline">Timeless books. No homework. Classic books for late nights.</p>
+  <div class="actions">
+    <a href="#library" data-nav="all">Browse the Library &rarr;</a>
+    <a class="play" href="#library" data-nav="mp3"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Listen Now</a>
+  </div>
+</div></section>
+
+<section class="library" id="library"><div class="wrap">
+  <h2 class="library-title">Featured in the Library</h2>
   <label class="search">
     <span class="sr" style="position:absolute;left:-9999px">Search books</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -100,15 +134,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-s
     <button class="chip" data-f="epub" aria-pressed="false">Ebook</button>
     <button class="chip" data-f="mp3" aria-pressed="false">Audio</button>
   </div>
-</div></section>
-
-<div class="wrap">
   <div class="meta"><span id="count" role="status" aria-live="polite"></span><span>Public domain, no sign-up</span></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty"><b>Nothing by that name.</b>Try a title, an author, or a word like "gothic" or "whale".</div>
-</div>
+</div></section>
 
-<section class="about"><div class="wrap">
+<section class="about" id="about"><div class="wrap">
   <h3>What is this place?</h3>
   <p>A small library of books old enough to be free of copyright. The text is the one you'd find anywhere. We just tidy it into clean PDFs and ebooks, and slowly record a few of them in a quiet voice for falling asleep.</p>
   <p>More titles are coming. The shelves stay boring on purpose.</p>
@@ -126,7 +157,7 @@ let fmt="all";
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function card(b){
   const links=["pdf","epub","mp3"].map(k=>{
-    if(b.files[k]){const f=encodeURI("library/"+b.t+"."+k);return `<a href="${f}" download="${esc(b.t)}.${k}">${LBL[k]} <small>${esc(b.files[k])}</small></a>`}
+    if(b.files[k]){const f=encodeURI("library/"+b.t+"."+k);return `<a href="${f}" download="${esc(b.t)}.${k}" title="${LBL[k]}, ${esc(b.files[k])}">${LBL[k]} <small>${esc(b.files[k])}</small></a>`}
     return `<span title="Not recorded yet">Audio soon</span>`}).join("");
   return `<article class="card">
     <div class="cover" style="background:${b.c}" aria-hidden="true">${b.cover
@@ -153,8 +184,12 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render();$("#q").blur()}
 });
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
-  fmt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));render();
+function setFmt(f){fmt=f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>setFmt(c.dataset.f)));
+document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
+  const n=a.dataset.nav;
+  if(n==="search"){setTimeout(()=>$("#q").focus(),0);return}
+  $("#q").value="";setFmt(n);
 }));
 (function(){const sky=$("#sky"),n=matchMedia("(max-width:560px)").matches?50:110;
   for(let i=0;i<n;i++){const s=document.createElement("i");s.className="star";
