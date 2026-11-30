@@ -296,13 +296,15 @@ function slpArm(au){
   };
   tick();slp.t=setInterval(tick,1000);
 }
-const DEV=[["apple","iPhone, iPad or Mac"],["android","Android"],["kindle","Kindle"],["other","Kobo or other e-reader"],["computer","Computer"]];
+const DEV=[["iphone","iPhone or iPad"],["mac","Mac"],["android","Android"],["windows","Windows PC"],["kindle","Kindle"],["other","Kobo or other e-reader"]];
+const HOP="Not on that device right now? Open this page there and tap the same button, or email the file to yourself and open it on that device.";
 const STEPS={
- apple:{ol:["Tap <b>Get the ebook</b> to download it.","When it finishes, tap the downloaded file and choose <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."]},
- android:{ol:["Tap <b>Get the ebook</b> to download it.","Open the downloaded file and choose <b>Play Books</b> or the ebook app you use.","It's saved in that app, ready to read any time."]},
- kindle:{ol:["Tap <b>Get the ebook</b> to save the file.","Go to <b>amazon.com/sendtokindle</b>, sign in, and upload the file. (You can also email it to your Send to Kindle address.)","In a few minutes it shows up in your Kindle library."],note:"Amazon's Send to Kindle works with current Kindles and the Kindle app.",link:["https://www.amazon.com/sendtokindle","Open Send to Kindle"]},
- other:{ol:["Tap <b>Get the ebook</b> to save the file on a computer.","Plug your e-reader into the computer with its cable.","Drag the file onto the e-reader's storage and eject it."],note:"Kobo, Nook and most other e-readers accept this kind of file."},
- computer:{ol:["Tap <b>Get the ebook</b> to download it.","Open it with an ebook app such as Calibre, or Apple Books on a Mac."],note:"Or skip the download and use Read right here."}
+ iphone:{ol:["Tap <b>Get the ebook</b> to download it.","When it finishes, tap the downloaded file and choose <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
+ mac:{ol:["Click <b>Get the ebook</b> to download it.","Open the file from your Downloads folder. It opens in <b>Books</b> (Apple Books).","It's saved in your Books library, ready to read any time."],note:HOP},
+ android:{ol:["Tap <b>Get the ebook</b> to download it.","Open the downloaded file and choose <b>Play Books</b> or the ebook app you use.","It's saved in that app, ready to read any time."],note:HOP},
+ windows:{ol:["Click <b>Get the ebook</b> to download it.","Open it with a free ebook app such as <b>Calibre</b> or <b>Thorium Reader</b>. Windows doesn't include one.","Add it to the app's library to read any time."],note:HOP+" Or skip the download and use Read Right Here Right Now."},
+ kindle:{ol:["Tap <b>Get the ebook</b> to save the file.","Go to <b>amazon.com/sendtokindle</b>, sign in, and upload the file. (You can also email it to your Send to Kindle address.)","In a few minutes it shows up in your Kindle library."],note:"You can do this from any phone or computer, then read on the Kindle. Amazon's Send to Kindle works with current Kindles and the Kindle app.",link:["https://www.amazon.com/sendtokindle","Open Send to Kindle"]},
+ other:{ol:["Tap <b>Get the ebook</b> to save the file on a computer.","Plug your e-reader into the computer with its cable.","Drag the file onto the e-reader's storage and eject it."],note:"Kobo, Nook and most other e-readers accept this kind of file."}
 };
 function printNow(u){
   const touch=matchMedia("(pointer:coarse)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
@@ -408,7 +410,7 @@ function openBook(i,fmt,noPush){
   const PB=(k,l)=>b.buy&&b.buy[k]?`<a href="${esc(b.buy[k])}" target="_blank" rel="noopener">${l}</a>`:`<span class="soon">${l}: coming soon</span>`;
   const read=(b.files.pdf||b.files.epub)?`<section class="opt" id="o-read"><h3>Read</h3><p>On your phone, tablet, computer or Kindle.</p>
     <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Send to e-Reader</a>`:""}${B("epub","Buy the ebook")}</div>
-    <div class="picker" hidden><p class="ph">What do you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></section>`:"";
+    <div class="picker" hidden><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></section>`:"";
   const listen=b.files.mp3?`<section class="opt" id="o-listen"><h3>Listen</h3>${b.audioNote?`<p>${esc(b.audioNote)}</p>`:""}
     <audio controls preload="none" src="${url(b,"mp3")}"></audio>
     <details class="sleepd"><summary>Sleep timer and background sounds</summary>
