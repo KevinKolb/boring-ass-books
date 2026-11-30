@@ -106,6 +106,10 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .obtns{display:flex;gap:8px;flex-wrap:wrap}.obtns a{font:600 .85rem Inter,sans-serif;text-decoration:none;border-radius:9px;padding:10px 14px;background:var(--gold);color:#0a0f26}.obtns a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.obtns a:hover{filter:brightness(1.1)}
 .opt audio{width:100%;margin:2px 0 10px}.opt.off{opacity:.6}.opt.off p{margin:0}
 @media(max-width:560px){dialog#dlg{margin:auto auto 0;width:100vw;max-height:92vh;border-radius:18px 18px 0 0}.dhead img{width:70px;height:105px}}
+
+.hero{overflow:hidden}.hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0}.hero .wrap{z-index:1}
+.meteor{position:absolute;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 80%,#fff);box-shadow:0 0 8px 1px rgba(255,255,255,.65);opacity:0;transform:rotate(22deg);animation:meteor var(--t,23s) linear var(--d,4s) infinite}
+@keyframes meteor{0%{opacity:0;transform:translate(0,0) rotate(22deg)}1.2%{opacity:1}5.5%{opacity:0;transform:translate(440px,178px) rotate(22deg)}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -124,7 +128,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 </div></header>
 
 <main id="top">
-<section class="hero has-photo"><div class="wrap">
+<section class="hero has-photo"><div class="hero-sky" aria-hidden="true"><i class="meteor" style="top:10%;left:52%;--t:23s;--d:4s"></i><i class="meteor" style="top:20%;left:18%;--t:31s;--d:16s"></i><i class="meteor" style="top:7%;left:74%;--t:41s;--d:28s"></i></div><div class="wrap">
   <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="cm"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="40" r="36" fill="#000"/></mask></defs><circle cx="46" cy="50" r="38" fill="#f4e6bf" mask="url(#cm)"/><circle cx="30" cy="42" r="4" fill="#e3d1a1" mask="url(#cm)"/><circle cx="36" cy="64" r="6" fill="#e3d1a1" mask="url(#cm)"/></svg>
   <p class="eyebrow">CLASSIC LITERATURE</p>
   <h1>The Classics You Pretended to Read.</h1>
