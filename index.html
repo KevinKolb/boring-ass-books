@@ -424,7 +424,7 @@ function openBook(i,fmt,noPush){
     <p class="tip"><b>Best for sleeping:</b> with full YouTube Premium (not Premium Lite) it keeps playing in the mobile app with your screen off, and there are no ads. Free YouTube shows ads and stops when the screen locks.</p></section>`
     :`<section class="opt off" id="o-listen"><h3>Listen</h3><p>Not recorded yet. Check back soon.</p></section>`;
   const diy=b.files.pdf?`<section class="opt" id="o-print"><h3>Print at home</h3><p>Free, apart from your ink and paper.</p>
-    <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download PDF${b.files.pdf?` (${esc(b.files.pdf)})`:""}</a></div></section>`:"";
+    <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download (${esc(b.files.pdf)})</a></div></section>`:"";
   const paper=`<section class="opt" id="o-order"><h3>Order a printed copy</h3><p>A real book, mailed to your door.</p>
     <div class="obtns">${PB("hardcover","Hardcover")}${PB("paperback","Paperback")}</div></section>`;
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
