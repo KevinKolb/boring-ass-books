@@ -13,11 +13,13 @@ small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.
 <h1>Admin to-do</h1>
 <p class="s">Things only a human can do. Not linked from the site, but this page is public, so keep secrets out. Checkmarks are saved in this browser only.</p>
 <h2>Tools</h2>
-<div class="tools"><a href="/?heroedit">Hero book adjuster</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/kdp/6x9">Hardcover files (6x9)</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/kdp">KDP files</a><a href="https://kdp.amazon.com/">Amazon KDP</a></div>
+<div class="tools"><a href="/?heroedit">Hero book adjuster</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/kdp/6x9">Hardcover files (6x9)</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/kdp">KDP files</a><a href="https://kdp.amazon.com/">Amazon KDP</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/audio">Audiobook files</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">Audiobook progress</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/make_book_audio.py">Audiobook script</a></div>
 <h2>Hardcover</h2>
 <div id="l1"></div>
 <h2>Amazon and KDP</h2>
 <div id="l2"></div>
+<h2>Audiobooks</h2>
+<div id="l4"></div>
 <h2>Site</h2>
 <div id="l3"></div>
 <script>
@@ -33,8 +35,11 @@ l3:[
 ["Decide: require an email or login before download, or a password gate?",""],
 ["About blurb still says \"free except for your own paper and ink.\" Decide if that stays.",""],
 ["Test the iPhone background-sound volume on a real iPhone.","Fix is in, not tested on a device."],
-["Say the word to remove the dead popup code.",""],
-["Watch the repo size as audiobook sections pile up. Keep it well under a few GB.",""]]};
+["Say the word to remove the dead popup code.",""]]};
+L.l4=[
+["Work on audio storage solutions.","The repo is holding every audio section, and a full novel is hundreds of MB. Options to look at: an outside file host, GitHub releases (blocked from Claude sessions), or shorter books first."],
+["Check the repo size now and then. Keep it well under a few GB.",""],
+["The audiobook automation is the scheduled task \"BAB Audiobook Creation\" (every 12 hours, one chapter per run). Find it in your scheduled tasks list.","Its instructions and progress live in CONTEXT.md, tools/make_book_audio.py and audio-state/index.json."]];
 Object.keys(L).forEach(function(k){var el=document.getElementById(k);L[k].forEach(function(it,i){var id=k+i,on=0;try{on=localStorage.getItem('adm_'+id)}catch(e){}
 var lb=document.createElement('label');lb.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span>';
 lb.firstChild.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}};el.appendChild(lb)})});

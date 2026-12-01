@@ -4,7 +4,7 @@ sandbox) can pick up where the last one stopped.
 
 Layout, all committed to main:
   audio/books/<slug>/progress.json   {"next_para": N, "chunks": K}   (progress)
-  audio/books/<slug>/NNN.mp3      one file per ~16 minute section (NNN = chunk number)
+  audio/books/<slug>/NNN.mp3      one file per section (one chapter per run) (NNN = chunk number)
   audio-state/index.json          slug -> {parts:[{u,d}], size_mb, note}; the site reads this
 
   audio_sync.py pull <slug> <workdir>
@@ -55,6 +55,9 @@ def push(slug, work, section, next_para, total):
     ix = json.load(open(ix_path)) if os.path.exists(ix_path) else {}
     e = ix.setdefault(slug, {'parts': []})
     part = {'u': rel, 'd': duration(section)}
+    lf = os.path.join(work, 'section_label.txt')           # written by make_book_audio.py: the chapter this section covers
+    label = open(lf, encoding='utf-8').read().strip() if os.path.exists(lf) else ''
+    if label: part['t'] = label
     if len(e['parts']) > n:
         e['parts'][n] = part
     else:
@@ -63,11 +66,11 @@ def push(slug, work, section, next_para, total):
     e['size_mb'] = round(size / 1e6, 1)
     pct = max(1, round(100 * int(next_para) / max(1, int(total))))
     e['note'] = ('Complete recording.' if int(next_para) >= int(total)
-                 else f'About {pct}% of the book is recorded so far. More is added every 12 hours.')
+                 else f'About {pct}% of the book is recorded so far' + (f' (through {label})' if label else '') + '. One more chapter is added every 12 hours.')
     json.dump(ix, open(ix_path, 'w'), indent=1)
 
     subprocess.run(['git', '-C', repo, 'add', 'audio', 'audio-state'], check=True)
-    subprocess.run(['git', '-C', repo, 'commit', '-m', f'Audio: {slug} section {n + 1}, about {pct}% recorded'], check=True)
+    subprocess.run(['git', '-C', repo, 'commit', '-m', f'Audio: {slug} section {n + 1}' + (f' ({label})' if label else '') + f', about {pct}% recorded'], check=True)
     for attempt in range(3):
         r = subprocess.run(['git', '-C', repo, 'push', 'origin', 'HEAD:main'])
         if r.returncode == 0:

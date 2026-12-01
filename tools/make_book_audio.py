@@ -6,7 +6,7 @@ slug, cover_name = sys.argv[1], sys.argv[2]
 RAW = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/'
 D = f'/home/claude/audiobooks/{slug}'
 os.makedirs(D + '/chunks', exist_ok=True); os.chdir(D)
-SR = 24000; TARGET_WORDS = 1500
+SR = 24000; 
 REL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 
 def fetch(url, dest):
@@ -41,6 +41,40 @@ def worker(shard, n, items, outdir):
         a, _ = k.create(s, voice='af_nicole', speed=0.92, lang='en-us')
         sf.write(f, a, SR); print(shard, i, len(items), flush=True)
 
+
+MAX_WORDS = 6000   # safety cap: a chapter longer than this is recorded in more than one run ("continued")
+ABBR = r'(?:Mr|Mrs|Ms|Messrs|Mme|Mlle|Dr|St|Prof|Capt|Col|Gen|Lt|Sgt|Sr|Jr|Rev|Hon|Gov|Mt|Mons|Esq)'
+def split_sentences(p):
+    """Split at . ; ? ! : but not after Mr. Mrs. Dr. St. and the like, or after a single initial (J. M. Barrie)."""
+    out = []
+    for part in re.split(r'(?<=[.;?!:])\s+', p):
+        if not part.strip(): continue
+        if out and (re.search(r'(?:^|[\s"\u201c\u2018(\[])' + ABBR + r'\.$', out[-1]) or re.search(r'(?:^|[\s"\u201c\u2018(\[])[A-HJ-Z]\.$', out[-1])):
+            out[-1] += ' ' + part
+        else:
+            out.append(part)
+    return out
+
+def pick_chapter(paras, i, first_chunk, title, author):
+    """Return (texts, new_i, label): the rest of the chapter that starts at paragraph i (a whole chapter when i is its heading)."""
+    texts, heads = [], []
+    start_is_head = i < len(paras) and paras[i][0] == 'h'
+    while i < len(paras) and paras[i][0] == 'h':          # one or more consecutive headings (e.g. a volume title, then a chapter title)
+        h = paras[i][1].rstrip('.'); heads.append(h); texts.append(h + '.'); i += 1
+    if heads:
+        label = ', '.join(heads)
+    else:
+        prev = [t for k, t in paras[:i] if k == 'h']
+        label = prev[-1].rstrip('.') if prev else 'Opening'
+        if not first_chunk:
+            texts.append(label + ', continued.'); label += ' (continued)'
+    words = 0
+    while i < len(paras) and paras[i][0] == 'p' and words < MAX_WORDS:
+        texts.append(paras[i][1]); words += len(paras[i][1].split()); i += 1
+    if first_chunk:
+        texts.insert(0, f'{title}, by {author}.')
+    return texts, i, label
+
 def main():
     import numpy as np, soundfile as sf
     fetch(REL + 'kokoro-v1.0.int8.onnx', '/home/claude/audiobooks/kokoro.onnx')
@@ -49,16 +83,13 @@ def main():
     st = json.load(open('state.json')) if os.path.exists('state.json') else {'next_para': 0, 'chunks': 0}
     if st['next_para'] >= len(paras):
         print('BOOK COMPLETE'); return
-    chunk, words, i = [], 0, st['next_para']
-    if st['chunks'] == 0:
-        chunk = [f'{title}, by {author}.']
-    while i < len(paras) and words < TARGET_WORDS:
-        kind, t = paras[i]
-        chunk.append(t if kind == 'p' else t.rstrip('.') + '.'); words += len(t.split()); i += 1
+    chunk, i, label = pick_chapter(paras, st['next_para'], st['chunks'] == 0, title, author)
     items = []
     for pi, p in enumerate(chunk):
-        for s in re.split(r'(?<=[.;?!:])\s+', p):
-            if s.strip(): items.append((pi, s))
+        for s in split_sentences(p):
+            items.append((pi, s))
+    open('section_label.txt', 'w', encoding='utf-8').write(label)
+    print('CHAPTER:', label, '| words:', sum(len(t.split()) for t in chunk), flush=True)
     outdir = f'seg_{st["chunks"]:03d}'; os.makedirs(outdir, exist_ok=True)
     procs = [mp.Process(target=worker, args=(s, 2, items, outdir)) for s in range(2)]
     [p.start() for p in procs]; [p.join() for p in procs]
@@ -77,7 +108,7 @@ def main():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'chunks/chunk_{n:03d}.flac',
         '-i', cover_file(), '-map', '0:a', '-map', '1:v', '-c:v', 'copy', '-disposition:v:0', 'attached_pic',
         '-metadata:s:v:0', 'comment=Cover (front)', '-af', 'lowpass=f=6500,highpass=f=70', '-b:a', '96k',
-        '-metadata', f'title={title} (sleep reading, part {n + 1})', '-metadata', f'artist={author}',
+        '-metadata', f'title={title}: {label}', '-metadata', f'artist={author}',
         '-metadata', 'album=Boring Ass Books', '-metadata', f'track={n + 1}', outname], check=True)
-    print('DONE chunks=%d next_para=%d of %d' % (st['chunks'], st['next_para'], len(paras)))
+    print('DONE chunks=%d next_para=%d of %d chapter=%s' % (st['chunks'], st['next_para'], len(paras), label))
 if __name__ == '__main__': main()
