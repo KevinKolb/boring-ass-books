@@ -183,6 +183,12 @@ BOOKS = [
       start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('Chapter 1. Marseilles')][-1] - 1, fix=fix_monte),
  dict(src='crime.txt', cover=ASSETS / 'crime-and-punishment-cover.jpg', title='Crime and Punishment', author='Fyodor Dostoevsky',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'PART I'][0]),
+ dict(src='looking.txt', cover=ASSETS / 'through-the-looking-glass-cover.jpg', title='Through the Looking-Glass', subtitle='and What Alice Found There', author='Lewis Carroll',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I. Looking-Glass house'][-1]),
+ dict(src='pinocchio.txt', cover=ASSETS / 'pinocchio-cover.jpg', title='Pinocchio', subtitle='The Tale of a Puppet', author='Carlo Collodi',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1], fix=lambda ps: _chapter_then_title(ps, r'CHAPTER [IVXLC]+')),
+ dict(src='struw.txt', cover=ASSETS / 'struwwelpeter-cover.jpg', title='Struwwelpeter', subtitle='Merry Stories and Funny Pictures', author='Heinrich Hoffmann',
+      start=lambda ps: 0, heads=['Cruel Frederick', 'Shock-headed Peter', 'The Dreadful Story of Harriet and the Matches', 'The Story of Augustus', 'The Story of Fidgety Philip', 'The Story of Flying Robert', 'The Story of Johnny Head-in-Air', 'The Story of Little Suck-a-Thumb', 'The Story of the Inky Boys', 'The Story of the Man that went out Shooting']),
 ]
 
 def load(b):

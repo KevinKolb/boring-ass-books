@@ -14,6 +14,9 @@ CREAM = (244, 235, 214)
 W, H = 1024, 1536
 
 COVERS = [
+    dict(art='looking.png', out='through-the-looking-glass-cover.jpg', top=['THROUGH THE','LOOKING-GLASS'], small=None, author='LEWIS CARROLL'),
+    dict(art='pinocchio.png', out='pinocchio-cover.jpg', top=['PINOCCHIO'], small=None, author='CARLO COLLODI'),
+    dict(art='struwwelpeter.png', out='struwwelpeter-cover.jpg', top=['STRUWWELPETER'], small=None, author='HEINRICH HOFFMANN'),
     dict(art='walden.png', out='walden-cover.jpg', top=['WALDEN'], small=None, below='OR, LIFE IN THE WOODS', author='HENRY DAVID THOREAU'),
     dict(art='dracula.png', out='dracula-cover.jpg', top=['DRACULA'], small=None, author='BRAM STOKER'),
     dict(art='pride.png', out='pride-and-prejudice-cover.jpg', top=['PRIDE AND', 'PREJUDICE'], small=None, author='JANE AUSTEN'),

@@ -140,6 +140,21 @@ CONTEXT = {
   ('Written around AD 170–180', [('Roman Empire', 'Marcus spent much of these years on the Danube frontier fighting the Marcomanni and Quadi, while the Antonine Plague swept through the empire.'),
                       ('China', 'Chinese records describe an embassy from the Roman emperor reaching the Han court in 166.')]),
  ],
+ 'Through the Looking-Glass': [
+  ('Published December 1871', [('England', 'Queen Victoria was on the throne and William Gladstone was prime minister.'),
+                      ('United States', 'The Great Chicago Fire burned much of the city in October 1871.')]),
+  ('Set on a snowy November afternoon', [('', 'Alice climbs through the mirror from her sitting room, the same house as the first book but a different dream.')]),
+ ],
+ 'Pinocchio': [
+  ('Published 1881–83', [('Italy', 'Umberto I was king of a country only twenty years old, and the story ran as a serial in a children’s newspaper before it became a book.'),
+                      ('United States', 'President Garfield was shot in 1881, and the Brooklyn Bridge opened in 1883.')]),
+  ('Set in Tuscany, year never named', [('', 'The story moves between a village, a seaside, and a few places that are harder to find on a map.')]),
+ ],
+ 'Struwwelpeter': [
+  ('Published 1845', [('Germany', 'The country was still a loose group of states, three years before the revolutions of 1848. The author was a Frankfurt doctor who first made the book as a Christmas present for his young son.'),
+                      ('United States', 'Texas joined the Union in 1845.')]),
+  ('No setting', [('', 'Ten short cautionary rhymes, each about a child who ignores a rule and pays for it.')]),
+ ],
  'Don Quixote': [
   ('Published 1605 and 1615', [('Spain', 'Philip III was king, and between the two parts the Moriscos were expelled from the country, starting in 1609.'),
                       ('England', 'Guy Fawkes and his fellow plotters tried to blow up Parliament in November 1605.')]),
