@@ -650,7 +650,7 @@ function openBook(i,fmt,noPush){
     +dl(url(b,"mp3"),b.t+".mp3",`Listen later (${esc(b.files.mp3)} download)`)
     +ext(b.yt||"https://www.youtube.com/@boringbooks","Listen on YouTube")
     +(b.buy&&b.buy.audio?ext(b.buy.audio,"Buy audiobook"):"")+`</div>`:`<p class="dq">Not recorded yet. Check back soon.</p>`;
-  const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":"read";
+  const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":(fmt==="read"||fmt==="print"||fmt==="paper"||fmt==="ebook")?"read":"";
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dkeys">${K("read",'<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Read",false)}${K("listen",'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',"Listen",!hasL)}<div class="dpanel" data-p="listen"${start==="listen"?"":" hidden"}>${pListen}</div></div>
     <div class="dpanel" data-p="read"${start==="read"?"":" hidden"}>${pRead}</div></div>`;
