@@ -160,7 +160,7 @@ header.nav{display:none}
 :root{--hero:url('assets/hero/pride.webp')}
 .library-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.library .meta{display:none}.library .search{margin-top:34px}
 </style>
-<script>try{var H=["alice", "carmilla", "carol", "crime", "dorian", "dracula", "eighty", "garden", "gatsby", "great", "grimm", "huck", "hyde", "meditations", "moby", "monte", "oz", "peter", "pooh", "pride", "quixote", "sherlock", "tarzan", "time", "tom", "treasure", "walden", "wind", "wuthering"];document.documentElement.style.setProperty('--hero',"url('assets/hero/"+H[Math.floor(Math.random()*H.length)]+".webp')")}catch(e){}</script>
+<script>try{var H={"alice": 0.24, "carmilla": 0.22, "carol": 0.3, "crime": 0.33, "dorian": 0.27, "dracula": 0.27, "eighty": null, "garden": 0.27, "gatsby": 0.21, "great": 0.21, "grimm": 0.3, "huck": null, "hyde": 0.38, "meditations": 0.25, "moby": 0.34, "monte": 0.47, "oz": 0.26, "peter": 0.29, "pooh": 0.22, "pride": 0.25, "quixote": null, "sherlock": 0.21, "tarzan": 0.22, "time": 0.17, "tom": 0.33, "treasure": 0.24, "walden": null, "wind": 0.16, "wuthering": 0.33};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><div class="shoot"></div></div>
@@ -534,5 +534,6 @@ const QUOTES=[
 (function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
 f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
+<script>(function(){var h=document.querySelector('.hero');if(!h)return;function f(){var e=window.__he;if(e==null)e=.45;var W=h.clientWidth,H=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;if(I<=H+1){h.style.backgroundPosition='center 50%';return}var p=(e*I-.42*H)/(I-H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(1)+'%'}f();addEventListener('resize',f)})()</script>
 </body>
 </html>
