@@ -252,7 +252,7 @@ header.nav{display:none}
 #shareDlg .sh-btns a,#shareDlg .sh-btns button{flex:1;text-align:center;text-decoration:none;color:#e9e4d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
 #shareDlg .sh-btns [hidden]{display:none}
 </style>
-<script>try{var H={"alice": 0.33, "carmilla": 0.3, "carol": 0.35, "crime": 0.38, "dorian": 0.37, "dracula": 0.42, "eighty": 0.22, "garden": 0.32, "gatsby": 0.37, "great": 0.31, "grimm": 0.3, "huck": 0.35, "hyde": 0.38, "meditations": 0.44, "moby": 0.47, "monte": 0.6, "oz": 0.15, "peter": 0.35, "pooh": 0.27, "pride": 0.27, "quixote": 0.44, "sherlock": 0.22, "tarzan": 0.22, "time": 0.15, "tom": 0.52, "treasure": 0.17, "walden": null, "wind": 0.2, "wuthering": 0.35, "looking": 0.21, "pinocchio": 0.29, "struwwelpeter": 0.28, "warworlds": null, "invisible": 0.4, "moreau": 0.42, "leagues": null, "flatland": null, "pkd": 0.29};var K=Object.keys(H),N,R=[],L=null;try{R=JSON.parse(localStorage.getItem('bab_hero_bag')||'[]').filter(function(k){return K.indexOf(k)>-1});L=localStorage.getItem('bab_hero_last')}catch(e){}
+<script>try{var H={"gatsby": 0.23, "great": 0.32, "grimm": 0.31, "huck": 0.34, "hyde": 0.42, "meditations": 0.5, "moby": 0.55, "monte": 0.67, "oz": 0.18, "peter": 0.22, "pooh": 0.31, "pride": 0.26, "quixote": 0.52, "sherlock": 0.25, "tarzan": 0.28, "time": 0.19, "tom": 0.47, "treasure": 0.12, "walden": 0.37, "wind": 0.19, "wuthering": 0.26, "looking": 0.26, "pinocchio": 0.35, "struwwelpeter": 0.62, "warworlds": 0.44, "invisible": 0.48, "moreau": 0.48, "leagues": 0.64, "flatland": 0.62, "pkd": 0.29, "alice": 0.29, "carmilla": 0.25, "carol": 0.36, "crime": 0.5, "dorian": 0.23, "dracula": 0.27, "eighty": 0.37, "garden": 0.37};var K=Object.keys(H),N,R=[],L=null;try{R=JSON.parse(localStorage.getItem('bab_hero_bag')||'[]').filter(function(k){return K.indexOf(k)>-1});L=localStorage.getItem('bab_hero_last')}catch(e){}
 if(!R.length){R=K.filter(function(k){return k!==L});for(var i=R.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=R[i];R[i]=R[j];R[j]=t}}
 N=R.pop();try{localStorage.setItem('bab_hero_bag',JSON.stringify(R));localStorage.setItem('bab_hero_last',N)}catch(e){}
 window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
@@ -772,41 +772,5 @@ const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length
   b.addEventListener("click",()=>{dlg.showModal();cp.textContent="Copy link";inp.select()});
 })();
 </script>
-<script>/* TEMP hero editor: open /?heroedit */
-(function(){
-if(!/[?&]heroedit/.test(location.search))return;
-var h=document.querySelector('.hero');if(!h)return;
-var H0={"alice":.33,"carmilla":.3,"carol":.35,"crime":.38,"dorian":.37,"dracula":.42,"eighty":.22,"garden":.32,"gatsby":.37,"great":.31,"grimm":.3,"huck":.35,"hyde":.38,"meditations":.44,"moby":.47,"monte":.6,"oz":.15,"peter":.35,"pooh":.27,"pride":.27,"quixote":.44,"sherlock":.22,"tarzan":.22,"time":.15,"tom":.52,"treasure":.17,"walden":null,"wind":.2,"wuthering":.35,"looking":.21,"pinocchio":.29,"struwwelpeter":.28,"warworlds":null,"invisible":.4,"moreau":.42,"leagues":null,"flatland":null,"pkd":.29};
-var keys=Object.keys(H0),ed={};try{ed=JSON.parse(localStorage.getItem('bab_hero_edits')||'{}')}catch(e){}
-var cur=window.__hn||keys[0],p=0;
-function dims(){var W=h.clientWidth,Hh=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;return{H:Hh,I:I}}
-function H_(){return h.clientHeight}
-function geo(){var W=h.clientWidth,Hh=h.clientHeight,sc=Math.max(W/1024,Hh/1536);return{H:Hh,I:1536*Math.max(W/1024,Hh/1536)}}
-function eOf(k){return ed[k]!=null?ed[k]:H0[k]}
-function apply(){var g=geo();document.documentElement.style.setProperty('--hero',"url('assets/hero/"+cur+".webp')");
- var e=eOf(cur);if(e==null)e=.45;
- if(g.I<=g.H+1){p=.5;h.style.backgroundPosition='center 50%';return}
- p=(e*g.I-.42*g.H)/(g.I-g.H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(2)+'%'}
-function curE(){var g=geo();return Math.round(((p*(g.I-g.H)+.42*g.H)/g.I)*100)/100}
-var bar=document.createElement('div');bar.id='heBar';
-bar.innerHTML='<b>Hero editor</b> <button id="hePrev">\u25c0</button><select id="heSel"></select><button id="heNext">\u25b6</button> <button id="heSave">Save</button> <button id="heCopy">Copy all saved</button> <span id="heMsg">drag the photo up/down</span>';
-document.body.appendChild(bar);
-var sel=bar.querySelector('#heSel'),msg=bar.querySelector('#heMsg');
-keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
-function show(k){cur=k;sel.value=k;apply();var n=Object.keys(ed).length;msg.textContent=(ed[k]!=null?'saved '+ed[k]:'not saved')+' \u00b7 '+n+' saved'+(H0[k]==null&&ed[k]==null?' \u00b7 (no vertical room on this one)':'')}
-sel.onchange=function(){show(sel.value)};
-bar.querySelector('#hePrev').onclick=function(){show(keys[(keys.indexOf(cur)-1+keys.length)%keys.length])};
-bar.querySelector('#heNext').onclick=function(){show(keys[(keys.indexOf(cur)+1)%keys.length])};
-bar.querySelector('#heSave').onclick=function(){ed[cur]=curE();try{localStorage.setItem('bab_hero_edits',JSON.stringify(ed))}catch(e){}show(cur);msg.textContent='saved '+ed[cur]+' \u00b7 '+Object.keys(ed).length+' saved'};
-bar.querySelector('#heCopy').onclick=function(){var t=JSON.stringify(ed);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.textContent='copied '+Object.keys(ed).length+' values'},function(){prompt('Copy this:',t)})};
-var drag=null;h.style.cursor='grab';h.style.touchAction='none';
-h.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;drag={y:e.clientY,p:p};h.setPointerCapture(e.pointerId);h.style.cursor='grabbing'});
-h.addEventListener('pointermove',function(e){if(!drag)return;var g=geo();if(g.I<=g.H+1)return;var np=drag.p-(e.clientY-drag.y)/(g.I-g.H);p=Math.max(0,Math.min(1,np));h.style.backgroundPosition='center '+(p*100).toFixed(2)+'%';msg.textContent='unsaved \u00b7 '+curE()});
-h.addEventListener('pointerup',function(){drag=null;h.style.cursor='grab'});
-addEventListener('resize',function(){setTimeout(apply,0)});
-setTimeout(function(){show(cur)},0);
-})();
-</script>
-<style>#heBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#101726;border:1px solid #e0c68a;border-radius:12px;padding:10px 12px;color:#e9e4d6;font:600 .85rem Inter,sans-serif;box-shadow:0 8px 30px #000a;max-width:calc(100vw - 20px)}#heBar button,#heBar select{font:600 .85rem Inter,sans-serif;background:#e0c68a;color:#0a0f26;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}#heBar select{background:#222a3d;color:#e9e4d6}#heMsg{font-weight:400;color:#aab0c8}</style>
 </body>
 </html>
