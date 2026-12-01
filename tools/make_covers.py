@@ -52,6 +52,9 @@ COVERS = [
     dict(art='eighty.png', out='around-the-world-in-80-days-cover.jpg', top=['AROUND THE WORLD', 'IN 80 DAYS'], small=None, author='JULES VERNE'),
     dict(art='monte.png', out='count-of-monte-cristo-cover.jpg', top=['THE COUNT OF', 'MONTE CRISTO'], small=None, author='ALEXANDRE DUMAS'),
     dict(art='crime.png', out='crime-and-punishment-cover.jpg', top=['CRIME AND', 'PUNISHMENT'], small=None, author='FYODOR DOSTOEVSKY'),
+    dict(art='warpeace.png', out='war-and-peace-cover.jpg', top=['WAR AND','PEACE'], small=None, author='LEO TOLSTOY'),
+    dict(art='gulliver.png', out='gullivers-travels-cover.jpg', top=['GULLIVER’S','TRAVELS'], small=None, author='JONATHAN SWIFT'),
+    dict(art='lesmis.png', out='les-miserables-cover.jpg', top=['LES','MISÉRABLES'], small=None, author='VICTOR HUGO'),
 ]
 
 def spaced_width(d, text, font, track):

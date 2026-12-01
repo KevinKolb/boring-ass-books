@@ -129,6 +129,31 @@ def fix_monte(ps):
     if cut: ps = ps[:cut[0]]
     return [p for p in ps if not re.fullmatch(r'\d{4}m', p)]
 
+def fix_gulliver(ps):
+    out = []
+    for i, p in enumerate(ps):
+        if p == 'FOOTNOTES:': break
+        p = re.sub(r' ?\{\d+[a-z]?\}', '', p)
+        out.append(p)
+    # chapter argument paragraph (right after "CHAPTER X.") in italics
+    res, k = [], 0
+    for j, p in enumerate(out):
+        if j and re.fullmatch(r'CHAPTER [IVXL]+\.', out[j-1]) and '_' not in p: p = '_' + p + '_'
+        res.append(p)
+    EXTRA_HEADS.update(p for p in res if p.startswith('PART '))
+    return res
+
+def fix_lesmis(ps):
+    for i, p in enumerate(ps):
+        if p.startswith('FOOTNOTES:'): ps = ps[:i]; break
+    out = []
+    for p in ps:
+        if p == 'Enlarge': continue
+        if re.match(r'(VOLUME|BOOK)\b', p) and 'CHAPTER I--' in p: continue   # per-volume contents lists
+        out.append(p)
+    EXTRA_HEADS.update(p for p in out if re.match(r'(VOLUME|BOOK|CHAPTER) [^a-z]*$', p))
+    return out
+
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
@@ -215,6 +240,12 @@ BOOKS = [
  dict(src='pkd.txt', cover=ASSETS / 'second-variety-cover.jpg', title='Second Variety and Other Stories', subtitle='Thirteen Early Stories', author='Philip K. Dick',
       start=lambda ps: 0,
       heads=['Second Variety', 'The Hanging Stranger', 'Beyond Lies the Wub', 'The Variable Man', 'The Defenders', 'The Eyes Have It', 'The Skull', 'The Gun', 'Mr. Spaceship', 'Piper in the Woods', 'The Crystal Crypt', 'Beyond the Door', 'Tony and the Beetles']),
+ dict(src='new_2600.txt', cover=ASSETS / 'war-and-peace-cover.jpg', title='War and Peace', author='Leo Tolstoy',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'BOOK ONE: 1805'][-1]),
+ dict(src='new_829.txt', cover=ASSETS / 'gullivers-travels-cover.jpg', title="Gulliver's Travels", subtitle='Into Several Remote Nations of the World', author='Jonathan Swift',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'THE PUBLISHER TO THE READER.'][-1], fix=fix_gulliver),
+ dict(src='new_135.txt', cover=ASSETS / 'les-miserables-cover.jpg', title='Les Misérables', author='Victor Hugo',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'VOLUME I.--FANTINE.'][-1], fix=fix_lesmis),
 ]
 
 def load(b):
@@ -266,7 +297,7 @@ def make_pdf(b, ps, path):
         last_head = None
         def afterFlowable(self, fl):
             if isinstance(fl, Paragraph) and fl.style.name == 'h':
-                txt = re.sub(r'<[^>]+>', '', fl.text).strip()
+                txt = fl.getPlainText().strip()
                 if not (HEAD.match(txt) or use_caps):
                     return
                 if self.first_on_page is None:
@@ -311,7 +342,7 @@ def make_epub(b, ps, path):
             c.content = f'<h2>{esc(name)}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in cur)
             chapters.append(c)
     for p in ps:
-        if is_head(p) and len(p) < 60:
+        if is_head(p) and (len(p) < 60 or p in EXTRA_HEADS):
             flush(); cur, name = [], p
         else:
             cur.append(p)

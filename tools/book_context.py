@@ -206,4 +206,19 @@ CONTEXT = {
                       ('Soviet Union', 'Stalin died in March 1953, and the arms race he left behind is the backdrop to stories like Second Variety and The Defenders.')]),
   ('Set in the future', [('World', 'Most of them imagine a war that has already gone wrong: radiation, robots, ruined cities and people who are no longer sure who the enemy is.')]),
  ],
+ 'War and Peace': [
+  ('Published 1865–69', [('Russia', 'Serfdom had been abolished in 1861, and Tolstoy wrote the book on his estate at Yasnaya Polyana while the country argued about what its past meant.'),
+                      ('United States', 'The Civil War ended in 1865, Lincoln was assassinated, and the first transcontinental railroad was finished in 1869.')]),
+  ('Set 1805–20', [('Europe', 'Napoleon crowned himself emperor in 1804, beat Austria and Russia at Austerlitz, and marched on Moscow in 1812. The book follows five aristocratic families through all of it.')]),
+ ],
+ "Gulliver's Travels": [
+  ('Published 1726', [('Great Britain', 'Robert Walpole was running the government, the South Sea Bubble had burst six years earlier, and Swift, an Irish clergyman, was disgusted with all of it.'),
+                      ('United States', 'There was no United States yet. The thirteen colonies were British, and Benjamin Franklin was a twenty-year-old printer in Philadelphia.')]),
+  ('Set 1699–1715', [('World', 'Gulliver sails from England to made-up lands in the South Seas, the Pacific and beyond Japan. Each voyage mocks a real habit of European politics, science or war.')]),
+ ],
+ 'Les Misérables': [
+  ('Published 1862', [('France', 'Napoleon III ruled, Hugo was in exile on the island of Guernsey for opposing him, and Paris was being torn up and rebuilt by Baron Haussmann.'),
+                      ('United States', 'The Civil War was in its second year, and Lincoln would issue the Emancipation Proclamation that September.')]),
+  ('Set 1815–32', [('France', 'The story runs from just after Waterloo through the Bourbon restoration to the failed Paris uprising of June 1832, with Jean Valjean on the run the whole way.')]),
+ ],
 }
