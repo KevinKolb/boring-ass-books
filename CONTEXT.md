@@ -19,6 +19,7 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 - Front matter order: cover, Boring Ass Books page, title page, then the book.
 - Show readers what each option is, not file formats. Popup options: Read, Listen, Print at home, Order a printed copy ("Download PDF" is an accepted label). Home page buttons by intent: Read now / Read later / Listen now / Listen later, with Buy options under "Read later". Whole home card opens the book popup; open book is reflected in the URL.
 - One EPUB per book, used for both the site download and Amazon Kindle.
+- Amazon links: any plain Amazon link the owner gives is converted to an affiliate link before it goes in `buy.*` in `index.html`: `https://www.amazon.com/dp/<ASIN>?tag=thegamebureau-20` (a link that already carries a tag is used as given).
 - Paper option will offer Hardcover and Paperback buttons linking to Amazon KDP (coming soon until live).
 - Always embed the most recent cover art inside every MP3, including automated ones.
 - Narration: Kokoro `af_nicole`, speed 0.92 (gentler but steadier than the original), quiet female voice.
