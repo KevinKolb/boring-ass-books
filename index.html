@@ -362,7 +362,7 @@ function card(b){
 const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isAndroid=/Android/.test(ua);
 const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"Opens in Google Play Books or whichever reading app you use.":"Opens in Apple Books, or any ebook app such as Calibre.";
 const dlg=$("#dlg");
-function url(b,k){return encodeURI("library/"+b.t+"."+k)}
+function url(b,k){if(k==="mp3"&&b.audio)return b.audio;return encodeURI("library/"+b.t+"."+k)}
 const AMB=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rain_tin_roof","Tin roof"],["thunderstorm","Storm"],["ocean_waves","Ocean"],["wind","Wind"],["fireplace","Fire"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"],["outerspace","Outerspace"]];
 const amb={cur:"none",vol:50,lvl:1,want:false,canVol:false};
 try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl}catch(e){}
@@ -784,6 +784,8 @@ function routeBook(){
 }
 window.addEventListener("popstate",routeBook);
 routeBook();
+/* Audio published by the scheduled task (tools/audio_sync.py) is listed in audio-state/index.json. */
+fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{let ch=false;BOOKS.forEach(b=>{const a=m[slug(b.t)];if(a){b.audio=a.mp3;b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}}).catch(()=>{});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */
