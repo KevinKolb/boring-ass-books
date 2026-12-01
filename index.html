@@ -159,6 +159,7 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 header.nav{display:none}
 :root{--hero:url('assets/hero/pride.webp')}
 .library-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.library .meta{display:none}.library .search{margin-top:34px}
+.filters{margin-bottom:22px}.morewrap{text-align:center;margin:34px 0 8px}.morebtn{font:600 .95rem Inter,system-ui,sans-serif;padding:12px 28px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}.morebtn:hover{background:var(--gold);color:#101722}.morebtn[hidden]{display:none}
 </style>
 <script>try{var H={"alice": 0.24, "carmilla": 0.22, "carol": 0.3, "crime": 0.33, "dorian": 0.27, "dracula": 0.27, "eighty": null, "garden": 0.27, "gatsby": 0.21, "great": 0.21, "grimm": 0.3, "huck": null, "hyde": 0.38, "meditations": 0.25, "moby": 0.34, "monte": 0.47, "oz": 0.26, "peter": 0.29, "pooh": 0.22, "pride": 0.25, "quixote": null, "sherlock": 0.21, "tarzan": 0.22, "time": 0.17, "tom": 0.33, "treasure": 0.24, "walden": null, "wind": 0.16, "wuthering": 0.33};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
 </head>
@@ -198,6 +199,7 @@ header.nav{display:none}
   </div>
   <div class="meta"><span id="count" role="status" aria-live="polite"></span><span>Public domain, no sign-up</span></div>
   <div class="grid" id="grid"></div>
+  <div class="morewrap"><button type="button" id="more" class="morebtn" hidden>Show more</button></div>
   <div class="empty" id="empty"><b>Nothing by that name.</b>Try a title, an author, or a word like "gothic" or "whale".</div>
 </div></section>
 
@@ -477,6 +479,7 @@ $("#grid").addEventListener("click",e=>{
 dlg.querySelector(".dx").addEventListener("click",closeBook);
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeBook()});
 dlg.addEventListener("close",()=>{if(!window.__keepHash&&location.hash.startsWith("#book/"))history.replaceState(null,"",location.pathname+location.search);dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0});
+let lim=50;
 function render(){
   const q=norm($("#q").value.trim()), words=q.split(/\s+/).filter(Boolean);
   const hits=BOOKS.filter(b=>{
@@ -484,16 +487,19 @@ function render(){
     const hay=norm([b.t,b.a,b.h,b.y,b.tags.join(" ")].join(" "));
     return words.every(w=>hay.includes(w));
   });
-  $("#grid").innerHTML=hits.map(card).join("");
+  const shown=hits.slice(0,lim);
+  $("#grid").innerHTML=shown.map(card).join("");
+  const mb=$("#more");mb.hidden=hits.length<=lim;mb.textContent=`Show more (${hits.length-lim} more)`;
   $("#empty").style.display=hits.length?"none":"block";
   $("#count").textContent=hits.length===BOOKS.length&&!q&&fmt==="all"?`${BOOKS.length} books`:`${hits.length} of ${BOOKS.length} books`;
 }
-$("#q").addEventListener("input",render);
+$("#more").addEventListener("click",()=>{lim+=50;render()});
+$("#q").addEventListener("input",()=>{lim=50;render()});
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render();$("#q").blur()}
 });
-function setFmt(f){fmt=f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()}
+function setFmt(f){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()}
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>setFmt(c.dataset.f)));
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
   const n=a.dataset.nav;
