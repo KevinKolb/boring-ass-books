@@ -13,6 +13,7 @@ from reportlab.platypus import Paragraph
 from reportlab.pdfgen import canvas as pdfcanvas
 sys.path.insert(0, str(Path(__file__).parent))
 import make_kdp as K
+from blurbs import BLURBS
 ROOT = K.ROOT
 WRAP, BW, BH, HINGE = 0.591 * inch, 6.197 * inch, 9.236 * inch, 0.189 * inch
 DPI = 300
@@ -49,8 +50,9 @@ def make(b, slug, pages, out):
     hook = ParagraphStyle('hook', fontName='Crimson-Italic', fontSize=14, leading=18.5, alignment=TA_CENTER, textColor=cream)
     p = Paragraph(K.esc(b['h']), hook); w, h = p.wrap(bw, 2.5 * inch); p.drawOn(c, bx0, y - h); y -= h + 0.3 * inch
     bs = ParagraphStyle('bk', fontName='Crimson', fontSize=11.5, leading=16, alignment=TA_JUSTIFY, textColor=cream)
-    txt = f'{K.esc(b["t"])} by {K.esc(b["a"])}, first published in {b["y"]}. This edition was set by Boring Ass Books for comfortable reading, with notes on the world the book came from.'
-    p = Paragraph(txt, bs); w, h = p.wrap(bw, 3 * inch); p.drawOn(c, bx0, y - h)
+    paras = list(K.BOOKS['frankenstein']['blurb']) if slug == 'frankenstein' else list(BLURBS[slug]) + ['This edition sets the text for comfortable reading, with notes on the world the book came from.']
+    for t in paras:
+        p = Paragraph(K.esc(t), bs); w, h = p.wrap(bw, 4 * inch); p.drawOn(c, bx0, y - h); y -= h + 9
     c.setFillColorRGB(1, 1, 1)   # barcode box, leave blank for KDP
     c.rect(WRAP + BW - 0.5 * inch - 2 * inch, WRAP + 0.76 * inch, 2 * inch, 1.2 * inch, stroke=0, fill=1)
     c.setFillColor(cream); c.setFont('Crimson-Semi', 8.5); c.drawString(bx0, WRAP + 0.9 * inch, 'BORING ASS BOOKS')
