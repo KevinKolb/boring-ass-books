@@ -351,6 +351,8 @@ const ambLevel=()=>[.12,.32,.65][amb.lvl];
 /* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
 const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
 try{ambEl.volume=.5;amb.canVol=ambEl.volume===.5;ambEl.volume=1}catch(e){}
+/* iOS (incl. iPadOS posing as a Mac) may accept the volume property but ignore it, so never trust the read-back there: use the pre-attenuated files. */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))amb.canVol=false;
 let ambFade=null;
 function ambRamp(to,ms,done){
   clearInterval(ambFade);if(!amb.canVol){if(done)done();return}
