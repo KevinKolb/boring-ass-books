@@ -678,7 +678,7 @@ function openBook(i,fmt,noPush){
   const ext=(u,l)=>`<a class="dgo alt" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
   const hasR=!!(b.files.pdf||b.files.epub), hasL=!!b.files.mp3;
   const hasE=!!b.files.epub, hasP=!!b.files.pdf;
-  const subStart=(fmt==="print"||fmt==="paper")?"paper":hasE?"ebook":"paper";
+  const subStart=(fmt==="print"||fmt==="paper")?"paper":fmt==="ebook"?"ebook":"";
   const SK=(id,ic,l)=>`<button type="button" class="dkey dsk" data-sub="${id}" aria-pressed="${subStart===id}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const ordr=`<div class="dbtns dorder" hidden>${b.buy&&b.buy.hardcover?ext(b.buy.hardcover,"Hardcover"):`<span class="dsoon">Hardcover: coming soon</span>`}${b.buy&&b.buy.paperback?ext(b.buy.paperback,"Paperback"):`<span class="dsoon">Paperback: coming soon</span>`}</div>`;
   const subPaper=`<div class="dsub" data-s="paper"${subStart==="paper"?"":" hidden"}>`
