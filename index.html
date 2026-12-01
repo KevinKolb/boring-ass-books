@@ -90,12 +90,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;color:#7f82aa;font-s
 body{background:var(--bg);background-attachment:scroll}.sky{display:none}.nav{background:#080f18f5}.nav .wrap{height:76px}.wrap{max-width:1440px;padding-inline:clamp(20px,5vw,76px)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:clamp(1rem,2.4vw,1.65rem);text-transform:uppercase;letter-spacing:.025em}.logo b{color:inherit}.navlinks{display:flex;gap:20px}.navlinks a{color:var(--ink);text-decoration:none}
 .hero{padding:clamp(65px,9vw,135px) 0 65px;background:radial-gradient(ellipse at 82% 30%,#29435c 0%,#142739 24%,transparent 62%),linear-gradient(110deg,#080f18 25%,#101e2d 80%);border-bottom:1px solid var(--line)}
-.hero.has-photo{background:linear-gradient(90deg,#080f18f5 0%,#080f18b0 42%,#080f1820 100%),url('assets/hero-cathedral.webp') right 35%/cover no-repeat}.hero.has-photo .moon{display:none}
+.hero.has-photo{background:linear-gradient(90deg,#080f18f5 0%,#080f18b0 42%,#080f1820 100%),var(--hero) center 30%/cover no-repeat}.hero.has-photo .moon{display:none}
 .hero .wrap{position:relative}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);max-width:720px;font-weight:500}.hero p{color:var(--ink)}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:.75rem;margin-bottom:20px}.moon{right:8%;top:0;animation:none;opacity:.65;pointer-events:none}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 32px}.actions a{padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;background:var(--gold);color:#101722}.actions a+a{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 .search{display:block}.library-title{font:500 2rem Fraunces,Georgia,serif;margin:40px 0 0}.meta{margin-top:12px}#library,#about{scroll-margin-top:90px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:24px}.card{flex-direction:column;padding:0;gap:0;overflow:hidden;background:#101a25;border-radius:12px}.cover{width:100%;height:auto;aspect-ratio:2/3;border-radius:0;box-shadow:none}.cover img{object-fit:contain}.body{padding:15px;gap:3px}.hook{font-size:.82rem;color:var(--mute)}.tags{display:none}
-@media(max-width:560px){.navlinks{gap:10px;font-size:.8rem}.hero h1{max-width:100%}.moon{right:0;top:-30px;opacity:.2}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:10px}.body h2{font-size:1rem}.hook{display:none}.dl a,.dl span{padding:7px 6px}.nav .wrap{gap:10px}.logo{gap:4px}.logo svg{flex:none}.hero.has-photo{background-image:linear-gradient(90deg,#080f18ed,#080f1840),url('assets/hero-cathedral.webp');background-position:right 18%}}
+@media(max-width:560px){.navlinks{gap:10px;font-size:.8rem}.hero h1{max-width:100%}.moon{right:0;top:-30px;opacity:.2}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:10px}.body h2{font-size:1rem}.hook{display:none}.dl a,.dl span{padding:7px 6px}.nav .wrap{gap:10px}.logo{gap:4px}.logo svg{flex:none}.hero.has-photo{background-image:linear-gradient(90deg,#080f18ed,#080f1840),var(--hero);background-position:center 30%}}
 
 .navlinks{align-items:center}.navlinks a:hover{color:var(--gold)}.navsearch{display:inline-flex;color:var(--ink)}.navsearch svg{width:20px;height:20px}
 .hero .tagline{font-family:Fraunces,Georgia,serif;font-size:clamp(1.15rem,2.4vw,1.6rem);max-width:640px;margin:0 0 28px}
@@ -157,7 +157,9 @@ dialog#dlg::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
 .wk{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-left:.45em;border:1px solid var(--gold);border-radius:50%;font:700 .62em Georgia,serif;color:var(--gold);text-decoration:none;vertical-align:middle;opacity:.85}.wk:hover{opacity:1;background:var(--gold);color:#101722}.wk.sup{font-size:.34em;vertical-align:super;margin-left:.3em}
 @media(min-width:900px){.hero.has-photo{min-height:clamp(430px,44vw,740px);display:flex;align-items:center}.hero.has-photo .wrap{width:100%}}
 header.nav{display:none}
+:root{--hero:url('assets/hero/pride.webp')}
 </style>
+<script>try{var H=["alice", "carmilla", "carol", "crime", "dorian", "dracula", "eighty", "garden", "gatsby", "great", "grimm", "huck", "hyde", "meditations", "moby", "monte", "oz", "peter", "pooh", "pride", "quixote", "sherlock", "tarzan", "time", "tom", "treasure", "walden", "wind", "wuthering"];document.documentElement.style.setProperty('--hero',"url('assets/hero/"+H[Math.floor(Math.random()*H.length)]+".webp')")}catch(e){}</script>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><div class="shoot"></div></div>
