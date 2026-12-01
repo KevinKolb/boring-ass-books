@@ -192,6 +192,21 @@ header.nav{display:none}
 #ply .pc[aria-pressed=true]{background:#e0c68a;color:#0a0f26;border-color:#e0c68a}
 #ply .pvol{display:flex;align-items:center;gap:10px;margin-top:12px}#ply .pvol .vl{font:500 .8rem Inter,sans-serif;color:#aab0c8}
 #ply .ptip{margin:18px 4px 0;font-size:.78rem;color:#8a8fa8;line-height:1.5;text-align:left}
+.dopt{padding:20px 36px 34px;display:flex;flex-direction:column;gap:14px}
+.dkeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dkey{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 8px;border-radius:22px;font:700 2.1rem Fraunces,Georgia,serif;border:3px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.dkey[aria-pressed=true]{background:var(--gold);color:#0a0f26;border-color:var(--gold)}.dkey:disabled{opacity:.4;cursor:default}.dkey:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--gold)}
+.dpap{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;border-radius:16px;font:700 1.1rem Inter,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.dpap[aria-pressed=true]{background:var(--gold);color:#0a0f26;border-color:var(--gold)}.dpap:hover{border-color:var(--gold)}
+.dpanel{display:flex;flex-direction:column;gap:12px;margin-top:4px}.dpanel[hidden]{display:none}
+.dq{margin:0;font-size:1.2rem;color:#cfd3dc;line-height:1.35}
+.drow{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.dr-t{flex:1;min-width:0}.dr-t b{display:block;font-size:1.3rem;line-height:1.25;color:#fff6e0}.dr-t span{display:block;margin-top:4px;font-size:1.05rem;color:var(--mute);line-height:1.35}
+.dgo,.dsoon{flex:none;min-width:190px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:14px;font:700 1.15rem Inter,sans-serif;text-decoration:none;background:var(--gold);color:#0a0f26}
+.dgo.alt{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.28)}.dgo:hover{filter:brightness(1.1)}
+.dsoon{background:transparent;color:var(--mute);border:2px dashed var(--line);font-weight:600}
+.dpanel .picker{margin:-2px 0 0}
+@media(max-width:700px){.dopt{padding:16px 18px 26px}.dkey{font-size:1.7rem;padding:22px 6px}.drow{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.dgo,.dsoon{min-width:0;width:100%}.dr-t b{font-size:1.2rem}}
 </style>
 <script>try{var H={"alice": 0.33, "carmilla": 0.3, "carol": 0.35, "crime": 0.38, "dorian": 0.37, "dracula": 0.42, "eighty": 0.22, "garden": 0.32, "gatsby": 0.37, "great": 0.31, "grimm": 0.3, "huck": 0.35, "hyde": 0.38, "meditations": 0.44, "moby": 0.47, "monte": 0.6, "oz": 0.15, "peter": 0.35, "pooh": 0.27, "pride": 0.27, "quixote": 0.44, "sherlock": 0.22, "tarzan": 0.22, "time": 0.15, "tom": 0.52, "treasure": 0.17, "walden": null, "wind": 0.2, "wuthering": 0.35, "looking": 0.21, "pinocchio": 0.29, "struwwelpeter": 0.28, "warworlds": null, "invisible": 0.4, "moreau": 0.42, "leagues": null, "flatland": null, "pkd": 0.29};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
 </head>
@@ -360,6 +375,11 @@ function printNow(u){
   }catch(e){tab()}
 }
 function wireScreen(i,b){
+  const tabs=dlg.querySelectorAll("[data-tab]");
+  tabs.forEach(t=>t.addEventListener("click",()=>{
+    tabs.forEach(x=>x.setAttribute("aria-pressed",x===t));
+    dlg.querySelectorAll(".dpanel").forEach(p=>p.hidden=p.dataset.p!==t.dataset.tab);
+  }));
   const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
   const ls=dlg.querySelector('[data-act=listen]');if(ls)ls.addEventListener("click",e=>{e.preventDefault();openPlayer(i)});
@@ -542,20 +562,36 @@ function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
   const PB=(k,l)=>b.buy&&b.buy[k]?`<a href="${esc(b.buy[k])}" target="_blank" rel="noopener">${l}</a>`:`<span class="soon">${l}: coming soon</span>`;
-  const read=(b.files.pdf||b.files.epub)?`<section class="opt" id="o-read"><h3>Online or as an ebook</h3><p>On your phone, tablet, computer or Kindle.</p>
-    <div class="obtns"><a href="#" role="button" data-act="read">Read ${esc(short(b.t))} Right Here Right Now</a>${b.files.epub?`<a class="alt" href="#" role="button" data-act="picker" aria-expanded="false">Get it as an ebook</a>`:""}${B("epub","Buy the ebook")}</div>
-    <div class="picker" hidden><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div></section>`:"";
-  const listen=b.files.mp3?`<section class="opt" id="o-listen"><h3>Online or as a download</h3><p>On your phone, tablet or computer. A calm voice, AI-generated, made for drifting off.</p>
-    <div class="obtns"><a href="#" role="button" data-act="listen">Listen to ${esc(short(b.t))} Right Here Right Now</a><a class="alt" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3">Get it as a download (${esc(b.files.mp3)})</a>${B("audio","Buy the audiobook")}<a class="alt" href="${b.yt||"https://www.youtube.com/@boringbooks"}" target="_blank" rel="noopener">Listen on YouTube</a></div></section>`
-    :`<section class="opt off" id="o-listen"><h3>Audiobook</h3><p>Not recorded yet. Check back soon.</p></section>`;
-  const diy=b.files.pdf?`<section class="opt" id="o-print"><h3>Print at home</h3><p>Free, apart from your ink and paper.</p>
-    <div class="obtns"><a href="#" role="button" data-act="print">Print now</a><a class="alt" href="${url(b,"pdf")}" download="${esc(b.t)}.pdf">Download to print later (${esc(b.files.pdf)})</a></div></section>`:"";
-  const paper=`<section class="opt${b.files.pdf?"":" solo"}" id="o-order"><h3>Order a printed copy</h3><p>A real book, mailed to your door.</p>
-    <div class="obtns">${PB("hardcover","Hardcover")}${PB("paperback","Paperback")}</div></section>`;
+  const row=(t,h,btn)=>`<div class="drow"><div class="dr-t"><b>${t}</b>${h?`<span>${h}</span>`:""}</div>${btn}</div>`;
+  const go=(act,l,pri)=>`<a class="dgo${pri?"":" alt"}" href="#" role="button" data-act="${act}">${l}</a>`;
+  const dl=(u,nm,l)=>`<a class="dgo alt" href="${u}" download="${esc(nm)}">${l}</a>`;
+  const soon=`<span class="dsoon">Coming soon</span>`;
+  const ext=(u,l)=>`<a class="dgo alt" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`;
+  const hasR=!!(b.files.pdf||b.files.epub), hasL=!!b.files.mp3;
+  const pRead=hasR?`<p class="dq">Two ways to read it. Pick one.</p>`
+    +row("Read it on this page","Opens full screen, easy on the eyes. Nothing to install.",go("read","Read now",1))
+    +(b.files.epub?row("Save the ebook","A file for Kindle, Apple Books or any reading app.",go("picker","Save ebook",0))
+      +`<div class="picker" hidden><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div>`:"")
+    +(b.buy&&b.buy.epub?row("Buy the ebook","",ext(b.buy.epub,"Buy ebook")):""):`<p class="dq">Not available yet.</p>`;
+  const pListen=hasL?`<p class="dq">Three ways to listen. Pick one.</p>`
+    +row("Listen on this page","Opens full screen, with a sleep timer and soft background sounds.",go("listen","Listen now",1))
+    +row("Save the audio",`${esc(b.files.mp3)}. Plays in any audio app.`,dl(url(b,"mp3"),b.t+".mp3","Save audio"))
+    +row("Listen on YouTube","Plays in the YouTube app. Best with YouTube Premium.",ext(b.yt||"https://www.youtube.com/@boringbooks","Open YouTube"))
+    +(b.buy&&b.buy.audio?row("Buy the audiobook","",ext(b.buy.audio,"Buy audiobook")):""):`<p class="dq">Not recorded yet. Check back soon.</p>`;
+  const pPaper=`<p class="dq">Print it yourself, or have a real book mailed to you.</p>`
+    +(b.files.pdf?row("Print it now","Free, apart from your ink and paper.",go("print","Print now",1))
+      +row("Save the printable pages",`${esc(b.files.pdf)}. A PDF to print whenever you like.`,dl(url(b,"pdf"),b.t+".pdf","Save PDF")):"")
+    +row("Hardcover, mailed to you","",b.buy&&b.buy.hardcover?ext(b.buy.hardcover,"Order hardcover"):soon)
+    +row("Paperback, mailed to you","",b.buy&&b.buy.paperback?ext(b.buy.paperback,"Order paperback"):soon);
+  const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":(fmt==="print"||fmt==="paper")?"paper":hasR?"read":hasL?"listen":"paper";
+  const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
+  const dopt=`<div class="dopt"><div class="dkeys">${K("read",'<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Read",!hasR)}${K("listen",'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',"Listen",!hasL)}</div>
+    <button type="button" class="dpap" data-tab="paper" aria-pressed="${start==="paper"}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></svg>Prefer paper? Print it or order a book</button>
+    <div class="dpanel" data-p="read"${start==="read"?"":" hidden"}>${pRead}</div><div class="dpanel" data-p="listen"${start==="listen"?"":" hidden"}>${pListen}</div><div class="dpanel" data-p="paper"${start==="paper"?"":" hidden"}>${pPaper}</div></div>`;
   const G=t=>`<h4 class="grp">${t}</h4>`;
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${b.y}</p><p class="hook">${esc(b.h)}</p></div></header>
-    <div class="opts">${G("Read on paper")+paper+diy+G("Read on a screen")+read+G("Listen")+listen}</div>`;
+    ${dopt}`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
