@@ -772,5 +772,41 @@ const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length
   b.addEventListener("click",()=>{dlg.showModal();cp.textContent="Copy link";inp.select()});
 })();
 </script>
+<script>/* TEMP hero editor: open /?heroedit */
+(function(){
+if(!/[?&]heroedit/.test(location.search))return;
+var h=document.querySelector('.hero');if(!h)return;
+var H0={"alice":.33,"carmilla":.3,"carol":.35,"crime":.38,"dorian":.37,"dracula":.42,"eighty":.22,"garden":.32,"gatsby":.37,"great":.31,"grimm":.3,"huck":.35,"hyde":.38,"meditations":.44,"moby":.47,"monte":.6,"oz":.15,"peter":.35,"pooh":.27,"pride":.27,"quixote":.44,"sherlock":.22,"tarzan":.22,"time":.15,"tom":.52,"treasure":.17,"walden":null,"wind":.2,"wuthering":.35,"looking":.21,"pinocchio":.29,"struwwelpeter":.28,"warworlds":null,"invisible":.4,"moreau":.42,"leagues":null,"flatland":null,"pkd":.29};
+var keys=Object.keys(H0),ed={};try{ed=JSON.parse(localStorage.getItem('bab_hero_edits')||'{}')}catch(e){}
+var cur=window.__hn||keys[0],p=0;
+function dims(){var W=h.clientWidth,Hh=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;return{H:Hh,I:I}}
+function H_(){return h.clientHeight}
+function geo(){var W=h.clientWidth,Hh=h.clientHeight,sc=Math.max(W/1024,Hh/1536);return{H:Hh,I:1536*Math.max(W/1024,Hh/1536)}}
+function eOf(k){return ed[k]!=null?ed[k]:H0[k]}
+function apply(){var g=geo();document.documentElement.style.setProperty('--hero',"url('assets/hero/"+cur+".webp')");
+ var e=eOf(cur);if(e==null)e=.45;
+ if(g.I<=g.H+1){p=.5;h.style.backgroundPosition='center 50%';return}
+ p=(e*g.I-.42*g.H)/(g.I-g.H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(2)+'%'}
+function curE(){var g=geo();return Math.round(((p*(g.I-g.H)+.42*g.H)/g.I)*100)/100}
+var bar=document.createElement('div');bar.id='heBar';
+bar.innerHTML='<b>Hero editor</b> <button id="hePrev">\u25c0</button><select id="heSel"></select><button id="heNext">\u25b6</button> <button id="heSave">Save</button> <button id="heCopy">Copy all saved</button> <span id="heMsg">drag the photo up/down</span>';
+document.body.appendChild(bar);
+var sel=bar.querySelector('#heSel'),msg=bar.querySelector('#heMsg');
+keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
+function show(k){cur=k;sel.value=k;apply();var n=Object.keys(ed).length;msg.textContent=(ed[k]!=null?'saved '+ed[k]:'not saved')+' \u00b7 '+n+' saved'+(H0[k]==null&&ed[k]==null?' \u00b7 (no vertical room on this one)':'')}
+sel.onchange=function(){show(sel.value)};
+bar.querySelector('#hePrev').onclick=function(){show(keys[(keys.indexOf(cur)-1+keys.length)%keys.length])};
+bar.querySelector('#heNext').onclick=function(){show(keys[(keys.indexOf(cur)+1)%keys.length])};
+bar.querySelector('#heSave').onclick=function(){ed[cur]=curE();try{localStorage.setItem('bab_hero_edits',JSON.stringify(ed))}catch(e){}show(cur);msg.textContent='saved '+ed[cur]+' \u00b7 '+Object.keys(ed).length+' saved'};
+bar.querySelector('#heCopy').onclick=function(){var t=JSON.stringify(ed);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.textContent='copied '+Object.keys(ed).length+' values'},function(){prompt('Copy this:',t)})};
+var drag=null;h.style.cursor='grab';h.style.touchAction='none';
+h.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;drag={y:e.clientY,p:p};h.setPointerCapture(e.pointerId);h.style.cursor='grabbing'});
+h.addEventListener('pointermove',function(e){if(!drag)return;var g=geo();if(g.I<=g.H+1)return;var np=drag.p-(e.clientY-drag.y)/(g.I-g.H);p=Math.max(0,Math.min(1,np));h.style.backgroundPosition='center '+(p*100).toFixed(2)+'%';msg.textContent='unsaved \u00b7 '+curE()});
+h.addEventListener('pointerup',function(){drag=null;h.style.cursor='grab'});
+addEventListener('resize',function(){setTimeout(apply,0)});
+setTimeout(function(){show(cur)},0);
+})();
+</script>
+<style>#heBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#101726;border:1px solid #e0c68a;border-radius:12px;padding:10px 12px;color:#e9e4d6;font:600 .85rem Inter,sans-serif;box-shadow:0 8px 30px #000a;max-width:calc(100vw - 20px)}#heBar button,#heBar select{font:600 .85rem Inter,sans-serif;background:#e0c68a;color:#0a0f26;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}#heBar select{background:#222a3d;color:#e9e4d6}#heMsg{font-weight:400;color:#aab0c8}</style>
 </body>
 </html>
