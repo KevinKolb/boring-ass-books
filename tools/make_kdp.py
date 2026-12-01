@@ -40,7 +40,7 @@ BOOKS = {
                'then recoils in horror and runs from what he has made. Abandoned and alone, the creature learns to speak, to read, and to hate.',
                'Mary Shelley began the story at eighteen, during a rainy summer by Lake Geneva. It has been retold ever since, '
                'but the original is stranger, sadder, and far more interesting than the movies.',
-               'This edition sets the 1818 text for comfortable reading. Free to read, download or print at boringassbooks.com.'],
+               'This edition sets the 1818 text for comfortable reading.'],
     ),
 }
 
@@ -119,8 +119,7 @@ def interior(key, out_path, pad_to_even=False):
     s += [Spacer(1, 1.7 * inch), Paragraph(esc(m['title']).upper(), tp), Paragraph(f'<i>{esc(m["subtitle"])}</i>', ParagraphStyle('st', parent=center, fontSize=14, leading=18, spaceAfter=40)),
           Paragraph(esc(m['author']), ParagraphStyle('au', parent=center, fontSize=15, leading=19)), Spacer(1, 2.2 * inch),
           Paragraph('Boring Ass Books', ParagraphStyle('pb', parent=center, fontName='Crimson-Italic', fontSize=11)), Paragraph('boringassbooks.com', center), PageBreak()]
-    s += [Spacer(1, 3.0 * inch), Paragraph(f'<i>{esc(m["title"])}</i> is in the public domain. This edition was set and printed by Boring Ass Books. '
-                                           'You can read it, download it and print it for free at boringassbooks.com.', small),
+    s += [Spacer(1, 3.0 * inch), Paragraph(f'<i>{esc(m["title"])}</i> is in the public domain. This edition was set by Boring Ass Books, boringassbooks.com.', small),
           Spacer(1, 8)]
     for label, txt in data.get('ctx', []):
         s.append(Paragraph(f'<b>{label}.</b> {txt}', small))
