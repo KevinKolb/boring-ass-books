@@ -14,7 +14,7 @@ CREAM = (244, 235, 214)
 W, H = 1024, 1536
 
 COVERS = [
-    dict(art='pkd.png', bottom=True, out='second-variety-cover.jpg', top=['SECOND VARIETY','AND OTHER STORIES'], small=None, below='THIRTEEN EARLY STORIES', author='PHILIP K. DICK'),
+    dict(art='pkd.png', out='second-variety-cover.jpg', top=['SECOND VARIETY','AND OTHER STORIES'], small=None, below='THIRTEEN EARLY STORIES', author='PHILIP K. DICK'),
     dict(art='warworlds.png', bottom=True, out='the-war-of-the-worlds-cover.jpg', top=['THE WAR OF','THE WORLDS'], small=None, author='H. G. WELLS'),
     dict(art='invisible.png', out='the-invisible-man-cover.jpg', top=['THE INVISIBLE','MAN'], small=None, author='H. G. WELLS'),
     dict(art='moreau.png', out='the-island-of-doctor-moreau-cover.jpg', top=['THE ISLAND OF','DOCTOR MOREAU'], small=None, author='H. G. WELLS'),
