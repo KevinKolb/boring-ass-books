@@ -28,13 +28,14 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 ## Audiobook automation
 Scheduled task "Audiobook Creation" runs every 12 hours. Each run narrates about 5 pages of one book, starting with a starter section for every book, then a round robin on the book with fewest sections.
 
-Each run starts in an empty sandbox, so progress is kept in GitHub:
-- Release `audio` holds `<slug>.mp3` (the full audiobook so far) and `<slug>-progress.tar.gz` (state.json and chunks).
-- `python3 tools/audio_sync.py pull <slug> <workdir>` restores progress before a run; `... push <slug> <workdir> <mp3> <next_para> <total>` publishes after it.
-- `audio-state/index.json` is committed to `main`; the site reads it on load.
-- Frankenstein's first section is committed directly as `library/Frankenstein.mp3`. The automation does not yet have its saved progress, so the first Frankenstein run after this change starts over unless its chunks are uploaded.
-
-Requirement: the scheduled task's environment must have push access to this repo. If `audio_sync.py push` fails, the run must say so plainly and still send the MP3 to the owner.
+Each run starts in an empty sandbox, so progress lives in the repo (GitHub release uploads are blocked from Claude sessions; plain `git push` works):
+- `audio/books/<slug>/NNN.mp3`: one ~16 minute section per run. Sections are never merged, so the repo only grows by the new file.
+- `audio/books/<slug>/progress.json`: `{next_para, chunks}`. (Not called `state.json`, which `.gitignore` excludes.)
+- `audio-state/index.json`: slug -> list of section files with durations, size, and a progress note. The site reads it on load and its player plays the sections back to back as one timeline.
+- Run order: `python3 tools/audio_sync.py pull <slug> <dir>`, then `tools/make_book_audio.py <slug> <cover>`, then `python3 tools/audio_sync.py push <slug> <dir> <section mp3> <next_para> <total>`.
+- Frankenstein's first section is `library/Frankenstein.mp3` (listed as part 0); its progress was seeded at paragraph 19. `tools/make_next_audio.py` is retired; every book now uses `make_book_audio.py`.
+- Size: a full-length novel is hundreds of MB of audio. Watch total repo size (keep well under a few GB) and favor shorter books first.
+- If `audio_sync.py push` fails, the run must say so plainly and still send the section MP3 to the owner.
 
 ## Contacts and accounts
 Project Google account: boringassbooks@gmail.com.

@@ -362,7 +362,7 @@ function card(b){
 const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isAndroid=/Android/.test(ua);
 const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"Opens in Google Play Books or whichever reading app you use.":"Opens in Apple Books, or any ebook app such as Calibre.";
 const dlg=$("#dlg");
-function url(b,k){if(k==="mp3"&&b.audio)return b.audio;return encodeURI("library/"+b.t+"."+k)}
+function url(b,k){if(k==="mp3"&&b.parts&&b.parts.length)return b.parts[0].u;return encodeURI("library/"+b.t+"."+k)}
 const AMB=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rain_tin_roof","Tin roof"],["thunderstorm","Storm"],["ocean_waves","Ocean"],["wind","Wind"],["fireplace","Fire"],["night_crickets","Crickets"],["brown_noise","Brown noise"],["deep_drone","Deep hum"],["outerspace","Outerspace"]];
 const amb={cur:"none",vol:50,lvl:1,want:false,canVol:false};
 try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl}catch(e){}
@@ -585,18 +585,30 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <audio id="paud" preload="metadata" playsinline></audio>`;
 document.body.appendChild(ply);
 const PA=ply.querySelector("#paud");window.__pa=PA;
-const P={i:-1,slug:"",saveT:0,speeds:[1,1.25,1.5,0.85],si:0,drag:false};
+const P={i:-1,slug:"",saveT:0,speeds:[1,1.25,1.5,0.85],si:0,drag:false,pi:0,off:0};
+/* A book can be several back-to-back files (b.parts, from audio-state/index.json). These helpers present them as one timeline. */
+function PT(){const b=BOOKS[P.i];return b&&b.parts&&b.parts.length>1?b.parts:null}
+function pTot(){const p=PT();return p?p.reduce((s,x)=>s+x.d,0):PA.duration}
+function pCur(){return (PT()?P.off:0)+(PA.currentTime||0)}
+function pGo(t,play){
+  const p=PT();if(!p){PA.currentTime=t;return}
+  let o=0,k=0;for(;k<p.length-1&&t>=o+p[k].d;k++)o+=p[k].d;
+  const local=Math.max(0,t-o);
+  if(k===P.pi){PA.currentTime=local;P.off=o;return}
+  const was=play===undefined?!PA.paused:play;P.pi=k;P.off=o;PA.src=p[k].u;
+  PA.addEventListener("loadedmetadata",()=>{PA.currentTime=local;if(was){const q=PA.play();if(q&&q.catch)q.catch(()=>{})}},{once:true});PA.load();
+}
 const fmtT=t=>{if(!isFinite(t)||t<0)return"–:––";t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
 function pSync(){
-  const d=PA.duration,c=PA.currentTime||0;
+  const d=pTot(),c=pCur();
   if(!P.drag&&isFinite(d)&&d>0)ply.querySelector("#pseek").value=Math.round(c/d*1000);
   ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);
 }
 function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerHTML=pl?IC.pause:IC.play;b.setAttribute("aria-label",pl?"Pause":"Play")}
-function pSave(){if(P.slug&&isFinite(PA.currentTime)&&PA.currentTime>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(PA.currentTime)))}catch(e){}}}
+function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)))}catch(e){}}}
 PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(BOOKS[P.i],PA);if(slp.mins&&!slp.end)slpArm(PA)});
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
-PA.addEventListener("ended",()=>{pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
+PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 PA.addEventListener("timeupdate",()=>{pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
 PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
 function openPlayer(i,noPush){
@@ -613,8 +625,8 @@ function openPlayer(i,noPush){
   if(!noPush&&location.hash!=="#listen/"+sl)history.pushState({p:1},"","#listen/"+sl);
   if(P.slug!==sl){
     PA.pause();slpClear();slp.mins=0;ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));slpLabel("fades out and stops");
-    P.slug=sl;P.i=i;PA.src=url(b,"mp3");
-    PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&isFinite(PA.duration)&&p<PA.duration-5)PA.currentTime=p;pSync()},{once:true});
+    P.slug=sl;P.i=i;P.pi=0;P.off=0;PA.src=url(b,"mp3");
+    PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&p<pTot()-5)pGo(p,false);pSync()},{once:true});
     PA.load();
   }
   P.i=i;pBtn();pSync();
@@ -631,8 +643,8 @@ ply.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.id==="pback")closePlayer();
   else if(t.id==="pplay"){if(PA.paused){const p=PA.play();if(p&&p.catch)p.catch(()=>{})}else PA.pause()}
-  else if(t.id==="pb15")PA.currentTime=Math.max(0,PA.currentTime-15);
-  else if(t.id==="pf30")PA.currentTime=Math.min(PA.duration||1e9,PA.currentTime+30);
+  else if(t.id==="pb15")pGo(Math.max(0,pCur()-15));
+  else if(t.id==="pf30")pGo(Math.min(pTot()||1e9,pCur()+30));
   else if(t.id==="pspd"){P.si=(P.si+1)%P.speeds.length;PA.playbackRate=P.speeds[P.si];t.textContent="Speed "+P.speeds[P.si]+"×"}
   else if(t.dataset.sl!=null){
     slp.mins=+t.dataset.sl;ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x===t));slpArm(PA);
@@ -649,8 +661,8 @@ ply.addEventListener("click",e=>{
   }
 });
 const pk=ply.querySelector("#pseek");
-pk.addEventListener("input",()=>{P.drag=true;if(isFinite(PA.duration))ply.querySelector("#pcur").textContent=fmtT(pk.value/1000*PA.duration)});
-pk.addEventListener("change",()=>{if(isFinite(PA.duration))PA.currentTime=pk.value/1000*PA.duration;P.drag=false});
+pk.addEventListener("input",()=>{P.drag=true;if(isFinite(pTot()))ply.querySelector("#pcur").textContent=fmtT(pk.value/1000*pTot())});
+pk.addEventListener("change",()=>{if(isFinite(pTot()))pGo(pk.value/1000*pTot());P.drag=false});
 document.addEventListener("keydown",e=>{if(ply.hidden)return;if(e.key==="Escape"){e.preventDefault();closePlayer()}else if(e.key===" "&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="INPUT"){e.preventDefault();ply.querySelector("#pplay").click()}});
 window.addEventListener("pagehide",pSave);
 
@@ -785,7 +797,7 @@ function routeBook(){
 window.addEventListener("popstate",routeBook);
 routeBook();
 /* Audio published by the scheduled task (tools/audio_sync.py) is listed in audio-state/index.json. */
-fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{let ch=false;BOOKS.forEach(b=>{const a=m[slug(b.t)];if(a){b.audio=a.mp3;b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}}).catch(()=>{});
+fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{let ch=false;BOOKS.forEach(b=>{const a=m[slug(b.t)];if(a&&a.parts&&a.parts.length){b.parts=a.parts;b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}}).catch(()=>{});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */

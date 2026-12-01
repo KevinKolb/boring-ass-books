@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # usage: make_book.py <slug> <cover_filename>   (works in /home/claude/audiobooks/<slug>)
+# Before: python3 audio_sync.py pull <slug> <dir>.  After 'DONE': python3 audio_sync.py push <slug> <dir> <section.mp3> <next_para> <total>
 import os, re, sys, json, glob, subprocess, urllib.request, multiprocessing as mp
 slug, cover_name = sys.argv[1], sys.argv[2]
 RAW = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/'
@@ -71,13 +72,12 @@ def main():
     y = np.concatenate(out); y = y / max(abs(y).max(), 1e-6) * 0.3
     sf.write(f'chunks/chunk_{st["chunks"]:03d}.flac', y, SR)
     st['chunks'] += 1; st['next_para'] = i; json.dump(st, open('state.json', 'w'))
-    files = sorted(glob.glob('chunks/chunk_*.flac'))
-    open('list.txt', 'w').write(''.join(f"file '{D}/{f}'\n" for f in files))
-    outname = f'{slug}-sleep-full.mp3'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt',
+    n = st['chunks'] - 1
+    outname = f'{slug}-section-{n:03d}.mp3'  # just this run's ~16 min section; earlier sections are in the repo
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'chunks/chunk_{n:03d}.flac',
         '-i', cover_file(), '-map', '0:a', '-map', '1:v', '-c:v', 'copy', '-disposition:v:0', 'attached_pic',
         '-metadata:s:v:0', 'comment=Cover (front)', '-af', 'lowpass=f=6500,highpass=f=70', '-b:a', '96k',
-        '-metadata', f'title={title} (sleep reading)', '-metadata', f'artist={author}',
-        '-metadata', 'album=Boring Ass Books', outname], check=True)
+        '-metadata', f'title={title} (sleep reading, part {n + 1})', '-metadata', f'artist={author}',
+        '-metadata', 'album=Boring Ass Books', '-metadata', f'track={n + 1}', outname], check=True)
     print('DONE chunks=%d next_para=%d of %d' % (st['chunks'], st['next_para'], len(paras)))
 if __name__ == '__main__': main()
