@@ -14,6 +14,11 @@ CREAM = (244, 235, 214)
 W, H = 1024, 1536
 
 COVERS = [
+    dict(art='warworlds.png', bottom=True, out='the-war-of-the-worlds-cover.jpg', top=['THE WAR OF','THE WORLDS'], small=None, author='H. G. WELLS'),
+    dict(art='invisible.png', out='the-invisible-man-cover.jpg', top=['THE INVISIBLE','MAN'], small=None, author='H. G. WELLS'),
+    dict(art='moreau.png', out='the-island-of-doctor-moreau-cover.jpg', top=['THE ISLAND OF','DOCTOR MOREAU'], small=None, author='H. G. WELLS'),
+    dict(art='leagues.png', out='twenty-thousand-leagues-cover.jpg', top=['TWENTY THOUSAND','LEAGUES UNDER','THE SEA'], small=None, author='JULES VERNE'),
+    dict(art='flatland.png', out='flatland-cover.jpg', top=['FLATLAND'], small=None, below='A ROMANCE OF MANY DIMENSIONS', author='EDWIN A. ABBOTT'),
     dict(art='looking.png', bottom=True, out='through-the-looking-glass-cover.jpg', top=['THROUGH THE','LOOKING-GLASS'], small=None, author='LEWIS CARROLL'),
     dict(art='pinocchio.png', out='pinocchio-cover.jpg', top=['PINOCCHIO'], small=None, author='CARLO COLLODI'),
     dict(art='struwwelpeter.png', out='struwwelpeter-cover.jpg', top=['STRUWWELPETER'], small=None, author='HEINRICH HOFFMANN'),

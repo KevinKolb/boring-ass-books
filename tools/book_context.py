@@ -176,4 +176,29 @@ CONTEXT = {
                       ('United States', 'Congress passed the Civil Rights Act over Andrew Johnson’s veto, and the transatlantic telegraph cable was completed in July.')]),
   ('Set in St Petersburg in summer, year never named (usually placed in the mid-1860s)', [('Russia', 'Serfdom had been abolished in 1861, and the capital was filling with people looking for work.')]),
  ],
+ 'The War of the Worlds': [
+  ('Published 1897 (serial) and 1898 (book)', [('United Kingdom', 'Queen Victoria celebrated her Diamond Jubilee in June 1897, with the British Empire at its widest reach. The story first ran in Pearson’s Magazine that spring and summer.'),
+                      ('United States', 'William McKinley was inaugurated in March 1897, and the Klondike gold rush began that summer.')]),
+  ('Set in Surrey and London, around the turn of the century', [('United Kingdom', 'Surrey was a quiet commuter belt, and the story turns an empire’s confidence into a question about being on the receiving end of invasion.')]),
+ ],
+ 'The Invisible Man': [
+  ('Published 1897', [('United Kingdom', 'Queen Victoria’s Diamond Jubilee was held in June, and the story first ran in Pearson’s Weekly earlier in the year.'),
+                      ('United States', 'William McKinley took office in March, and the first Boston Marathon was run in April.')]),
+  ('Set in a Sussex village in a snowy February', [('United Kingdom', 'Röntgen had announced X-rays only two years earlier, so the idea of light passing through matter was still brand new.')]),
+ ],
+ 'The Island of Doctor Moreau': [
+  ('Published 1896', [('United Kingdom', 'The debate over experiments on live animals, vivisection, was loud and public, and Charles Darwin’s ideas were still being fought over.'),
+                      ('United States', 'The Supreme Court ruled in Plessy v. Ferguson in May, and the first modern Olympic Games opened in Athens in April.')]),
+  ('Set 1887 to 1888, on a Pacific island', [('World', 'The story opens with a shipwreck survivor in the South Pacific, a region that European powers were still dividing among themselves.')]),
+ ],
+ 'Twenty Thousand Leagues Under the Sea': [
+  ('Published 1869–70', [('France', 'Napoleon III ruled the Second Empire, and the novel ran as a serial in Pierre-Jules Hetzel’s magazine from 1869.'),
+                      ('United States', 'The first transcontinental railroad was completed in May 1869, the same year the Suez Canal opened.')]),
+  ('Set 1867 to 1868', [('World', 'Sailors reported a mysterious sea monster, which frames the opening, and navies were just starting to build steam-powered armored ships.')]),
+ ],
+ 'Flatland': [
+  ('Published 1884', [('United Kingdom', 'The Third Reform Act extended the vote to many more working men, and the first volume of the Oxford English Dictionary appeared in 1884.'),
+                      ('United States', 'Grover Cleveland won the presidency that November, and the Washington Monument was completed that year.')]),
+  ('Set in a two-dimensional world', [('United Kingdom', 'Abbott, a schoolmaster, used it to poke at Victorian class and the rigid rules about the place of women.')]),
+ ],
 }

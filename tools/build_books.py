@@ -13,9 +13,21 @@ from ebooklib import epub
 SRC, OUT = sys.argv[1], sys.argv[2]
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 os.makedirs(OUT, exist_ok=True)
-HEAD = re.compile(r'^(CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
+HEAD = re.compile(r'^(SECTION|CHAPTER|Chapter|LETTER|Letter|BOOK|Book|PART|Part|VOLUME|Volume|STAVE)\b.{0,60}$')
 
 EXTRA_HEADS = set()
+
+def fix_war(ps):
+    out, i = [], 0
+    while i < len(ps):
+        if re.fullmatch(r'[IVXL]+\.', ps[i]) and i + 1 < len(ps) and ps[i+1].upper() == ps[i+1]:
+            out.append('Chapter ' + ps[i][:-1]); out.append('_' + _title_case(ps[i+1].rstrip('.')) + '_'); i += 2
+        elif ps[i] in ('BOOK ONE', 'BOOK TWO') and i + 1 < len(ps):
+            out.append(ps[i].title()); out.append('_' + _title_case(ps[i+1].rstrip('.')) + '_'); i += 2
+        else:
+            out.append(ps[i]); i += 1
+    return out
+
 
 def is_head(p):
     if p in EXTRA_HEADS: return True
@@ -189,6 +201,17 @@ BOOKS = [
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1], fix=lambda ps: _chapter_then_title(ps, r'CHAPTER [IVXLC]+')),
  dict(src='struw.txt', cover=ASSETS / 'struwwelpeter-cover.jpg', title='Struwwelpeter', subtitle='Merry Stories and Funny Pictures', author='Heinrich Hoffmann',
       start=lambda ps: 0, heads=['Cruel Frederick', 'Shock-headed Peter', 'The Dreadful Story of Harriet and the Matches', 'The Story of Augustus', 'The Story of Fidgety Philip', 'The Story of Flying Robert', 'The Story of Johnny Head-in-Air', 'The Story of Little Suck-a-Thumb', 'The Story of the Inky Boys', 'The Story of the Man that went out Shooting']),
+ dict(src='warworlds.txt', cover=ASSETS / 'the-war-of-the-worlds-cover.jpg', title='The War of the Worlds', author='H. G. Wells',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'BOOK ONE'][-1], fix=fix_war),
+ dict(src='invisible.txt', cover=ASSETS / 'the-invisible-man-cover.jpg', title='The Invisible Man', subtitle='A Grotesque Romance', author='H. G. Wells',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1], fix=lambda ps: _chapter_then_title(ps, r'CHAPTER [IVXLC]+')),
+ dict(src='moreau.txt', cover=ASSETS / 'the-island-of-doctor-moreau-cover.jpg', title='The Island of Doctor Moreau', author='H. G. Wells',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('I. IN THE DINGEY')][-1], heads={'I. IN THE DINGEY OF THE "LADY VAIN."'}),
+ dict(src='leagues.txt', cover=ASSETS / 'twenty-thousand-leagues-cover.jpg', title='Twenty Thousand Leagues Under the Sea', author='Jules Verne',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'PART ONE'][-1],
+      fix=lambda ps: [p for p in _chapter_then_title(ps, r'CHAPTER [IVXLC]+') if not (p.upper() == p and len(p) < 40 and not p.startswith(('PART', 'CHAPTER')))]),
+ dict(src='flatland.txt', cover=ASSETS / 'flatland-cover.jpg', title='Flatland', subtitle='A Romance of Many Dimensions', author='Edwin A. Abbott',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'PART 1'][-1]),
 ]
 
 def load(b):
