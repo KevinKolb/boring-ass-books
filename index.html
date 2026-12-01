@@ -715,9 +715,10 @@ function openBook(i,fmt,noPush){
   const RH=(ic,t)=>`<div class="dlh"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><h3>${t}</h3></div>`;
   const amz=b.buy&&(b.buy.amazon||b.buy.paperback||b.buy.hardcover);
   const rPaper=`<div class="dlrows">`+RH('<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Paper")
+    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.cart,"Order on Amazon","A paperback or hardcover, by mail."):DR(IP.cart,"Order on Amazon","Coming soon."))
     +(hasP?LR(`href="#" role="button" data-act="print"`,IP.print,"Print now","Straight to your printer. Just your paper and ink.")
       +LR(`href="${url(b,"pdf")}" download="${esc(b.t)}.pdf"`,IC.down,"Print later",`A ${esc(b.files.pdf)} PDF to print whenever.`):"")
-    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.cart,"Order on Amazon","A paperback or hardcover, by mail."):DR(IP.cart,"Order on Amazon","Coming soon."))+`</div>`;
+    +`</div>`;
   const rScreen=`<div class="dlrows">`+RH('<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"Screen")
     +(hasE?LR(`href="#" role="button" data-act="read"`,IP.book,"Read now","In your browser. Nothing to install.")
       +LR(`href="#" role="button" data-act="picker"`,IC.down,"Read later",`A ${esc(b.files.epub)} download for your e-reader or phone.`):DR(IP.book,"Read now","Not available yet."))+`</div>`;
