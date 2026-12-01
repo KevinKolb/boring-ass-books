@@ -465,8 +465,6 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <section class="psec"><h3>Sleep timer <span id="pslst">fades out and stops</span></h3><div class="pgrid" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="pc" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></section>
 <section class="psec"><h3>Background sound <span>plays softly under the narration</span></h3><div class="pgrid" role="group" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="pc" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
 <div class="pvol" id="pvol"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="pgrid" role="group" aria-label="Background volume">${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="pc" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></section>
-<p class="ptip"><b>Best for sleeping:</b> turn the timer on, put your phone down, and leave this screen open. Closing it with Back stops the story, and it remembers where you were.</p>
-<div id="pdl" class="ptip"></div>
 </div></div>
 <audio id="paud" preload="metadata" playsinline></audio>`;
 document.body.appendChild(ply);
@@ -495,7 +493,6 @@ function openPlayer(i,noPush){
   ply.querySelector("#pbg").style.backgroundImage=cv?`url('${cv}')`:"";
   const im=ply.querySelector("#pcov");im.src=b.cover||"";im.alt="Cover of "+b.t;im.style.display=b.cover?"":"none";
   ply.querySelector("#ptitle").textContent=b.t;ply.querySelector("#pby").textContent=b.a;
-  ply.querySelector("#pdl").innerHTML=`<a href="${url(b,"mp3")}" download="${esc(b.t)}.mp3" style="color:#e0c68a">Download the MP3 (${esc(b.files.mp3)})</a>${b.yt?` &middot; <a href="${esc(b.yt)}" target="_blank" rel="noopener" style="color:#e0c68a">Listen on YouTube</a>`:""}${b.audioNote?`<br>${esc(b.audioNote)}`:""}`;
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#070b1d";
   if(!noPush&&location.hash!=="#listen/"+sl)history.pushState({p:1},"","#listen/"+sl);
   if(P.slug!==sl){
