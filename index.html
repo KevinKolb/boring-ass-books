@@ -504,11 +504,13 @@ async function openReader(i,noPush){
     rProg();body.focus({preventScroll:true});
   }catch(e){art.innerHTML='<p class="rend">Sorry, this book would not load. Check your connection and try again.</p>'}
 }
+let retFmt=null;
 function closeReader(fromPop){
   if(rdr.hidden)return;
+  retFmt="read";
   rSave();rdr.hidden=true;R.items=null;document.documentElement.style.overflow="";
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#070b1d";
-  if(!fromPop){if(history.state&&history.state.r)history.back();else history.replaceState(null,"",location.pathname+location.search)}
+  if(!fromPop){if(history.state&&history.state.r)history.back();else{history.replaceState(null,"","#book/"+R.slug);routeBook()}}
 }
 rdr.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
@@ -583,10 +585,11 @@ function openPlayer(i,noPush){
 }
 function closePlayer(fromPop){
   if(ply.hidden)return;
+  retFmt="listen";
   pSave();PA.pause();amb.want=false;ambStop(false);slpClear();slp.mins=0;ply.hidden=true;document.documentElement.style.overflow="";
   ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#070b1d";
-  if(!fromPop){if(history.state&&history.state.p)history.back();else history.replaceState(null,"",location.pathname+location.search)}
+  if(!fromPop){if(history.state&&history.state.p)history.back();else{history.replaceState(null,"","#book/"+P.slug);routeBook()}}
 }
 ply.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
@@ -737,7 +740,7 @@ function routeBook(){
   if(i<0){if(dlg.open)dlg.close();return}
   if(dlg.open&&dlg.dataset.i==i)return;
   if(dlg.open)dlg.close();
-  openBook(i,null,true);
+  const rf=retFmt;retFmt=null;openBook(i,rf,true);
 }
 window.addEventListener("popstate",routeBook);
 routeBook();
