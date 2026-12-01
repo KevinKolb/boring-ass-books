@@ -240,6 +240,7 @@ header.nav{display:none}
 #ply .vmeter .pc[aria-pressed=true]::before{background:#e0c68a}
 @media(max-width:420px){#ply .amblist{gap:0 12px}#ply .amblist .pc{font-size:.88rem}}
 .navshare{position:absolute;top:18px;right:clamp(16px,4vw,48px);z-index:6;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#devDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);font:400 .95rem Inter,sans-serif}#devDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}#devDlg .dv-h{display:flex;justify-content:space-between;align-items:flex-start;font:600 1.15rem Fraunces,Georgia,serif;margin-bottom:10px}#devDlg .dv-x{background:none;border:0;color:#aab0c8;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}#devDlg .ph{margin:0 0 10px}.debook{margin-top:14px}
 #shareDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(440px,calc(100vw - 32px));font:400 .95rem Inter,sans-serif}
 #shareDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}
 #shareDlg .sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font:600 1.05rem Fraunces,Georgia,serif}
@@ -443,16 +444,25 @@ function wireScreen(i,b){
   const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
   const ls=dlg.querySelector('[data-act=listen]');if(ls)ls.addEventListener("click",e=>{e.preventDefault();openPlayer(i)});
-  const pk=dlg.querySelector('[data-act=picker]'),pn=dlg.querySelector(".picker");
-  if(!pk||!pn)return;
-  pk.addEventListener("click",e=>{e.preventDefault();pn.hidden=!pn.hidden;pk.setAttribute("aria-expanded",!pn.hidden)});
-  const st=pn.querySelector(".psteps");
-  pn.querySelectorAll("[data-dev]").forEach(c=>c.addEventListener("click",()=>{
-    const d=STEPS[c.dataset.dev];
-    pn.querySelectorAll("[data-dev]").forEach(x=>x.setAttribute("aria-pressed",x===c));
-    st.innerHTML=`<ol>${d.ol.map(x=>`<li>${x}</li>`).join("")}</ol>${d.note?`<p class="note">${d.note}</p>`:""}<div class="obtns"><a href="${url(b,"epub")}" download="${esc(b.t)}.epub">Download the free ebook (${esc(b.files.epub)})</a>${d.link?`<a class="alt" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]}</a>`:""}</div>`;
-    st.hidden=false;
-  }));
+  const pk=dlg.querySelector('[data-act=picker]');
+  if(!pk)return;
+  pk.addEventListener("click",e=>{
+    e.preventDefault();
+    const dd=document.createElement("dialog");dd.id="devDlg";
+    dd.innerHTML=`<div class="dv-h"><span>Read later</span><button type="button" class="dv-x" aria-label="Close">&times;</button></div><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div>`;
+    document.body.appendChild(dd);
+    const st=dd.querySelector(".psteps"),cl=()=>{dd.close();dd.remove()};
+    dd.querySelector(".dv-x").addEventListener("click",cl);
+    dd.addEventListener("click",ev=>{if(ev.target===dd)cl()});
+    dd.addEventListener("cancel",()=>setTimeout(()=>dd.remove(),0));
+    dd.querySelectorAll("[data-dev]").forEach(c=>c.addEventListener("click",()=>{
+      const d=STEPS[c.dataset.dev];
+      dd.querySelectorAll("[data-dev]").forEach(x=>x.setAttribute("aria-pressed",x===c));
+      st.innerHTML=`<ol>${d.ol.map(x=>`<li>${x}</li>`).join("")}</ol>${d.note?`<p class="note">${d.note}</p>`:""}<div class="obtns"><a href="${url(b,"epub")}" download="${esc(b.t)}.epub">Download the free ebook (${esc(b.files.epub)})</a>${d.link?`<a class="alt" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]}</a>`:""}</div>`;
+      st.hidden=false;
+    }));
+    dd.showModal();
+  });
 }
 /* ---------- On-site reader ---------- */
 const rdr=document.createElement("div");rdr.id="rdr";rdr.hidden=true;rdr.setAttribute("role","dialog");rdr.setAttribute("aria-modal","true");rdr.setAttribute("aria-label","Reader");
@@ -640,9 +650,7 @@ function openBook(i,fmt,noPush){
     +(hasP?row("Free, apart from your paper and your ink.","",go("print","Print",0))
       +row(`Download the ${esc(b.files.pdf)} document to print later.`,"",dl(url(b,"pdf"),b.t+".pdf","Save")):"")+`</div>`;
   const subEbook=`<div class="dsub" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+(hasE?
-    row("Opens full screen, easy on the eyes. Nothing to install.","",go("read","Read now",1))
-    +row(`Download the ${esc(b.files.epub)} eBook to read later in a different app or on a different device.`,"",go("picker","Save",0))
-    +`<div class="picker" hidden><p class="ph">Which device will you read on?</p><div class="pchips">${DEV.map(d=>`<button type="button" class="ac" data-dev="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("")}</div><div class="psteps" hidden></div></div>`
+    `<div class="dbtns debook">`+go("read","Read now",1)+go("picker",`Read later (${esc(b.files.epub)} download)`,1)+`</div>`
     +(b.buy&&b.buy.epub?row("","",ext(b.buy.epub,"Buy eBook")):""):`<p class="dq">Not available yet.</p>`)+`</div>`;
   const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":(fmt==="read"||fmt==="print"||fmt==="paper"||fmt==="ebook")?"read":"";
   const pKeys=`<div class="dpanel dsubwrap" data-p="read"${start==="read"?"":" hidden"}>${SK("paper",'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',"Paper")}${SK("ebook",'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"eBook")}</div>`;
