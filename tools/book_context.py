@@ -201,4 +201,9 @@ CONTEXT = {
                       ('United States', 'Grover Cleveland won the presidency that November, and the Washington Monument was completed that year.')]),
   ('Set in a two-dimensional world', [('United Kingdom', 'Abbott, a schoolmaster, used it to poke at Victorian class and the rigid rules about the place of women.')]),
  ],
+ 'Second Variety and Other Stories': [
+  ('Published 1952–54', [('United States', 'The Korean War ended in July 1953, the Soviet Union tested a hydrogen bomb that August, and schools were drilling children to duck and cover. Dick sold these stories to pulp magazines such as Planet Stories, Galaxy and If.'),
+                      ('Soviet Union', 'Stalin died in March 1953, and the arms race he left behind is the backdrop to stories like Second Variety and The Defenders.')]),
+  ('Set in the future', [('World', 'Most of them imagine a war that has already gone wrong: radiation, robots, ruined cities and people who are no longer sure who the enemy is.')]),
+ ],
 }

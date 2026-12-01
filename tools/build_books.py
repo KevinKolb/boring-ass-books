@@ -212,6 +212,9 @@ BOOKS = [
       fix=lambda ps: [p for p in _chapter_then_title(ps, r'CHAPTER [IVXLC]+') if not (p.upper() == p and len(p) < 40 and not p.startswith(('PART', 'CHAPTER')))]),
  dict(src='flatland.txt', cover=ASSETS / 'flatland-cover.jpg', title='Flatland', subtitle='A Romance of Many Dimensions', author='Edwin A. Abbott',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'PART 1'][-1]),
+ dict(src='pkd.txt', cover=ASSETS / 'second-variety-cover.jpg', title='Second Variety and Other Stories', subtitle='Thirteen Early Stories', author='Philip K. Dick',
+      start=lambda ps: 0,
+      heads=['Second Variety', 'The Hanging Stranger', 'Beyond Lies the Wub', 'The Variable Man', 'The Defenders', 'The Eyes Have It', 'The Skull', 'The Gun', 'Mr. Spaceship', 'Piper in the Woods', 'The Crystal Crypt', 'Beyond the Door', 'Tony and the Beetles']),
 ]
 
 def load(b):

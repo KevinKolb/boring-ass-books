@@ -158,9 +158,40 @@ def deep_drone():
         out[:, ch] += lp(noise(color='brown'), 250) * 0.05
     return out
 
+def outerspace():
+    """Spaceship cruising through deep space: soft engine rumble, air-handler hush, faint console blips and slow cold pads."""
+    t = np.arange(M) / SR
+    def snap(f): return round(f * LOOP) / LOOP
+    def one(ch):
+        x = lp(noise(color='brown'), 140) * 0.9 * slow(14, 0.25)                       # engine rumble
+        x += np.sin(2 * np.pi * snap(41 + 0.3 * ch) * t) * 0.35 * (0.8 + 0.2 * np.sin(2 * np.pi * snap(0.11) * t + ch))  # core hum
+        x += np.sin(2 * np.pi * snap(82.2 + 0.4 * ch) * t) * 0.12
+        x += bp(noise(color='pink'), 200, 1400) * 0.07 * slow(18, 0.5)                   # ventilation hush
+        for f0, a in ((660, 0.020), (990, 0.012), (1320, 0.008)):                        # cold shimmering pad
+            for det in (-0.6, 0.5):
+                f = snap(f0 + det * (1 if ch == 0 else -1))
+                lfo = 0.5 + 0.5 * np.sin(2 * np.pi * snap(rng.uniform(0.02, 0.05)) * t + rng.uniform(0, 6.28))
+                x += np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * a * lfo
+        # sparse soft console blips and slow sweeps
+        for _ in range(int(LOOP / 7)):
+            at = int(rng.uniform(0, LOOP) * SR); kind = rng.random()
+            if kind < 0.7:
+                f = rng.choice([880, 1175, 1568, 1760, 2349]); dur = rng.uniform(0.07, 0.16); n = int(dur * SR)
+                env = np.sin(np.pi * np.arange(n) / n) ** 2
+                tone = np.sin(2 * np.pi * f * np.arange(n) / SR) * env * rng.uniform(0.012, 0.03)
+                for rep in range(rng.integers(1, 3)):
+                    o = at + rep * int(0.22 * SR)
+                    if o + n < M: x[o:o + n] += tone
+            else:
+                dur = rng.uniform(2.5, 5); n = int(dur * SR); env = np.sin(np.pi * np.arange(n) / n) ** 2
+                f = np.linspace(rng.uniform(300, 500), rng.uniform(700, 1100), n)
+                if at + n < M: x[at:at + n] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env * 0.02
+        return x
+    return np.stack([one(0), one(1)], axis=1)
+
 TRACKS = dict(rain_gentle=rain_gentle, rain_heavy=rain_heavy, rain_tin_roof=rain_tin_roof, thunderstorm=thunderstorm,
               ocean_waves=ocean, wind=wind, fireplace=fireplace, night_crickets=crickets,
-              brown_noise=brown_noise, deep_drone=deep_drone)
+              brown_noise=brown_noise, deep_drone=deep_drone, outerspace=outerspace)
 
 def lufs(x):
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
