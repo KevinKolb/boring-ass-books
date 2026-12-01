@@ -47,7 +47,7 @@ header,main,footer{position:relative;z-index:1}
 .search input{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:16px 64px 16px 50px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .search input::placeholder{color:#7f82aa}
 .search input:focus{border-color:var(--peri);box-shadow:0 0 0 4px rgba(143,155,255,.18);background:rgba(255,255,255,.08)}
-.search kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 .75rem Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:rgba(255,255,255,.04)}
+.search:focus-within kbd{opacity:0}.search kbd{transition:opacity .15s;position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 .75rem Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:rgba(255,255,255,.04)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 .chip{font:500 .85rem Inter,sans-serif;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:all .2s}
 .sortbar{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--mute);font-size:.85rem}.sortbar select{font:500 .85rem Inter,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}.filters{max-height:none}
@@ -295,8 +295,8 @@ window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--her
   <label class="search">
     <span class="sr" style="position:absolute;left:-9999px">Search books</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search by title, author, or mood" autocomplete="off" spellcheck="false">
-    <kbd aria-hidden="true">/</kbd>
+    <input id="q" type="search" placeholder="Search by title, author, or mood" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" title="Tip: press / to jump here">
+    <kbd aria-hidden="true" title="Press / anywhere to jump to search">/</kbd>
   </label>
   <div class="filters" role="group" aria-label="Filter">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
