@@ -65,8 +65,7 @@ def make(b, slug, pages, out):
     paras = list(K.BOOKS['frankenstein']['blurb']) if slug == 'frankenstein' else list(BLURBS[slug]) + ['This edition sets the text for comfortable reading, with notes on the world the book came from.']
     for t in paras:
         p = Paragraph(K.esc(t), bs); w, h = p.wrap(bw, 4 * inch); p.drawOn(c, bx0, y - h); y -= h + 9
-    c.setFillColorRGB(1, 1, 1)   # barcode box, leave blank for KDP
-    c.rect(WRAP + BW - 0.5 * inch - 2 * inch, WRAP + 0.76 * inch, 2 * inch, 1.2 * inch, stroke=0, fill=1)
+    # No barcode box: KDP prints its own barcode with a white background, so nothing here can misalign. Keep the lower right of the back cover empty.
     c.setFillColor(cream); c.setFont('Crimson-Semi', 8.5); c.drawString(bx0, WRAP + 0.9 * inch, 'BORING ASS BOOKS')
     c.setFont('Crimson', 8.5); c.drawString(bx0, WRAP + 0.75 * inch, 'boringassbooks.com')
     face = pages * 0.0025 * inch
