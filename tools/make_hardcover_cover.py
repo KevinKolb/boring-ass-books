@@ -21,18 +21,30 @@ DPI = 300
 def make(b, slug, pages, out):
     spine = pages * 0.0025 * inch + HINGE
     W = 2 * WRAP + 2 * BW + spine; H = BH + 2 * WRAP
-    art = Image.open(ROOT / b['cover']).convert('RGB')
+    art0 = Image.open(ROOT / b['cover']).convert('RGB')
     fw = int(round((BW + WRAP) / inch * DPI)); fh = int(round(H / inch * DPI))
-    ah = int(round(art.height * fw / art.width)); art = art.resize((fw, ah), Image.LANCZOS)
-    img = Image.new('RGB', (fw, fh)); y0 = (fh - ah) // 2
-    if y0 >= 0:
-        img.paste(art, (0, y0))
-        if y0 > 0:
-            img.paste(art.crop((0, 0, fw, y0)).transpose(Image.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(14)), (0, 0))
-            rem = fh - y0 - ah
-            img.paste(art.crop((0, ah - rem, fw, ah)).transpose(Image.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(14)), (0, y0 + ah))
-    else:   # art taller than panel: centre-crop
-        img.paste(art.crop((0, -y0, fw, -y0 + fh)), (0, 0))
+    # Background: colours taken from the art's own left and right edge strips (no ghosted text), blended across the panel.
+    import numpy as np
+    A = np.asarray(art0, dtype=float); n = max(4, A.shape[1] // 25)
+    L = A[:, :n].mean(axis=1); R = A[:, -n:].mean(axis=1)          # per art row
+    rows = np.clip(np.linspace(0, A.shape[0] - 1, int(round(art0.height * (0.90 * BW / inch * DPI) / art0.width))), 0, A.shape[0] - 1).astype(int)
+    ah0 = len(rows); oy0 = (fh - ah0) // 2
+    idx = np.clip(np.arange(fh) - oy0, 0, ah0 - 1)
+    Lc = L[rows][idx]; Rc = R[rows][idx]
+    t = np.linspace(0, 1, fw)[None, :, None]
+    bgarr = Lc[:, None, :] * (1 - t) + Rc[:, None, :] * t
+    img = Image.fromarray(bgarr.astype('uint8')).filter(ImageFilter.GaussianBlur(25))
+    # Sharp art: 90% of the board width, centred on the board, so the title and author clear KDP's safe zone.
+    aw = int(round(0.90 * BW / inch * DPI)); ah = int(round(art0.height * aw / art0.width))
+    art = art0.resize((aw, ah), Image.LANCZOS)
+    mask = Image.new('L', (aw, ah), 255)
+    from PIL import ImageDraw
+    f = 36
+    for i in range(f):
+        v = int(255 * i / f)
+        ImageDraw.Draw(mask).rectangle([i, i, aw - 1 - i, ah - 1 - i], outline=v)
+    ox = (int(round(BW / inch * DPI)) - aw) // 2; oy = (fh - ah) // 2
+    img.paste(art, (ox, oy), mask)
     px = img.crop((0, fh - 40, fw, fh)).resize((1, 1), Image.BOX).getpixel((0, 0))
     bg = Color(px[0] / 255, px[1] / 255, px[2] / 255)
     tmp = ROOT / 'kdp' / '6x9' / '_front.jpg'; img.save(tmp, quality=95, dpi=(DPI, DPI))
