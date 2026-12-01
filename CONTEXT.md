@@ -3,7 +3,7 @@
 This repo is the single source of truth. The site is served by GitHub Pages at https://boringassbooks.com (domain bought on Cloudflare 2026-11-30, `CNAME` in repo root). Work happens in this repo only, not in any claude.ai artifact.
 
 ## What it is
-An online shop and sleep-friendly library of public domain books, ebooks and audiobooks. Nighttime theme (stars, moon). Tagline: "Now you can fall asleep to them all over again." Everything is currently free direct download; selling printed copies (and possibly EPUB and audio separately) comes later.
+An online shop and sleep-friendly library of public domain books, ebooks and audiobooks. Nighttime theme (stars, moon). Tagline: "Now you can fall asleep to them all over again." Printed copies are sold through Amazon KDP; selling EPUB and audio separately may come later.
 
 ## Where things live
 - `index.html`: the whole site, single page, no build step. `BOOKS` array lists every title.
