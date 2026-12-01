@@ -38,7 +38,7 @@ def worker(shard, n, items, outdir):
     for i, (pi, s) in enumerate(items):
         f = f'{outdir}/{i:04d}_{pi}.wav'
         if i % n != shard or os.path.exists(f): continue
-        a, _ = k.create(s, voice='af_nicole', speed=0.92, lang='en-us')
+        a, _ = k.create(s, voice='af_nicole', speed=1.0, lang='en-us')
         sf.write(f, a, SR); print(shard, i, len(items), flush=True)
 
 
