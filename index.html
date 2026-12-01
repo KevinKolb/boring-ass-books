@@ -197,7 +197,7 @@ header.nav{display:none}
 .dkey{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 8px;border-radius:22px;font:700 2.1rem Fraunces,Georgia,serif;border:3px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
 .dkey[aria-pressed=true]{background:var(--gold);color:#0a0f26;border-color:var(--gold)}.dkey:disabled{opacity:.4;cursor:default}.dkey:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--gold)}
 .dpap{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;border-radius:16px;font:700 1.1rem Inter,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink)}
-.dpap[aria-pressed=true]{background:var(--gold);color:#0a0f26;border-color:var(--gold)}.dpap:hover{border-color:var(--gold)}
+.dpap[aria-pressed=true]{background:var(--gold);color:#0a0f26;border-color:var(--gold)}.dpap:hover{border-color:var(--gold)}.dpap[hidden]{display:none}
 .dpanel{display:flex;flex-direction:column;gap:12px;margin-top:4px}.dpanel[hidden]{display:none}
 .dq{margin:0;font-size:1.2rem;color:#cfd3dc;line-height:1.35}
 .drow{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
@@ -379,6 +379,7 @@ function wireScreen(i,b){
   tabs.forEach(t=>t.addEventListener("click",()=>{
     tabs.forEach(x=>x.setAttribute("aria-pressed",x===t));
     dlg.querySelectorAll(".dpanel").forEach(p=>p.hidden=p.dataset.p!==t.dataset.tab);
+    const pp=dlg.querySelector(".dpap");if(pp)pp.hidden=t.dataset.tab==="listen";
   }));
   const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
@@ -586,7 +587,7 @@ function openBook(i,fmt,noPush){
   const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":(fmt==="print"||fmt==="paper")?"paper":hasR?"read":hasL?"listen":"paper";
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dkeys">${K("read",'<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Read",!hasR)}${K("listen",'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',"Listen",!hasL)}</div>
-    <button type="button" class="dpap" data-tab="paper" aria-pressed="${start==="paper"}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></svg>Prefer paper? Print it or order a book</button>
+    <button type="button" class="dpap" data-tab="paper" aria-pressed="${start==="paper"}"${start==="listen"?" hidden":""}><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></svg>Prefer paper? Print it or order a book</button>
     <div class="dpanel" data-p="read"${start==="read"?"":" hidden"}>${pRead}</div><div class="dpanel" data-p="listen"${start==="listen"?"":" hidden"}>${pListen}</div><div class="dpanel" data-p="paper"${start==="paper"?"":" hidden"}>${pPaper}</div></div>`;
   const G=t=>`<h4 class="grp">${t}</h4>`;
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
