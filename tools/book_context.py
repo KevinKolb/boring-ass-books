@@ -221,4 +221,10 @@ CONTEXT = {
                       ('United States', 'The Civil War was in its second year, and Lincoln would issue the Emancipation Proclamation that September.')]),
   ('Set 1815–32', [('France', 'The story runs from just after Waterloo through the Bourbon restoration to the failed Paris uprising of June 1832, with Jean Valjean on the run the whole way.')]),
  ],
+ 'The Scarlet Letter': [
+  ('Published 1850', [('United States', 'Congress passed the Compromise of 1850, including the Fugitive Slave Act, and Hawthorne wrote the book in Salem after losing his job at the Custom-House.'),
+                      ('Britain', 'Victoria had been queen for thirteen years, and the Great Exhibition in London was a year away.')]),
+  ('Set 1642–49', [('Massachusetts', 'Boston was a small Puritan colony run by magistrates and ministers, with John Winthrop as governor until his death in 1649.'),
+                   ('England', 'The Civil War between King and Parliament was under way, and Charles I was executed in January 1649.')]),
+ ],
 }

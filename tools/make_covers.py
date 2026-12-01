@@ -55,6 +55,7 @@ COVERS = [
     dict(art='warpeace.png', out='war-and-peace-cover.jpg', top=['WAR AND','PEACE'], small=None, author='LEO TOLSTOY'),
     dict(art='gulliver.png', out='gullivers-travels-cover.jpg', top=['GULLIVER’S','TRAVELS'], small=None, author='JONATHAN SWIFT'),
     dict(art='lesmis.png', out='les-miserables-cover.jpg', top=['LES','MISÉRABLES'], small=None, author='VICTOR HUGO'),
+    dict(art='scarlet.png', out='the-scarlet-letter-cover.jpg', top=['THE SCARLET','LETTER'], small=None, author='NATHANIEL HAWTHORNE'),
 ]
 
 def spaced_width(d, text, font, track):
@@ -979,7 +980,9 @@ def huck_art():
 
 import os
 ONLY=os.environ.get('ONLY')
+import os as _os
 for c in COVERS:
+    if _os.environ.get('ONLY_COVER') and c['out'] != _os.environ['ONLY_COVER']: continue
     if ONLY and c['art'].split('.')[0] not in ONLY.split(','): continue
     im = (tom_art() if c['art']=='tom' else huck_art() if c['art']=='huck' else sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2

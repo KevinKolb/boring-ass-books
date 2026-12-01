@@ -154,6 +154,21 @@ def fix_lesmis(ps):
     EXTRA_HEADS.update(p for p in out if re.match(r'(VOLUME|BOOK|CHAPTER) [^a-z]*$', p))
     return out
 
+def fix_scarlet(ps):
+    """Drop the contents list and the second title; turn 'I. THE PRISON DOOR' into 'Chapter I' + italic title."""
+    out = []
+    for p in ps:
+        if p in ('THE SCARLET LETTER', 'INTRODUCTORY TO "THE SCARLET LETTER"'): continue
+        m = re.fullmatch(r'([IVXL]+)\. (.+)', p)
+        if m:
+            out.append(f'Chapter {m.group(1)}'); out.append('_' + _title_case(m.group(2)) + '_')
+        elif p == 'THE CUSTOM-HOUSE':
+            out.append('The Custom-House')
+        else:
+            out.append(p)
+    EXTRA_HEADS.add('The Custom-House')
+    return out
+
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
@@ -246,6 +261,8 @@ BOOKS = [
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'THE PUBLISHER TO THE READER.'][-1], fix=fix_gulliver),
  dict(src='new_135.txt', cover=ASSETS / 'les-miserables-cover.jpg', title='Les Misérables', author='Victor Hugo',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'VOLUME I.--FANTINE.'][-1], fix=fix_lesmis),
+ dict(src='new_33.txt', cover=ASSETS / 'the-scarlet-letter-cover.jpg', title='The Scarlet Letter', subtitle='A Romance', author='Nathaniel Hawthorne',
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'THE CUSTOM-HOUSE'][-1], fix=fix_scarlet),
 ]
 
 def load(b):
