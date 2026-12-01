@@ -240,6 +240,7 @@ header.nav{display:none}
 #ply .vmeter .pc[aria-pressed=true]::before{background:#e0c68a}
 @media(max-width:420px){#ply .amblist{gap:0 12px}#ply .amblist .pc{font-size:.88rem}}
 .navshare{position:absolute;top:18px;right:clamp(16px,4vw,48px);z-index:6;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.dsubwrap .dsub{margin-top:0}.dsubwrap .debook{flex:1;flex-direction:row;flex-wrap:nowrap}.dsubwrap .debook[hidden]{display:none}.dsubwrap .debook .dgo{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=ebook][aria-pressed=true]{display:none}
 #devDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);font:400 .95rem Inter,sans-serif}#devDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}#devDlg .dv-h{display:flex;justify-content:space-between;align-items:flex-start;font:600 1.15rem Fraunces,Georgia,serif;margin-bottom:10px}#devDlg .dv-x{background:none;border:0;color:#aab0c8;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}#devDlg .ph{margin:0 0 10px}.debook{margin-top:14px}
 #shareDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(440px,calc(100vw - 32px));font:400 .95rem Inter,sans-serif}
 #shareDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}
@@ -650,10 +651,10 @@ function openBook(i,fmt,noPush){
     +(hasP?row("Free, apart from your paper and your ink.","",go("print","Print",0))
       +row(`Download the ${esc(b.files.pdf)} document to print later.`,"",dl(url(b,"pdf"),b.t+".pdf","Save")):"")+`</div>`;
   const subEbook=`<div class="dsub" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+(hasE?
-    `<div class="dbtns debook">`+go("read","Read now",1)+go("picker",`Read later (${esc(b.files.epub)} download)`,1)+`</div>`
+    ""
     +(b.buy&&b.buy.epub?row("","",ext(b.buy.epub,"Buy eBook")):""):`<p class="dq">Not available yet.</p>`)+`</div>`;
   const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":(fmt==="read"||fmt==="print"||fmt==="paper"||fmt==="ebook")?"read":"";
-  const pKeys=`<div class="dpanel dsubwrap" data-p="read"${start==="read"?"":" hidden"}>${SK("paper",'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',"Paper")}${SK("ebook",'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"eBook")}</div>`;
+  const pKeys=`<div class="dpanel dsubwrap" data-p="read"${start==="read"?"":" hidden"}>${SK("paper",'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',"Paper")}${SK("ebook",'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"eBook")}${hasE?`<div class="dsub dbtns debook" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+go("read","Read now",1)+go("picker",`Read later (${esc(b.files.epub)} download)`,1)+`</div>`:""}</div>`;
   const pRead=`${subPaper}${subEbook}`;
   const pListen=hasL?`<div class="dbtns dlisten">`
     +go("listen","Listen now",1)
