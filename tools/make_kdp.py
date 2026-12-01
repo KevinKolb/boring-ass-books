@@ -112,19 +112,19 @@ def interior(key, out_path, pad_to_even=False):
     toc.dotsMinLevel = 0
     toc.tableStyle = TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('FONTNAME', (0, 0), (-1, -1), 'Crimson'), ('TOPPADDING', (0, 0), (-1, -1), 0), ('BOTTOMPADDING', (0, 0), (-1, -1), 0)])  # default table font is Helvetica (not embedded)
     s = []
-    # front matter: half title, blank, title page, copyright, contents, blank
-    s += [Spacer(1, 2.3 * inch), Paragraph(esc(m['title']), ParagraphStyle('ht', parent=center, fontName='Crimson-Semi', fontSize=22, leading=26)), PageBreak()]
+    # front matter (owner's order): Boring Ass Books page, blank verso, title page, copyright page, contents, blank
+    nm = ParagraphStyle('nm', parent=center, fontName='Crimson-Semi', fontSize=22, leading=26, spaceAfter=26)
+    s += [Spacer(1, 1.6 * inch), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=center, fontSize=11, spaceAfter=6)), Paragraph('BoringAssBooks.com', nm)]
+    for label, txt in data.get('ctx', []):
+        s.append(Paragraph(f'<b>{label.upper()}.</b> {txt}', small))
+    s.append(PageBreak())
     s += [Blank(), Spacer(1, 1), PageBreak()]
     tp = ParagraphStyle('tp', parent=center, fontName='Crimson-Semi', fontSize=34, leading=38, spaceAfter=10)
-    s += [Spacer(1, 1.7 * inch), Paragraph(esc(m['title']).upper(), tp), Paragraph(f'<i>{esc(m["subtitle"])}</i>' if m.get('subtitle') else '&nbsp;', ParagraphStyle('st', parent=center, fontSize=14, leading=18, spaceAfter=40)),
-          Paragraph(esc(m['author']), ParagraphStyle('au', parent=center, fontSize=15, leading=19)), Spacer(1, 2.2 * inch),
-          Paragraph('Boring Ass Books', ParagraphStyle('pb', parent=center, fontName='Crimson-Italic', fontSize=11)), Paragraph('boringassbooks.com', center), PageBreak()]
-    s += [Spacer(1, 3.0 * inch), Paragraph(f'<i>{esc(m["title"])}</i> is in the public domain. This edition was set by Boring Ass Books, boringassbooks.com.', small),
-          Spacer(1, 8)]
-    for label, txt in data.get('ctx', []):
-        s.append(Paragraph(f'<b>{label}.</b> {txt}', small))
-    s.append(Spacer(1, 10))
-    s += [Paragraph('Printed in the United States by Amazon KDP', small), PageBreak()]
+    s += [Spacer(1, 1.9 * inch), Paragraph(esc(m['title']).upper(), tp)]
+    if m.get('subtitle'): s.append(Paragraph(f'<i>{esc(m["subtitle"])}</i>', ParagraphStyle('st', parent=center, fontSize=14, leading=18, spaceAfter=40)))
+    s += [Spacer(1, 30), Paragraph(esc(m['author']), ParagraphStyle('au', parent=center, fontSize=15, leading=19)), PageBreak()]
+    s += [Spacer(1, 3.4 * inch), Paragraph(f'<i>{esc(m["title"])}</i> is in the public domain. This edition is brought to you by BoringAssBooks.com.', small),
+          Spacer(1, 8), Paragraph('Printed in the United States by Amazon KDP', small), PageBreak()]
     s += [Paragraph('Contents', ParagraphStyle('contents', parent=head, spaceBefore=30, spaceAfter=18)), toc, PageBreak()]
     s += [Blank(), Spacer(1, 1), PageBreak()]
     first_head = True
