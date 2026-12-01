@@ -735,7 +735,7 @@ const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length
 <script>
 (function(){
   const b=document.getElementById("shareBtn"),l=document.getElementById("shareLbl");if(!b)return;
-  const d={title:"Boring Ass Books",text:"The Classics You Pretended to Read. Now you can fall asleep to them all over again.",url:location.origin+"/"};
+  const d={title:"Boring Ass Books",text:"The Classics You Pretended to Read. Now you can fall asleep to them all over again. Share or send to a different device.",url:location.origin+"/"};
   const say=t=>{l.textContent=t;setTimeout(()=>{l.textContent="Share"},2200)};
   b.addEventListener("click",async()=>{
     if(navigator.share){try{await navigator.share(d)}catch(e){}return}
