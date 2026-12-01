@@ -333,38 +333,10 @@ def make_pdf(b, ps, path):
     doc.build(st)
 
 def make_epub(b, ps, path):
-    bk = epub.EpubBook(); bk.set_identifier('bab-' + re.sub(r'\W+', '-', b['title'].lower()))
-    bk.set_title(b['title']); bk.set_language('en'); bk.add_author(b['author'])
-    chapters, cur, name = [], [], b['title']
-    def flush():
-        if cur:
-            c = epub.EpubHtml(title=name, file_name=f'c{len(chapters):04d}.xhtml', lang='en')
-            c.content = f'<h2>{esc(name)}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in cur)
-            chapters.append(c)
-    for p in ps:
-        if is_head(p) and (len(p) < 60 or p in EXTRA_HEADS):
-            flush(); cur, name = [], p
-        else:
-            cur.append(p)
-    flush()
-    bp = epub.EpubHtml(title='BoringAssBooks.com', file_name='bab.xhtml', lang='en')
-    bp.content = ('<div style="text-align:center"><p>This public domain work is brought to you by</p><h1>BoringAssBooks.com</h1>'
-                  + ''.join(f'<p style="font-size:0.9em"><b>{l}</b><br/>{t}</p>' for l, t in ctx_html(b['title'])) + '</div>')
-    bk.add_item(bp)
-    tp = epub.EpubHtml(title='Title page', file_name='title.xhtml', lang='en')
-    tp.content = f'<div style="text-align:center;margin-top:30%"><h1>{esc(b["title"])}</h1>' + (f'<p><i>{esc(b["subtitle"])}</i></p>' if b.get('subtitle') else '') + f'<p>{esc(b["author"])}</p></div>'
-    bk.add_item(tp)
-    for c in chapters: bk.add_item(c)
-    bk.toc = chapters; bk.add_item(epub.EpubNcx()); bk.add_item(epub.EpubNav()); bk.spine = [bp, tp, 'nav'] + chapters
-    if cover := b.get('cover'):
-        # create_page=False plus our own cover page: ebooklib's built-in cover page has empty content and
-        # makes write_epub silently drop the nav and cover files.
-        bk.set_cover('cover.jpg', cover.read_bytes(), create_page=False)
-        cp = epub.EpubHtml(title='Cover', file_name='cover.xhtml', lang='en')
-        cp.content = '<div style="text-align:center"><img src="cover.jpg" alt="Cover" style="max-width:100%;height:auto"/></div>'
-        bk.add_item(cp)
-        bk.spine.insert(0, cp)
-    epub.write_epub(path, bk)
+    # one EPUB per book, shared by the website download and Amazon KDP (see epub_lib.py)
+    from epub_lib import write_epub
+    items = [['h' if is_head(p) else 'p', p] for p in ps]
+    write_epub(path, b['title'], b['author'], items, ctx_html(b['title']), b.get('cover'), b.get('subtitle'), b.get('desc', ''))
 
 ONLY = os.environ.get('ONLY')
 for b in BOOKS:
