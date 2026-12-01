@@ -44,6 +44,17 @@ def worker(shard, n, items, outdir):
 
 MAX_WORDS = 6000   # safety cap: a chapter longer than this is recorded in more than one run ("continued")
 ABBR = r'(?:Mr|Mrs|Ms|Messrs|Mme|Mlle|Dr|St|Prof|Capt|Col|Gen|Lt|Sgt|Sr|Jr|Rev|Hon|Gov|Mt|Mons|Esq)'
+# The voice model pauses after any period, even in "Mrs." or "Dec. 11th", so abbreviations are spoken as whole words.
+SPOKEN = {'Mr': 'Mister', 'Mrs': 'Missus', 'Ms': 'Miss', 'Messrs': 'Messieurs', 'Mme': 'Madame', 'Mlle': 'Mademoiselle',
+          'Mons': 'Monsieur', 'Dr': 'Doctor', 'St': 'Saint', 'Prof': 'Professor', 'Capt': 'Captain', 'Col': 'Colonel',
+          'Gen': 'General', 'Lt': 'Lieutenant', 'Sgt': 'Sergeant', 'Rev': 'Reverend', 'Gov': 'Governor', 'Mt': 'Mount',
+          'Esq': 'Esquire', 'Jr': 'Junior', 'Sr': 'Senior'}
+MONTHS = {'Jan': 'January', 'Feb': 'February', 'Mar': 'March', 'Apr': 'April', 'Jun': 'June', 'Jul': 'July',
+          'Aug': 'August', 'Sept': 'September', 'Sep': 'September', 'Oct': 'October', 'Nov': 'November', 'Dec': 'December'}
+def speak(t):
+    t = re.sub(r'\b(' + '|'.join(SPOKEN) + r')\.(?=\s)', lambda m: SPOKEN[m.group(1)], t)
+    return re.sub(r'\b(' + '|'.join(MONTHS) + r')\.(?=\s+\d)', lambda m: MONTHS[m.group(1)], t)
+
 def split_sentences(p):
     """Split at . ; ? ! : but not after Mr. Mrs. Dr. St. and the like, or after a single initial (J. M. Barrie)."""
     out = []
@@ -86,7 +97,7 @@ def main():
     chunk, i, label = pick_chapter(paras, st['next_para'], st['chunks'] == 0, title, author)
     items = []
     for pi, p in enumerate(chunk):
-        for s in split_sentences(p):
+        for s in split_sentences(speak(p)):
             items.append((pi, s))
     open('section_label.txt', 'w', encoding='utf-8').write(label)
     print('CHAPTER:', label, '| words:', sum(len(t.split()) for t in chunk), flush=True)
