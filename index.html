@@ -210,6 +210,20 @@ header.nav{display:none}
 @media(max-width:700px){.dopt{padding:16px 18px 26px}.dkey{font-size:1.7rem;padding:22px 6px}.drow{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.dgo,.dsoon{min-width:0;width:100%}.dbtns{flex-direction:column}.dr-t b{font-size:1.2rem}}
 .navshare{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:600 .9rem Inter,sans-serif;color:#0a0f26;background:var(--gold);border:0;border-radius:999px;padding:8px 15px}.navshare svg{width:18px;height:18px}.navshare:hover{filter:brightness(1.1)}
 @media(max-width:560px){.navshare{padding:8px 10px}.navshare span{display:none}}
+.aboutgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:28px;align-items:center;padding:28px 22px}
+.aboutgrid .ab-l,.aboutgrid .bq{grid-area:auto}
+.ab-eb{display:block;margin-bottom:12px;font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.aboutgrid h3{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;margin:0}
+.aboutgrid .ab-l p{max-width:46ch;margin:16px 0 0;font-size:1.05rem;line-height:1.7}
+.aboutgrid .bq{position:relative;max-width:none;margin:0;align-self:center;padding:46px 28px 24px;border:1px solid rgba(242,208,140,.22);border-radius:16px;background:linear-gradient(160deg,rgba(242,208,140,.09),rgba(242,208,140,.02))}
+.bq::before{content:"\201C";position:absolute;top:8px;left:22px;margin:0;font:700 4.6rem/1 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--gold);opacity:.55}
+.bq::after{content:"From the shelves";position:absolute;top:20px;right:24px;font:600 .66rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bq blockquote{font:italic 400 1.02rem/1.65 Fraunces,Georgia,serif;color:var(--ink)}
+.bq[data-size=s] blockquote{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.38}
+.bq[data-size=m] blockquote{font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.55}
+.bq[data-size=l] blockquote{font-size:1rem;line-height:1.65}
+.bq figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:500 .9rem Inter,sans-serif;color:var(--mute)}
+@media(min-width:900px){.aboutgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:none;gap:56px;padding:48px 52px}.aboutgrid .bq{padding:50px 36px 26px}}
 </style>
 <script>try{var H={"alice": 0.33, "carmilla": 0.3, "carol": 0.35, "crime": 0.38, "dorian": 0.37, "dracula": 0.42, "eighty": 0.22, "garden": 0.32, "gatsby": 0.37, "great": 0.31, "grimm": 0.3, "huck": 0.35, "hyde": 0.38, "meditations": 0.44, "moby": 0.47, "monte": 0.6, "oz": 0.15, "peter": 0.35, "pooh": 0.27, "pride": 0.27, "quixote": 0.44, "sherlock": 0.22, "tarzan": 0.22, "time": 0.15, "tom": 0.52, "treasure": 0.17, "walden": null, "wind": 0.2, "wuthering": 0.35, "looking": 0.21, "pinocchio": 0.29, "struwwelpeter": 0.28, "warworlds": null, "invisible": 0.4, "moreau": 0.42, "leagues": null, "flatland": null, "pkd": 0.29};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
 </head>
@@ -256,8 +270,9 @@ header.nav{display:none}
 </div></section>
 
 <section class="about" id="about"><div class="wrap aboutgrid">
+  <div class="ab-l"><span class="ab-eb">About</span>
   <h3>What is this place?</h3>
-  <p>A small library of classic books, old enough to be free of copyright. The words are the ones you'd find anywhere. We just set them up to read comfortably on your phone, in an ebook app or on paper, and slowly record a few of them in a quiet voice for falling asleep.</p>
+  <p>A small library of classic books, old enough to be free of copyright. The words are the ones you'd find anywhere. We just set them up to read comfortably on your phone, in an ebook app or on paper, and slowly record a few of them in a quiet voice for falling asleep.</p></div>
   <figure class="bq" id="bq" hidden><blockquote></blockquote><figcaption></figcaption></figure>
 </div></section>
 </main>
@@ -697,7 +712,7 @@ const QUOTES=[
 ["\u201cI bought a dozen volumes on banking and credit and investment securities, and they stood on my shelf in red and gold like new money from the mint, promising to unfold the shining secrets that only Midas and Morgan and Maecenas knew.\u201d","Nick Carraway","The Great Gatsby"]
 ];
 (function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
-f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
+const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length<130?"s":t.length<280?"m":"l";f.querySelector("blockquote").textContent=t;const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
 <script>(function(){var h=document.querySelector('.hero');if(!h)return;function f(){var e=window.__he;if(e==null)e=.45;var W=h.clientWidth,H=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;if(I<=H+1){h.style.backgroundPosition='center 50%';return}var p=(e*I-.42*H)/(I-H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(1)+'%'}f();addEventListener('resize',f)})()</script>
 <script>(function(){var T={"alice": "Alice’s Adventures in Wonderland", "carmilla": "Carmilla", "carol": "A Christmas Carol", "crime": "Crime and Punishment", "dorian": "The Picture of Dorian Gray", "dracula": "Dracula", "eighty": "Around the World in 80 Days", "garden": "The Secret Garden", "gatsby": "The Great Gatsby", "great": "Great Expectations", "grimm": "Grimms’ Fairy Tales", "huck": "Adventures of Huckleberry Finn", "hyde": "The Strange Case of Dr Jekyll and Mr Hyde", "meditations": "Meditations", "moby": "Moby-Dick", "monte": "The Count of Monte Cristo", "oz": "The Wonderful Wizard of Oz", "peter": "Peter Pan", "pooh": "Winnie-the-Pooh", "pride": "Pride and Prejudice", "quixote": "Don Quixote", "sherlock": "The Adventures of Sherlock Holmes", "tarzan": "Tarzan of the Apes", "time": "The Time Machine", "tom": "The Adventures of Tom Sawyer", "treasure": "Treasure Island", "walden": "Walden", "wind": "The Wind in the Willows", "looking": "Through the Looking-Glass", "pinocchio": "Pinocchio", "struwwelpeter": "Struwwelpeter", "warworlds": "The War of the Worlds", "invisible": "The Invisible Man", "moreau": "The Island of Doctor Moreau", "leagues": "Twenty Thousand Leagues Under the Sea", "flatland": "Flatland", "pkd": "Second Variety and Other Stories", "wuthering": "Wuthering Heights"},a=document.getElementById('nowshow'),t=T[window.__hn];if(!a||!t)return;a.textContent='Pictured: '+t+' \u2192';a.href='#book/'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');a.hidden=false})()</script>
