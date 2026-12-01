@@ -703,7 +703,7 @@ function openBook(i,fmt,noPush){
   const LR=(btn,t,d)=>`<div class="dlr">${btn}<div class="dlt"><b>${t}</b><span>${d}</span></div></div>`;
   const pListen=hasL?`<div class="dlrows">`
     +LR(`<a class="dli pri" href="#" role="button" data-act="listen" aria-label="Listen now">${IC.play}</a>`,"Listen now","Comes with a sleep timer and rain sounds.")
-    +LR(`<a class="dli" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3" aria-label="Listen later (${esc(b.files.mp3)} download)">${IC.down}</a>`,"Listen later",`An MP3 for your phone. ${esc(b.files.mp3)}.`)
+    +LR(`<a class="dli" href="${url(b,"mp3")}" download="${esc(b.t)}.mp3" aria-label="Listen later (${esc(b.files.mp3)} download)">${IC.down}</a>`,"Listen later",`A download of ${esc(b.files.mp3)} for later use.`)
     +LR(`<a class="dli" href="${esc(b.yt||"https://www.youtube.com/@boringbooks")}" target="_blank" rel="noopener" aria-label="Listen on YouTube">${IC.yt}</a>`,"Listen on YouTube","On our channel. The audio is AI-generated.")
     +(b.buy&&b.buy.audio?LR(`<a class="dli" href="${esc(b.buy.audio)}" target="_blank" rel="noopener" aria-label="Buy audiobook">${IC.buy}</a>`,"Buy audiobook","Opens in a new tab."):"")+`</div>`:`<p class="dq">Not recorded yet. Check back soon.</p>`;
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
