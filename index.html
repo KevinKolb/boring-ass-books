@@ -160,8 +160,9 @@ header.nav{display:none}
 :root{--hero:url('assets/hero/pride.webp')}
 .library-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.library .meta{display:none}.library .search{margin-top:34px}
 .filters{margin-bottom:22px}.morewrap{text-align:center;margin:34px 0 8px}.morebtn{font:600 .95rem Inter,system-ui,sans-serif;padding:12px 28px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}.morebtn:hover{background:var(--gold);color:#101722}.morebtn[hidden]{display:none}
+.nowshow{display:inline-block;margin-top:6px;font:500 .85rem Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}.nowshow:hover{border-color:var(--gold)}.nowshow[hidden]{display:none}
 </style>
-<script>try{var H={"alice": 0.24, "carmilla": 0.22, "carol": 0.3, "crime": 0.33, "dorian": 0.27, "dracula": 0.27, "eighty": null, "garden": 0.27, "gatsby": 0.21, "great": 0.21, "grimm": 0.3, "huck": null, "hyde": 0.38, "meditations": 0.25, "moby": 0.34, "monte": 0.47, "oz": 0.26, "peter": 0.29, "pooh": 0.22, "pride": 0.25, "quixote": null, "sherlock": 0.21, "tarzan": 0.22, "time": 0.17, "tom": 0.33, "treasure": 0.24, "walden": null, "wind": 0.16, "wuthering": 0.33};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
+<script>try{var H={"alice": 0.24, "carmilla": 0.22, "carol": 0.3, "crime": 0.33, "dorian": 0.27, "dracula": 0.27, "eighty": null, "garden": 0.27, "gatsby": 0.21, "great": 0.21, "grimm": 0.3, "huck": null, "hyde": 0.38, "meditations": 0.25, "moby": 0.34, "monte": 0.47, "oz": 0.1, "peter": 0.29, "pooh": 0.22, "pride": 0.17, "quixote": null, "sherlock": 0.21, "tarzan": 0.22, "time": 0.17, "tom": 0.33, "treasure": 0.24, "walden": null, "wind": 0.16, "wuthering": 0.33};var K=Object.keys(H),N=K[Math.floor(Math.random()*K.length)];window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--hero',"url('assets/hero/"+N+".webp')")}catch(e){}</script>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"><div class="shoot"></div></div>
@@ -183,6 +184,7 @@ header.nav{display:none}
   <p class="eyebrow">BORING ASS BOOKS</p>
   <h1>The Classics You Pretended to Read.</h1>
   <p class="tagline">Now you can fall asleep to them all over again.</p>
+  <a class="nowshow" id="nowshow" href="#library" hidden></a>
 </div></section>
 
 <section class="library" id="library"><div class="wrap">
@@ -541,5 +543,6 @@ const QUOTES=[
 f.querySelector("blockquote").textContent=q[0];const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
 <script>(function(){var h=document.querySelector('.hero');if(!h)return;function f(){var e=window.__he;if(e==null)e=.45;var W=h.clientWidth,H=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;if(I<=H+1){h.style.backgroundPosition='center 50%';return}var p=(e*I-.42*H)/(I-H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(1)+'%'}f();addEventListener('resize',f)})()</script>
+<script>(function(){var T={"alice": "Alice’s Adventures in Wonderland", "carmilla": "Carmilla", "carol": "A Christmas Carol", "crime": "Crime and Punishment", "dorian": "The Picture of Dorian Gray", "dracula": "Dracula", "eighty": "Around the World in 80 Days", "garden": "The Secret Garden", "gatsby": "The Great Gatsby", "great": "Great Expectations", "grimm": "Grimms’ Fairy Tales", "huck": "Adventures of Huckleberry Finn", "hyde": "The Strange Case of Dr Jekyll and Mr Hyde", "meditations": "Meditations", "moby": "Moby-Dick", "monte": "The Count of Monte Cristo", "oz": "The Wonderful Wizard of Oz", "peter": "Peter Pan", "pooh": "Winnie-the-Pooh", "pride": "Pride and Prejudice", "quixote": "Don Quixote", "sherlock": "The Adventures of Sherlock Holmes", "tarzan": "Tarzan of the Apes", "time": "The Time Machine", "tom": "The Adventures of Tom Sawyer", "treasure": "Treasure Island", "walden": "Walden", "wind": "The Wind in the Willows", "wuthering": "Wuthering Heights"},a=document.getElementById('nowshow'),t=T[window.__hn];if(!a||!t)return;a.textContent='Pictured: '+t+' \u2192';a.href='#book/'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');a.hidden=false})()</script>
 </body>
 </html>
