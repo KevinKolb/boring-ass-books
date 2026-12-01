@@ -647,7 +647,7 @@ function openBook(i,fmt,noPush){
   const pRead=`<p class="dq">Two ways to read ${esc(b.t)}. Pick one.</p><div class="dkeys dsubkeys">${SK("paper",'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',"Paper")}${SK("ebook",'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"eBook")}</div>${subPaper}${subEbook}`;
   const pListen=hasL?`<div class="dbtns dlisten">`
     +go("listen","Listen now",1)
-    +dl(url(b,"mp3"),b.t+".mp3",`Save for later (${esc(b.files.mp3)})`)
+    +dl(url(b,"mp3"),b.t+".mp3",`Listen later (${esc(b.files.mp3)} download)`)
     +ext(b.yt||"https://www.youtube.com/@boringbooks","Listen on YouTube")
     +(b.buy&&b.buy.audio?ext(b.buy.audio,"Buy audiobook"):"")+`</div>`:`<p class="dq">Not recorded yet. Check back soon.</p>`;
   const start=(fmt==="audio"||fmt==="listen")&&hasL?"listen":"read";
