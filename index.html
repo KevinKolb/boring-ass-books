@@ -49,6 +49,7 @@ header,main,footer{position:relative;z-index:1}
 .search kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 .75rem Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:rgba(255,255,255,.04)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 .chip{font:500 .85rem Inter,sans-serif;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.sortbar{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--mute);font-size:.85rem}.sortbar select{font:500 .85rem Inter,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}.filters{max-height:none}
 .chip:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 .chip[aria-pressed=true]{color:#0a0f26;background:var(--gold);border-color:var(--gold)}
 .meta{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px;color:var(--mute);font-size:.88rem}
@@ -299,7 +300,25 @@ window.__he=H[N];window.__hn=N;document.documentElement.style.setProperty('--her
   <div class="filters" role="group" aria-label="Filter">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="mp3" aria-pressed="false">Has audio</button>
+    <button class="chip" data-f="tag:Adventure" aria-pressed="false">Adventure</button>
+    <button class="chip" data-f="tag:Children" aria-pressed="false">Children</button>
+    <button class="chip" data-f="tag:Science fiction" aria-pressed="false">Science fiction</button>
+    <button class="chip" data-f="tag:Classic" aria-pressed="false">Classic</button>
+    <button class="chip" data-f="tag:Gothic" aria-pressed="false">Gothic</button>
+    <button class="chip" data-f="tag:Horror" aria-pressed="false">Horror</button>
+    <button class="chip" data-f="tag:Fantasy" aria-pressed="false">Fantasy</button>
+    <button class="chip" data-f="tag:Short" aria-pressed="false">Short</button>
+    <button class="chip" data-f="tag:Satire" aria-pressed="false">Satire</button>
+    <button class="chip" data-f="tag:Romance" aria-pressed="false">Romance</button>
+    <button class="chip" data-f="tag:Mystery" aria-pressed="false">Mystery</button>
+    <button class="chip" data-f="tag:Historical" aria-pressed="false">Historical</button>
+    <button class="chip" data-f="tag:Russian" aria-pressed="false">Russian</button>
+    <button class="chip" data-f="tag:Philosophy" aria-pressed="false">Philosophy</button>
   </div>
+  <label class="sortbar">Sort <select id="sort" aria-label="Sort books">
+    <option value="def">Library order</option><option value="new">Newest first</option><option value="old">Oldest first</option>
+    <option value="az">Title A to Z</option><option value="au">Author A to Z</option><option value="short">Shortest first</option><option value="long">Longest first</option>
+  </select></label>
   <div class="meta"><span id="count" role="status" aria-live="polite"></span><span>Public domain, no sign-up</span></div>
   <div class="grid" id="grid"></div>
   <div class="morewrap"><button type="button" id="more" class="morebtn" hidden>Show more</button></div>
@@ -713,10 +732,14 @@ let lim=50;
 function render(){
   const q=norm($("#q").value.trim()), words=q.split(/\s+/).filter(Boolean);
   const hits=BOOKS.filter(b=>{
-    if(fmt!=="all"&&!b.files[fmt])return false;
+    if(fmt.startsWith("tag:")){if(!b.tags.includes(fmt.slice(4)))return false}
+    else if(fmt!=="all"&&!b.files[fmt])return false;
     const hay=norm([b.t,b.a,b.h,b.y,b.tags.join(" ")].join(" "));
     return words.every(w=>hay.includes(w));
   });
+  const kb=b=>{const m=String(b.files.epub||b.files.pdf||"0").match(/([\d.]+)\s*(MB|KB)/);return m?parseFloat(m[1])*(m[2]==="MB"?1024:1):0};
+  const so=$("#sort").value, srt={new:(a,b)=>b.y-a.y,old:(a,b)=>a.y-b.y,az:(a,b)=>a.t.replace(/^(The|A|An) /,"").localeCompare(b.t.replace(/^(The|A|An) /,"")),au:(a,b)=>a.a.split(" ").pop().localeCompare(b.a.split(" ").pop()),short:(a,b)=>kb(a)-kb(b),long:(a,b)=>kb(b)-kb(a)}[so];
+  if(srt)hits.sort(srt);
   const shown=hits.slice(0,lim);
   $("#grid").innerHTML=shown.map(card).join("");
   const mb=$("#more");mb.hidden=hits.length<=lim;mb.textContent=`Show more (${hits.length-lim} more)`;
@@ -724,6 +747,7 @@ function render(){
   $("#count").textContent=hits.length===BOOKS.length&&!q&&fmt==="all"?`${BOOKS.length} books`:`${hits.length} of ${BOOKS.length} books`;
 }
 $("#more").addEventListener("click",()=>{lim+=50;render()});
+$("#sort").addEventListener("change",()=>{lim=50;render()});
 $("#q").addEventListener("input",()=>{lim=50;render()});
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
