@@ -251,11 +251,11 @@ header.nav{display:none}
 #shareDlg .sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font:600 1.05rem Fraunces,Georgia,serif}
 #shareDlg .sh-x{background:none;border:0;color:#aab0c8;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
 #shareDlg .sh-p{margin:8px 0 14px;color:#aab0c8}
-#shareDlg .sh-row{display:flex;gap:8px}
-#shareDlg input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#e9e4d6;padding:11px 12px;font:500 .9rem Inter,sans-serif}
-#shareDlg .sh-copy{background:#e0c68a;color:#0a0f26;border:0;border-radius:10px;padding:0 16px;font:700 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#shareDlg .sh-row{display:flex;gap:8px;align-items:stretch}
+#shareDlg input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#e9e4d6;padding:0 12px;height:46px;box-sizing:border-box;font:500 .9rem Inter,sans-serif}
+#shareDlg .sh-copy{background:#e0c68a;color:#0a0f26;border:0;border-radius:10px;padding:0 18px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font:700 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
 #shareDlg .sh-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#shareDlg .sh-btns a,#shareDlg .sh-btns button{flex:1;text-align:center;text-decoration:none;color:#e9e4d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+#shareDlg .sh-btns a,#shareDlg .sh-btns button{flex:1;text-align:center;text-decoration:none;color:#e9e4d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 14px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1;font:600 .9rem Inter,sans-serif;cursor:pointer}
 #shareDlg .sh-btns [hidden]{display:none}
 .dsubkeys{margin-top:14px}.dkey.dsk{flex-direction:row;justify-content:center;gap:12px;padding:16px 8px;font-size:1.5rem;border-radius:16px;border-width:2px}.dsub{margin-top:14px}.dsub[hidden],.dorder[hidden]{display:none}.dorder{margin:-4px 0 12px}
 @media(max-width:700px){.dkey.dsk{font-size:1.25rem;padding:13px 6px}}
@@ -833,7 +833,7 @@ const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length
   dlg.innerHTML='<div class="sh-h"><b>Share or send to a different device</b><button type="button" class="sh-x" aria-label="Close">\u00d7</button></div>'
    +'<p class="sh-p">Send yourself the link, or pass it to a friend.</p>'
    +'<div class="sh-row"><input id="shUrl" readonly value="'+U+'" aria-label="Link"><button type="button" class="sh-copy" id="shCopy">Copy link</button></div>'
-   +'<div class="sh-btns"><a id="shMail" href="#">Email it</a><a id="shSms" href="#">Text it</a><button type="button" id="shNative" hidden>More options\u2026</button></div>';
+   +'<div class="sh-btns"><a id="shMail" href="#">Email it</a><a id="shSms" href="#">Text it</a><button type="button" id="shNative" hidden>More</button></div>';
   document.body.appendChild(dlg);
   const $=id=>dlg.querySelector("#"+id),inp=$("shUrl"),cp=$("shCopy");
   const set=(u,t,x)=>{U=u;T=t;X=x;inp.value=u;
