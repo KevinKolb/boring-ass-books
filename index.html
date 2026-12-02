@@ -360,7 +360,8 @@ const LBL={rn:"Read",ln:"Listen"};
 let fmt="all";
 /* Featured order: best for sleep first, worst for sleep last. Books not listed go at the end. */
 const FEAT=["Meditations", "Walden", "The Autobiography of Benjamin Franklin", "The Science of Getting Rich", "The Wind in the Willows", "Winnie-the-Pooh", "Heidi", "The Secret Garden", "Anne of Green Gables", "Alice’s Adventures in Wonderland", "Through the Looking-Glass", "The Wonderful Wizard of Oz", "Grimms’ Fairy Tales", "The Time Machine", "Peter Pan", "Pride and Prejudice", "The Great Gatsby", "Flatland", "Don Quixote", "The Art of Public Speaking", "The Adventures of Tom Sawyer", "Adventures of Huckleberry Finn", "Gulliver's Travels", "Robinson Crusoe", "Great Expectations", "Moby-Dick", "War and Peace", "The Scarlet Letter", "The Prince", "The Art of War", "Les Misérables", "A Christmas Carol", "The Adventures of Sherlock Holmes", "Around the World in 80 Days", "Treasure Island", "The Jungle Book", "Pinocchio", "Twenty Thousand Leagues Under the Sea", "Tarzan of the Apes", "The Count of Monte Cristo", "Jane Eyre", "Wuthering Heights", "Crime and Punishment", "The Strange Case of Dr Jekyll and Mr Hyde", "The Picture of Dorian Gray", "Carmilla", "Frankenstein", "The Invisible Man", "The War of the Worlds", "The Island of Doctor Moreau", "Second Variety and Other Stories", "Dracula", "Struwwelpeter"];
-const featRank=b=>{const i=FEAT.indexOf(b.t);return i<0?FEAT.length:i};
+// The newest book (last in BOOKS) always leads Featured, whatever its sleep rating.
+const featRank=b=>{if(b===BOOKS[BOOKS.length-1])return -1;const i=FEAT.indexOf(b.t);return i<0?FEAT.length:i};
 /* Alphabetical key: ignore leading The/A/An, then "Adventures of", and file Dr Jekyll under J. */
 function yl(y){return y<0?(-y)+" BC":y}
 function tkey(t){return t.replace(/^(The|A|An) /,"").replace(/^Strange Case of Dr /,"").replace(/^Adventures of /,"")}
