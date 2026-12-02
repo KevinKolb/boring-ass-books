@@ -200,5 +200,16 @@
   ],
   "size_mb": 13.0,
   "note": "About 2% of the book is recorded so far (through PART ONE--The Old Buccaneer, 1. The Old Sea-dog at the Admiral Benbow). One more chapter is added every 12 hours."
+ },
+ "the-adventures-of-sherlock-holmes": {
+  "parts": [
+   {
+    "u": "books/the-adventures-of-sherlock-holmes/audio/000.mp3",
+    "d": 3146.0,
+    "t": "ADVENTURE I. A SCANDAL IN BOHEMIA"
+   }
+  ],
+  "size_mb": 37.9,
+  "note": "About 7% of the book is recorded so far (through ADVENTURE I. A SCANDAL IN BOHEMIA). One more chapter is added every 12 hours."
  }
 }
