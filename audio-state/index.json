@@ -301,5 +301,18 @@
   "sd": 300,
   "size_mb": 24.7,
   "note": "About 4% of the book is recorded so far (through THE FIRST BOOK). One more chapter is added every 12 hours."
+ },
+ "the-crowd": {
+  "parts": [
+   {
+    "r": "audio/the-crowd/000.mp3",
+    "d": 774.5,
+    "t": "Preface"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 9.5,
+  "note": "About 2% of the book is recorded so far (through Preface). One more chapter is added every 12 hours."
  }
 }
