@@ -472,9 +472,10 @@ function printNow(u){
     f.src=u;document.body.appendChild(f);
   }catch(e){tab()}
 }
-function soonToast(){let t=document.getElementById("soon");if(!t){t=document.createElement("div");t.id="soon";t.setAttribute("role","status");t.innerHTML='<button type="button" class="sx" aria-label="Close">\u00d7</button><span>COMING SOON. SEE FRANKENSTEIN.</span>';t.querySelector(".sx").addEventListener("click",e=>{e.stopPropagation();t.classList.remove("on");clearTimeout(soonToast.h)})}const host=document.querySelector("dialog[open]")||document.body;if(t.parentNode!==host)host.appendChild(t);t.classList.add("on");clearTimeout(soonToast.h);if(!matchMedia("(max-width:700px)").matches)soonToast.h=setTimeout(()=>t.classList.remove("on"),2600)}
-document.addEventListener("click",e=>{if(e.target.closest("[data-soon]"))soonToast()});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-soon]")){e.preventDefault();soonToast()}});
+function AUD(r){return r.textContent.indexOf("Listen Now")>=0?"AUDIO COMING SOON. FILTER BOOKS BY \u201cHAS AUDIO\u201d":""}
+function soonToast(m){let t=document.getElementById("soon");if(!t){t=document.createElement("div");t.id="soon";t.setAttribute("role","status");t.innerHTML='<button type="button" class="sx" aria-label="Close">\u00d7</button><span></span>';t.querySelector(".sx").addEventListener("click",e=>{e.stopPropagation();t.classList.remove("on");clearTimeout(soonToast.h)})}t.querySelector("span").textContent=m||"COMING SOON. SEE FRANKENSTEIN.";const host=document.querySelector("dialog[open]")||document.body;if(t.parentNode!==host)host.appendChild(t);t.classList.add("on");clearTimeout(soonToast.h);if(!matchMedia("(max-width:700px)").matches)soonToast.h=setTimeout(()=>t.classList.remove("on"),2600)}
+document.addEventListener("click",e=>{{const r=e.target.closest("[data-soon]");if(r)soonToast(AUD(r))}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-soon]")){e.preventDefault();soonToast(AUD(e.target.closest("[data-soon]")))}});
 function wireScreen(i,b){
   const tabs=dlg.querySelectorAll("[data-tab]");
   tabs.forEach(t=>t.addEventListener("click",()=>{
