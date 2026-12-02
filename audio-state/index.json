@@ -167,5 +167,16 @@
   ],
   "size_mb": 11.4,
   "note": "About 1% of the book is recorded so far (through I. THERE IS NO ONE LEFT). One more chapter is added every 12 hours."
+ },
+ "grimms-fairy-tales": {
+  "parts": [
+   {
+    "u": "books/grimms-fairy-tales/audio/000.mp3",
+    "d": 1121.8,
+    "t": "THE GOLDEN BIRD"
+   }
+  ],
+  "size_mb": 13.6,
+  "note": "About 2% of the book is recorded so far (through THE GOLDEN BIRD). One more chapter is added every 12 hours."
  }
 }
