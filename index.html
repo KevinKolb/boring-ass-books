@@ -691,7 +691,7 @@ function openBook(i,fmt,noPush){
   const ordr=`<div class="dbtns dorder" hidden>${b.buy&&b.buy.hardcover?ext(b.buy.hardcover,"Hardcover"):`<span class="dsoon">Hardcover: coming soon</span>`}${b.buy&&b.buy.paperback?ext(b.buy.paperback,"Paperback"):`<span class="dsoon">Paperback: coming soon</span>`}</div>`;
   const subPaper=`<div class="dsub" data-s="paper"${subStart==="paper"?"":" hidden"}>`
     +row("Get a hardcover or paperback through the good ol\u2019 mail.","",go("order","Order",1))+ordr
-    +(b.buy&&b.buy.pdf?row("Print it yourself: a clean print-ready PDF, $1.99.","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">Buy PDF</a>`)
+    +(b.buy&&b.buy.pdf?row("Print-ready PDF and EPUB ebook, $1.99.","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">Buy PDF + EPUB</a>`)
       :hasP?row("Free, apart from your paper and your ink.","",go("print","Print",0))
       +row(`Download the ${esc(b.files.pdf)} document to print later.`,"",dl(url(b,"pdf"),b.t+".pdf","Save")):"")+`</div>`;
   const subEbook=`<div class="dsub" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+(hasE?
@@ -719,13 +719,13 @@ function openBook(i,fmt,noPush){
   const SH=(ic,t)=>`<h4 class="dsh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</h4>`;
   const rPaper=`<div class="dgcol">`+SH('<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Paper")
     +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.cart,"Order on Amazon","Paperback or hardcover."):DR(IP.cart,"Order on Amazon","Coming soon."))
-    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy print-ready PDF","$1.99. Print it yourself."):
+    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy PDF + EPUB","$1.99. Print-ready PDF and ebook."):
       hasP?LR(`href="#" role="button" data-act="print"`,IP.print,"Print now","Straight to your printer.")
       +LR(`href="${url(b,"pdf")}" download="${esc(b.t)}.pdf"`,IC.down,"Print later",`A ${esc(b.files.pdf)} PDF.`):"")
     +`</div>`;
   const rScreen=`<div class="dgcol">`+SH('<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/>',"Screen")
     +(hasE?LR(`href="#" role="button" data-act="read"`,IP.book,"Read now","In your browser.")
-      +LR(`href="#" role="button" data-act="picker"`,IC.down,"Read later",`A ${esc(b.files.epub)} download.`):DR(IP.book,"Read now","Not available yet."))+`</div>`;
+      +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IC.down,"Get the ebook","$1.99 with the PDF."):LR(`href="#" role="button" data-act="picker"`,IC.down,"Read later",`A ${esc(b.files.epub)} download.`)):DR(IP.book,"Read now","Not available yet."))+`</div>`;
   const rGroup=`<div class="dlrows dgrp"><div class="dlh"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><h3>Read</h3></div><div class="dgcols">${rPaper}${rScreen}</div></div>`;
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dall">${rGroup}${hasL?pListen:`<div class="dlrows"><div class="dlh"><h3>Listen</h3></div><p class="dq" style="padding:0 0 14px">Not recorded yet. Check back soon.</p></div>`}</div></div>`;
