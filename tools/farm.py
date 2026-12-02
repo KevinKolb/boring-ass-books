@@ -13,6 +13,8 @@ never both get the same book. A claim older than CLAIM_HOURS is treated as aband
 
   python farm.py             run forever
   python farm.py --once      record one chapter and stop
+  python farm.py --book <slug>   work ONLY on that book, from start to finish, holding its claim the whole time
+                             (the other farms see it as occupied and leave it alone; Ctrl+C releases it)
   python farm.py --check     test that this machine can claim and publish (triggers the GitHub sign-in)
   python farm.py --status    show what every book has and who is working on what
   python farm.py --watch     the same, refreshing every 30 seconds
@@ -117,6 +119,14 @@ def claim(slug):
     git('commit', '-q', '--allow-empty', '-m', f'{NAME} is recording {slug} ({time.strftime("%Y-%m-%d %H:%M:%S")})')
     r = subprocess.run(G + ['push', '-q', 'origin', f'HEAD:refs/heads/claim/{slug}'], capture_output=True, text=True, encoding='utf-8')
     git('reset', '-q', '--hard', 'origin/main')            # drop our empty claim commit locally
+    return r.returncode == 0
+
+
+def refresh_claim(slug):
+    """Pinned mode: keep our claim young so it is never mistaken for abandoned (force-push a fresh commit onto it)."""
+    git('commit', '-q', '--allow-empty', '-m', f'{NAME} is recording {slug} ({time.strftime("%Y-%m-%d %H:%M:%S")}) [pinned]')
+    r = subprocess.run(G + ['push', '-q', '-f', 'origin', f'HEAD:refs/heads/claim/{slug}'], capture_output=True, text=True, encoding='utf-8')
+    git('reset', '-q', '--hard', 'origin/main')
     return r.returncode == 0
 
 
@@ -249,6 +259,67 @@ def self_changed(start_hash):
     return hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest() != start_hash
 
 
+def pinned(slug, once=False):
+    """Work on one chosen book until it is finished. The claim is held between chapters, so no other farm can take it."""
+    os.environ['BAB_WORK_ROOT'] = WORK
+    refresh()
+    titles = dict(books())
+    if slug not in titles:
+        sys.exit(f'No book called "{slug}". Run status.bat to see the book names (the first column).')
+    title = titles[slug]
+    ix = index().get(slug, {})
+    key = A.upload_key()
+    if key and any('r' not in x for x in ix.get('parts', [])):
+        sys.exit(f'{title}: its audio is still stored in the repo. Run migrate.bat first.')
+    if not key and any('r' in x for x in ix.get('parts', [])):
+        sys.exit(f'{title}: its audio lives in the bucket, so this computer needs its upload key (upload.key).')
+    log(f'pinned farm on {NAME}: working only on {title}')
+    start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+    held, fails = False, 0
+    try:
+        while True:
+            try:
+                refresh()
+                if self_changed(start_hash):
+                    log('farm script updated, restarting'); sys.exit(RESTART_CODE)
+                if ix and index().get(slug, {}).get('note', '').startswith('Complete'):
+                    log(f'{title} is complete.'); return
+                if not held:
+                    live = claims().get(slug)
+                    if live and live[1] < CLAIM_HOURS:
+                        log(f'{title} is being recorded by another machine ({live[0]}); checking again in 10 minutes')
+                        if once: return
+                        time.sleep(600); continue
+                    if live:
+                        release(slug)                     # abandoned claim
+                    if not claim(slug):
+                        log('someone else just took it; trying again shortly'); time.sleep(30); continue
+                    held = True
+                    log(f'{title} is now marked as occupied for the other farms')
+                res = record(slug, title)
+                if res == 'done':
+                    log(f'{title} is complete.'); return
+                fails = 0 if res else fails + 1
+                if held and not refresh_claim(slug):
+                    log('lost the claim; re-checking'); held = False
+                if once: return
+                if fails:
+                    wait = min(1800, 120 * fails)
+                    log(f'waiting {wait // 60} min before trying again'); time.sleep(wait)
+            except KeyboardInterrupt:
+                log('stopped'); return
+            except SystemExit:
+                raise
+            except Exception as e:
+                fails += 1
+                wait = min(1800, 120 * fails)
+                log(f'problem: {e}; waiting {wait // 60} min'); time.sleep(wait)
+                if once: return
+    finally:
+        if held:
+            release(slug); log(f'released {title}')
+
+
 def main():
     args = sys.argv[1:]
     if '--check' in args: sys.exit(check())
@@ -257,6 +328,10 @@ def main():
     if '--release-all' in args: return release_all()
     once = '--once' in args
     os.environ['BAB_WORK_ROOT'] = WORK
+    if '--book' in args:
+        i = args.index('--book')
+        if i + 1 >= len(args): sys.exit('Usage: farm.py --book <book-name>')
+        return pinned(args[i + 1].strip().lower(), once)
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
