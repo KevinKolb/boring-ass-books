@@ -718,7 +718,7 @@ function openBook(i,fmt,noPush){
   const amz=b.buy&&(b.buy.amazon||b.buy.paperback||b.buy.hardcover);
   const SH=(ic,t)=>`<h4 class="dsh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</h4>`;
   const rPaper=`<div class="dgcol">`
-    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.book,"Buy the Book","$8.99 Paperback or $20.00 Hardcover"):DR(IP.book,"Buy the Book","Coming soon."))
+    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.book,"Buy the Book","$20.00 Hardcover or $8.99 Paperback"):DR(IP.book,"Buy the Book","Coming soon."))
     +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy PDF + EPUB","$1.99. Print-ready PDF and ebook."):
       hasP?LR(`href="#" role="button" data-act="print"`,IP.print,"Print now","Straight to your printer.")
       +LR(`href="${url(b,"pdf")}" download="${esc(b.t)}.pdf"`,IC.down,"Print later",`A ${esc(b.files.pdf)} PDF.`):"")
