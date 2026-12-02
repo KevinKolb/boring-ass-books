@@ -355,6 +355,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const CV="?v=20261130d";const cov=b=>esc(b.cover)+CV;
 const LBL={rn:"Read",ln:"Listen"};
 let fmt="all";
+/* Alphabetical key: ignore leading The/A/An, then "Adventures of", and file Dr Jekyll under J. */
+function tkey(t){return t.replace(/^(The|A|An) /,"").replace(/^Strange Case of Dr /,"").replace(/^Adventures of /,"")}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function card(b){
   const i=BOOKS.indexOf(b);
@@ -787,7 +789,7 @@ function render(){
     return words.every(w=>hay.includes(w));
   });
   const kb=b=>{const m=String(b.files.epub||b.files.pdf||"0").match(/([\d.]+)\s*(MB|KB)/);return m?parseFloat(m[1])*(m[2]==="MB"?1024:1):0};
-  const so=$("#sort").value, srt={new:(a,b)=>b.y-a.y,old:(a,b)=>a.y-b.y,az:(a,b)=>a.t.replace(/^(The|A|An) /,"").localeCompare(b.t.replace(/^(The|A|An) /,"")),au:(a,b)=>a.a.split(" ").pop().localeCompare(b.a.split(" ").pop()),short:(a,b)=>kb(a)-kb(b),long:(a,b)=>kb(b)-kb(a)}[so];
+  const so=$("#sort").value, srt={new:(a,b)=>b.y-a.y,old:(a,b)=>a.y-b.y,az:(a,b)=>tkey(a.t).localeCompare(tkey(b.t)),au:(a,b)=>a.a.split(" ").pop().localeCompare(b.a.split(" ").pop()),short:(a,b)=>kb(a)-kb(b),long:(a,b)=>kb(b)-kb(a)}[so];
   if(srt)hits.sort(srt);
   const shown=hits.slice(0,lim);
   $("#grid").innerHTML=shown.map(card).join("");
