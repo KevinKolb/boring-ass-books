@@ -30,5 +30,16 @@
   ],
   "size_mb": 4.4,
   "note": "About 1% of the book is recorded so far (through CHAPTER I, JONATHAN HARKER'S JOURNAL). One more chapter is added every 12 hours."
+ },
+ "alice-s-adventures-in-wonderland": {
+  "parts": [
+   {
+    "u": "books/alice-s-adventures-in-wonderland/audio/000.mp3",
+    "d": 1037.5,
+    "t": "CHAPTER I. Down the Rabbit-Hole"
+   }
+  ],
+  "size_mb": 12.6,
+  "note": "About 4% of the book is recorded so far (through CHAPTER I. Down the Rabbit-Hole). One more chapter is added every 12 hours."
  }
 }
