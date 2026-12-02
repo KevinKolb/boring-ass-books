@@ -27,27 +27,37 @@ function allowed(env, slug, token) {
 }
 
 async function serve(env, req, key, cache, download) {
-  const obj = await env.MEDIA.get(key, { range: req.headers });
-  if (!obj) return json({ error: 'not found' }, 404);
+  const head = await env.MEDIA.head(key);
+  if (!head) return json({ error: 'not found' }, 404);
+  const size = head.size;
   const h = new Headers(CORS);
-  obj.writeHttpMetadata(h);
   h.set('content-type', 'audio/mpeg');
   h.set('accept-ranges', 'bytes');
   h.set('cache-control', cache);
-  h.set('etag', obj.httpEtag);
+  h.set('etag', head.httpEtag);
   if (download) h.set('content-disposition', `attachment; filename="${key.split('/').slice(1).join('-')}"`);
-  let status = 200;
-  if (obj.range) {
-    const r = obj.range;
-    const start = 'suffix' in r ? obj.size - r.suffix : (r.offset ?? 0);
-    const end = 'suffix' in r ? obj.size - 1 : start + (r.length ?? obj.size - start) - 1;
-    h.set('content-range', `bytes ${start}-${end}/${obj.size}`);
+
+  // Only answer with a partial response when the browser actually sent a Range header.
+  const m = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (m && (m[1] !== '' || m[2] !== '')) {
+    let start, end;
+    if (m[1] === '') { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+    else { start = parseInt(m[1], 10); end = m[2] === '' ? size - 1 : Math.min(parseInt(m[2], 10), size - 1); }
+    if (start >= size || start > end) {
+      h.set('content-range', `bytes */${size}`);
+      return new Response(null, { status: 416, headers: h });
+    }
+    h.set('content-range', `bytes ${start}-${end}/${size}`);
     h.set('content-length', String(end - start + 1));
-    status = 206;
-  } else {
-    h.set('content-length', String(obj.size));
+    if (req.method === 'HEAD') return new Response(null, { status: 206, headers: h });
+    const obj = await env.MEDIA.get(key, { range: { offset: start, length: end - start + 1 } });
+    return new Response(obj.body, { status: 206, headers: h });
   }
-  return new Response(req.method === 'HEAD' ? null : obj.body, { status, headers: h });
+
+  h.set('content-length', String(size));
+  if (req.method === 'HEAD') return new Response(null, { status: 200, headers: h });
+  const obj = await env.MEDIA.get(key);
+  return new Response(obj.body, { status: 200, headers: h });
 }
 
 export default {
