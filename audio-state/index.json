@@ -2,214 +2,252 @@
  "frankenstein": {
   "parts": [
    {
-    "u": "books/frankenstein/Frankenstein.mp3",
+    "r": "audio/frankenstein/000.mp3",
     "d": 662.6,
     "t": "Letter 1"
    }
   ],
   "size_mb": 8.2,
-  "note": "About 2% of the book is recorded so far (through Letter 1). One more chapter is added every 12 hours."
+  "note": "About 2% of the book is recorded so far (through Letter 1). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "pride-and-prejudice": {
   "parts": [
    {
-    "u": "books/pride-and-prejudice/Pride-and-Prejudice.mp3",
+    "r": "audio/pride-and-prejudice/000.mp3",
     "d": 801.0
    }
   ],
   "size_mb": 9.7,
-  "note": "Only the opening is recorded so far (about 13 minutes, through the middle of Chapter 2). More is added over time."
+  "note": "Only the opening is recorded so far (about 13 minutes, through the middle of Chapter 2). More is added over time.",
+  "sample": true,
+  "sd": 300
  },
  "dracula": {
   "parts": [
    {
-    "u": "books/dracula/audio/000.mp3",
+    "r": "audio/dracula/000.mp3",
     "d": 356.0,
     "t": "CHAPTER I, JONATHAN HARKER'S JOURNAL"
    }
   ],
   "size_mb": 4.4,
-  "note": "About 1% of the book is recorded so far (through CHAPTER I, JONATHAN HARKER'S JOURNAL). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through CHAPTER I, JONATHAN HARKER'S JOURNAL). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "alice-s-adventures-in-wonderland": {
   "parts": [
    {
-    "u": "books/alice-s-adventures-in-wonderland/audio/000.mp3",
+    "r": "audio/alice-s-adventures-in-wonderland/000.mp3",
     "d": 1037.5,
     "t": "CHAPTER I. Down the Rabbit-Hole"
    },
    {
-    "u": "books/alice-s-adventures-in-wonderland/audio/001.mp3",
+    "r": "audio/alice-s-adventures-in-wonderland/001.mp3",
     "d": 978.7,
     "t": "CHAPTER II. The Pool of Tears"
    }
   ],
   "size_mb": 24.5,
-  "note": "About 7% of the book is recorded so far (through CHAPTER II. The Pool of Tears). One more chapter is added every 12 hours."
+  "note": "About 7% of the book is recorded so far (through CHAPTER II. The Pool of Tears). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "moby-dick": {
   "parts": [
    {
-    "u": "books/moby-dick/audio/000.mp3",
+    "r": "audio/moby-dick/000.mp3",
     "d": 295.4,
     "t": "ETYMOLOGY"
    }
   ],
   "size_mb": 3.7,
-  "note": "About 1% of the book is recorded so far (through ETYMOLOGY). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through ETYMOLOGY). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 295
  },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "parts": [
    {
-    "u": "books/the-strange-case-of-dr-jekyll-and-mr-hyde/audio/000.mp3",
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/000.mp3",
     "d": 1161.6,
     "t": "STORY OF THE DOOR"
    }
   ],
   "size_mb": 14.0,
-  "note": "About 8% of the book is recorded so far (through STORY OF THE DOOR). One more chapter is added every 12 hours."
+  "note": "About 8% of the book is recorded so far (through STORY OF THE DOOR). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "wuthering-heights": {
   "parts": [
    {
-    "u": "books/wuthering-heights/audio/000.mp3",
+    "r": "audio/wuthering-heights/000.mp3",
     "d": 1075.1,
     "t": "CHAPTER I"
    }
   ],
   "size_mb": 13.0,
-  "note": "About 1% of the book is recorded so far (through CHAPTER I). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through CHAPTER I). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "peter-pan": {
   "parts": [
    {
-    "u": "books/peter-pan/audio/000.mp3",
+    "r": "audio/peter-pan/000.mp3",
     "d": 1513.8,
     "t": "Chapter 1 PETER BREAKS THROUGH"
    }
   ],
   "size_mb": 18.3,
-  "note": "About 3% of the book is recorded so far (through Chapter 1 PETER BREAKS THROUGH). One more chapter is added every 12 hours."
+  "note": "About 3% of the book is recorded so far (through Chapter 1 PETER BREAKS THROUGH). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "the-wind-in-the-willows": {
   "parts": [
    {
-    "u": "books/the-wind-in-the-willows/audio/000.mp3",
+    "r": "audio/the-wind-in-the-willows/000.mp3",
     "d": 2207.2,
     "t": "I. THE RIVER BANK"
    }
   ],
   "size_mb": 26.7,
-  "note": "About 10% of the book is recorded so far (through I. THE RIVER BANK). One more chapter is added every 12 hours."
+  "note": "About 10% of the book is recorded so far (through I. THE RIVER BANK). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "great-expectations": {
   "parts": [
    {
-    "u": "books/great-expectations/audio/000.mp3",
+    "r": "audio/great-expectations/000.mp3",
     "d": 904.6,
     "t": "Chapter I"
    }
   ],
   "size_mb": 11.0,
-  "note": "About 1% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "the-picture-of-dorian-gray": {
   "parts": [
    {
-    "u": "books/the-picture-of-dorian-gray/audio/000.mp3",
+    "r": "audio/the-picture-of-dorian-gray/000.mp3",
     "d": 209.7,
     "t": "THE PREFACE"
    }
   ],
   "size_mb": 2.6,
-  "note": "About 1% of the book is recorded so far (through THE PREFACE). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through THE PREFACE). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 210
  },
  "the-wonderful-wizard-of-oz": {
   "parts": [
    {
-    "u": "books/the-wonderful-wizard-of-oz/audio/000.mp3",
+    "r": "audio/the-wonderful-wizard-of-oz/000.mp3",
     "d": 127.7,
     "t": "Introduction"
    }
   ],
   "size_mb": 1.7,
-  "note": "About 1% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 128
  },
  "carmilla": {
   "parts": [
    {
-    "u": "books/carmilla/audio/000.mp3",
+    "r": "audio/carmilla/000.mp3",
     "d": 138.3,
     "t": "PROLOGUE"
    }
   ],
   "size_mb": 1.8,
-  "note": "About 1% of the book is recorded so far (through PROLOGUE). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through PROLOGUE). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 138
  },
  "the-time-machine": {
   "parts": [
    {
-    "u": "books/the-time-machine/audio/000.mp3",
+    "r": "audio/the-time-machine/000.mp3",
     "d": 925.8,
     "t": "I. Introduction"
    }
   ],
   "size_mb": 11.3,
-  "note": "About 16% of the book is recorded so far (through I. Introduction). One more chapter is added every 12 hours."
+  "note": "About 16% of the book is recorded so far (through I. Introduction). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "the-secret-garden": {
   "parts": [
    {
-    "u": "books/the-secret-garden/audio/000.mp3",
+    "r": "audio/the-secret-garden/000.mp3",
     "d": 934.8,
     "t": "I. THERE IS NO ONE LEFT"
    }
   ],
   "size_mb": 11.4,
-  "note": "About 1% of the book is recorded so far (through I. THERE IS NO ONE LEFT). One more chapter is added every 12 hours."
+  "note": "About 1% of the book is recorded so far (through I. THERE IS NO ONE LEFT). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "grimms-fairy-tales": {
   "parts": [
    {
-    "u": "books/grimms-fairy-tales/audio/000.mp3",
+    "r": "audio/grimms-fairy-tales/000.mp3",
     "d": 1121.8,
     "t": "THE GOLDEN BIRD"
    }
   ],
   "size_mb": 13.6,
-  "note": "About 2% of the book is recorded so far (through THE GOLDEN BIRD). One more chapter is added every 12 hours."
+  "note": "About 2% of the book is recorded so far (through THE GOLDEN BIRD). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "a-christmas-carol": {
   "parts": [
    {
-    "u": "books/a-christmas-carol/audio/000.mp3",
+    "r": "audio/a-christmas-carol/000.mp3",
     "d": 3177.8,
     "t": "STAVE I: MARLEY'S GHOST"
    }
   ],
   "size_mb": 38.3,
-  "note": "About 23% of the book is recorded so far (through STAVE I: MARLEY'S GHOST). One more chapter is added every 12 hours."
+  "note": "About 23% of the book is recorded so far (through STAVE I: MARLEY'S GHOST). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "treasure-island": {
   "parts": [
    {
-    "u": "books/treasure-island/audio/000.mp3",
+    "r": "audio/treasure-island/000.mp3",
     "d": 1070.2,
     "t": "PART ONE--The Old Buccaneer, 1. The Old Sea-dog at the Admiral Benbow"
    }
   ],
   "size_mb": 13.0,
-  "note": "About 2% of the book is recorded so far (through PART ONE--The Old Buccaneer, 1. The Old Sea-dog at the Admiral Benbow). One more chapter is added every 12 hours."
+  "note": "About 2% of the book is recorded so far (through PART ONE--The Old Buccaneer, 1. The Old Sea-dog at the Admiral Benbow). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  },
  "the-adventures-of-sherlock-holmes": {
   "parts": [
    {
-    "u": "books/the-adventures-of-sherlock-holmes/audio/000.mp3",
+    "r": "audio/the-adventures-of-sherlock-holmes/000.mp3",
     "d": 3146.0,
     "t": "ADVENTURE I. A SCANDAL IN BOHEMIA"
    }
   ],
   "size_mb": 37.9,
-  "note": "About 7% of the book is recorded so far (through ADVENTURE I. A SCANDAL IN BOHEMIA). One more chapter is added every 12 hours."
+  "note": "About 7% of the book is recorded so far (through ADVENTURE I. A SCANDAL IN BOHEMIA). One more chapter is added every 12 hours.",
+  "sample": true,
+  "sd": 300
  }
 }
