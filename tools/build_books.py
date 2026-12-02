@@ -286,7 +286,8 @@ def fix_dreams(ps):
     return out
 
 def fix_crowd(ps):
-    ps = [p for p in ps if not p.startswith('End of The Project')]
+    ps = [p for p in ps if not p.startswith('End of The Project') and not re.match(r'\[\d+\] ', p)]
+    ps = [re.sub(r'\[\d+\]', '', p) for p in ps]
     ps = ps[ps.index('The following work is devoted to an account of the characteristics of crowds.'):]
     a = ps.index('CONTENTS'); b = ps.index('INTRODUCTION. THE ERA OF CROWDS.')
     ps = ['Preface'] + ps[:a] + ps[b:]
