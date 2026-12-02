@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Amazon KDP print files (paperback, 5.5 x 8.5 in, cream paper) for a book on the site.
 
-Usage: python3 tools/make_kdp.py frankenstein     (writes kdp/<Title>-interior.pdf and kdp/<Title>-cover.pdf)
+Usage: python3 tools/make_kdp.py frankenstein     (writes books/<slug>/kdp/<Title>-interior.pdf and -cover.pdf)
 
 Interior: no bleed, embedded fonts, mirrored margins with a wider inside (gutter) margin, running heads,
 page numbers, contents page. Cover: one flat PDF (back + spine + front) with 0.125 in bleed. The spine width is
@@ -106,7 +106,7 @@ class Doc(BaseDocTemplate):
 
 def interior(key, out_path, pad_to_even=False):
     m = BOOKS[key]
-    data = json.load(open(ROOT / 'read' / m['json'], encoding='utf-8'))
+    data = json.load(open(ROOT / 'books' / key / 'read.json', encoding='utf-8'))
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle('toc', fontName='Crimson', fontSize=11, leading=15.5, textColor=INK, leftIndent=18, rightIndent=18)]
     toc.dotsMinLevel = 0
@@ -152,7 +152,7 @@ def cover(key, pages, out_path):
     H = TRIM_H + 2 * bleed
     DPI = 300
     # Front artwork: full width of the front panel plus bleed, vertically extended with a soft mirrored edge.
-    art = Image.open(ROOT / 'assets' / m['cover']).convert('RGB')
+    art = Image.open(ROOT / 'books' / key / 'cover.jpg').convert('RGB')
     fw = int(round((TRIM_W + bleed) / inch * DPI)); fh = int(round(H / inch * DPI))
     ah = int(round(art.height * fw / art.width))
     art = art.resize((fw, ah), Image.LANCZOS)
@@ -166,7 +166,7 @@ def cover(key, pages, out_path):
         canvas_img.paste(top, (0, 0)); canvas_img.paste(bot, (0, y0 + ah))
     px = art.crop((0, ah - 40, fw, ah)).resize((1, 1), Image.BOX).getpixel((0, 0))
     bg = Color(px[0] / 255, px[1] / 255, px[2] / 255)
-    tmp = ROOT / 'kdp' / '_front.jpg'
+    tmp = ROOT / 'books' / key / 'kdp' / '_front.jpg'
     canvas_img.save(tmp, quality=95, dpi=(DPI, DPI))
 
     c = pdfcanvas.Canvas(str(out_path), pagesize=(W, H))
@@ -208,11 +208,11 @@ def cover(key, pages, out_path):
 if __name__ == '__main__':
     key = sys.argv[1]
     m = BOOKS[key]
-    (ROOT / 'kdp').mkdir(exist_ok=True)
-    ip = ROOT / 'kdp' / f'{m["title"]}-interior.pdf'
+    (ROOT / 'books' / key / 'kdp').mkdir(parents=True, exist_ok=True)
+    ip = ROOT / 'books' / key / 'kdp' / f'{m["title"]}-interior.pdf'
     n = interior(key, ip)
     if n % 2:
         n = interior(key, ip, pad_to_even=True)
     print('interior pages', n)
-    w, h, sp = cover(key, n, ROOT / 'kdp' / f'{m["title"]}-cover.pdf')
+    w, h, sp = cover(key, n, ROOT / 'books' / key / 'kdp' / f'{m["title"]}-cover.pdf')
     print(f'cover {w:.3f} x {h:.3f} in, spine {sp:.3f} in')

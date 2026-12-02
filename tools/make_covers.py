@@ -7,7 +7,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'tools' / 'cover_art'
-OUT = ROOT / 'assets'
+COVER_SLUG = {"pride-and-prejudice-cover.jpg": "pride-and-prejudice", "frankenstein-cover.jpg": "frankenstein", "dracula-cover.jpg": "dracula", "moby-dick-cover.jpg": "moby-dick", "jekyll-and-hyde-cover.jpg": "the-strange-case-of-dr-jekyll-and-mr-hyde", "walden-cover.jpg": "walden", "wuthering-heights-cover.jpg": "wuthering-heights", "peter-pan-cover.jpg": "peter-pan", "great-expectations-cover.jpg": "great-expectations", "dorian-gray-cover.jpg": "the-picture-of-dorian-gray", "wizard-of-oz-cover.jpg": "the-wonderful-wizard-of-oz", "carmilla-cover.jpg": "carmilla", "the-time-machine-cover.jpg": "the-time-machine", "alice-in-wonderland-cover.jpg": "alice-s-adventures-in-wonderland", "wind-in-the-willows-cover.jpg": "the-wind-in-the-willows", "secret-garden-cover.jpg": "the-secret-garden", "grimms-fairy-tales-cover.jpg": "grimms-fairy-tales", "sherlock-holmes-cover.jpg": "the-adventures-of-sherlock-holmes", "christmas-carol-cover.jpg": "a-christmas-carol", "treasure-island-cover.jpg": "treasure-island", "great-gatsby-cover.jpg": "the-great-gatsby", "winnie-the-pooh-cover.jpg": "winnie-the-pooh", "tarzan-of-the-apes-cover.jpg": "tarzan-of-the-apes", "tom-sawyer-cover.jpg": "the-adventures-of-tom-sawyer", "huckleberry-finn-cover.jpg": "adventures-of-huckleberry-finn", "meditations-cover.jpg": "meditations", "don-quixote-cover.jpg": "don-quixote", "around-the-world-in-80-days-cover.jpg": "around-the-world-in-80-days", "count-of-monte-cristo-cover.jpg": "the-count-of-monte-cristo", "crime-and-punishment-cover.jpg": "crime-and-punishment", "through-the-looking-glass-cover.jpg": "through-the-looking-glass", "pinocchio-cover.jpg": "pinocchio", "struwwelpeter-cover.jpg": "struwwelpeter", "the-war-of-the-worlds-cover.jpg": "the-war-of-the-worlds", "the-invisible-man-cover.jpg": "the-invisible-man", "the-island-of-doctor-moreau-cover.jpg": "the-island-of-doctor-moreau", "twenty-thousand-leagues-cover.jpg": "twenty-thousand-leagues-under-the-sea", "flatland-cover.jpg": "flatland", "second-variety-cover.jpg": "second-variety-and-other-stories", "war-and-peace-cover.jpg": "war-and-peace", "gullivers-travels-cover.jpg": "gulliver-s-travels", "les-miserables-cover.jpg": "les-mis-rables", "the-scarlet-letter-cover.jpg": "the-scarlet-letter"}
+ART_SLUG = {"alice": "alice-s-adventures-in-wonderland", "carmilla": "carmilla", "carol": "a-christmas-carol", "crime": "crime-and-punishment", "dorian": "the-picture-of-dorian-gray", "dracula": "dracula", "eighty": "around-the-world-in-80-days", "garden": "the-secret-garden", "gatsby": "the-great-gatsby", "great": "great-expectations", "grimm": "grimms-fairy-tales", "huck": "adventures-of-huckleberry-finn", "hyde": "the-strange-case-of-dr-jekyll-and-mr-hyde", "meditations": "meditations", "moby": "moby-dick", "monte": "the-count-of-monte-cristo", "oz": "the-wonderful-wizard-of-oz", "peter": "peter-pan", "pooh": "winnie-the-pooh", "pride": "pride-and-prejudice", "quixote": "don-quixote", "sherlock": "the-adventures-of-sherlock-holmes", "tarzan": "tarzan-of-the-apes", "time": "the-time-machine", "tom": "the-adventures-of-tom-sawyer", "treasure": "treasure-island", "walden": "walden", "wind": "the-wind-in-the-willows", "looking": "through-the-looking-glass", "pinocchio": "pinocchio", "struwwelpeter": "struwwelpeter", "warworlds": "the-war-of-the-worlds", "invisible": "the-invisible-man", "moreau": "the-island-of-doctor-moreau", "leagues": "twenty-thousand-leagues-under-the-sea", "flatland": "flatland", "pkd": "second-variety-and-other-stories", "wuthering": "wuthering-heights", "warpeace": "war-and-peace", "gulliver": "gulliver-s-travels", "lesmis": "les-mis-rables", "scarlet": "the-scarlet-letter"}
+BOOKS_DIR = ROOT / 'books'
 FONT = next(iter(glob.glob('/usr/share/fonts/**/LiberationSerif-Regular.ttf', recursive=True) +
                  glob.glob('/usr/share/fonts/**/FreeSerif.ttf', recursive=True)))
 CREAM = (244, 235, 214)
@@ -984,7 +986,7 @@ import os as _os
 for c in COVERS:
     if _os.environ.get('ONLY_COVER') and c['out'] != _os.environ['ONLY_COVER']: continue
     if ONLY and c['art'].split('.')[0] not in ONLY.split(','): continue
-    im = (tom_art() if c['art']=='tom' else huck_art() if c['art']=='huck' else sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(ART / c['art']).convert('RGB').resize((W, H), Image.LANCZOS))
+    im = (tom_art() if c['art']=='tom' else huck_art() if c['art']=='huck' else sherlock_art() if c['art']=='sherlock' else carol_art() if c['art']=='carol' else treasure_art() if c['art']=='treasure' else gatsby_art() if c['art']=='gatsby' else pooh_art() if c['art']=='pooh' else tarzan_art() if c['art']=='tarzan' else alice_art() if c['art']=='alice' else wind_art() if c['art']=='wind' else garden_art() if c['art']=='garden' else grimm_art() if c['art']=='grimm' else carmilla_art() if c['art']=='carmilla' else time_art() if c['art']=='time' else oz_art() if c['art']=='oz' else great_art() if c['art']=='great' else dorian_art() if c['art']=='dorian' else peter_art() if c['art']=='peter' else wuthering_art() if c['art']=='wuthering' else walden_art() if c['art'] is None else Image.open(BOOKS_DIR / ART_SLUG[c['art'].replace('.png','')] / 'art.png').convert('RGB').resize((W, H), Image.LANCZOS))
     two = len(c['top']) == 2
     im = scrim(im, 0, 560) if c.get('bottom') else scrim(im, 440 if (two or c.get('below')) else 300, 260)
     shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))
@@ -1005,17 +1007,16 @@ for c in COVERS:
         else:
             text = img
     im = Image.alpha_composite(Image.alpha_composite(im, shadow), text).convert('RGB')
-    OUT.mkdir(exist_ok=True)
-    im.save(OUT / c['out'], quality=90)
+    dest = BOOKS_DIR / COVER_SLUG[c['out']]; dest.mkdir(parents=True, exist_ok=True)
+    im.save(dest / 'cover.jpg', quality=90)
     print('wrote', c['out'])
 
 # Small grid thumbnails (the full covers are ~400 KB each and too heavy for a phone grid)
 def make_thumbs():
     import glob, os
     from PIL import Image as _I
-    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
-    os.makedirs(os.path.join(out, 'thumbs'), exist_ok=True)
-    for f in glob.glob(os.path.join(out, '*-cover.jpg')):
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'books')
+    for f in glob.glob(os.path.join(root, '*', 'cover.jpg')):
         im = _I.open(f).convert('RGB'); im.thumbnail((400, 600), _I.LANCZOS)
-        im.save(os.path.join(out, 'thumbs', os.path.basename(f)), quality=78, optimize=True, progressive=True)
+        im.save(os.path.join(os.path.dirname(f), 'thumb.jpg'), quality=78, optimize=True, progressive=True)
 make_thumbs()

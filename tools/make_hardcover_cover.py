@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KDP hardcover (case laminate) cover wraps for 6 x 9 in books, cream paper.
 Layout (KDP calculator): 0.591 wrap | back board 6.197 | spine (pages*0.0025 + 0.189) | front board 6.197 | 0.591 wrap; height 9.236 + 2*0.591.
-Usage: python3 tools/make_hardcover_cover.py [slug ...]  (needs kdp/6x9/<Title>-6x9.pdf for page counts) -> kdp/6x9/<Title>-6x9-cover.pdf"""
+Usage: python3 tools/make_hardcover_cover.py [slug ...]  (needs books/<slug>/kdp/<Title>-6x9.pdf for page counts) -> books/<slug>/kdp/<Title>-6x9-cover.pdf"""
 import sys, re, json, subprocess
 from pathlib import Path
 from PIL import Image, ImageFilter
@@ -21,7 +21,7 @@ DPI = 300
 def make(b, slug, pages, out):
     spine = pages * 0.0025 * inch + HINGE
     W = 2 * WRAP + 2 * BW + spine; H = BH + 2 * WRAP
-    art0 = Image.open(ROOT / b['cover']).convert('RGB')
+    art0 = Image.open(ROOT / 'books' / slug / 'cover.jpg').convert('RGB')
     fw = int(round((BW + WRAP) / inch * DPI)); fh = int(round(H / inch * DPI))
     # Background: colours taken from the art's own left and right edge strips (no ghosted text), blended across the panel.
     import numpy as np
@@ -47,7 +47,7 @@ def make(b, slug, pages, out):
     img.paste(art, (ox, oy), mask)
     px = img.crop((0, fh - 40, fw, fh)).resize((1, 1), Image.BOX).getpixel((0, 0))
     bg = Color(px[0] / 255, px[1] / 255, px[2] / 255)
-    tmp = ROOT / 'kdp' / '6x9' / '_front.jpg'; img.save(tmp, quality=95, dpi=(DPI, DPI))
+    tmp = ROOT / 'books' / slug / 'kdp' / '_front.jpg'; img.save(tmp, quality=95, dpi=(DPI, DPI))
     c = pdfcanvas.Canvas(str(out), pagesize=(W, H)); c.setTitle(b['t'] + ' hardcover cover'); c.setAuthor('boringassbooks.com')
     c.setFillColor(bg); c.rect(0, 0, W, H, stroke=0, fill=1)
     fx = WRAP + BW + spine
@@ -86,7 +86,7 @@ for b in books:
     slug = re.sub(r'[^a-z0-9]+', '-', b['t'].lower()).strip('-')
     if len(sys.argv) > 1 and slug not in sys.argv[1:]: continue
     safe = re.sub(r'[^A-Za-z0-9]+', '-', b['t']).strip('-')
-    ip = ROOT / 'kdp' / '6x9' / f'{safe}-6x9.pdf'
+    ip = ROOT / 'books' / slug / 'kdp' / f'{safe}-6x9.pdf'
     pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', str(ip)], capture_output=True, text=True).stdout).group(1))
-    w, h, sp = make(b, slug, pages, ROOT / 'kdp' / '6x9' / f'{safe}-6x9-cover.pdf')
+    w, h, sp = make(b, slug, pages, ROOT / 'books' / slug / 'kdp' / f'{safe}-6x9-cover.pdf')
     print(f'{b["t"]}: {pages}pp  {w:.3f} x {h:.3f} in  spine {sp:.3f}', flush=True)

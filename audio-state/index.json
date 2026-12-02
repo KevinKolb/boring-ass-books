@@ -2,7 +2,7 @@
  "frankenstein": {
   "parts": [
    {
-    "u": "library/Frankenstein.mp3",
+    "u": "books/frankenstein/Frankenstein.mp3",
     "d": 662.6,
     "t": "Letter 1"
    }
@@ -13,7 +13,7 @@
  "pride-and-prejudice": {
   "parts": [
    {
-    "u": "library/Pride and Prejudice.mp3",
+    "u": "books/pride-and-prejudice/Pride and Prejudice.mp3",
     "d": 801.0
    }
   ],

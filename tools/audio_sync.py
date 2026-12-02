@@ -3,8 +3,8 @@
 sandbox) can pick up where the last one stopped.
 
 Layout, all committed to main:
-  audio/books/<slug>/progress.json   {"next_para": N, "chunks": K}   (progress)
-  audio/books/<slug>/NNN.mp3      one file per section (one chapter per run) (NNN = chunk number)
+  books/<slug>/audio/progress.json   {"next_para": N, "chunks": K}   (progress)
+  books/<slug>/audio/NNN.mp3      one file per section (one chapter per run) (NNN = chunk number)
   audio-state/index.json          slug -> {parts:[{u,d}], size_mb, note}; the site reads this
 
   audio_sync.py pull <slug> <workdir>
@@ -32,7 +32,10 @@ def duration(path):
 def pull(slug, work):
     os.makedirs(work, exist_ok=True)
     try:
-        data = urllib.request.urlopen(RAW + f'audio/books/{slug}/progress.json').read()
+        try:
+            data = urllib.request.urlopen(RAW + f'books/{slug}/audio/progress.json').read()
+        except Exception:
+            data = urllib.request.urlopen(RAW + f'audio/books/{slug}/progress.json').read()  # old layout
         open(os.path.join(work, 'state.json'), 'wb').write(data)
         print('restored progress:', data.decode())
     except Exception as e:
@@ -44,9 +47,9 @@ def push(slug, work, section, next_para, total):
     n = st['chunks'] - 1  # chunk number of the section just made
     repo = tempfile.mkdtemp()
     subprocess.run(['git', 'clone', '--depth', '1', REMOTE, repo], check=True)
-    bdir = f'{repo}/audio/books/{slug}'
+    bdir = f'{repo}/books/{slug}/audio'
     os.makedirs(bdir, exist_ok=True)
-    rel = f'audio/books/{slug}/{n:03d}.mp3'
+    rel = f'books/{slug}/audio/{n:03d}.mp3'
     shutil.copy(section, f'{repo}/{rel}')
     json.dump({'next_para': int(next_para), 'chunks': st['chunks']}, open(f'{bdir}/progress.json', 'w'))
 
@@ -69,7 +72,7 @@ def push(slug, work, section, next_para, total):
                  else f'About {pct}% of the book is recorded so far' + (f' (through {label})' if label else '') + '. One more chapter is added every 12 hours.')
     json.dump(ix, open(ix_path, 'w'), indent=1)
 
-    subprocess.run(['git', '-C', repo, 'add', 'audio', 'audio-state'], check=True)
+    subprocess.run(['git', '-C', repo, 'add', 'books', 'audio-state'], check=True)
     subprocess.run(['git', '-C', repo, 'commit', '-m', f'Audio: {slug} section {n + 1}' + (f' ({label})' if label else '') + f', about {pct}% recorded'], check=True)
     for attempt in range(3):
         r = subprocess.run(['git', '-C', repo, 'push', 'origin', 'HEAD:main'])

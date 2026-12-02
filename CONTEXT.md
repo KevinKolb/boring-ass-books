@@ -7,10 +7,8 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 
 ## Where things live
 - `index.html`: the whole site, single page, no build step. `BOOKS` array lists every title.
-- `library/`: product files named by title; the extension says the type (`.pdf`, `.epub`, `.mp3`).
-- `read/<slug>.json`: book text used by the in-browser reader and the audio scripts.
-- `assets/`: covers and hero art. `audio/ambience/`: looping sleep sounds (rain etc.) chosen in the player, with a sleep timer.
-- `kdp/`: Amazon KDP paperback, hardcover and Kindle files (Frankenstein first).
+- `books/<slug>/`: everything for one book (slug = lowercase title, non-alphanumerics to `-`): `cover.jpg`, `thumb.jpg`, `hero.webp` (if any), `art.png` (cover source art), `read.json` (text for the in-browser reader and audio scripts), `<Title>.pdf/.epub/.mp3` (product files named by title), `kdp/` (paperback, 6x9 hardcover, Kindle cover), `audio/` (`NNN.mp3` sections and `progress.json`).
+- `assets/`: site icons, logo and night hero only. `audio/ambience/`: looping sleep sounds (rain etc.) chosen in the player, with a sleep timer.
 - `tools/`: build scripts (`build_books.py` for PDF/EPUB, `make_book_audio.py` and `make_next_audio.py` for narration, `audio_sync.py` for publishing audio progress).
 - `audio-state/`: written by the audiobook automation. `index.json` tells the site which books have audio and where it is hosted.
 
@@ -30,11 +28,11 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 Scheduled task "Audiobook Creation" runs every 12 hours. Each run narrates about 5 pages of one book, starting with a starter section for every book, then a round robin on the book with fewest sections.
 
 Each run starts in an empty sandbox, so progress lives in the repo (GitHub release uploads are blocked from Claude sessions; plain `git push` works):
-- `audio/books/<slug>/NNN.mp3`: one ~16 minute section per run. Sections are never merged, so the repo only grows by the new file.
-- `audio/books/<slug>/progress.json`: `{next_para, chunks}`. (Not called `state.json`, which `.gitignore` excludes.)
+- `books/<slug>/audio/NNN.mp3`: one ~16 minute section per run. Sections are never merged, so the repo only grows by the new file.
+- `books/<slug>/audio/progress.json`: `{next_para, chunks}`. (Not called `state.json`, which `.gitignore` excludes.)
 - `audio-state/index.json`: slug -> list of section files with durations, size, and a progress note. The site reads it on load and its player plays the sections back to back as one timeline.
 - Run order: `python3 tools/audio_sync.py pull <slug> <dir>`, then `tools/make_book_audio.py <slug> <cover>`, then `python3 tools/audio_sync.py push <slug> <dir> <section mp3> <next_para> <total>`.
-- Frankenstein's first section is `library/Frankenstein.mp3` (listed as part 0); its progress was seeded at paragraph 19. `tools/make_next_audio.py` is retired; every book now uses `make_book_audio.py`.
+- Frankenstein's first section is `books/frankenstein/Frankenstein.mp3` (listed as part 0); its progress was seeded at paragraph 19. `tools/make_next_audio.py` is retired; every book now uses `make_book_audio.py`.
 - Size: a full-length novel is hundreds of MB of audio. Watch total repo size (keep well under a few GB) and favor shorter books first.
 - If `audio_sync.py push` fails, the run must say so plainly and still send the section MP3 to the owner.
 

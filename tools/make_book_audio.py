@@ -14,7 +14,7 @@ def fetch(url, dest):
         urllib.request.urlretrieve(url, dest)
 
 def book():
-    urllib.request.urlretrieve(RAW + f'read/{slug}.json', 'book.json')
+    urllib.request.urlretrieve(RAW + f'books/{slug}/read.json', 'book.json')
     d = json.load(open('book.json', encoding='utf-8'))
     items = []
     for kind, t in d['items']:
@@ -25,7 +25,7 @@ def book():
 
 def cover_file():
     from PIL import Image
-    urllib.request.urlretrieve(RAW + 'assets/' + cover_name, 'cover_raw.jpg')
+    urllib.request.urlretrieve(RAW + f'books/{slug}/cover.jpg', 'cover_raw.jpg')
     im = Image.open('cover_raw.jpg').convert('RGB'); im.thumbnail((600, 900)); im.save('cover.jpg', quality=88)
     return 'cover.jpg'
 
