@@ -178,5 +178,16 @@
   ],
   "size_mb": 13.6,
   "note": "About 2% of the book is recorded so far (through THE GOLDEN BIRD). One more chapter is added every 12 hours."
+ },
+ "a-christmas-carol": {
+  "parts": [
+   {
+    "u": "books/a-christmas-carol/audio/000.mp3",
+    "d": 3177.8,
+    "t": "STAVE I: MARLEY'S GHOST"
+   }
+  ],
+  "size_mb": 38.3,
+  "note": "About 23% of the book is recorded so far (through STAVE I: MARLEY'S GHOST). One more chapter is added every 12 hours."
  }
 }
