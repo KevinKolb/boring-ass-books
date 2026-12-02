@@ -36,6 +36,7 @@ NAME = os.environ.get('BAB_NAME') or socket.gethostname()
 CLAIM_HOURS = float(os.environ.get('BAB_CLAIM_HOURS', '12'))
 RAW = os.environ.get('BAB_RAW', A.RAW)
 WORK = os.path.abspath(os.environ.get('BAB_WORK') or os.path.join(HERE, '..', '..'))
+os.environ.setdefault('BAB_WORK_ROOT', WORK)
 REPO = os.path.join(WORK, 'repo')
 SCRATCH = os.path.join(WORK, 'audiobooks')
 WORKERS = int(os.environ.get('BAB_WORKERS') or max(1, min(8, (os.cpu_count() or 2) - 1)))
@@ -135,6 +136,10 @@ def pick(skip):
         e = ix.get(slug, {})
         if e.get('note', '').startswith('Complete'):
             continue
+        if A.upload_key() and any('r' not in x for x in e.get('parts', [])):
+            continue                                      # its audio is still in the repo: migrate.bat first
+        if not A.upload_key() and any('r' in x for x in e.get('parts', [])):
+            continue                                      # its audio lives in the bucket: needs this computer's upload key
         if slug in live and live[slug][1] < CLAIM_HOURS:
             continue
         rows.append((len(e.get('parts', [])), order, slug, title, slug in live))
@@ -217,9 +222,21 @@ def check():
     refresh()
     ok = claim('_test')
     release('_test')
-    if ok:
-        log(f'OK: {NAME} can claim and publish. Ready.'); return 0
-    log('FAILED: could not push to GitHub. Sign in with the GitHub account that owns the repo and try again.'); return 1
+    if not ok:
+        log('FAILED: could not push to GitHub. Sign in with the GitHub account that owns the repo and try again.'); return 1
+    log('GitHub: OK')
+    key = A.upload_key()
+    if not key:
+        log('FAILED: no upload key. Put the upload secret in a file named upload.key in this folder (setup.bat asks for it).'); return 1
+    try:
+        tmp = os.path.join(WORK, 'check.mp3')
+        open(tmp, 'wb').write(b'ID3' + b'\0' * 1000)
+        A.media_put('samples/zz-test.mp3', tmp, key)
+        req = urllib.request.Request(f'{A.MEDIA}/sample/zz-test.mp3', headers={'User-Agent': 'bab-farm/1.0'})
+        urllib.request.urlopen(req, timeout=60).read()
+    except Exception as e:
+        log(f'FAILED: media upload test did not work ({e}). Check the upload secret.'); return 1
+    log(f'OK: {NAME} can claim, upload audio and publish. Ready.'); return 0
 
 
 def release_all():
@@ -239,6 +256,9 @@ def main():
     if '--watch' in args: return status(watch=True)
     if '--release-all' in args: return release_all()
     once = '--once' in args
+    os.environ['BAB_WORK_ROOT'] = WORK
+    if not A.upload_key():
+        log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
     skip, fails = set(), 0
     log(f'book farm starting on {NAME}; work folder {WORK}')

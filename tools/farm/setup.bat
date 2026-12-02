@@ -60,6 +60,13 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if not exist upload.key (
+  echo.
+  echo Paste the upload secret that Kevin saved for this farm, then press Enter.
+  set /p UPKEY=Upload secret: 
+  >upload.key echo %UPKEY%
+)
+
 echo Keeping this computer awake while plugged in...
 powercfg /change standby-timeout-ac 0
 powercfg /change hibernate-timeout-ac 0
@@ -68,5 +75,5 @@ echo.
 echo Testing the connection to GitHub. A sign-in window may open: sign in with the GitHub account that owns Boring Ass Books.
 venv\Scripts\python.exe repo\tools\farm.py --check
 echo.
-echo If the line above says OK, setup is done. Double-click run.bat to start recording.
+echo If the last line above says OK, setup is done. Double-click run.bat to start recording.
 pause

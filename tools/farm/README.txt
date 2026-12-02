@@ -17,3 +17,6 @@ If a computer died mid-chapter, its book frees up by itself after 12 hours. To f
 Updates: the farm updates its own scripts from the repo; nothing to reinstall.
 
 Live view of all computers (refreshes every 30 seconds): double-click watch.bat.
+
+One time only, on ONE computer: double-click migrate.bat to move the existing audio into the bucket.
+The upload secret goes in a file named upload.key in this folder (setup.bat asks for it).

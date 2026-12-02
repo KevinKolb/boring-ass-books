@@ -44,6 +44,39 @@ def pull(slug, work):
         print(f'no saved progress for {slug} ({e}); starting fresh')
 
 
+MEDIA = os.environ.get('BAB_MEDIA_URL', 'https://media.boringassbooks.com')
+
+
+def upload_key():
+    """Secret that lets this computer upload to the media gate: env BAB_UPLOAD_SECRET, or the file upload.key in the farm folder."""
+    k = os.environ.get('BAB_UPLOAD_SECRET', '').strip()
+    if k: return k
+    for d in (os.environ.get('BAB_WORK_ROOT', ''), os.getcwd()):
+        f = os.path.join(d, 'upload.key') if d else ''
+        if f and os.path.exists(f):
+            return open(f, encoding='utf-8').read().strip()
+    return ''
+
+
+def media_put(key, path, secret):
+    """Upload one mp3 to the private bucket through the media gate."""
+    import urllib.request
+    data = open(path, 'rb').read()
+    req = urllib.request.Request(f'{MEDIA}/put/{key}', data=data, method='PUT',
+                                 headers={'Authorization': f'Bearer {secret}', 'Content-Type': 'audio/mpeg',
+                                          'User-Agent': 'bab-farm/1.0'})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        if r.status != 200:
+            raise RuntimeError(f'upload of {key} failed: HTTP {r.status}')
+
+
+def make_sample(src, dest, seconds=300):
+    """First 5 minutes of a section, fading out over the last 4 seconds. Returns its length in seconds."""
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-t', str(seconds),
+                    '-af', f'afade=t=out:st={seconds - 4}:d=4', '-map', '0:a', '-map', '0:v?', '-c:v', 'copy', '-b:a', '96k', dest], check=True)
+    return min(float(seconds), duration(src))
+
+
 SPARSE = ['/audio-state/', '/tools/', '/index.html', '/books/*/audio/progress.json']  # the repo is huge; only these files are ever checked out
 
 
@@ -79,6 +112,17 @@ def push(slug, work, section, next_para, total):
     strict = os.environ.get('BAB_STRICT') == '1'   # farm mode: refuse if another machine already recorded this section
     lf = os.path.join(work, 'section_label.txt')           # written by make_book_audio.py: the chapter this section covers
     label = open(lf, encoding='utf-8').read().strip() if os.path.exists(lf) else ''
+    secret = upload_key()                              # with a key: the mp3 goes to the private bucket, not into the repo
+    rkey = f'audio/{slug}/{n:03d}.mp3'
+    sample_len = None
+    if secret:
+        media_put(rkey, section, secret)
+        print('uploaded', rkey)
+        if n == 0:
+            sp = os.path.join(work, 'sample.mp3')
+            sample_len = make_sample(section, sp)
+            media_put(f'samples/{slug}.mp3', sp, secret)
+            print('uploaded the free sample')
     for attempt in range(6):
         repo = tempfile.mkdtemp(prefix='bab-push-')
         try:
@@ -91,14 +135,22 @@ def push(slug, work, section, next_para, total):
                     sys.exit(f'CONFLICT: the repo already has {have} sections of {slug}, this machine made section {n + 1}. Discarding it.')
             os.makedirs(bdir, exist_ok=True)
             rel = f'books/{slug}/audio/{n:03d}.mp3'
-            shutil.copy(section, f'{repo}/{rel}')
+            if not secret:
+                shutil.copy(section, f'{repo}/{rel}')
             wjson(pf, {'next_para': int(next_para), 'chunks': st['chunks']})
 
             ix_path = f'{repo}/audio-state/index.json'
             os.makedirs(os.path.dirname(ix_path), exist_ok=True)
             ix = json.load(open(ix_path, encoding='utf-8')) if os.path.exists(ix_path) else {}
             e = ix.setdefault(slug, {'parts': []})
-            part = {'u': rel, 'd': duration(section)}
+            if not secret and any('r' in x for x in e['parts']):
+                sys.exit(f'{slug} is stored in the bucket; this computer has no upload key.')
+            if secret and any('r' not in x for x in e['parts']):
+                sys.exit(f'{slug} still has audio stored in the repo. Run migrate.bat once before recording more chapters.')
+            part = {'r': rkey, 'd': duration(section)} if secret else {'u': rel, 'd': duration(section)}
+            if secret:
+                e['sample'] = True
+                if sample_len is not None: e['sd'] = round(sample_len)
             if label: part['t'] = label
             added = os.path.getsize(section) / 1e6
             if len(e['parts']) > n:
@@ -113,7 +165,7 @@ def push(slug, work, section, next_para, total):
             wjson(ix_path, ix, indent=1)
 
             g = ['git', '-C', repo, '-c', 'user.name=Boring Ass Books audio', '-c', 'user.email=audio@boringassbooks.com']
-            subprocess.run(g + ['add', '--sparse', 'books', 'audio-state'], check=True)
+            subprocess.run(g + ['add', '--sparse', f'books/{slug}/audio/progress.json' if secret else 'books', 'audio-state'], check=True)
             subprocess.run(g + ['commit', '-q', '-m', f'Audio: {slug} section {n + 1}' + (f' ({label})' if label else '') + f', about {pct}% recorded'], check=True)
             if subprocess.run(['git', '-C', repo, 'push', '-q', 'origin', 'HEAD:main']).returncode == 0:
                 print('PUBLISHED', slug, rel, part['d'], 's')
