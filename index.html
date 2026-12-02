@@ -713,7 +713,7 @@ function openBook(i,fmt,noPush){
   const ordr=`<div class="dbtns dorder" hidden>${b.buy&&b.buy.hardcover?ext(b.buy.hardcover,"Hardcover"):`<span class="dsoon">Hardcover: coming soon</span>`}${b.buy&&b.buy.paperback?ext(b.buy.paperback,"Paperback"):`<span class="dsoon">Paperback: coming soon</span>`}</div>`;
   const subPaper=`<div class="dsub" data-s="paper"${subStart==="paper"?"":" hidden"}>`
     +row("Get a hardcover or paperback through the good ol\u2019 mail.","",go("order","Order",1))+ordr
-    +(b.buy&&b.buy.pdf?row("$1.99 Print and eReader","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" target="_blank" rel="noopener">Buy the eBook</a>`)
+    +(b.buy&&b.buy.pdf?row("$1.99 for a Printable File AND an eReader File","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" target="_blank" rel="noopener">Buy the Files</a>`)
       :hasP?row("Free, apart from your paper and your ink.","",go("print","Print",0))
       +row(`Download the ${esc(b.files.pdf)} document to print later.`,"",dl(url(b,"pdf"),b.t+".pdf","Save")):"")+`</div>`;
   const subEbook=`<div class="dsub" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+(hasE?
@@ -741,7 +741,7 @@ function openBook(i,fmt,noPush){
   const TAB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg>';
   const rPaper=`<div class="dgcol">`
     +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.book,"Buy the Book","$20.00 Hardcover or $8.99 Paperback"):DR(IP.book,"Buy the Book","$20.00 Hardcover or $8.99 Paperback"))
-    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" target="_blank" rel="noopener"`,IP.print,"Buy the eBook","$1.99 Print and eReader",TAB):DR(IP.print,"Buy the eBook","$1.99 Print and eReader",TAB))
+    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" target="_blank" rel="noopener"`,IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB):DR(IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB))
     +`</div>`;
   const rScreen="";
   const rGroup=`<div class="dlrows dgrp"><div class="dlh"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><h3>Read</h3></div><div class="dgcols">${rPaper}</div></div>`;
