@@ -691,7 +691,7 @@ function openBook(i,fmt,noPush){
   const ordr=`<div class="dbtns dorder" hidden>${b.buy&&b.buy.hardcover?ext(b.buy.hardcover,"Hardcover"):`<span class="dsoon">Hardcover: coming soon</span>`}${b.buy&&b.buy.paperback?ext(b.buy.paperback,"Paperback"):`<span class="dsoon">Paperback: coming soon</span>`}</div>`;
   const subPaper=`<div class="dsub" data-s="paper"${subStart==="paper"?"":" hidden"}>`
     +row("Get a hardcover or paperback through the good ol\u2019 mail.","",go("order","Order",1))+ordr
-    +(b.buy&&b.buy.pdf?row("Print-ready PDF and EPUB ebook, $1.99.","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">Buy the eBook</a>`)
+    +(b.buy&&b.buy.pdf?row("$1.99 Print and eReader","",`<a class="dgo alt" href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">Buy the eBook</a>`)
       :hasP?row("Free, apart from your paper and your ink.","",go("print","Print",0))
       +row(`Download the ${esc(b.files.pdf)} document to print later.`,"",dl(url(b,"pdf"),b.t+".pdf","Save")):"")+`</div>`;
   const subEbook=`<div class="dsub" data-s="ebook"${subStart==="ebook"?"":" hidden"}>`+(hasE?
@@ -719,7 +719,7 @@ function openBook(i,fmt,noPush){
   const SH=(ic,t)=>`<h4 class="dsh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</h4>`;
   const rPaper=`<div class="dgcol">`
     +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.book,"Buy the Book","$20.00 Hardcover or $8.99 Paperback"):DR(IP.book,"Buy the Book","Coming soon."))
-    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy the eBook","$1.99. Print-ready PDF and ebook."):
+    +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy the eBook","$1.99 Print and eReader"):
       hasP?LR(`href="#" role="button" data-act="print"`,IP.print,"Print now","Straight to your printer.")
       +LR(`href="${url(b,"pdf")}" download="${esc(b.t)}.pdf"`,IC.down,"Print later",`A ${esc(b.files.pdf)} PDF.`):"")
     +`</div>`;
