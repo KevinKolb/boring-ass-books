@@ -15,6 +15,7 @@ never both get the same book. A claim older than CLAIM_HOURS is treated as aband
   python farm.py --once      record one chapter and stop
   python farm.py --check     test that this machine can claim and publish (triggers the GitHub sign-in)
   python farm.py --status    show what every book has and who is working on what
+  python farm.py --watch     the same, refreshing every 30 seconds
   python farm.py --release-all   remove every claim (use if a machine died mid-chapter)
 
 Settings (environment variables, all optional):
@@ -175,14 +176,41 @@ def record(slug, title):
     return True
 
 
-def status():
-    refresh()
-    ix, live = index(), claims()
-    print(f'{"book":48} sections  note')
-    for slug, title in books():
-        e = ix.get(slug, {})
-        c = f'   <- {live[slug][0].split(" (")[0]}' if slug in live else ''
-        print(f'{title[:47]:48} {len(e.get("parts", [])):>8}  {e.get("note", "")[:60]}{c}')
+def ago(hours):
+    m = int(hours * 60)
+    return f'{m} min' if m < 120 else f'{hours:.1f} h'
+
+
+def status(watch=False):
+    while True:
+        refresh()
+        if watch:
+            git('fetch', '-q', '--depth', '40', '--no-tags', 'origin', 'main')
+        ix, live = index(), claims()
+        out = []
+        if watch:
+            os.system('cls' if os.name == 'nt' else 'clear')
+        working = {s: v for s, v in live.items() if v[1] < CLAIM_HOURS}
+        names = sorted({v[0].split(' is recording')[0] for v in working.values()})
+        out.append(f'{time.strftime("%H:%M:%S")}   {len(names)} computer(s) recording now' + (f': {", ".join(names)}' if names else ''))
+        out.append('')
+        out.append(f'{"book":44} sections  working now')
+        for slug, title in books():
+            e = ix.get(slug, {})
+            c = ''
+            if slug in live:
+                who = live[slug][0].split(' is recording')[0]
+                c = f'{who} for {ago(live[slug][1])}' + ('  (STALE, will be taken over)' if live[slug][1] >= CLAIM_HOURS else '')
+            done = ' (complete)' if e.get('note', '').startswith('Complete') else ''
+            out.append(f'{title[:43]:44} {len(e.get("parts", [])):>8}{done}  {c}')
+        if watch:
+            r = git('log', 'origin/main', '--grep=^Audio:', '-8', '--format=%cr  %s', capture=True)
+            out += ['', 'Latest published:'] + ['  ' + l for l in r.stdout.splitlines()]
+            out += ['', 'Refreshes every 30 seconds. Close this window to stop watching.']
+        print('\n'.join(out), flush=True)
+        if not watch:
+            return
+        time.sleep(30)
 
 
 def check():
@@ -208,6 +236,7 @@ def main():
     args = sys.argv[1:]
     if '--check' in args: sys.exit(check())
     if '--status' in args: return status()
+    if '--watch' in args: return status(watch=True)
     if '--release-all' in args: return release_all()
     once = '--once' in args
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
