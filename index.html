@@ -636,7 +636,8 @@ PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
 PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 const PL={sec:0,last:0,cap:300};
 function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<b>That\u2019s your 5-minute sample.</b><span>Subscribe to keep listening. Coming soon.</span>';ply.querySelector(".pctl").insertAdjacentElement("afterend",n)}n.hidden=false}
-function pLimit(){if(PL.sec>=PL.cap){PA.pause();pCap();return true}return false}
+function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.cap){PA.pause();pCap();return true}return false}
+PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull)pCap()});
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
 PA.addEventListener("timeupdate",()=>{if(!PA.paused){const d=PA.currentTime-PL.last;if(d>0&&d<1.5)PL.sec+=d;PL.last=PA.currentTime;pLimit()}pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
 PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
@@ -845,7 +846,14 @@ function routeBook(){
 window.addEventListener("popstate",routeBook);
 routeBook();
 /* Audio published by the scheduled task (tools/audio_sync.py) is listed in audio-state/index.json. */
-fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{let ch=false;BOOKS.forEach(b=>{const a=m[slug(b.t)];if(a&&a.parts&&a.parts.length){b.parts=a.parts;b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}}).catch(()=>{});
+/* Paid audio: an entry whose parts carry an R2 key (r) is sold. Everyone gets the free 5-minute sample; a buyer's code (kept in this browser, set by a link like /?audio=<book>&t=<code>) unlocks the full chapters through the media gate. Entries whose parts carry a plain path (u) still play as before. */
+const MEDIA="https://media.boringassbooks.com";
+(function(){try{const q=new URLSearchParams(location.search),s=q.get("audio"),t=q.get("t");if(s&&t){localStorage.setItem("bab_ent_"+s,t);history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}})();
+function entTok(sl){try{return localStorage.getItem("bab_ent_"+sl)||""}catch(e){return""}}
+fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
+if(a.parts.every(p=>p.r)){const tok=entTok(sl);b.audioPaid=true;b.hasFull=!!tok;b.parts=tok?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+"?t="+encodeURIComponent(tok)})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
+else b.parts=a.parts;
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}}).catch(()=>{});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */
