@@ -16,3 +16,5 @@ Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Je
 
 ## Add a book
 Add the plain text to a source folder, add an entry in `tools/build_books.py` and in the `BOOKS` list in `index.html`, run the build, and drop the files in `books/<slug>/`.
+
+**Rate it for sleep.** Every new book must also be placed in the `FEAT` list in `index.html` (the default "Featured" sort: best for sleep first, worst last). Slot it by how slow, gentle and calm it is, then run `python3 tools/check_featured.py`, which fails if any book is unrated.
