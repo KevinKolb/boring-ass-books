@@ -265,7 +265,15 @@ def pinned(slug, once=False):
     refresh()
     titles = dict(books())
     if slug not in titles:
-        sys.exit(f'No book called "{slug}". Run status.bat to see the book names (the first column).')
+        norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+        w = norm(slug)
+        hits = [k for k, t in titles.items() if w and w in (norm(k), norm(t))]
+        if not hits:
+            hits = [k for k, t in titles.items() if w and (norm(k).startswith(w) or norm(t).startswith(w) or w in norm(t))]
+        if len(hits) == 1:
+            slug = hits[0]
+        else:
+            sys.exit(f'No single book matches "{slug}"' + (': ' + ', '.join(hits) if hits else '') + '. Run status.bat to see the book names (the first column).')
     title = titles[slug]
     ix = index().get(slug, {})
     key = A.upload_key()
@@ -331,7 +339,7 @@ def main():
     if '--book' in args:
         i = args.index('--book')
         if i + 1 >= len(args): sys.exit('Usage: farm.py --book <book-name>')
-        return pinned(args[i + 1].strip().lower(), once)
+        return pinned(args[i + 1].strip().strip('"').lower(), once)
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
