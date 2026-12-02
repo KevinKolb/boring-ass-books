@@ -718,7 +718,7 @@ function openBook(i,fmt,noPush){
   const amz=b.buy&&(b.buy.amazon||b.buy.paperback||b.buy.hardcover);
   const SH=(ic,t)=>`<h4 class="dsh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</h4>`;
   const rPaper=`<div class="dgcol">`+SH('<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',"Paper")
-    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.cart,"Order on Amazon","Paperback or hardcover."):DR(IP.cart,"Order on Amazon","Coming soon."))
+    +(amz?LR(`href="${esc(b.buy.amazon||b.buy.paperback||b.buy.hardcover)}" target="_blank" rel="noopener"`,IP.cart,"Buy","$8.99 Paperback or $20.00 Hardcover"):DR(IP.cart,"Buy","Coming soon."))
     +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener"`,IP.print,"Buy PDF + EPUB","$1.99. Print-ready PDF and ebook."):
       hasP?LR(`href="#" role="button" data-act="print"`,IP.print,"Print now","Straight to your printer.")
       +LR(`href="${url(b,"pdf")}" download="${esc(b.t)}.pdf"`,IC.down,"Print later",`A ${esc(b.files.pdf)} PDF.`):"")
