@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""6 x 9 in interior PDFs (for hardcover) for every book: python3 tools/make_hardcover.py [slug ...]  -> books/<slug>/kdp/<Title>-6x9.pdf"""
+"""6 x 9 in interior PDFs (for hardcover) for every book: python3 tools/make_hardcover.py [slug ...]  -> books/<slug>/<Title>-6x9-kdp.pdf"""
 import sys, re, json
 from pathlib import Path
 from reportlab.lib.units import inch
@@ -17,8 +17,8 @@ for b in books:
     sub = K.BOOKS.get(slug, {}).get('subtitle', '')
     K.BOOKS[slug] = dict(title=b['t'], subtitle=sub, author=b['a'], json=slug + '.json')
     safe = re.sub(r'[^A-Za-z0-9]+', '-', b['t']).strip('-')
-    out = K.ROOT / 'books' / slug / 'kdp'; out.mkdir(parents=True, exist_ok=True)
-    f = out / f'{safe}-6x9.pdf'
+    out = K.ROOT / 'books' / slug; out.mkdir(parents=True, exist_ok=True)
+    f = out / f'{safe}-6x9-kdp.pdf'
     n = K.interior(slug, f)
     if n % 2: n = K.interior(slug, f, pad_to_even=True)
     print(f'{b["t"]}: {n} pages', 'WARNING under 75 pages (hardcover minimum)' if n < 75 else '', flush=True)
