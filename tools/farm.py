@@ -339,7 +339,8 @@ def main():
     if '--book' in args:
         i = args.index('--book')
         if i + 1 >= len(args): sys.exit('Usage: farm.py --book <book-name>')
-        return pinned(args[i + 1].strip().strip('"').lower(), once)
+        name = ' '.join(a for a in args[i + 1:] if not a.startswith('--'))
+        return pinned(name.strip().strip('"').lower(), once)
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
