@@ -6,7 +6,7 @@ Run:  python3 /home/claude/frank/make_next.py
 import os, re, sys, json, glob, subprocess, urllib.request, multiprocessing as mp
 from pathlib import Path
 
-COVER_URL = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/books/frankenstein/cover.jpg'
+COVER_URL = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/books/frankenstein/Frankenstein-cover-with-words.jpg'
 D = '/home/claude/frank'
 os.chdir(D)
 os.makedirs('chunks', exist_ok=True)

@@ -20,7 +20,7 @@ for b in BOOKS:
     if only and b['t'] not in only: continue
     d = json.load(open(ROOT / 'books' / slug(b['t']) / 'read.json', encoding='utf-8'))
     out = ROOT / 'books' / slug(b['t']) / (b['t'] + '.epub')
-    write_epub(out, b['t'], b['a'], d['items'], d.get('ctx', []), ROOT / 'books' / slug(b['t']) / 'cover.jpg', SUB.get(b['t']), b['h'])
+    write_epub(out, b['t'], b['a'], d['items'], d.get('ctx', []), ROOT / 'books' / slug(b['t']) / (re.sub(r'[^A-Za-z0-9]+', '-', __import__('unicodedata').normalize('NFKD', b['t']).encode('ascii', 'ignore').decode()).strip('-') + '-cover-with-words.jpg'), SUB.get(b['t']), b['h'])
     n = out.stat().st_size
     size = f'{n/1048576:.1f} MB' if n >= 1048576 else f'{round(n/1024)} KB'
     k = html.find('"t": ' + json.dumps(b['t'], ensure_ascii=False))

@@ -21,7 +21,7 @@ DPI = 300
 def make(b, slug, pages, out):
     spine = pages * 0.0025 * inch + HINGE
     W = 2 * WRAP + 2 * BW + spine; H = BH + 2 * WRAP
-    art0 = Image.open(ROOT / 'books' / slug / 'cover.jpg').convert('RGB')
+    art0 = Image.open(ROOT / 'books' / slug / (re.sub(r'[^A-Za-z0-9]+', '-', __import__('unicodedata').normalize('NFKD', b['t']).encode('ascii', 'ignore').decode()).strip('-') + '-cover-with-words.jpg')).convert('RGB')
     fw = int(round((BW + WRAP) / inch * DPI)); fh = int(round(H / inch * DPI))
     # Background: colours taken from the art's own left and right edge strips (no ghosted text), blended across the panel.
     import numpy as np

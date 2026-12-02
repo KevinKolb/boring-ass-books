@@ -7,7 +7,7 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 
 ## Where things live
 - `index.html`: the whole site, single page, no build step. `BOOKS` array lists every title.
-- `books/<slug>/`: everything for one book (slug = lowercase title, non-alphanumerics to `-`): `cover.jpg`, `thumb.jpg`, `hero.webp` (if any), `art.png` (cover source art), `read.json` (text for the in-browser reader and audio scripts), `<Title>.pdf/.epub/.mp3` (product files named by title), `*-kdp.pdf/.jpg` files (paperback, 6x9 hardcover, Kindle cover), `audio/` (`NNN.mp3` sections and `progress.json`).
+- `books/<slug>/`: everything for one book (slug = lowercase title, non-alphanumerics to `-`): `<Title>-cover-with-words.jpg` (the cover with title text), `thumb.jpg`, `hero.webp` (if any), `art.png` (cover source art), `read.json` (text for the in-browser reader and audio scripts), `<Title>.pdf/.epub/.mp3` (product files named by title), `*-kdp.pdf/.jpg` files (paperback, 6x9 hardcover, Kindle cover), `audio/` (`NNN.mp3` sections and `progress.json`).
 - `assets/`: site icons, logo and night hero only. `audio/ambience/`: looping sleep sounds (rain etc.) chosen in the player, with a sleep timer.
 - `tools/`: build scripts (`build_books.py` for PDF/EPUB, `make_book_audio.py` and `make_next_audio.py` for narration, `audio_sync.py` for publishing audio progress).
 - `audio-state/`: written by the audiobook automation. `index.json` tells the site which books have audio and where it is hosted.

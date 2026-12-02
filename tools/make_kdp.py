@@ -152,7 +152,7 @@ def cover(key, pages, out_path):
     H = TRIM_H + 2 * bleed
     DPI = 300
     # Front artwork: full width of the front panel plus bleed, vertically extended with a soft mirrored edge.
-    art = Image.open(ROOT / 'books' / key / 'cover.jpg').convert('RGB')
+    art = Image.open(ROOT / 'books' / key / (re.sub(r'[^A-Za-z0-9]+', '-', __import__('unicodedata').normalize('NFKD', m['title']).encode('ascii', 'ignore').decode()).strip('-') + '-cover-with-words.jpg')).convert('RGB')
     fw = int(round((TRIM_W + bleed) / inch * DPI)); fh = int(round(H / inch * DPI))
     ah = int(round(art.height * fw / art.width))
     art = art.resize((fw, ah), Image.LANCZOS)

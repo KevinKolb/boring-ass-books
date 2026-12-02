@@ -25,7 +25,10 @@ def book():
 
 def cover_file():
     from PIL import Image
-    urllib.request.urlretrieve(RAW + f'books/{slug}/cover.jpg', 'cover_raw.jpg')
+    import unicodedata
+    _t = json.load(open('book.json', encoding='utf-8'))['t']
+    _n = re.sub(r'[^A-Za-z0-9]+', '-', unicodedata.normalize('NFKD', _t).encode('ascii', 'ignore').decode()).strip('-') + '-cover-with-words.jpg'
+    urllib.request.urlretrieve(RAW + f'books/{slug}/{_n}', 'cover_raw.jpg')
     im = Image.open('cover_raw.jpg').convert('RGB'); im.thumbnail((600, 900)); im.save('cover.jpg', quality=88)
     return 'cover.jpg'
 
