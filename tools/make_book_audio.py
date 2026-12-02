@@ -57,9 +57,26 @@ SPOKEN = {'Mr': 'Mister', 'Mrs': 'Missus', 'Ms': 'Miss', 'Messrs': 'Messieurs', 
           'Esq': 'Esquire', 'Jr': 'Junior', 'Sr': 'Senior'}
 MONTHS = {'Jan': 'January', 'Feb': 'February', 'Mar': 'March', 'Apr': 'April', 'Jun': 'June', 'Jul': 'July',
           'Aug': 'August', 'Sept': 'September', 'Sep': 'September', 'Oct': 'October', 'Nov': 'November', 'Dec': 'December'}
+NOT_A_NAME = {'To', 'Then', 'And', 'But', 'Said', 'Thus', 'Now', 'For', 'Of', 'By', 'With', 'From', 'Yes', 'No', 'Oh', 'Ah',
+              'See', 'Compare', 'Hear', 'Dear', 'Mr', 'Messrs', 'Mrs', 'Sir', 'Good', 'Pray', 'Ask', 'Told', 'Asked', 'Called'}
+def _monsieur(m):
+    # "M. Myriel" is Monsieur; "James M. Barrie" and "B. M. Simon" are initials and are left alone.
+    prev = re.search(r'([A-Za-z]+)\.?\s+$', m.string[:m.start()])
+    if prev:
+        w = prev.group(1)
+        if len(w) == 1 or (w[0].isupper() and w not in NOT_A_NAME and not w.isupper()):
+            return m.group(0)
+    return 'Monsieur'
 def speak(t):
     t = re.sub(r'\b(' + '|'.join(SPOKEN) + r')\.(?=\s)', lambda m: SPOKEN[m.group(1)], t)
-    return re.sub(r'\b(' + '|'.join(MONTHS) + r')\.(?=\s+\d)', lambda m: MONTHS[m.group(1)], t)
+    t = re.sub(r'\b(' + '|'.join(MONTHS) + r')\.(?=\s+\d)', lambda m: MONTHS[m.group(1)], t)
+    t = re.sub(r'(?<![A-Za-z])M\.(?=\s+[A-Z])(?!\s+D\.)', _monsieur, t)
+    t = re.sub(r'\bviz\.(?=\s)', 'namely', t)
+    t = re.sub(r'\bNo\.(?=\s+\d)', 'Number', t)
+    # a run of initials ("J. M. Barrie", "R. M. Renfield"): no pause after each letter
+    t = re.sub(r'\b([A-Z])\.(?=\s+[A-Z]\.)', r'\1', t)
+    t = re.sub(r'\b([A-Z]) ([A-Z])\.(?=\s+[A-Z][a-z]{2,})', r'\1 \2', t)
+    return t
 
 def split_sentences(p):
     """Split at . ; ? ! : but not after Mr. Mrs. Dr. St. and the like, or after a single initial (J. M. Barrie)."""
