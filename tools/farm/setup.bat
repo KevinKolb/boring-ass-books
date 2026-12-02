@@ -41,12 +41,21 @@ if not exist repo\.git (
 )
 git -C repo sparse-checkout set --no-cone /audio-state/ /tools/ /index.html /books/*/audio/progress.json
 
+echo Installing the Microsoft C++ runtime the voice software needs...
+winget install -e --id Microsoft.VCRedist.2015+.x64 --accept-source-agreements --accept-package-agreements
 echo Installing the voice software (a few minutes)...
 if not exist venv\Scripts\python.exe py -3.12 -m venv venv
 venv\Scripts\python.exe -m pip install --quiet --upgrade pip
 venv\Scripts\python.exe -m pip install --quiet kokoro-onnx soundfile pillow numpy
 if errorlevel 1 (
   echo The voice software failed to install. Run setup.bat again; if it fails twice, send me the messages above.
+  pause
+  exit /b 1
+)
+
+venv\Scripts\python.exe -c "import onnxruntime, kokoro_onnx, soundfile"
+if errorlevel 1 (
+  echo The voice software did not load. If it mentions a DLL, restart the computer and run setup.bat again.
   pause
   exit /b 1
 )
