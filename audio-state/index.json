@@ -123,5 +123,16 @@
   ],
   "size_mb": 2.6,
   "note": "About 1% of the book is recorded so far (through THE PREFACE). One more chapter is added every 12 hours."
+ },
+ "the-wonderful-wizard-of-oz": {
+  "parts": [
+   {
+    "u": "books/the-wonderful-wizard-of-oz/audio/000.mp3",
+    "d": 127.7,
+    "t": "Introduction"
+   }
+  ],
+  "size_mb": 1.7,
+  "note": "About 1% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours."
  }
 }
