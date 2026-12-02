@@ -1,0 +1,17 @@
+BOOK FARM (Windows)
+
+Setup, once per computer:
+  1. Put this folder anywhere with plenty of room, for example C:\bab-farm
+  2. Double-click setup.bat. If it installs programs, close it and run it again.
+  3. Sign in to GitHub when asked. The last line should say OK.
+
+Run:
+  Double-click run.bat and leave the window open. It records one chapter at a time, publishes it to the site, and picks the next book. Closing the window stops it; the half-finished chapter resumes next time.
+
+Many computers at once: do the same on each. They never record the same book at the same time.
+
+See what every book has and who is working on what: double-click status.bat.
+
+If a computer died mid-chapter, its book frees up by itself after 12 hours. To free it now: venv\Scripts\python.exe repo\tools\farm.py --release-all
+
+Updates: the farm updates its own scripts from the repo; nothing to reinstall.

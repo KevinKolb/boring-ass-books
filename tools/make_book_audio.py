@@ -3,15 +3,18 @@
 # Before: python3 audio_sync.py pull <slug> <dir>.  After 'DONE': python3 audio_sync.py push <slug> <dir> <section.mp3> <next_para> <total>
 import os, re, sys, json, glob, subprocess, urllib.request, multiprocessing as mp
 slug, cover_name = sys.argv[1], sys.argv[2]
-RAW = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/'
-D = f'/home/claude/audiobooks/{slug}'
+RAW = os.environ.get('BAB_RAW', 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/')  # BAB_RAW only for tests
+WORK = os.environ.get('BAB_WORK', '/home/claude/audiobooks')   # the local farm sets this to its own folder
+WORKERS = max(1, int(os.environ.get('BAB_WORKERS', '2')))      # parallel voice processes (one per CPU core is a good fit)
+D = f'{WORK}/{slug}'
 os.makedirs(D + '/chunks', exist_ok=True); os.chdir(D)
 SR = 24000; 
 REL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 
 def fetch(url, dest):
     if not os.path.exists(dest) or os.path.getsize(dest) < 1000:
-        urllib.request.urlretrieve(url, dest)
+        urllib.request.urlretrieve(url, dest + '.part')   # download beside it, then rename, so a cut-off download is never mistaken for the model
+        os.replace(dest + '.part', dest)
 
 def book():
     urllib.request.urlretrieve(RAW + f'books/{slug}/read.json', 'book.json')
@@ -36,8 +39,8 @@ def worker(shard, n, items, outdir):
     import soundfile as sf, onnxruntime as ort
     from kokoro_onnx import Kokoro
     so = ort.SessionOptions(); so.intra_op_num_threads = 1
-    k = Kokoro.from_session(ort.InferenceSession('/home/claude/audiobooks/kokoro.onnx', sess_options=so,
-                            providers=['CPUExecutionProvider']), '/home/claude/audiobooks/voices.bin')
+    k = Kokoro.from_session(ort.InferenceSession(f'{WORK}/kokoro.onnx', sess_options=so,
+                            providers=['CPUExecutionProvider']), f'{WORK}/voices.bin')
     for i, (pi, s) in enumerate(items):
         f = f'{outdir}/{i:04d}_{pi}.wav'
         if i % n != shard or os.path.exists(f): continue
@@ -91,8 +94,8 @@ def pick_chapter(paras, i, first_chunk, title, author):
 
 def main():
     import numpy as np, soundfile as sf
-    fetch(REL + 'kokoro-v1.0.int8.onnx', '/home/claude/audiobooks/kokoro.onnx')
-    fetch(REL + 'voices-v1.0.bin', '/home/claude/audiobooks/voices.bin')
+    fetch(REL + 'kokoro-v1.0.int8.onnx', f'{WORK}/kokoro.onnx')
+    fetch(REL + 'voices-v1.0.bin', f'{WORK}/voices.bin')
     title, author, paras = book()
     st = json.load(open('state.json')) if os.path.exists('state.json') else {'next_para': 0, 'chunks': 0}
     if st['next_para'] >= len(paras):
@@ -105,7 +108,7 @@ def main():
     open('section_label.txt', 'w', encoding='utf-8').write(label)
     print('CHAPTER:', label, '| words:', sum(len(t.split()) for t in chunk), flush=True)
     outdir = f'seg_{st["chunks"]:03d}'; os.makedirs(outdir, exist_ok=True)
-    procs = [mp.Process(target=worker, args=(s, 2, items, outdir)) for s in range(2)]
+    procs = [mp.Process(target=worker, args=(s, WORKERS, items, outdir)) for s in range(WORKERS)]
     [p.start() for p in procs]; [p.join() for p in procs]
     sil = lambda s: np.zeros(int(SR * s), dtype=np.float32)
     out, prev = [sil(2 if st['chunks'] == 0 else 1)], None

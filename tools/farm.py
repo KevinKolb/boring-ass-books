@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Book farm: record audiobook chapters on this computer, with no Claude involved.
+
+Run it on as many computers as you like, all at once. Each machine:
+  1. refreshes a small copy of the repo (no big files),
+  2. picks the book that has the fewest recorded sections (and is not being recorded right now),
+  3. CLAIMS it, so no other machine picks the same book,
+  4. records the next chapter with the Kokoro voice, cover art embedded,
+  5. publishes it to main (the live site updates), releases the claim, and repeats.
+
+A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
+never both get the same book. A claim older than CLAIM_HOURS is treated as abandoned (machine died).
+
+  python farm.py             run forever
+  python farm.py --once      record one chapter and stop
+  python farm.py --check     test that this machine can claim and publish (triggers the GitHub sign-in)
+  python farm.py --status    show what every book has and who is working on what
+  python farm.py --release-all   remove every claim (use if a machine died mid-chapter)
+
+Settings (environment variables, all optional):
+  BAB_WORK      folder for models, scratch files and the repo copy (default: the folder above this script's repo copy)
+  BAB_WORKERS   voice processes at once (default: CPU cores - 1, at most 8)
+  BAB_NAME      this machine's name in claims (default: the computer name)
+  BAB_REMOTE    repo URL (default: https://github.com/KevinKolb/boring-ass-books)
+  BAB_CLAIM_HOURS   hours before a claim counts as abandoned (default 12)
+"""
+import json, os, re, socket, subprocess, sys, time, hashlib, urllib.request, urllib.error
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import audio_sync as A                                   # the same code the cloud task uses
+
+REMOTE = A.REMOTE
+NAME = os.environ.get('BAB_NAME') or socket.gethostname()
+CLAIM_HOURS = float(os.environ.get('BAB_CLAIM_HOURS', '12'))
+RAW = os.environ.get('BAB_RAW', A.RAW)
+WORK = os.path.abspath(os.environ.get('BAB_WORK') or os.path.join(HERE, '..', '..'))
+REPO = os.path.join(WORK, 'repo')
+SCRATCH = os.path.join(WORK, 'audiobooks')
+WORKERS = int(os.environ.get('BAB_WORKERS') or max(1, min(8, (os.cpu_count() or 2) - 1)))
+RESTART_CODE = 42                                        # run.bat starts the script again on this code (self-update)
+G = ['git', '-C', REPO, '-c', 'core.autocrlf=false', '-c', 'core.longpaths=true',
+     '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
+
+
+def log(*a):
+    print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+def git(*args, check=True, capture=False):
+    return subprocess.run(G + list(args), check=check, capture_output=capture, text=True, encoding='utf-8')
+
+
+def refresh():
+    """Get the newest main (small, sparse). Creates the repo copy the first time."""
+    if not os.path.isdir(os.path.join(REPO, '.git')):
+        os.makedirs(WORK, exist_ok=True)
+        A.clone(REPO, REMOTE)
+    git('sparse-checkout', 'set', '--no-cone', *A.SPARSE)
+    git('fetch', '-q', '--depth', '1', '--no-tags', 'origin', 'main')
+    git('reset', '-q', '--hard', 'origin/main')
+
+
+def books():
+    """(slug, title) for every book on the site, in the order the site lists them (new ones last)."""
+    h = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
+    data = json.loads(re.search(r'const BOOKS=(\[.*?\]);\n', h, re.S).group(1))
+    out = []
+    for b in data:
+        m = re.match(r'books/([^/]+)/', b.get('cover', ''))
+        out.append((m.group(1) if m else re.sub(r'[^a-z0-9]+', '-', b['t'].lower()).strip('-'), b['t']))
+    return out
+
+
+def progress(slug):
+    f = os.path.join(REPO, 'books', slug, 'audio', 'progress.json')
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {'next_para': 0, 'chunks': 0}
+
+
+def index():
+    f = os.path.join(REPO, 'audio-state', 'index.json')
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+
+
+def total_paras(slug):
+    """Number of speakable paragraphs in the book (same count make_book_audio.py uses)."""
+    os.makedirs(os.path.join(WORK, 'cache'), exist_ok=True)
+    f = os.path.join(WORK, 'cache', f'{slug}-read.json')
+    if not os.path.exists(f):
+        urllib.request.urlretrieve(RAW + f'books/{slug}/read.json', f)
+    d = json.load(open(f, encoding='utf-8'))
+    return sum(1 for _, t in d['items'] if re.sub(r'\s+', ' ', t.replace('_', '').replace('—', ', ')).strip())
+
+
+# ---- claims -------------------------------------------------------------------------------------
+
+def claims():
+    """slug -> (owner text, age in hours) for every live claim on GitHub."""
+    r = git('ls-remote', '--heads', 'origin', 'refs/heads/claim/*', capture=True)
+    refs = [l.split('\t')[1] for l in r.stdout.splitlines() if '\t' in l]
+    if not refs:
+        return {}
+    git('fetch', '-q', '--depth', '1', '--no-tags', 'origin', *[f'+{x}:refs/remotes/claims/{x[len("refs/heads/claim/"):]}' for x in refs])
+    out = {}
+    for x in refs:
+        slug = x[len('refs/heads/claim/'):]
+        o = git('log', '-1', '--format=%ct|%s', f'refs/remotes/claims/{slug}', capture=True).stdout.strip()
+        ts, _, msg = o.partition('|')
+        out[slug] = (msg, (time.time() - int(ts)) / 3600)
+    return out
+
+
+def claim(slug):
+    """Try to take the book. True if we got it, False if someone else has it."""
+    git('commit', '-q', '--allow-empty', '-m', f'{NAME} is recording {slug} ({time.strftime("%Y-%m-%d %H:%M:%S")})')
+    r = subprocess.run(G + ['push', '-q', 'origin', f'HEAD:refs/heads/claim/{slug}'], capture_output=True, text=True, encoding='utf-8')
+    git('reset', '-q', '--hard', 'origin/main')            # drop our empty claim commit locally
+    return r.returncode == 0
+
+
+def release(slug):
+    subprocess.run(G + ['push', '-q', 'origin', '--delete', f'claim/{slug}'], capture_output=True)
+
+
+# ---- choosing and recording ---------------------------------------------------------------------
+
+def pick(skip):
+    """Next book to record: fewest sections first, ties in site order; skips finished books, claimed books and `skip`."""
+    ix, live = index(), claims()
+    rows = []
+    for order, (slug, title) in enumerate(books()):
+        if slug in skip:
+            continue
+        e = ix.get(slug, {})
+        if e.get('note', '').startswith('Complete'):
+            continue
+        if slug in live and live[slug][1] < CLAIM_HOURS:
+            continue
+        rows.append((len(e.get('parts', [])), order, slug, title, slug in live))
+    rows.sort()
+    return rows
+
+
+def record(slug, title):
+    """Record one chapter of the claimed book and publish it. Returns True on success."""
+    refresh()                                             # state may have moved on while we were claiming
+    st = progress(slug)
+    total = total_paras(slug)
+    if st['next_para'] >= total:
+        log(f'{title} is already complete'); return 'done'
+    work = os.path.join(SCRATCH, slug)
+    marker = os.path.join(work, '.chunk')
+    if os.path.isdir(work) and (not os.path.exists(marker) or open(marker).read().strip() != str(st['chunks'])):
+        A.rmtree(work)                                    # leftovers from a different section: start clean
+    os.makedirs(work, exist_ok=True)
+    open(marker, 'w').write(str(st['chunks']))
+    A.wjson(os.path.join(work, 'state.json'), st)
+    env = dict(os.environ, BAB_WORK=SCRATCH, BAB_WORKERS=str(WORKERS), BAB_RAW=RAW, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+    log(f'recording {title}: section {st["chunks"] + 1}, {WORKERS} voice processes')
+    t0 = time.time()
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'make_book_audio.py'), slug, 'cover.jpg'], env=env)
+    if r.returncode != 0:
+        log('recording failed (finished sentences are kept, it will resume next time)'); return False
+    new = json.load(open(os.path.join(work, 'state.json'), encoding='utf-8'))
+    if new['chunks'] != st['chunks'] + 1:
+        log('nothing was recorded'); return False
+    section = os.path.join(work, f'{slug}-section-{st["chunks"]:03d}.mp3')
+    log(f'recorded in {(time.time() - t0) / 60:.0f} min, publishing')
+    os.environ['BAB_STRICT'] = '1'
+    try:
+        A.push(slug, work, section, new['next_para'], total)
+    except SystemExit as e:
+        log(str(e)); A.rmtree(work); return False
+    A.rmtree(work)
+    return True
+
+
+def status():
+    refresh()
+    ix, live = index(), claims()
+    print(f'{"book":48} sections  note')
+    for slug, title in books():
+        e = ix.get(slug, {})
+        c = f'   <- {live[slug][0].split(" (")[0]}' if slug in live else ''
+        print(f'{title[:47]:48} {len(e.get("parts", [])):>8}  {e.get("note", "")[:60]}{c}')
+
+
+def check():
+    refresh()
+    ok = claim('_test')
+    release('_test')
+    if ok:
+        log(f'OK: {NAME} can claim and publish. Ready.'); return 0
+    log('FAILED: could not push to GitHub. Sign in with the GitHub account that owns the repo and try again.'); return 1
+
+
+def release_all():
+    refresh()
+    for slug in claims():
+        release(slug); log('released', slug)
+
+
+def self_changed(start_hash):
+    return hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest() != start_hash
+
+
+def main():
+    args = sys.argv[1:]
+    if '--check' in args: sys.exit(check())
+    if '--status' in args: return status()
+    if '--release-all' in args: return release_all()
+    once = '--once' in args
+    start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+    skip, fails = set(), 0
+    log(f'book farm starting on {NAME}; work folder {WORK}')
+    while True:
+        try:
+            refresh()
+            if self_changed(start_hash):                  # the repo has a newer farm.py: let run.bat start it again
+                log('farm script updated, restarting'); sys.exit(RESTART_CODE)
+            rows = pick(skip)
+            got = None
+            for _, _, slug, title, stale in rows:
+                if stale:
+                    release(slug)                         # abandoned claim from a machine that stopped
+                if claim(slug):
+                    got = (slug, title); break
+            if not got:
+                if once: log('nothing available right now'); return
+                log('every book is finished or being recorded by another machine; checking again in 10 minutes')
+                time.sleep(600); continue
+            try:
+                res = record(*got)
+            finally:
+                release(got[0])
+            if res == 'done':
+                skip.add(got[0])
+            fails = 0 if res else fails + 1
+            if once: return
+            if fails:
+                wait = min(1800, 120 * fails)
+                log(f'waiting {wait // 60} min before trying again'); time.sleep(wait)
+        except KeyboardInterrupt:
+            log('stopped'); return
+        except SystemExit:
+            raise
+        except Exception as e:                            # network down, git hiccup...: wait and carry on
+            fails += 1
+            wait = min(1800, 120 * fails)
+            log(f'problem: {e}; waiting {wait // 60} min'); time.sleep(wait)
+            if once: return
+
+
+if __name__ == '__main__':
+    main()
