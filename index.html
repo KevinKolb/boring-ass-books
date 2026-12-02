@@ -362,7 +362,7 @@ function card(b){
     <div class="cover" style="background:${b.c}" aria-hidden="true">${b.cover
       ? `<img src="${esc(b.cover).replace("-cover-with-words.jpg","-thumb.jpg")}${CV}" alt="" width="400" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`
       : `<div class="a">${esc(b.a)}</div><div class="t">${esc(b.t)}</div><div class="y">${b.y}</div>`}</div>
-    <div class="body"><h2><button type="button" class="title-btn" data-id="${i}">${esc(b.t)}</button></h2><p class="by">${esc(b.a)}, ${b.y}</p>
+    <div class="body"><h2 class="sr-only"><button type="button" class="title-btn" data-id="${i}">${esc(b.t)}, ${esc(b.a)}</button></h2><p class="by">${b.y}</p>
     <p class="hook">${esc(b.h)}</p>
     <div class="tags">${b.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     </div></article>`;
