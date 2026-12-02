@@ -635,7 +635,7 @@ PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
 PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 const PL={sec:0,last:0,cap:300};
-function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<b>That\u2019s your 5-minute sample.</b><span>Subscribe to keep listening. Coming soon.</span>';ply.querySelector(".pctl").insertAdjacentElement("afterend",n)}n.hidden=false}
+function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<b>FULL AUDIO COMING SOON</b><span>This is the free 5-minute sample.</span>';ply.querySelector(".pctl").insertAdjacentElement("afterend",n)}n.hidden=false}
 function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.cap){PA.pause();pCap();return true}return false}
 PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull)pCap()});
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
@@ -659,7 +659,7 @@ function openPlayer(i,noPush){
     PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&p<pTot()-5)pGo(p,false);pSync()},{once:true});
     PA.load();
   }
-  P.i=i;pBtn();pSync();
+  P.i=i;pBtn();pSync();if(b.audioPaid&&!b.hasFull)pCap();else{const c=ply.querySelector("#pcap");if(c)c.hidden=true}
 }
 function closePlayer(fromPop){
   if(ply.hidden)return;
