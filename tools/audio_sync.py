@@ -59,15 +59,24 @@ def upload_key():
 
 
 def media_put(key, path, secret):
-    """Upload one mp3 to the private bucket through the media gate."""
-    import urllib.request
+    """Upload one mp3 to the private bucket through the media gate (retries, because home internet hiccups)."""
+    import time, urllib.request
     data = open(path, 'rb').read()
-    req = urllib.request.Request(f'{MEDIA}/put/{key}', data=data, method='PUT',
-                                 headers={'Authorization': f'Bearer {secret}', 'Content-Type': 'audio/mpeg',
-                                          'User-Agent': 'bab-farm/1.0'})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        if r.status != 200:
-            raise RuntimeError(f'upload of {key} failed: HTTP {r.status}')
+    last = None
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(f'{MEDIA}/put/{key}', data=data, method='PUT',
+                                         headers={'Authorization': f'Bearer {secret}', 'Content-Type': 'audio/mpeg',
+                                                  'User-Agent': 'bab-farm/1.0'})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                if r.status == 200:
+                    return
+                last = RuntimeError(f'HTTP {r.status}')
+        except Exception as e:
+            last = e
+        print(f'upload of {key} failed ({last}); retrying', flush=True)
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f'upload of {key} failed after 5 tries: {last}')
 
 
 def make_sample(src, dest, seconds=300):
