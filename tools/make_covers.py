@@ -1021,5 +1021,5 @@ def make_thumbs():
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'books')
     for f in glob.glob(os.path.join(root, '*', '*-cover-with-words.jpg')):
         im = _I.open(f).convert('RGB'); im.thumbnail((400, 600), _I.LANCZOS)
-        im.save(os.path.join(os.path.dirname(f), 'thumb.jpg'), quality=78, optimize=True, progressive=True)
+        im.save(f.replace('-cover-with-words.jpg', '-thumb.jpg'), quality=78, optimize=True, progressive=True)
 make_thumbs()
