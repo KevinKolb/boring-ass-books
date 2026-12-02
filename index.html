@@ -359,8 +359,8 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function card(b){
   const i=BOOKS.indexOf(b);
   return `<article class="card" data-id="${i}">
-    <div class="cover" style="background:${b.c}" aria-hidden="true">${b.cover
-      ? `<img src="${esc(b.cover).replace("-cover-with-words.jpg","-thumb.jpg")}${CV}" alt="" width="400" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`
+    <div class="cover" style="background:${b.c}">${b.cover
+      ? `<img src="${esc(b.cover).replace("-cover-with-words.jpg","-thumb.jpg")}${CV}" alt="Cover of ${esc(b.t)} by ${esc(b.a)}" width="400" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`
       : `<div class="a">${esc(b.a)}</div><div class="t">${esc(b.t)}</div><div class="y">${b.y}</div>`}</div>
     <div class="body"><h2 class="sr-only"><button type="button" class="title-btn" data-id="${i}">${esc(b.t)}, ${esc(b.a)}</button></h2><p class="by">${b.y}</p>
     <p class="hook">${esc(b.h)}</p>
@@ -636,7 +636,7 @@ function openPlayer(i,noPush){
   ply.hidden=false;document.documentElement.style.overflow="hidden";
   const cv=b.cover?new URL(b.cover,location.href).href:"";
   ply.querySelector("#pbg").style.backgroundImage=cv?`url('${cv}')`:"";
-  const im=ply.querySelector("#pcov");im.src=b.cover||"";im.alt="Cover of "+b.t;im.style.display=b.cover?"":"none";
+  const im=ply.querySelector("#pcov");im.src=b.cover||"";im.alt="Cover of "+b.t+" by "+b.a;im.style.display=b.cover?"":"none";
   ply.querySelector("#ptitle").textContent=b.t;ply.querySelector("#pby").textContent=b.a;
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#070b1d";
   if(!noPush&&location.hash!=="#listen/"+sl)history.pushState({p:1},"","#listen/"+sl);
@@ -735,7 +735,7 @@ function openBook(i,fmt,noPush){
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dall">${rGroup}${pListen}</div></div>`;
   const G=t=>`<h4 class="grp">${t}</h4>`;
-  $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
+  $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)} by ${esc(b.a)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${b.y}</p><p class="hook">${esc(b.h)}</p><button type="button" class="bshare" aria-label="Share ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div></header>
     ${dopt}`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
