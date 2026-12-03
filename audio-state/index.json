@@ -12,18 +12,6 @@
   "sample": true,
   "sd": 300
  },
- "pride-and-prejudice": {
-  "parts": [
-   {
-    "r": "audio/pride-and-prejudice/000.mp3",
-    "d": 800.933
-   }
-  ],
-  "size_mb": 9.7,
-  "note": "Only the opening is recorded so far (about 13 minutes, through the middle of Chapter 2). More is added over time.",
-  "sample": true,
-  "sd": 300
- },
  "dracula": {
   "parts": [
    {
