@@ -954,5 +954,18 @@
   "sd": 300,
   "size_mb": 4.9,
   "note": "About 7% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-prince": {
+  "parts": [
+   {
+    "r": "audio/the-prince/000.mp3",
+    "d": 245.665,
+    "t": "Dedication"
+   }
+  ],
+  "sample": true,
+  "sd": 246,
+  "size_mb": 3.1,
+  "note": "About 3% of the book is recorded so far (through Dedication). One more chapter is added every 12 hours."
  }
 }
