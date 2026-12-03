@@ -586,5 +586,18 @@
   "sd": 300,
   "size_mb": 15.8,
   "note": "About 4% of the book is recorded so far (through CHAPTER I. Looking-Glass house). One more chapter is added every 12 hours."
+ },
+ "struwwelpeter": {
+  "parts": [
+   {
+    "r": "audio/struwwelpeter/000.mp3",
+    "d": 36.8,
+    "t": "Shock-headed Peter"
+   }
+  ],
+  "sample": true,
+  "sd": 37,
+  "size_mb": 0.5,
+  "note": "About 4% of the book is recorded so far (through Shock-headed Peter). One more chapter is added every 12 hours."
  }
 }
