@@ -648,7 +648,7 @@ function pGo(t,play){
 }
 const fmtT=t=>{if(!isFinite(t)||t<0)return"–:––";t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
 function pSync(){
-  const d=pTot(),c=pCur();
+  const d=pTot(),c=isFinite(pTot())?Math.min(pCur(),pTot()):pCur();
   if(!P.drag&&isFinite(d)&&d>0)ply.querySelector("#pseek").value=Math.round(c/d*1000);
   ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);
 }
@@ -663,7 +663,9 @@ function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.
 PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull)pCap()});
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
 PA.addEventListener("timeupdate",()=>{if(!PA.paused){const d=PA.currentTime-PL.last;if(d>0&&d<1.5)PL.sec+=d;PL.last=PA.currentTime;pLimit()}pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
-PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
+/* The section lengths in index.json are estimates; once a section loads, its real length replaces the estimate so elapsed and total always agree. */
+function pReal(){const p=PT();if(p&&p[P.pi]&&isFinite(PA.duration)&&PA.duration>0)p[P.pi].d=PA.duration;pSync()}
+PA.addEventListener("loadedmetadata",pReal);PA.addEventListener("durationchange",pReal);
 function openPlayer(i,noPush){
   const b=BOOKS[i];if(!b.files.mp3)return;
   const sl=slug(b.t);
