@@ -1,7 +1,8 @@
 // Boring Ass Books media gate (Cloudflare Worker, bound to the private R2 bucket "bab-media").
 //
 //   GET  /sample/<slug>.mp3              public   the free 5-minute sample          (R2 key samples/<slug>.mp3)
-//   GET  /audio/<slug>/<NNN>.mp3?t=TOKEN buyers   the full chapter; TOKEN is the book's /get/<token>/ code  (R2 key audio/<slug>/<NNN>.mp3)
+//   GET  /audio/<slug>/<NNN>.mp3         public   the full chapter, streamed in the site player (owner's call, 2026-12-03)  (R2 key audio/<slug>/<NNN>.mp3)
+//   GET  /audio/<slug>/<NNN>.mp3?dl=1&t=TOKEN  buyers  the same chapter as a download; TOKEN is the book's /get/<token>/ code
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //
 // Settings on the Worker (Settings > Variables and Secrets):
@@ -81,8 +82,9 @@ export default {
 
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
-      if (!allowed(env, m[1], url.searchParams.get('t'))) return json({ error: 'This audio is for people who bought the audiobook.' }, 403);
-      return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', url.searchParams.get('dl') === '1');
+      const dl = url.searchParams.get('dl') === '1';
+      if (dl && !allowed(env, m[1], url.searchParams.get('t'))) return json({ error: 'Downloads are for people who bought the audiobook.' }, 403);
+      return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, dl ? 'private, no-store' : 'public, max-age=3600', dl);
     }
 
     return json({ error: 'not found' }, 404);
