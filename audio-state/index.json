@@ -851,12 +851,17 @@
     "r": "audio/struwwelpeter/000.mp3",
     "d": 36.8,
     "t": "Shock-headed Peter"
+   },
+   {
+    "r": "audio/struwwelpeter/001.mp3",
+    "d": 119.358,
+    "t": "Cruel Frederick"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 0.5,
-  "note": "About 4% of the book is recorded so far (through Shock-headed Peter). One more chapter is added every 12 hours."
+  "size_mb": 2.0,
+  "note": "About 13% of the book is recorded so far (through Cruel Frederick). One more chapter is added every 12 hours."
  },
  "the-war-of-the-worlds": {
   "parts": [
