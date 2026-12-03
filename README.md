@@ -17,4 +17,6 @@ Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Je
 ## Add a book
 Add the plain text to a source folder, add an entry in `tools/build_books.py` and in the `BOOKS` list in `index.html`, run the build, and drop the files in `books/<slug>/`.
 
+**Share preview.** Every book gets a share card (`books/<slug>/share.jpg`, 1200 x 630) and a share page (`https://boringassbooks.com/books/<slug>/`) whose link preview shows that card, then opens the book. The "Book share previews" GitHub Action makes them automatically when a book lands on `main`; to make them by hand run `python3 tools/make_share.py` (`--check` reports anything missing). The book popup's Share button hands out the share page link.
+
 **Rate it for sleep.** Every new book must also be placed in the `FEAT` list in `index.html` (the default "Featured" sort: best for sleep first, worst last). Slot it by how slow, gentle and calm it is, then run `python3 tools/check_featured.py`, which fails if any book is unrated.

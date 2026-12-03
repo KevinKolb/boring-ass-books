@@ -12,6 +12,11 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 - `tools/`: build scripts (`build_books.py` for PDF/EPUB, `make_book_audio.py` and `make_next_audio.py` for narration, `audio_sync.py` for publishing audio progress).
 - `audio-state/`: written by the audiobook automation. `index.json` tells the site which books have audio and where it is hosted.
 
+## Share previews (since 2026-12-03)
+- Every book has `books/<slug>/share.jpg` (1200 x 630 card: cover on its own art, title, author, year, one-liner, site name, tagline, address) and `books/<slug>/index.html`, a share page at https://boringassbooks.com/books/<slug>/ with that book's og/twitter tags that redirects to `/#book/<slug>`. Hash URLs can't carry per-book previews, so the popup's Share button hands out the share page link.
+- Made by `tools/make_share.py` (fonts in `tools/fonts/`). The "Book share previews" GitHub Action reruns it on any push to main touching `index.html` or cover art and commits the results, so new books get theirs automatically. `--check` fails if any are missing.
+- `robots.txt` lets link-preview bots (X, Facebook, LinkedIn, Slack, Discord, etc.) read pages; search engines are still blocked.
+
 ## Rules the owner has set
 - Every PDF/ebook front page reads "This public domain work is brought to you by BoringAssBooks.com". Do not put "Boring Ass Books" in running page footers; use the chapter name or book title there.
 - Front matter order: cover, Boring Ass Books page, title page, then the book.

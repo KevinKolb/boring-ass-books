@@ -1,0 +1,37 @@
+# Gives every book its share card and share page (books/<slug>/share.jpg + index.html)
+# whenever a book is added or changed, then commits them. See tools/make_share.py.
+name: Book share previews
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'books/*/*-cover-with-words.jpg'
+      - 'books/*/*-original-art.png'
+      - tools/make_share.py
+      - 'tools/fonts/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: share-previews
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pillow==13.0.0
+      - run: python3 tools/make_share.py
+      - name: Commit new or changed share previews
+        run: |
+          git add books/*/share.jpg books/*/index.html
+          if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Share previews for new or changed books"
+          for n in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
