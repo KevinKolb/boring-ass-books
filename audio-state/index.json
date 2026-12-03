@@ -77,10 +77,15 @@
     "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/000.mp3",
     "d": 1161.643,
     "t": "STORY OF THE DOOR"
+   },
+   {
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/001.mp3",
+    "d": 1497.741,
+    "t": "SEARCH FOR MR. HYDE"
    }
   ],
-  "size_mb": 14.0,
-  "note": "About 8% of the book is recorded so far (through STORY OF THE DOOR). One more chapter is added every 12 hours.",
+  "size_mb": 32.1,
+  "note": "About 23% of the book is recorded so far (through SEARCH FOR MR. HYDE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
