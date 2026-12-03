@@ -209,7 +209,6 @@ header.nav{display:none}
 .pctl .big{width:74px;height:74px;border-radius:50%;background:#e0c68a;color:#0a0f26;justify-content:center}
 .pctl .big svg{width:34px;height:34px}
 .pctl .sk svg{width:34px;height:34px}
-.pspd{margin:6px auto 4px}
 #ply .psec{margin-top:22px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
 #ply .psec h3{font:600 .72rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#aab0c8;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
 #ply .psec h3 span{text-transform:none;letter-spacing:0;font-weight:500;color:#e0c68a}
@@ -301,7 +300,6 @@ header.nav{display:none}
 .pctl .sk:hover{background:rgba(255,255,255,.1)!important}
 .pctl .sk svg{width:28px;height:28px}
 .pctl button:focus-visible{outline:2px solid #e0c68a;outline-offset:3px}
-#ply .pspd{font-size:.78rem;padding:6px 12px;margin:4px auto 0}
 #ply .psec{margin-top:18px;border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
 #ply .pgrid .pc{padding:8px 15px}
 @media(max-width:600px){#ply .pcov{width:min(44vw,15rem,30vh);margin-bottom:16px}#ply h2{font-size:1.45rem}.pctl{gap:24px}}
@@ -658,6 +656,7 @@ const ply=document.createElement("div");ply.id="ply";ply.hidden=true;ply.setAttr
 const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
  b15:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" font-weight="700">15</text></svg>',
  f30:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" font-weight="700">30</text></svg>'};
+const SPEEDS=[0.75,0.85,1,1.15,1.25,1.5,1.75,2];
 ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <div class="pbar"><button class="pb" id="pback" type="button" aria-label="Close player">&larr; Back</button><div class="ptt">Listening</div><span class="pgap"></span></div>
 <div id="pbody"><div class="pwrap">
@@ -667,7 +666,7 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <input type="range" id="pseek" min="0" max="1000" value="0" step="1" aria-label="Seek">
 <div class="ptimes"><span id="pcur">0:00</span><span id="pdur">&ndash;:&ndash;&ndash;</span></div>
 <div class="pctl"><button class="sk" id="pb15" type="button" aria-label="Back 15 seconds">${IC.b15}</button><button class="big" id="pplay" type="button" aria-label="Play">${IC.play}</button><button class="sk" id="pf30" type="button" aria-label="Forward 30 seconds">${IC.f30}</button></div>
-<button class="pc pspd" id="pspd" type="button" aria-label="Playback speed">Speed 1&times;</button>
+<section class="psec"><h3>Speed <span id="pspst"></span></h3><div class="pgrid pspds" role="group" aria-label="Playback speed">${SPEEDS.map(v=>`<button type="button" class="pc" data-spd="${v}" aria-pressed="false">${v}&times;</button>`).join("")}</div></section>
 <section class="psec"><h3>Sleep timer <span id="pslst">fades out and stops</span></h3><div class="pgrid" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="pc" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></section>
 <section class="psec"><h3>Background sound <span>plays softly under the narration</span></h3><div class="amblist" role="radiogroup" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="pc" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
 <div class="pvol" id="pvol"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="vmeter" role="radiogroup" aria-label="Background volume">${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="pc" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></section>
@@ -675,7 +674,7 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <audio id="paud" preload="metadata" playsinline></audio>`;
 document.body.appendChild(ply);
 const PA=ply.querySelector("#paud");window.__pa=PA;
-const P={i:-1,slug:"",saveT:0,speeds:[1,1.25,1.5,0.85],si:0,drag:false,pi:0,off:0};
+const P={i:-1,slug:"",saveT:0,spd:1,drag:false,pi:0,off:0};
 /* A book can be several back-to-back files (b.parts, from audio-state/index.json). These helpers present them as one timeline. */
 function PT(){const b=BOOKS[P.i];return b&&b.parts&&b.parts.length>1?b.parts:null}
 function pTot(){const p=PT();return p?p.reduce((s,x)=>s+x.d,0):PA.duration}
@@ -694,7 +693,7 @@ const fmtT=t=>{if(!isFinite(t)||t<0)return"–:––";t=Math.floor(t);const h=M
 function pSync(){
   const d=pTot(),c=isFinite(pTot())?Math.min(pCur(),pTot()):pCur();
   const sk=ply.querySelector("#pseek");if(!P.drag&&isFinite(d)&&d>0)sk.value=Math.round(c/d*1000);sk.style.setProperty("--p",(sk.value/10)+"%");
-  ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);
+  ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);pSpdNote();
 }
 function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerHTML=pl?IC.pause:IC.play;b.setAttribute("aria-label",pl?"Pause":"Play")}
 function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)))}catch(e){}}}
@@ -712,6 +711,24 @@ PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFul
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
 PA.addEventListener("timeupdate",()=>{if(!PA.paused){const d=PA.currentTime-PL.last;if(d>0&&d<1.5)PL.sec+=d;PL.last=PA.currentTime;pLimit()}pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
 PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
+/* Playback speed. The listener's choice is kept on this device. Loading a new file resets the browser's rate, so it is applied again whenever a file loads or starts playing. The time display is book time, so it reads the same at any speed; the note shows real listening time left. The sleep timer counts real minutes. */
+function pSpeed(v,save){
+  if(!SPEEDS.includes(v))v=1;P.spd=v;
+  try{PA.defaultPlaybackRate=v;PA.playbackRate=v;PA.preservesPitch=true}catch(e){}
+  if(save)try{localStorage.setItem("bab_speed",String(v))}catch(e){}
+  ply.querySelectorAll("[data-spd]").forEach(x=>{x.setAttribute("aria-pressed",+x.dataset.spd===v)});
+  pSpdNote();
+}
+function pSpdNote(){
+  const e=document.getElementById("pspst");if(!e)return;
+  const left=(pTot()||0)-pCur();
+  if(!(left>0)||!isFinite(left)){e.textContent=P.spd===1?"normal":"";return}
+  const s=left/P.spd,h=Math.floor(s/3600),m=Math.round((s%3600)/60);
+  e.textContent=(h?h+" hr "+m+" min":s<60?"under a minute":m+" min")+" left"+(P.spd===1?"":" at "+P.spd+"×");
+}
+try{P.spd=+localStorage.getItem("bab_speed")||1}catch(e){}
+pSpeed(P.spd,false);
+["loadedmetadata","play"].forEach(ev=>PA.addEventListener(ev,()=>{if(PA.playbackRate!==P.spd||PA.defaultPlaybackRate!==P.spd)pSpeed(P.spd,false);else pSpdNote()}));
 function openPlayer(i,noPush){
   const b=BOOKS[i];if(!b.files.mp3)return;
   const sl=slug(b.t);
@@ -730,7 +747,7 @@ function openPlayer(i,noPush){
     PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&p<pTot()-5)pGo(p,false);pSync()},{once:true});
     PA.load();
   }
-  P.i=i;pBtn();pSync();if(b.audioPaid&&!b.hasFull)pCap();else{const c=ply.querySelector("#pcap");if(c)c.hidden=true}
+  P.i=i;pBtn();pSync();pSpeed(P.spd,false);if(b.audioPaid&&!b.hasFull)pCap();else{const c=ply.querySelector("#pcap");if(c)c.hidden=true}
 }
 function closePlayer(fromPop){
   if(ply.hidden)return;
@@ -746,7 +763,7 @@ ply.addEventListener("click",e=>{
   else if(t.id==="pplay"){if(PA.paused){const p=PA.play();if(p&&p.catch)p.catch(()=>{})}else PA.pause()}
   else if(t.id==="pb15")pGo(Math.max(0,pCur()-15));
   else if(t.id==="pf30")pGo(Math.min(pTot()||1e9,pCur()+30));
-  else if(t.id==="pspd"){P.si=(P.si+1)%P.speeds.length;PA.playbackRate=P.speeds[P.si];t.textContent="Speed "+P.speeds[P.si]+"×"}
+  else if(t.dataset.spd!=null)pSpeed(+t.dataset.spd,true);
   else if(t.dataset.sl!=null){
     slp.mins=+t.dataset.sl;ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x===t));slpArm(PA);
   }
