@@ -265,6 +265,46 @@ header.nav{display:none}
 #ply .vmeter .pc[aria-pressed=true]{background:none;color:#e0c68a;font-weight:700}
 #ply .vmeter .pc[aria-pressed=true]::before{background:#e0c68a}
 @media(max-width:420px){#ply .amblist{gap:0 12px}#ply .amblist .pc{font-size:.88rem}}
+/* Player look (2026-12-03): Fraunces title, gold progress bar, round controls, code box under the title */
+#ply .pcov{width:min(52vw,15rem,34vh);border-radius:14px;margin:8px auto 22px;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#ply h2{font:700 1.65rem Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 4px}
+#ply .pby{font-size:.95rem;margin:0 0 18px}
+#pcapslot:empty{display:none}
+.pcap{margin:0 0 22px;padding:14px 16px 12px;text-align:left;border:1px solid rgba(224,198,138,.38);border-radius:16px;background:linear-gradient(180deg,rgba(224,198,138,.10),rgba(224,198,138,.04))}
+.pcap[hidden]{display:none}
+.pchd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pchd b{font:700 .98rem Inter,sans-serif;color:#f3e7c9}
+.pclink{font:600 .82rem Inter,sans-serif;color:#e0c68a;text-decoration:underline;text-underline-offset:3px}
+.pclink:hover{color:#fff1cc}
+.pcap p{margin:4px 0 10px;font-size:.86rem;color:#b9bdd3}
+.pcode{display:flex;gap:8px}
+.pcode input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#f3eee0;font:600 .98rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.pcode input::placeholder{letter-spacing:.02em;text-transform:none;color:#7d82a0}
+.pcode input:focus{outline:none;border-color:#e0c68a}
+.pcode button{padding:11px 18px;border-radius:12px;border:0;background:#e0c68a;color:#0a0f26;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.pcode button:hover{filter:brightness(1.08)}
+.pcap .pmsg{display:block;min-height:1.1em;margin-top:6px;font-size:.82rem;color:#b9bdd3}
+.pcap .pmsg:empty{min-height:0;margin:0}
+#pseek{-webkit-appearance:none;appearance:none;background:transparent;height:22px;cursor:pointer}
+#pseek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#e0c68a var(--p,0%),rgba(255,255,255,.16) var(--p,0%))}
+#pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#f3e2b5;box-shadow:0 0 0 4px rgba(224,198,138,.22)}
+#pseek::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+#pseek::-moz-range-progress{height:6px;border-radius:3px;background:#e0c68a}
+#pseek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#f3e2b5;box-shadow:0 0 0 4px rgba(224,198,138,.22)}
+#pseek:focus-visible{outline:2px solid #e0c68a;outline-offset:4px;border-radius:4px}
+.ptimes{font-size:.8rem;margin-top:2px}
+.pctl{gap:30px;margin:18px 0 10px}
+.pctl .big{width:84px;height:84px;box-shadow:0 12px 34px rgba(224,198,138,.28);transition:transform .15s,filter .15s}
+.pctl .big:hover{transform:scale(1.04);filter:brightness(1.06)}
+.pctl .big svg{width:38px;height:38px}
+.pctl .sk{width:54px;height:54px;border-radius:50%;justify-content:center;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.04)!important;transition:background .15s}
+.pctl .sk:hover{background:rgba(255,255,255,.1)!important}
+.pctl .sk svg{width:28px;height:28px}
+.pctl button:focus-visible{outline:2px solid #e0c68a;outline-offset:3px}
+#ply .pspd{font-size:.78rem;padding:6px 12px;margin:4px auto 0}
+#ply .psec{margin-top:18px;border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
+#ply .pgrid .pc{padding:8px 15px}
+@media(max-width:600px){#ply .pcov{width:min(44vw,15rem,30vh);margin-bottom:16px}#ply h2{font-size:1.45rem}.pctl{gap:24px}}
 .navshare{position:absolute;top:18px;right:clamp(16px,4vw,48px);z-index:6;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .dsubwrap .dsub{margin-top:0}.dsubwrap .debook{flex:1;flex-direction:row;flex-wrap:nowrap}.dsubwrap .debook[hidden]{display:none}.dsubwrap .debook .dgo{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=ebook][aria-pressed=true]{display:none}
 .dsubwrap .dpaper{flex:0 0 auto;min-height:0;flex-direction:column;flex-wrap:nowrap;gap:8px}.dsubwrap .dpaper[hidden]{display:none}.dsubwrap .dpaper .dgo,.dsubwrap .dpaper .dsoon{flex:0 0 auto;min-width:0;min-height:44px;width:100%;padding:6px 8px;font-size:.92rem;line-height:1.25;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=paper][aria-pressed=true]{display:none}
@@ -286,11 +326,11 @@ header.nav{display:none}
 #soon .sx{display:none}
 @media(max-width:700px){#soon{inset:0;left:0;bottom:0;transform:none;max-width:none;width:100%;height:100%;border-radius:0;background:#0a0f26;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1.4;padding:40px 28px;box-shadow:none;pointer-events:none}#soon.on{transform:none;pointer-events:auto}#soon .sx{display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font:400 2rem/1 Inter,sans-serif;cursor:pointer}}
 .dall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:0}.dall>.dlrows{height:100%;box-sizing:border-box}.dall>.dlrows:first-child .dlr{flex:1}.dgrp{padding:0;display:flex;flex-direction:column}.dgrp>.dlh{padding:14px 16px 10px}.dgcols{display:grid;grid-template-columns:1fr;flex:1;align-content:start}.dgcol{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)}.dgcol+.dgcol{border-left:1px solid rgba(255,255,255,.1)}.dsh{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px 8px;font:700 1.1rem Fraunces,Georgia,serif;color:var(--ink)}.dgcol .dlr{margin:0;flex:1}.ddev{display:inline-flex;gap:6px;align-items:center}.dsp{border-top:1px solid rgba(255,255,255,.1);margin:0 -16px;padding-left:16px;padding-right:16px}.dall .dli{width:44px;height:44px}@media(max-width:760px){.dall{grid-template-columns:1fr}.dgcols{grid-template-columns:1fr}.dgcol+.dgcol{border-left:0}}
-.pcode{display:flex;gap:8px;justify-content:center;margin-top:10px}.pcode input{flex:1;min-width:0;max-width:200px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:600 .95rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}.pcode button{padding:9px 16px;border-radius:10px;border:0;background:var(--gold);color:#0a0f26;font:700 .95rem Inter,sans-serif;cursor:pointer}.pcap .pmsg{min-height:1.2em;margin-top:6px}
+
 .dlone{padding-bottom:0}.dlhero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 8px 18px}.dlbig{width:96px;height:96px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#0a0f26;background:var(--gold);text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,filter .15s;margin-bottom:8px}.dlbig svg{width:46px;height:46px;margin-left:5px}.dlbig:hover{transform:scale(1.05);filter:brightness(1.1)}.dlbig:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.dlbig.dlx{opacity:.55}.dlbig.dlx:hover{background:var(--gold);transform:none;filter:none}.dlnow{font:800 1.15rem Inter,sans-serif;letter-spacing:.16em;color:var(--ink)}.dlamb{font-size:.88rem;line-height:1.35;color:var(--mute);max-width:280px}.dlmore{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 -16px;padding:10px 16px 12px;border-top:1px solid rgba(255,255,255,.1)}.dlsm{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;font:600 .85rem Inter,sans-serif;color:var(--mute);text-decoration:none;cursor:pointer}.dlsm svg{width:18px;height:18px}.dlsm:hover{color:var(--ink)}.dlsm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.dlsm.dlx{opacity:.55}
 .dlrows{display:flex;flex-direction:column;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:0 16px;overflow:hidden}
 .dlr{display:flex;align-items:center;gap:14px;margin:0 -16px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);text-decoration:none;color:inherit;cursor:pointer}.dlr:hover{background:rgba(255,255,255,.06)}.dlr:hover .dli{filter:brightness(1.15)}.dlr:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.dlh{display:flex;align-items:center;gap:12px;padding:14px 0 10px;color:var(--ink)}.dlh h3{margin:0;font:700 1.75rem Fraunces,Georgia,serif}
-.dlr:has(.dplus){gap:8px}.dlr:has(.dplus) .dli{width:44px;height:44px}.dlr:has(.dplus) .dli svg{width:20px;height:20px}.dlr:has(.dplus) .dlt{margin-left:6px}.pcap{margin:14px auto 0;max-width:420px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);text-align:center;color:var(--ink)}.pcap b{display:block;font:600 1rem Inter,sans-serif}.pcap span{display:block;margin-top:2px;font-size:.85rem;color:var(--mute)}.dplus{flex:none;margin:0;font:700 1.25rem Inter,sans-serif;color:var(--gold)}.dli{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0a0f26;background:var(--gold);border:0}
+.dlr:has(.dplus){gap:8px}.dlr:has(.dplus) .dli{width:44px;height:44px}.dlr:has(.dplus) .dli svg{width:20px;height:20px}.dlr:has(.dplus) .dlt{margin-left:6px}.dplus{flex:none;margin:0;font:700 1.25rem Inter,sans-serif;color:var(--gold)}.dli{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0a0f26;background:var(--gold);border:0}
 .dlt{min-width:0;display:flex;flex-direction:column;gap:2px}.dlt b{font:700 1.08rem Inter,sans-serif;color:var(--ink)}.dlt span{font-size:.88rem;line-height:1.35;color:var(--mute)}
 .dlisten{margin-top:0;height:100%;flex-direction:column;flex-wrap:nowrap;justify-content:stretch}.dlisten .dgo{gap:10px;flex:1 1 0;min-width:0;width:100%;display:flex;align-items:center;justify-content:center}.dkeys>.dpanel[data-p=listen]{grid-column:2;grid-row:1}.dkey[data-tab=listen][aria-pressed=true],.dkey[data-tab=read][aria-pressed=true]{display:none}.dkeys>.dsubwrap{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:12px}.dkeys>.dkey[data-tab=read]{grid-column:1;grid-row:1}.dkeys>.dkey[data-tab=listen]{grid-column:2;grid-row:1}.dkeys>.dsubwrap[hidden]{display:flex;visibility:hidden;pointer-events:none}.dkeys>.dpanel[data-p=listen][hidden]{display:flex;visibility:hidden;pointer-events:none}.dsubwrap>*{flex:1 1 0;min-height:76px}.dsubwrap .debook .dgo{padding:10px 8px;line-height:1.25;font-size:.92rem}
 </style>
@@ -623,6 +663,7 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <div id="pbody"><div class="pwrap">
 <img class="pcov" id="pcov" alt="">
 <h2 id="ptitle"></h2><p class="pby" id="pby"></p>
+<div id="pcapslot"></div>
 <input type="range" id="pseek" min="0" max="1000" value="0" step="1" aria-label="Seek">
 <div class="ptimes"><span id="pcur">0:00</span><span id="pdur">&ndash;:&ndash;&ndash;</span></div>
 <div class="pctl"><button class="sk" id="pb15" type="button" aria-label="Back 15 seconds">${IC.b15}</button><button class="big" id="pplay" type="button" aria-label="Play">${IC.play}</button><button class="sk" id="pf30" type="button" aria-label="Forward 30 seconds">${IC.f30}</button></div>
@@ -652,7 +693,7 @@ function pGo(t,play){
 const fmtT=t=>{if(!isFinite(t)||t<0)return"–:––";t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
 function pSync(){
   const d=pTot(),c=isFinite(pTot())?Math.min(pCur(),pTot()):pCur();
-  if(!P.drag&&isFinite(d)&&d>0)ply.querySelector("#pseek").value=Math.round(c/d*1000);
+  const sk=ply.querySelector("#pseek");if(!P.drag&&isFinite(d)&&d>0)sk.value=Math.round(c/d*1000);sk.style.setProperty("--p",(sk.value/10)+"%");
   ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);
 }
 function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerHTML=pl?IC.pause:IC.play;b.setAttribute("aria-label",pl?"Pause":"Play")}
@@ -661,7 +702,7 @@ PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
 PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 const PL={sec:0,last:0,cap:300};
-function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<b>This is the free 5-minute sample.</b><span>Have a bedtime code? Enter it to unlock the whole book.</span><form class="pcode" autocomplete="off"><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false"><button type="submit">Unlock</button></form><span class="pmsg" aria-live="polite"></span>';n.querySelector("form").addEventListener("submit",e=>{e.preventDefault();unlockCode(n.querySelector("input").value,n.querySelector(".pmsg"))});ply.querySelector(".pctl").insertAdjacentElement("afterend",n)}n.hidden=false}
+function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<div class="pchd"><b>Free 5-minute sample</b><a href="bedtime/#get" class="pclink">How do I get a code?</a></div><p>Have a bedtime code? Enter it to unlock the whole book.</p><form class="pcode" autocomplete="off"><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false"><button type="submit">Unlock</button></form><span class="pmsg" aria-live="polite"></span>';n.querySelector("form").addEventListener("submit",e=>{e.preventDefault();unlockCode(n.querySelector("input").value,n.querySelector(".pmsg"))});ply.querySelector("#pcapslot").appendChild(n)}n.querySelector(".pclink").href="bedtime/?b="+encodeURIComponent(P.slug)+"#get";n.hidden=false}
 /* Ask the media gate which book a code opens, remember it in this browser, and reload that book's audio. */
 function unlockCode(c,msg){c=(c||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!c){msg.textContent="Type the code from your book.";return}msg.textContent="Checking\u2026";
 fetch(MEDIA+"/unlock?c="+encodeURIComponent(c)).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.slug){msg.textContent="That code didn\u2019t match a book. Check the spelling.";return}
@@ -721,7 +762,7 @@ ply.addEventListener("click",e=>{
   }
 });
 const pk=ply.querySelector("#pseek");
-pk.addEventListener("input",()=>{P.drag=true;if(isFinite(pTot()))ply.querySelector("#pcur").textContent=fmtT(pk.value/1000*pTot())});
+pk.addEventListener("input",()=>{P.drag=true;pk.style.setProperty("--p",(pk.value/10)+"%");if(isFinite(pTot()))ply.querySelector("#pcur").textContent=fmtT(pk.value/1000*pTot())});
 pk.addEventListener("change",()=>{if(isFinite(pTot()))pGo(pk.value/1000*pTot());P.drag=false});
 document.addEventListener("keydown",e=>{if(ply.hidden)return;if(e.key==="Escape"){e.preventDefault();closePlayer()}else if(e.key===" "&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="INPUT"){e.preventDefault();ply.querySelector("#pplay").click()}});
 window.addEventListener("pagehide",pSave);
