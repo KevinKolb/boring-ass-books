@@ -36,7 +36,7 @@ def cover_file():
     return 'cover.jpg'
 
 def worker(shard, n, items, outdir):
-    import soundfile as sf, onnxruntime as ort
+    import numpy as np, soundfile as sf, onnxruntime as ort
     from kokoro_onnx import Kokoro
     so = ort.SessionOptions(); so.intra_op_num_threads = 1
     k = Kokoro.from_session(ort.InferenceSession(f'{WORK}/kokoro.onnx', sess_options=so,
@@ -44,7 +44,10 @@ def worker(shard, n, items, outdir):
     for i, (pi, s) in enumerate(items):
         f = f'{outdir}/{i:04d}_{pi}.wav'
         if i % n != shard or os.path.exists(f): continue
-        a, _ = k.create(s, voice='af_nicole', speed=1.0, lang='en-us')
+        try:
+            a, _ = k.create(s, voice='af_nicole', speed=1.0, lang='en-us')
+        except ValueError:                         # nothing speakable, e.g. a divider line of dashes or asterisks
+            a = np.zeros(int(SR * 0.3), dtype=np.float32)
         sf.write(f, a, SR); print(shard, i, len(items), flush=True)
 
 
