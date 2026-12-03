@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedtime code · Boring Ass Books</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080f18;--ink:#f5efdf;--mute:#b5bdc8;--gold:#ead3a2;--line:#ffffff20}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(900px 500px at 70% -10%,#1b2160 0%,rgba(27,33,96,0) 60%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+main{width:100%;max-width:440px;text-align:center}
+.home{display:inline-block;margin-bottom:28px;color:var(--mute);text-decoration:none;font-size:.9rem}
+.home:hover{color:var(--gold)}
+h1{margin:0 0 8px;font:700 clamp(1.9rem,6vw,2.4rem) Fraunces,Georgia,serif}
+p{margin:0 0 24px;color:var(--mute)}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 1.1rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+input:focus{outline:none;border-color:var(--gold)}
+button{padding:14px 20px;border-radius:14px;border:0;background:var(--gold);color:#0a0f26;font:700 1.05rem Inter,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.6;cursor:default}
+#msg{min-height:1.6em;margin-top:14px;color:var(--mute)}
+@media(max-width:380px){form{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../">&larr; Boring Ass Books</a>
+<h1>Enter your bedtime code</h1>
+<p>The code is printed in your copy of the book. It unlocks the whole audiobook on this device.</p>
+<form id="f" autocomplete="off">
+<input id="c" type="text" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false" autofocus>
+<button id="b" type="submit">Unlock</button>
+</form>
+<div id="msg" aria-live="polite"></div>
+</main>
+<script>
+const MEDIA="https://media.boringassbooks.com";
+const f=document.getElementById("f"),inp=document.getElementById("c"),btn=document.getElementById("b"),msg=document.getElementById("msg");
+f.addEventListener("submit",e=>{
+  e.preventDefault();
+  const c=inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!c){msg.textContent="Type the code from your book.";return}
+  btn.disabled=true;msg.textContent="Checking…";
+  fetch(MEDIA+"/unlock?c="+encodeURIComponent(c)).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.slug){msg.textContent="That code didn’t match a book. Check the spelling.";btn.disabled=false;return}
+    try{localStorage.setItem("bab_ent_"+j.slug,c)}catch(e){}
+    msg.textContent="Unlocked. Opening your book…";
+    location.href="../#listen/"+j.slug;
+  }).catch(()=>{msg.textContent="Couldn’t check the code. Try again in a moment.";btn.disabled=false});
+});
+</script>
+</body>
+</html>

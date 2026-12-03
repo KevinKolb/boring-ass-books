@@ -1,14 +1,15 @@
 // Boring Ass Books media gate (Cloudflare Worker, bound to the private R2 bucket "bab-media").
 //
 //   GET  /sample/<slug>.mp3              public   the free 5-minute sample          (R2 key samples/<slug>.mp3)
-//   GET  /audio/<slug>/<NNN>.mp3         public   the full chapter, streamed in the site player (owner's call, 2026-12-03)  (R2 key audio/<slug>/<NNN>.mp3)
-//   GET  /audio/<slug>/<NNN>.mp3?dl=1&t=TOKEN  buyers  the same chapter as a download; TOKEN is the book's /get/<token>/ code
+//   GET  /audio/<slug>/<NNN>.mp3?t=CODE  code     the full chapter; CODE is the book's bedtime code (printed in the book) or its /get/<token>/ code  (R2 key audio/<slug>/<NNN>.mp3)
+//                                                 add &dl=1 to download it instead of streaming
+//   GET  /unlock?c=CODE                  public   which book a code opens: {"slug":"frankenstein"} or 404
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
 //   Secret   UPLOAD_SECRET  long random text; the farm computers use it to upload
-//   Secret   TOKENS         JSON like {"dracula":["tokenA"],"moby-dick":["tokenB"]}  (who may play which book's full audio)
+//   Secret   TOKENS         JSON like {"dracula":["1301f854f4e41989","RENFIELD"]}  (codes that unlock each book's full audio; letters are matched without regard to case)
 // Uploads over 100 MB are refused by Cloudflare's free plan; one chapter is at most about 40 minutes (30 MB).
 
 const CORS = {
@@ -20,11 +21,16 @@ const CORS = {
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json' } });
 
+const norm = (t) => String(t || '').trim().toUpperCase();
+function tokens(env) { try { return JSON.parse(env.TOKENS || '{}'); } catch (e) { return {}; } }
 function allowed(env, slug, token) {
-  try {
-    const map = JSON.parse(env.TOKENS || '{}');
-    return !!token && Array.isArray(map[slug]) && map[slug].includes(token);
-  } catch (e) { return false; }
+  const list = tokens(env)[slug];
+  return !!norm(token) && Array.isArray(list) && list.some((t) => norm(t) === norm(token));
+}
+function bookFor(env, code) {
+  if (!norm(code)) return null;
+  for (const [slug, list] of Object.entries(tokens(env))) if (Array.isArray(list) && list.some((t) => norm(t) === norm(code))) return slug;
+  return null;
 }
 
 async function serve(env, req, key, cache, download) {
@@ -77,14 +83,18 @@ export default {
 
     if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'method not allowed' }, 405);
 
+    if (path === '/unlock') {
+      const slug = bookFor(env, url.searchParams.get('c'));
+      return slug ? json({ slug }) : json({ error: 'no book for that code' }, 404);
+    }
+
     let m = path.match(/^\/sample\/([a-z0-9-]+)\.mp3$/);
     if (m) return serve(env, req, `samples/${m[1]}.mp3`, 'public, max-age=3600', false);
 
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
-      const dl = url.searchParams.get('dl') === '1';
-      if (dl && !allowed(env, m[1], url.searchParams.get('t'))) return json({ error: 'Downloads are for people who bought the audiobook.' }, 403);
-      return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, dl ? 'private, no-store' : 'public, max-age=3600', dl);
+      if (!allowed(env, m[1], url.searchParams.get('t'))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
+      return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', url.searchParams.get('dl') === '1');
     }
 
     return json({ error: 'not found' }, 404);
