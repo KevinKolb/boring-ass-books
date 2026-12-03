@@ -532,12 +532,17 @@
     "r": "audio/pinocchio/023.mp3",
     "d": 863.433,
     "t": "CHAPTER XXIV"
+   },
+   {
+    "r": "audio/pinocchio/024.mp3",
+    "d": 411.827,
+    "t": "CHAPTER XXV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 139.9,
-  "note": "About 53% of the book is recorded so far (through CHAPTER XXIV). One more chapter is added every 12 hours."
+  "size_mb": 145.0,
+  "note": "About 56% of the book is recorded so far (through CHAPTER XXV). One more chapter is added every 12 hours."
  },
  "the-great-gatsby": {
   "parts": [
