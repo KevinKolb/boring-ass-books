@@ -5,10 +5,15 @@
     "r": "audio/frankenstein/000.mp3",
     "d": 662.544,
     "t": "Letter 1"
+   },
+   {
+    "r": "audio/frankenstein/001.mp3",
+    "d": 705.081,
+    "t": "Letter 2"
    }
   ],
-  "size_mb": 8.2,
-  "note": "About 2% of the book is recorded so far (through Letter 1). One more chapter is added every 12 hours.",
+  "size_mb": 16.8,
+  "note": "About 3% of the book is recorded so far (through Letter 2). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
