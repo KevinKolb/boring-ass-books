@@ -257,10 +257,15 @@
     "r": "audio/grimms-fairy-tales/000.mp3",
     "d": 1121.777,
     "t": "THE GOLDEN BIRD"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/001.mp3",
+    "d": 1052.787,
+    "t": "HANS IN LUCK"
    }
   ],
-  "size_mb": 13.6,
-  "note": "About 2% of the book is recorded so far (through THE GOLDEN BIRD). One more chapter is added every 12 hours.",
+  "size_mb": 26.4,
+  "note": "About 4% of the book is recorded so far (through HANS IN LUCK). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
