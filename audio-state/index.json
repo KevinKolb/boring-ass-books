@@ -474,12 +474,17 @@
     "r": "audio/pinocchio/009.mp3",
     "d": 340.3,
     "t": "CHAPTER X"
+   },
+   {
+    "r": "audio/pinocchio/010.mp3",
+    "d": 454.2,
+    "t": "CHAPTER XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 45.4,
-  "note": "About 18% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours."
+  "size_mb": 51.0,
+  "note": "About 20% of the book is recorded so far (through CHAPTER XI). One more chapter is added every 12 hours."
  },
  "the-great-gatsby": {
   "parts": [
