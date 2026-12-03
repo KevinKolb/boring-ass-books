@@ -599,5 +599,18 @@
   "sd": 37,
   "size_mb": 0.5,
   "note": "About 4% of the book is recorded so far (through Shock-headed Peter). One more chapter is added every 12 hours."
+ },
+ "the-war-of-the-worlds": {
+  "parts": [
+   {
+    "r": "audio/the-war-of-the-worlds/000.mp3",
+    "d": 12.8,
+    "t": "Book One"
+   }
+  ],
+  "sample": true,
+  "sd": 13,
+  "size_mb": 0.2,
+  "note": "About 1% of the book is recorded so far (through Book One). One more chapter is added every 12 hours."
  }
 }
