@@ -378,11 +378,16 @@
     "r": "audio/the-crowd/014.mp3",
     "d": 11.0,
     "t": "Book III"
+   },
+   {
+    "r": "audio/the-crowd/015.mp3",
+    "d": 721.0,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 272.3,
-  "note": "About 71% of the book is recorded so far (through Book III). One more chapter is added every 12 hours."
+  "size_mb": 281.1,
+  "note": "About 75% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
