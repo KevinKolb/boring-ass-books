@@ -269,21 +269,45 @@ header.nav{display:none}
 #ply h2{font:700 1.65rem Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 4px}
 #ply .pby{font-size:.95rem;margin:0 0 18px}
 #pcapslot:empty{display:none}
-.pcap{margin:0 0 22px;padding:14px 16px 12px;text-align:left;border:1px solid rgba(224,198,138,.38);border-radius:16px;background:linear-gradient(180deg,rgba(224,198,138,.10),rgba(224,198,138,.04))}
+.pcap{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:12px 12px 12px 16px;text-align:left;border:1px solid rgba(224,198,138,.32);border-radius:16px;background:rgba(224,198,138,.07)}
 .pcap[hidden]{display:none}
-.pchd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pchd b{font:700 .98rem Inter,sans-serif;color:#f3e7c9}
-.pclink{font:600 .82rem Inter,sans-serif;color:#e0c68a;text-decoration:underline;text-underline-offset:3px}
-.pclink:hover{color:#fff1cc}
-.pcap p{margin:4px 0 10px;font-size:.86rem;color:#b9bdd3}
-.pcode{display:flex;gap:8px}
-.pcode input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#f3eee0;font:600 .98rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.pcode input::placeholder{letter-spacing:.02em;text-transform:none;color:#7d82a0}
-.pcode input:focus{outline:none;border-color:#e0c68a}
-.pcode button{padding:11px 18px;border-radius:12px;border:0;background:#e0c68a;color:#0a0f26;font:700 .95rem Inter,sans-serif;cursor:pointer}
-.pcode button:hover{filter:brightness(1.08)}
-.pcap .pmsg{display:block;min-height:1.1em;margin-top:6px;font-size:.82rem;color:#b9bdd3}
-.pcap .pmsg:empty{min-height:0;margin:0}
+.pcl{flex:1;min-width:0}.pcl b{display:block;font:700 .95rem Inter,sans-serif;color:#f3e7c9}.pcl span{display:block;margin-top:2px;font-size:.8rem;line-height:1.35;color:#a9aec6}
+.pcb{flex:none;display:flex;flex-direction:column;gap:6px;width:8.6rem}
+.pcb a,.pcb button{display:flex;align-items:center;justify-content:center;height:36px;border-radius:10px;font:700 .84rem Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pcbuy{background:#e0c68a;color:#0a0f26}.pcbuy:hover{filter:brightness(1.08)}
+.pccode{background:transparent;color:#f3e7c9;border:1px solid rgba(224,198,138,.45)}.pccode:hover{background:rgba(224,198,138,.12)}
+#codeDlg{border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f1526;color:#ece6d6;padding:0;width:min(400px,calc(100vw - 32px));font:400 .95rem Inter,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+#codeDlg::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(5px)}
+#codeDlg .cdx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#c9cde0;font-size:1.4rem;line-height:1;cursor:pointer}
+#codeDlg .cdx:hover{background:rgba(255,255,255,.12)}
+#codeDlg .cdin,#codeDlg .cdok{padding:28px 24px 18px;text-align:center}
+#codeDlg [hidden]{display:none!important}
+#codeDlg .cdic{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(224,198,138,.14);color:#e0c68a}
+#codeDlg .cdic svg{width:26px;height:26px}#codeDlg .cdic.ok{background:#e0c68a;color:#0a0f26}
+#codeDlg h3{margin:0 0 6px;font:700 1.35rem Fraunces,Georgia,serif;color:#fff6e0}
+#codeDlg .cdp{margin:0 0 16px;font-size:.9rem;line-height:1.45;color:#a9aec6}
+#codeDlg .cdf{display:flex;gap:8px}
+#codeDlg .cdf input{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#f3eee0;font:600 1.05rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#codeDlg .cdf input::placeholder{letter-spacing:.02em;text-transform:none;color:#7d82a0}
+#codeDlg .cdf input:focus{outline:none;border-color:#e0c68a}
+#codeDlg .cdf input[aria-invalid=true]{border-color:#e88b7d}
+#codeDlg .cdf button{flex:none;width:7rem;height:48px;border-radius:12px;border:0;background:#e0c68a;color:#0a0f26;font:700 .98rem Inter,sans-serif;cursor:pointer}
+#codeDlg .cdf button:disabled{opacity:.7;cursor:default}
+#codeDlg .cdm{height:2.6em;margin:8px 0 0;font-size:.84rem;line-height:1.3;color:#a9aec6;overflow:hidden}
+#codeDlg .cdm[data-k=err]{color:#f0a294}
+#codeDlg .cdno{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);text-align:left}
+#codeDlg .cdno b{grid-column:1;font:700 .92rem Inter,sans-serif;color:#f3e7c9}
+#codeDlg .cdno span{grid-column:1;font-size:.8rem;line-height:1.35;color:#a9aec6}
+#codeDlg .cdbuy{grid-column:2;grid-row:1/3;display:flex;align-items:center;height:42px;padding:0 16px;border-radius:12px;background:#e0c68a;color:#0a0f26;font:700 .9rem Inter,sans-serif;text-decoration:none;white-space:nowrap}
+#codeDlg .cdbuy:hover{filter:brightness(1.08)}
+#codeDlg .cdhow{grid-column:1/3;margin-top:10px;font-size:.8rem;color:#c9b27a;text-underline-offset:3px}
+#ply .pseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07)}
+#ply .pseg .pc{border:0;border-radius:9px;background:none;padding:9px 0;font:600 .84rem Inter,sans-serif;color:#c9cde0;text-align:center;white-space:nowrap}
+#ply .pseg .pc small{font-size:.72em;font-weight:500;margin-left:1px;opacity:.8}
+#ply .pseg .pc:hover{background:rgba(255,255,255,.06)}
+#ply .pseg .pc[aria-pressed=true]{background:#e0c68a;color:#0a0f26}
+#ply .psec h3{align-items:baseline}#ply .psec h3 span{text-align:right}
+@media(max-width:420px){.pcap{flex-direction:column;align-items:stretch;gap:10px}.pcb{width:auto;flex-direction:row}.pcb a,.pcb button{flex:1}#codeDlg .cdin{padding:26px 18px 16px}#codeDlg .cdno{padding:14px 18px 18px}#codeDlg .cdf button{width:6rem}}
 #pseek{-webkit-appearance:none;appearance:none;background:transparent;height:22px;cursor:pointer}
 #pseek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#e0c68a var(--p,0%),rgba(255,255,255,.16) var(--p,0%))}
 #pseek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#f3e2b5;box-shadow:0 0 0 4px rgba(224,198,138,.22)}
@@ -302,7 +326,7 @@ header.nav{display:none}
 .pctl button:focus-visible{outline:2px solid #e0c68a;outline-offset:3px}
 #ply .psec{margin-top:18px;border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
 #ply .pgrid .pc{padding:8px 15px}
-@media(max-width:600px){#ply .pcov{width:min(44vw,15rem,30vh);margin-bottom:16px}#ply h2{font-size:1.45rem}.pctl{gap:24px}}
+@media(max-width:600px){#ply .pcov{width:min(40vw,15rem,26vh);margin-bottom:14px}#ply h2{font-size:1.45rem}.pctl{gap:24px}}
 .navshare{position:absolute;top:18px;right:clamp(16px,4vw,48px);z-index:6;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .dsubwrap .dsub{margin-top:0}.dsubwrap .debook{flex:1;flex-direction:row;flex-wrap:nowrap}.dsubwrap .debook[hidden]{display:none}.dsubwrap .debook .dgo{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=ebook][aria-pressed=true]{display:none}
 .dsubwrap .dpaper{flex:0 0 auto;min-height:0;flex-direction:column;flex-wrap:nowrap;gap:8px}.dsubwrap .dpaper[hidden]{display:none}.dsubwrap .dpaper .dgo,.dsubwrap .dpaper .dsoon{flex:0 0 auto;min-width:0;min-height:44px;width:100%;padding:6px 8px;font-size:.92rem;line-height:1.25;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=paper][aria-pressed=true]{display:none}
@@ -656,7 +680,7 @@ const ply=document.createElement("div");ply.id="ply";ply.hidden=true;ply.setAttr
 const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
  b15:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" font-weight="700">15</text></svg>',
  f30:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" font-weight="700">30</text></svg>'};
-const SPEEDS=[0.75,0.85,1,1.15,1.25,1.5,1.75,2];
+const SPEEDS=[0.75,0.85,1,1.25,1.5,2];
 ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <div class="pbar"><button class="pb" id="pback" type="button" aria-label="Close player">&larr; Back</button><div class="ptt">Listening</div><span class="pgap"></span></div>
 <div id="pbody"><div class="pwrap">
@@ -666,9 +690,9 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <input type="range" id="pseek" min="0" max="1000" value="0" step="1" aria-label="Seek">
 <div class="ptimes"><span id="pcur">0:00</span><span id="pdur">&ndash;:&ndash;&ndash;</span></div>
 <div class="pctl"><button class="sk" id="pb15" type="button" aria-label="Back 15 seconds">${IC.b15}</button><button class="big" id="pplay" type="button" aria-label="Play">${IC.play}</button><button class="sk" id="pf30" type="button" aria-label="Forward 30 seconds">${IC.f30}</button></div>
-<section class="psec"><h3>Speed <span id="pspst"></span></h3><div class="pgrid pspds" role="group" aria-label="Playback speed">${SPEEDS.map(v=>`<button type="button" class="pc" data-spd="${v}" aria-pressed="false">${v}&times;</button>`).join("")}</div></section>
-<section class="psec"><h3>Sleep timer <span id="pslst">fades out and stops</span></h3><div class="pgrid" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="pc" data-sl="${m}" aria-pressed="${m===0}">${m?m+" min":"Off"}</button>`).join("")}</div></section>
-<section class="psec"><h3>Background sound <span>plays softly under the narration</span></h3><div class="amblist" role="radiogroup" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="pc" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
+<section class="psec"><h3>Speed <span id="pspst"></span></h3><div class="pseg" role="group" aria-label="Playback speed">${SPEEDS.map(v=>`<button type="button" class="pc" data-spd="${v}" aria-pressed="false">${v}&times;</button>`).join("")}</div></section>
+<section class="psec"><h3>Sleep timer <span id="pslst">fades out and stops</span></h3><div class="pseg" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="pc" data-sl="${m}" aria-pressed="${m===0}"${m?` aria-label="${m} minutes"`:""}>${m?m+"<small>m</small>":"Off"}</button>`).join("")}</div></section>
+<section class="psec"><h3>Background sound <span>plays softly under the story</span></h3><div class="amblist" role="radiogroup" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="pc" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
 <div class="pvol" id="pvol"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="vmeter" role="radiogroup" aria-label="Background volume">${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="pc" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></section>
 </div></div>
 <audio id="paud" preload="metadata" playsinline></audio>`;
@@ -701,13 +725,41 @@ PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
 PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 const PL={sec:0,last:0,cap:300};
-function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<div class="pchd"><b>Free 5-minute sample</b><a href="bedtime/#get" class="pclink">How do I get a code?</a></div><p>Have a bedtime code? Enter it to unlock the whole book.</p><form class="pcode" autocomplete="off"><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false"><button type="submit">Unlock</button></form><span class="pmsg" aria-live="polite"></span>';n.querySelector("form").addEventListener("submit",e=>{e.preventDefault();unlockCode(n.querySelector("input").value,n.querySelector(".pmsg"))});ply.querySelector("#pcapslot").appendChild(n)}n.querySelector(".pclink").href="bedtime/?b="+encodeURIComponent(P.slug)+"#get";n.hidden=false}
+/* Sample banner under the title, and the code popup. Entering a code always happens in the popup, so the player never jumps around. */
+function pBuy(){const b=BOOKS[P.i];const u=b&&b.buy&&(b.buy.amazon||b.buy.paperback||b.buy.hardcover);return u||("#book/"+P.slug)}
+function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";
+n.innerHTML='<div class="pcl"><b>Free 5-minute sample</b><span>The whole audiobook comes with the paperback or hardcover.</span></div><div class="pcb"><a class="pcbuy" target="_blank" rel="noopener">Get the book</a><button type="button" class="pccode">I have a code</button></div>';
+n.querySelector(".pccode").addEventListener("click",()=>codeOpen(false));ply.querySelector("#pcapslot").appendChild(n)}
+const a=n.querySelector(".pcbuy"),u=pBuy();a.href=u;if(u[0]==="#"){a.removeAttribute("target");a.onclick=e=>{e.preventDefault();closePlayer()}}else{a.target="_blank";a.onclick=null}
+n.hidden=false}
+const cdl=document.createElement("dialog");cdl.id="codeDlg";cdl.setAttribute("aria-labelledby","cdh");
+cdl.innerHTML='<button type="button" class="cdx" aria-label="Close">&times;</button><div class="cdin"><div class="cdic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><h3 id="cdh">Unlock the whole audiobook</h3><p class="cdp">Type the bedtime code printed on the first page of your paperback or hardcover.</p><form class="cdf" autocomplete="off" novalidate><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="submit">Unlock</button></form><p class="cdm" aria-live="polite"></p></div><div class="cdok" hidden><div class="cdic ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Unlocked</h3><p class="cdp">Loading the whole book&hellip;</p></div><div class="cdno"><b>No code yet?</b><span>Every Bedtime Edition paperback and hardcover comes with one.</span><a class="cdbuy" target="_blank" rel="noopener">Get the book</a><a class="cdhow" href="bedtime/#get">How codes work</a></div>';
+document.body.appendChild(cdl);
+const cdIn=cdl.querySelector("input"),cdBtn=cdl.querySelector(".cdf button"),cdMsg=cdl.querySelector(".cdm");
+function cdSay(t,k){cdMsg.textContent=t||" ";cdMsg.dataset.k=k||""}
+function codeOpen(ended){
+  cdl.querySelector("#cdh").textContent=ended?"That was the free 5 minutes":"Unlock the whole audiobook";
+  cdl.querySelector(".cdin").hidden=false;cdl.querySelector(".cdok").hidden=true;cdl.querySelector(".cdno").hidden=false;
+  cdIn.value="";cdIn.removeAttribute("aria-invalid");cdBtn.disabled=false;cdBtn.textContent="Unlock";cdSay("");
+  const u=pBuy(),a=cdl.querySelector(".cdbuy");a.href=u;if(u[0]==="#"){a.removeAttribute("target");a.onclick=e=>{e.preventDefault();cdl.close();closePlayer()}}else{a.target="_blank";a.onclick=null}
+  cdl.querySelector(".cdhow").href="bedtime/?b="+encodeURIComponent(P.slug)+"#get";
+  if(!cdl.open)cdl.showModal();setTimeout(()=>cdIn.focus(),30);
+}
+cdl.querySelector(".cdx").addEventListener("click",()=>cdl.close());
+cdl.addEventListener("click",e=>{if(e.target===cdl)cdl.close()});
+cdIn.addEventListener("input",()=>{if(cdMsg.dataset.k==="err"){cdSay("");cdIn.removeAttribute("aria-invalid")}});
+cdl.querySelector("form").addEventListener("submit",e=>{e.preventDefault();unlockCode(cdIn.value)});
 /* Ask the media gate which book a code opens, remember it in this browser, and reload that book's audio. */
-function unlockCode(c,msg){c=(c||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!c){msg.textContent="Type the code from your book.";return}msg.textContent="Checking\u2026";
-fetch(MEDIA+"/unlock?c="+encodeURIComponent(c)).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.slug){msg.textContent="That code didn\u2019t match a book. Check the spelling.";return}
-try{localStorage.setItem("bab_ent_"+j.slug,c)}catch(e){}location.hash="#listen/"+j.slug;location.reload()}).catch(()=>{msg.textContent="Couldn\u2019t check the code. Try again in a moment."})}
-function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.cap){PA.pause();pCap();return true}return false}
-PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull)pCap()});
+function unlockCode(c){c=(c||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+const bad=t=>{cdSay(t,"err");cdIn.setAttribute("aria-invalid","true");cdBtn.disabled=false;cdBtn.textContent="Unlock";cdIn.focus();cdIn.select()};
+if(!c){bad("Type the code from your book.");return}
+cdBtn.disabled=true;cdBtn.textContent="Checking…";cdSay("");
+fetch(MEDIA+"/unlock?c="+encodeURIComponent(c)).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.slug){bad("That code didn’t match a book. Check the spelling.");return}
+try{localStorage.setItem("bab_ent_"+j.slug,c)}catch(e){}
+cdl.querySelector(".cdin").hidden=true;cdl.querySelector(".cdno").hidden=true;cdl.querySelector(".cdok").hidden=false;
+setTimeout(()=>{location.hash="#listen/"+j.slug;location.reload()},1100)}).catch(()=>bad("Couldn’t check the code. Try again in a moment."))}
+function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.cap){PA.pause();pCap();if(!cdl.open)codeOpen(true);return true}return false}
+PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull){pCap();if(!cdl.open)codeOpen(true)}});
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
 PA.addEventListener("timeupdate",()=>{if(!PA.paused){const d=PA.currentTime-PL.last;if(d>0&&d<1.5)PL.sec+=d;PL.last=PA.currentTime;pLimit()}pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
 PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
