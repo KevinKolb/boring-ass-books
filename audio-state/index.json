@@ -59,10 +59,15 @@
     "r": "audio/moby-dick/000.mp3",
     "d": 295.409,
     "t": "ETYMOLOGY"
+   },
+   {
+    "r": "audio/moby-dick/001.mp3",
+    "d": 1814.0,
+    "t": "EXTRACTS"
    }
   ],
-  "size_mb": 3.7,
-  "note": "About 1% of the book is recorded so far (through ETYMOLOGY). One more chapter is added every 12 hours.",
+  "size_mb": 25.6,
+  "note": "About 3% of the book is recorded so far (through EXTRACTS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
