@@ -439,11 +439,16 @@
     "r": "audio/pinocchio/002.mp3",
     "d": 561.0,
     "t": "CHAPTER III"
+   },
+   {
+    "r": "audio/pinocchio/003.mp3",
+    "d": 312.9,
+    "t": "CHAPTER IV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 15.3,
-  "note": "About 6% of the book is recorded so far (through CHAPTER III). One more chapter is added every 12 hours."
+  "size_mb": 19.2,
+  "note": "About 8% of the book is recorded so far (through CHAPTER IV). One more chapter is added every 12 hours."
  }
 }
