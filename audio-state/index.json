@@ -365,12 +365,17 @@
     "r": "audio/adventures-of-huckleberry-finn/000.mp3",
     "d": 73.233,
     "t": "EXPLANATORY"
+   },
+   {
+    "r": "audio/adventures-of-huckleberry-finn/001.mp3",
+    "d": 641.091,
+    "t": "CHAPTER I"
    }
   ],
   "sample": true,
   "sd": 73,
-  "size_mb": 1.0,
-  "note": "About 1% of the book is recorded so far (through EXPLANATORY). One more chapter is added every 12 hours."
+  "size_mb": 8.8,
+  "note": "About 1% of the book is recorded so far (through CHAPTER I). One more chapter is added every 12 hours."
  },
  "meditations": {
   "parts": [
