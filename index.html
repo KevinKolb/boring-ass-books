@@ -638,14 +638,16 @@ const P={i:-1,slug:"",saveT:0,speeds:[1,1.25,1.5,0.85],si:0,drag:false,pi:0,off:
 /* A book can be several back-to-back files (b.parts, from audio-state/index.json). These helpers present them as one timeline. */
 function PT(){const b=BOOKS[P.i];return b&&b.parts&&b.parts.length>1?b.parts:null}
 function pTot(){const p=PT();return p?p.reduce((s,x)=>s+x.d,0):PA.duration}
-function pCur(){return (PT()?P.off:0)+(PA.currentTime||0)}
+/* The book's timeline uses the section lengths stored in index.json (measured from the files), so the total never moves. Inside a section the player's clock is scaled to the stored length, so a browser that counts a section a little long or short still lands exactly on the total. */
+function pScale(){const p=PT(),d=p&&p[P.pi]?p[P.pi].d:0;return d&&isFinite(PA.duration)&&PA.duration>0?d/PA.duration:1}
+function pCur(){const p=PT();return p?P.off+Math.min((PA.currentTime||0)*pScale(),p[P.pi].d):(PA.currentTime||0)}
 function pGo(t,play){
   const p=PT();if(!p){PA.currentTime=t;return}
   let o=0,k=0;for(;k<p.length-1&&t>=o+p[k].d;k++)o+=p[k].d;
   const local=Math.max(0,t-o);
-  if(k===P.pi){PA.currentTime=local;P.off=o;return}
+  if(k===P.pi){PA.currentTime=local/pScale();P.off=o;return}
   const was=play===undefined?!PA.paused:play;P.pi=k;P.off=o;PA.src=p[k].u;
-  PA.addEventListener("loadedmetadata",()=>{PA.currentTime=local;if(was){const q=PA.play();if(q&&q.catch)q.catch(()=>{})}},{once:true});PA.load();
+  PA.addEventListener("loadedmetadata",()=>{PA.currentTime=local/pScale();if(was){const q=PA.play();if(q&&q.catch)q.catch(()=>{})}},{once:true});PA.load();
 }
 const fmtT=t=>{if(!isFinite(t)||t<0)return"–:––";t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
 function pSync(){
@@ -657,7 +659,7 @@ function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerH
 function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)))}catch(e){}}}
 PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(BOOKS[P.i],PA);if(slp.mins&&!slp.end)slpArm(PA)});
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
-PA.addEventListener("ended",()=>{const pp=PT();if(pp&&PA.currentTime>0)pp[P.pi].d=PA.currentTime;if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();if(isFinite(pTot())){ply.querySelector("#pseek").value=1000;ply.querySelector("#pcur").textContent=ply.querySelector("#pdur").textContent=fmtT(pTot())}amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
+PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
 const PL={sec:0,last:0,cap:300};
 function pCap(){let n=ply.querySelector("#pcap");if(!n){n=document.createElement("div");n.id="pcap";n.className="pcap";n.setAttribute("role","status");n.innerHTML='<b>This is the free 5-minute sample.</b><span>Have a bedtime code? Enter it to unlock the whole book.</span><form class="pcode" autocomplete="off"><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false"><button type="submit">Unlock</button></form><span class="pmsg" aria-live="polite"></span>';n.querySelector("form").addEventListener("submit",e=>{e.preventDefault();unlockCode(n.querySelector("input").value,n.querySelector(".pmsg"))});ply.querySelector(".pctl").insertAdjacentElement("afterend",n)}n.hidden=false}
 /* Ask the media gate which book a code opens, remember it in this browser, and reload that book's audio. */
@@ -668,9 +670,7 @@ function pLimit(){const b=BOOKS[P.i];if(b&&b.hasFull)return false;if(PL.sec>=PL.
 PA.addEventListener("ended",()=>{const b=BOOKS[P.i];if(b&&b.audioPaid&&!b.hasFull)pCap()});
 PA.addEventListener("play",()=>{PL.last=PA.currentTime;pLimit()});
 PA.addEventListener("timeupdate",()=>{if(!PA.paused){const d=PA.currentTime-PL.last;if(d>0&&d<1.5)PL.sec+=d;PL.last=PA.currentTime;pLimit()}pSync();msPos(PA);const n=Date.now();if(n-P.saveT>5000){P.saveT=n;pSave()}});
-/* The section lengths in index.json are estimates; once a section loads, its real length replaces the estimate so elapsed and total always agree. */
-function pReal(){const p=PT();if(p&&p[P.pi]&&isFinite(PA.duration)&&PA.duration>0)p[P.pi].d=PA.duration;pSync()}
-PA.addEventListener("loadedmetadata",pReal);PA.addEventListener("durationchange",pReal);
+PA.addEventListener("loadedmetadata",pSync);PA.addEventListener("durationchange",pSync);
 function openPlayer(i,noPush){
   const b=BOOKS[i];if(!b.files.mp3)return;
   const sl=slug(b.t);

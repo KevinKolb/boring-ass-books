@@ -28,7 +28,7 @@ REMOTE = os.environ.get('BAB_REMOTE', f'https://github.com/{REPO}')  # override 
 def duration(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
                          capture_output=True, text=True, check=True).stdout
-    return round(float(out.strip()), 1)
+    return round(float(out.strip()), 3)  # exact length; the site player builds its timeline from these
 
 
 def pull(slug, work):
