@@ -641,5 +641,18 @@
   "sd": 300,
   "size_mb": 6.3,
   "note": "About 1% of the book is recorded so far (through I. IN THE DINGEY OF THE \"LADY VAIN.\"). One more chapter is added every 12 hours."
+ },
+ "pride-and-prejudice": {
+  "parts": [
+   {
+    "r": "audio/pride-and-prejudice/000.mp3",
+    "d": 421.622,
+    "t": "Chapter 1"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 5.2,
+  "note": "About 2% of the book is recorded so far (through Chapter 1). One more chapter is added every 12 hours."
  }
 }
