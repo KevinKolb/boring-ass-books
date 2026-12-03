@@ -907,12 +907,17 @@
     "r": "audio/the-invisible-man/009.mp3",
     "d": 549.15,
     "t": "CHAPTER X"
+   },
+   {
+    "r": "audio/the-invisible-man/010.mp3",
+    "d": 576.366,
+    "t": "CHAPTER XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 100.8,
-  "note": "About 31% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours."
+  "size_mb": 107.8,
+  "note": "About 34% of the book is recorded so far (through CHAPTER XI). One more chapter is added every 12 hours."
  },
  "the-island-of-doctor-moreau": {
   "parts": [
