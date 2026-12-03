@@ -162,10 +162,15 @@
     "r": "audio/the-picture-of-dorian-gray/000.mp3",
     "d": 209.702,
     "t": "THE PREFACE"
+   },
+   {
+    "r": "audio/the-picture-of-dorian-gray/001.mp3",
+    "d": 2442.681,
+    "t": "OSCAR WILDE, CHAPTER 1"
    }
   ],
-  "size_mb": 2.6,
-  "note": "About 1% of the book is recorded so far (through THE PREFACE). One more chapter is added every 12 hours.",
+  "size_mb": 32.0,
+  "note": "About 6% of the book is recorded so far (through OSCAR WILDE, CHAPTER 1). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 210
  },
