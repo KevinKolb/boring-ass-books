@@ -329,12 +329,17 @@
     "r": "audio/tarzan-of-the-apes/000.mp3",
     "d": 1877.333,
     "t": "I. Out to Sea"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/001.mp3",
+    "d": 1702.313,
+    "t": "II. The Savage Home"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 22.7,
-  "note": "About 3% of the book is recorded so far (through I. Out to Sea). One more chapter is added every 12 hours."
+  "size_mb": 43.3,
+  "note": "About 7% of the book is recorded so far (through II. The Savage Home). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
