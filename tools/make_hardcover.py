@@ -16,7 +16,7 @@ for b in books:
     if len(sys.argv) > 1 and slug not in sys.argv[1:]: continue
     sub = K.BOOKS.get(slug, {}).get('subtitle', '')
     K.BOOKS[slug] = dict(title=b['t'], subtitle=sub, author=b['a'], json=slug + '.json')
-    safe = re.sub(r'[^A-Za-z0-9]+', '-', b['t']).strip('-')
+    safe = re.sub(r'[^A-Za-z0-9]+', '-', __import__('unicodedata').normalize('NFKD', b['t']).encode('ascii', 'ignore').decode()).strip('-')
     out = K.ROOT / 'books' / slug; out.mkdir(parents=True, exist_ok=True)
     f = out / f'{safe}-6x9-kdp.pdf'
     n = K.interior(slug, f)

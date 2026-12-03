@@ -44,6 +44,8 @@ BOOKS = {
     ),
 }
 
+BEDTIME_CODES = json.load(open(ROOT / 'tools' / 'bedtime_codes.json', encoding='utf-8'))
+
 TRIM_W, TRIM_H = 5.5 * inch, 8.5 * inch
 INSIDE, OUTSIDE, TOP, BOTTOM = 0.75 * inch, 0.6 * inch, 0.75 * inch, 0.8 * inch
 INK = Color(0.07, 0.07, 0.07)
@@ -115,6 +117,11 @@ def interior(key, out_path, pad_to_even=False):
     # front matter (owner's order): Boring Ass Books page, blank verso, title page, copyright page, contents, blank
     nm = ParagraphStyle('nm', parent=center, fontName='Crimson-Semi', fontSize=22, leading=26, spaceAfter=26)
     s += [Spacer(1, 1.6 * inch), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=center, fontSize=11, spaceAfter=6)), Paragraph('BoringAssBooks.com', nm)]
+    code = BEDTIME_CODES.get(key)
+    if code:  # bedtime edition note (owner's wording); codes in tools/bedtime_codes.json, redeemed at boringassbooks.com/bedtime
+        s.append(Paragraph(f'This is the Bedtime Edition of <i>{esc(m["title"])}</i>. Your copy also comes with the whole book read aloud, '
+                           f'with soft background sounds and a sleep timer. To listen, go to <b>boringassbooks.com/bedtime</b> and enter the code <b>{code}</b>.',
+                           ParagraphStyle('bed', parent=center, fontSize=10.5, leading=14.5, spaceAfter=22)))
     for label, txt in data.get('ctx', []):
         s.append(Paragraph(f'<b>{label.upper()}.</b> {txt}', small))
     s.append(PageBreak())
