@@ -113,10 +113,15 @@
     "r": "audio/peter-pan/000.mp3",
     "d": 1513.823,
     "t": "Chapter 1 PETER BREAKS THROUGH"
+   },
+   {
+    "r": "audio/peter-pan/001.mp3",
+    "d": 1476.435,
+    "t": "Chapter 2 THE SHADOW"
    }
   ],
-  "size_mb": 18.3,
-  "note": "About 3% of the book is recorded so far (through Chapter 1 PETER BREAKS THROUGH). One more chapter is added every 12 hours.",
+  "size_mb": 36.1,
+  "note": "About 9% of the book is recorded so far (through Chapter 2 THE SHADOW). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
