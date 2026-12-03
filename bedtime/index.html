@@ -13,6 +13,15 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(900px 500px at 70% -10%,#1b2160 0%,rgba(27,33,96,0) 60%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
 main{width:100%;max-width:440px;text-align:center}
+.get{margin-top:44px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);text-align:left}
+.get h2{margin:0 0 8px;font:700 1.3rem Fraunces,Georgia,serif}
+.get p{margin:0 0 12px;font-size:.95rem}
+.get ol{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:.95rem}
+.get li{margin:4px 0}
+.get .btns{display:flex;flex-wrap:wrap;gap:10px}
+.get a.btn{display:inline-flex;align-items:center;padding:11px 16px;border-radius:12px;background:var(--gold);color:#0a0f26;font:700 .95rem Inter,sans-serif;text-decoration:none}
+.get a.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.get a.btn:hover{filter:brightness(1.08)}
 .home{display:inline-block;margin-bottom:28px;color:var(--mute);text-decoration:none;font-size:.9rem}
 .home:hover{color:var(--gold)}
 h1{margin:0 0 8px;font:700 clamp(1.9rem,6vw,2.4rem) Fraunces,Georgia,serif}
@@ -33,13 +42,25 @@ button:disabled{opacity:.6;cursor:default}
 <h1>Enter your bedtime code</h1>
 <p>The code is printed in your copy of the book. It unlocks the whole audiobook on this device.</p>
 <form id="f" autocomplete="off">
-<input id="c" type="text" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false" autofocus>
+<input id="c" type="text" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false">
 <button id="b" type="submit">Unlock</button>
 </form>
 <div id="msg" aria-live="polite"></div>
+<section class="get" id="get">
+<h2>How do I get a code?</h2>
+<p>Every Bedtime Edition paperback and hardcover comes with its own code. It’s printed on the first page, right under “brought to you by BoringAssBooks.com.”</p>
+<ol>
+<li>Open the book you want on Boring Ass Books.</li>
+<li>Choose <b>Buy the Book</b> to order the paperback or hardcover.</li>
+<li>When it arrives, type the code from the first page here.</li>
+</ol>
+<p>One code unlocks the whole audiobook for that title, with background sounds and a sleep timer. Everyone can listen to the first 5 minutes free.</p>
+<div class="btns"><a class="btn" id="thisbook" href="../#library" hidden>Get this book</a><a class="btn alt" href="../#library">Browse the library</a></div>
+</section>
 </main>
 <script>
 const MEDIA="https://media.boringassbooks.com";
+{const b=new URLSearchParams(location.search).get("b");if(b&&/^[a-z0-9-]+$/.test(b)){const a=document.getElementById("thisbook");a.href="../#book/"+b;a.hidden=false}}
 const f=document.getElementById("f"),inp=document.getElementById("c"),btn=document.getElementById("b"),msg=document.getElementById("msg");
 f.addEventListener("submit",e=>{
   e.preventDefault();
