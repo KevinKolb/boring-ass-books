@@ -1034,12 +1034,17 @@
     "r": "audio/flatland/000.mp3",
     "d": 376.283,
     "t": "PART 1, THIS WORLD, SECTION 1 Of the Nature of Flatland"
+   },
+   {
+    "r": "audio/flatland/001.mp3",
+    "d": 434.195,
+    "t": "SECTION 2 Of the Climate and Houses in Flatland"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 4.6,
-  "note": "About 3% of the book is recorded so far (through PART 1, THIS WORLD, SECTION 1 Of the Nature of Flatland). One more chapter is added every 12 hours."
+  "size_mb": 9.9,
+  "note": "About 5% of the book is recorded so far (through SECTION 2 Of the Climate and Houses in Flatland). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
