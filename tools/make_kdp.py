@@ -44,7 +44,9 @@ BOOKS = {
     ),
 }
 
-BEDTIME_CODES = json.load(open(ROOT / 'tools' / 'bedtime_codes.json', encoding='utf-8'))
+sys.path.insert(0, str(ROOT / 'tools'))
+import bedtime_codes  # every printed book gets a code; new books get one automatically
+BEDTIME_CODES = bedtime_codes.load()
 
 TRIM_W, TRIM_H = 5.5 * inch, 8.5 * inch
 INSIDE, OUTSIDE, TOP, BOTTOM = 0.75 * inch, 0.6 * inch, 0.75 * inch, 0.8 * inch
@@ -117,7 +119,7 @@ def interior(key, out_path, pad_to_even=False):
     # front matter (owner's order): Boring Ass Books page, blank verso, title page, copyright page, contents, blank
     nm = ParagraphStyle('nm', parent=center, fontName='Crimson-Semi', fontSize=22, leading=26, spaceAfter=26)
     s += [Spacer(1, 1.6 * inch), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=center, fontSize=11, spaceAfter=6)), Paragraph('BoringAssBooks.com', nm)]
-    code = BEDTIME_CODES.get(key)
+    code = bedtime_codes.ensure(key, BEDTIME_CODES)
     if code:  # bedtime edition note (owner's wording); codes in tools/bedtime_codes.json, redeemed at boringassbooks.com/bedtime
         s.append(Paragraph(f'This is the Bedtime Edition of <i>{esc(m["title"])}</i>. Your copy also comes with the whole book read aloud, '
                            f'with soft background sounds and a sleep timer. To listen, go to <b>boringassbooks.com/bedtime</b> and enter the code <b>{code}</b>.',

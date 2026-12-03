@@ -9,7 +9,7 @@
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
 //   Secret   UPLOAD_SECRET  long random text; the farm computers use it to upload
-//   Secret   TOKENS         JSON like {"dracula":["1301f854f4e41989","RENFIELD"]}  (codes that unlock each book's full audio; letters are matched without regard to case)
+//   Secret   TOKENS         optional, JSON like {"dracula":["EXTRACODE"]}: extra codes on top of the ones read from the repo (see below)
 // Uploads over 100 MB are refused by Cloudflare's free plan; one chapter is at most about 40 minutes (30 MB).
 
 const CORS = {
@@ -21,15 +21,42 @@ const CORS = {
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json' } });
 
+// Codes come from this repo, so a new book never needs a Cloudflare edit:
+//   tools/bedtime_codes.json  {"frankenstein": "CLERVAL", ...}        (printed in the Bedtime Edition)
+//   tools/stripe_tokens.json  {"frankenstein": "<get-page token>", ...} (eBook buyers)
+// They are read from GitHub and kept for 5 minutes. The optional TOKENS secret still adds extra codes.
+const CODES_BASE = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/tools/';
 const norm = (t) => String(t || '').trim().toUpperCase();
-function tokens(env) { try { return JSON.parse(env.TOKENS || '{}'); } catch (e) { return {}; } }
-function allowed(env, slug, token) {
-  const list = tokens(env)[slug];
-  return !!norm(token) && Array.isArray(list) && list.some((t) => norm(t) === norm(token));
+let cache = { at: 0, map: null };
+
+async function fetchJson(url) {
+  try {
+    const r = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
+    return r.ok ? await r.json() : {};
+  } catch (e) { return {}; }
 }
-function bookFor(env, code) {
+
+async function tokens(env) {
+  if (cache.map && Date.now() - cache.at < 300000) return cache.map;
+  const base = env.CODES_BASE || CODES_BASE;
+  const [codes, buyers] = await Promise.all([fetchJson(base + 'bedtime_codes.json'), fetchJson(base + 'stripe_tokens.json')]);
+  let extra = {};
+  try { extra = JSON.parse(env.TOKENS || '{}'); } catch (e) {}
+  const map = {};
+  const add = (slug, v) => { for (const t of [].concat(v || [])) if (norm(t)) (map[slug] = map[slug] || new Set()).add(norm(t)); };
+  for (const src of [codes, buyers, extra]) for (const [slug, v] of Object.entries(src || {})) add(slug, v);
+  if (Object.keys(map).length) cache = { at: Date.now(), map };  // keep the last good list if GitHub is unreachable
+  return cache.map || map;
+}
+
+async function allowed(env, slug, token) {
+  const set = (await tokens(env))[slug];
+  return !!norm(token) && !!set && set.has(norm(token));
+}
+
+async function bookFor(env, code) {
   if (!norm(code)) return null;
-  for (const [slug, list] of Object.entries(tokens(env))) if (Array.isArray(list) && list.some((t) => norm(t) === norm(code))) return slug;
+  for (const [slug, set] of Object.entries(await tokens(env))) if (set.has(norm(code))) return slug;
   return null;
 }
 
@@ -84,7 +111,7 @@ export default {
     if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'method not allowed' }, 405);
 
     if (path === '/unlock') {
-      const slug = bookFor(env, url.searchParams.get('c'));
+      const slug = await bookFor(env, url.searchParams.get('c'));
       return slug ? json({ slug }) : json({ error: 'no book for that code' }, 404);
     }
 
@@ -93,7 +120,7 @@ export default {
 
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
-      if (!allowed(env, m[1], url.searchParams.get('t'))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
+      if (!(await allowed(env, m[1], url.searchParams.get('t')))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
       return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', url.searchParams.get('dl') === '1');
     }
 
