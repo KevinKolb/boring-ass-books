@@ -180,10 +180,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/000.mp3",
     "d": 127.654,
     "t": "Introduction"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/001.mp3",
+    "d": 564.105,
+    "t": "THE WONDERFUL WIZARD OF OZ, 1. The Cyclone"
    }
   ],
-  "size_mb": 1.7,
-  "note": "About 1% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours.",
+  "size_mb": 8.7,
+  "note": "About 2% of the book is recorded so far (through THE WONDERFUL WIZARD OF OZ, 1. The Cyclone). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
