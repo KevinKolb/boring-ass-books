@@ -587,12 +587,17 @@
     "r": "audio/pinocchio/034.mp3",
     "d": 696.142,
     "t": "THE THEATER WILL BE BRILLIANTLY ILLUMINATED"
+   },
+   {
+    "r": "audio/pinocchio/035.mp3",
+    "d": 1029.209,
+    "t": "CHAPTER XXXIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 223.2,
-  "note": "About 87% of the book is recorded so far (through THE THEATER WILL BE BRILLIANTLY ILLUMINATED). One more chapter is added every 12 hours."
+  "size_mb": 235.7,
+  "note": "About 91% of the book is recorded so far (through CHAPTER XXXIV). One more chapter is added every 12 hours."
  },
  "the-great-gatsby": {
   "parts": [
