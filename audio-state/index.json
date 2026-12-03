@@ -216,10 +216,15 @@
     "r": "audio/the-time-machine/000.mp3",
     "d": 925.783,
     "t": "I. Introduction"
+   },
+   {
+    "r": "audio/the-time-machine/001.mp3",
+    "d": 684.339,
+    "t": "II. The Machine"
    }
   ],
-  "size_mb": 11.3,
-  "note": "About 16% of the book is recorded so far (through I. Introduction). One more chapter is added every 12 hours.",
+  "size_mb": 19.7,
+  "note": "About 25% of the book is recorded so far (through II. The Machine). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
