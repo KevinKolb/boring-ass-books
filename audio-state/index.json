@@ -833,12 +833,17 @@
     "r": "audio/through-the-looking-glass/000.mp3",
     "d": 1304.3,
     "t": "CHAPTER I. Looking-Glass house"
+   },
+   {
+    "r": "audio/through-the-looking-glass/001.mp3",
+    "d": 41.854,
+    "t": "YKCOWREBBAJ"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 15.8,
-  "note": "About 4% of the book is recorded so far (through CHAPTER I. Looking-Glass house). One more chapter is added every 12 hours."
+  "size_mb": 16.4,
+  "note": "About 4% of the book is recorded so far (through YKCOWREBBAJ). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
