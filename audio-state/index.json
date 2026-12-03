@@ -818,5 +818,18 @@
   "sd": 300,
   "size_mb": 29.4,
   "note": "About 4% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "anne-of-green-gables": {
+  "parts": [
+   {
+    "r": "audio/anne-of-green-gables/000.mp3",
+    "d": 1438.017,
+    "t": "Chapter I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 17.4,
+  "note": "About 2% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
