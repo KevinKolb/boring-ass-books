@@ -888,6 +888,7 @@ if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!ful
 else b.parts=a.parts;
 b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();
 /* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
+if(!ply.hidden&&PA.paused)P.slug="";/* player opened before the list arrived: reload it with the right audio */
 if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
