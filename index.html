@@ -883,7 +883,9 @@ const probe=first?fetch(MEDIA+"/"+first.parts[0].r,{method:"HEAD"}).then(r=>r.ok
 return probe.then(open=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
 if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!full;b.hasFull=full;b.parts=full?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+(tok?"?t="+encodeURIComponent(tok):"")})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
 else b.parts=a.parts;
-b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();routeBook()}})}).catch(()=>{});
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();
+/* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
+if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* Random book quote in "What is this place?". To add one: append [text, who, "Book title"]. */
