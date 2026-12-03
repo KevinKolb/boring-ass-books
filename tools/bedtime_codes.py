@@ -47,6 +47,14 @@ def ensure(key, codes=None):
     return codes[key]
 
 
+def note_html(title, code):
+    """The Bedtime Edition note (owner's wording A), as simple <i>/<b> markup for reportlab and EPUB."""
+    t = title.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return (f'This is the Bedtime Edition of <i>{t}</i>. Your copy also comes with the whole book read aloud, '
+            f'with soft background sounds and a sleep timer. To listen, go to <b>boringassbooks.com/bedtime</b> '
+            f'and enter the code <b>{code}</b>.')
+
+
 def books():
     s = (ROOT / 'index.html').read_text(encoding='utf-8')
     return [b['t'] for b in json.loads(re.search(r'const BOOKS=(\[.*?\]);\n', s, re.S).group(1))]

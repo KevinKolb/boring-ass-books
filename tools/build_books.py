@@ -499,13 +499,21 @@ def make_pdf(b, ps, path):
         ctx += [Paragraph('<b>' + label.upper() + '</b>', cl), Paragraph(body, cb)]
     nm = ParagraphStyle('n', parent=sub, fontSize=13, leading=16)
     st = [Spacer(1, 70), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=sub, fontSize=9, spaceAfter=5)), Paragraph('BoringAssBooks.com', nm),
-          Spacer(1, 30)] + ctx + [PageBreak(),
+          Spacer(1, 30)] + ctx + [PageBreak()] + bedtime_page(b['title']) + [
           Spacer(1, 170), Paragraph(esc(b['title']).upper(), tit)] + ([Spacer(1, 8), Paragraph(esc(b['subtitle']), sub)] if b.get('subtitle') else []) + [Spacer(1, 16), Paragraph(esc(b['author']), sub), PageBreak()]
     for p in ps:
         st.append(Paragraph(esc(p), head if is_head(p) else base))
     if cover:
         st[:0] = [NextPageTemplate('p'), Spacer(1, 1), PageBreak()]
     doc.build(st)
+
+def bedtime_page(title):
+    # Bedtime Edition note on its own page (owner's wording A); new books get a code automatically
+    import bedtime_codes
+    code = bedtime_codes.ensure(bedtime_codes.slug(title))
+    return [Spacer(1, 150), Paragraph(bedtime_codes.note_html(title, code), BEDTIME_STYLE), PageBreak()]
+
+BEDTIME_STYLE = ParagraphStyle('bed', fontName='Times-Roman', fontSize=12, leading=18, alignment=TA_CENTER)
 
 def make_epub(b, ps, path):
     # one EPUB per book, shared by the website download and Amazon KDP (see epub_lib.py)
