@@ -718,5 +718,18 @@
   "sd": 300,
   "size_mb": 40.0,
   "note": "About 6% of the book is recorded so far (through Second Variety). One more chapter is added every 12 hours."
+ },
+ "war-and-peace": {
+  "parts": [
+   {
+    "r": "audio/war-and-peace/000.mp3",
+    "d": 1095.398,
+    "t": "BOOK ONE: 1805, CHAPTER I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 13.2,
+  "note": "About 1% of the book is recorded so far (through BOOK ONE: 1805, CHAPTER I). One more chapter is added every 12 hours."
  }
 }
