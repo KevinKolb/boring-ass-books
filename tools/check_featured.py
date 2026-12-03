@@ -12,3 +12,7 @@ if missing: print('NOT RATED (add to FEAT in index.html, best for sleep first):'
 if stale: print('In FEAT but not in BOOKS (typo or removed book):', *stale, sep='\n  ')
 if missing or stale: sys.exit(1)
 print(f'ok: all {len(books)} books are rated')
+
+# Every book also needs a bedtime code (tools/bedtime_codes.json); give new books one now.
+import subprocess
+subprocess.run([sys.executable, 'tools/bedtime_codes.py'], check=True)
