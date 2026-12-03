@@ -622,5 +622,18 @@
   "sd": 13,
   "size_mb": 0.2,
   "note": "About 1% of the book is recorded so far (through Book One). One more chapter is added every 12 hours."
+ },
+ "the-invisible-man": {
+  "parts": [
+   {
+    "r": "audio/the-invisible-man/000.mp3",
+    "d": 1019.9,
+    "t": "CHAPTER I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 12.3,
+  "note": "About 3% of the book is recorded so far (through CHAPTER I). One more chapter is added every 12 hours."
  }
 }
