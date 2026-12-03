@@ -15,6 +15,8 @@ never both get the same book. A claim older than CLAIM_HOURS is treated as aband
   python farm.py --once      record one chapter and stop
   python farm.py --book <slug>   work ONLY on that book, from start to finish, holding its claim the whole time
                              (the other farms see it as occupied and leave it alone; Ctrl+C releases it)
+  python farm.py --book 12     the same, by its number in the --list menu
+  python farm.py --list        numbered list of every book (book.bat shows it)
   python farm.py --check     test that this machine can claim and publish (triggers the GitHub sign-in)
   python farm.py --status    show what every book has and who is working on what
   python farm.py --watch     the same, refreshing every 30 seconds
@@ -228,6 +230,36 @@ def status(watch=False):
         time.sleep(30)
 
 
+def book_menu():
+    """Numbered list of every book for book.bat: type the number to pick one."""
+    refresh()
+    ix, live = index(), claims()
+    print(f'{"#":>3}  {"book":44} sections  status')
+    for n, (slug, title) in enumerate(books(), 1):
+        e = ix.get(slug, {})
+        st = ''
+        if e.get('note', '').startswith('Complete'):
+            st = 'complete'
+        elif slug in live and live[slug][1] < CLAIM_HOURS:
+            st = 'being recorded by ' + live[slug][0].split(' is recording')[0]
+        print(f'{n:>3}  {title[:43]:44} {len(e.get("parts", [])):>8}  {st}')
+    print(flush=True)
+
+
+def update_launchers():
+    """Copy newer .bat files from the repo into the farm folder (the farm folder's own copies came from the setup zip).
+    Never touches run.bat, which is running while this happens."""
+    import shutil
+    src = os.path.join(REPO, 'tools', 'farm')
+    for name in ('book.bat', 'status.bat', 'watch.bat'):
+        a, b = os.path.join(src, name), os.path.join(WORK, name)
+        try:
+            if os.path.exists(a) and (not os.path.exists(b) or open(a, 'rb').read() != open(b, 'rb').read()):
+                shutil.copyfile(a, b); log(f'updated {name}')
+        except OSError:
+            pass
+
+
 def check():
     refresh()
     ok = claim('_test')
@@ -263,7 +295,10 @@ def pinned(slug, once=False):
     """Work on one chosen book until it is finished. The claim is held between chapters, so no other farm can take it."""
     os.environ['BAB_WORK_ROOT'] = WORK
     refresh()
-    titles = dict(books())
+    order = books()
+    titles = dict(order)
+    if slug.isdigit() and 1 <= int(slug) <= len(order):
+        slug = order[int(slug) - 1][0]                    # a number from book.bat's list
     if slug not in titles:
         norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
         w = norm(slug)
@@ -334,6 +369,7 @@ def main():
     if '--status' in args: return status()
     if '--watch' in args: return status(watch=True)
     if '--release-all' in args: return release_all()
+    if '--list' in args: return book_menu()
     once = '--once' in args
     os.environ['BAB_WORK_ROOT'] = WORK
     if '--book' in args:
@@ -351,6 +387,7 @@ def main():
             refresh()
             if self_changed(start_hash):                  # the repo has a newer farm.py: let run.bat start it again
                 log('farm script updated, restarting'); sys.exit(RESTART_CODE)
+            update_launchers()
             rows = pick(skip)
             got = None
             for _, _, slug, title, stale in rows:

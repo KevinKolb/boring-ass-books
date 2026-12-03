@@ -22,9 +22,9 @@ One time only, on ONE computer: double-click migrate.bat to move the existing au
 The upload secret goes in a file named upload.key in this folder (setup.bat asks for it).
 
 WORK ON ONE BOOK ONLY (book.bat)
-  Double-click book.bat and type a book's name (as shown in the first column of status.bat, for example moby-dick).
+  Double-click book.bat. It lists every book with a number; type the number and press Enter.
   This computer then records only that book, chapter after chapter, until it is finished.
   The whole time it holds the book's claim, so every other farm sees it as "being recorded" and skips it.
   Closing the window or pressing Ctrl+C releases the book so the others can take it again.
   If another computer is already on that book, it waits and tries again every 10 minutes.
-  From a command window you can also type:  book.bat moby-dick
+  From a command window you can also type:  book.bat moby-dick   (or the book's number:  book.bat 12)
