@@ -213,10 +213,15 @@
     "r": "audio/peter-pan/003.mp3",
     "d": 1471.598,
     "t": "Chapter 4 THE FLIGHT"
+   },
+   {
+    "r": "audio/peter-pan/004.mp3",
+    "d": 1828.537,
+    "t": "Chapter 5 THE ISLAND COME TRUE"
    }
   ],
-  "size_mb": 79.4,
-  "note": "About 29% of the book is recorded so far (through Chapter 4 THE FLIGHT). One more chapter is added every 12 hours.",
+  "size_mb": 101.5,
+  "note": "About 34% of the book is recorded so far (through Chapter 5 THE ISLAND COME TRUE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
