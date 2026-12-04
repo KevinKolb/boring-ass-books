@@ -171,10 +171,15 @@
     "r": "audio/the-wind-in-the-willows/001.mp3",
     "d": 2177.555,
     "t": "II. THE OPEN ROAD"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/002.mp3",
+    "d": 2246.398,
+    "t": "III. THE WILD WOOD"
    }
   ],
-  "size_mb": 53.0,
-  "note": "About 18% of the book is recorded so far (through II. THE OPEN ROAD). One more chapter is added every 12 hours.",
+  "size_mb": 80.1,
+  "note": "About 26% of the book is recorded so far (through III. THE WILD WOOD). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
