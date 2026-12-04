@@ -211,10 +211,15 @@
     "r": "audio/the-wind-in-the-willows/002.mp3",
     "d": 2246.398,
     "t": "III. THE WILD WOOD"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/003.mp3",
+    "d": 2384.777,
+    "t": "IV. MR. BADGER"
    }
   ],
-  "size_mb": 80.1,
-  "note": "About 26% of the book is recorded so far (through III. THE WILD WOOD). One more chapter is added every 12 hours.",
+  "size_mb": 108.9,
+  "note": "About 33% of the book is recorded so far (through IV. MR. BADGER). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
