@@ -70,10 +70,15 @@
     "r": "audio/frankenstein/013.mp3",
     "d": 1214.526,
     "t": "Chapter 10"
+   },
+   {
+    "r": "audio/frankenstein/014.mp3",
+    "d": 1495.305,
+    "t": "Chapter 11"
    }
   ],
-  "size_mb": 198.8,
-  "note": "About 40% of the book is recorded so far (through Chapter 10). One more chapter is added every 12 hours.",
+  "size_mb": 216.8,
+  "note": "About 42% of the book is recorded so far (through Chapter 11). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
