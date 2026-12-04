@@ -147,10 +147,15 @@
     "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/003.mp3",
     "d": 840.03,
     "t": "THE CAREW MURDER CASE"
+   },
+   {
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/004.mp3",
+    "d": 813.113,
+    "t": "INCIDENT OF THE LETTER"
    }
   ],
-  "size_mb": 47.1,
-  "note": "About 34% of the book is recorded so far (through THE CAREW MURDER CASE). One more chapter is added every 12 hours.",
+  "size_mb": 57.0,
+  "note": "About 45% of the book is recorded so far (through INCIDENT OF THE LETTER). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
