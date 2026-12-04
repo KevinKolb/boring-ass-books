@@ -2322,11 +2322,16 @@
     "r": "audio/the-interpretation-of-dreams/003.mp3",
     "d": 286.035,
     "t": "Translator\u2019s Preface"
+   },
+   {
+    "r": "audio/the-interpretation-of-dreams/004.mp3",
+    "d": 3445.286,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 274,
-  "size_mb": 13.9,
-  "note": "About 2% of the book is recorded so far (through Translator\u2019s Preface). One more chapter is added every 12 hours."
+  "size_mb": 55.4,
+  "note": "About 6% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
