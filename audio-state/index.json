@@ -1664,12 +1664,17 @@
     "r": "audio/the-scarlet-letter/002.mp3",
     "d": 1392.542,
     "t": "The Custom-House (continued)"
+   },
+   {
+    "r": "audio/the-scarlet-letter/003.mp3",
+    "d": 274.931,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 97.2,
-  "note": "About 8% of the book is recorded so far (through The Custom-House (continued)). One more chapter is added every 12 hours."
+  "size_mb": 100.6,
+  "note": "About 8% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "heidi": {
   "parts": [
