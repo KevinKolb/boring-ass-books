@@ -291,10 +291,15 @@
     "r": "audio/the-wind-in-the-willows/004.mp3",
     "d": 2007.158,
     "t": "V. DULCE DOMUM"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/005.mp3",
+    "d": 699.406,
+    "t": "CAROL"
    }
   ],
-  "size_mb": 133.2,
-  "note": "About 38% of the book is recorded so far (through V. DULCE DOMUM). One more chapter is added every 12 hours.",
+  "size_mb": 141.8,
+  "note": "About 41% of the book is recorded so far (through CAROL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
