@@ -557,10 +557,15 @@
     "r": "audio/grimms-fairy-tales/004.mp3",
     "d": 389.769,
     "t": "OLD SULTAN"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/005.mp3",
+    "d": 243.774,
+    "t": "THE STRAW, THE COAL, AND THE BEAN"
    }
   ],
-  "size_mb": 45.4,
-  "note": "About 7% of the book is recorded so far (through OLD SULTAN). One more chapter is added every 12 hours.",
+  "size_mb": 48.5,
+  "note": "About 8% of the book is recorded so far (through THE STRAW, THE COAL, AND THE BEAN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
