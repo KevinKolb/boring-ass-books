@@ -15,6 +15,12 @@ if "%BOOK%"=="" goto ask
 :loop
 venv\Scripts\python.exe repo\tools\farm.py --book "%BOOK%"
 if %errorlevel%==42 goto loop
+if %errorlevel%==3 (
+  echo.
+  echo Finished that book. Picking the next one...
+  set BOOK=
+  goto ask
+)
 :done
 echo.
 echo This computer has stopped working on that book ^(finished, or stopped^). Its "occupied" mark is removed.
