@@ -1292,12 +1292,17 @@
     "r": "audio/the-autobiography-of-benjamin-franklin/000.mp3",
     "d": 3186.457,
     "t": "Opening"
+   },
+   {
+    "r": "audio/the-autobiography-of-benjamin-franklin/001.mp3",
+    "d": 2965.257,
+    "t": "Opening (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 38.4,
-  "note": "About 10% of the book is recorded so far (through Opening). One more chapter is added every 12 hours."
+  "size_mb": 74.2,
+  "note": "About 17% of the book is recorded so far (through Opening (continued)). One more chapter is added every 12 hours."
  },
  "the-science-of-getting-rich": {
   "parts": [
