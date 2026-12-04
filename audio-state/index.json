@@ -2633,5 +2633,18 @@
   "sd": 274,
   "size_mb": 55.4,
   "note": "About 6% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-odyssey": {
+  "parts": [
+   {
+    "r": "audio/the-odyssey/000.mp3",
+    "d": 1970.406,
+    "t": "Book I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 23.7,
+  "note": "About 3% of the book is recorded so far (through Book I). One more chapter is added every 12 hours."
  }
 }
