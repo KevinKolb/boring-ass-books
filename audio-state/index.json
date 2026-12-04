@@ -1433,12 +1433,17 @@
     "r": "audio/through-the-looking-glass/004.mp3",
     "d": 1418.206,
     "t": "CHAPTER III. Looking-Glass Insects"
+   },
+   {
+    "r": "audio/through-the-looking-glass/005.mp3",
+    "d": 1463.017,
+    "t": "CHAPTER IV. Tweedledum And Tweedledee"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 52.5,
-  "note": "About 23% of the book is recorded so far (through CHAPTER III. Looking-Glass Insects). One more chapter is added every 12 hours."
+  "size_mb": 70.2,
+  "note": "About 35% of the book is recorded so far (through CHAPTER IV. Tweedledum And Tweedledee). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
