@@ -143,10 +143,15 @@
     "r": "audio/peter-pan/001.mp3",
     "d": 1476.435,
     "t": "Chapter 2 THE SHADOW"
+   },
+   {
+    "r": "audio/peter-pan/002.mp3",
+    "d": 2116.745,
+    "t": "Chapter 3 COME AWAY, COME AWAY!"
    }
   ],
-  "size_mb": 36.1,
-  "note": "About 9% of the book is recorded so far (through Chapter 2 THE SHADOW). One more chapter is added every 12 hours.",
+  "size_mb": 61.6,
+  "note": "About 21% of the book is recorded so far (through Chapter 3 COME AWAY, COME AWAY!). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
