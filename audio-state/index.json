@@ -482,10 +482,15 @@
     "r": "audio/grimms-fairy-tales/003.mp3",
     "d": 620.359,
     "t": "THE TRAVELLING MUSICIANS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/004.mp3",
+    "d": 389.769,
+    "t": "OLD SULTAN"
    }
   ],
-  "size_mb": 40.6,
-  "note": "About 7% of the book is recorded so far (through THE TRAVELLING MUSICIANS). One more chapter is added every 12 hours.",
+  "size_mb": 45.4,
+  "note": "About 7% of the book is recorded so far (through OLD SULTAN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
