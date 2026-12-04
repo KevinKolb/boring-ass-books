@@ -433,10 +433,15 @@
     "r": "audio/carmilla/004.mp3",
     "d": 1853.273,
     "t": "IV. Her Habits--A Saunter"
+   },
+   {
+    "r": "audio/carmilla/005.mp3",
+    "d": 662.905,
+    "t": "V. A Wonderful Likeness"
    }
   ],
-  "size_mb": 66.6,
-  "note": "About 36% of the book is recorded so far (through IV. Her Habits--A Saunter). One more chapter is added every 12 hours.",
+  "size_mb": 74.7,
+  "note": "About 42% of the book is recorded so far (through V. A Wonderful Likeness). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
