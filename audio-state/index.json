@@ -172,10 +172,15 @@
     "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/004.mp3",
     "d": 813.113,
     "t": "INCIDENT OF THE LETTER"
+   },
+   {
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/005.mp3",
+    "d": 748.734,
+    "t": "INCIDENT OF DR. LANYON"
    }
   ],
-  "size_mb": 57.0,
-  "note": "About 45% of the book is recorded so far (through INCIDENT OF THE LETTER). One more chapter is added every 12 hours.",
+  "size_mb": 66.1,
+  "note": "About 49% of the book is recorded so far (through INCIDENT OF DR. LANYON). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
