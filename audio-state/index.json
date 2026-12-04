@@ -1907,12 +1907,17 @@
     "r": "audio/heidi/005.mp3",
     "d": 1381.326,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/heidi/006.mp3",
+    "d": 2424.699,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 142.5,
-  "note": "About 25% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 171.7,
+  "note": "About 32% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
  },
  "anne-of-green-gables": {
   "parts": [
