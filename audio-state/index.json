@@ -471,10 +471,15 @@
     "r": "audio/the-time-machine/004.mp3",
     "d": 873.454,
     "t": "V. In the Golden Age"
+   },
+   {
+    "r": "audio/the-time-machine/005.mp3",
+    "d": 1195.305,
+    "t": "VI. The Sunset of Mankind"
    }
   ],
-  "size_mb": 55.8,
-  "note": "About 41% of the book is recorded so far (through V. In the Golden Age). One more chapter is added every 12 hours.",
+  "size_mb": 70.3,
+  "note": "About 47% of the book is recorded so far (through VI. The Sunset of Mankind). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
