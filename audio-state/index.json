@@ -709,12 +709,17 @@
     "r": "audio/tarzan-of-the-apes/004.mp3",
     "d": 1408.137,
     "t": "V. The White Ape"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/005.mp3",
+    "d": 1222.019,
+    "t": "VI. Jungle Battles"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 91.1,
-  "note": "About 14% of the book is recorded so far (through V. The White Ape). One more chapter is added every 12 hours."
+  "size_mb": 105.9,
+  "note": "About 16% of the book is recorded so far (through VI. Jungle Battles). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
