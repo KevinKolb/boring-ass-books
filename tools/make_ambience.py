@@ -189,9 +189,70 @@ def outerspace():
         return x
     return np.stack([one(0), one(1)], axis=1)
 
+
+def fan():
+    """Box fan on low: steady airy whoosh, a soft motor hum and a faint blade flutter."""
+    t = np.arange(M) / SR
+    def snap(f): return round(f * LOOP) / LOOP
+    def one(ch):
+        air = lp(noise(color='pink'), 2200, 2) * 0.8 + bp(noise(), 300, 1200) * 0.15
+        flutter = 1 + 0.06 * np.sin(2 * np.pi * snap(14.2 + 0.1 * ch) * t)          # blade pass
+        hum = np.sin(2 * np.pi * snap(60) * t) * 0.05 + np.sin(2 * np.pi * snap(120) * t) * 0.025
+        return air * flutter * slow(20, 0.06) + hum + hp(lp(noise(color='brown'), 120), 35, 2) * 0.3
+    return np.stack([one(0), one(1)], axis=1)
+
+def creek():
+    """Small stream over stones: a bed of water noise plus lots of tiny bubbling resonances."""
+    def one():
+        bed = bp(noise(color='pink'), 250, 3500) * 0.5 * slow(4, 0.25)
+        out = bed + lp(noise(color='brown'), 250) * 0.25
+        # bubbles: short sine blips with a rising pitch, the sound of water dripping and gurgling
+        n_b = int(LOOP * 30)
+        for _ in range(n_b):
+            at = int(rng.uniform(0, LOOP + XF - 0.1) * SR)
+            dur = rng.uniform(0.012, 0.05); k = int(dur * SR)
+            f0 = rng.uniform(350, 1400); f = f0 * (1 + np.linspace(0, rng.uniform(0.3, 1.2), k))
+            env = np.exp(-np.arange(k) / (k / 4)) * (1 - np.exp(-np.arange(k) / 30))
+            if at + k < M: out[at:at + k] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env * rng.uniform(0.05, 0.25)
+        return out
+    return stereo(one)
+
+def night_train():
+    """Sleeper car at night: deep rolling rumble, gentle sway, and a soft clack-clack over each rail joint."""
+    t = np.arange(M) / SR
+    def one(ch):
+        rumble = hp(lp(noise(color='brown'), 160, 3), 35, 2) * 1.0 * (0.85 + 0.15 * np.sin(2 * np.pi * (1 / 9) * t + ch))
+        body = bp(noise(color='pink'), 120, 600) * 0.25 * slow(6, 0.3)
+        clacks = np.zeros(M)
+        period = LOOP / 95                                               # one rail joint every ~1.9 s (divides the loop)
+        for k in range(int((LOOP + XF) / period)):
+            for off in (0.0, 0.13, 1.05, 1.18):                           # two axles per joint pair
+                at = max(0, int((k * period + off + rng.uniform(-0.01, 0.01)) * SR))
+                n = int(0.09 * SR)
+                if at + n < M:
+                    env = np.exp(-np.arange(n) / (0.018 * SR))
+                    clacks[at:at + n] += env * rng.uniform(0.7, 1.0)
+        clack = bp(lfilter([1], [1, -0.97], clacks), 80, 900, 2) * 0.12
+        return rumble + body + clack
+    return np.stack([one(0), one(1)], axis=1)
+
+def cat_purr():
+    """A cat purring on the bed: a ~26 Hz buzzy rumble that swells with each slow breath."""
+    t = np.arange(M) / SR
+    def one(ch):
+        breath_p = 2.6
+        ph = (t / breath_p) % 1
+        breath = np.where(ph < 0.45, np.sin(np.pi * ph / 0.45), 0.55 * np.sin(np.pi * (ph - 0.45) / 0.55)) ** 1.5
+        pulses = (np.sin(2 * np.pi * 26 * t) > 0.6).astype(float)
+        pulses = lp(pulses, 300, 2)
+        purr = bp(noise(color='pink') * pulses, 60, 900, 2) * breath
+        return purr * 1.2 + lp(noise(color='brown'), 200) * 0.05
+    return np.stack([one(0), one(1)], axis=1)
+
 TRACKS = dict(rain_gentle=rain_gentle, rain_heavy=rain_heavy, rain_tin_roof=rain_tin_roof, thunderstorm=thunderstorm,
               ocean_waves=ocean, wind=wind, fireplace=fireplace, night_crickets=crickets,
-              brown_noise=brown_noise, deep_drone=deep_drone, outerspace=outerspace)
+              brown_noise=brown_noise, deep_drone=deep_drone, outerspace=outerspace,
+              fan=fan, creek=creek, night_train=night_train, cat_purr=cat_purr)
 
 def lufs(x):
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
