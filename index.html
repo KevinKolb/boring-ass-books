@@ -333,17 +333,27 @@ header.nav{display:none}
 .dsubwrap .dsub{margin-top:0}.dsubwrap .debook{flex:1;flex-direction:row;flex-wrap:nowrap}.dsubwrap .debook[hidden]{display:none}.dsubwrap .debook .dgo{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=ebook][aria-pressed=true]{display:none}
 .dsubwrap .dpaper{flex:0 0 auto;min-height:0;flex-direction:column;flex-wrap:nowrap;gap:8px}.dsubwrap .dpaper[hidden]{display:none}.dsubwrap .dpaper .dgo,.dsubwrap .dpaper .dsoon{flex:0 0 auto;min-width:0;min-height:44px;width:100%;padding:6px 8px;font-size:.92rem;line-height:1.25;display:flex;align-items:center;justify-content:center}.dsubwrap .dsk[data-sub=paper][aria-pressed=true]{display:none}
 #devDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);font:400 .95rem Inter,sans-serif}#devDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}#devDlg .dv-h{display:flex;justify-content:space-between;align-items:flex-start;font:600 1.15rem Fraunces,Georgia,serif;margin-bottom:10px}#devDlg .dv-x{background:none;border:0;color:#aab0c8;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}#devDlg .ph{margin:0 0 10px}.debook{margin-top:14px}
-#shareDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(440px,calc(100vw - 32px));font:400 .95rem Inter,sans-serif}
+#shareDlg{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#101726;color:#e9e4d6;padding:20px;width:min(480px,calc(100vw - 32px));font:400 .95rem Inter,sans-serif}
 #shareDlg::backdrop{background:rgba(3,6,14,.7);backdrop-filter:blur(4px)}
 #shareDlg .sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font:600 1.05rem Fraunces,Georgia,serif}
 #shareDlg .sh-x{background:none;border:0;color:#aab0c8;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
-#shareDlg .sh-p{margin:8px 0 14px;color:#aab0c8}
-#shareDlg .sh-row{display:flex;gap:8px;align-items:stretch}
-#shareDlg input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#e9e4d6;padding:0 12px;height:46px;box-sizing:border-box;font:500 .9rem Inter,sans-serif}
-#shareDlg .sh-copy{background:#e0c68a;color:#0a0f26;border:0;border-radius:10px;padding:0 18px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font:700 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
-#shareDlg .sh-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#shareDlg .sh-btns a,#shareDlg .sh-btns button{flex:1;text-align:center;text-decoration:none;color:#e9e4d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 14px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1;font:600 .9rem Inter,sans-serif;cursor:pointer}
-#shareDlg .sh-btns [hidden]{display:none}
+#shareDlg .sh-h i{font-style:italic}
+#shareDlg #shTitle{outline:none}
+#shareDlg .sh-p{margin:6px 0 16px;color:#aab0c8}
+#shareDlg .sh-body{display:flex;gap:16px;align-items:center}
+#shareDlg .sh-qr{flex:none;width:132px;text-align:center;font:500 .72rem Inter,sans-serif;color:#8d93ab}
+#shareDlg .sh-qr svg{display:block;width:132px;height:132px;border-radius:10px;background:#f4efe2;margin-bottom:6px}
+#shareDlg .sh-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+#shareDlg .sh-url{font:500 .9rem Inter,sans-serif;color:#e9e4d6;overflow-wrap:anywhere;line-height:1.35;user-select:all;-webkit-user-select:all}
+#shareDlg .sh-copy{background:#e0c68a;color:#0a0f26;border:0;border-radius:10px;padding:0 18px;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font:700 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s}
+#shareDlg .sh-copy.ok{background:#9fd3a6}
+#shareDlg .sh-btns{display:flex;flex-wrap:wrap;gap:8px}
+#shareDlg .sh-btns a,#shareDlg .sh-btns button{flex:1;text-align:center;text-decoration:none;color:#e9e4d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1;font:600 .88rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#shareDlg [hidden]{display:none!important}
+#shareDlg.phone .sh-native{background:#e0c68a;color:#0a0f26;border:0;font-weight:700}
+#shareDlg.phone .sh-copy{background:rgba(255,255,255,.07);color:#e9e4d6;border:1px solid rgba(255,255,255,.16)}
+#shareDlg.phone .sh-copy.ok{background:#9fd3a6;color:#0a0f26}
+@media (max-width:420px){#shareDlg .sh-qr{display:none}}
 .dsubkeys{margin-top:14px}.dkey.dsk{flex-direction:row;justify-content:center;gap:12px;padding:16px 8px;font-size:1.5rem;border-radius:16px;border-width:2px}.dsub{margin-top:14px}.dsub[hidden],.dorder[hidden]{display:none}.dorder{margin:-4px 0 12px}
 @media(max-width:700px){.dkey.dsk{font-size:1.25rem;padding:13px 6px}}
 .dkeys>.dreadwrap{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:0;align-items:start}.dkeys>.dreadwrap[hidden]{display:grid;visibility:hidden;pointer-events:none}.dkeys:has(.dkey[data-tab=read][aria-pressed=true]) .dkey[data-tab=listen]{display:none}.dscol{display:flex;flex-direction:column;gap:12px}.dback{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1rem Inter,sans-serif;cursor:pointer}.dback:hover{background:rgba(255,255,255,.06)}.dback:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dlx{cursor:pointer;opacity:.55}#soon{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:2147483000;background:var(--gold);color:#0a0f26;font:700 .95rem Inter,sans-serif;letter-spacing:.04em;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;max-width:90vw}#soon.on{opacity:1;transform:translate(-50%,0)}.dlx:hover{background:none}.dlx:hover .dli{filter:none}@media(max-width:700px){.dkeys>.dreadwrap{grid-template-columns:1fr}.dkeys>.dreadwrap[hidden]{display:none}}
@@ -696,7 +706,7 @@ const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11
  f30:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" font-weight="700">30</text></svg>'};
 const SPEEDS=[0.75,0.85,1,1.25,1.5,2];
 ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
-<div class="pbar"><button class="pb" id="pback" type="button" aria-label="Close player">&larr; Back</button><div class="ptt">Listening</div><span class="pgap"></span></div>
+<div class="pbar"><button class="pb" id="pback" type="button" aria-label="Close player">&larr; Back</button><div class="ptt">Listening</div><button class="pb pgap" id="pshare" type="button" aria-label="Share this book">Share</button></div>
 <div id="pbody"><div class="pwrap">
 <img class="pcov" id="pcov" alt="">
 <h2 id="ptitle"></h2><p class="pby" id="pby"></p>
@@ -826,6 +836,7 @@ function closePlayer(fromPop){
 ply.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.id==="pback")closePlayer();
+  else if(t.id==="pshare"){const b=BOOKS[P.i];if(b&&window.babShare)window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,"Read it, print it, or fall asleep to it at Boring Ass Books.",b.t)}
   else if(t.id==="pplay"){if(PA.paused){const p=PA.play();if(p&&p.catch)p.catch(()=>{})}else PA.pause()}
   else if(t.id==="pb15")pGo(Math.max(0,pCur()-15));
   else if(t.id==="pf30")pGo(Math.min(pTot()||1e9,pCur()+30));
@@ -910,7 +921,7 @@ function openBook(i,fmt,noPush){
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${yl(b.y)}</p><p class="hook">${esc(b.h)}</p><button type="button" class="bshare" aria-label="Share ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div></header>
     ${dopt}`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
-  {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,"Read it, print it, or fall asleep to it at Boring Ass Books.")}
+  {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,"Read it, print it, or fall asleep to it at Boring Ass Books.",b.t)}
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
   slpClear();slp.mins=0;
@@ -1039,28 +1050,40 @@ const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length
 (function(){
   const b=document.getElementById("shareBtn");if(!b)return;
   let U="https://boringassbooks.com/",T="Boring Ass Books",X="The Classics You Pretended to Read. Now you can fall asleep to them all over again.";const U0=U,T0=T,X0=X;
-  const dlg=document.createElement("dialog");dlg.id="shareDlg";
-  dlg.innerHTML='<div class="sh-h"><b>Share or send to a different device</b><button type="button" class="sh-x" aria-label="Close">\u00d7</button></div>'
-   +'<p class="sh-p">Send yourself the link, or pass it to a friend.</p>'
-   +'<div class="sh-row"><input id="shUrl" readonly value="'+U+'" aria-label="Link"><button type="button" class="sh-copy" id="shCopy">Copy link</button></div>'
-   +'<div class="sh-btns"><a id="shMail" href="#">Email it</a><a id="shSms" href="#">Text it</a><button type="button" id="shNative" hidden>More</button></div>';
+  /* Phones: one "Share…" button opens the phone's own share sheet (email, text, apps). Computers: QR code + email/text. */
+  const PHONE=!!navigator.share&&matchMedia("(pointer:coarse)").matches;
+  const dlg=document.createElement("dialog");dlg.id="shareDlg";if(PHONE)dlg.className="phone";
+  dlg.innerHTML='<div class="sh-h"><b id="shTitle" tabindex="-1">Share Boring Ass Books</b><button type="button" class="sh-x" aria-label="Close">×</button></div>'
+   +'<p class="sh-p" id="shSub"></p>'
+   +'<div class="sh-body"><div class="sh-qr" id="shQr"'+(PHONE?' hidden':'')+'><span id="shQrImg"></span>Point your phone’s camera here</div>'
+   +'<div class="sh-main"><div class="sh-url" id="shUrl"></div>'
+   +(PHONE?'<div class="sh-btns"><button type="button" class="sh-native" id="shNative">Share…</button><button type="button" class="sh-copy" id="shCopy">Copy link</button></div>'
+          :'<button type="button" class="sh-copy" id="shCopy">Copy link</button><div class="sh-btns"><a id="shMail" href="#">Email</a><a id="shSms" href="#">Text</a><button type="button" id="shNative" hidden>More…</button></div>')
+   +'</div></div>';
   document.body.appendChild(dlg);
-  const $=id=>dlg.querySelector("#"+id),inp=$("shUrl"),cp=$("shCopy");
-  const set=(u,t,x)=>{U=u;T=t;X=x;inp.value=u;
-    $("shMail").href="mailto:?subject="+encodeURIComponent(t)+"&body="+encodeURIComponent(x+"\n\n"+u);
-    $("shSms").href="sms:?&body="+encodeURIComponent(x+" "+u)};
-  set(U,T,X);
+  const $=id=>dlg.querySelector("#"+id),cp=$("shCopy");
+  let qrReady=null;
+  const loadQr=()=>qrReady||(qrReady=new Promise((ok,no)=>{const s=document.createElement("script");s.src="assets/qrcode.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+  const drawQr=u=>{if(PHONE)return;loadQr().then(()=>{if(U!==u)return;const q=qrcode(0,"M");q.addData(u);q.make();const n=q.getModuleCount(),m=2;let d="";
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";
+    $("shQrImg").innerHTML='<svg viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="QR code for this link"><path fill="#0a0f26" d="'+d+'"/></svg>'}).catch(()=>{$("shQr").hidden=true})};
+  const set=(u,t,x,name)=>{U=u;T=t;X=x;$("shUrl").textContent=u.replace(/^https:\/\//,"");
+    const ti=$("shTitle");ti.textContent="Share ";if(name){const i=document.createElement("i");i.textContent=name;ti.append(i)}else ti.append("Boring Ass Books");
+    $("shSub").textContent=PHONE?"Send it to a friend, or to yourself.":"Listen in bed. Send this to your phone, or pass it to a friend.";
+    if(!PHONE){$("shMail").href="mailto:?subject="+encodeURIComponent(t)+"&body="+encodeURIComponent(x+"\n\n"+u);
+      $("shSms").href="sms:?&body="+encodeURIComponent(x+" "+u)}
+    drawQr(u)};
   if(navigator.share){const n=$("shNative");n.hidden=false;n.onclick=()=>navigator.share({title:T,text:X,url:U}).catch(()=>{})}
-  const done=()=>{cp.textContent="Link copied \u2713";setTimeout(()=>{cp.textContent="Copy link"},2200)};
+  let ct=0;const done=()=>{cp.textContent="Copied!";cp.classList.add("ok");clearTimeout(ct);ct=setTimeout(()=>{cp.textContent="Copy link";cp.classList.remove("ok")},1800)};
   cp.onclick=async()=>{
     try{await navigator.clipboard.writeText(U);done();return}catch(e){}
-    inp.focus();inp.select();inp.setSelectionRange(0,999);
-    try{if(document.execCommand("copy")){done();return}}catch(e){}
-    cp.textContent="Press Ctrl+C"
+    const ta=document.createElement("textarea");ta.value=U;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0;left:0";dlg.appendChild(ta);ta.select();ta.setSelectionRange(0,999);
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();
+    if(ok)done();else{cp.textContent="Press Ctrl+C";const r=document.createRange();r.selectNodeContents($("shUrl"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}
   };
   dlg.querySelector(".sh-x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-  window.babShare=(u,t,x)=>{set(u||U0,t||T0,x||X0);dlg.showModal();cp.textContent="Copy link";inp.select()};
+  window.babShare=(u,t,x,name)=>{set(u||U0,t||T0,x||X0,name);dlg.showModal();cp.textContent="Copy link";cp.classList.remove("ok");$("shTitle").focus()};
   b.addEventListener("click",()=>window.babShare());
 })();
 </script>
