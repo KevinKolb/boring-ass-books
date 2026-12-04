@@ -1357,12 +1357,17 @@
     "r": "audio/the-count-of-monte-cristo/004.mp3",
     "d": 3000.158,
     "t": "Chapter 5. The Marriage Feast"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/005.mp3",
+    "d": 2310.114,
+    "t": "Chapter 6. The Deputy Procureur du Roi"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 110.2,
-  "note": "About 4% of the book is recorded so far (through Chapter 5. The Marriage Feast). One more chapter is added every 12 hours."
+  "size_mb": 138.0,
+  "note": "About 4% of the book is recorded so far (through Chapter 6. The Deputy Procureur du Roi). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
