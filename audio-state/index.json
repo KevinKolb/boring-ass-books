@@ -1519,12 +1519,17 @@
     "r": "audio/around-the-world-in-80-days/029.mp3",
     "d": 1150.137,
     "t": "Chapter XXX"
+   },
+   {
+    "r": "audio/around-the-world-in-80-days/030.mp3",
+    "d": 1008.094,
+    "t": "Chapter XXXI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 358.6,
-  "note": "About 81% of the book is recorded so far (through Chapter XXX). One more chapter is added every 12 hours."
+  "size_mb": 370.9,
+  "note": "About 84% of the book is recorded so far (through Chapter XXXI). One more chapter is added every 12 hours."
  },
  "the-count-of-monte-cristo": {
   "parts": [
