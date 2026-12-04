@@ -547,12 +547,17 @@
     "r": "audio/the-adventures-of-tom-sawyer/002.mp3",
     "d": 1001.289,
     "t": "CHAPTER II"
+   },
+   {
+    "r": "audio/the-adventures-of-tom-sawyer/003.mp3",
+    "d": 1148.297,
+    "t": "CHAPTER III"
    }
   ],
   "sample": true,
   "sd": 102,
-  "size_mb": 28.8,
-  "note": "About 9% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
+  "size_mb": 42.7,
+  "note": "About 10% of the book is recorded so far (through CHAPTER III). One more chapter is added every 12 hours."
  },
  "adventures-of-huckleberry-finn": {
   "parts": [
