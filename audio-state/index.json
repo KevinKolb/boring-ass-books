@@ -1441,12 +1441,17 @@
     "r": "audio/les-mis-rables/001.mp3",
     "d": 594.851,
     "t": "HAUTEVILLE HOUSE, 1862, FANTINE, BOOK FIRST--A JUST MAN, CHAPTER I--M. MYRIEL"
+   },
+   {
+    "r": "audio/les-mis-rables/002.mp3",
+    "d": 922.023,
+    "t": "CHAPTER II--M. MYRIEL BECOMES M. WELCOME"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 8.2,
-  "note": "About 1% of the book is recorded so far (through HAUTEVILLE HOUSE, 1862, FANTINE, BOOK FIRST--A JUST MAN, CHAPTER I--M. MYRIEL). One more chapter is added every 12 hours."
+  "size_mb": 19.4,
+  "note": "About 1% of the book is recorded so far (through CHAPTER II--M. MYRIEL BECOMES M. WELCOME). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
