@@ -1161,12 +1161,17 @@
     "r": "audio/struwwelpeter/002.mp3",
     "d": 203.614,
     "t": "The Dreadful Story of Harriet and the Matches"
+   },
+   {
+    "r": "audio/struwwelpeter/003.mp3",
+    "d": 184.387,
+    "t": "The Story of the Inky Boys"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 4.5,
-  "note": "About 29% of the book is recorded so far (through The Dreadful Story of Harriet and the Matches). One more chapter is added every 12 hours."
+  "size_mb": 6.8,
+  "note": "About 40% of the book is recorded so far (through The Story of the Inky Boys). One more chapter is added every 12 hours."
  },
  "the-war-of-the-worlds": {
   "parts": [
