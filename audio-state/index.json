@@ -1552,12 +1552,17 @@
     "r": "audio/second-variety-and-other-stories/002.mp3",
     "d": 1813.523,
     "t": "Second Variety (continued)"
+   },
+   {
+    "r": "audio/second-variety-and-other-stories/003.mp3",
+    "d": 2823.353,
+    "t": "The Hanging Stranger"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 102.6,
-  "note": "About 19% of the book is recorded so far (through Second Variety (continued)). One more chapter is added every 12 hours."
+  "size_mb": 136.6,
+  "note": "About 24% of the book is recorded so far (through The Hanging Stranger). One more chapter is added every 12 hours."
  },
  "war-and-peace": {
   "parts": [
