@@ -134,10 +134,15 @@
     "r": "audio/moby-dick/004.mp3",
     "d": 2976.777,
     "t": "CHAPTER 3. The Spouter-Inn"
+   },
+   {
+    "r": "audio/moby-dick/005.mp3",
+    "d": 850.169,
+    "t": "CHAPTER 4. The Counterpane"
    }
   ],
-  "size_mb": 84.3,
-  "note": "About 7% of the book is recorded so far (through CHAPTER 3. The Spouter-Inn). One more chapter is added every 12 hours.",
+  "size_mb": 94.7,
+  "note": "About 8% of the book is recorded so far (through CHAPTER 4. The Counterpane). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
