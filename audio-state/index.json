@@ -1234,12 +1234,17 @@
     "r": "audio/flatland/011.mp3",
     "d": 971.235,
     "t": "SECTION 12 Of the Doctrine of our Priests"
+   },
+   {
+    "r": "audio/flatland/012.mp3",
+    "d": 12.185,
+    "t": "PART II, OTHER WORLDS"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 107.3,
-  "note": "About 38% of the book is recorded so far (through SECTION 12 Of the Doctrine of our Priests). One more chapter is added every 12 hours."
+  "size_mb": 107.5,
+  "note": "About 39% of the book is recorded so far (through PART II, OTHER WORLDS). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
