@@ -309,10 +309,15 @@
     "r": "audio/the-secret-garden/001.mp3",
     "d": 1292.003,
     "t": "II. MISTRESS MARY QUITE CONTRARY"
+   },
+   {
+    "r": "audio/the-secret-garden/002.mp3",
+    "d": 731.326,
+    "t": "III. ACROSS THE MOOR"
    }
   ],
-  "size_mb": 27.1,
-  "note": "About 4% of the book is recorded so far (through II. MISTRESS MARY QUITE CONTRARY). One more chapter is added every 12 hours.",
+  "size_mb": 36.1,
+  "note": "About 6% of the book is recorded so far (through III. ACROSS THE MOOR). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
