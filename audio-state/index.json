@@ -515,10 +515,15 @@
     "r": "audio/a-christmas-carol/003.mp3",
     "d": 51.897,
     "t": "STAVE II: THE FIRST OF THE THREE SPIRITS (continued)"
+   },
+   {
+    "r": "audio/a-christmas-carol/004.mp3",
+    "d": 3147.421,
+    "t": "STAVE III: THE SECOND OF THE THREE SPIRITS"
    }
   ],
-  "size_mb": 79.2,
-  "note": "About 46% of the book is recorded so far (through STAVE II: THE FIRST OF THE THREE SPIRITS (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 117.1,
+  "note": "About 61% of the book is recorded so far (through STAVE III: THE SECOND OF THE THREE SPIRITS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
