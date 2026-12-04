@@ -40,6 +40,10 @@ NAME = os.environ.get('BAB_NAME') or socket.gethostname()
 CLAIM_HOURS = float(os.environ.get('BAB_CLAIM_HOURS', '12'))
 RAW = os.environ.get('BAB_RAW', A.RAW)
 WORK = os.path.abspath(os.environ.get('BAB_WORK') or os.path.join(HERE, '..', '..'))
+# Programs setup.bat downloads itself when winget is missing: ffmpeg in <farm>\bin, Git in the user's Programs folder.
+for _d in (os.path.join(WORK, 'bin'), os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Git', 'cmd')):
+    if os.path.isdir(_d) and _d not in os.environ.get('PATH', ''):
+        os.environ['PATH'] = _d + os.pathsep + os.environ.get('PATH', '')
 os.environ.setdefault('BAB_WORK_ROOT', WORK)
 REPO = os.path.join(WORK, 'repo')
 SCRATCH = os.path.join(WORK, 'audiobooks')
@@ -262,6 +266,9 @@ def update_launchers():
 
 def check():
     refresh()
+    import shutil
+    if not shutil.which('ffmpeg'):
+        log('FAILED: ffmpeg is missing. Run setup.bat again.'); return 1
     ok = claim('_test')
     release('_test')
     if not ok:
