@@ -135,6 +135,9 @@ set /p UPKEY=Upload secret:
 echo Keeping this computer awake while plugged in...
 powercfg /change standby-timeout-ac 0
 powercfg /change hibernate-timeout-ac 0
+rem Closing the lid while plugged in does nothing (instead of sleeping).
+powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+powercfg /setactive SCHEME_CURRENT
 
 echo.
 echo Testing the connection to GitHub. A sign-in window may open: sign in with the GitHub account that owns Boring Ass Books.

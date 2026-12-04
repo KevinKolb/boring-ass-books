@@ -49,6 +49,7 @@ os.environ.setdefault('BAB_WORK_ROOT', WORK)
 REPO = os.path.join(WORK, 'repo')
 SCRATCH = os.path.join(WORK, 'audiobooks')
 WORKERS = int(os.environ.get('BAB_WORKERS') or max(1, min(8, (os.cpu_count() or 2) - 1)))
+BOOK_DONE = 3                                            # --book: the book is finished (book.bat moves on)
 RESTART_CODE = 42                                        # run.bat starts the script again on this code (self-update)
 G = ['git', '-C', REPO, '-c', 'core.autocrlf=false', '-c', 'core.longpaths=true',
      '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
@@ -408,7 +409,7 @@ def pinned(slug, once=False):
                 if self_changed(start_hash):
                     log('farm script updated, restarting'); sys.exit(RESTART_CODE)
                 if ix and index().get(slug, {}).get('note', '').startswith('Complete'):
-                    log(f'{title} is complete.'); return
+                    log(f'{title} is complete.'); return 'complete'
                 if not held:
                     live = claims().get(slug)
                     if live and live[1] < CLAIM_HOURS:
@@ -423,7 +424,7 @@ def pinned(slug, once=False):
                     log(f'{title} is now marked as occupied for the other farms')
                 res = record(slug, title)
                 if res == 'done':
-                    log(f'{title} is complete.'); return
+                    log(f'{title} is complete.'); return 'complete'
                 fails = 0 if res else fails + 1
                 if held and not refresh_claim(slug):
                     log('lost the claim; re-checking'); held = False
@@ -461,7 +462,9 @@ def main():
         i = args.index('--book')
         if i + 1 >= len(args): sys.exit('Usage: farm.py --book <book-name>')
         name = ' '.join(a for a in args[i + 1:] if not a.startswith('--'))
-        return pinned(name.strip().strip('"').lower(), once)
+        if pinned(name.strip().strip('"').lower(), once) == 'complete':
+            sys.exit(BOOK_DONE)                           # book.bat then picks the next book by itself
+        return
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
