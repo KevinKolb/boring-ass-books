@@ -97,10 +97,15 @@
     "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/001.mp3",
     "d": 1497.741,
     "t": "SEARCH FOR MR. HYDE"
+   },
+   {
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/002.mp3",
+    "d": 391.411,
+    "t": "DR. JEKYLL WAS QUITE AT EASE"
    }
   ],
-  "size_mb": 32.1,
-  "note": "About 23% of the book is recorded so far (through SEARCH FOR MR. HYDE). One more chapter is added every 12 hours.",
+  "size_mb": 36.9,
+  "note": "About 28% of the book is recorded so far (through DR. JEKYLL WAS QUITE AT EASE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
