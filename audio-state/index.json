@@ -1217,12 +1217,17 @@
     "r": "audio/the-count-of-monte-cristo/003.mp3",
     "d": 1181.07,
     "t": "Chapter 4. Conspiracy"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/004.mp3",
+    "d": 3000.158,
+    "t": "Chapter 5. The Marriage Feast"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 74.1,
-  "note": "About 3% of the book is recorded so far (through Chapter 4. Conspiracy). One more chapter is added every 12 hours."
+  "size_mb": 110.2,
+  "note": "About 4% of the book is recorded so far (through Chapter 5. The Marriage Feast). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
