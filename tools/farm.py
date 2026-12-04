@@ -17,6 +17,7 @@ never both get the same book. A claim older than CLAIM_HOURS is treated as aband
                              (the other farms see it as occupied and leave it alone; Ctrl+C releases it)
   python farm.py --book 12     the same, by its number in the --list menu
   python farm.py --list        numbered list of every book (book.bat shows it)
+  python farm.py --choose F    the list, then wait 15 s for a number (else the unfinished book nearest done); writes it to F
   python farm.py --check     test that this machine can claim and publish (triggers the GitHub sign-in)
   python farm.py --status    show what every book has and who is working on what
   python farm.py --watch     the same, refreshing every 30 seconds
@@ -250,6 +251,80 @@ def book_menu():
     print(flush=True)
 
 
+def pct_done(e):
+    """Percent recorded, read from the book's progress note (0 when it has no number yet)."""
+    if e.get('note', '').startswith('Complete'):
+        return 100
+    m = re.search(r'About (\d+)%', e.get('note', ''))
+    return int(m.group(1)) if m else 0
+
+
+def auto_choice():
+    """The book an idle book.bat takes: the unfinished book nearest to complete that no other farm is
+    recording (ties go to the book listed first). None when there is nothing to take."""
+    ix, live, key = index(), claims(), A.upload_key()
+    best = None
+    for order, (slug, title) in enumerate(books()):
+        e = ix.get(slug, {})
+        parts = e.get('parts', [])
+        if e.get('note', '').startswith('Complete'):
+            continue
+        if slug in live and live[slug][1] < CLAIM_HOURS:
+            continue
+        if key and any('r' not in x for x in parts):
+            continue
+        if not key and any('r' in x for x in parts):
+            continue
+        rank = (-pct_done(e), order)
+        if best is None or rank < best[0]:
+            best = (rank, slug, title)
+    return best and (best[1], best[2])
+
+
+def timed_input(prompt, seconds):
+    """input() that gives up after `seconds` if nothing has been typed (returns '')."""
+    print(prompt, end='', flush=True)
+    end = time.time() + seconds
+    if os.name == 'nt':
+        import msvcrt
+        typed = ''
+        while True:
+            if msvcrt.kbhit():
+                c = msvcrt.getwche()
+                if c in '\r\n':
+                    print(); return typed.strip()
+                if c == '\b':
+                    typed = typed[:-1]; print(' \b', end='', flush=True)
+                else:
+                    typed += c
+                end = float('inf')                    # someone is typing: no time limit any more
+            elif time.time() > end:
+                print(); return ''
+            else:
+                time.sleep(0.05)
+    import select
+    r, _, _ = select.select([sys.stdin], [], [], seconds)
+    return sys.stdin.readline().strip() if r else (print() or '')
+
+
+def choose(out_file, seconds=15):
+    """book.bat's picker: numbered list, then wait `seconds` for a number; nothing typed means the
+    farm takes the unfinished book nearest to complete and records it to the end. Writes the choice to out_file."""
+    book_menu()
+    auto = auto_choice()
+    if auto:
+        print(f'If nothing is typed in {seconds} seconds, this computer records "{auto[1]}" to the end.')
+    ans = timed_input('Type the number of the book this computer should work on, then press Enter: ', seconds)
+    if not ans:
+        auto = auto_choice()                          # fresh look, in case another farm just took it
+        if not auto:
+            print('Every book is finished or being recorded. Close this window.'); return 1
+        print(f'Nothing typed: recording "{auto[1]}".')
+        ans = auto[0]
+    open(out_file, 'w', encoding='utf-8').write(ans)
+    return 0
+
+
 def update_launchers():
     """Copy newer .bat files from the repo into the farm folder (the farm folder's own copies came from the setup zip).
     Never touches run.bat, which is running while this happens."""
@@ -377,6 +452,9 @@ def main():
     if '--watch' in args: return status(watch=True)
     if '--release-all' in args: return release_all()
     if '--list' in args: return book_menu()
+    if '--choose' in args:
+        i = args.index('--choose')
+        sys.exit(choose(args[i + 1] if i + 1 < len(args) else os.path.join(WORK, 'book.choice')))
     once = '--once' in args
     os.environ['BAB_WORK_ROOT'] = WORK
     if '--book' in args:
