@@ -24,7 +24,11 @@ if exist "%ProgramFiles%\Git\cmd\git.exe" set "PATH=%ProgramFiles%\Git\cmd;%PATH
 where git >nul 2>nul
 if not errorlevel 1 goto git_ok
 echo Downloading Git for Windows...
-%PS% $u=((Invoke-RestMethod https://api.github.com/repos/git-for-windows/git/releases/latest).assets | Where-Object name -match '^Git-[0-9.]+-64-bit\.exe$' | Select-Object -First 1).browser_download_url; Invoke-WebRequest -UseBasicParsing $u -OutFile dl\git-setup.exe"
+%PS% ((Invoke-RestMethod https://api.github.com/repos/git-for-windows/git/releases/latest).assets | Where-Object name -match '^Git-[0-9.]+-64-bit\.exe$' | Select-Object -First 1).browser_download_url | Set-Content -Encoding ascii dl\git-url.txt"
+set GITURL=
+if exist dl\git-url.txt set /p GITURL=<dl\git-url.txt
+if "%GITURL%"=="" goto fail_git
+call :download %GITURL% dl\git-setup.exe
 if not exist dl\git-setup.exe goto fail_git
 dl\git-setup.exe /VERYSILENT /NORESTART /CURRENTUSER /SUPPRESSMSGBOXES
 if exist "%GITDIR%\git.exe" set "PATH=%GITDIR%;%PATH%"
@@ -38,8 +42,19 @@ where ffmpeg >nul 2>nul
 if not errorlevel 1 goto ffmpeg_ok
 echo Installing ffmpeg...
 if not exist bin mkdir bin
-echo Downloading ffmpeg (about 100 MB)...
-%PS% Invoke-WebRequest -UseBasicParsing https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile dl\ffmpeg.zip; Expand-Archive -Force dl\ffmpeg.zip dl\ffmpeg; Copy-Item -Path (Get-ChildItem -Recurse dl\ffmpeg -Filter ff*.exe).FullName -Destination bin"
+echo Downloading ffmpeg (about 100 MB; the bar below shows progress)...
+call :download https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip dl\ffmpeg.zip
+if exist dl\ffmpeg.zip goto ffmpeg_unzip
+echo That server did not answer; trying a second source...
+call :download https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip dl\ffmpeg.zip
+if not exist dl\ffmpeg.zip goto fail_ffmpeg
+:ffmpeg_unzip
+echo Unpacking ffmpeg...
+if exist dl\ffmpeg rmdir /s /q dl\ffmpeg
+mkdir dl\ffmpeg
+tar -xf dl\ffmpeg.zip -C dl\ffmpeg 2>nul
+if errorlevel 1 %PS% Expand-Archive -Force dl\ffmpeg.zip dl\ffmpeg"
+for /r dl\ffmpeg %%f in (ff*.exe) do copy /y "%%f" bin >nul
 if not exist bin\ffmpeg.exe goto fail_ffmpeg
 set "PATH=%~dp0bin;%PATH%"
 :ffmpeg_ok
@@ -55,7 +70,7 @@ echo Installing Python 3.12...
 if "%HASWINGET%"=="1" winget install -e --id Python.Python.3.12 --scope user --accept-source-agreements --accept-package-agreements
 if exist "%PYEXE%" goto py_ok
 echo Downloading Python 3.12...
-%PS% Invoke-WebRequest -UseBasicParsing https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe -OutFile dl\python-setup.exe"
+call :download https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe dl\python-setup.exe
 if not exist dl\python-setup.exe goto fail_py
 dl\python-setup.exe /quiet InstallAllUsers=0 PrependPath=1 Include_launcher=0 Include_test=0
 if not exist "%PYEXE%" goto fail_py
@@ -67,7 +82,7 @@ echo Installing the Microsoft C++ runtime the voice software needs (Windows may 
 if "%HASWINGET%"=="1" (
   winget install -e --id Microsoft.VCRedist.2015+.x64 --accept-source-agreements --accept-package-agreements
 ) else (
-  %PS% Invoke-WebRequest -UseBasicParsing https://aka.ms/vs/17/release/vc_redist.x64.exe -OutFile dl\vc_redist.x64.exe"
+  call :download https://aka.ms/vs/17/release/vc_redist.x64.exe dl\vc_redist.x64.exe
   if exist dl\vc_redist.x64.exe dl\vc_redist.x64.exe /install /quiet /norestart
 )
 
@@ -134,3 +149,15 @@ echo.
 echo FAILED: Python 3.12 could not be installed. Install it by hand from https://www.python.org/downloads/release/python-31210/ then run setup.bat again.
 pause
 exit /b 1
+
+:download
+rem Download %1 to %2 with a progress bar (curl.exe is built into Windows 10 and 11).
+if exist "%~2" del /q "%~2"
+where curl.exe >nul 2>nul
+if errorlevel 1 goto download_ps
+curl.exe -L --fail --retry 3 --connect-timeout 30 -# -o "%~2" "%~1"
+if not errorlevel 1 exit /b 0
+if exist "%~2" del /q "%~2"
+:download_ps
+%PS% Invoke-WebRequest -UseBasicParsing '%~1' -OutFile '%~2'"
+exit /b 0
