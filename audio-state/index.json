@@ -1169,12 +1169,17 @@
     "r": "audio/flatland/005.mp3",
     "d": 967.777,
     "t": "SECTION 6 Of Recognition by Sight"
+   },
+   {
+    "r": "audio/flatland/006.mp3",
+    "d": 680.318,
+    "t": "SECTION 7 Concerning Irregular Figures"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 54.7,
-  "note": "About 21% of the book is recorded so far (through SECTION 6 Of Recognition by Sight). One more chapter is added every 12 hours."
+  "size_mb": 62.9,
+  "note": "About 23% of the book is recorded so far (through SECTION 7 Concerning Irregular Figures). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
