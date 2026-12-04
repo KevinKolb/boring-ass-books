@@ -1535,12 +1535,17 @@
     "r": "audio/the-island-of-doctor-moreau/003.mp3",
     "d": 574.899,
     "t": "IV. AT THE SCHOONER'S RAIL"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/004.mp3",
+    "d": 661.945,
+    "t": "V. THE MAN WHO HAD NOWHERE TO GO"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 30.3,
-  "note": "About 12% of the book is recorded so far (through IV. AT THE SCHOONER'S RAIL). One more chapter is added every 12 hours."
+  "size_mb": 38.4,
+  "note": "About 16% of the book is recorded so far (through V. THE MAN WHO HAD NOWHERE TO GO). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
