@@ -410,7 +410,7 @@ window.__he=H[N];window.__hn=N;window.__HS={"frank": "frankenstein/Frankenstein-
   </label>
   <div class="filters" role="group" aria-label="Filter">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" data-f="mp3" aria-pressed="false">Has audio</button>
+    <button class="chip" data-f="full" aria-pressed="false">Full audio</button>
     <button class="chip" data-f="tag:Adventure" aria-pressed="false">Adventure</button>
     <button class="chip" data-f="tag:Children" aria-pressed="false">Children</button>
     <button class="chip" data-f="tag:Science fiction" aria-pressed="false">Science fiction</button>
@@ -579,7 +579,7 @@ function printNow(u){
     f.src=u;document.body.appendChild(f);
   }catch(e){tab()}
 }
-function AUD(r){return /Listen Now|Sample/.test(r.textContent+(r.getAttribute("aria-label")||""))?"AUDIO COMING SOON. FILTER BOOKS BY \u201cHAS AUDIO\u201d":""}
+function AUD(r){return /Listen Now|Sample/.test(r.textContent+(r.getAttribute("aria-label")||""))?"AUDIO COMING SOON. FILTER BOOKS BY \u201cFULL AUDIO\u201d":""}
 function soonToast(m){let t=document.getElementById("soon");if(!t){t=document.createElement("div");t.id="soon";t.setAttribute("role","status");t.innerHTML='<button type="button" class="sx" aria-label="Close">\u00d7</button><span></span>';t.querySelector(".sx").addEventListener("click",e=>{e.stopPropagation();t.classList.remove("on");clearTimeout(soonToast.h)})}t.querySelector("span").textContent=m||"COMING SOON. SEE FRANKENSTEIN.";const host=document.querySelector("dialog[open]")||document.body;if(t.parentNode!==host)host.appendChild(t);t.classList.add("on");clearTimeout(soonToast.h);if(!matchMedia("(max-width:700px)").matches)soonToast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 document.addEventListener("click",e=>{{const r=e.target.closest("[data-soon]");if(r)soonToast(AUD(r))}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-soon]")){e.preventDefault();soonToast(AUD(e.target.closest("[data-soon]")))}});
@@ -965,6 +965,7 @@ function render(){
   const q=norm($("#q").value.trim()), words=q.split(/\s+/).filter(Boolean);
   const hits=BOOKS.filter(b=>{
     if(fmt.startsWith("tag:")){if(!b.tags.includes(fmt.slice(4)))return false}
+    else if(fmt==="full"){if(!b.audioComplete)return false}
     else if(fmt!=="all"&&!b.files[fmt])return false;
     const hay=norm([b.t,b.a,b.h,b.y,b.tags.join(" ")].join(" "));
     return words.every(w=>hay.includes(w));
@@ -1027,7 +1028,7 @@ const first=FREE_LISTEN&&Object.values(m).find(a=>a&&a.parts&&a.parts.length&&a.
 return (first?fetch(MEDIA+"/"+first.parts[0].r,{method:"HEAD"}).then(r=>r.ok,()=>false):Promise.resolve(false)).then(open=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
 if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!full;b.hasFull=full;b.parts=full?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+(tok?"?t="+encodeURIComponent(tok):"")})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
 else b.parts=a.parts;
-b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;ch=true}});if(ch){render();
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});if(ch){render();
 /* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
 if(!ply.hidden&&PA.paused)P.slug="";/* player opened before the list arrived: reload it with the right audio */
 if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
