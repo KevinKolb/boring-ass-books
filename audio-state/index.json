@@ -1471,12 +1471,17 @@
     "r": "audio/struwwelpeter/004.mp3",
     "d": 158.75,
     "t": "The Story of the Man that went out Shooting"
+   },
+   {
+    "r": "audio/struwwelpeter/005.mp3",
+    "d": 214.105,
+    "t": "The Story of Little Suck-a-Thumb"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 8.8,
-  "note": "About 53% of the book is recorded so far (through The Story of the Man that went out Shooting). One more chapter is added every 12 hours."
+  "size_mb": 11.5,
+  "note": "About 71% of the book is recorded so far (through The Story of Little Suck-a-Thumb). One more chapter is added every 12 hours."
  },
  "the-war-of-the-worlds": {
   "parts": [
