@@ -373,10 +373,15 @@
     "r": "audio/carmilla/003.mp3",
     "d": 1279.854,
     "t": "III. We Compare Notes"
+   },
+   {
+    "r": "audio/carmilla/004.mp3",
+    "d": 1853.273,
+    "t": "IV. Her Habits--A Saunter"
    }
   ],
-  "size_mb": 44.2,
-  "note": "About 22% of the book is recorded so far (through III. We Compare Notes). One more chapter is added every 12 hours.",
+  "size_mb": 66.6,
+  "note": "About 36% of the book is recorded so far (through IV. Her Habits--A Saunter). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
