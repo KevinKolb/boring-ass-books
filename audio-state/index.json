@@ -424,12 +424,17 @@
     "r": "audio/tarzan-of-the-apes/001.mp3",
     "d": 1702.313,
     "t": "II. The Savage Home"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/002.mp3",
+    "d": 1217.202,
+    "t": "III. Life and Death"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 43.3,
-  "note": "About 7% of the book is recorded so far (through II. The Savage Home). One more chapter is added every 12 hours."
+  "size_mb": 58.0,
+  "note": "About 9% of the book is recorded so far (through III. Life and Death). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
