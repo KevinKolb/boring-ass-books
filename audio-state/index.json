@@ -114,10 +114,15 @@
     "r": "audio/moby-dick/003.mp3",
     "d": 731.289,
     "t": "CHAPTER 2. The Carpet-Bag"
+   },
+   {
+    "r": "audio/moby-dick/004.mp3",
+    "d": 2976.777,
+    "t": "CHAPTER 3. The Spouter-Inn"
    }
   ],
-  "size_mb": 48.4,
-  "note": "About 5% of the book is recorded so far (through CHAPTER 2. The Carpet-Bag). One more chapter is added every 12 hours.",
+  "size_mb": 84.3,
+  "note": "About 7% of the book is recorded so far (through CHAPTER 3. The Spouter-Inn). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
