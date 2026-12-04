@@ -2117,12 +2117,17 @@
     "r": "audio/heidi/017.mp3",
     "d": 1897.395,
     "t": "Chapter XVIII"
+   },
+   {
+    "r": "audio/heidi/018.mp3",
+    "d": 1229.001,
+    "t": "Chapter XIX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 392.4,
-  "note": "About 71% of the book is recorded so far (through Chapter XVIII). One more chapter is added every 12 hours."
+  "size_mb": 407.3,
+  "note": "About 76% of the book is recorded so far (through Chapter XIX). One more chapter is added every 12 hours."
  },
  "anne-of-green-gables": {
   "parts": [
