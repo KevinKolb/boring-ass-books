@@ -1803,12 +1803,17 @@
     "r": "audio/pride-and-prejudice/027.mp3",
     "d": 750.361,
     "t": "Chapter 28"
+   },
+   {
+    "r": "audio/pride-and-prejudice/028.mp3",
+    "d": 1252.398,
+    "t": "Chapter 29"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 309.4,
-  "note": "About 43% of the book is recorded so far (through Chapter 28). One more chapter is added every 12 hours."
+  "size_mb": 324.6,
+  "note": "About 45% of the book is recorded so far (through Chapter 29). One more chapter is added every 12 hours."
  },
  "twenty-thousand-leagues-under-the-sea": {
   "parts": [
