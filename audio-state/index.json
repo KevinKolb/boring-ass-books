@@ -481,10 +481,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/002.mp3",
     "d": 1942.147,
     "t": "ADVENTURE II. THE RED-HEADED LEAGUE"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/003.mp3",
+    "d": 6.313,
+    "t": "THE RED-HEADED LEAGUE"
    }
   ],
-  "size_mb": 76.2,
-  "note": "About 14% of the book is recorded so far (through ADVENTURE II. THE RED-HEADED LEAGUE). One more chapter is added every 12 hours.",
+  "size_mb": 76.4,
+  "note": "About 14% of the book is recorded so far (through THE RED-HEADED LEAGUE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
