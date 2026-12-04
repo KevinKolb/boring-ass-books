@@ -94,10 +94,15 @@
     "r": "audio/moby-dick/002.mp3",
     "d": 1142.969,
     "t": "CHAPTER 1. Loomings"
+   },
+   {
+    "r": "audio/moby-dick/003.mp3",
+    "d": 731.289,
+    "t": "CHAPTER 2. The Carpet-Bag"
    }
   ],
-  "size_mb": 39.5,
-  "note": "About 4% of the book is recorded so far (through CHAPTER 1. Loomings). One more chapter is added every 12 hours.",
+  "size_mb": 48.4,
+  "note": "About 5% of the book is recorded so far (through CHAPTER 2. The Carpet-Bag). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
