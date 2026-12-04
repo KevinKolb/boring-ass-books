@@ -39,7 +39,7 @@ if not errorlevel 1 goto ffmpeg_ok
 echo Installing ffmpeg...
 if not exist bin mkdir bin
 echo Downloading ffmpeg (about 100 MB)...
-%PS% Invoke-WebRequest -UseBasicParsing https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile dl\ffmpeg.zip; Expand-Archive -Force dl\ffmpeg.zip dl\ffmpeg; Copy-Item (Get-ChildItem -Recurse dl\ffmpeg -Filter ff*.exe).FullName bin\"
+%PS% Invoke-WebRequest -UseBasicParsing https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile dl\ffmpeg.zip; Expand-Archive -Force dl\ffmpeg.zip dl\ffmpeg; Copy-Item -Path (Get-ChildItem -Recurse dl\ffmpeg -Filter ff*.exe).FullName -Destination bin"
 if not exist bin\ffmpeg.exe goto fail_ffmpeg
 set "PATH=%~dp0bin;%PATH%"
 :ffmpeg_ok
