@@ -407,10 +407,15 @@
     "r": "audio/grimms-fairy-tales/002.mp3",
     "d": 536.553,
     "t": "JORINDA AND JORINDEL"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/003.mp3",
+    "d": 620.359,
+    "t": "THE TRAVELLING MUSICIANS"
    }
   ],
-  "size_mb": 33.0,
-  "note": "About 6% of the book is recorded so far (through JORINDA AND JORINDEL). One more chapter is added every 12 hours.",
+  "size_mb": 40.6,
+  "note": "About 7% of the book is recorded so far (through THE TRAVELLING MUSICIANS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
