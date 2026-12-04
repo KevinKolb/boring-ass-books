@@ -1244,12 +1244,17 @@
     "r": "audio/flatland/012.mp3",
     "d": 12.185,
     "t": "PART II, OTHER WORLDS"
+   },
+   {
+    "r": "audio/flatland/013.mp3",
+    "d": 858.115,
+    "t": "SECTION 13 How I had a Vision of Lineland"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 107.5,
-  "note": "About 39% of the book is recorded so far (through PART II, OTHER WORLDS). One more chapter is added every 12 hours."
+  "size_mb": 117.9,
+  "note": "About 43% of the book is recorded so far (through SECTION 13 How I had a Vision of Lineland). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
