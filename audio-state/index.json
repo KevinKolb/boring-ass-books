@@ -463,10 +463,15 @@
     "r": "audio/treasure-island/002.mp3",
     "d": 1024.142,
     "t": "3. The Black Spot"
+   },
+   {
+    "r": "audio/treasure-island/003.mp3",
+    "d": 1034.483,
+    "t": "4. The Sea-chest"
    }
   ],
-  "size_mb": 38.5,
-  "note": "About 8% of the book is recorded so far (through 3. The Black Spot). One more chapter is added every 12 hours.",
+  "size_mb": 51.1,
+  "note": "About 10% of the book is recorded so far (through 4. The Sea-chest). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
