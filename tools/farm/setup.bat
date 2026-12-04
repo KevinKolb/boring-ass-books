@@ -97,6 +97,16 @@ if errorlevel 1 (
 )
 :repo_ok
 git -C repo sparse-checkout set --no-cone /audio-state/ /tools/ /index.html /books/*/audio/progress.json
+git -C repo fetch -q --depth 1 --no-tags origin main
+git -C repo reset -q --hard origin/main
+
+rem ---------- latest farm .bat files ----------
+rem Every farm gets the newest run/book/status/watch/migrate.bat from the repo. setup.bat itself is
+rem replaced at the very end, because Windows reads a running .bat file line by line.
+echo Updating the farm's .bat files to the latest versions...
+for %%f in (run.bat book.bat status.bat watch.bat migrate.bat README.txt) do (
+  if exist "repo\tools\farm\%%f" copy /y "repo\tools\farm\%%f" "%%f" >nul
+)
 
 rem ---------- voice software ----------
 echo Installing the voice software (a few minutes)...
@@ -132,6 +142,7 @@ venv\Scripts\python.exe repo\tools\farm.py --check
 echo.
 echo If the last line above says OK, setup is done. Double-click run.bat to start recording.
 pause
+if exist repo\tools\farm\setup.bat (copy /y repo\tools\farm\setup.bat "%~f0" >nul & exit /b 0)
 exit /b 0
 
 :fail_git

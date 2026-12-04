@@ -15,6 +15,7 @@ See what every book has and who is working on what: double-click status.bat.
 If a computer died mid-chapter, its book frees up by itself after 12 hours. To free it now: venv\Scripts\python.exe repo\tools\farm.py --release-all
 
 Updates: the farm updates its own scripts from the repo; nothing to reinstall.
+To bring every .bat file on a computer up to date (run.bat too), close run.bat and double-click setup.bat; it pulls the latest versions.
 
 Live view of all computers (refreshes every 30 seconds): double-click watch.bat.
 
