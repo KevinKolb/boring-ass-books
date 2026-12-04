@@ -33,10 +33,15 @@
     "r": "audio/dracula/001.mp3",
     "d": 2487.027,
     "t": "JONATHAN HARKER'S JOURNAL (continued)"
+   },
+   {
+    "r": "audio/dracula/002.mp3",
+    "d": 2666.361,
+    "t": "CHAPTER II"
    }
   ],
-  "size_mb": 34.3,
-  "note": "About 2% of the book is recorded so far (through JONATHAN HARKER'S JOURNAL (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 66.4,
+  "note": "About 5% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
