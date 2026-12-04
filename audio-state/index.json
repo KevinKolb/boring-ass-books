@@ -2217,12 +2217,17 @@
     "r": "audio/heidi/020.mp3",
     "d": 1465.811,
     "t": "Chapter XXI"
+   },
+   {
+    "r": "audio/heidi/021.mp3",
+    "d": 2560.59,
+    "t": "Chapter XXII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 458.4,
-  "note": "About 85% of the book is recorded so far (through Chapter XXI). One more chapter is added every 12 hours."
+  "size_mb": 489.3,
+  "note": "About 91% of the book is recorded so far (through Chapter XXII). One more chapter is added every 12 hours."
  },
  "anne-of-green-gables": {
   "parts": [
