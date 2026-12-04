@@ -1139,12 +1139,17 @@
     "r": "audio/flatland/002.mp3",
     "d": 723.971,
     "t": "SECTION 3 Concerning the Inhabitants of Flatland"
+   },
+   {
+    "r": "audio/flatland/003.mp3",
+    "d": 1026.889,
+    "t": "SECTION 4 Concerning the Women"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 18.6,
-  "note": "About 9% of the book is recorded so far (through SECTION 3 Concerning the Inhabitants of Flatland). One more chapter is added every 12 hours."
+  "size_mb": 31.0,
+  "note": "About 13% of the book is recorded so far (through SECTION 4 Concerning the Women). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
