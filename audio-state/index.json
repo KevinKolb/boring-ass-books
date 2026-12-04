@@ -2660,11 +2660,16 @@
     "r": "audio/the-odyssey/001.mp3",
     "d": 2000.659,
     "t": "Book II"
+   },
+   {
+    "r": "audio/the-odyssey/002.mp3",
+    "d": 2294.654,
+    "t": "Book III"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 47.8,
-  "note": "About 7% of the book is recorded so far (through Book II). One more chapter is added every 12 hours."
+  "size_mb": 75.4,
+  "note": "About 10% of the book is recorded so far (through Book III). One more chapter is added every 12 hours."
  }
 }
