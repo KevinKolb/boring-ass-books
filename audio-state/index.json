@@ -1346,12 +1346,17 @@
     "r": "audio/the-prince/000.mp3",
     "d": 245.665,
     "t": "Dedication"
+   },
+   {
+    "r": "audio/the-prince/001.mp3",
+    "d": 78.622,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 3.1,
-  "note": "About 3% of the book is recorded so far (through Dedication). One more chapter is added every 12 hours."
+  "size_mb": 4.2,
+  "note": "About 5% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "the-art-of-public-speaking": {
   "parts": [
