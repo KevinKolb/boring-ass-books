@@ -713,12 +713,17 @@
     "r": "audio/meditations/003.mp3",
     "d": 2920.745,
     "t": "THE FOURTH BOOK"
+   },
+   {
+    "r": "audio/meditations/004.mp3",
+    "d": 2859.731,
+    "t": "THE FIFTH BOOK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 95.2,
-  "note": "About 22% of the book is recorded so far (through THE FOURTH BOOK). One more chapter is added every 12 hours."
+  "size_mb": 129.6,
+  "note": "About 30% of the book is recorded so far (through THE FIFTH BOOK). One more chapter is added every 12 hours."
  },
  "the-crowd": {
   "parts": [
