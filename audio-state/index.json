@@ -1022,12 +1022,17 @@
     "r": "audio/the-invisible-man/027.mp3",
     "d": 1141.209,
     "t": "CHAPTER XXVIII"
+   },
+   {
+    "r": "audio/the-invisible-man/028.mp3",
+    "d": 345.059,
+    "t": "THE EPILOGUE"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 306.9,
-  "note": "About 99% of the book is recorded so far (through CHAPTER XXVIII). One more chapter is added every 12 hours."
+  "size_mb": 311.2,
+  "note": "Complete recording."
  },
  "the-island-of-doctor-moreau": {
   "parts": [
