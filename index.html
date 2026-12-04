@@ -1040,7 +1040,25 @@ const QUOTES=[
 ["\u201cAnd what is the use of a book,\u201d thought Alice, \u201cwithout pictures or conversations?\u201d","Alice","Alice\u2019s Adventures in Wonderland"],
 ["\u201cThere is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.\u201d","Oscar Wilde, in the preface to ","The Picture of Dorian Gray"],
 ["\u201cTom\u2019s getting very profound. He reads deep books with long words in them.\u201d","Daisy","The Great Gatsby"],
-["\u201cI bought a dozen volumes on banking and credit and investment securities, and they stood on my shelf in red and gold like new money from the mint, promising to unfold the shining secrets that only Midas and Morgan and Maecenas knew.\u201d","Nick Carraway","The Great Gatsby"]
+["\u201cI bought a dozen volumes on banking and credit and investment securities, and they stood on my shelf in red and gold like new money from the mint, promising to unfold the shining secrets that only Midas and Morgan and Maecenas knew.\u201d","Nick Carraway","The Great Gatsby"],
+["\u201cNo\u2014I cannot talk of books in a ball-room; my head is always full of something else.\u201d", "Elizabeth Bennet", "Pride and Prejudice"],
+["\u201cIn his library he had been always sure of leisure and tranquillity\u2026\u201d", "Jane Austen, on Mr. Bennet", "Pride and Prejudice"],
+["\u201cI cannot comprehend the neglect of a family library in such days as these.\u201d", "Mr. Darcy", "Pride and Prejudice"],
+["\u201c\u2026to sit close by the fire, a volume of some dry divinity on his reading desk, until the clock of the neighbouring church rang out the hour of twelve, when he would go soberly and gratefully to bed.\u201d", "Robert Louis Stevenson, on Mr. Utterson", "The Strange Case of Dr Jekyll and Mr Hyde"],
+["\u201cI began to nod drowsily over the dim page: my eye wandered from manuscript to print.\u201d", "Lockwood", "Wuthering Heights"],
+["\u201c\u2026what with little sleep and much reading his brains got so dry that he lost his wits.\u201d", "Miguel de Cervantes", "Don Quixote"],
+["\u201cThen would you read a Sustaining Book, such as would help and comfort a Wedged Bear in Great Tightness?\u201d", "Pooh", "Winnie-the-Pooh"],
+["\u201cOne was Pilgrim\u2019s Progress, about a man that left his family, it didn\u2019t say why. I read considerable in it now and then. The statements was interesting, but tough.\u201d", "Huck", "Adventures of Huckleberry Finn"],
+["\u201cIt is not all books that are as dull as their readers.\u201d", "Henry David Thoreau", "Walden"],
+["\u201cHow many a man has dated a new era in his life from the reading of a book!\u201d", "Henry David Thoreau", "Walden"],
+["\u201cWith Bewick on my knee, I was then happy: happy at least in my way. I feared nothing but interruption, and that came too soon.\u201d", "Jane", "Jane Eyre"],
+["\u201c\u2026with one hundred and fifty well-chosen books a man possesses, if not a complete summary of all human knowledge, at least all that a man need really know.\u201d", "Abb\u00e9 Faria", "The Count of Monte Cristo"],
+["\u201cScrooge took his melancholy dinner in his usual melancholy tavern; and having read all the newspapers, and beguiled the rest of the evening with his banker\u2019s-book, went home to bed.\u201d", "Charles Dickens", "A Christmas Carol"],
+["\u201cBegin at the beginning,\u201d the King said gravely, \u201cand go on till you come to the end: then stop.\u201d", "The King", "Alice\u2019s Adventures in Wonderland"],
+["\u201cFrom a child I was fond of reading, and all the little money that came into my hands was ever laid out in books.\u201d", "Benjamin Franklin", "The Autobiography of Benjamin Franklin"],
+["\u201cAs for being poisoned by a book, there is no such thing as that.\u201d", "Lord Henry", "The Picture of Dorian Gray"],
+["\u201cI read in a book once that a rose by any other name would smell as sweet, but I\u2019ve never been able to believe it.\u201d", "Anne", "Anne of Green Gables"],
+["\u201cThe dream is the guardian of sleep, not the disturber of it.\u201d", "Sigmund Freud", "The Interpretation of Dreams"]
 ];
 (function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
 const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length<130?"s":t.length<280?"m":"l";f.querySelector("blockquote").textContent=t;const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
