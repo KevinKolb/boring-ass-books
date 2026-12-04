@@ -983,12 +983,17 @@
     "r": "audio/through-the-looking-glass/001.mp3",
     "d": 41.854,
     "t": "YKCOWREBBAJ"
+   },
+   {
+    "r": "audio/through-the-looking-glass/002.mp3",
+    "d": 197.321,
+    "t": "JABBERWOCKY"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 16.4,
-  "note": "About 4% of the book is recorded so far (through YKCOWREBBAJ). One more chapter is added every 12 hours."
+  "size_mb": 18.9,
+  "note": "About 5% of the book is recorded so far (through JABBERWOCKY). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
