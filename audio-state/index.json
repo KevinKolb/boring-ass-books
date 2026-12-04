@@ -1329,12 +1329,17 @@
     "r": "audio/flatland/016.mp3",
     "d": 2220.475,
     "t": "SECTION 18 How I came to Spaceland, and what I saw there"
+   },
+   {
+    "r": "audio/flatland/017.mp3",
+    "d": 2707.139,
+    "t": "SECTION 20 How the Sphere encouraged me in a Vision"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 188.4,
-  "note": "About 88% of the book is recorded so far (through SECTION 18 How I came to Spaceland, and what I saw there). One more chapter is added every 12 hours."
+  "size_mb": 220.9,
+  "note": "Complete recording."
  },
  "second-variety-and-other-stories": {
   "parts": [
