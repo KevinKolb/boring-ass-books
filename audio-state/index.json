@@ -230,10 +230,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/001.mp3",
     "d": 564.105,
     "t": "THE WONDERFUL WIZARD OF OZ, 1. The Cyclone"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/002.mp3",
+    "d": 979.374,
+    "t": "2. The Council with the Munchkins"
    }
   ],
-  "size_mb": 8.7,
-  "note": "About 2% of the book is recorded so far (through THE WONDERFUL WIZARD OF OZ, 1. The Cyclone). One more chapter is added every 12 hours.",
+  "size_mb": 20.6,
+  "note": "About 8% of the book is recorded so far (through 2. The Council with the Munchkins). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
