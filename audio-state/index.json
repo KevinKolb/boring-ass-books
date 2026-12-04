@@ -764,12 +764,17 @@
     "r": "audio/walden/003.mp3",
     "d": 3266.474,
     "t": "Economy (continued)"
+   },
+   {
+    "r": "audio/walden/004.mp3",
+    "d": 248.195,
+    "t": "Economy (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 153.8,
-  "note": "About 25% of the book is recorded so far (through Economy (continued)). One more chapter is added every 12 hours."
+  "size_mb": 157.0,
+  "note": "About 26% of the book is recorded so far (through Economy (continued)). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
