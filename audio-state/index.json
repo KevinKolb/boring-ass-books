@@ -1229,12 +1229,17 @@
     "r": "audio/flatland/010.mp3",
     "d": 553.566,
     "t": "SECTION 11 Concerning our Priests"
+   },
+   {
+    "r": "audio/flatland/011.mp3",
+    "d": 971.235,
+    "t": "SECTION 12 Of the Doctrine of our Priests"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 95.6,
-  "note": "About 34% of the book is recorded so far (through SECTION 11 Concerning our Priests). One more chapter is added every 12 hours."
+  "size_mb": 107.3,
+  "note": "About 38% of the book is recorded so far (through SECTION 12 Of the Doctrine of our Priests). One more chapter is added every 12 hours."
  },
  "second-variety-and-other-stories": {
   "parts": [
