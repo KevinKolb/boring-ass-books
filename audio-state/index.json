@@ -1418,12 +1418,17 @@
     "r": "audio/gulliver-s-travels/001.mp3",
     "d": 9.619,
     "t": "RICHARD SYMPSON"
+   },
+   {
+    "r": "audio/gulliver-s-travels/002.mp3",
+    "d": 787.41,
+    "t": "WRITTEN IN THE YEAR 1727"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 3.3,
-  "note": "About 2% of the book is recorded so far (through RICHARD SYMPSON). One more chapter is added every 12 hours."
+  "size_mb": 12.9,
+  "note": "About 3% of the book is recorded so far (through WRITTEN IN THE YEAR 1727). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
