@@ -255,7 +255,7 @@ def update_launchers():
     Never touches run.bat, which is running while this happens."""
     import shutil
     src = os.path.join(REPO, 'tools', 'farm')
-    for name in ('book.bat', 'status.bat', 'watch.bat'):
+    for name in ('book.bat', 'status.bat', 'watch.bat', 'migrate.bat', 'setup.bat', 'README.txt'):
         a, b = os.path.join(src, name), os.path.join(WORK, name)
         try:
             if os.path.exists(a) and (not os.path.exists(b) or open(a, 'rb').read() != open(b, 'rb').read()):
