@@ -1726,12 +1726,17 @@
     "r": "audio/struwwelpeter/006.mp3",
     "d": 130.441,
     "t": "The Story of Fidgety Philip"
+   },
+   {
+    "r": "audio/struwwelpeter/007.mp3",
+    "d": 205.262,
+    "t": "The Story of Johnny Head-in-Air"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 13.2,
-  "note": "About 78% of the book is recorded so far (through The Story of Fidgety Philip). One more chapter is added every 12 hours."
+  "size_mb": 15.8,
+  "note": "About 93% of the book is recorded so far (through The Story of Johnny Head-in-Air). One more chapter is added every 12 hours."
  },
  "the-war-of-the-worlds": {
   "parts": [
