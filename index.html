@@ -1061,7 +1061,11 @@ const QUOTES=[
 ["\u201cI read in a book once that a rose by any other name would smell as sweet, but I\u2019ve never been able to believe it.\u201d", "Anne", "Anne of Green Gables"],
 ["\u201cThe dream is the guardian of sleep, not the disturber of it.\u201d", "Sigmund Freud", "The Interpretation of Dreams"]
 ];
-(function(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)],f=document.getElementById("bq");if(!f)return;
+/* Shuffle without repeats: every quote shows once (in random order) before any repeats. Seen quotes are kept in localStorage, so the cycle carries across visits and new quotes join the current cycle. */
+function pickQuote(){const K="bab_quotes_seen",key=q=>q[0].slice(0,80);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}if(!Array.isArray(seen))seen=[];
+let left=QUOTES.filter(q=>!seen.includes(key(q)));if(!left.length){const last=seen[seen.length-1];seen=[];left=QUOTES.length>1?QUOTES.filter(q=>key(q)!==last):QUOTES}
+const q=left[Math.floor(Math.random()*left.length)];seen.push(key(q));try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}return q}
+(function(){const q=pickQuote(),f=document.getElementById("bq");if(!f)return;
 const t=q[0].replace(/^\u201c/,"").replace(/\u201d$/,"");f.dataset.size=t.length<130?"s":t.length<280?"m":"l";f.querySelector("blockquote").textContent=t;const c=f.querySelector("figcaption");c.append("\u2014 "+q[1]+(q[1].endsWith(" ")?"":", "));const i=document.createElement("i");i.textContent=q[2];c.append(i);f.hidden=false})();
 </script>
 <script>(function(){var h=document.querySelector('.hero');if(!h)return;function f(){var e=window.__he;if(e==null)e=.45;var W=h.clientWidth,H=h.clientHeight,sc=Math.max(W/1024,H/1536),I=1536*sc;if(I<=H+1){h.style.backgroundPosition='center 50%';return}var p=(e*I-.42*H)/(I-H);p=Math.max(0,Math.min(1,p));h.style.backgroundPosition='center '+(p*100).toFixed(1)+'%'}f();addEventListener('resize',f)})()</script>
