@@ -1721,12 +1721,17 @@
     "r": "audio/struwwelpeter/005.mp3",
     "d": 214.105,
     "t": "The Story of Little Suck-a-Thumb"
+   },
+   {
+    "r": "audio/struwwelpeter/006.mp3",
+    "d": 130.441,
+    "t": "The Story of Fidgety Philip"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 11.5,
-  "note": "About 71% of the book is recorded so far (through The Story of Little Suck-a-Thumb). One more chapter is added every 12 hours."
+  "size_mb": 13.2,
+  "note": "About 78% of the book is recorded so far (through The Story of Fidgety Philip). One more chapter is added every 12 hours."
  },
  "the-war-of-the-worlds": {
   "parts": [
