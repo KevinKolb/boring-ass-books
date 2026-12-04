@@ -340,10 +340,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/003.mp3",
     "d": 945.267,
     "t": "3. How Dorothy Saved the Scarecrow"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/004.mp3",
+    "d": 681.641,
+    "t": "4. The Road Through the Forest"
    }
   ],
-  "size_mb": 32.1,
-  "note": "About 13% of the book is recorded so far (through 3. How Dorothy Saved the Scarecrow). One more chapter is added every 12 hours.",
+  "size_mb": 40.5,
+  "note": "About 16% of the book is recorded so far (through 4. The Road Through the Forest). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
