@@ -1223,12 +1223,17 @@
     "r": "audio/winnie-the-pooh/004.mp3",
     "d": 16.633,
     "t": "IX. IN WHICH PIGLET IS ENTIRELY SURROUNDED BY WATER"
+   },
+   {
+    "r": "audio/winnie-the-pooh/005.mp3",
+    "d": 1123.87,
+    "t": "WINNIE-THE-POOH, CHAPTER I"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 4.8,
-  "note": "About 2% of the book is recorded so far (through IX. IN WHICH PIGLET IS ENTIRELY SURROUNDED BY WATER). One more chapter is added every 12 hours."
+  "size_mb": 18.4,
+  "note": "About 14% of the book is recorded so far (through WINNIE-THE-POOH, CHAPTER I). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
