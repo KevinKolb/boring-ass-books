@@ -3279,12 +3279,17 @@
     "r": "audio/the-jungle-book/016.mp3",
     "d": 157.854,
     "t": "Shiv and the Grasshopper"
+   },
+   {
+    "r": "audio/the-jungle-book/017.mp3",
+    "d": 2817.395,
+    "t": "Her Majesty\u2019s Servants"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 267.2,
-  "note": "About 83% of the book is recorded so far (through Shiv and the Grasshopper). One more chapter is added every 12 hours."
+  "size_mb": 301.1,
+  "note": "About 98% of the book is recorded so far (through Her Majesty\u2019s Servants). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
