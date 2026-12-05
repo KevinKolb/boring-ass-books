@@ -1236,10 +1236,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/019.mp3",
     "d": 3199.838,
     "t": "X. THE ADVENTURE OF THE NOBLE BACHELOR"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/020.mp3",
+    "d": 899.678,
+    "t": "X. THE ADVENTURE OF THE NOBLE BACHELOR (continued)"
    }
   ],
-  "size_mb": 503.1,
-  "note": "About 82% of the book is recorded so far (through X. THE ADVENTURE OF THE NOBLE BACHELOR). One more chapter is added every 12 hours.",
+  "size_mb": 514.0,
+  "note": "About 83% of the book is recorded so far (through X. THE ADVENTURE OF THE NOBLE BACHELOR (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
