@@ -231,10 +231,15 @@
     "r": "audio/alice-s-adventures-in-wonderland/007.mp3",
     "d": 607.353,
     "t": "CHORUS"
+   },
+   {
+    "r": "audio/alice-s-adventures-in-wonderland/008.mp3",
+    "d": 1134.494,
+    "t": "CHAPTER VII. A Mad Tea-Party"
    }
   ],
-  "size_mb": 78.3,
-  "note": "About 38% of the book is recorded so far (through CHORUS). One more chapter is added every 12 hours.",
+  "size_mb": 92.1,
+  "note": "About 51% of the book is recorded so far (through CHAPTER VII. A Mad Tea-Party). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
