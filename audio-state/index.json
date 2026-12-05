@@ -686,10 +686,15 @@
     "r": "audio/the-time-machine/014.mp3",
     "d": 248.499,
     "t": "XV. The Time Traveller\u2019s Return"
+   },
+   {
+    "r": "audio/the-time-machine/015.mp3",
+    "d": 691.854,
+    "t": "XVI. After the Story"
    }
   ],
-  "size_mb": 192.4,
-  "note": "About 91% of the book is recorded so far (through XV. The Time Traveller\u2019s Return). One more chapter is added every 12 hours.",
+  "size_mb": 200.9,
+  "note": "About 99% of the book is recorded so far (through XVI. After the Story). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
