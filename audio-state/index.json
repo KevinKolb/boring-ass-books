@@ -1201,10 +1201,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/012.mp3",
     "d": 1589.097,
     "t": "ADVENTURE VI. THE MAN WITH THE TWISTED LIP (continued)"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/013.mp3",
+    "d": 3097.843,
+    "t": "VII. THE ADVENTURE OF THE BLUE CARBUNCLE"
    }
   ],
-  "size_mb": 308.2,
-  "note": "About 49% of the book is recorded so far (through ADVENTURE VI. THE MAN WITH THE TWISTED LIP (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 345.5,
+  "note": "About 56% of the book is recorded so far (through VII. THE ADVENTURE OF THE BLUE CARBUNCLE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
