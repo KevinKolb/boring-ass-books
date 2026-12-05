@@ -1099,10 +1099,15 @@
     "r": "audio/the-secret-garden/007.mp3",
     "d": 1293.662,
     "t": "VIII. THE ROBIN WHO SHOWED THE WAY"
+   },
+   {
+    "r": "audio/the-secret-garden/008.mp3",
+    "d": 1525.603,
+    "t": "IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN"
    }
   ],
-  "size_mb": 121.6,
-  "note": "About 22% of the book is recorded so far (through VIII. THE ROBIN WHO SHOWED THE WAY). One more chapter is added every 12 hours.",
+  "size_mb": 140.1,
+  "note": "About 26% of the book is recorded so far (through IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
