@@ -413,10 +413,15 @@
     "r": "audio/peter-pan/008.mp3",
     "d": 537.422,
     "t": "Chapter 9 THE NEVER BIRD"
+   },
+   {
+    "r": "audio/peter-pan/009.mp3",
+    "d": 1027.011,
+    "t": "Chapter 10 THE HAPPY HOME"
    }
   ],
-  "size_mb": 161.8,
-  "note": "About 55% of the book is recorded so far (through Chapter 9 THE NEVER BIRD). One more chapter is added every 12 hours.",
+  "size_mb": 174.2,
+  "note": "About 61% of the book is recorded so far (through Chapter 10 THE HAPPY HOME). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
