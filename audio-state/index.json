@@ -1256,10 +1256,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/023.mp3",
     "d": 3016.818,
     "t": "XII. THE ADVENTURE OF THE COPPER BEECHES"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/024.mp3",
+    "d": 1864.889,
+    "t": "XII. THE ADVENTURE OF THE COPPER BEECHES (continued)"
    }
   ],
-  "size_mb": 606.6,
-  "note": "About 97% of the book is recorded so far (through XII. THE ADVENTURE OF THE COPPER BEECHES). One more chapter is added every 12 hours.",
+  "size_mb": 629.1,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
