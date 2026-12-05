@@ -1188,12 +1188,17 @@
     "r": "audio/meditations/010.mp3",
     "d": 114.233,
     "t": "THE TENTH BOOK (continued)"
+   },
+   {
+    "r": "audio/meditations/011.mp3",
+    "d": 2359.945,
+    "t": "THE ELEVENTH BOOK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 314.8,
-  "note": "About 86% of the book is recorded so far (through THE TENTH BOOK (continued)). One more chapter is added every 12 hours."
+  "size_mb": 343.2,
+  "note": "About 93% of the book is recorded so far (through THE ELEVENTH BOOK). One more chapter is added every 12 hours."
  },
  "the-crowd": {
   "parts": [
