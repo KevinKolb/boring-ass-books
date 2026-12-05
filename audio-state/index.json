@@ -453,10 +453,15 @@
     "r": "audio/peter-pan/016.mp3",
     "d": 1725.854,
     "t": "Chapter 17 WHEN WENDY GREW UP"
+   },
+   {
+    "r": "audio/peter-pan/017.mp3",
+    "d": 4.089,
+    "t": "THE END"
    }
   ],
-  "size_mb": 288.5,
-  "note": "About 100% of the book is recorded so far (through Chapter 17 WHEN WENDY GREW UP). One more chapter is added every 12 hours.",
+  "size_mb": 288.7,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
