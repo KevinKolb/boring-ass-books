@@ -663,10 +663,15 @@
     "r": "audio/carmilla/012.mp3",
     "d": 805.411,
     "t": "XII. A Petition"
+   },
+   {
+    "r": "audio/carmilla/013.mp3",
+    "d": 868.393,
+    "t": "XIII. The Woodman"
    }
   ],
-  "size_mb": 140.1,
-  "note": "About 83% of the book is recorded so far (through XII. A Petition). One more chapter is added every 12 hours.",
+  "size_mb": 150.6,
+  "note": "About 89% of the book is recorded so far (through XIII. The Woodman). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
