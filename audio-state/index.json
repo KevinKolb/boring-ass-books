@@ -4480,11 +4480,16 @@
     "r": "audio/the-odyssey/005.mp3",
     "d": 2243.875,
     "t": "Book V"
+   },
+   {
+    "r": "audio/the-odyssey/006.mp3",
+    "d": 1611.437,
+    "t": "Book VI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 148.8,
-  "note": "About 22% of the book is recorded so far (through Book V). One more chapter is added every 12 hours."
+  "size_mb": 168.2,
+  "note": "About 24% of the book is recorded so far (through Book VI). One more chapter is added every 12 hours."
  }
 }
