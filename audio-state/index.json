@@ -1206,10 +1206,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/013.mp3",
     "d": 3097.843,
     "t": "VII. THE ADVENTURE OF THE BLUE CARBUNCLE"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/014.mp3",
+    "d": 833.481,
+    "t": "VII. THE ADVENTURE OF THE BLUE CARBUNCLE (continued)"
    }
   ],
-  "size_mb": 345.5,
-  "note": "About 56% of the book is recorded so far (through VII. THE ADVENTURE OF THE BLUE CARBUNCLE). One more chapter is added every 12 hours.",
+  "size_mb": 355.6,
+  "note": "About 57% of the book is recorded so far (through VII. THE ADVENTURE OF THE BLUE CARBUNCLE (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
