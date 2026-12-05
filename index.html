@@ -963,9 +963,11 @@ $("#grid").addEventListener("click",e=>{
 dlg.querySelector(".dx").addEventListener("click",closeBook);
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeBook()});
 dlg.addEventListener("close",()=>{if(!window.__keepHash&&location.hash.startsWith("#book/"))history.replaceState(null,"",location.pathname+location.search);dlg.querySelectorAll("audio").forEach(a=>a.pause());amb.want=false;ambStop(false);slpClear();slp.mins=0});
-/* Publishing rule (Kevin, 2026-12-05): a book is listed only once it has at least one chapter of audio. New BOOKS entries carry "needsAudio":true; the book stays hidden until audio-state/index.json lists a section for it, then shows up on its own (no edit needed). Any other book with no audio is also hidden once the audio list has loaded. */
+/* Publishing rules (Kevin, 2026-12-05): a book is listed only once it has (1) at least one chapter of audio and (2) a cover Kevin made.
+   (1) New BOOKS entries carry "needsAudio":true; the book stays hidden until audio-state/index.json lists a section for it, then shows up on its own (no edit needed). Any other book with no audio is also hidden once the audio list has loaded.
+   (2) A book still on a placeholder cover carries "needsCover":true and stays hidden. Remove the flag in the same change that puts Kevin's cover in. */
 let audioLoaded=false;
-const live=b=>b.parts&&b.parts.length?true:!(b.needsAudio||audioLoaded&&!b.files.mp3);
+const live=b=>!b.needsCover&&(b.parts&&b.parts.length?true:!(b.needsAudio||audioLoaded&&!b.files.mp3));
 const LIVE=()=>BOOKS.filter(live);
 /* Tiny note under the author in the player: how much of the book is recorded. */
 function audioAmt(b){const n=b.audioNote||"";if(b.audioComplete)return "Whole book recorded";const m=n.match(/(\d+)%/);if(m)return m[1]+"% of the book recorded so far";const k=b.parts&&b.parts.length;return k>1?k+" chapters recorded so far":n?"Only the opening is recorded so far":""}
