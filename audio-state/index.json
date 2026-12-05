@@ -3047,12 +3047,17 @@
     "r": "audio/second-variety-and-other-stories/017.mp3",
     "d": 2386.339,
     "t": "Mr. Spaceship (continued)"
+   },
+   {
+    "r": "audio/second-variety-and-other-stories/018.mp3",
+    "d": 3220.227,
+    "t": "Piper in the Woods"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 534.2,
-  "note": "About 81% of the book is recorded so far (through Mr. Spaceship (continued)). One more chapter is added every 12 hours."
+  "size_mb": 573.0,
+  "note": "About 87% of the book is recorded so far (through Piper in the Woods). One more chapter is added every 12 hours."
  },
  "war-and-peace": {
   "parts": [
