@@ -526,10 +526,15 @@
     "r": "audio/the-wind-in-the-willows/011.mp3",
     "d": 3070.643,
     "t": "XI. \u2018LIKE SUMMER TEMPESTS CAME HIS TEARS\u2019"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/012.mp3",
+    "d": 1432.663,
+    "t": "XII. THE RETURN OF ULYSSES"
    }
   ],
-  "size_mb": 332.9,
-  "note": "About 92% of the book is recorded so far (through XI. \u2018LIKE SUMMER TEMPESTS CAME HIS TEARS\u2019). One more chapter is added every 12 hours.",
+  "size_mb": 350.3,
+  "note": "About 96% of the book is recorded so far (through XII. THE RETURN OF ULYSSES). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
