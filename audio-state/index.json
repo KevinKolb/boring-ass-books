@@ -1509,12 +1509,17 @@
     "r": "audio/walden/007.mp3",
     "d": 1961.885,
     "t": "Reading"
+   },
+   {
+    "r": "audio/walden/008.mp3",
+    "d": 2977.387,
+    "t": "Sounds"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 218.8,
-  "note": "About 34% of the book is recorded so far (through Reading). One more chapter is added every 12 hours."
+  "size_mb": 254.7,
+  "note": "About 40% of the book is recorded so far (through Sounds). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
