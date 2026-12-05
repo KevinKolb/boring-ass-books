@@ -621,10 +621,15 @@
     "r": "audio/the-time-machine/006.mp3",
     "d": 1148.201,
     "t": "VII. A Sudden Shock"
+   },
+   {
+    "r": "audio/the-time-machine/007.mp3",
+    "d": 2165.593,
+    "t": "VIII. Explanation"
    }
   ],
-  "size_mb": 84.2,
-  "note": "About 52% of the book is recorded so far (through VII. A Sudden Shock). One more chapter is added every 12 hours.",
+  "size_mb": 110.3,
+  "note": "About 61% of the book is recorded so far (through VIII. Explanation). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
