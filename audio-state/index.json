@@ -135,10 +135,15 @@
     "r": "audio/frankenstein/026.mp3",
     "d": 1338.889,
     "t": "Chapter 23"
+   },
+   {
+    "r": "audio/frankenstein/027.mp3",
+    "d": 3194.963,
+    "t": "Chapter 24"
    }
   ],
-  "size_mb": 424.3,
-  "note": "About 89% of the book is recorded so far (through Chapter 23). One more chapter is added every 12 hours.",
+  "size_mb": 462.7,
+  "note": "About 97% of the book is recorded so far (through Chapter 24). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
