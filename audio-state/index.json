@@ -633,10 +633,15 @@
     "r": "audio/carmilla/008.mp3",
     "d": 623.742,
     "t": "VIII. Search"
+   },
+   {
+    "r": "audio/carmilla/009.mp3",
+    "d": 906.787,
+    "t": "IX. The Doctor"
    }
   ],
-  "size_mb": 103.5,
-  "note": "About 60% of the book is recorded so far (through VIII. Search). One more chapter is added every 12 hours.",
+  "size_mb": 114.5,
+  "note": "About 69% of the book is recorded so far (through IX. The Doctor). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
