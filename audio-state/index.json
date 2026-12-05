@@ -1114,10 +1114,15 @@
     "r": "audio/the-secret-garden/010.mp3",
     "d": 1230.259,
     "t": "XI. THE NEST OF THE MISSEL THRUSH"
+   },
+   {
+    "r": "audio/the-secret-garden/011.mp3",
+    "d": 1249.891,
+    "t": "XII. \u201cMIGHT I HAVE A BIT OF EARTH?\u201d"
    }
   ],
-  "size_mb": 177.4,
-  "note": "About 36% of the book is recorded so far (through XI. THE NEST OF THE MISSEL THRUSH). One more chapter is added every 12 hours.",
+  "size_mb": 192.6,
+  "note": "About 41% of the book is recorded so far (through XII. \u201cMIGHT I HAVE A BIT OF EARTH?\u201d). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
