@@ -661,10 +661,15 @@
     "r": "audio/the-time-machine/011.mp3",
     "d": 1291.507,
     "t": "XII. In the Darkness"
+   },
+   {
+    "r": "audio/the-time-machine/012.mp3",
+    "d": 553.646,
+    "t": "XIII. The Trap of the White Sphinx"
    }
   ],
-  "size_mb": 170.4,
-  "note": "About 80% of the book is recorded so far (through XII. In the Darkness). One more chapter is added every 12 hours.",
+  "size_mb": 177.2,
+  "note": "About 85% of the book is recorded so far (through XIII. The Trap of the White Sphinx). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
