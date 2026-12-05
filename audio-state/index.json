@@ -2038,12 +2038,17 @@
     "r": "audio/through-the-looking-glass/005.mp3",
     "d": 1463.017,
     "t": "CHAPTER IV. Tweedledum And Tweedledee"
+   },
+   {
+    "r": "audio/through-the-looking-glass/006.mp3",
+    "d": 1509.059,
+    "t": "CHAPTER V. Wool and Water"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 70.2,
-  "note": "About 35% of the book is recorded so far (through CHAPTER IV. Tweedledum And Tweedledee). One more chapter is added every 12 hours."
+  "size_mb": 88.4,
+  "note": "About 46% of the book is recorded so far (through CHAPTER V. Wool and Water). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
