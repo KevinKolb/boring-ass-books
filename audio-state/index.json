@@ -3214,12 +3214,17 @@
     "r": "audio/the-jungle-book/010.mp3",
     "d": 521.806,
     "t": "Seal Lullaby (continued)"
+   },
+   {
+    "r": "audio/the-jungle-book/011.mp3",
+    "d": 146.425,
+    "t": "Lukannon"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 183.9,
-  "note": "About 60% of the book is recorded so far (through Seal Lullaby (continued)). One more chapter is added every 12 hours."
+  "size_mb": 185.8,
+  "note": "About 61% of the book is recorded so far (through Lukannon). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
