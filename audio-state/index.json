@@ -1143,12 +1143,17 @@
     "r": "audio/meditations/005.mp3",
     "d": 2970.403,
     "t": "THE SIXTH BOOK"
+   },
+   {
+    "r": "audio/meditations/006.mp3",
+    "d": 3194.185,
+    "t": "THE SEVENTH BOOK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 165.3,
-  "note": "About 42% of the book is recorded so far (through THE SIXTH BOOK). One more chapter is added every 12 hours."
+  "size_mb": 203.7,
+  "note": "About 53% of the book is recorded so far (through THE SEVENTH BOOK). One more chapter is added every 12 hours."
  },
  "the-crowd": {
   "parts": [
