@@ -653,10 +653,15 @@
     "r": "audio/carmilla/011.mp3",
     "d": 783.886,
     "t": "XI. The Story"
+   },
+   {
+    "r": "audio/carmilla/012.mp3",
+    "d": 805.411,
+    "t": "XII. A Petition"
    }
   ],
-  "size_mb": 130.3,
-  "note": "About 78% of the book is recorded so far (through XI. The Story). One more chapter is added every 12 hours.",
+  "size_mb": 140.1,
+  "note": "About 83% of the book is recorded so far (through XII. A Petition). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
