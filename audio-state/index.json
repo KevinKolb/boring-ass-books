@@ -2093,12 +2093,17 @@
     "r": "audio/through-the-looking-glass/012.mp3",
     "d": 10.147,
     "t": "CHAPTER XI. Waking"
+   },
+   {
+    "r": "audio/through-the-looking-glass/013.mp3",
+    "d": 342.927,
+    "t": "CHAPTER XII. Which Dreamed it?"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 171.3,
-  "note": "About 98% of the book is recorded so far (through CHAPTER XI. Waking). One more chapter is added every 12 hours."
+  "size_mb": 175.5,
+  "note": "About 100% of the book is recorded so far (through CHAPTER XII. Which Dreamed it?). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
