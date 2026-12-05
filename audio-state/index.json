@@ -1549,12 +1549,17 @@
     "r": "audio/walden/015.mp3",
     "d": 1309.115,
     "t": "Baker Farm"
+   },
+   {
+    "r": "audio/walden/016.mp3",
+    "d": 2154.437,
+    "t": "Higher Laws"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 413.3,
-  "note": "About 65% of the book is recorded so far (through Baker Farm). One more chapter is added every 12 hours."
+  "size_mb": 439.4,
+  "note": "About 68% of the book is recorded so far (through Higher Laws). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
