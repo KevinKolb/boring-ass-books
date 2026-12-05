@@ -2790,12 +2790,17 @@
     "r": "audio/the-island-of-doctor-moreau/015.mp3",
     "d": 2136.723,
     "t": "XVI. HOW THE BEAST FOLK TASTE BLOOD"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/016.mp3",
+    "d": 863.139,
+    "t": "XVII. A CATASTROPHE"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 192.9,
-  "note": "About 72% of the book is recorded so far (through XVI. HOW THE BEAST FOLK TASTE BLOOD). One more chapter is added every 12 hours."
+  "size_mb": 203.4,
+  "note": "About 76% of the book is recorded so far (through XVII. A CATASTROPHE). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
