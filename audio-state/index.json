@@ -3598,12 +3598,17 @@
     "r": "audio/the-art-of-war/004.mp3",
     "d": 399.043,
     "t": "Chapter V"
+   },
+   {
+    "r": "audio/the-art-of-war/005.mp3",
+    "d": 594.27,
+    "t": "Chapter VI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 22.8,
-  "note": "About 28% of the book is recorded so far (through Chapter V). One more chapter is added every 12 hours."
+  "size_mb": 30.1,
+  "note": "About 37% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
  },
  "the-prince": {
   "parts": [
