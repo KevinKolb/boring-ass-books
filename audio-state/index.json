@@ -656,10 +656,15 @@
     "r": "audio/the-time-machine/010.mp3",
     "d": 1293.929,
     "t": "XI. The Palace of Green Porcelain"
+   },
+   {
+    "r": "audio/the-time-machine/011.mp3",
+    "d": 1291.507,
+    "t": "XII. In the Darkness"
    }
   ],
-  "size_mb": 154.7,
-  "note": "About 75% of the book is recorded so far (through XI. The Palace of Green Porcelain). One more chapter is added every 12 hours.",
+  "size_mb": 170.4,
+  "note": "About 80% of the book is recorded so far (through XII. In the Darkness). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
