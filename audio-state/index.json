@@ -438,10 +438,15 @@
     "r": "audio/peter-pan/013.mp3",
     "d": 1166.377,
     "t": "Chapter 14 THE PIRATE SHIP"
+   },
+   {
+    "r": "audio/peter-pan/014.mp3",
+    "d": 1614.163,
+    "t": "Chapter 15 \u201cHOOK OR ME THIS TIME\u201d"
    }
   ],
-  "size_mb": 230.7,
-  "note": "About 79% of the book is recorded so far (through Chapter 14 THE PIRATE SHIP). One more chapter is added every 12 hours.",
+  "size_mb": 250.2,
+  "note": "About 85% of the book is recorded so far (through Chapter 15 \u201cHOOK OR ME THIS TIME\u201d). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
