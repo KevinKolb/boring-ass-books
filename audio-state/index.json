@@ -855,10 +855,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/020.mp3",
     "d": 465.379,
     "t": "22. The Country of the Quadlings"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/021.mp3",
+    "d": 605.646,
+    "t": "23. Glinda The Good Witch Grants Dorothy's Wish"
    }
   ],
-  "size_mb": 225.2,
-  "note": "About 96% of the book is recorded so far (through 22. The Country of the Quadlings). One more chapter is added every 12 hours.",
+  "size_mb": 232.7,
+  "note": "About 100% of the book is recorded so far (through 23. Glinda The Good Witch Grants Dorothy's Wish). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
