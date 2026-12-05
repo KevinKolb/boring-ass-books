@@ -2083,12 +2083,17 @@
     "r": "audio/through-the-looking-glass/011.mp3",
     "d": 36.43,
     "t": "CHAPTER X. Shaking"
+   },
+   {
+    "r": "audio/through-the-looking-glass/012.mp3",
+    "d": 10.147,
+    "t": "CHAPTER XI. Waking"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 171.0,
-  "note": "About 98% of the book is recorded so far (through CHAPTER X. Shaking). One more chapter is added every 12 hours."
+  "size_mb": 171.3,
+  "note": "About 98% of the book is recorded so far (through CHAPTER XI. Waking). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
