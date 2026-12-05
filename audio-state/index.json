@@ -1221,10 +1221,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/016.mp3",
     "d": 1850.302,
     "t": "VIII. THE ADVENTURE OF THE SPECKLED BAND (continued)"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/017.mp3",
+    "d": 3022.382,
+    "t": "IX. THE ADVENTURE OF THE ENGINEER'S THUMB"
    }
   ],
-  "size_mb": 414.9,
-  "note": "About 67% of the book is recorded so far (through VIII. THE ADVENTURE OF THE SPECKLED BAND (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 451.3,
+  "note": "About 72% of the book is recorded so far (through IX. THE ADVENTURE OF THE ENGINEER'S THUMB). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
