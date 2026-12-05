@@ -668,10 +668,15 @@
     "r": "audio/carmilla/013.mp3",
     "d": 868.393,
     "t": "XIII. The Woodman"
+   },
+   {
+    "r": "audio/carmilla/014.mp3",
+    "d": 829.175,
+    "t": "XIV. The Meeting"
    }
   ],
-  "size_mb": 150.6,
-  "note": "About 89% of the book is recorded so far (through XIII. The Woodman). One more chapter is added every 12 hours.",
+  "size_mb": 160.7,
+  "note": "About 94% of the book is recorded so far (through XIV. The Meeting). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
