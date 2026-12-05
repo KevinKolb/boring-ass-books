@@ -3164,12 +3164,17 @@
     "r": "audio/the-jungle-book/004.mp3",
     "d": 1419.683,
     "t": "Kaa\u2019s Hunting (continued)"
+   },
+   {
+    "r": "audio/the-jungle-book/005.mp3",
+    "d": 114.617,
+    "t": "Road-Song of the Bandar-Log"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 98.8,
-  "note": "About 34% of the book is recorded so far (through Kaa\u2019s Hunting (continued)). One more chapter is added every 12 hours."
+  "size_mb": 100.3,
+  "note": "About 34% of the book is recorded so far (through Road-Song of the Bandar-Log). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
