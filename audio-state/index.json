@@ -1345,12 +1345,17 @@
     "r": "audio/the-great-gatsby/007.mp3",
     "d": 1415.975,
     "t": "Chapter VII (continued)"
+   },
+   {
+    "r": "audio/the-great-gatsby/008.mp3",
+    "d": 2344.141,
+    "t": "Chapter VIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 247.2,
-  "note": "About 82% of the book is recorded so far (through Chapter VII (continued)). One more chapter is added every 12 hours."
+  "size_mb": 275.5,
+  "note": "About 90% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
  },
  "winnie-the-pooh": {
   "parts": [
