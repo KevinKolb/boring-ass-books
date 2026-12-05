@@ -676,10 +676,15 @@
     "r": "audio/the-time-machine/013.mp3",
     "d": 992.793,
     "t": "XIV. The Further Vision"
+   },
+   {
+    "r": "audio/the-time-machine/014.mp3",
+    "d": 248.499,
+    "t": "XV. The Time Traveller\u2019s Return"
    }
   ],
-  "size_mb": 189.3,
-  "note": "About 89% of the book is recorded so far (through XIV. The Further Vision). One more chapter is added every 12 hours.",
+  "size_mb": 192.4,
+  "note": "About 91% of the book is recorded so far (through XV. The Time Traveller\u2019s Return). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
