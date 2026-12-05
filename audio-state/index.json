@@ -2765,12 +2765,17 @@
     "r": "audio/the-island-of-doctor-moreau/010.mp3",
     "d": 945.753,
     "t": "XI. THE HUNTING OF THE MAN"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/011.mp3",
+    "d": 1412.387,
+    "t": "XII. THE SAYERS OF THE LAW"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 104.8,
-  "note": "About 37% of the book is recorded so far (through XI. THE HUNTING OF THE MAN). One more chapter is added every 12 hours."
+  "size_mb": 121.9,
+  "note": "About 45% of the book is recorded so far (through XII. THE SAYERS OF THE LAW). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
