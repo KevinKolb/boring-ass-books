@@ -705,10 +705,15 @@
     "r": "audio/a-christmas-carol/006.mp3",
     "d": 2692.505,
     "t": "STAVE IV: THE LAST OF THE SPIRITS"
+   },
+   {
+    "r": "audio/a-christmas-carol/007.mp3",
+    "d": 1151.097,
+    "t": "STAVE V: THE END OF IT"
    }
   ],
-  "size_mb": 163.2,
-  "note": "About 90% of the book is recorded so far (through STAVE IV: THE LAST OF THE SPIRITS). One more chapter is added every 12 hours.",
+  "size_mb": 177.1,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
