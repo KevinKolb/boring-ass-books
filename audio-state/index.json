@@ -423,10 +423,15 @@
     "r": "audio/peter-pan/010.mp3",
     "d": 1229.625,
     "t": "Chapter 11 WENDY'S STORY"
+   },
+   {
+    "r": "audio/peter-pan/011.mp3",
+    "d": 837.555,
+    "t": "Chapter 12 THE CHILDREN ARE CARRIED OFF"
    }
   ],
-  "size_mb": 189.1,
-  "note": "About 69% of the book is recorded so far (through Chapter 11 WENDY'S STORY). One more chapter is added every 12 hours.",
+  "size_mb": 199.3,
+  "note": "About 70% of the book is recorded so far (through Chapter 12 THE CHILDREN ARE CARRIED OFF). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
