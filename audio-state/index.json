@@ -1619,12 +1619,17 @@
     "r": "audio/walden/023.mp3",
     "d": 326.211,
     "t": "Spring (continued)"
+   },
+   {
+    "r": "audio/walden/024.mp3",
+    "d": 2330.059,
+    "t": "Conclusion"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 628.3,
-  "note": "About 95% of the book is recorded so far (through Spring (continued)). One more chapter is added every 12 hours."
+  "size_mb": 656.5,
+  "note": "Complete recording."
  },
  "pinocchio": {
   "parts": [
