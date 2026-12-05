@@ -1574,12 +1574,17 @@
     "r": "audio/walden/018.mp3",
     "d": 2872.829,
     "t": "House-Warming"
+   },
+   {
+    "r": "audio/walden/019.mp3",
+    "d": 2426.43,
+    "t": "Former Inhabitants and Winter Visitors"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 502.7,
-  "note": "About 77% of the book is recorded so far (through House-Warming). One more chapter is added every 12 hours."
+  "size_mb": 532.0,
+  "note": "About 82% of the book is recorded so far (through Former Inhabitants and Winter Visitors). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
