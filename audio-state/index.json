@@ -1226,10 +1226,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/017.mp3",
     "d": 3022.382,
     "t": "IX. THE ADVENTURE OF THE ENGINEER'S THUMB"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/018.mp3",
+    "d": 1094.163,
+    "t": "IX. THE ADVENTURE OF THE ENGINEER'S THUMB (continued)"
    }
   ],
-  "size_mb": 451.3,
-  "note": "About 72% of the book is recorded so far (through IX. THE ADVENTURE OF THE ENGINEER'S THUMB). One more chapter is added every 12 hours.",
+  "size_mb": 464.6,
+  "note": "About 74% of the book is recorded so far (through IX. THE ADVENTURE OF THE ENGINEER'S THUMB (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
