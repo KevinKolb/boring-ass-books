@@ -2992,12 +2992,17 @@
     "r": "audio/second-variety-and-other-stories/013.mp3",
     "d": 3264.574,
     "t": "The Skull"
+   },
+   {
+    "r": "audio/second-variety-and-other-stories/014.mp3",
+    "d": 904.67,
+    "t": "The Skull (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 424.0,
-  "note": "About 63% of the book is recorded so far (through The Skull). One more chapter is added every 12 hours."
+  "size_mb": 435.0,
+  "note": "About 65% of the book is recorded so far (through The Skull (continued)). One more chapter is added every 12 hours."
  },
  "war-and-peace": {
   "parts": [
