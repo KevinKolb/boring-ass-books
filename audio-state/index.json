@@ -845,10 +845,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/018.mp3",
     "d": 760.617,
     "t": "20. The Dainty China Country"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/019.mp3",
+    "d": 447.699,
+    "t": "21. The Lion Becomes the King of Beasts"
    }
   ],
-  "size_mb": 213.8,
-  "note": "About 91% of the book is recorded so far (through 20. The Dainty China Country). One more chapter is added every 12 hours.",
+  "size_mb": 219.4,
+  "note": "About 93% of the book is recorded so far (through 21. The Lion Becomes the King of Beasts). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
