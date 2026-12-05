@@ -840,10 +840,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/017.mp3",
     "d": 491.619,
     "t": "19. Attacked by the Fighting Trees"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/018.mp3",
+    "d": 760.617,
+    "t": "20. The Dainty China Country"
    }
   ],
-  "size_mb": 204.5,
-  "note": "About 87% of the book is recorded so far (through 19. Attacked by the Fighting Trees). One more chapter is added every 12 hours.",
+  "size_mb": 213.8,
+  "note": "About 91% of the book is recorded so far (through 20. The Dainty China Country). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
