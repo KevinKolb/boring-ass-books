@@ -4470,11 +4470,16 @@
     "r": "audio/the-odyssey/004.mp3",
     "d": 974.766,
     "t": "Book IV (continued)"
+   },
+   {
+    "r": "audio/the-odyssey/005.mp3",
+    "d": 2243.875,
+    "t": "Book V"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 121.8,
-  "note": "About 18% of the book is recorded so far (through Book IV (continued)). One more chapter is added every 12 hours."
+  "size_mb": 148.8,
+  "note": "About 22% of the book is recorded so far (through Book V). One more chapter is added every 12 hours."
  }
 }
