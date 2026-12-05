@@ -241,10 +241,15 @@
     "r": "audio/alice-s-adventures-in-wonderland/009.mp3",
     "d": 1237.433,
     "t": "CHAPTER VIII. The Queen\u2019s Croquet-Ground"
+   },
+   {
+    "r": "audio/alice-s-adventures-in-wonderland/010.mp3",
+    "d": 1140.841,
+    "t": "CHAPTER IX. The Mock Turtle\u2019s Story"
    }
   ],
-  "size_mb": 107.1,
-  "note": "About 60% of the book is recorded so far (through CHAPTER VIII. The Queen\u2019s Croquet-Ground). One more chapter is added every 12 hours.",
+  "size_mb": 121.0,
+  "note": "About 71% of the book is recorded so far (through CHAPTER IX. The Mock Turtle\u2019s Story). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
