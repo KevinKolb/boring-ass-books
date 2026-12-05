@@ -1191,10 +1191,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/010.mp3",
     "d": 665.214,
     "t": "ADVENTURE V. THE FIVE ORANGE PIPS (continued)"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/011.mp3",
+    "d": 3033.929,
+    "t": "ADVENTURE VI. THE MAN WITH THE TWISTED LIP"
    }
   ],
-  "size_mb": 252.5,
-  "note": "About 40% of the book is recorded so far (through ADVENTURE V. THE FIVE ORANGE PIPS (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 289.0,
+  "note": "About 45% of the book is recorded so far (through ADVENTURE VI. THE MAN WITH THE TWISTED LIP). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
