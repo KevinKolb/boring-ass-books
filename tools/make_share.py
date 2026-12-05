@@ -172,7 +172,7 @@ def card(b, sl):
 
     # Footer: what the site is, and where.
     d.text((X, H - 82), TAGLINE, font=fraunces(23, 500, 24), fill=INK, anchor='la')
-    d.text((X, H - 46), 'Read free  ·  Print  ·  Listen  ·  boringassbooks.com', font=inter(19, 500), fill=MUTE, anchor='la')
+    d.text((X, H - 46), 'boringassbooks.com', font=inter(19, 500), fill=MUTE, anchor='la')
     out = io.BytesIO()
     im.save(out, 'JPEG', quality=88, optimize=True, progressive=True)
     return out.getvalue()
