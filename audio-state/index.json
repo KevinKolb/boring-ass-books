@@ -825,10 +825,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/014.mp3",
     "d": 458.723,
     "t": "16. The Magic Art of the Great Humbug"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/015.mp3",
+    "d": 542.499,
+    "t": "17. How the Balloon Was Launched"
    }
   ],
-  "size_mb": 184.7,
-  "note": "About 77% of the book is recorded so far (through 16. The Magic Art of the Great Humbug). One more chapter is added every 12 hours.",
+  "size_mb": 191.4,
+  "note": "About 80% of the book is recorded so far (through 17. How the Balloon Was Launched). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
