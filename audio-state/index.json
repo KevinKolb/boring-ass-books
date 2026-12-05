@@ -3174,12 +3174,17 @@
     "r": "audio/the-jungle-book/005.mp3",
     "d": 114.617,
     "t": "Road-Song of the Bandar-Log"
+   },
+   {
+    "r": "audio/the-jungle-book/006.mp3",
+    "d": 2963.833,
+    "t": "\u201cTiger! Tiger!\u201d"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 100.3,
-  "note": "About 34% of the book is recorded so far (through Road-Song of the Bandar-Log). One more chapter is added every 12 hours."
+  "size_mb": 136.0,
+  "note": "About 46% of the book is recorded so far (through \u201cTiger! Tiger!\u201d). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
