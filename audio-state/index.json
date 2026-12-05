@@ -683,10 +683,15 @@
     "r": "audio/carmilla/015.mp3",
     "d": 648.158,
     "t": "XV. Ordeal and Execution"
+   },
+   {
+    "r": "audio/carmilla/016.mp3",
+    "d": 680.281,
+    "t": "XVI. Conclusion"
    }
   ],
-  "size_mb": 168.6,
-  "note": "About 98% of the book is recorded so far (through XV. Ordeal and Execution). One more chapter is added every 12 hours.",
+  "size_mb": 176.9,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 138
  },
