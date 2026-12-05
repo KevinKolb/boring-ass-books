@@ -183,7 +183,7 @@ def page(b, sl, img_bytes):
     url = f'{SITE}/books/{sl}/'
     img = f'{SITE}/books/{sl}/share.jpg?v={hashlib.sha1(img_bytes).hexdigest()[:8]}'
     title = f'{b["t"]} by {b["a"]} | Boring Ass Books'
-    desc = f'{b["h"]} Read it free, print it, or fall asleep to it at Boring Ass Books.'
+    desc = b['h']
     alt = f'Cover of {b["t"]} by {b["a"]} ({year(b["y"])}) with the line: {b["h"]} Boring Ass Books: {TAGLINE}'
     cover = '/' + b['cover']
     return f'''<!doctype html>

@@ -837,7 +837,7 @@ function closePlayer(fromPop){
 ply.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.id==="pback")closePlayer();
-  else if(t.id==="pshare"){const b=BOOKS[P.i];if(b&&window.babShare)window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,"Read it, print it, or fall asleep to it at Boring Ass Books.",b.t)}
+  else if(t.id==="pshare"){const b=BOOKS[P.i];if(b&&window.babShare)window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,b.h||"",b.t)}
   else if(t.id==="pplay"){if(PA.paused){const p=PA.play();if(p&&p.catch)p.catch(()=>{})}else PA.pause()}
   else if(t.id==="pb15")pGo(Math.max(0,pCur()-15));
   else if(t.id==="pf30")pGo(Math.min(pTot()||1e9,pCur()+30));
@@ -922,7 +922,7 @@ function openBook(i,fmt,noPush){
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${yl(b.y)}</p><p class="hook">${esc(b.h)}</p><button type="button" class="bshare" aria-label="Share ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div></header>
     ${dopt}`;
   dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
-  {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,"Read it, print it, or fall asleep to it at Boring Ass Books.",b.t)}
+  {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,b.h||"",b.t)}
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
   slpClear();slp.mins=0;
