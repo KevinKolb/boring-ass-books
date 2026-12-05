@@ -506,10 +506,15 @@
     "r": "audio/the-wind-in-the-willows/007.mp3",
     "d": 1938.915,
     "t": "VII. THE PIPER AT THE GATES OF DAWN"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/008.mp3",
+    "d": 2453.597,
+    "t": "VIII. TOAD\u2019S ADVENTURES"
    }
   ],
-  "size_mb": 193.3,
-  "note": "About 56% of the book is recorded so far (through VII. THE PIPER AT THE GATES OF DAWN). One more chapter is added every 12 hours.",
+  "size_mb": 222.9,
+  "note": "About 62% of the book is recorded so far (through VIII. TOAD\u2019S ADVENTURES). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
