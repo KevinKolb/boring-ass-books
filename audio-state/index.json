@@ -1216,10 +1216,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/015.mp3",
     "d": 3069.533,
     "t": "VIII. THE ADVENTURE OF THE SPECKLED BAND"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/016.mp3",
+    "d": 1850.302,
+    "t": "VIII. THE ADVENTURE OF THE SPECKLED BAND (continued)"
    }
   ],
-  "size_mb": 392.6,
-  "note": "About 63% of the book is recorded so far (through VIII. THE ADVENTURE OF THE SPECKLED BAND). One more chapter is added every 12 hours.",
+  "size_mb": 414.9,
+  "note": "About 67% of the book is recorded so far (through VIII. THE ADVENTURE OF THE SPECKLED BAND (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
