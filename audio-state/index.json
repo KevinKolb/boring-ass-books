@@ -448,10 +448,15 @@
     "r": "audio/peter-pan/015.mp3",
     "d": 1448.899,
     "t": "Chapter 16 THE RETURN HOME"
+   },
+   {
+    "r": "audio/peter-pan/016.mp3",
+    "d": 1725.854,
+    "t": "Chapter 17 WHEN WENDY GREW UP"
    }
   ],
-  "size_mb": 267.7,
-  "note": "About 90% of the book is recorded so far (through Chapter 16 THE RETURN HOME). One more chapter is added every 12 hours.",
+  "size_mb": 288.5,
+  "note": "About 100% of the book is recorded so far (through Chapter 17 WHEN WENDY GREW UP). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
