@@ -810,10 +810,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/011.mp3",
     "d": 1750.185,
     "t": "12. The Search for the Wicked Witch"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/012.mp3",
+    "d": 585.305,
+    "t": "13. The Rescue"
    }
   ],
-  "size_mb": 144.7,
-  "note": "About 59% of the book is recorded so far (through 12. The Search for the Wicked Witch). One more chapter is added every 12 hours.",
+  "size_mb": 151.9,
+  "note": "About 62% of the book is recorded so far (through 13. The Rescue). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
