@@ -428,10 +428,15 @@
     "r": "audio/peter-pan/011.mp3",
     "d": 837.555,
     "t": "Chapter 12 THE CHILDREN ARE CARRIED OFF"
+   },
+   {
+    "r": "audio/peter-pan/012.mp3",
+    "d": 1433.102,
+    "t": "Chapter 13 DO YOU BELIEVE IN FAIRIES?"
    }
   ],
-  "size_mb": 199.3,
-  "note": "About 70% of the book is recorded so far (through Chapter 12 THE CHILDREN ARE CARRIED OFF). One more chapter is added every 12 hours.",
+  "size_mb": 216.6,
+  "note": "About 74% of the book is recorded so far (through Chapter 13 DO YOU BELIEVE IN FAIRIES?). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
