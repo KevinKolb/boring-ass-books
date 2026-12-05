@@ -830,10 +830,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/015.mp3",
     "d": 542.499,
     "t": "17. How the Balloon Was Launched"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/016.mp3",
+    "d": 569.049,
+    "t": "18. Away to the South"
    }
   ],
-  "size_mb": 191.4,
-  "note": "About 80% of the book is recorded so far (through 17. How the Balloon Was Launched). One more chapter is added every 12 hours.",
+  "size_mb": 198.4,
+  "note": "About 85% of the book is recorded so far (through 18. Away to the South). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
