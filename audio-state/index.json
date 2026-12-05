@@ -403,10 +403,15 @@
     "r": "audio/peter-pan/006.mp3",
     "d": 1174.798,
     "t": "Chapter 7 THE HOME UNDER THE GROUND"
+   },
+   {
+    "r": "audio/peter-pan/007.mp3",
+    "d": 1974.339,
+    "t": "Chapter 8 THE MERMAIDS' LAGOON"
    }
   ],
-  "size_mb": 131.4,
-  "note": "About 44% of the book is recorded so far (through Chapter 7 THE HOME UNDER THE GROUND). One more chapter is added every 12 hours.",
+  "size_mb": 155.2,
+  "note": "About 53% of the book is recorded so far (through Chapter 8 THE MERMAIDS' LAGOON). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
