@@ -1514,12 +1514,17 @@
     "r": "audio/walden/008.mp3",
     "d": 2977.387,
     "t": "Sounds"
+   },
+   {
+    "r": "audio/walden/009.mp3",
+    "d": 1723.262,
+    "t": "Solitude"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 254.7,
-  "note": "About 40% of the book is recorded so far (through Sounds). One more chapter is added every 12 hours."
+  "size_mb": 275.6,
+  "note": "About 43% of the book is recorded so far (through Solitude). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
