@@ -1499,12 +1499,17 @@
     "r": "audio/walden/005.mp3",
     "d": 118.51,
     "t": "COMPLEMENTAL VERSES"
+   },
+   {
+    "r": "audio/walden/006.mp3",
+    "d": 3023.778,
+    "t": "Where I Lived, and What I Lived For"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 158.6,
-  "note": "About 26% of the book is recorded so far (through COMPLEMENTAL VERSES). One more chapter is added every 12 hours."
+  "size_mb": 195.1,
+  "note": "About 32% of the book is recorded so far (through Where I Lived, and What I Lived For). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
