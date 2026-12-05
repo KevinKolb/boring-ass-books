@@ -312,10 +312,15 @@
     "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/008.mp3",
     "d": 1398.979,
     "t": "DR. LANYON'S NARRATIVE"
+   },
+   {
+    "r": "audio/the-strange-case-of-dr-jekyll-and-mr-hyde/009.mp3",
+    "d": 3320.942,
+    "t": "HASTIE LANYON, HENRY JEKYLL'S FULL STATEMENT OF THE CASE"
    }
   ],
-  "size_mb": 112.4,
-  "note": "About 91% of the book is recorded so far (through DR. LANYON'S NARRATIVE). One more chapter is added every 12 hours.",
+  "size_mb": 152.4,
+  "note": "About 99% of the book is recorded so far (through HASTIE LANYON, HENRY JEKYLL'S FULL STATEMENT OF THE CASE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
