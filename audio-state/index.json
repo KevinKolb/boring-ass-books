@@ -256,10 +256,15 @@
     "r": "audio/alice-s-adventures-in-wonderland/012.mp3",
     "d": 938.91,
     "t": "CHAPTER XI. Who Stole the Tarts?"
+   },
+   {
+    "r": "audio/alice-s-adventures-in-wonderland/013.mp3",
+    "d": 1053.947,
+    "t": "CHAPTER XII. Alice\u2019s Evidence"
    }
   ],
-  "size_mb": 145.0,
-  "note": "About 91% of the book is recorded so far (through CHAPTER XI. Who Stole the Tarts?). One more chapter is added every 12 hours.",
+  "size_mb": 157.8,
+  "note": "About 100% of the book is recorded so far (through CHAPTER XII. Alice\u2019s Evidence). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
