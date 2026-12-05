@@ -3566,12 +3566,17 @@
     "r": "audio/robinson-crusoe/008.mp3",
     "d": 1884.254,
     "t": "Chapter VII"
+   },
+   {
+    "r": "audio/robinson-crusoe/009.mp3",
+    "d": 2063.081,
+    "t": "Chapter VIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 241.6,
-  "note": "About 43% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
+  "size_mb": 266.5,
+  "note": "About 47% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
  },
  "the-jungle-book": {
   "parts": [
