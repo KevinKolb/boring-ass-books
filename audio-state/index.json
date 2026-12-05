@@ -4520,11 +4520,16 @@
     "r": "audio/the-odyssey/008.mp3",
     "d": 2731.721,
     "t": "Book VIII"
+   },
+   {
+    "r": "audio/the-odyssey/009.mp3",
+    "d": 2704.867,
+    "t": "Book IX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 220.7,
-  "note": "About 32% of the book is recorded so far (through Book VIII). One more chapter is added every 12 hours."
+  "size_mb": 253.2,
+  "note": "About 36% of the book is recorded so far (through Book IX). One more chapter is added every 12 hours."
  }
 }
