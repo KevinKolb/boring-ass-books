@@ -652,10 +652,15 @@
     "r": "audio/the-picture-of-dorian-gray/012.mp3",
     "d": 480.387,
     "t": "CHAPTER 11 (continued)"
+   },
+   {
+    "r": "audio/the-picture-of-dorian-gray/013.mp3",
+    "d": 1291.022,
+    "t": "CHAPTER 12"
    }
   ],
-  "size_mb": 314.8,
-  "note": "About 58% of the book is recorded so far (through CHAPTER 11 (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 330.4,
+  "note": "About 61% of the book is recorded so far (through CHAPTER 12). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 210
  },
