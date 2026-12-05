@@ -850,10 +850,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/019.mp3",
     "d": 447.699,
     "t": "21. The Lion Becomes the King of Beasts"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/020.mp3",
+    "d": 465.379,
+    "t": "22. The Country of the Quadlings"
    }
   ],
-  "size_mb": 219.4,
-  "note": "About 93% of the book is recorded so far (through 21. The Lion Becomes the King of Beasts). One more chapter is added every 12 hours.",
+  "size_mb": 225.2,
+  "note": "About 96% of the book is recorded so far (through 22. The Country of the Quadlings). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
