@@ -1176,10 +1176,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/007.mp3",
     "d": 3055.417,
     "t": "ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/008.mp3",
+    "d": 1701.31,
+    "t": "ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY (continued)"
    }
   ],
-  "size_mb": 187.0,
-  "note": "About 30% of the book is recorded so far (through ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY). One more chapter is added every 12 hours.",
+  "size_mb": 207.6,
+  "note": "About 33% of the book is recorded so far (through ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
