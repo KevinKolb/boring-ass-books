@@ -418,10 +418,15 @@
     "r": "audio/peter-pan/009.mp3",
     "d": 1027.011,
     "t": "Chapter 10 THE HAPPY HOME"
+   },
+   {
+    "r": "audio/peter-pan/010.mp3",
+    "d": 1229.625,
+    "t": "Chapter 11 WENDY'S STORY"
    }
   ],
-  "size_mb": 174.2,
-  "note": "About 61% of the book is recorded so far (through Chapter 10 THE HAPPY HOME). One more chapter is added every 12 hours.",
+  "size_mb": 189.1,
+  "note": "About 69% of the book is recorded so far (through Chapter 11 WENDY'S STORY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
