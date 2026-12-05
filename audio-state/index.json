@@ -2750,12 +2750,17 @@
     "r": "audio/the-island-of-doctor-moreau/007.mp3",
     "d": 497.097,
     "t": "VIII. THE CRYING OF THE PUMA"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/008.mp3",
+    "d": 1702.345,
+    "t": "IX. THE THING IN THE FOREST"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 65.4,
-  "note": "About 26% of the book is recorded so far (through VIII. THE CRYING OF THE PUMA). One more chapter is added every 12 hours."
+  "size_mb": 86.0,
+  "note": "About 29% of the book is recorded so far (through IX. THE THING IN THE FOREST). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
