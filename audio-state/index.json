@@ -1171,10 +1171,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/006.mp3",
     "d": 473.71,
     "t": "ADVENTURE III. A CASE OF IDENTITY (continued)"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/007.mp3",
+    "d": 3055.417,
+    "t": "ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY"
    }
   ],
-  "size_mb": 150.2,
-  "note": "About 24% of the book is recorded so far (through ADVENTURE III. A CASE OF IDENTITY (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 187.0,
+  "note": "About 30% of the book is recorded so far (through ADVENTURE IV. THE BOSCOMBE VALLEY MYSTERY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
