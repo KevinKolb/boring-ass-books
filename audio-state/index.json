@@ -795,10 +795,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/008.mp3",
     "d": 925.449,
     "t": "8. The Deadly Poppy Field"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/009.mp3",
+    "d": 2898.009,
+    "t": "9. The Queen of the Field Mice"
    }
   ],
-  "size_mb": 83.0,
-  "note": "About 34% of the book is recorded so far (through 8. The Deadly Poppy Field). One more chapter is added every 12 hours.",
+  "size_mb": 118.0,
+  "note": "About 49% of the book is recorded so far (through 9. The Queen of the Field Mice). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
