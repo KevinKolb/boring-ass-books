@@ -2780,12 +2780,17 @@
     "r": "audio/the-island-of-doctor-moreau/013.mp3",
     "d": 1967.555,
     "t": "XIV. DOCTOR MOREAU EXPLAINS"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/014.mp3",
+    "d": 1007.246,
+    "t": "XV. CONCERNING THE BEAST FOLK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 154.9,
-  "note": "About 57% of the book is recorded so far (through XIV. DOCTOR MOREAU EXPLAINS). One more chapter is added every 12 hours."
+  "size_mb": 167.1,
+  "note": "About 59% of the book is recorded so far (through XV. CONCERNING THE BEAST FOLK). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
