@@ -3184,12 +3184,17 @@
     "r": "audio/the-jungle-book/007.mp3",
     "d": 152.942,
     "t": "\u201cTiger! Tiger!\u201d (continued)"
+   },
+   {
+    "r": "audio/the-jungle-book/008.mp3",
+    "d": 297.63,
+    "t": "Mowgli\u2019s Song"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 138.0,
-  "note": "About 46% of the book is recorded so far (through \u201cTiger! Tiger!\u201d (continued)). One more chapter is added every 12 hours."
+  "size_mb": 141.7,
+  "note": "About 49% of the book is recorded so far (through Mowgli\u2019s Song). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
