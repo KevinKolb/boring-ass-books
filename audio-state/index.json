@@ -4236,12 +4236,17 @@
     "r": "audio/the-prince/007.mp3",
     "d": 1332.482,
     "t": "Chapter VII"
+   },
+   {
+    "r": "audio/the-prince/008.mp3",
+    "d": 810.905,
+    "t": "Chapter VIII"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 57.8,
-  "note": "About 29% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
+  "size_mb": 67.7,
+  "note": "About 33% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
  },
  "the-art-of-public-speaking": {
   "parts": [
