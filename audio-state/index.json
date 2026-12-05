@@ -1504,12 +1504,17 @@
     "r": "audio/walden/006.mp3",
     "d": 3023.778,
     "t": "Where I Lived, and What I Lived For"
+   },
+   {
+    "r": "audio/walden/007.mp3",
+    "d": 1961.885,
+    "t": "Reading"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 195.1,
-  "note": "About 32% of the book is recorded so far (through Where I Lived, and What I Lived For). One more chapter is added every 12 hours."
+  "size_mb": 218.8,
+  "note": "About 34% of the book is recorded so far (through Reading). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
