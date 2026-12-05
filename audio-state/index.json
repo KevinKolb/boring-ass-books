@@ -1198,12 +1198,17 @@
     "r": "audio/meditations/011.mp3",
     "d": 2359.945,
     "t": "THE ELEVENTH BOOK"
+   },
+   {
+    "r": "audio/meditations/012.mp3",
+    "d": 1960.883,
+    "t": "THE TWELFTH BOOK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 343.2,
-  "note": "About 93% of the book is recorded so far (through THE ELEVENTH BOOK). One more chapter is added every 12 hours."
+  "size_mb": 366.8,
+  "note": "Complete recording."
  },
  "the-crowd": {
   "parts": [
