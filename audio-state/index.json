@@ -2043,12 +2043,17 @@
     "r": "audio/through-the-looking-glass/006.mp3",
     "d": 1509.059,
     "t": "CHAPTER V. Wool and Water"
+   },
+   {
+    "r": "audio/through-the-looking-glass/007.mp3",
+    "d": 1551.555,
+    "t": "CHAPTER VI. Humpty Dumpty"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 88.4,
-  "note": "About 46% of the book is recorded so far (through CHAPTER V. Wool and Water). One more chapter is added every 12 hours."
+  "size_mb": 107.1,
+  "note": "About 60% of the book is recorded so far (through CHAPTER VI. Humpty Dumpty). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
