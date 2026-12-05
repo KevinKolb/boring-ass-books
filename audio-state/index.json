@@ -2775,12 +2775,17 @@
     "r": "audio/the-island-of-doctor-moreau/012.mp3",
     "d": 765.273,
     "t": "XIII. A PARLEY"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/013.mp3",
+    "d": 1967.555,
+    "t": "XIV. DOCTOR MOREAU EXPLAINS"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 131.2,
-  "note": "About 51% of the book is recorded so far (through XIII. A PARLEY). One more chapter is added every 12 hours."
+  "size_mb": 154.9,
+  "note": "About 57% of the book is recorded so far (through XIV. DOCTOR MOREAU EXPLAINS). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
