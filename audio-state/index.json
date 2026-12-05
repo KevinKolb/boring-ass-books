@@ -2073,12 +2073,17 @@
     "r": "audio/through-the-looking-glass/009.mp3",
     "d": 1920.514,
     "t": "CHAPTER VIII. \u2018It\u2019s my own Invention\u2019"
+   },
+   {
+    "r": "audio/through-the-looking-glass/010.mp3",
+    "d": 2015.806,
+    "t": "CHAPTER IX. Queen Alice"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 146.1,
-  "note": "About 82% of the book is recorded so far (through CHAPTER VIII. \u2018It\u2019s my own Invention\u2019). One more chapter is added every 12 hours."
+  "size_mb": 170.4,
+  "note": "About 97% of the book is recorded so far (through CHAPTER IX. Queen Alice). One more chapter is added every 12 hours."
  },
  "struwwelpeter": {
   "parts": [
