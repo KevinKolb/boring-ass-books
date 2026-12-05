@@ -4545,11 +4545,16 @@
     "r": "audio/the-odyssey/010.mp3",
     "d": 2653.294,
     "t": "Book X"
+   },
+   {
+    "r": "audio/the-odyssey/011.mp3",
+    "d": 2880.638,
+    "t": "Book XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 285.1,
-  "note": "About 41% of the book is recorded so far (through Book X). One more chapter is added every 12 hours."
+  "size_mb": 319.8,
+  "note": "About 46% of the book is recorded so far (through Book XI). One more chapter is added every 12 hours."
  }
 }
