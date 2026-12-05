@@ -2800,12 +2800,17 @@
     "r": "audio/the-island-of-doctor-moreau/017.mp3",
     "d": 1952.585,
     "t": "XVIII. THE FINDING OF MOREAU"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/018.mp3",
+    "d": 902.094,
+    "t": "XX. ALONE WITH THE BEAST FOLK"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 227.0,
-  "note": "About 86% of the book is recorded so far (through XVIII. THE FINDING OF MOREAU). One more chapter is added every 12 hours."
+  "size_mb": 238.0,
+  "note": "About 91% of the book is recorded so far (through XX. ALONE WITH THE BEAST FOLK). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
