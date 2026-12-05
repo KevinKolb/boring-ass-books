@@ -4015,12 +4015,17 @@
     "r": "audio/the-science-of-getting-rich/007.mp3",
     "d": 584.099,
     "t": "Chapter VII"
+   },
+   {
+    "r": "audio/the-science-of-getting-rich/008.mp3",
+    "d": 672.777,
+    "t": "Chapter VIII"
    }
   ],
   "sample": true,
   "sd": 258,
-  "size_mb": 62.0,
-  "note": "About 39% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
+  "size_mb": 70.2,
+  "note": "About 45% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
  },
  "the-art-of-war": {
   "parts": [
