@@ -1109,10 +1109,15 @@
     "r": "audio/the-secret-garden/009.mp3",
     "d": 1847.865,
     "t": "X. DICKON"
+   },
+   {
+    "r": "audio/the-secret-garden/010.mp3",
+    "d": 1230.259,
+    "t": "XI. THE NEST OF THE MISSEL THRUSH"
    }
   ],
-  "size_mb": 162.5,
-  "note": "About 31% of the book is recorded so far (through X. DICKON). One more chapter is added every 12 hours.",
+  "size_mb": 177.4,
+  "note": "About 36% of the book is recorded so far (through XI. THE NEST OF THE MISSEL THRUSH). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
