@@ -1246,10 +1246,15 @@
     "r": "audio/the-adventures-of-sherlock-holmes/021.mp3",
     "d": 2932.286,
     "t": "XI. THE ADVENTURE OF THE BERYL CORONET"
+   },
+   {
+    "r": "audio/the-adventures-of-sherlock-holmes/022.mp3",
+    "d": 1737.587,
+    "t": "XI. THE ADVENTURE OF THE BERYL CORONET (continued)"
    }
   ],
-  "size_mb": 549.3,
-  "note": "About 89% of the book is recorded so far (through XI. THE ADVENTURE OF THE BERYL CORONET). One more chapter is added every 12 hours.",
+  "size_mb": 570.3,
+  "note": "About 92% of the book is recorded so far (through XI. THE ADVENTURE OF THE BERYL CORONET (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
