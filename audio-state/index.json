@@ -521,10 +521,15 @@
     "r": "audio/the-wind-in-the-willows/010.mp3",
     "d": 2981.838,
     "t": "X. THE FURTHER ADVENTURES OF TOAD"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/011.mp3",
+    "d": 3070.643,
+    "t": "XI. \u2018LIKE SUMMER TEMPESTS CAME HIS TEARS\u2019"
    }
   ],
-  "size_mb": 295.9,
-  "note": "About 81% of the book is recorded so far (through X. THE FURTHER ADVENTURES OF TOAD). One more chapter is added every 12 hours.",
+  "size_mb": 332.9,
+  "note": "About 92% of the book is recorded so far (through XI. \u2018LIKE SUMMER TEMPESTS CAME HIS TEARS\u2019). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
