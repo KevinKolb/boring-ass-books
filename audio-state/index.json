@@ -1731,12 +1731,17 @@
     "r": "audio/struwwelpeter/007.mp3",
     "d": 205.262,
     "t": "The Story of Johnny Head-in-Air"
+   },
+   {
+    "r": "audio/struwwelpeter/008.mp3",
+    "d": 97.102,
+    "t": "The Story of Flying Robert"
    }
   ],
   "sample": true,
   "sd": 37,
-  "size_mb": 15.8,
-  "note": "About 93% of the book is recorded so far (through The Story of Johnny Head-in-Air). One more chapter is added every 12 hours."
+  "size_mb": 17.1,
+  "note": "Complete recording."
  },
  "the-war-of-the-worlds": {
   "parts": [
