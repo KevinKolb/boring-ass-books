@@ -3643,12 +3643,17 @@
     "r": "audio/the-art-of-war/011.mp3",
     "d": 309.747,
     "t": "Chapter XII"
+   },
+   {
+    "r": "audio/the-art-of-war/012.mp3",
+    "d": 462.243,
+    "t": "Chapter XIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 73.2,
-  "note": "About 93% of the book is recorded so far (through Chapter XII). One more chapter is added every 12 hours."
+  "size_mb": 78.9,
+  "note": "Complete recording."
  },
  "the-prince": {
   "parts": [
