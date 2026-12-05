@@ -516,10 +516,15 @@
     "r": "audio/the-wind-in-the-willows/009.mp3",
     "d": 3068.989,
     "t": "IX. WAYFARERS ALL"
+   },
+   {
+    "r": "audio/the-wind-in-the-willows/010.mp3",
+    "d": 2981.838,
+    "t": "X. THE FURTHER ADVENTURES OF TOAD"
    }
   ],
-  "size_mb": 259.9,
-  "note": "About 70% of the book is recorded so far (through IX. WAYFARERS ALL). One more chapter is added every 12 hours.",
+  "size_mb": 295.9,
+  "note": "About 81% of the book is recorded so far (through X. THE FURTHER ADVENTURES OF TOAD). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
