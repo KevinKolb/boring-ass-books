@@ -3087,12 +3087,17 @@
     "r": "audio/the-autobiography-of-benjamin-franklin/004.mp3",
     "d": 1228.67,
     "t": "Opening (continued)"
+   },
+   {
+    "r": "audio/the-autobiography-of-benjamin-franklin/005.mp3",
+    "d": 3236.829,
+    "t": "Letter from Mr. Benjamin Vaughan. \"PARIS, January 31, 1783"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 164.4,
-  "note": "About 39% of the book is recorded so far (through Opening (continued)). One more chapter is added every 12 hours."
+  "size_mb": 203.4,
+  "note": "About 51% of the book is recorded so far (through Letter from Mr. Benjamin Vaughan. \"PARIS, January 31, 1783). One more chapter is added every 12 hours."
  },
  "the-science-of-getting-rich": {
   "parts": [
