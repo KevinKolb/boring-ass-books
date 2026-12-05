@@ -3284,12 +3284,17 @@
     "r": "audio/the-jungle-book/017.mp3",
     "d": 2817.395,
     "t": "Her Majesty\u2019s Servants"
+   },
+   {
+    "r": "audio/the-jungle-book/018.mp3",
+    "d": 29.859,
+    "t": "Parade Song of the Camp Animals, ELEPHANTS OF THE GUN TEAMS"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 301.1,
-  "note": "About 98% of the book is recorded so far (through Her Majesty\u2019s Servants). One more chapter is added every 12 hours."
+  "size_mb": 301.6,
+  "note": "About 99% of the book is recorded so far (through Parade Song of the Camp Animals, ELEPHANTS OF THE GUN TEAMS). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
