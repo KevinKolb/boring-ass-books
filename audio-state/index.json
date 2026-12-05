@@ -2760,12 +2760,17 @@
     "r": "audio/the-island-of-doctor-moreau/009.mp3",
     "d": 595.598,
     "t": "X. THE CRYING OF THE MAN"
+   },
+   {
+    "r": "audio/the-island-of-doctor-moreau/010.mp3",
+    "d": 945.753,
+    "t": "XI. THE HUNTING OF THE MAN"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 93.3,
-  "note": "About 33% of the book is recorded so far (through X. THE CRYING OF THE MAN). One more chapter is added every 12 hours."
+  "size_mb": 104.8,
+  "note": "About 37% of the book is recorded so far (through XI. THE HUNTING OF THE MAN). One more chapter is added every 12 hours."
  },
  "pride-and-prejudice": {
   "parts": [
