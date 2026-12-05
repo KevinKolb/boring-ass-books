@@ -1564,12 +1564,17 @@
     "r": "audio/walden/017.mp3",
     "d": 2366.285,
     "t": "Brute Neighbors"
+   },
+   {
+    "r": "audio/walden/018.mp3",
+    "d": 2872.829,
+    "t": "House-Warming"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 468.0,
-  "note": "About 72% of the book is recorded so far (through Brute Neighbors). One more chapter is added every 12 hours."
+  "size_mb": 502.7,
+  "note": "About 77% of the book is recorded so far (through House-Warming). One more chapter is added every 12 hours."
  },
  "pinocchio": {
   "parts": [
