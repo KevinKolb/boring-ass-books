@@ -221,10 +221,15 @@
     "r": "audio/alice-s-adventures-in-wonderland/005.mp3",
     "d": 612.638,
     "t": "CHAPTER VI. Pig and Pepper"
+   },
+   {
+    "r": "audio/alice-s-adventures-in-wonderland/006.mp3",
+    "d": 39.891,
+    "t": "CHORUS"
    }
   ],
-  "size_mb": 70.2,
-  "note": "About 33% of the book is recorded so far (through CHAPTER VI. Pig and Pepper). One more chapter is added every 12 hours.",
+  "size_mb": 70.8,
+  "note": "About 33% of the book is recorded so far (through CHORUS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
