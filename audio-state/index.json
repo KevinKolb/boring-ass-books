@@ -780,10 +780,15 @@
     "r": "audio/the-wonderful-wizard-of-oz/005.mp3",
     "d": 951.059,
     "t": "5. The Rescue of the Tin Woodman"
+   },
+   {
+    "r": "audio/the-wonderful-wizard-of-oz/006.mp3",
+    "d": 726.91,
+    "t": "6. The Cowardly Lion"
    }
   ],
-  "size_mb": 52.1,
-  "note": "About 21% of the book is recorded so far (through 5. The Rescue of the Tin Woodman). One more chapter is added every 12 hours.",
+  "size_mb": 61.0,
+  "note": "About 25% of the book is recorded so far (through 6. The Cowardly Lion). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 128
  },
