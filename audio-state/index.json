@@ -673,10 +673,15 @@
     "r": "audio/carmilla/014.mp3",
     "d": 829.175,
     "t": "XIV. The Meeting"
+   },
+   {
+    "r": "audio/carmilla/015.mp3",
+    "d": 648.158,
+    "t": "XV. Ordeal and Execution"
    }
   ],
-  "size_mb": 160.7,
-  "note": "About 94% of the book is recorded so far (through XIV. The Meeting). One more chapter is added every 12 hours.",
+  "size_mb": 168.6,
+  "note": "About 98% of the book is recorded so far (through XV. Ordeal and Execution). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 138
  },
