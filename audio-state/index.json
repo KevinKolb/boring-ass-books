@@ -646,10 +646,15 @@
     "r": "audio/the-time-machine/009.mp3",
     "d": 1280.494,
     "t": "X. When Night Came"
+   },
+   {
+    "r": "audio/the-time-machine/010.mp3",
+    "d": 1293.929,
+    "t": "XI. The Palace of Green Porcelain"
    }
   ],
-  "size_mb": 139.0,
-  "note": "About 70% of the book is recorded so far (through X. When Night Came). One more chapter is added every 12 hours.",
+  "size_mb": 154.7,
+  "note": "About 75% of the book is recorded so far (through XI. The Palace of Green Porcelain). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
