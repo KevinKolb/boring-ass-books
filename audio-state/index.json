@@ -3304,12 +3304,17 @@
     "r": "audio/the-jungle-book/021.mp3",
     "d": 51.507,
     "t": "SCREW-GUN MULES"
+   },
+   {
+    "r": "audio/the-jungle-book/022.mp3",
+    "d": 50.105,
+    "t": "COMMISSARIAT CAMELS"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 303.4,
-  "note": "About 100% of the book is recorded so far (through SCREW-GUN MULES). One more chapter is added every 12 hours."
+  "size_mb": 304.1,
+  "note": "About 100% of the book is recorded so far (through COMMISSARIAT CAMELS). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
