@@ -3229,12 +3229,17 @@
     "r": "audio/the-jungle-book/012.mp3",
     "d": 2824.393,
     "t": "\u201cRikki-Tikki-Tavi\u201d"
+   },
+   {
+    "r": "audio/the-jungle-book/013.mp3",
+    "d": 91.273,
+    "t": "Darzee\u2019s Chant"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 219.8,
-  "note": "About 73% of the book is recorded so far (through \u201cRikki-Tikki-Tavi\u201d). One more chapter is added every 12 hours."
+  "size_mb": 221.0,
+  "note": "About 74% of the book is recorded so far (through Darzee\u2019s Chant). One more chapter is added every 12 hours."
  },
  "the-autobiography-of-benjamin-franklin": {
   "parts": [
