@@ -1,4 +1,25 @@
 {
+ "alice-s-adventures-in-wonderland": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
+  "ambience": "thunderstorm",
+  "files": [
+   "alice-s-adventures-in-wonderland.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "alice-s-adventures-in-wonderland.mp4": {
+    "title": "Alice\u2019s Adventures in Wonderland | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/alice-s-adventures-in-wonderland/\nMore sleepy books: https://boringassbooks.com\n\nAlice\u2019s Adventures in Wonderland by Lewis Carroll (1865), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA bored girl follows a waistcoated rabbit down a hole and meets a rude caterpillar, a mad tea party, and a queen who mostly wants heads.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/alice-s-adventures-in-wonderland/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER I. Down the Rabbit-Hole\n17:17 CHAPTER II. The Pool of Tears\n33:36 CHAPTER III. A Caucus-Race and a Long Tale\n47:42 CHAPTER IV. The Rabbit Sends in a Little Bill\n1:08:23 CHAPTER V. Advice from a Caterpillar\n1:26:07 CHAPTER VI. Pig and Pepper\n1:47:07 CHAPTER VII. A Mad Tea-Party\n2:06:01 CHAPTER VIII. The Queen\u2019s Croquet-Ground\n2:26:39 CHAPTER IX. The Mock Turtle\u2019s Story\n2:45:39 CHAPTER X. The Lobster Quadrille\n3:02:52 CHAPTER XI. Who Stole the Tarts?\n3:18:31 CHAPTER XII. Alice\u2019s Evidence",
+    "tags": "Alice\u2019s Adventures in Wonderland, Lewis Carroll, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, children, fantasy, short"
+   }
+  },
+  "download": {
+   "alice-s-adventures-in-wonderland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/alice-s-adventures-in-wonderland.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/thumbnail.jpg"
+  }
+ },
  "carmilla": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\carmilla",
