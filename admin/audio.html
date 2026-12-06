@@ -39,6 +39,11 @@ td{padding:7px 10px;border-bottom:1px solid #141d2e;vertical-align:middle}
 td.n,th.n{text-align:right}
 .wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
 .pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid}
+.kitbtn,.copy{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.kitrow td{background:#0c1320;padding:14px 16px}.kit .steps{margin:0 0 12px;padding-left:20px;font-size:14px}.kit .steps li{margin:3px 0}
+.kit code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}.kitfile{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.kfname{font-weight:600;margin-bottom:6px}.kf{margin:0 0 10px}.kfh{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:12.5px;margin-bottom:4px}
+.kf input,.kf textarea{width:100%;background:#101826;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13.5px/1.45 system-ui,sans-serif;resize:vertical}
 .pill.up{color:var(--good);border-color:#7fc8a055}.pill.made{color:var(--ink);border-color:#f1e9d655}.pill.making{color:#e89a9a;border-color:#e89a9a55}.pill.wait{color:var(--mute);border-color:#9aa4b844}.live.yt{color:#e89a9a!important}
 .pill.c{color:var(--good);border-color:#7fc8a055}.pill.p{color:var(--gold);border-color:#e8c98a55}.pill.z{color:var(--mute);border-color:#9aa4b844}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
@@ -62,7 +67,7 @@ td.n,th.n{text-align:right}
 <h2>YouTube videos</h2>
 <p class="sub">Farms make a video for each fully recorded book and keep it on that computer, in the farm's videos folder. Listed in <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a>.</p>
 <div class="filters" id="vfilters"></div>
-<div class="wrap"><table><thead><tr><th>Book</th><th>Video</th><th>Computer</th><th>Made</th><th>Background</th></tr></thead><tbody id="videos"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>Book</th><th>Video</th><th>Computer</th><th>Made</th><th>Background</th><th></th></tr></thead><tbody id="videos"></tbody></table></div>
 
 <h2>Progress over time</h2>
 <div class="charts">
@@ -225,6 +230,23 @@ function renderRecent(now){
 
 var LIVE=[],vfilter='all',VL={up:'Uploaded',made:'Made, not uploaded',making:'Being made',wait:'Waiting for a farm',none:''};
 function vpill(s){var v=vstatus(s,LIVE);return v==='none'?'<span class="small">–</span>':'<span class="pill '+v+'">'+VL[v]+'</span>'}
+var OPEN={};
+function kit(s,v){
+  var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
+  var h='<div class="kit"><ol class="steps"><li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.</li>'
+    +'<li><a href="https://www.youtube.com/upload" target="_blank" rel="noopener">Open YouTube upload</a> and drag in the video file'+(files.length>1?'s (one upload each)':'')+'.</li>'
+    +'<li>Paste the title, description and tags below. Chapters come from the times in the description. Set the thumbnail to <code>thumbnail.jpg</code> from the same folder.</li>'
+    +'<li>Under Audience pick "No, it\'s not made for kids". Under Altered content, pick Yes (the voice is AI).</li>'
+    +'<li>When it\'s live, mark it uploaded: set <code>"uploaded": true</code> for '+esc(s)+' in <a href="https://github.com/KevinKolb/boring-ass-books/edit/main/youtube/videos.json" target="_blank" rel="noopener">videos.json</a>, or just ask Claude.</li></ol>';
+  files.forEach(function(f){var p=paste[f];
+    h+='<div class="kitfile"><div class="kfname">'+esc(f)+'</div>';
+    if(!p){h+='<p class="small">The text for this video is in <code>'+esc(f.replace(/\.mp4$/,'.txt'))+'</code> in the same folder.</p></div>';return}
+    [['Title',p.title,1],['Description',p.description,0],['Tags',p.tags,1]].forEach(function(x){
+      h+='<div class="kf"><div class="kfh"><span>'+x[0]+(x[0]==='Title'?' <span class="small">('+x[1].length+'/100)</span>':'')+'</span><button class="copy">Copy</button></div>'
+        +(x[2]?'<input readonly value="'+esc(x[1])+'">':'<textarea readonly rows="8">'+esc(x[1])+'</textarea>')+'</div>'});
+    h+='</div>'});
+  return h+'</div>';
+}
 function renderVideos(){
   var slugs=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(s){if(slugs.indexOf(s)<0)slugs.push(s)});
   slugs=slugs.filter(function(s){return vstatus(s,LIVE)!=='none'});
@@ -234,8 +256,12 @@ function renderVideos(){
   var rank={making:0,made:1,up:2,wait:3};
   $('videos').innerHTML=slugs.filter(function(s){return vfilter==='all'||vstatus(s,LIVE)===vfilter}).sort(function(a,b){return rank[vstatus(a,LIVE)]-rank[vstatus(b,LIVE)]||((VIDS[b]||{}).made||'').localeCompare((VIDS[a]||{}).made||'')||title(a).localeCompare(title(b))})
     .map(function(s){var v=VIDS[s],mk=LIVE.filter(function(f){return f.video&&f.slug===s})[0];
-      return'<tr><td>'+esc(title(s))+'</td><td>'+vpill(s)+'</td><td>'+(v?esc(v.computer):mk?esc(mk.who):'<span class="small">–</span>')+'</td><td>'+(v&&v.made?esc(v.made):mk?'started '+ago(Date.now()-mk.t):'<span class="small">–</span>')+'</td><td>'+(v&&v.ambience?esc(v.ambience):'<span class="small">–</span>')+'</td></tr>'}).join('')
-    ||'<tr><td colspan="5" class="small">No books here.</td></tr>';
+      return'<tr><td>'+esc(title(s))+'</td><td>'+vpill(s)+'</td><td>'+(v?esc(v.computer):mk?esc(mk.who):'<span class="small">–</span>')+'</td><td>'+(v&&v.made?esc(v.made):mk?'started '+ago(Date.now()-mk.t):'<span class="small">–</span>')+'</td><td>'+(v&&v.ambience?esc(v.ambience):'<span class="small">–</span>')+'</td><td>'+(v?'<button class="kitbtn" data-s="'+esc(s)+'" aria-expanded="'+(OPEN[s]?'true':'false')+'">'+(v.uploaded?'Upload details':'Upload to YouTube')+'</button>':'')+'</td></tr>'
+        +(v&&OPEN[s]?'<tr class="kitrow"><td colspan="6">'+kit(s,v)+'</td></tr>':'')}).join('')
+    ||'<tr><td colspan="6" class="small">No books here.</td></tr>';
+  $('videos').querySelectorAll('.kitbtn').forEach(function(b){b.onclick=function(){OPEN[b.dataset.s]=!OPEN[b.dataset.s];renderVideos()}});
+  $('videos').querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var ta=b.parentNode.parentNode.querySelector('textarea,input');
+    (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).catch(function(){ta.select();document.execCommand('copy')}).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)})}});
 }
 
 var FL=[['all','All'],['p','In progress'],['c','Complete'],['z','Not started']];
