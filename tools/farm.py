@@ -236,6 +236,21 @@ def publish_video(slug, entry):
     return False
 
 
+def paste_texts(out, files):
+    """Title, description and tags of each video file, read from the .txt make_youtube.py wrote next to it,
+    so the stats page (admin/audio.html) can offer them with copy buttons."""
+    res = {}
+    for f in files:
+        try:
+            txt = open(os.path.join(out, os.path.splitext(f)[0] + '.txt'), encoding='utf-8').read()
+            head, _, rest = txt.partition('--- DESCRIPTION ---')
+            desc, _, tags = rest.partition('--- TAGS ---')
+            res[f] = {'title': head.strip(), 'description': desc.strip(), 'tags': tags.strip()}
+        except OSError:
+            pass
+    return res
+
+
 def make_video(skip):
     """Make the YouTube video for one finished book that has none yet. True if one was made."""
     import shutil
@@ -272,7 +287,8 @@ def make_video(skip):
         info = json.load(open(os.path.join(out, 'info.json'), encoding='utf-8'))
         log(f'video done in {(time.time() - t0) / 60:.0f} min: {out}')
         publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
-                             'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False})
+                             'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False,
+                             'paste': paste_texts(out, info['files'])})
         return True
     finally:
         release('yt-' + slug)
