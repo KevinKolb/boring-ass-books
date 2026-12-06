@@ -4580,11 +4580,16 @@
     "r": "audio/the-odyssey/013.mp3",
     "d": 2000.563,
     "t": "Book XIII"
+   },
+   {
+    "r": "audio/the-odyssey/014.mp3",
+    "d": 2518.051,
+    "t": "Book XIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 369.8,
-  "note": "About 54% of the book is recorded so far (through Book XIII). One more chapter is added every 12 hours."
+  "size_mb": 400.1,
+  "note": "About 57% of the book is recorded so far (through Book XIV). One more chapter is added every 12 hours."
  }
 }
