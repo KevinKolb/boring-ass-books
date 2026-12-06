@@ -1458,10 +1458,15 @@
     "r": "audio/treasure-island/032.mp3",
     "d": 996.419,
     "t": "33. The Fall of a Chieftain"
+   },
+   {
+    "r": "audio/treasure-island/033.mp3",
+    "d": 942.745,
+    "t": "34. And Last"
    }
   ],
-  "size_mb": 395.9,
-  "note": "About 98% of the book is recorded so far (through 33. The Fall of a Chieftain). One more chapter is added every 12 hours.",
+  "size_mb": 407.4,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
