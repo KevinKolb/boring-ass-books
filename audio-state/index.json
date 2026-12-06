@@ -363,10 +363,15 @@
     "r": "audio/dracula/041.mp3",
     "d": 170.867,
     "t": "NOTE"
+   },
+   {
+    "r": "audio/dracula/042.mp3",
+    "d": 89.609,
+    "t": "JONATHAN HARKER, THE END"
    }
   ],
-  "size_mb": 938.2,
-  "note": "About 98% of the book is recorded so far (through NOTE). One more chapter is added every 12 hours.",
+  "size_mb": 939.4,
+  "note": "About 99% of the book is recorded so far (through JONATHAN HARKER, THE END). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
