@@ -1144,10 +1144,15 @@
     "r": "audio/the-secret-garden/016.mp3",
     "d": 1127.529,
     "t": "XVII. A TANTRUM"
+   },
+   {
+    "r": "audio/the-secret-garden/017.mp3",
+    "d": 1071.945,
+    "t": "XVIII. \u201cTHA\u2019 MUNNOT WASTE NO TIME\u201d"
    }
   ],
-  "size_mb": 288.3,
-  "note": "About 64% of the book is recorded so far (through XVII. A TANTRUM). One more chapter is added every 12 hours.",
+  "size_mb": 301.3,
+  "note": "About 66% of the book is recorded so far (through XVIII. \u201cTHA\u2019 MUNNOT WASTE NO TIME\u201d). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
