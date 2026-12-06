@@ -1902,12 +1902,17 @@
     "r": "audio/the-adventures-of-tom-sawyer/021.mp3",
     "d": 1199.193,
     "t": "CHAPTER XXI"
+   },
+   {
+    "r": "audio/the-adventures-of-tom-sawyer/022.mp3",
+    "d": 542.83,
+    "t": "CHAPTER XXII"
    }
   ],
   "sample": true,
   "sd": 102,
-  "size_mb": 281.0,
-  "note": "About 60% of the book is recorded so far (through CHAPTER XXI). One more chapter is added every 12 hours."
+  "size_mb": 287.7,
+  "note": "About 61% of the book is recorded so far (through CHAPTER XXII). One more chapter is added every 12 hours."
  },
  "adventures-of-huckleberry-finn": {
   "parts": [
