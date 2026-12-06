@@ -1749,12 +1749,17 @@
     "r": "audio/tarzan-of-the-apes/030.mp3",
     "d": 1341.294,
     "t": "XXIV. Lost Treasure"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/031.mp3",
+    "d": 229.63,
+    "t": "XXV. The Outpost of the World"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 465.8,
-  "note": "About 78% of the book is recorded so far (through XXIV. Lost Treasure). One more chapter is added every 12 hours."
+  "size_mb": 468.7,
+  "note": "About 78% of the book is recorded so far (through XXV. The Outpost of the World). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
