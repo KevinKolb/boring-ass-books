@@ -33,6 +33,7 @@ AMBIENCE = {
     "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan",
     "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space",
 }
+TARGET_LUFS = -14.0    # YouTube's playback reference; ads play at about this level, so no jump when one comes on
 MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html)
 HOLD = 45              # seconds the cover is fully visible
 FADE = 30              # seconds for the cover to fade to black
@@ -125,6 +126,21 @@ def cpath(p):
     return os.path.abspath(p).replace("\\", "/").replace("'", "'\\''")
 
 
+def loudness_gain(alist, ambwav, mix, seconds):
+    """dB to add so the mix lands on TARGET_LUFS, measured on its first `seconds` (the narration is even throughout)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-f", "concat", "-safe", "0", "-i", alist,
+                        "-f", "concat", "-safe", "0", "-i", alist,    # placeholder so input numbers match the real mix
+                        "-stream_loop", "-1", "-i", ambwav, "-t", "%.2f" % seconds,
+                        "-filter_complex", mix + ",ebur128=framelog=quiet[o]", "-map", "[o]", "-f", "null", "-"],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    if r.returncode or not m:
+        sys.stderr.write(r.stderr[-2000:]); sys.exit("loudness measurement failed")
+    gain = max(0.0, min(30.0, TARGET_LUFS - float(m[-1])))
+    print("  measured %.1f LUFS, raising by %.1f dB" % (float(m[-1]), gain), flush=True)
+    return gain
+
+
 def split(parts, max_s):
     groups, cur, t = [], [], 0
     for p in parts:
@@ -198,9 +214,16 @@ def main():
             f.write("file '%s'\n" % cpath(intro))
             f.write(("file '%s'\n" % cpath(black)) * n_black)
         fade_out = max(0, total - 15)
-        af = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo[n];"
-              "[2:a]volume=%s,afade=t=in:d=8[b];"
-              "[n][b]amix=inputs=2:duration=first:normalize=0,afade=t=out:st=%.2f:d=15[o]" % (MEDIUM, fade_out))
+        # Voice lightly compressed, background at Medium under it, then the whole mix raised together
+        # (so the background stays the same amount quieter than the voice) to YouTube's -14 LUFS,
+        # with a limiter so nothing peaks above -2 dB.
+        mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+               "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
+               "[2:a]volume=%s,afade=t=in:d=8[b];"
+               "[n][b]amix=inputs=2:duration=first:normalize=0" % MEDIUM)
+        gain = loudness_gain(alist, ambwav, mix, min(total, 900))
+        af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
+                    "afade=t=out:st=%.2f:d=15[o]" % (gain, fade_out))
         mp4 = os.path.join(out, name + ".mp4")
         print("  rendering", mp4, "(%s)" % hms(total), flush=True)
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", vlist,

@@ -7,8 +7,8 @@ Run it on as many computers as you like, all at once. Each machine:
   3. CLAIMS it, so no other machine picks the same book,
   4. records the next chapter with the Kokoro voice, cover art embedded,
   5. publishes it to main (the live site updates), releases the claim, and repeats.
-  6. after each chapter (and whenever there is nothing to record) it also makes the YouTube video
-     for one finished book that has none yet (tools/make_youtube.py). Videos are saved in the farm
+  0. before recording, it first makes the YouTube video for any finished book that has none yet,
+     one at a time (tools/make_youtube.py). Videos are saved in the farm
      folder (videos, one folder per book) and listed in youtube/videos.json, so no two farms make the same one.
 
 A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
@@ -559,6 +559,8 @@ def main():
             if self_changed(start_hash):                  # the repo has a newer farm.py: let run.bat start it again
                 log('farm script updated, restarting'); sys.exit(RESTART_CODE)
             update_launchers()
+            if not once and make_video(vskip):               # videos for finished books come before more chapters
+                continue
             rows = pick(skip)
             got = None
             for _, _, slug, title, stale in rows:
@@ -568,8 +570,6 @@ def main():
                     got = (slug, title); break
             if not got:
                 if once: log('nothing available right now'); return
-                if make_video(vskip):
-                    continue
                 log('every book is finished or being recorded by another machine; checking again in 10 minutes')
                 time.sleep(600); continue
             try:
@@ -579,11 +579,6 @@ def main():
             if res == 'done':
                 skip.add(got[0])
             fails = 0 if res else fails + 1
-            if res is True and not once:
-                try:
-                    make_video(vskip)
-                except Exception as e:
-                    log(f'video problem: {e}')
             if once: return
             if fails:
                 wait = min(1800, 120 * fails)
