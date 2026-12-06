@@ -1164,10 +1164,15 @@
     "r": "audio/the-secret-garden/020.mp3",
     "d": 1685.971,
     "t": "XXI. BEN WEATHERSTAFF"
+   },
+   {
+    "r": "audio/the-secret-garden/021.mp3",
+    "d": 817.294,
+    "t": "XXII. WHEN THE SUN WENT DOWN"
    }
   ],
-  "size_mb": 358.5,
-  "note": "About 78% of the book is recorded so far (through XXI. BEN WEATHERSTAFF). One more chapter is added every 12 hours.",
+  "size_mb": 368.5,
+  "note": "About 81% of the book is recorded so far (through XXII. WHEN THE SUN WENT DOWN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
