@@ -2453,12 +2453,17 @@
     "r": "audio/winnie-the-pooh/005.mp3",
     "d": 1123.87,
     "t": "WINNIE-THE-POOH, CHAPTER I"
+   },
+   {
+    "r": "audio/winnie-the-pooh/006.mp3",
+    "d": 769.443,
+    "t": "CHAPTER II"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 18.4,
-  "note": "About 14% of the book is recorded so far (through WINNIE-THE-POOH, CHAPTER I). One more chapter is added every 12 hours."
+  "size_mb": 27.8,
+  "note": "About 21% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
