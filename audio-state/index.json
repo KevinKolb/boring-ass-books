@@ -273,10 +273,15 @@
     "r": "audio/dracula/023.mp3",
     "d": 2226.147,
     "t": "CHAPTER XVI"
+   },
+   {
+    "r": "audio/dracula/024.mp3",
+    "d": 2691.166,
+    "t": "CHAPTER XVII"
    }
   ],
-  "size_mb": 536.5,
-  "note": "About 58% of the book is recorded so far (through CHAPTER XVI). One more chapter is added every 12 hours.",
+  "size_mb": 568.9,
+  "note": "About 61% of the book is recorded so far (through CHAPTER XVII). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
