@@ -232,7 +232,7 @@ var LIVE=[],vfilter='all',VL={up:'Uploaded',made:'Made, not uploaded',making:'Be
 function vpill(s){var v=vstatus(s,LIVE);return v==='none'?'<span class="small">–</span>':'<span class="pill '+v+'">'+VL[v]+'</span>'}
 var AUTHOR={},OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space"};
 function ambName(k){return AMB[k]||String(k||'').replace(/_/g,' ')}
-function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+(AUTHOR[s]?' · '+AUTHOR[s]:'')+' · '+ambName(v.ambience)}
+function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+(AUTHOR[s]?' · '+AUTHOR[s]:'')+' · Ambience: '+ambName(v.ambience)}
 function kit(s,v){
   var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
   var dl=v.download||{},hasdl=files.length&&files.every(function(f){return dl[f]});
