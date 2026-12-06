@@ -7,6 +7,9 @@ Run it on as many computers as you like, all at once. Each machine:
   3. CLAIMS it, so no other machine picks the same book,
   4. records the next chapter with the Kokoro voice, cover art embedded,
   5. publishes it to main (the live site updates), releases the claim, and repeats.
+  6. after each chapter (and whenever there is nothing to record) it also makes the YouTube video
+     for one finished book that has none yet (tools/make_youtube.py). Videos are saved in the farm
+     folder (videos, one folder per book) and listed in youtube/videos.json, so no two farms make the same one.
 
 A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
 never both get the same book. A claim older than CLAIM_HOURS is treated as abandoned (machine died).
@@ -29,6 +32,7 @@ Settings (environment variables, all optional):
   BAB_NAME      this machine's name in claims (default: the computer name)
   BAB_REMOTE    repo URL (default: https://github.com/KevinKolb/boring-ass-books)
   BAB_CLAIM_HOURS   hours before a claim counts as abandoned (default 12)
+  BAB_VIDEOS    set to 0 to stop this computer making YouTube videos
 """
 import json, os, re, socket, subprocess, sys, time, hashlib, urllib.request, urllib.error
 
@@ -50,6 +54,8 @@ REPO = os.path.join(WORK, 'repo')
 SCRATCH = os.path.join(WORK, 'audiobooks')
 WORKERS = int(os.environ.get('BAB_WORKERS') or max(1, min(8, (os.cpu_count() or 2) - 1)))
 BOOK_DONE = 3                                            # --book: the book is finished (book.bat moves on)
+VIDEOS = os.environ.get('BAB_VIDEOS', '1') != '0'
+VIDEO_DIR = os.path.join(WORK, 'videos')
 RESTART_CODE = 42                                        # run.bat starts the script again on this code (self-update)
 G = ['git', '-C', REPO, '-c', 'core.autocrlf=false', '-c', 'core.longpaths=true',
      '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
@@ -199,6 +205,79 @@ def record(slug, title):
     return True
 
 
+# ---- YouTube videos ------------------------------------------------------------------------------
+
+def videos_made():
+    f = os.path.join(REPO, 'youtube', 'videos.json')
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+
+
+def publish_video(slug, entry):
+    """Add the book to youtube/videos.json on main (same fresh-clone-and-retry dance as audio_sync.push)."""
+    import tempfile, random
+    for attempt in range(6):
+        tmp = tempfile.mkdtemp(prefix='bab-yt-')
+        try:
+            A.clone(tmp)
+            f = os.path.join(tmp, 'youtube', 'videos.json')
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            d = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+            d[slug] = entry
+            A.wjson(f, dict(sorted(d.items())), indent=1)
+            g = ['git', '-C', tmp, '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
+            subprocess.run(g + ['add', '--sparse', 'youtube'], check=True)
+            subprocess.run(g + ['commit', '-q', '-m', f'YouTube video: {slug} ({entry["ambience"]}), on {NAME}'], check=True)
+            if subprocess.run(g + ['push', '-q', 'origin', 'HEAD:main']).returncode == 0:
+                return True
+        finally:
+            A.rmtree(tmp)
+        time.sleep(random.uniform(2, 8))
+    log('could not record the video in youtube/videos.json (it is still saved on this computer)')
+    return False
+
+
+def make_video(skip):
+    """Make the YouTube video for one finished book that has none yet. True if one was made."""
+    import shutil
+    if not VIDEOS or not shutil.which('ffmpeg'):
+        return False
+    ix, live, made = index(), claims(), videos_made()
+    got = None
+    for slug, title in books():
+        e = ix.get(slug, {})
+        if slug in made or slug in skip or not e.get('note', '').startswith('Complete'):
+            continue
+        if not e.get('parts') or any('r' not in x for x in e['parts']):
+            continue
+        c = live.get('yt-' + slug)
+        if c and c[1] < CLAIM_HOURS:
+            continue
+        if c:
+            release('yt-' + slug)
+        if claim('yt-' + slug):
+            got = (slug, title); break
+    if not got:
+        return False
+    slug, title = got
+    out = os.path.join(VIDEO_DIR, slug)
+    try:
+        log(f'making the YouTube video for {title}')
+        t0 = time.time()
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'make_youtube.py'), slug, '--out', out],
+                           env=dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8'))
+        A.rmtree(os.path.join(out, 'sections')) if os.path.isdir(os.path.join(out, 'sections')) else None
+        if r.returncode != 0:
+            log(f'video for {title} failed; this computer will not try it again until restarted')
+            skip.add(slug); return False
+        info = json.load(open(os.path.join(out, 'info.json'), encoding='utf-8'))
+        log(f'video done in {(time.time() - t0) / 60:.0f} min: {out}')
+        publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
+                             'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False})
+        return True
+    finally:
+        release('yt-' + slug)
+
+
 def ago(hours):
     m = int(hours * 60)
     return f'{m} min' if m < 120 else f'{hours:.1f} h'
@@ -214,18 +293,22 @@ def status(watch=False):
         if watch:
             os.system('cls' if os.name == 'nt' else 'clear')
         working = {s: v for s, v in live.items() if v[1] < CLAIM_HOURS}
+        made = videos_made()
         names = sorted({v[0].split(' is recording')[0] for v in working.values()})
         out.append(f'{time.strftime("%H:%M:%S")}   {len(names)} computer(s) recording now' + (f': {", ".join(names)}' if names else ''))
         out.append('')
-        out.append(f'{"book":44} sections  working now')
+        out.append(f'{"book":44} sections  {"video":14} working now')
         for slug, title in books():
             e = ix.get(slug, {})
             c = ''
             if slug in live:
                 who = live[slug][0].split(' is recording')[0]
                 c = f'{who} for {ago(live[slug][1])}' + ('  (STALE, will be taken over)' if live[slug][1] >= CLAIM_HOURS else '')
+            if 'yt-' + slug in live and live['yt-' + slug][1] < CLAIM_HOURS:
+                c = live['yt-' + slug][0].split(' is recording')[0] + ' is making the video'
             done = ' (complete)' if e.get('note', '').startswith('Complete') else ''
-            out.append(f'{title[:43]:44} {len(e.get("parts", [])):>8}{done}  {c}')
+            v = ('on ' + made[slug].get('computer', '?')) if slug in made else ''
+            out.append(f'{title[:43]:44} {len(e.get("parts", [])):>8}{done}  {v[:14]:14} {c}')
         if watch:
             r = git('log', 'origin/main', '--grep=^Audio:', '-8', '--format=%cr  %s', capture=True)
             out += ['', 'Latest published:'] + ['  ' + l for l in r.stdout.splitlines()]
@@ -468,7 +551,7 @@ def main():
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    skip, fails = set(), 0
+    skip, vskip, fails = set(), set(), 0
     log(f'book farm starting on {NAME}; work folder {WORK}')
     while True:
         try:
@@ -485,6 +568,8 @@ def main():
                     got = (slug, title); break
             if not got:
                 if once: log('nothing available right now'); return
+                if make_video(vskip):
+                    continue
                 log('every book is finished or being recorded by another machine; checking again in 10 minutes')
                 time.sleep(600); continue
             try:
@@ -494,6 +579,11 @@ def main():
             if res == 'done':
                 skip.add(got[0])
             fails = 0 if res else fails + 1
+            if res is True and not once:
+                try:
+                    make_video(vskip)
+                except Exception as e:
+                    log(f'video problem: {e}')
             if once: return
             if fails:
                 wait = min(1800, 120 * fails)

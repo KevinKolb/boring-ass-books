@@ -86,7 +86,7 @@ def make_sample(src, dest, seconds=300):
     return min(float(seconds), duration(src))
 
 
-SPARSE = ['/audio-state/', '/tools/', '/index.html', '/books/*/audio/progress.json']  # the repo is huge; only these files are ever checked out
+SPARSE = ['/audio-state/', '/tools/', '/index.html', '/books/*/audio/progress.json', '/youtube/']  # the repo is huge; only these files are ever checked out
 
 
 def rmtree(path):
