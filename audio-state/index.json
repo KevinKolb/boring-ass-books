@@ -2578,12 +2578,17 @@
     "r": "audio/winnie-the-pooh/021.mp3",
     "d": 8.419,
     "t": "HELP! PIGLET (ME)"
+   },
+   {
+    "r": "audio/winnie-the-pooh/022.mp3",
+    "d": 1044.895,
+    "t": "IT'S ME PIGLET, HELP HELP"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 120.0,
-  "note": "About 85% of the book is recorded so far (through HELP! PIGLET (ME)). One more chapter is added every 12 hours."
+  "size_mb": 132.7,
+  "note": "About 92% of the book is recorded so far (through IT'S ME PIGLET, HELP HELP). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
