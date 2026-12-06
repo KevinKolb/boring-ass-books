@@ -1664,12 +1664,17 @@
     "r": "audio/tarzan-of-the-apes/020.mp3",
     "d": 757.614,
     "t": "DEAREST HAZEL:"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/021.mp3",
+    "d": 967.011,
+    "t": "TO HAZEL STRONG, BALTIMORE, MD"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 336.0,
-  "note": "About 53% of the book is recorded so far (through DEAREST HAZEL:). One more chapter is added every 12 hours."
+  "size_mb": 347.7,
+  "note": "About 55% of the book is recorded so far (through TO HAZEL STRONG, BALTIMORE, MD). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
