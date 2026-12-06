@@ -1184,10 +1184,15 @@
     "r": "audio/the-secret-garden/024.mp3",
     "d": 1150.366,
     "t": "XXV. THE CURTAIN"
+   },
+   {
+    "r": "audio/the-secret-garden/025.mp3",
+    "d": 1533.063,
+    "t": "XXVI. \u201cIT\u2019S MOTHER!\u201d"
    }
   ],
-  "size_mb": 430.7,
-  "note": "About 92% of the book is recorded so far (through XXV. THE CURTAIN). One more chapter is added every 12 hours.",
+  "size_mb": 449.3,
+  "note": "About 95% of the book is recorded so far (through XXVI. \u201cIT\u2019S MOTHER!\u201d). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
