@@ -1,0 +1,46 @@
+# Makes a YouTube sleep video for one book (see tools/make_youtube.py).
+# Actions tab -> "YouTube video" -> Run workflow -> pick the book. When it finishes,
+# download the "youtube-<slug>" artifact: the .mp4 (or parts), a .txt with the title,
+# description, chapters and tags to paste, and thumbnail.jpg.
+name: YouTube video
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Book slug, as in books/<slug>/ (e.g. frankenstein, peter-pan)'
+        required: true
+      ambience:
+        description: 'Background sound (random picks one at random)'
+        type: choice
+        default: random
+        options: [random, rain_gentle, rain_heavy, rain_tin_roof, thunderstorm, ocean_waves, creek, wind, fireplace, night_crickets, night_train, cat_purr, fan, brown_noise, deep_drone, outerspace]
+      test_minutes:
+        description: 'Short test render: only the first N minutes (leave empty for the whole book)'
+        required: false
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install pillow==13.0.0
+      - name: Render
+        env:
+          SLUG: ${{ inputs.slug }}
+          AMB: ${{ inputs.ambience }}
+          MINS: ${{ inputs.test_minutes }}
+        run: |
+          args=("$SLUG" --out "out")
+          [ "$AMB" != "random" ] && args+=(--ambience "$AMB")
+          [ -n "$MINS" ] && args+=(--limit-min "$MINS")
+          python3 tools/make_youtube.py "${args[@]}"
+          rm -rf out/sections
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube-${{ inputs.slug }}
+          path: out/
+          compression-level: 0
+          retention-days: 7
