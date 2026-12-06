@@ -2523,12 +2523,17 @@
     "r": "audio/winnie-the-pooh/015.mp3",
     "d": 422.876,
     "t": "CHAPTER VII"
+   },
+   {
+    "r": "audio/winnie-the-pooh/016.mp3",
+    "d": 381.817,
+    "t": "PLAN TO CAPTURE BABY ROO"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 83.4,
-  "note": "About 58% of the book is recorded so far (through CHAPTER VII). One more chapter is added every 12 hours."
+  "size_mb": 88.1,
+  "note": "About 63% of the book is recorded so far (through PLAN TO CAPTURE BABY ROO). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
