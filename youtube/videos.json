@@ -267,8 +267,9 @@
   "download": {
    "tarzan-of-the-apes-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/tarzan-of-the-apes-part1.mp4",
    "tarzan-of-the-apes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/tarzan-of-the-apes-part2.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/thumbnail.jpg"
-  }
+   "Tarzan-of-the-Apes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/Tarzan-of-the-Apes.jpg"
+  },
+  "thumbnail": "Tarzan-of-the-Apes.jpg"
  },
  "the-adventures-of-sherlock-holmes": {
   "computer": "elitebook0001",
