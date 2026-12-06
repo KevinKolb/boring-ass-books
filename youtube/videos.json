@@ -1,4 +1,25 @@
 {
+ "a-christmas-carol": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\a-christmas-carol",
+  "ambience": "deep_drone",
+  "files": [
+   "a-christmas-carol.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "a-christmas-carol.mp4": {
+    "title": "A Christmas Carol by Charles Dickens | Full Audiobook for Sleep | Deep hum | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/a-christmas-carol/\nMore sleepy books: https://boringassbooks.com\n\nA Christmas Carol by Charles Dickens (1843), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nOne miserly man, four ghosts, and a very long night. The original holiday redemption story, shorter than you remember.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/a-christmas-carol/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 STAVE I: MARLEY'S GHOST\n56:24 STAVE II: THE FIRST OF THE THREE SPIRITS\n1:49:14 STAVE III: THE SECOND OF THE THREE SPIRITS\n3:00:28 STAVE IV: THE LAST OF THE SPIRITS\n3:45:21 STAVE V: THE END OF IT",
+    "tags": "A Christmas Carol, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, ghosts, christmas, short"
+   }
+  },
+  "download": {
+   "a-christmas-carol.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-christmas-carol/a-christmas-carol.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-christmas-carol/thumbnail.jpg"
+  }
+ },
  "alice-s-adventures-in-wonderland": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
