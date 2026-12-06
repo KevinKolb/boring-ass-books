@@ -1,4 +1,25 @@
 {
+ "carmilla": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\carmilla",
+  "ambience": "outerspace",
+  "files": [
+   "carmilla.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "carmilla.mp4": {
+    "title": "Carmilla by J. Sheridan Le Fanu | Full Audiobook for Sleep | Outer space | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/carmilla/\nMore sleepy books: https://boringassbooks.com\n\nCarmilla by J. Sheridan Le Fanu (1872), read slowly by a quiet voice with outer space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA lonely girl in a Styrian castle, a charming guest with no past, and a vampire story that beat Dracula by twenty-five years.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/carmilla/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 PROLOGUE\n2:18 I. An Early Fright\n16:59 II. A Guest\n39:20 III. We Compare Notes\n1:00:40 IV. Her Habits--A Saunter\n1:31:33 V. A Wonderful Likeness\n1:42:36 VI. A Very Strange Agony\n1:54:45 VII. Descending\n2:11:37 VIII. Search\n2:22:01 IX. The Doctor\n2:37:08 X. Bereaved\n2:45:46 XI. The Story\n2:58:50 XII. A Petition\n3:12:16 XIII. The Woodman\n3:26:44 XIV. The Meeting\n3:40:33 XV. Ordeal and Execution\n3:51:22 XVI. Conclusion",
+    "tags": "Carmilla, J. Sheridan Le Fanu, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, outer space, public domain, boring books for sleep, gothic, short, vampires"
+   }
+  },
+  "download": {
+   "carmilla.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/carmilla.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/thumbnail.jpg"
+  }
+ },
  "dracula": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\dracula",
