@@ -1614,12 +1614,17 @@
     "r": "audio/tarzan-of-the-apes/015.mp3",
     "d": 1771.198,
     "t": "XIV. At the Mercy of the Jungle"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/016.mp3",
+    "d": 846.835,
+    "t": "XV. The Forest God"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 271.9,
-  "note": "About 42% of the book is recorded so far (through XIV. At the Mercy of the Jungle). One more chapter is added every 12 hours."
+  "size_mb": 282.2,
+  "note": "About 43% of the book is recorded so far (through XV. The Forest God). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
