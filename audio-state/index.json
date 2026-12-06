@@ -1388,10 +1388,15 @@
     "r": "audio/treasure-island/018.mp3",
     "d": 985.625,
     "t": "19. Narrative Resumed by Jim Hawkins: The Garrison in the Stockade"
+   },
+   {
+    "r": "audio/treasure-island/019.mp3",
+    "d": 913.598,
+    "t": "20. Silver's Embassy"
    }
   ],
-  "size_mb": 216.6,
-  "note": "About 56% of the book is recorded so far (through 19. Narrative Resumed by Jim Hawkins: The Garrison in the Stockade). One more chapter is added every 12 hours.",
+  "size_mb": 227.7,
+  "note": "About 59% of the book is recorded so far (through 20. Silver's Embassy). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
