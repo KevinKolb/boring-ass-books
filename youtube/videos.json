@@ -96,5 +96,33 @@
    "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/the-strange-case-of-dr-jekyll-and-mr-hyde.mp4",
    "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/thumbnail.jpg"
   }
+ },
+ "walden": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\walden",
+  "ambience": "outerspace",
+  "files": [
+   "walden-part1.mp4",
+   "walden-part2.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "walden-part1.mp4": {
+    "title": "Walden (Part 1 of 2) by Henry David Thoreau | Audiobook for Sleep | Outer space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/walden/\nMore sleepy books: https://boringassbooks.com\n\nWalden by Henry David Thoreau (1854), read slowly by a quiet voice with outer space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man moves to a cabin by a pond and writes about beans, ice, and thinking. Slow on purpose.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/walden/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Economy\n52:04 Economy (continued)\n1:44:46 Economy (continued)\n2:38:07 Economy (continued)\n3:32:33 Economy (continued)\n3:36:42 COMPLEMENTAL VERSES\n3:38:40 Where I Lived, and What I Lived For\n4:29:04 Reading\n5:01:46 Sounds\n5:51:23 Solitude\n6:20:06 Visitors\n6:59:47 The Bean-Field\n7:34:13 The Village\n7:50:53 The Ponds\n8:41:55 The Ponds (continued)\n9:07:55 Baker Farm\n9:29:44 Higher Laws\n10:05:38 Brute Neighbors",
+    "tags": "Walden, Henry David Thoreau, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, outer space, public domain, boring books for sleep, nature, philosophy, solitude"
+   },
+   "walden-part2.mp4": {
+    "title": "Walden (Part 2 of 2) by Henry David Thoreau | Audiobook for Sleep | Outer space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/walden/\nMore sleepy books: https://boringassbooks.com\n\nWalden by Henry David Thoreau (1854), read slowly by a quiet voice with outer space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man moves to a cabin by a pond and writes about beans, ice, and thinking. Slow on purpose.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/walden/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 House-Warming\n47:52 Former Inhabitants and Winter Visitors\n1:28:19 Winter Animals\n1:59:12 The Pond in Winter\n2:43:25 Spring\n3:35:39 Spring (continued)\n3:41:06 Conclusion",
+    "tags": "Walden, Henry David Thoreau, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, outer space, public domain, boring books for sleep, nature, philosophy, solitude"
+   }
+  },
+  "download": {
+   "walden-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part1.mp4",
+   "walden-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part2.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/thumbnail.jpg"
+  }
  }
 }
