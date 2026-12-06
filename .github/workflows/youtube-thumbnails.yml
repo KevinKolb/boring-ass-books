@@ -1,0 +1,33 @@
+# Renames the thumbnails of the temporary YouTube downloads to <Book-Title>.jpg and updates videos.json.
+# Runs once when this file or the script changes; can be run again from the Actions tab.
+name: YouTube thumbnails
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/youtube-thumbnails.yml, tools/yt_thumbs.py]
+permissions:
+  contents: write
+concurrency:
+  group: youtube-uploaded
+  cancel-in-progress: false
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename and commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/yt_thumbs.py
+            git add youtube/videos.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "YouTube thumbnails named after the book"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

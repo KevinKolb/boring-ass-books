@@ -358,12 +358,14 @@ def rename_thumbs(done):
     done.add(1)
     titles = dict(books())
     for slug, v in videos_made().items():
-        if v.get('computer') != NAME or v.get('uploaded') or v.get('thumbnail'):
+        if v.get('computer') != NAME or v.get('uploaded'):
             continue
-        new = thumb_name(titles.get(slug, slug))
+        new = v.get('thumbnail') or thumb_name(titles.get(slug, slug))
         old_path, new_path = os.path.join(v.get('folder', ''), 'thumbnail.jpg'), os.path.join(v.get('folder', ''), new)
         if os.path.exists(old_path):
             os.replace(old_path, new_path)
+        if v.get('thumbnail') and 'thumbnail.jpg' not in (v.get('download') or {}):
+            continue                                       # already renamed online (YouTube thumbnails workflow)
         dl = dict(v.get('download') or {})
         if 'thumbnail.jpg' in dl:
             try:
