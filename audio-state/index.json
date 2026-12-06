@@ -1744,12 +1744,17 @@
     "r": "audio/tarzan-of-the-apes/029.mp3",
     "d": 129.038,
     "t": "TO TARZAN OF THE APES:"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/030.mp3",
+    "d": 1341.294,
+    "t": "XXIV. Lost Treasure"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 449.6,
-  "note": "About 75% of the book is recorded so far (through TO TARZAN OF THE APES:). One more chapter is added every 12 hours."
+  "size_mb": 465.8,
+  "note": "About 78% of the book is recorded so far (through XXIV. Lost Treasure). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
