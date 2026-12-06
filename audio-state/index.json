@@ -1169,10 +1169,15 @@
     "r": "audio/the-secret-garden/021.mp3",
     "d": 817.294,
     "t": "XXII. WHEN THE SUN WENT DOWN"
+   },
+   {
+    "r": "audio/the-secret-garden/022.mp3",
+    "d": 2007.193,
+    "t": "XXIII. MAGIC"
    }
   ],
-  "size_mb": 368.5,
-  "note": "About 81% of the book is recorded so far (through XXII. WHEN THE SUN WENT DOWN). One more chapter is added every 12 hours.",
+  "size_mb": 392.8,
+  "note": "About 86% of the book is recorded so far (through XXIII. MAGIC). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
