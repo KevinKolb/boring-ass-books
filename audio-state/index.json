@@ -1179,10 +1179,15 @@
     "r": "audio/the-secret-garden/023.mp3",
     "d": 1975.811,
     "t": "XXIV. \u201cLET THEM LAUGH\u201d"
+   },
+   {
+    "r": "audio/the-secret-garden/024.mp3",
+    "d": 1150.366,
+    "t": "XXV. THE CURTAIN"
    }
   ],
-  "size_mb": 416.7,
-  "note": "About 89% of the book is recorded so far (through XXIV. \u201cLET THEM LAUGH\u201d). One more chapter is added every 12 hours.",
+  "size_mb": 430.7,
+  "note": "About 92% of the book is recorded so far (through XXV. THE CURTAIN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
