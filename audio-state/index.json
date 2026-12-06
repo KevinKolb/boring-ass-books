@@ -263,10 +263,15 @@
     "r": "audio/dracula/021.mp3",
     "d": 2744.147,
     "t": "MINA HARKER'S JOURNAL"
+   },
+   {
+    "r": "audio/dracula/022.mp3",
+    "d": 2764.755,
+    "t": "CHAPTER XV"
    }
   ],
-  "size_mb": 476.4,
-  "note": "About 50% of the book is recorded so far (through MINA HARKER'S JOURNAL). One more chapter is added every 12 hours.",
+  "size_mb": 509.7,
+  "note": "About 55% of the book is recorded so far (through CHAPTER XV). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
