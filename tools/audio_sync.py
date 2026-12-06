@@ -18,7 +18,7 @@ Set BAB_STRICT=1 to refuse a push when another machine has already added that se
 Needs git with push access to KevinKolb/boring-ass-books (plain git push works in
 Claude sessions; GitHub release uploads do not).
 """
-import json, os, shutil, subprocess, sys, tempfile, urllib.request
+import json, os, shutil, socket, subprocess, sys, tempfile, urllib.request
 
 REPO = 'KevinKolb/boring-ass-books'
 RAW = f'https://raw.githubusercontent.com/{REPO}/main/'
@@ -175,7 +175,7 @@ def push(slug, work, section, next_para, total):
 
             g = ['git', '-C', repo, '-c', 'user.name=Boring Ass Books audio', '-c', 'user.email=audio@boringassbooks.com']
             subprocess.run(g + ['add', '--sparse', f'books/{slug}/audio/progress.json' if secret else 'books', 'audio-state'], check=True)
-            subprocess.run(g + ['commit', '-q', '-m', f'Audio: {slug} section {n + 1}' + (f' ({label})' if label else '') + f', about {pct}% recorded'], check=True)
+            subprocess.run(g + ['commit', '-q', '-m', f'Audio: {slug} section {n + 1}' + (f' ({label})' if label else '') + f', about {pct}% recorded, on {os.environ.get("BAB_NAME") or socket.gethostname()}'], check=True)
             if subprocess.run(['git', '-C', repo, 'push', '-q', 'origin', 'HEAD:main']).returncode == 0:
                 print('PUBLISHED', slug, rel, part['d'], 's')
                 return

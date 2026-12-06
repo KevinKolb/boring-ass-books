@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Audio recording stats · Boring Ass Books</title>
+<style>
+:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--grid:#1a2438}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:28px 18px 60px}
+main{max-width:1080px;margin:0 auto}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:36px 0 12px;font-weight:600}
+a{color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+.sub button{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:400 30px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:13px}
+.farms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.farm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.farm .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.farm .who b{font-size:16px}.farm .live{font-size:12px;color:var(--good)}.farm .stale{font-size:12px;color:#e7a07a}
+.farm .book{font:400 19px/1.3 Georgia,serif;margin:6px 0 10px}
+.farm dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;font-size:13.5px}
+.farm dt{color:var(--mute)}.farm dd{margin:0;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#1a2438;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.bar.done i{background:var(--good)}
+.empty{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;position:relative}
+.chart h3{margin:0 0 2px;font-size:15px;font-weight:600}.chart p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.chart text{fill:var(--mute);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:#1d2840;border:1px solid #2a3858;border-radius:8px;padding:6px 10px;font-size:12.5px;white-space:nowrap;display:none;z-index:2}
+.tip b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid #141d2e;vertical-align:middle}
+td.n,th.n{text-align:right}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid}
+.pill.c{color:var(--good);border-color:#7fc8a055}.pill.p{color:var(--gold);border-color:#e8c98a55}.pill.z{color:var(--mute);border-color:#9aa4b844}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.mbar{display:flex;align-items:center;gap:8px;min-width:150px}.mbar .bar{flex:1}
+.more{margin:10px;background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+.err{color:#e7a07a;font-size:13px;margin-top:6px}
+.small{color:var(--mute);font-size:12.5px}
+</style></head><body><main>
+<p class="small"><a href="/admin/">← Admin</a></p>
+<h1>Audio recording stats</h1>
+<p class="sub" id="upd">Loading…</p>
+
+<div class="tiles" id="tiles"></div>
+
+<h2>Farms right now</h2>
+<div class="farms" id="farms"></div>
+<div class="err" id="apierr"></div>
+
+<h2>Progress over time</h2>
+<div class="charts">
+  <div class="chart"><h3>Hours of audio recorded</h3><p>Running total, from hourly snapshots</p><svg id="c1"></svg><div class="tip"></div></div>
+  <div class="chart"><h3>Audio recorded per day</h3><p>Hours of finished audio added each day (your time zone)</p><svg id="c2"></svg><div class="tip"></div></div>
+</div>
+
+<h2>Farm snapshots</h2>
+<p class="sub">One row per hour, newest first. Farm names come from the computers' claims; snapshots before Dec 6 were rebuilt from history and only show which books grew.</p>
+<div class="wrap"><table><thead><tr><th>Time</th><th class="n">Total hours</th><th class="n">Added</th><th>Books that grew</th><th>Farms recording</th></tr></thead><tbody id="snaps"></tbody></table>
+<button class="more" id="snapmore">Show more</button></div>
+
+<h2>Latest sections published</h2>
+<div class="wrap"><table><thead><tr><th>When</th><th>Book</th><th>Section</th><th class="n">Book done</th><th>Computer</th></tr></thead><tbody id="recent"></tbody></table></div>
+
+<h2>Every book</h2>
+<div class="filters" id="filters"></div>
+<div class="wrap"><table><thead><tr><th>Book</th><th>Status</th><th>Recorded</th><th class="n">Sections</th><th class="n">Hours</th></tr></thead><tbody id="books"></tbody></table></div>
+<p class="small" style="margin-top:24px">Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state/index.json</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">stats/audio-snapshots.json</a> (written hourly by the "Audio stats snapshot" action) and the farms' claim branches on GitHub.</p>
+
+<script>
+var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
+var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,filter='all',snapN=24;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function ago(ms){var m=Math.round(ms/60000);if(m<1)return'just now';if(m<120)return m+' min ago';var h=m/60;return h<48?fmt(h,1)+' h ago':fmt(h/24,1)+' days ago'}
+function dur(h){var m=Math.round(h*60);return m<120?m+' min':fmt(h,1)+' h'}
+function when(d){return d.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}
+function title(s){return TITLE[s]||s.replace(/-/g,' ')}
+function get(u,json){var bust=(u.indexOf(RAW)===0?(u.indexOf('?')<0?'?':'&')+'v='+Math.floor(Date.now()/60000):'');
+  return fetch(u+bust,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return json===false?r.text():r.json()})}
+
+function pct(slug){var e=IX[slug];if(!e||!(e.parts||[]).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var m=/About (\d+)%/.exec(e.note||'');return m?+m[1]:0}
+function hours(slug){return((IX[slug]||{}).parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600}
+function status(slug){var p=pct(slug),n=((IX[slug]||{}).parts||[]).length;return p===100?'c':n?'p':'z'}
+
+// "Audio: dracula section 22 (MINA HARKER'S JOURNAL), about 50% recorded, on HP_840_G10"
+function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about (\d+)% recorded(?:, on (.+))?$/.exec(c.commit.message.split('\n')[0]);
+  if(!m)return null;return{slug:m[1],n:+m[2],label:m[3]||'',pct:+m[4],who:m[5]||'',t:new Date(c.commit.committer.date)}}
+
+function loadAll(){
+  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}})])
+  .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
+    BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t});
+    IX=r[1];SNAPS=r[2].snapshots||[]});
+  var api=Promise.all([
+    get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
+    get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
+      return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','');
+        return{who:c.commit.message.split(' is recording')[0],slug:slug,t:new Date(c.commit.committer.date),pinned:/\[pinned\]/.test(c.commit.message)}})}))})
+      .then(function(f){FARMS=f})
+  ]).then(function(){$('apierr').textContent=''},function(e){FARMS=null;$('apierr').textContent='GitHub didn\'t answer just now ('+e.message.replace(/^.*\s(\d{3})$/,'HTTP $1')+'), so the farm cards show the last hourly snapshot instead. GitHub allows about 60 checks an hour per network.'});
+  return core.then(function(){return api}).then(render,function(e){$('upd').textContent='Could not load stats: '+e.message});
+}
+
+function render(){
+  var now=Date.now(),slugs=BOOKS.map(function(b){return b.slug});
+  Object.keys(IX).forEach(function(s){if(slugs.indexOf(s)<0)slugs.push(s)});
+  var tot=0,sec=0,c=0,p=0,z=0;slugs.forEach(function(s){tot+=hours(s);sec+=((IX[s]||{}).parts||[]).length;var st=status(s);st==='c'?c++:st==='p'?p++:z++});
+  var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null;
+  var live=(FARMS||[]).filter(function(f){return(now-f.t)/36e5<CLAIM_HOURS});
+  $('tiles').innerHTML=[[fmt(tot,1),'hours of audio recorded'],[c+' <small style="font-size:16px;color:var(--mute)">of '+slugs.length+'</small>','books complete'],[p,'books in progress'],[z,'books not started'],[fmt(sec),'sections published'],
+    [added==null?'–':'+'+fmt(added,1)+' h','audio added in the last 24 hours'],[FARMS?live.length:'–','farms recording now']]
+    .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+  $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh now</button>';
+  $('rf').onclick=loadAll;
+  renderFarms(now);renderCharts();renderSnaps();renderRecent(now);renderBooks();
+}
+
+function renderFarms(now){
+  var farms=FARMS;
+  if(!farms){var last=SNAPS[SNAPS.length-1];farms=last&&last.f.length?last.f.map(function(f){return{who:f[0],slug:f[1],t:new Date(new Date(last.t)-f[2]*36e5),snap:last.t}}):[]}
+  if(!farms.length){$('farms').innerHTML='<div class="empty">No computer is recording right now. Start <b>book.bat</b> or <b>run.bat</b> on a farm.</div>';return}
+  $('farms').innerHTML=farms.map(function(f){
+    var age=(now-f.t)/36e5,stale=age>=CLAIM_HOURS,P=pct(f.slug),mine=COMMITS.filter(function(c){return c.slug===f.slug});
+    var lastC=mine[0],recent=mine.filter(function(c){return now-c.t<3*36e5}),rate=null,gap=null,eta='';
+    if(recent.length>=2){var a=recent[recent.length-1],b=recent[0],hrs=(b.t-a.t)/36e5;if(hrs>0){rate=(b.pct-a.pct)/hrs;gap=hrs*60/(recent.length-1)}}
+    if(P>=100)eta='finished';else if(rate>0){var left=(100-P)/rate;eta=dur(left)+' (about '+new Date(now+left*36e5).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+')'}
+    var sec1=mine.filter(function(c){return now-c.t<36e5}).length;
+    return'<div class="farm"><div class="who"><b>'+esc(f.who)+'</b>'+(stale?'<span class="stale">⚠ claim is stale, another farm may take it</span>':'<span class="live">● recording</span>')+'</div>'
+      +'<div class="book">'+esc(title(f.slug))+'</div>'
+      +'<div class="mbar"><div class="bar'+(P>=100?' done':'')+'"><i style="width:'+P+'%"></i></div><span>'+P+'%</span></div><dl>'
+      +'<dt>Claim refreshed</dt><dd>'+ago(now-f.t)+(f.snap?' (as of the '+when(new Date(f.snap))+' snapshot)':'')+'</dd>'
+      +'<dt>Last section</dt><dd>'+(lastC?esc('#'+lastC.n+(lastC.label?' · '+lastC.label:''))+', '+ago(now-lastC.t):(COMMITS.length?'none in the latest 100 commits':'–'))+'</dd>'
+      +'<dt>Last hour</dt><dd>'+(COMMITS.length?sec1+' section'+(sec1===1?'':'s'):'–')+'</dd>'
+      +'<dt>Pace</dt><dd>'+(gap?'one section every '+dur(gap/60)+', '+fmt(rate,1)+'% an hour':'not enough recent sections')+'</dd>'
+      +'<dt>Finishes in</dt><dd>'+(eta||'–')+'</dd></dl></div>'}).join('');
+}
+
+// ---- charts (single series each, so no legend; title names the series) ----
+function axisTicks(max){var raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw||1))),step=[1,2,2.5,5,10].map(function(m){return m*mag}).filter(function(s){return s>=raw})[0];var t=[];for(var v=0;v<=max+1e-9;v+=step)t.push(v);if(t[t.length-1]<max)t.push(v);return t}
+function svgSize(svg){var r=svg.getBoundingClientRect();return{w:Math.max(r.width,300),h:r.height||220}}
+function tip(svg,html,x,y){var t=svg.nextElementSibling,box=svg.parentNode.getBoundingClientRect(),sb=svg.getBoundingClientRect();if(html==null){t.style.display='none';return}
+  t.innerHTML=html;t.style.display='block';var left=sb.left-box.left+x+12;if(left+t.offsetWidth>box.width-6)left=sb.left-box.left+x-t.offsetWidth-12;t.style.left=left+'px';t.style.top=(sb.top-box.top+y-t.offsetHeight-8)+'px'}
+
+function renderCharts(){
+  var pts=SNAPS.map(function(s){return{t:new Date(s.t),v:s.h}});
+  var cur=0;Object.keys(IX).forEach(function(s){cur+=hours(s)});pts.push({t:new Date(),v:cur});
+  lineChart($('c1'),pts);
+  var days={},order=[];for(var i=1;i<pts.length;i++){var d=pts[i].t,k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),inc=Math.max(0,pts[i].v-pts[i-1].v);
+    if(!(k in days)){days[k]={d:new Date(d.getFullYear(),d.getMonth(),d.getDate()),v:0};order.push(k)}days[k].v+=inc}
+  barChart($('c2'),order.map(function(k){return days[k]}));
+}
+function lineChart(svg,pts){
+  var S=svgSize(svg),L=44,R=10,T=10,B=24,W=S.w-L-R,H=S.h-T-B;if(pts.length<2){svg.innerHTML='';return}
+  var t0=+pts[0].t,t1=+pts[pts.length-1].t,max=Math.max.apply(null,pts.map(function(p){return p.v})),ticks=axisTicks(max),ymax=ticks[ticks.length-1];
+  function X(t){return L+(t-t0)/(t1-t0||1)*W}function Y(v){return T+H-v/ymax*H}
+  var g=ticks.map(function(v){return'<line x1="'+L+'" x2="'+(L+W)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1a2438"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmt(v)+' h</text>'}).join('');
+  var xl='',d0=new Date(t0);d0.setHours(0,0,0,0);for(var d=+d0+864e5;d<=t1;d+=864e5){var x=X(d);xl+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(T+H)+'" stroke="#141d2e"/><text x="'+x+'" y="'+(S.h-6)+'" text-anchor="middle">'+new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</text>'}
+  var path='M'+pts.map(function(p){return X(+p.t).toFixed(1)+','+Y(p.v).toFixed(1)}).join('L'),last=pts[pts.length-1];
+  svg.setAttribute('viewBox','0 0 '+S.w+' '+S.h);
+  svg.innerHTML=g+xl+'<path d="'+path+'L'+X(t1)+','+Y(0)+'L'+L+','+Y(0)+'Z" fill="#e8c98a14"/><path d="'+path+'" fill="none" stroke="#e8c98a" stroke-width="2" stroke-linejoin="round"/>'
+    +'<circle cx="'+X(t1)+'" cy="'+Y(last.v)+'" r="4.5" fill="#e8c98a" stroke="#101826" stroke-width="2"/>'
+    +'<g id="xh" style="display:none"><line y1="'+T+'" y2="'+(T+H)+'" stroke="#9aa4b8" stroke-dasharray="3 3"/><circle r="5" fill="#e8c98a" stroke="#101826" stroke-width="2"/></g>'
+    +'<rect x="'+L+'" y="'+T+'" width="'+W+'" height="'+H+'" fill="transparent" style="cursor:crosshair"/>';
+  var hit=svg.lastChild,xh=svg.querySelector('#xh');
+  hit.onmousemove=function(e){var r=svg.getBoundingClientRect(),mx=(e.clientX-r.left)*S.w/r.width,tt=t0+(mx-L)/W*(t1-t0),best=pts[0];
+    pts.forEach(function(p){if(Math.abs(p.t-tt)<Math.abs(best.t-tt))best=p});var x=X(+best.t),y=Y(best.v);
+    xh.style.display='';xh.firstChild.setAttribute('x1',x);xh.firstChild.setAttribute('x2',x);xh.lastChild.setAttribute('cx',x);xh.lastChild.setAttribute('cy',y);
+    tip(svg,when(best.t)+'<br><b>'+fmt(best.v,1)+' h</b> recorded',x*r.width/S.w,y*r.height/S.h)};
+  hit.onmouseleave=function(){xh.style.display='none';tip(svg,null)};
+}
+function barChart(svg,days){
+  var S=svgSize(svg),L=44,R=10,T=10,B=24,W=S.w-L-R,H=S.h-T-B;if(!days.length){svg.innerHTML='';return}
+  var max=Math.max.apply(null,days.map(function(d){return d.v})),ticks=axisTicks(max),ymax=ticks[ticks.length-1],bw=W/days.length,gap=Math.min(12,bw*.25);
+  function Y(v){return T+H-v/ymax*H}
+  var out=ticks.map(function(v){return'<line x1="'+L+'" x2="'+(L+W)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1a2438"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmt(v)+' h</text>'}).join('');
+  days.forEach(function(d,i){var x=L+i*bw+gap/2,w=bw-gap,y=Y(d.v),h=T+H-y,r=Math.min(4,w/2,h);
+    out+='<path d="M'+x+','+(T+H)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(T+H)+'Z" fill="#e8c98a"/>'
+      +(days.length<=10?'<text x="'+(x+w/2)+'" y="'+(y-5)+'" text-anchor="middle" style="fill:#f1e9d6">'+fmt(d.v,1)+'</text>':'')
+      +'<text x="'+(x+w/2)+'" y="'+(S.h-6)+'" text-anchor="middle">'+d.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</text>'
+      +'<rect class="hb" data-i="'+i+'" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+H+'" fill="transparent"/>'});
+  svg.setAttribute('viewBox','0 0 '+S.w+' '+S.h);svg.innerHTML=out;
+  svg.querySelectorAll('.hb').forEach(function(h){h.onmousemove=function(){var i=+h.dataset.i,d=days[i],r=svg.getBoundingClientRect();
+    tip(svg,d.d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'<br><b>'+fmt(d.v,1)+' h</b> of audio added'+(i===days.length-1?' so far':''),(L+(i+.5)*bw)*r.width/S.w,Y(d.v)*r.height/S.h)};
+    h.onmouseleave=function(){tip(svg,null)}});
+}
+
+function renderSnaps(){
+  var rows=SNAPS.slice().reverse().slice(0,snapN),all=SNAPS.length;
+  $('snaps').innerHTML=rows.map(function(s,i){var prev=SNAPS[all-2-i],add=prev?s.h-prev.h:0;
+    var grew=Object.keys(s.n).map(function(k){return esc(title(k))+(s.n[k]>1?' <span class="small">+'+s.n[k]+'</span>':'')}).join(', ');
+    var f=s.f.map(function(x){return'<b>'+esc(x[0])+'</b> <span class="small">'+esc(title(x[1]))+'</span>'}).join('<br>');
+    return'<tr><td>'+when(new Date(s.t))+'</td><td class="n">'+fmt(s.h,1)+'</td><td class="n">'+(add>0?'+'+fmt(add,1)+' h':'–')+'</td><td>'+(grew||'<span class="small">nothing</span>')+'</td><td>'+(f||'<span class="small">–</span>')+'</td></tr>'}).join('')
+    ||'<tr><td colspan="5" class="small">No snapshots yet.</td></tr>';
+  $('snapmore').style.display=snapN<all?'':'none';
+}
+$('snapmore').onclick=function(){snapN+=48;renderSnaps()};
+
+function renderRecent(now){
+  $('recent').innerHTML=COMMITS.slice(0,20).map(function(c){return'<tr><td title="'+c.t.toLocaleString()+'">'+ago(now-c.t)+'</td><td>'+esc(title(c.slug))+'</td><td>#'+c.n+(c.label?' <span class="small">'+esc(c.label)+'</span>':'')+'</td><td class="n">'+c.pct+'%</td><td>'+(c.who?esc(c.who):'<span class="small">–</span>')+'</td></tr>'}).join('')
+    ||'<tr><td colspan="5" class="small">Couldn\'t load recent commits from GitHub.</td></tr>';
+}
+
+var FL=[['all','All'],['p','In progress'],['c','Complete'],['z','Not started']];
+function renderBooks(){
+  var slugs=BOOKS.map(function(b){return b.slug});Object.keys(IX).forEach(function(s){if(slugs.indexOf(s)<0)slugs.push(s)});
+  var cnt={all:slugs.length,c:0,p:0,z:0};slugs.forEach(function(s){cnt[status(s)]++});
+  $('filters').innerHTML=FL.map(function(f){return'<button data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+' ('+cnt[f[0]]+')</button>'}).join('');
+  $('filters').querySelectorAll('button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;renderBooks()}});
+  var rank={p:0,z:1,c:2};
+  slugs=slugs.filter(function(s){return filter==='all'||status(s)===filter}).sort(function(a,b){return rank[status(a)]-rank[status(b)]||pct(b)-pct(a)||title(a).localeCompare(title(b))});
+  var lab={c:'Complete',p:'In progress',z:'Not started'};
+  $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),n=((IX[s]||{}).parts||[]).length;
+    return'<tr><td>'+esc(title(s))+'</td><td><span class="pill '+st+'">'+lab[st]+'</span></td><td><div class="mbar"><div class="bar'+(st==='c'?' done':'')+'"><i style="width:'+P+'%"></i></div><span>'+P+'%</span></div></td><td class="n">'+(n||'–')+'</td><td class="n">'+(n?fmt(hours(s),1):'–')+'</td></tr>'}).join('');
+}
+
+loadAll();
+setInterval(function(){if(!document.hidden)loadAll()},5*60000);
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(SNAPS.length)renderCharts()},150)});
+</script></main></body></html>
