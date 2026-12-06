@@ -4680,11 +4680,16 @@
     "r": "audio/the-odyssey/022.mp3",
     "d": 2191.95,
     "t": "Book XXII"
+   },
+   {
+    "r": "audio/the-odyssey/023.mp3",
+    "d": 1741.555,
+    "t": "Book XXIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 621.0,
-  "note": "About 93% of the book is recorded so far (through Book XXII). One more chapter is added every 12 hours."
+  "size_mb": 642.0,
+  "note": "About 96% of the book is recorded so far (through Book XXIII). One more chapter is added every 12 hours."
  }
 }
