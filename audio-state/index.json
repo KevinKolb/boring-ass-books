@@ -1323,10 +1323,15 @@
     "r": "audio/treasure-island/005.mp3",
     "d": 986.409,
     "t": "6. The Captain's Papers"
+   },
+   {
+    "r": "audio/treasure-island/006.mp3",
+    "d": 930.574,
+    "t": "PART TWO--The Sea-cook, 7. I Go to Bristol"
    }
   ],
-  "size_mb": 74.3,
-  "note": "About 17% of the book is recorded so far (through 6. The Captain's Papers). One more chapter is added every 12 hours.",
+  "size_mb": 85.6,
+  "note": "About 20% of the book is recorded so far (through PART TWO--The Sea-cook, 7. I Go to Bristol). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
