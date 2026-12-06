@@ -2533,12 +2533,17 @@
     "r": "audio/winnie-the-pooh/016.mp3",
     "d": 381.817,
     "t": "PLAN TO CAPTURE BABY ROO"
+   },
+   {
+    "r": "audio/winnie-the-pooh/017.mp3",
+    "d": 716.974,
+    "t": "LINES WRITTEN BY A BEAR OF VERY LITTLE BRAIN"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 88.1,
-  "note": "About 63% of the book is recorded so far (through PLAN TO CAPTURE BABY ROO). One more chapter is added every 12 hours."
+  "size_mb": 96.9,
+  "note": "About 69% of the book is recorded so far (through LINES WRITTEN BY A BEAR OF VERY LITTLE BRAIN). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
