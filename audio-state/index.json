@@ -2558,12 +2558,17 @@
     "r": "audio/winnie-the-pooh/019.mp3",
     "d": 31.337,
     "t": "NORTH POLE, DISCOVERED BY POOH, POOH FOUND IT"
+   },
+   {
+    "r": "audio/winnie-the-pooh/020.mp3",
+    "d": 284.199,
+    "t": "CHAPTER IX"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 116.1,
-  "note": "About 84% of the book is recorded so far (through NORTH POLE, DISCOVERED BY POOH, POOH FOUND IT). One more chapter is added every 12 hours."
+  "size_mb": 119.7,
+  "note": "About 85% of the book is recorded so far (through CHAPTER IX). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
