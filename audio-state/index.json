@@ -1159,10 +1159,15 @@
     "r": "audio/the-secret-garden/019.mp3",
     "d": 1284.969,
     "t": "XX. \u201cI SHALL LIVE FOREVER, AND EVER, AND EVER!\u201d"
+   },
+   {
+    "r": "audio/the-secret-garden/020.mp3",
+    "d": 1685.971,
+    "t": "XXI. BEN WEATHERSTAFF"
    }
   ],
-  "size_mb": 338.1,
-  "note": "About 74% of the book is recorded so far (through XX. \u201cI SHALL LIVE FOREVER, AND EVER, AND EVER!\u201d). One more chapter is added every 12 hours.",
+  "size_mb": 358.5,
+  "note": "About 78% of the book is recorded so far (through XXI. BEN WEATHERSTAFF). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
