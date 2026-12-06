@@ -1554,12 +1554,17 @@
     "r": "audio/tarzan-of-the-apes/010.mp3",
     "d": 1941.251,
     "t": "IX. Man and Man"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/011.mp3",
+    "d": 957.721,
+    "t": "X. The Fear-Phantom"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 167.9,
-  "note": "About 25% of the book is recorded so far (through IX. Man and Man). One more chapter is added every 12 hours."
+  "size_mb": 179.5,
+  "note": "About 27% of the book is recorded so far (through X. The Fear-Phantom). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
