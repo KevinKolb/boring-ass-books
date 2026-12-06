@@ -213,10 +213,15 @@
     "r": "audio/dracula/011.mp3",
     "d": 2876.366,
     "t": "CHAPTER X"
+   },
+   {
+    "r": "audio/dracula/012.mp3",
+    "d": 709.134,
+    "t": "CHAPTER XI"
    }
   ],
-  "size_mb": 327.7,
-  "note": "About 31% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours.",
+  "size_mb": 336.3,
+  "note": "About 32% of the book is recorded so far (through CHAPTER XI). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
