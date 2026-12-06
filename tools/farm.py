@@ -293,7 +293,7 @@ def gh(method, url, token, body=None, data=None, ctype='application/json', size=
         return json.loads(txt) if txt else None
 
 
-def upload_video(slug, title, folder, files, replace=False):
+def upload_video(slug, title, folder, files, replace=False, thumb='thumbnail.jpg'):
     """Put the video files and thumbnail on a temporary GitHub release named yt-<slug>.
     Returns {file name: download link}; empty if it could not (the video is still on this computer)."""
     token = gh_token()
@@ -311,7 +311,7 @@ def upload_video(slug, title, folder, files, replace=False):
                 'body': 'Temporary copy for uploading to YouTube. Deleted automatically once the video is marked uploaded.'})
         have = {a['name']: a for a in rel.get('assets', [])}
         links = {}
-        for f in list(files) + ['thumbnail.jpg']:
+        for f in list(files) + [thumb]:
             path = os.path.join(folder, f)
             if not os.path.exists(path):
                 continue
@@ -344,6 +344,43 @@ def upload_video(slug, title, folder, files, replace=False):
         return {}
 
 
+def thumb_name(title):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', title).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-') + '.jpg'
+
+
+def rename_thumbs(done):
+    """Videos this computer made before thumbnails were named after the book: thumbnail.jpg -> <Title>.jpg,
+    on disk and in the temporary download. Once per run."""
+    if done:
+        return False
+    done.add(1)
+    titles = dict(books())
+    for slug, v in videos_made().items():
+        if v.get('computer') != NAME or v.get('uploaded') or v.get('thumbnail'):
+            continue
+        new = thumb_name(titles.get(slug, slug))
+        old_path, new_path = os.path.join(v.get('folder', ''), 'thumbnail.jpg'), os.path.join(v.get('folder', ''), new)
+        if os.path.exists(old_path):
+            os.replace(old_path, new_path)
+        dl = dict(v.get('download') or {})
+        if 'thumbnail.jpg' in dl:
+            try:
+                token = gh_token()
+                rel = gh('GET', f'{GH_API}/releases/tags/yt-{slug}', token)
+                for a in rel.get('assets', []):
+                    if a['name'] == 'thumbnail.jpg':
+                        a = gh('PATCH', f'{GH_API}/releases/assets/{a["id"]}', token, {'name': new})
+                        dl[new] = a['browser_download_url']
+                dl.pop('thumbnail.jpg', None)
+            except Exception as e:
+                log(f'could not rename the thumbnail of {slug} online ({e})'); continue
+        publish_video(slug, dict(v, download=dl, thumbnail=new))
+        log(f'{slug}: thumbnail is now {new}')
+    return False
+
+
 def upload_pending(tried):
     """Videos this computer made that have no download link yet (made before this existed, or the upload failed)."""
     for slug, v in videos_made().items():
@@ -352,7 +389,7 @@ def upload_pending(tried):
         tried.add(slug)
         if not all(os.path.exists(os.path.join(v.get('folder', ''), f)) for f in v.get('files', [])):
             continue
-        links = upload_video(slug, dict(books()).get(slug, slug), v['folder'], v['files'])
+        links = upload_video(slug, dict(books()).get(slug, slug), v['folder'], v['files'], thumb=v.get('thumbnail', 'thumbnail.jpg'))
         if links:
             publish_video(slug, dict(v, download=links))
             return True
@@ -396,10 +433,11 @@ def make_video(skip):
             skip.add(slug); return False
         info = json.load(open(os.path.join(out, 'info.json'), encoding='utf-8'))
         log(f'video done in {(time.time() - t0) / 60:.0f} min: {out}')
-        links = upload_video(slug, title, out, info['files'], replace=bool(remake))
+        thumb = info.get('thumbnail', 'thumbnail.jpg')
+        links = upload_video(slug, title, out, info['files'], replace=bool(remake), thumb=thumb)
         publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
                              'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False,
-                             'paste': paste_texts(out, info['files']), 'download': links})
+                             'paste': paste_texts(out, info['files']), 'download': links, 'thumbnail': thumb})
         return True
     finally:
         release('yt-' + slug)
@@ -611,7 +649,7 @@ def pinned(slug, once=False):
         sys.exit(f'{title}: its audio lives in the bucket, so this computer needs its upload key (upload.key).')
     log(f'pinned farm on {NAME}: working only on {title}')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    held, fails, vskip, vtried = False, 0, set(), set()
+    held, fails, vskip, vtried, vrenamed = False, 0, set(), set(), set()
     try:
         while True:
             try:
@@ -632,6 +670,8 @@ def pinned(slug, once=False):
                         log('someone else just took it; trying again shortly'); time.sleep(30); continue
                     held = True
                     log(f'{title} is now marked as occupied for the other farms')
+                if not once:
+                    rename_thumbs(vrenamed)
                 if not once and (upload_pending(vtried) or make_video(vskip)):   # videos for finished books come first here too
                     if held and not refresh_claim(slug):
                         log('lost the claim; re-checking'); held = False
@@ -682,7 +722,7 @@ def main():
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    skip, vskip, vtried, fails = set(), set(), set(), 0
+    skip, vskip, vtried, vrenamed, fails = set(), set(), set(), set(), 0
     log(f'book farm starting on {NAME}; work folder {WORK}')
     while True:
         try:
@@ -690,6 +730,8 @@ def main():
             if self_changed(start_hash):                  # the repo has a newer farm.py: let run.bat start it again
                 log('farm script updated, restarting'); sys.exit(RESTART_CODE)
             update_launchers()
+            if not once:
+                rename_thumbs(vrenamed)
             if not once and upload_pending(vtried):
                 continue
             if not once and make_video(vskip):               # videos for finished books come before more chapters

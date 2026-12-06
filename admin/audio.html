@@ -68,14 +68,14 @@ function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' 
 function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
 function kit(s,v){
   var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
-  var dl=v.download||{},hasdl=files.length&&files.every(function(f){return dl[f]});
+  var dl=v.download||{},th=dl[v.thumbnail]||dl['thumbnail.jpg']||Object.keys(dl).filter(function(k){return/\.jpg$/.test(k)}).map(function(k){return dl[k]})[0],hasdl=files.length&&files.every(function(f){return dl[f]});
   var first=hasdl
     ?'<li>Download '+(files.length>1?'the videos':'the video')+' (works on a phone too): '+files.map(function(f){return'<a href="'+esc(dl[f])+'">'+esc(f)+'</a>'}).join(', ')
-      +(dl['thumbnail.jpg']?' and the <a href="'+esc(dl['thumbnail.jpg'])+'">thumbnail</a>':'')+'.'
+      +(th?' and the <a href="'+esc(th)+'">thumbnail</a>':'')+'.'
       +' <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video, so the YouTube app can see it.</span></li>'
     :'<li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.'+(v.uploaded?'':' <span class="small">(No download link yet: that farm puts one online after its next chapter.)</span>')+'</li>';
   var h='<div class="kit">';
-  if(hasdl&&dl['thumbnail.jpg'])h+='<div class="kbtns"><a class="kb" href="'+esc(dl['thumbnail.jpg'])+'">⬇ Thumbnail</a></div>';
+  if(hasdl&&th)h+='<div class="kbtns"><a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a></div>';
   files.forEach(function(f){var p=paste[f];
     h+='<div class="kitfile"><div class="kfname">'+esc(vidName(s,v,f,files.length))+'</div><div class="kbtns">'
       +(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ Video</a>':'');

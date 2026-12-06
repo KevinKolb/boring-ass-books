@@ -1,7 +1,7 @@
 # Makes a YouTube sleep video for one book (see tools/make_youtube.py).
 # Actions tab -> "YouTube video" -> Run workflow -> pick the book. When it finishes,
 # download the "youtube-<slug>" artifact: the .mp4 (or parts), a .txt with the title,
-# description, chapters and tags to paste, and thumbnail.jpg.
+# description, chapters and tags to paste, and the thumbnail (<Book-Title>.jpg).
 name: YouTube video
 on:
   workflow_dispatch:
