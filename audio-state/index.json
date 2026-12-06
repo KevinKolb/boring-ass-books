@@ -4630,11 +4630,16 @@
     "r": "audio/the-odyssey/017.mp3",
     "d": 2774.105,
     "t": "Book XVII"
+   },
+   {
+    "r": "audio/the-odyssey/018.mp3",
+    "d": 1972.254,
+    "t": "Book XVIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 489.7,
-  "note": "About 72% of the book is recorded so far (through Book XVII). One more chapter is added every 12 hours."
+  "size_mb": 513.5,
+  "note": "About 76% of the book is recorded so far (through Book XVIII). One more chapter is added every 12 hours."
  }
 }
