@@ -165,8 +165,8 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['upl','To upload'],['c','Complete'],['z','Not started']];
-function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')}
+var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['yt','YouTube'],['upl','To upload'],['c','Complete'],['z','Not started']];
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='yt'&&['made','up','making'].indexOf(vstatus(s))>=0)}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',wait:'▶ No video yet'};
 function renderBooks(now){
