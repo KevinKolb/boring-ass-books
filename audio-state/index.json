@@ -1453,10 +1453,15 @@
     "r": "audio/treasure-island/031.mp3",
     "d": 1006.515,
     "t": "32. The Treasure-hunt--The Voice Among the Trees"
+   },
+   {
+    "r": "audio/treasure-island/032.mp3",
+    "d": 996.419,
+    "t": "33. The Fall of a Chieftain"
    }
   ],
-  "size_mb": 383.8,
-  "note": "About 95% of the book is recorded so far (through 32. The Treasure-hunt--The Voice Among the Trees). One more chapter is added every 12 hours.",
+  "size_mb": 395.9,
+  "note": "About 98% of the book is recorded so far (through 33. The Fall of a Chieftain). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
