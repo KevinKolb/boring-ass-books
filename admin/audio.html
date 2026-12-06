@@ -113,7 +113,7 @@ function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about 
 function loadAll(){
   var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}})])
   .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
-    BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t});
+    BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t;AUTHOR[b.slug]=b.a||''});
     IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{}});
   var api=Promise.all([
     get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
@@ -230,9 +230,9 @@ function renderRecent(now){
 
 var LIVE=[],vfilter='all',VL={up:'Uploaded',made:'Made, not uploaded',making:'Being made',wait:'Waiting for a farm',none:''};
 function vpill(s){var v=vstatus(s,LIVE);return v==='none'?'<span class="small">–</span>':'<span class="pill '+v+'">'+VL[v]+'</span>'}
-var OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space"};
+var AUTHOR={},OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space"};
 function ambName(k){return AMB[k]||String(k||'').replace(/_/g,' ')}
-function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+' · '+ambName(v.ambience)}
+function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+(AUTHOR[s]?' · '+AUTHOR[s]:'')+' · '+ambName(v.ambience)}
 function kit(s,v){
   var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
   var dl=v.download||{},hasdl=files.length&&files.every(function(f){return dl[f]});
@@ -247,7 +247,7 @@ function kit(s,v){
     +'<li>Under Audience pick "No, it\'s not made for kids". Under Altered content, pick Yes (the voice is AI).</li>'
     +'<li>When it\'s live, mark it uploaded: open <a href="https://github.com/KevinKolb/boring-ass-books/actions/workflows/youtube-uploaded.yml" target="_blank" rel="noopener">YouTube video uploaded</a>, tap Run workflow, type <code>'+esc(s)+'</code>, and run it. That also deletes the temporary download. Or just ask Claude.</li></ol>';
   files.forEach(function(f){var p=paste[f];
-    h+='<div class="kitfile"><div class="kfname">'+esc(vidName(s,v,f,files.length))+' <span class="small">'+esc(f)+'</span></div>';
+    h+='<div class="kitfile"><div class="kfname">'+esc(vidName(s,v,f,files.length))+'</div>';
     if(!p){h+='<p class="small">The text for this video is in <code>'+esc(f.replace(/\.mp4$/,'.txt'))+'</code> in the same folder.</p></div>';return}
     [['Title',p.title,1],['Description',p.description,0],['Tags',p.tags,1]].forEach(function(x){
       h+='<div class="kf"><div class="kfh"><span>'+x[0]+(x[0]==='Title'?' <span class="small">('+x[1].length+'/100)</span>':'')+'</span><button class="copy">Copy</button></div>'
