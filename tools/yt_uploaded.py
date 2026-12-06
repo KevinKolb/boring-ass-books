@@ -44,6 +44,15 @@ def main():
         hits = [s for s in d if w in (norm(s), norm(titles.get(s, '')))]
         if not hits:
             hits = [s for s in d if w in norm(s) or w in norm(titles.get(s, ''))]
+        if not hits:   # typos ("Arounf the World in 80 Days"): take the closest name if it is clearly the one
+            import difflib
+            names = {norm(titles.get(s2, '')) or norm(s2): s2 for s2 in d}
+            names.update({norm(s2): s2 for s2 in d})
+            best = difflib.get_close_matches(w, list(names), n=2, cutoff=0.75)
+            if best and (len(best) == 1 or names[best[0]] == names[best[1]] or
+                         difflib.SequenceMatcher(None, w, best[0]).ratio() - difflib.SequenceMatcher(None, w, best[1]).ratio() > 0.1):
+                hits = [names[best[0]]]
+                print(f'"{want}" taken as {hits[0]}')
         if len(hits) != 1:
             sys.exit(f'"{want}" matches {len(hits)} videos' + (': ' + ', '.join(hits) if hits else '') +
                      '. Use the book name as in youtube/videos.json, e.g. peter-pan.')
