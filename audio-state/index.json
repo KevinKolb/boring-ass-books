@@ -1423,10 +1423,15 @@
     "r": "audio/treasure-island/025.mp3",
     "d": 1445.753,
     "t": "26. Israel Hands"
+   },
+   {
+    "r": "audio/treasure-island/026.mp3",
+    "d": 1074.755,
+    "t": "27. \u201cPieces of Eight\u201d"
    }
   ],
-  "size_mb": 302.5,
-  "note": "About 75% of the book is recorded so far (through 26. Israel Hands). One more chapter is added every 12 hours.",
+  "size_mb": 315.5,
+  "note": "About 78% of the book is recorded so far (through 27. \u201cPieces of Eight\u201d). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
