@@ -63,7 +63,11 @@
     "tags": "Dracula, Bram Stoker, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, gothic, horror, vampires"
    }
   },
-  "remake": true
+  "download": {
+   "dracula-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/dracula-part1.mp4",
+   "dracula-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/dracula-part2.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/thumbnail.jpg"
+  }
  },
  "frankenstein": {
   "computer": "HP_840_G10",
