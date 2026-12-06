@@ -193,10 +193,15 @@
     "r": "audio/dracula/007.mp3",
     "d": 2895.25,
     "t": "CHAPTER VII, CUTTING FROM \"THE DAILYGRAPH,\" 8 AUGUST"
+   },
+   {
+    "r": "audio/dracula/008.mp3",
+    "d": 2937.843,
+    "t": "CHAPTER VIII, MINA MURRAY'S JOURNAL"
    }
   ],
-  "size_mb": 222.1,
-  "note": "About 19% of the book is recorded so far (through CHAPTER VII, CUTTING FROM \"THE DAILYGRAPH,\" 8 AUGUST). One more chapter is added every 12 hours.",
+  "size_mb": 257.5,
+  "note": "About 22% of the book is recorded so far (through CHAPTER VIII, MINA MURRAY'S JOURNAL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
