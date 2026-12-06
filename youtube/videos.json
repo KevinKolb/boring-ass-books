@@ -189,8 +189,9 @@
   },
   "download": {
    "pinocchio.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pinocchio/pinocchio.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pinocchio/thumbnail.jpg"
-  }
+   "Pinocchio.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pinocchio/Pinocchio.jpg"
+  },
+  "thumbnail": "Pinocchio.jpg"
  },
  "pride-and-prejudice": {
   "computer": "elitebook0001",
