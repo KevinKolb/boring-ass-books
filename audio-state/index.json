@@ -248,10 +248,15 @@
     "r": "audio/dracula/018.mp3",
     "d": 215.923,
     "t": "A HAMPSTEAD MYSTERY"
+   },
+   {
+    "r": "audio/dracula/019.mp3",
+    "d": 53.155,
+    "t": "THE HAMPSTEAD HORROR, ANOTHER CHILD INJURED"
    }
   ],
-  "size_mb": 438.7,
-  "note": "About 45% of the book is recorded so far (through A HAMPSTEAD MYSTERY). One more chapter is added every 12 hours.",
+  "size_mb": 439.4,
+  "note": "About 45% of the book is recorded so far (through THE HAMPSTEAD HORROR, ANOTHER CHILD INJURED). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
