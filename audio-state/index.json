@@ -223,10 +223,15 @@
     "r": "audio/dracula/013.mp3",
     "d": 1802.675,
     "t": "THE ESCAPED WOLF, PERILOUS ADVENTURE OF OUR INTERVIEWER"
+   },
+   {
+    "r": "audio/dracula/014.mp3",
+    "d": 2925.715,
+    "t": "CHAPTER XII, DR. SEWARD'S DIARY"
    }
   ],
-  "size_mb": 358.0,
-  "note": "About 35% of the book is recorded so far (through THE ESCAPED WOLF, PERILOUS ADVENTURE OF OUR INTERVIEWER). One more chapter is added every 12 hours.",
+  "size_mb": 393.2,
+  "note": "About 38% of the book is recorded so far (through CHAPTER XII, DR. SEWARD'S DIARY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
