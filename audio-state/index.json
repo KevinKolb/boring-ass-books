@@ -1564,12 +1564,17 @@
     "r": "audio/tarzan-of-the-apes/011.mp3",
     "d": 957.721,
     "t": "X. The Fear-Phantom"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/012.mp3",
+    "d": 1869.139,
+    "t": "XI. \"King of the Apes\""
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 179.5,
-  "note": "About 27% of the book is recorded so far (through X. The Fear-Phantom). One more chapter is added every 12 hours."
+  "size_mb": 202.1,
+  "note": "About 31% of the book is recorded so far (through XI. \"King of the Apes\"). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
