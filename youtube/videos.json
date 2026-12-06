@@ -98,7 +98,7 @@
    "frankenstein.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "frankenstein.mp4": {
     "title": "Frankenstein by Mary Shelley | Full Audiobook for Sleep | Brown noise | Black Screen",
@@ -106,10 +106,7 @@
     "tags": "Frankenstein, Mary Shelley, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, gothic, science fiction, horror"
    }
   },
-  "download": {
-   "frankenstein.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-frankenstein/frankenstein.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-frankenstein/thumbnail.jpg"
-  }
+  "uploaded_on": "2026-12-06"
  },
  "peter-pan": {
   "computer": "HP_840_G10",
