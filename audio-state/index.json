@@ -378,10 +378,15 @@
     "r": "audio/dracula/044.mp3",
     "d": 16.654,
     "t": "THE SECRET OF THE BARBICAN, THE ANNEXATION SOCIETY, THE WOLVES AND THE LAMB, GREEN INK"
+   },
+   {
+    "r": "audio/dracula/045.mp3",
+    "d": 108.131,
+    "t": "THE LOST MR. LINTHWAITE, THE MILL OF MANY WINDOWS, THE HEAVEN-KISSED HILL, THE MIDDLE TEMPLE MURDER, RAVENSDENE COURT, THE RAYNER-SLADE AMALGAMATION, THE SAFETY PIN, THE SECRET WAY, THE VALLEY OF HEADSTRONG MEN"
    }
   ],
-  "size_mb": 940.0,
-  "note": "About 99% of the book is recorded so far (through THE SECRET OF THE BARBICAN, THE ANNEXATION SOCIETY, THE WOLVES AND THE LAMB, GREEN INK). One more chapter is added every 12 hours.",
+  "size_mb": 941.4,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
