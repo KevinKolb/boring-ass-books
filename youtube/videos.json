@@ -126,6 +126,27 @@
   },
   "uploaded_on": "2026-12-06"
  },
+ "meditations": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\meditations",
+  "ambience": "fan",
+  "files": [
+   "meditations.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "meditations.mp4": {
+    "title": "Meditations by Marcus Aurelius | Full Audiobook for Sleep | Fan | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/meditations/\nMore sleepy books: https://boringassbooks.com\n\nMeditations by Marcus Aurelius (180), read slowly by a quiet voice with fan softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA Roman emperor's private notes to himself, written between battles. Calm, stern, and strangely good for sleep.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/meditations/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 THE FIRST BOOK\n34:12 THE SECOND BOOK\n53:26 THE THIRD BOOK\n1:23:05 THE FOURTH BOOK\n2:11:46 THE FIFTH BOOK\n2:59:25 THE SIXTH BOOK\n3:48:56 THE SEVENTH BOOK\n4:42:10 THE EIGHTH BOOK\n5:34:39 THE NINTH BOOK\n6:21:45 THE TENTH BOOK\n7:15:54 THE ELEVENTH BOOK\n7:55:14 THE TWELFTH BOOK",
+    "tags": "Meditations, Marcus Aurelius, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, philosophy, ancient, calm"
+   }
+  },
+  "download": {
+   "meditations.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/meditations.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/thumbnail.jpg"
+  }
+ },
  "peter-pan": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\peter-pan",
