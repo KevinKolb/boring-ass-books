@@ -1609,12 +1609,17 @@
     "r": "audio/tarzan-of-the-apes/014.mp3",
     "d": 2520.169,
     "t": "XIII. His Own Kind"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/015.mp3",
+    "d": 1771.198,
+    "t": "XIV. At the Mercy of the Jungle"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 250.5,
-  "note": "About 38% of the book is recorded so far (through XIII. His Own Kind). One more chapter is added every 12 hours."
+  "size_mb": 271.9,
+  "note": "About 42% of the book is recorded so far (through XIV. At the Mercy of the Jungle). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
