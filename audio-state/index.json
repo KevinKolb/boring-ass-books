@@ -1333,10 +1333,15 @@
     "r": "audio/treasure-island/007.mp3",
     "d": 869.139,
     "t": "8. At the Sign of the Spy-glass"
+   },
+   {
+    "r": "audio/treasure-island/008.mp3",
+    "d": 851.166,
+    "t": "9. Powder and Arms"
    }
   ],
-  "size_mb": 96.2,
-  "note": "About 23% of the book is recorded so far (through 8. At the Sign of the Spy-glass). One more chapter is added every 12 hours.",
+  "size_mb": 106.6,
+  "note": "About 27% of the book is recorded so far (through 9. Powder and Arms). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
