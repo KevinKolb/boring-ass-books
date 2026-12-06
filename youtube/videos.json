@@ -508,8 +508,9 @@
   },
   "download": {
    "the-wonderful-wizard-of-oz.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/the-wonderful-wizard-of-oz.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/thumbnail.jpg"
-  }
+   "The-Wonderful-Wizard-of-Oz.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/The-Wonderful-Wizard-of-Oz.jpg"
+  },
+  "thumbnail": "The-Wonderful-Wizard-of-Oz.jpg"
  },
  "through-the-looking-glass": {
   "computer": "HP_840_G10",
