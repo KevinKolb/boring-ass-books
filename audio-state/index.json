@@ -1328,10 +1328,15 @@
     "r": "audio/treasure-island/006.mp3",
     "d": 930.574,
     "t": "PART TWO--The Sea-cook, 7. I Go to Bristol"
+   },
+   {
+    "r": "audio/treasure-island/007.mp3",
+    "d": 869.139,
+    "t": "8. At the Sign of the Spy-glass"
    }
   ],
-  "size_mb": 85.6,
-  "note": "About 20% of the book is recorded so far (through PART TWO--The Sea-cook, 7. I Go to Bristol). One more chapter is added every 12 hours.",
+  "size_mb": 96.2,
+  "note": "About 23% of the book is recorded so far (through 8. At the Sign of the Spy-glass). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
