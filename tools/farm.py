@@ -293,7 +293,7 @@ def gh(method, url, token, body=None, data=None, ctype='application/json', size=
         return json.loads(txt) if txt else None
 
 
-def upload_video(slug, title, folder, files):
+def upload_video(slug, title, folder, files, replace=False):
     """Put the video files and thumbnail on a temporary GitHub release named yt-<slug>.
     Returns {file name: download link}; empty if it could not (the video is still on this computer)."""
     token = gh_token()
@@ -318,7 +318,7 @@ def upload_video(slug, title, folder, files):
             size = os.path.getsize(path)
             if size > MAX_ASSET:
                 log(f'{f} is over 2 GB, too big for a GitHub download; it stays on this computer'); continue
-            if f in have and have[f]['size'] == size and have[f]['state'] == 'uploaded':
+            if f in have and have[f]['size'] == size and have[f]['state'] == 'uploaded' and not replace:
                 links[f] = have[f]['browser_download_url']; continue
             if f in have:
                 gh('DELETE', f'{GH_API}/releases/assets/{have[f]["id"]}', token)
@@ -347,7 +347,7 @@ def upload_video(slug, title, folder, files):
 def upload_pending(tried):
     """Videos this computer made that have no download link yet (made before this existed, or the upload failed)."""
     for slug, v in videos_made().items():
-        if v.get('uploaded') or v.get('download') or v.get('computer') != NAME or slug in tried:
+        if v.get('uploaded') or v.get('download') or v.get('remake') or v.get('computer') != NAME or slug in tried:
             continue
         tried.add(slug)
         if not all(os.path.exists(os.path.join(v.get('folder', ''), f)) for f in v.get('files', [])):
@@ -368,7 +368,7 @@ def make_video(skip):
     got = None
     for slug, title in books():
         e = ix.get(slug, {})
-        if slug in made or slug in skip or not e.get('note', '').startswith('Complete'):
+        if (slug in made and not made[slug].get('remake')) or slug in skip or not e.get('note', '').startswith('Complete'):
             continue
         if not e.get('parts') or any('r' not in x for x in e['parts']):
             continue
@@ -386,7 +386,9 @@ def make_video(skip):
     try:
         log(f'making the YouTube video for {title}')
         t0 = time.time()
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'make_youtube.py'), slug, '--out', out],
+        remake = made.get(slug, {}).get('remake')       # set by hand (or Claude) after the audio changed
+        amb = ['--ambience', made[slug]['ambience']] if remake and made[slug].get('ambience') else []
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'make_youtube.py'), slug, '--out', out] + amb,
                            env=dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8'))
         A.rmtree(os.path.join(out, 'sections')) if os.path.isdir(os.path.join(out, 'sections')) else None
         if r.returncode != 0:
@@ -394,7 +396,7 @@ def make_video(skip):
             skip.add(slug); return False
         info = json.load(open(os.path.join(out, 'info.json'), encoding='utf-8'))
         log(f'video done in {(time.time() - t0) / 60:.0f} min: {out}')
-        links = upload_video(slug, title, out, info['files'])
+        links = upload_video(slug, title, out, info['files'], replace=bool(remake))
         publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
                              'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False,
                              'paste': paste_texts(out, info['files']), 'download': links})
