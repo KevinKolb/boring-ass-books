@@ -6,7 +6,8 @@
 
 Each snapshot: t (UTC time), h (hours of audio recorded), s (sections), c (books complete),
 p (books in progress), f (farms holding a claim: [computer, book, hours held]),
-n (sections each book gained since the previous snapshot).
+n (sections each book gained since the previous snapshot), v (YouTube videos made), u (videos uploaded).
+A farm making a video holds a claim on 'yt-<book>', so those show in f with that prefix.
 The GitHub Action "Audio stats snapshot" runs `snapshot` every hour.
 """
 import json, os, subprocess, sys, time
@@ -75,7 +76,12 @@ def snapshot():
     ix = json.load(open(os.path.join(ROOT, 'audio-state', 'index.json'), encoding='utf-8'))
     s, counts = summary(ix)
     prev = d.get('counts', {})
-    s = {'t': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), **s, 'f': claims(), 'n': gained(prev, counts)}
+    try:
+        vids = json.load(open(os.path.join(ROOT, 'youtube', 'videos.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        vids = {}
+    s = {'t': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), **s, 'f': claims(), 'n': gained(prev, counts),
+         'v': len(vids), 'u': sum(1 for v in vids.values() if v.get('uploaded'))}
     d['snapshots'].append(s)
     d['counts'] = counts
     save(d)

@@ -39,6 +39,7 @@ td{padding:7px 10px;border-bottom:1px solid #141d2e;vertical-align:middle}
 td.n,th.n{text-align:right}
 .wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
 .pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid}
+.pill.up{color:var(--good);border-color:#7fc8a055}.pill.made{color:var(--ink);border-color:#f1e9d655}.pill.making{color:#e89a9a;border-color:#e89a9a55}.pill.wait{color:var(--mute);border-color:#9aa4b844}.live.yt{color:#e89a9a!important}
 .pill.c{color:var(--good);border-color:#7fc8a055}.pill.p{color:var(--gold);border-color:#e8c98a55}.pill.z{color:var(--mute);border-color:#9aa4b844}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
@@ -58,6 +59,11 @@ td.n,th.n{text-align:right}
 <div class="farms" id="farms"></div>
 <div class="err" id="apierr"></div>
 
+<h2>YouTube videos</h2>
+<p class="sub">Farms make a video for each fully recorded book and keep it on that computer, in the farm's videos folder. Listed in <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a>.</p>
+<div class="filters" id="vfilters"></div>
+<div class="wrap"><table><thead><tr><th>Book</th><th>Video</th><th>Computer</th><th>Made</th><th>Background</th></tr></thead><tbody id="videos"></tbody></table></div>
+
 <h2>Progress over time</h2>
 <div class="charts">
   <div class="chart"><h3>Hours of audio recorded</h3><p>Running total, from hourly snapshots</p><svg id="c1"></svg><div class="tip"></div></div>
@@ -74,12 +80,12 @@ td.n,th.n{text-align:right}
 
 <h2>Every book</h2>
 <div class="filters" id="filters"></div>
-<div class="wrap"><table><thead><tr><th>Book</th><th>Status</th><th>Recorded</th><th class="n">Sections</th><th class="n">Hours</th></tr></thead><tbody id="books"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>Book</th><th>Status</th><th>Recorded</th><th class="n">Sections</th><th class="n">Hours</th><th>Video</th></tr></thead><tbody id="books"></tbody></table></div>
 <p class="small" style="margin-top:24px">Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state/index.json</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">stats/audio-snapshots.json</a> (written hourly by the "Audio stats snapshot" action) and the farms' claim branches on GitHub.</p>
 
 <script>
 var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
-var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,filter='all',snapN=24;
+var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},filter='all',snapN=24;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
@@ -92,6 +98,7 @@ function get(u,json){var bust=(u.indexOf(RAW)===0?(u.indexOf('?')<0?'?':'&')+'v=
 
 function pct(slug){var e=IX[slug];if(!e||!(e.parts||[]).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var m=/About (\d+)%/.exec(e.note||'');return m?+m[1]:0}
 function hours(slug){return((IX[slug]||{}).parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600}
+function vstatus(slug,live){if(VIDS[slug])return VIDS[slug].uploaded?'up':'made';if((live||[]).some(function(f){return f.video&&f.slug===slug}))return'making';return status(slug)==='c'?'wait':'none'}
 function status(slug){var p=pct(slug),n=((IX[slug]||{}).parts||[]).length;return p===100?'c':n?'p':'z'}
 
 // "Audio: dracula section 22 (MINA HARKER'S JOURNAL), about 50% recorded, on HP_840_G10"
@@ -99,15 +106,15 @@ function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about 
   if(!m)return null;return{slug:m[1],n:+m[2],label:m[3]||'',pct:+m[4],who:m[5]||'',t:new Date(c.commit.committer.date)}}
 
 function loadAll(){
-  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}})])
+  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}})])
   .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
     BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t});
-    IX=r[1];SNAPS=r[2].snapshots||[]});
+    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{}});
   var api=Promise.all([
     get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
     get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
       return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','');
-        return{who:c.commit.message.split(' is recording')[0],slug:slug,t:new Date(c.commit.committer.date),pinned:/\[pinned\]/.test(c.commit.message)}})}))})
+        var vid=slug.indexOf('yt-')===0;return{who:c.commit.message.split(' is recording')[0],slug:vid?slug.slice(3):slug,video:vid,t:new Date(c.commit.committer.date),pinned:/\[pinned\]/.test(c.commit.message)}})}))})
       .then(function(f){FARMS=f})
   ]).then(function(){$('apierr').textContent=''},function(e){FARMS=null;$('apierr').textContent='GitHub didn\'t answer just now ('+e.message.replace(/^.*\s(\d{3})$/,'HTTP $1')+'), so the farm cards show the last hourly snapshot instead. GitHub allows about 60 checks an hour per network.'});
   return core.then(function(){return api}).then(render,function(e){$('upd').textContent='Could not load stats: '+e.message});
@@ -118,20 +125,24 @@ function render(){
   Object.keys(IX).forEach(function(s){if(slugs.indexOf(s)<0)slugs.push(s)});
   var tot=0,sec=0,c=0,p=0,z=0;slugs.forEach(function(s){tot+=hours(s);sec+=((IX[s]||{}).parts||[]).length;var st=status(s);st==='c'?c++:st==='p'?p++:z++});
   var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null;
-  var live=(FARMS||[]).filter(function(f){return(now-f.t)/36e5<CLAIM_HOURS});
+  var live=(FARMS||[]).filter(function(f){return(now-f.t)/36e5<CLAIM_HOURS}),comps={};live.forEach(function(f){comps[f.who]=1});LIVE=live;
+  var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
   $('tiles').innerHTML=[[fmt(tot,1),'hours of audio recorded'],[c+' <small style="font-size:16px;color:var(--mute)">of '+slugs.length+'</small>','books complete'],[p,'books in progress'],[z,'books not started'],[fmt(sec),'sections published'],
-    [added==null?'–':'+'+fmt(added,1)+' h','audio added in the last 24 hours'],[FARMS?live.length:'–','farms recording now']]
+    [added==null?'–':'+'+fmt(added,1)+' h','audio added in the last 24 hours'],[FARMS?Object.keys(comps).length:'–','farm computers working now'],[nv+' <small style="font-size:16px;color:var(--mute)">of '+c+'</small>','YouTube videos made ('+nu+' uploaded)']]
     .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh now</button>';
   $('rf').onclick=loadAll;
-  renderFarms(now);renderCharts();renderSnaps();renderRecent(now);renderBooks();
+  renderFarms(now);renderVideos();renderCharts();renderSnaps();renderRecent(now);renderBooks();
 }
 
 function renderFarms(now){
   var farms=FARMS;
-  if(!farms){var last=SNAPS[SNAPS.length-1];farms=last&&last.f.length?last.f.map(function(f){return{who:f[0],slug:f[1],t:new Date(new Date(last.t)-f[2]*36e5),snap:last.t}}):[]}
+  if(!farms){var last=SNAPS[SNAPS.length-1];farms=last&&last.f.length?last.f.map(function(f){return{who:f[0],slug:f[1].replace(/^yt-/,''),video:/^yt-/.test(f[1]),t:new Date(new Date(last.t)-f[2]*36e5),snap:last.t}}):[];LIVE=farms}
   if(!farms.length){$('farms').innerHTML='<div class="empty">No computer is recording right now. Start <b>book.bat</b> or <b>run.bat</b> on a farm.</div>';return}
   $('farms').innerHTML=farms.map(function(f){
+    if(f.video){var a=(now-f.t)/36e5;return'<div class="farm"><div class="who"><b>'+esc(f.who)+'</b>'+(a>=CLAIM_HOURS?'<span class="stale">⚠ claim is stale</span>':'<span class="live yt">▶ making YouTube video</span>')+'</div>'
+      +'<div class="book">'+esc(title(f.slug))+'</div><dl><dt>Started</dt><dd>'+ago(now-f.t)+(f.snap?' (as of the '+when(new Date(f.snap))+' snapshot)':'')+'</dd>'
+      +'<dt>Saves to</dt><dd>videos\\'+esc(f.slug)+' on '+esc(f.who)+'</dd></dl></div>'}
     var age=(now-f.t)/36e5,stale=age>=CLAIM_HOURS,P=pct(f.slug),mine=COMMITS.filter(function(c){return c.slug===f.slug});
     var lastC=mine[0],recent=mine.filter(function(c){return now-c.t<3*36e5}),rate=null,gap=null,eta='';
     if(recent.length>=2){var a=recent[recent.length-1],b=recent[0],hrs=(b.t-a.t)/36e5;if(hrs>0){rate=(b.pct-a.pct)/hrs;gap=hrs*60/(recent.length-1)}}
@@ -200,7 +211,7 @@ function renderSnaps(){
   var rows=SNAPS.slice().reverse().slice(0,snapN),all=SNAPS.length;
   $('snaps').innerHTML=rows.map(function(s,i){var prev=SNAPS[all-2-i],add=prev?s.h-prev.h:0;
     var grew=Object.keys(s.n).map(function(k){return esc(title(k))+(s.n[k]>1?' <span class="small">+'+s.n[k]+'</span>':'')}).join(', ');
-    var f=s.f.map(function(x){return'<b>'+esc(x[0])+'</b> <span class="small">'+esc(title(x[1]))+'</span>'}).join('<br>');
+    var f=s.f.map(function(x){var v=/^yt-/.test(x[1]);return'<b>'+esc(x[0])+'</b> <span class="small">'+(v?'▶ video: ':'')+esc(title(x[1].replace(/^yt-/,'')))+'</span>'}).join('<br>');
     return'<tr><td>'+when(new Date(s.t))+'</td><td class="n">'+fmt(s.h,1)+'</td><td class="n">'+(add>0?'+'+fmt(add,1)+' h':'–')+'</td><td>'+(grew||'<span class="small">nothing</span>')+'</td><td>'+(f||'<span class="small">–</span>')+'</td></tr>'}).join('')
     ||'<tr><td colspan="5" class="small">No snapshots yet.</td></tr>';
   $('snapmore').style.display=snapN<all?'':'none';
@@ -210,6 +221,21 @@ $('snapmore').onclick=function(){snapN+=48;renderSnaps()};
 function renderRecent(now){
   $('recent').innerHTML=COMMITS.slice(0,20).map(function(c){return'<tr><td title="'+c.t.toLocaleString()+'">'+ago(now-c.t)+'</td><td>'+esc(title(c.slug))+'</td><td>#'+c.n+(c.label?' <span class="small">'+esc(c.label)+'</span>':'')+'</td><td class="n">'+c.pct+'%</td><td>'+(c.who?esc(c.who):'<span class="small">–</span>')+'</td></tr>'}).join('')
     ||'<tr><td colspan="5" class="small">Couldn\'t load recent commits from GitHub.</td></tr>';
+}
+
+var LIVE=[],vfilter='all',VL={up:'Uploaded',made:'Made, not uploaded',making:'Being made',wait:'Waiting for a farm',none:''};
+function vpill(s){var v=vstatus(s,LIVE);return v==='none'?'<span class="small">–</span>':'<span class="pill '+v+'">'+VL[v]+'</span>'}
+function renderVideos(){
+  var slugs=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(s){if(slugs.indexOf(s)<0)slugs.push(s)});
+  slugs=slugs.filter(function(s){return vstatus(s,LIVE)!=='none'});
+  var cnt={all:slugs.length,up:0,made:0,making:0,wait:0};slugs.forEach(function(s){cnt[vstatus(s,LIVE)]++});
+  $('vfilters').innerHTML=[['all','All'],['making','Being made'],['made','Made'],['up','Uploaded'],['wait','Waiting']].map(function(f){return'<button data-f="'+f[0]+'" aria-pressed="'+(vfilter===f[0])+'">'+f[1]+' ('+cnt[f[0]]+')</button>'}).join('');
+  $('vfilters').querySelectorAll('button').forEach(function(b){b.onclick=function(){vfilter=b.dataset.f;renderVideos()}});
+  var rank={making:0,made:1,up:2,wait:3};
+  $('videos').innerHTML=slugs.filter(function(s){return vfilter==='all'||vstatus(s,LIVE)===vfilter}).sort(function(a,b){return rank[vstatus(a,LIVE)]-rank[vstatus(b,LIVE)]||((VIDS[b]||{}).made||'').localeCompare((VIDS[a]||{}).made||'')||title(a).localeCompare(title(b))})
+    .map(function(s){var v=VIDS[s],mk=LIVE.filter(function(f){return f.video&&f.slug===s})[0];
+      return'<tr><td>'+esc(title(s))+'</td><td>'+vpill(s)+'</td><td>'+(v?esc(v.computer):mk?esc(mk.who):'<span class="small">–</span>')+'</td><td>'+(v&&v.made?esc(v.made):mk?'started '+ago(Date.now()-mk.t):'<span class="small">–</span>')+'</td><td>'+(v&&v.ambience?esc(v.ambience):'<span class="small">–</span>')+'</td></tr>'}).join('')
+    ||'<tr><td colspan="5" class="small">No books here.</td></tr>';
 }
 
 var FL=[['all','All'],['p','In progress'],['c','Complete'],['z','Not started']];
@@ -222,7 +248,7 @@ function renderBooks(){
   slugs=slugs.filter(function(s){return filter==='all'||status(s)===filter}).sort(function(a,b){return rank[status(a)]-rank[status(b)]||pct(b)-pct(a)||title(a).localeCompare(title(b))});
   var lab={c:'Complete',p:'In progress',z:'Not started'};
   $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),n=((IX[s]||{}).parts||[]).length;
-    return'<tr><td>'+esc(title(s))+'</td><td><span class="pill '+st+'">'+lab[st]+'</span></td><td><div class="mbar"><div class="bar'+(st==='c'?' done':'')+'"><i style="width:'+P+'%"></i></div><span>'+P+'%</span></div></td><td class="n">'+(n||'–')+'</td><td class="n">'+(n?fmt(hours(s),1):'–')+'</td></tr>'}).join('');
+    return'<tr><td>'+esc(title(s))+'</td><td><span class="pill '+st+'">'+lab[st]+'</span></td><td><div class="mbar"><div class="bar'+(st==='c'?' done':'')+'"><i style="width:'+P+'%"></i></div><span>'+P+'%</span></div></td><td class="n">'+(n||'–')+'</td><td class="n">'+(n?fmt(hours(s),1):'–')+'</td><td>'+vpill(s)+'</td></tr>'}).join('');
 }
 
 loadAll();
