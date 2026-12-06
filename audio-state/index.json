@@ -1348,10 +1348,15 @@
     "r": "audio/treasure-island/010.mp3",
     "d": 999.87,
     "t": "11. What I Heard in the Apple Barrel"
+   },
+   {
+    "r": "audio/treasure-island/011.mp3",
+    "d": 891.006,
+    "t": "12. Council of War"
    }
   ],
-  "size_mb": 130.2,
-  "note": "About 32% of the book is recorded so far (through 11. What I Heard in the Apple Barrel). One more chapter is added every 12 hours.",
+  "size_mb": 141.0,
+  "note": "About 36% of the book is recorded so far (through 12. Council of War). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
