@@ -298,10 +298,15 @@
     "r": "audio/dracula/028.mp3",
     "d": 2910.542,
     "t": "CHAPTER XX, JONATHAN HARKER'S JOURNAL"
+   },
+   {
+    "r": "audio/dracula/029.mp3",
+    "d": 2897.283,
+    "t": "CHAPTER XXI, DR. SEWARD'S DIARY"
    }
   ],
-  "size_mb": 677.0,
-  "note": "About 72% of the book is recorded so far (through CHAPTER XX, JONATHAN HARKER'S JOURNAL). One more chapter is added every 12 hours.",
+  "size_mb": 711.9,
+  "note": "About 75% of the book is recorded so far (through CHAPTER XXI, DR. SEWARD'S DIARY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
