@@ -1413,10 +1413,15 @@
     "r": "audio/treasure-island/023.mp3",
     "d": 997.193,
     "t": "24. The Cruise of the Coracle"
+   },
+   {
+    "r": "audio/treasure-island/024.mp3",
+    "d": 860.622,
+    "t": "25. I Strike the Jolly Roger"
    }
   ],
-  "size_mb": 274.5,
-  "note": "About 70% of the book is recorded so far (through 24. The Cruise of the Coracle). One more chapter is added every 12 hours.",
+  "size_mb": 285.0,
+  "note": "About 72% of the book is recorded so far (through 25. I Strike the Jolly Roger). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
