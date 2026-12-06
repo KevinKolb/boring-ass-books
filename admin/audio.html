@@ -75,9 +75,9 @@ function kit(s,v){
       +' <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video, so the YouTube app can see it.</span></li>'
     :'<li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.'+(v.uploaded?'':' <span class="small">(No download link yet: that farm puts one online after its next chapter.)</span>')+'</li>';
   var h='<div class="kit">';
-  if(hasdl&&th)h+='<div class="kbtns"><a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a></div>';
   files.forEach(function(f){var p=paste[f];
     h+='<div class="kitfile"><div class="kfname">'+esc(vidName(s,v,f,files.length))+'</div><div class="kbtns">'
+      +(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')
       +(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ Video</a>':'');
     if(p){[['title','Title'],['description','Description'],['tags','Tags']].forEach(function(x){var k='k'+(KN++);KTXT[k]=p[x[0]];
       h+='<button class="kb copy" data-k="'+k+'" data-l="'+x[1]+'">Copy '+x[1].toLowerCase()+'</button>'})}
