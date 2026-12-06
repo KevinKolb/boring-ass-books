@@ -1139,10 +1139,15 @@
     "r": "audio/the-secret-garden/015.mp3",
     "d": 1125.657,
     "t": "XVI. \u201cI WON\u2019T!\u201d SAID MARY"
+   },
+   {
+    "r": "audio/the-secret-garden/016.mp3",
+    "d": 1127.529,
+    "t": "XVII. A TANTRUM"
    }
   ],
-  "size_mb": 274.6,
-  "note": "About 61% of the book is recorded so far (through XVI. \u201cI WON\u2019T!\u201d SAID MARY). One more chapter is added every 12 hours.",
+  "size_mb": 288.3,
+  "note": "About 64% of the book is recorded so far (through XVII. A TANTRUM). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
