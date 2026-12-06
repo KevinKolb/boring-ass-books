@@ -1418,10 +1418,15 @@
     "r": "audio/treasure-island/024.mp3",
     "d": 860.622,
     "t": "25. I Strike the Jolly Roger"
+   },
+   {
+    "r": "audio/treasure-island/025.mp3",
+    "d": 1445.753,
+    "t": "26. Israel Hands"
    }
   ],
-  "size_mb": 285.0,
-  "note": "About 72% of the book is recorded so far (through 25. I Strike the Jolly Roger). One more chapter is added every 12 hours.",
+  "size_mb": 302.5,
+  "note": "About 75% of the book is recorded so far (through 26. Israel Hands). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
