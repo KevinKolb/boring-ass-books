@@ -48,7 +48,7 @@
    "around-the-world-in-80-days.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "around-the-world-in-80-days.mp4": {
     "title": "Around the World in 80 Days by Jules Verne | Full Audiobook for Sleep | Thunderstorm | Black Screen",
@@ -56,11 +56,8 @@
     "tags": "Around the World in 80 Days, Jules Verne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, adventure, travel, comedy"
    }
   },
-  "download": {
-   "around-the-world-in-80-days.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-around-the-world-in-80-days/around-the-world-in-80-days.mp4",
-   "Around-the-World-in-80-Days.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-around-the-world-in-80-days/Around-the-World-in-80-Days.jpg"
-  },
-  "thumbnail": "Around-the-World-in-80-Days.jpg"
+  "thumbnail": "Around-the-World-in-80-Days.jpg",
+  "uploaded_on": "2026-12-06"
  },
  "carmilla": {
   "computer": "elitebook0001",
