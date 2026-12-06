@@ -31,7 +31,7 @@ WORK ON ONE BOOK ONLY (book.bat)
   From a command window you can also type:  book.bat moby-dick   (or the book's number:  book.bat 12)
 
 YOUTUBE VIDEOS
-  Before recording more chapters, run.bat first makes the YouTube video for every finished book
+  Before recording more chapters, run.bat and book.bat first make the YouTube video for every finished book
   that has no video yet, one at a time. Only complete books get one, and no two farms make the same book.
   The video is saved on that computer in the farm folder: videos\<book>\  (the .mp4, a .txt with the title,
   description, chapter times and tags to paste, and thumbnail.jpg). Books over 11.5 hours come out in parts.
