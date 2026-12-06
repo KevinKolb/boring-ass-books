@@ -183,10 +183,15 @@
     "r": "audio/dracula/005.mp3",
     "d": 1681.438,
     "t": "CHAPTER V"
+   },
+   {
+    "r": "audio/dracula/006.mp3",
+    "d": 2740.211,
+    "t": "CHAPTER VI, MINA MURRAY'S JOURNAL"
    }
   ],
-  "size_mb": 154.3,
-  "note": "About 13% of the book is recorded so far (through CHAPTER V). One more chapter is added every 12 hours.",
+  "size_mb": 187.3,
+  "note": "About 16% of the book is recorded so far (through CHAPTER VI, MINA MURRAY'S JOURNAL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
