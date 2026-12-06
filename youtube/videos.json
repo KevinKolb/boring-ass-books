@@ -110,6 +110,27 @@
   },
   "thumbnail": "Dracula.jpg"
  },
+ "flatland": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\flatland",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "flatland.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "flatland.mp4": {
+    "title": "Flatland by Edwin A. Abbott | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/flatland/\nMore sleepy books: https://boringassbooks.com\n\nFlatland by Edwin A. Abbott (1884), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA square living in a two-dimensional world is visited by a sphere. A short, strange math satire about class, gender and seeing past your own dimensions.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/flatland/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 PART 1, THIS WORLD, SECTION 1 Of the Nature of Flatland\n6:16 SECTION 2 Of the Climate and Houses in Flatland\n13:30 SECTION 3 Concerning the Inhabitants of Flatland\n25:34 SECTION 4 Concerning the Women\n42:41 SECTION 5 Of our Methods of Recognizing one another\n59:16 SECTION 6 Of Recognition by Sight\n1:15:24 SECTION 7 Concerning Irregular Figures\n1:26:44 SECTION 8 Of the Ancient Practice of Painting\n1:36:13 SECTION 9 Of the Universal Colour Bill\n1:48:27 SECTION 10 Of the Suppression of the Chromatic Sedition\n2:02:32 SECTION 11 Concerning our Priests\n2:11:45 SECTION 12 Of the Doctrine of our Priests\n2:27:57 PART II, OTHER WORLDS\n2:28:09 SECTION 13 How I had a Vision of Lineland\n2:42:27 SECTION 14 How I vainly tried to explain the nature of Flatland\n2:59:05 SECTION 15 Concerning a Stranger from Spaceland\n3:43:07 SECTION 18 How I came to Spaceland, and what I saw there\n4:20:08 SECTION 20 How the Sphere encouraged me in a Vision",
+    "tags": "Flatland, Edwin A. Abbott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, science fiction, satire, short"
+   }
+  },
+  "download": {
+   "flatland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/flatland.mp4",
+   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/thumbnail.jpg"
+  }
+ },
  "frankenstein": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\frankenstein",
