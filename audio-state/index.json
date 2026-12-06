@@ -1368,10 +1368,15 @@
     "r": "audio/treasure-island/014.mp3",
     "d": 1094.307,
     "t": "15. The Man of the Island"
+   },
+   {
+    "r": "audio/treasure-island/015.mp3",
+    "d": 814.249,
+    "t": "PART FOUR--The Stockade, 16. Narrative Continued by the Doctor: How the Ship Was Abandoned"
    }
   ],
-  "size_mb": 176.6,
-  "note": "About 44% of the book is recorded so far (through 15. The Man of the Island). One more chapter is added every 12 hours.",
+  "size_mb": 186.5,
+  "note": "About 47% of the book is recorded so far (through PART FOUR--The Stockade, 16. Narrative Continued by the Doctor: How the Ship Was Abandoned). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
