@@ -198,10 +198,15 @@
     "r": "audio/dracula/008.mp3",
     "d": 2937.843,
     "t": "CHAPTER VIII, MINA MURRAY'S JOURNAL"
+   },
+   {
+    "r": "audio/dracula/009.mp3",
+    "d": 131.859,
+    "t": "MINA MURRAY'S JOURNAL (continued)"
    }
   ],
-  "size_mb": 257.5,
-  "note": "About 22% of the book is recorded so far (through CHAPTER VIII, MINA MURRAY'S JOURNAL). One more chapter is added every 12 hours.",
+  "size_mb": 259.2,
+  "note": "About 23% of the book is recorded so far (through MINA MURRAY'S JOURNAL (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
