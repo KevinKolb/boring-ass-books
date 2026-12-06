@@ -1358,10 +1358,15 @@
     "r": "audio/treasure-island/012.mp3",
     "d": 876.969,
     "t": "PART THREE--My Shore Adventure, 13. How My Shore Adventure Began"
+   },
+   {
+    "r": "audio/treasure-island/013.mp3",
+    "d": 957.534,
+    "t": "14. The First Blow"
    }
   ],
-  "size_mb": 151.7,
-  "note": "About 38% of the book is recorded so far (through PART THREE--My Shore Adventure, 13. How My Shore Adventure Began). One more chapter is added every 12 hours.",
+  "size_mb": 163.3,
+  "note": "About 40% of the book is recorded so far (through 14. The First Blow). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
