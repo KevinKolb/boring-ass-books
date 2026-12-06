@@ -31,6 +31,10 @@ a{color:var(--gold)}
 .chip.c{color:var(--good);border-color:#7fc8a055}.chip.p{color:var(--gold);border-color:#e8c98a55}.chip.z{color:var(--mute);border-color:#9aa4b844}
 .chip.rec{color:var(--good);border-color:#7fc8a088;background:#7fc8a014}
 .chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
+.head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
+.act{flex:none;margin-right:12px;background:#1a2438;border:1px solid #e8c98a77;color:var(--gold);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.act:hover{background:#22304a}.act.none{background:none;border-color:transparent;color:var(--mute);cursor:default;padding:7px 6px;font-size:12.5px}
+.hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
 .chev{color:var(--mute);transition:transform .15s}.open .chev{transform:rotate(90deg)}
 .det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
 .det h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px;font-weight:600}
@@ -47,7 +51,7 @@ a{color:var(--gold)}
 .ktext pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:240px;overflow:auto}
 .steps{margin:4px 0;padding-left:20px}.steps li{margin:3px 0}
 code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
-@media (max-width:560px){.row{grid-template-columns:1fr 70px 16px;gap:10px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.spark{width:70px}.kb{flex:1 1 auto;text-align:center}}
+@media (max-width:560px){.chev{display:none}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.spark{width:56px}.row{grid-template-columns:1fr 56px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
 </style></head><body><main>
 <p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← Admin</a></p>
 <h1>Listen Now Admin</h1>
@@ -178,17 +182,30 @@ function renderBooks(now){
   $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),r=recBy(s),v=vstatus(s);
     var a=r?'<span class="chip rec">● '+P+'% · '+esc(r.who)+'</span>':st==='c'?'<span class="chip c">✓ Recorded</span>':st==='p'?'<span class="chip p">'+P+'% recorded</span>':'<span class="chip z">Not started</span>';
     var y=v==='none'?'':'<span class="chip '+v+'">'+VL[v]+'</span>';
-    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
-      +spark(s,96,30)+'<span class="chips">'+a+y+'</span><span class="chev">›</span></button>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
+    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
+      +spark(s,96,30)+'<span class="chips">'+a+y+'</span><span class="chev">›</span></button>'+nextBtn(s)+'</div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
-  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.parentNode.dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
+  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
+  $('books').querySelectorAll('button.act').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
+  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   $('books').querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
 }
 
+var GOTO=null,WF='https://github.com/KevinKolb/boring-ass-books/actions/workflows/';
+// The one next thing this book needs, as a button beside the expand arrow.
+function nextBtn(s){
+  var st=status(s),v=vstatus(s);
+  if(recBy(s)||v==='making')return'<span class="act none">Working…</span>';
+  if(v==='made')return'<button class="act" data-go="yt">▶ Upload</button>';
+  if(v==='up')return'<span class="act none">✓ Done</span>';
+  if(v==='wait')return'<a class="act" href="'+WF+'youtube-video.yml" target="_blank" rel="noopener" title="Farms make it on their own. This renders it on GitHub now instead.">▶ Make video</a>';
+  return'<button class="act" data-go="rec">● Record</button>';
+}
+function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
 function details(s,now){
   var st=status(s),P=pct(s),n=parts(s).length,r=recBy(s),mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0];
-  var h='<h3>Recording</h3><div class="bar'+(P===100?' done':'')+'"><i style="width:'+P+'%"></i></div><dl>'
+  var h='<h3 class="go-rec">Recording</h3><div class="bar'+(P===100?' done':'')+'"><i style="width:'+P+'%"></i></div><dl>'
     +'<dt>Status</dt><dd>'+(st==='c'?'Complete':st==='p'?P+'% recorded':'Not started')+'</dd>'
     +(n?'<dt>Recorded</dt><dd>'+n+' section'+(n===1?'':'s')+', '+fmt(hours(s),1)+' hours</dd>':'');
   if(r){var recent=mine.filter(function(c){return now-c.t<3*36e5}),rate=null,gap=null;
@@ -198,12 +215,13 @@ function details(s,now){
     if(rate>0&&P<100){var left=(100-P)/rate;h+='<dt>Done in</dt><dd>about '+dur(left)+' ('+new Date(now+left*36e5).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+')</dd>'}}
   if(lastC)h+='<dt>Last section</dt><dd>#'+lastC.n+(lastC.label?' · '+esc(lastC.label):'')+', '+ago(now-lastC.t)+(lastC.who?' on '+esc(lastC.who):'')+'</dd>';
   h+='</dl>';
+  if(st!=='c'&&!r)h+='<p class="hint">To record it next: on a farm computer, run <b>book.bat</b> and type <b>'+bookNo(s)+'</b>. That farm then records this book to the end. (Farms running <b>run.bat</b> pick books on their own.)</p>';
   if(n)h+=spark(s,Math.max(280,Math.min(860,innerWidth-70)),110,true);
-  h+='<h3>YouTube</h3>';
+  h+='<h3 class="go-yt">YouTube</h3>';
   var v=VIDS[s],mk=vidBy(s);
   if(v){h+='<dl><dt>Status</dt><dd>'+(v.uploaded?'Uploaded':'Made, not uploaded yet')+'</dd><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer)+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'+kit(s,v)}
   else if(mk)h+='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
-  else h+='<p class="small">'+(st==='c'?'Waiting for a farm to make the video.':'A video is made once the whole book is recorded.')+'</p>';
+  else h+='<p class="small">'+(st==='c'?'Waiting for a farm to make the video. To make it now on GitHub instead, <a href="'+WF+'youtube-video.yml" target="_blank" rel="noopener">run the YouTube video workflow</a> with <code>'+esc(s)+'</code>.':'A video is made once the whole book is recorded.')+'</p>';
   h+='<p class="small" style="margin-top:12px"><a href="/books/'+esc(s)+'/">Book page</a></p>';
   return h;
 }
