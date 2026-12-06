@@ -152,6 +152,72 @@ def split(parts, max_s):
     return groups
 
 
+def signature(x):
+    """A bare short name in capitals ("VAN HELSING", "HASTIE LANYON"): a letter's signature, not a chapter."""
+    return (x.isupper() and len(x.split()) <= 3 and not re.search(r"[\d,.:;]", x)
+            and not re.match(r"(CHAPTER|BOOK|PART|LETTER|VOLUME|THE|A|AN|PREFACE|INTRODUCTION|EPILOGUE|PROLOGUE|CONCLUSION)\b|[IVXLC]+$", x))
+
+
+def chapter_name(label):
+    """Section label -> chapter name for the YouTube chapter list. A short signature line that the narration
+    labels picked up as a heading ("HASTIE LANYON, HENRY JEKYLL'S FULL STATEMENT...") is dropped."""
+    segs = [x.strip() for x in label.split(",")]
+    if len(segs) > 1:
+        if signature(segs[0]):
+            segs = segs[1:]
+    return ", ".join(segs)
+
+
+def write_text(b, slug, g, gi, ngroups, total, complete, amb, path):
+    """Title, description with chapters, tags, ready to paste into YouTube."""
+    # Title, description with chapters, tags.
+    title = "%s by %s | Full Audiobook for Sleep | %s | Black Screen" % (b["t"], b["a"], AMBIENCE[amb])
+    if ngroups > 1:
+        title = "%s (Part %d of %d) by %s | Audiobook for Sleep | %s" % (b["t"], gi, ngroups, b["a"], AMBIENCE[amb])
+    if not complete:
+        title = title.replace("Full Audiobook", "Audiobook")
+    if len(title) > 100:
+        title = "%s | Audiobook for Sleep | %s" % (b["t"], AMBIENCE[amb])
+    page = "https://boringassbooks.com/books/%s/" % slug
+    lines = [title, "", "--- DESCRIPTION ---", "",
+             "Listen, read, or get the book: " + page,
+             "More sleepy books: https://boringassbooks.com", "",
+             "%s by %s (%s), read slowly by a quiet voice with %s softly in the background. "
+             "The cover fades to black after a minute so the screen stays dark while you fall asleep."
+             % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], AMBIENCE[amb].lower()),
+             "", b.get("h", ""), "",
+             "On the website you can read along, pick your own background sound, set a sleep timer,"
+             " or order a printed copy: " + page,
+             "", "The narration is AI-generated. The text is in the public domain.", "", "Chapters:"]
+    t, last = 0.0, None
+    for p in g:
+        name = chapter_name(p.get("t", ""))
+        if re.match(r"THE END\b", name, re.I):
+            break                # anything after is the old edition's back pages (publisher ads)
+        # A chapter recorded over several sections shows up once, at its start ("(continued)" sections are skipped).
+        cont = re.search(r"\s*\(continued\)\s*$", name, re.I)
+        if t == 0 and cont:      # YouTube needs a chapter at 0:00: a part that starts mid-chapter names that chapter
+            lines.append("0:00 " + name[:cont.start()])
+        elif t < total and name and name != last and not cont and not (t > 0 and signature(name)):
+            lines.append("%s %s" % (hms(t), name))
+        if name:
+            last = re.sub(r"\s*\(continued\)\s*$", "", name, flags=re.I)
+        t += p["d"]
+    lines += ["", "--- TAGS ---", ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook",
+              "bedtime story", "audiobook for sleep", "black screen", AMBIENCE[amb].lower(),
+              "public domain", "boring books for sleep"] + [x.lower() for x in b.get("tags", [])])]
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
+def write_texts(a, b, parts, complete, amb, out):
+    groups = split(parts, a.max_hours * 3600)
+    for gi, g in enumerate(groups, 1):
+        name = a.slug + ("-part%d" % gi if len(groups) > 1 else "")
+        total = sum(p["d"] for p in g)
+        write_text(b, a.slug, g, gi, len(groups), total, complete, amb, os.path.join(out, name + ".txt"))
+        print("wrote", os.path.join(out, name + ".txt"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
@@ -160,6 +226,7 @@ def main():
     ap.add_argument("--parts-dir")
     ap.add_argument("--max-hours", type=float, default=11.5)
     ap.add_argument("--limit-min", type=float)
+    ap.add_argument("--text-only", action="store_true", help="only (re)write the .txt files (use with --ambience)")
     a = ap.parse_args()
 
     b = book_info(a.slug)
@@ -174,6 +241,8 @@ def main():
     print("%s: %d sections, %.1f h, background: %s" % (b["t"], len(parts), sum(p["d"] for p in parts) / 3600, AMBIENCE[amb]))
 
     tmp = tempfile.mkdtemp(prefix="bab-yt-")
+    if a.text_only:
+        return write_texts(a, b, parts, complete, amb, out)
     cover = repo_file(b["cover"], cache)
     frame(cover, (W, H)).save(os.path.join(tmp, "frame.png"))
     frame(cover, (1280, 720)).save(os.path.join(out, "thumbnail.jpg"), quality=92)
@@ -233,34 +302,7 @@ def main():
              "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % total,
              "-movflags", "+faststart", mp4])
 
-        # Title, description with chapters, tags.
-        title = "%s by %s | Full Audiobook for Sleep | %s | Black Screen" % (b["t"], b["a"], AMBIENCE[amb])
-        if len(groups) > 1:
-            title = "%s (Part %d of %d) by %s | Audiobook for Sleep | %s" % (b["t"], gi, len(groups), b["a"], AMBIENCE[amb])
-        if not complete:
-            title = title.replace("Full Audiobook", "Audiobook")
-        if len(title) > 100:
-            title = "%s | Audiobook for Sleep | %s" % (b["t"], AMBIENCE[amb])
-        page = "https://boringassbooks.com/books/%s/" % a.slug
-        lines = [title, "", "--- DESCRIPTION ---", "",
-                 "Listen, read, or get the book: " + page,
-                 "More sleepy books: https://boringassbooks.com", "",
-                 "%s by %s (%s), read slowly by a quiet voice with %s softly in the background. "
-                 "The cover fades to black after a minute so the screen stays dark while you fall asleep."
-                 % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], AMBIENCE[amb].lower()),
-                 "", b.get("h", ""), "",
-                 "On the website you can read along, pick your own background sound, set a sleep timer,"
-                 " or order a printed copy: " + page,
-                 "", "The narration is AI-generated. The text is in the public domain.", "", "Chapters:"]
-        t = 0.0
-        for p in g:
-            if t < total:
-                lines.append("%s %s" % (hms(t), p.get("t", "")))
-            t += p["d"]
-        lines += ["", "--- TAGS ---", ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook",
-                  "bedtime story", "audiobook for sleep", "black screen", AMBIENCE[amb].lower(),
-                  "public domain", "boring books for sleep"] + [x.lower() for x in b.get("tags", [])])]
-        open(os.path.join(out, name + ".txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        write_text(b, a.slug, g, gi, len(groups), total, complete, amb, os.path.join(out, name + ".txt"))
         made.append(name + ".mp4")
     json.dump({"slug": a.slug, "ambience": amb, "files": made, "sections": len(parts),
                "complete": complete}, open(os.path.join(out, "info.json"), "w"), indent=1)
