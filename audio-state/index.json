@@ -333,10 +333,15 @@
     "r": "audio/dracula/035.mp3",
     "d": 3053.795,
     "t": "CHAPTER XXV, DR. SEWARD'S DIARY"
+   },
+   {
+    "r": "audio/dracula/036.mp3",
+    "d": 21.171,
+    "t": "DR. SEWARD'S DIARY (continued)"
    }
   ],
-  "size_mb": 849.6,
-  "note": "About 90% of the book is recorded so far (through CHAPTER XXV, DR. SEWARD'S DIARY). One more chapter is added every 12 hours.",
+  "size_mb": 850.0,
+  "note": "About 90% of the book is recorded so far (through DR. SEWARD'S DIARY (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
