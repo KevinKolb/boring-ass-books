@@ -348,10 +348,15 @@
     "r": "audio/dracula/038.mp3",
     "d": 537.177,
     "t": "DR. SEWARD'S DIARY (continued)"
+   },
+   {
+    "r": "audio/dracula/039.mp3",
+    "d": 2152.483,
+    "t": "CHAPTER XXVII, MINA HARKER'S JOURNAL"
    }
   ],
-  "size_mb": 892.1,
-  "note": "About 95% of the book is recorded so far (through DR. SEWARD'S DIARY (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 918.0,
+  "note": "About 96% of the book is recorded so far (through CHAPTER XXVII, MINA HARKER'S JOURNAL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
