@@ -1704,12 +1704,17 @@
     "r": "audio/tarzan-of-the-apes/024.mp3",
     "d": 1129.955,
     "t": "XXI. The Village of Torture"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/025.mp3",
+    "d": 1563.993,
+    "t": "XXII. The Search Party"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 410.2,
-  "note": "About 67% of the book is recorded so far (through XXI. The Village of Torture). One more chapter is added every 12 hours."
+  "size_mb": 429.1,
+  "note": "About 70% of the book is recorded so far (through XXII. The Search Party). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
