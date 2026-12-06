@@ -10,6 +10,8 @@ Run it on as many computers as you like, all at once. Each machine:
   0. before recording, it first makes the YouTube video for any finished book that has none yet,
      one at a time (tools/make_youtube.py). Videos are saved in the farm
      folder (videos, one folder per book) and listed in youtube/videos.json, so no two farms make the same one.
+     A copy also goes to a temporary GitHub release (yt-<book>) so it can be downloaded anywhere, even on a phone;
+     the "YouTube video uploaded" workflow deletes that copy once the video is on YouTube.
 
 A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
 never both get the same book. A claim older than CLAIM_HOURS is treated as abandoned (machine died).
@@ -33,6 +35,7 @@ Settings (environment variables, all optional):
   BAB_REMOTE    repo URL (default: https://github.com/KevinKolb/boring-ass-books)
   BAB_CLAIM_HOURS   hours before a claim counts as abandoned (default 12)
   BAB_VIDEOS    set to 0 to stop this computer making YouTube videos
+  BAB_GH_TOKEN  GitHub token for the temporary video downloads (default: gh.token in the farm folder, else Git's sign-in)
 """
 import json, os, re, socket, subprocess, sys, time, hashlib, urllib.request, urllib.error
 
@@ -251,6 +254,111 @@ def paste_texts(out, files):
     return res
 
 
+# ---- temporary download copies (so Kevin can get a video to YouTube from his phone) ------------
+
+GH_API = 'https://api.github.com/repos/KevinKolb/boring-ass-books'
+GH_UPLOADS = 'https://uploads.github.com/repos/KevinKolb/boring-ass-books'
+MAX_ASSET = 2 * 1024 ** 3 - 1                            # GitHub's limit per release file
+
+
+def gh_token():
+    """A GitHub token: BAB_GH_TOKEN, or gh.token in the farm folder, or the one Git already signed in with."""
+    t = os.environ.get('BAB_GH_TOKEN')
+    f = os.path.join(WORK, 'gh.token')
+    if not t and os.path.exists(f):
+        t = open(f, encoding='utf-8').read().strip()
+    if not t:
+        try:
+            r = subprocess.run(['git', 'credential', 'fill'], input='protocol=https\nhost=github.com\n\n',
+                               capture_output=True, text=True, timeout=60,
+                               env=dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never'))
+            m = re.search(r'^password=(.+)$', r.stdout, re.M)
+            t = m and m.group(1).strip()
+        except Exception:
+            t = None
+    return t
+
+
+def gh(method, url, token, body=None, data=None, ctype='application/json', size=None, timeout=60):
+    import urllib.request
+    h = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'bab-farm/1.0'}
+    if body is not None:
+        data = json.dumps(body).encode()
+    if data is not None:
+        h['Content-Type'] = ctype
+        h['Content-Length'] = str(size if size is not None else len(data))
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        txt = r.read()
+        return json.loads(txt) if txt else None
+
+
+def upload_video(slug, title, folder, files):
+    """Put the video files and thumbnail on a temporary GitHub release named yt-<slug>.
+    Returns {file name: download link}; empty if it could not (the video is still on this computer)."""
+    token = gh_token()
+    if not token:
+        log('no GitHub token found, so the video stays on this computer only'); return {}
+    tag = 'yt-' + slug
+    try:
+        try:
+            rel = gh('GET', f'{GH_API}/releases/tags/{tag}', token)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            rel = gh('POST', f'{GH_API}/releases', token, {
+                'tag_name': tag, 'target_commitish': 'main', 'name': f'YouTube video: {title}', 'prerelease': True,
+                'body': 'Temporary copy for uploading to YouTube. Deleted automatically once the video is marked uploaded.'})
+        have = {a['name']: a for a in rel.get('assets', [])}
+        links = {}
+        for f in list(files) + ['thumbnail.jpg']:
+            path = os.path.join(folder, f)
+            if not os.path.exists(path):
+                continue
+            size = os.path.getsize(path)
+            if size > MAX_ASSET:
+                log(f'{f} is over 2 GB, too big for a GitHub download; it stays on this computer'); continue
+            if f in have and have[f]['size'] == size and have[f]['state'] == 'uploaded':
+                links[f] = have[f]['browser_download_url']; continue
+            if f in have:
+                gh('DELETE', f'{GH_API}/releases/assets/{have[f]["id"]}', token)
+            log(f'uploading {f} ({size / 1e6:.0f} MB) for download from anywhere')
+            for attempt in range(3):
+                try:
+                    with open(path, 'rb') as fh:
+                        a = gh('POST', f'{GH_UPLOADS}/releases/{rel["id"]}/assets?name={urllib.request.quote(f)}', token,
+                               data=fh, size=size, ctype='video/mp4' if f.endswith('.mp4') else 'image/jpeg', timeout=3600)
+                    links[f] = a['browser_download_url']; break
+                except Exception as e:
+                    log(f'upload of {f} failed ({e}); retrying')
+                    time.sleep(30 * (attempt + 1))
+                    try:   # a half-finished upload leaves a broken file behind: remove it before retrying
+                        for x in gh('GET', f'{GH_API}/releases/{rel["id"]}/assets', token) or []:
+                            if x['name'] == f:
+                                gh('DELETE', f'{GH_API}/releases/assets/{x["id"]}', token)
+                    except Exception:
+                        pass
+        return links
+    except Exception as e:
+        log(f'could not put the video online ({e}); it is still on this computer')
+        return {}
+
+
+def upload_pending(tried):
+    """Videos this computer made that have no download link yet (made before this existed, or the upload failed)."""
+    for slug, v in videos_made().items():
+        if v.get('uploaded') or v.get('download') or v.get('computer') != NAME or slug in tried:
+            continue
+        tried.add(slug)
+        if not all(os.path.exists(os.path.join(v.get('folder', ''), f)) for f in v.get('files', [])):
+            continue
+        links = upload_video(slug, dict(books()).get(slug, slug), v['folder'], v['files'])
+        if links:
+            publish_video(slug, dict(v, download=links))
+            return True
+    return False
+
+
 def make_video(skip):
     """Make the YouTube video for one finished book that has none yet. True if one was made."""
     import shutil
@@ -286,9 +394,10 @@ def make_video(skip):
             skip.add(slug); return False
         info = json.load(open(os.path.join(out, 'info.json'), encoding='utf-8'))
         log(f'video done in {(time.time() - t0) / 60:.0f} min: {out}')
+        links = upload_video(slug, title, out, info['files'])
         publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
                              'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False,
-                             'paste': paste_texts(out, info['files'])})
+                             'paste': paste_texts(out, info['files']), 'download': links})
         return True
     finally:
         release('yt-' + slug)
@@ -500,7 +609,7 @@ def pinned(slug, once=False):
         sys.exit(f'{title}: its audio lives in the bucket, so this computer needs its upload key (upload.key).')
     log(f'pinned farm on {NAME}: working only on {title}')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    held, fails, vskip = False, 0, set()
+    held, fails, vskip, vtried = False, 0, set(), set()
     try:
         while True:
             try:
@@ -521,7 +630,7 @@ def pinned(slug, once=False):
                         log('someone else just took it; trying again shortly'); time.sleep(30); continue
                     held = True
                     log(f'{title} is now marked as occupied for the other farms')
-                if not once and make_video(vskip):       # videos for finished books come first here too
+                if not once and (upload_pending(vtried) or make_video(vskip)):   # videos for finished books come first here too
                     if held and not refresh_claim(slug):
                         log('lost the claim; re-checking'); held = False
                     continue
@@ -571,7 +680,7 @@ def main():
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    skip, vskip, fails = set(), set(), 0
+    skip, vskip, vtried, fails = set(), set(), set(), 0
     log(f'book farm starting on {NAME}; work folder {WORK}')
     while True:
         try:
@@ -579,6 +688,8 @@ def main():
             if self_changed(start_hash):                  # the repo has a newer farm.py: let run.bat start it again
                 log('farm script updated, restarting'); sys.exit(RESTART_CODE)
             update_launchers()
+            if not once and upload_pending(vtried):
+                continue
             if not once and make_video(vskip):               # videos for finished books come before more chapters
                 continue
             rows = pick(skip)
