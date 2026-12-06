@@ -4490,12 +4490,17 @@
     "r": "audio/anne-of-green-gables/027.mp3",
     "d": 1449.454,
     "t": "Chapter XXVIII"
+   },
+   {
+    "r": "audio/anne-of-green-gables/028.mp3",
+    "d": 1544.985,
+    "t": "Chapter XXIX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 454.5,
-  "note": "About 77% of the book is recorded so far (through Chapter XXVIII). One more chapter is added every 12 hours."
+  "size_mb": 473.2,
+  "note": "About 79% of the book is recorded so far (through Chapter XXIX). One more chapter is added every 12 hours."
  },
  "jane-eyre": {
   "parts": [
