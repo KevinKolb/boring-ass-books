@@ -12,6 +12,7 @@ What it makes in --out (default yt/<slug>/):
                        boundaries into parts, since YouTube caps uploads at 12 hours.
   <slug>[-partN].txt   Title, description with chapter timestamps, and tags, ready to paste.
   thumbnail.jpg        1280x720 thumbnail (the same cover framing as the video).
+  info.json            which background was picked and the video file names (the farm reads it).
 
 Audio sections are read from --parts-dir if given (files named like audio-state's
 "r" paths, e.g. 000.mp3), else downloaded from media.boringassbooks.com.
@@ -22,6 +23,7 @@ import argparse, json, os, random, re, subprocess, sys, tempfile, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA = "https://media.boringassbooks.com"
+RAW = "https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/"
 
 # Same names the site's player shows. "none" is never picked.
 AMBIENCE = {
@@ -91,11 +93,36 @@ def fetch(part, parts_dir, cache):
     p = os.path.join(cache, name)
     if not os.path.exists(p):
         print("  downloading", part["r"], flush=True)
-        req = urllib.request.Request(MEDIA + "/" + part["r"], headers={"User-Agent": "bab-youtube/1.0"})
+        url = MEDIA + "/" + part["r"]
+        try:   # the book's bedtime code, so this keeps working if free streaming is ever turned off
+            code = json.load(open(os.path.join(ROOT, "tools", "bedtime_codes.json"))).get(part["r"].split("/")[1])
+            url += "?t=" + urllib.request.quote(code) if code else ""
+        except (OSError, ValueError):
+            pass
+        req = urllib.request.Request(url, headers={"User-Agent": "bab-youtube/1.0"})
         with urllib.request.urlopen(req, timeout=120) as r, open(p + ".tmp", "wb") as f:
             shutil.copyfileobj(r, f)
         os.replace(p + ".tmp", p)
     return p
+
+
+def repo_file(rel, cache):
+    """A file from the repo; the farm's copy is sparse, so fetch it from GitHub when it isn't there."""
+    p = os.path.join(ROOT, rel)
+    if os.path.exists(p):
+        return p
+    p = os.path.join(cache, os.path.basename(rel))
+    if not os.path.exists(p):
+        req = urllib.request.Request(RAW + urllib.request.quote(rel), headers={"User-Agent": "bab-youtube/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(p + ".tmp", "wb") as f:
+            shutil.copyfileobj(r, f)
+        os.replace(p + ".tmp", p)
+    return p
+
+
+def cpath(p):
+    """A path for an ffmpeg concat list (forward slashes work on Windows too)."""
+    return os.path.abspath(p).replace("\\", "/").replace("'", "'\\''")
 
 
 def split(parts, max_s):
@@ -131,7 +158,7 @@ def main():
     print("%s: %d sections, %.1f h, background: %s" % (b["t"], len(parts), sum(p["d"] for p in parts) / 3600, AMBIENCE[amb]))
 
     tmp = tempfile.mkdtemp(prefix="bab-yt-")
-    cover = os.path.join(ROOT, b["cover"])
+    cover = repo_file(b["cover"], cache)
     frame(cover, (W, H)).save(os.path.join(tmp, "frame.png"))
     frame(cover, (1280, 720)).save(os.path.join(out, "thumbnail.jpg"), quality=92)
 
@@ -146,9 +173,10 @@ def main():
 
     # Background: decode once to WAV so the 3-minute loop repeats with no gap.
     ambwav = os.path.join(tmp, "amb.wav")
-    run(["ffmpeg", "-y", "-i", os.path.join(ROOT, "audio", "ambience", amb + ".mp3"), "-ac", "2", "-ar", "44100", ambwav])
+    run(["ffmpeg", "-y", "-i", repo_file("audio/ambience/%s.mp3" % amb, cache), "-ac", "2", "-ar", "44100", ambwav])
 
     groups = split(parts, a.max_hours * 3600)
+    made = []
     for gi, g in enumerate(groups, 1):
         name = a.slug + ("-part%d" % gi if len(groups) > 1 else "")
         total = sum(p["d"] for p in g)
@@ -163,12 +191,12 @@ def main():
         alist = os.path.join(tmp, name + "-a.txt")
         with open(alist, "w") as f:
             for p in files:
-                f.write("file '%s'\n" % os.path.abspath(p).replace("'", "'\\''"))
+                f.write("file '%s'\n" % cpath(p))
         vlist = os.path.join(tmp, name + "-v.txt")
         n_black = int(max(0, total - INTRO) // BLACK) + 2
         with open(vlist, "w") as f:
-            f.write("file '%s'\n" % intro)
-            f.write(("file '%s'\n" % black) * n_black)
+            f.write("file '%s'\n" % cpath(intro))
+            f.write(("file '%s'\n" % cpath(black)) * n_black)
         fade_out = max(0, total - 15)
         af = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo[n];"
               "[2:a]volume=%s,afade=t=in:d=8[b];"
@@ -205,7 +233,10 @@ def main():
         lines += ["", "--- TAGS ---", ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook",
                   "bedtime story", "audiobook for sleep", "black screen", AMBIENCE[amb].lower(),
                   "public domain", "boring books for sleep"] + [x.lower() for x in b.get("tags", [])])]
-        open(os.path.join(out, name + ".txt"), "w").write("\n".join(lines) + "\n")
+        open(os.path.join(out, name + ".txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        made.append(name + ".mp4")
+    json.dump({"slug": a.slug, "ambience": amb, "files": made, "sections": len(parts),
+               "complete": complete}, open(os.path.join(out, "info.json"), "w"), indent=1)
     shutil.rmtree(tmp, ignore_errors=True)
     print("done:", out)
 

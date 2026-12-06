@@ -29,3 +29,11 @@ WORK ON ONE BOOK ONLY (book.bat)
   Closing the window or pressing Ctrl+C releases the book so the others can take it again.
   If another computer is already on that book, it waits and tries again every 10 minutes.
   From a command window you can also type:  book.bat moby-dick   (or the book's number:  book.bat 12)
+
+YOUTUBE VIDEOS
+  After each chapter, and whenever there is nothing to record, run.bat also makes the YouTube video
+  for one finished book that has no video yet. Only complete books get one, and no two farms make the same book.
+  The video is saved on that computer in the farm folder: videos\<book>\  (the .mp4, a .txt with the title,
+  description, chapter times and tags to paste, and thumbnail.jpg). Books over 11.5 hours come out in parts.
+  status.bat shows which computer has each book's video. Each video gets a random background sound at medium volume.
+  To stop a computer making videos, set BAB_VIDEOS=0 before starting run.bat.
