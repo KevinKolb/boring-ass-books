@@ -4650,11 +4650,16 @@
     "r": "audio/the-odyssey/019.mp3",
     "d": 2892.567,
     "t": "Book XIX"
+   },
+   {
+    "r": "audio/the-odyssey/020.mp3",
+    "d": 1852.473,
+    "t": "Book XX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 548.3,
-  "note": "About 80% of the book is recorded so far (through Book XIX). One more chapter is added every 12 hours."
+  "size_mb": 570.6,
+  "note": "About 84% of the book is recorded so far (through Book XX). One more chapter is added every 12 hours."
  }
 }
