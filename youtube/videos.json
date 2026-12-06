@@ -530,8 +530,9 @@
   },
   "download": {
    "through-the-looking-glass.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-through-the-looking-glass/through-the-looking-glass.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-through-the-looking-glass/thumbnail.jpg"
-  }
+   "Through-the-Looking-Glass.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-through-the-looking-glass/Through-the-Looking-Glass.jpg"
+  },
+  "thumbnail": "Through-the-Looking-Glass.jpg"
  },
  "treasure-island": {
   "computer": "HP_840_G10",
