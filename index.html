@@ -217,6 +217,7 @@ header.nav{display:none}
 .pgrid{display:flex;flex-wrap:wrap;gap:8px}
 #ply .pc{font:600 .82rem Inter,sans-serif;color:#e9e4d6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;cursor:pointer}
 #ply .pc[aria-pressed=true]{background:#e0c68a;color:#0a0f26;border-color:#e0c68a}
+#ply .pc:disabled{opacity:.3;cursor:not-allowed}
 #ply .pvol{display:flex;align-items:center;gap:10px;margin-top:12px}#ply .pvol .vl{font:500 .8rem Inter,sans-serif;color:#aab0c8}
 #ply .ptip{margin:18px 4px 0;font-size:.78rem;color:#8a8fa8;line-height:1.5;text-align:left}
 .dopt{padding:20px 36px 34px;display:flex;flex-direction:column;gap:14px}
@@ -799,9 +800,15 @@ function pSpeed(v,save){
   ply.querySelectorAll("[data-spd]").forEach(x=>{x.setAttribute("aria-pressed",+x.dataset.spd===v)});
   pSpdNote();
 }
+/* Gray out sleep timer choices longer than the real listening time left in the book, since the book would end first. The choice already picked stays usable. */
+function pSlAvail(left){
+  const real=left>0&&isFinite(left)?left/P.spd:Infinity;
+  ply.querySelectorAll("[data-sl]").forEach(x=>{const m=+x.dataset.sl,off=m>0&&m*60>real&&x.getAttribute("aria-pressed")!=="true";
+    if(x.disabled!==off){x.disabled=off;x.title=off?"Longer than the time left in this book":""}});
+}
 function pSpdNote(){
   const e=document.getElementById("pspst");if(!e)return;
-  const left=(pTot()||0)-pCur();
+  const left=(pTot()||0)-pCur();pSlAvail(left);
   if(!(left>0)||!isFinite(left)){e.textContent=P.spd===1?"normal":"";return}
   const s=left/P.spd,h=Math.floor(s/3600),m=Math.round((s%3600)/60);
   e.textContent=(h?h+" hr "+m+" min":s<60?"under a minute":m+" min")+" left"+(P.spd===1?"":" at "+P.spd+"×");
