@@ -56,8 +56,9 @@
   },
   "download": {
    "around-the-world-in-80-days.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-around-the-world-in-80-days/around-the-world-in-80-days.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-around-the-world-in-80-days/thumbnail.jpg"
-  }
+   "Around-the-World-in-80-Days.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-around-the-world-in-80-days/Around-the-World-in-80-Days.jpg"
+  },
+  "thumbnail": "Around-the-World-in-80-Days.jpg"
  },
  "carmilla": {
   "computer": "elitebook0001",
