@@ -21,6 +21,7 @@ jobs:
             audio-state
             stats
             tools
+            youtube
           fetch-depth: 1
       - name: Take snapshot and commit
         run: |
