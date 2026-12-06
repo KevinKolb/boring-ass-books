@@ -328,10 +328,15 @@
     "r": "audio/dracula/034.mp3",
     "d": 2794.11,
     "t": "VAN HELSING"
+   },
+   {
+    "r": "audio/dracula/035.mp3",
+    "d": 3053.795,
+    "t": "CHAPTER XXV, DR. SEWARD'S DIARY"
    }
   ],
-  "size_mb": 812.9,
-  "note": "About 86% of the book is recorded so far (through VAN HELSING). One more chapter is added every 12 hours.",
+  "size_mb": 849.6,
+  "note": "About 90% of the book is recorded so far (through CHAPTER XXV, DR. SEWARD'S DIARY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
