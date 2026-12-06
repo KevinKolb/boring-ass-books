@@ -128,8 +128,9 @@
   },
   "download": {
    "flatland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/flatland.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/thumbnail.jpg"
-  }
+   "Flatland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/Flatland.jpg"
+  },
+  "thumbnail": "Flatland.jpg"
  },
  "frankenstein": {
   "computer": "HP_840_G10",
