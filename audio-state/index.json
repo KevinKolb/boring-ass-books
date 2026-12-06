@@ -1774,12 +1774,17 @@
     "r": "audio/tarzan-of-the-apes/033.mp3",
     "d": 1814.985,
     "t": "XXVI. The Height of Civilization"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/034.mp3",
+    "d": 2082.243,
+    "t": "XXVII. The Giant Again"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 509.2,
-  "note": "About 88% of the book is recorded so far (through XXVI. The Height of Civilization). One more chapter is added every 12 hours."
+  "size_mb": 534.3,
+  "note": "About 95% of the book is recorded so far (through XXVII. The Giant Again). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
