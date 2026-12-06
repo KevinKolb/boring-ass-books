@@ -2593,12 +2593,17 @@
     "r": "audio/winnie-the-pooh/023.mp3",
     "d": 222.21,
     "t": "CHAPTER X"
+   },
+   {
+    "r": "audio/winnie-the-pooh/024.mp3",
+    "d": 783.358,
+    "t": "ANXIOUS POOH SONG"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 135.5,
-  "note": "About 93% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours."
+  "size_mb": 145.1,
+  "note": "Complete recording."
  },
  "don-quixote": {
   "parts": [
