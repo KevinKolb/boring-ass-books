@@ -1644,12 +1644,17 @@
     "r": "audio/tarzan-of-the-apes/018.mp3",
     "d": 1816.601,
     "t": "XVII. Burials"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/019.mp3",
+    "d": 162.627,
+    "t": "XVIII. The Jungle Toll"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 324.7,
-  "note": "About 51% of the book is recorded so far (through XVII. Burials). One more chapter is added every 12 hours."
+  "size_mb": 326.8,
+  "note": "About 52% of the book is recorded so far (through XVIII. The Jungle Toll). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
