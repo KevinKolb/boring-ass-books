@@ -11,7 +11,7 @@ What it makes in --out (default yt/<slug>/):
   <slug>[-partN].mp4   1920x1080 video. Books over --max-hours are split at chapter
                        boundaries into parts, since YouTube caps uploads at 12 hours.
   <slug>[-partN].txt   Title, description with chapter timestamps, and tags, ready to paste.
-  thumbnail.jpg        1280x720 thumbnail (the same cover framing as the video).
+  <Book-Title>.jpg     1280x720 thumbnail (the same cover framing as the video), named after the book.
   info.json            which background was picked and the video file names (the farm reads it).
 
 Audio sections are read from --parts-dir if given (files named like audio-state's
@@ -59,6 +59,13 @@ def book_info(slug):
         if sl == slug:
             return b
     sys.exit("No book with slug " + slug)
+
+
+def thumb_name(title):
+    """The thumbnail's file name: the book's title, like the other book files (Dracula.jpg, The-Time-Machine.jpg)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    return re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-") + ".jpg"
 
 
 def frame(cover, size):
@@ -245,7 +252,10 @@ def main():
         return write_texts(a, b, parts, complete, amb, out)
     cover = repo_file(b["cover"], cache)
     frame(cover, (W, H)).save(os.path.join(tmp, "frame.png"))
-    frame(cover, (1280, 720)).save(os.path.join(out, "thumbnail.jpg"), quality=92)
+    thumb = thumb_name(b["t"])
+    frame(cover, (1280, 720)).save(os.path.join(out, thumb), quality=92)
+    if os.path.exists(os.path.join(out, "thumbnail.jpg")):
+        os.remove(os.path.join(out, "thumbnail.jpg"))       # the old name, from before thumbnails were named after the book
 
     # Video: an intro clip (cover holds, fades to black) plus one black clip repeated by
     # stream copy, so a 12-hour video costs about as much to make as a 3-minute one.
@@ -304,7 +314,7 @@ def main():
 
         write_text(b, a.slug, g, gi, len(groups), total, complete, amb, os.path.join(out, name + ".txt"))
         made.append(name + ".mp4")
-    json.dump({"slug": a.slug, "ambience": amb, "files": made, "sections": len(parts),
+    json.dump({"slug": a.slug, "ambience": amb, "files": made, "thumbnail": thumb, "sections": len(parts),
                "complete": complete}, open(os.path.join(out, "info.json"), "w"), indent=1)
     shutil.rmtree(tmp, ignore_errors=True)
     print("done:", out)
