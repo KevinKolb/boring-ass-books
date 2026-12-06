@@ -243,10 +243,15 @@
     "r": "audio/dracula/017.mp3",
     "d": 43.918,
     "t": "CHAPTER XIII (continued)"
+   },
+   {
+    "r": "audio/dracula/018.mp3",
+    "d": 215.923,
+    "t": "A HAMPSTEAD MYSTERY"
    }
   ],
-  "size_mb": 436.0,
-  "note": "About 44% of the book is recorded so far (through CHAPTER XIII (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 438.7,
+  "note": "About 45% of the book is recorded so far (through A HAMPSTEAD MYSTERY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
