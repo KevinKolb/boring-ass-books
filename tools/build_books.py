@@ -12,8 +12,8 @@ from ebooklib import epub
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 _BOOKS_DIR = Path(__file__).resolve().parents[1] / 'books'
-_COVER_FILE = {"pride-and-prejudice": "Pride-and-Prejudice-cover-with-words.jpg", "frankenstein": "Frankenstein-cover-with-words.jpg", "dracula": "Dracula-cover-with-words.jpg", "moby-dick": "Moby-Dick-cover-with-words.jpg", "the-strange-case-of-dr-jekyll-and-mr-hyde": "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde-cover-with-words.jpg", "walden": "Walden-cover-with-words.jpg", "wuthering-heights": "Wuthering-Heights-cover-with-words.jpg", "peter-pan": "Peter-Pan-cover-with-words.jpg", "great-expectations": "Great-Expectations-cover-with-words.jpg", "the-picture-of-dorian-gray": "The-Picture-of-Dorian-Gray-cover-with-words.jpg", "the-wonderful-wizard-of-oz": "The-Wonderful-Wizard-of-Oz-cover-with-words.jpg", "carmilla": "Carmilla-cover-with-words.jpg", "the-time-machine": "The-Time-Machine-cover-with-words.jpg", "alice-s-adventures-in-wonderland": "Alices-Adventures-in-Wonderland-cover-with-words.jpg", "the-wind-in-the-willows": "The-Wind-in-the-Willows-cover-with-words.jpg", "the-secret-garden": "The-Secret-Garden-cover-with-words.jpg", "grimms-fairy-tales": "Grimms-Fairy-Tales-cover-with-words.jpg", "the-adventures-of-sherlock-holmes": "The-Adventures-of-Sherlock-Holmes-cover-with-words.jpg", "a-christmas-carol": "A-Christmas-Carol-cover-with-words.jpg", "treasure-island": "Treasure-Island-cover-with-words.jpg", "the-great-gatsby": "The-Great-Gatsby-cover-with-words.jpg", "winnie-the-pooh": "Winnie-the-Pooh-cover-with-words.jpg", "tarzan-of-the-apes": "Tarzan-of-the-Apes-cover-with-words.jpg", "the-adventures-of-tom-sawyer": "The-Adventures-of-Tom-Sawyer-cover-with-words.jpg", "adventures-of-huckleberry-finn": "Adventures-of-Huckleberry-Finn-cover-with-words.jpg", "meditations": "Meditations-cover-with-words.jpg", "don-quixote": "Don-Quixote-cover-with-words.jpg", "around-the-world-in-80-days": "Around-the-World-in-80-Days-cover-with-words.jpg", "the-count-of-monte-cristo": "The-Count-of-Monte-Cristo-cover-with-words.jpg", "crime-and-punishment": "Crime-and-Punishment-cover-with-words.jpg", "through-the-looking-glass": "Through-the-Looking-Glass-cover-with-words.jpg", "pinocchio": "Pinocchio-cover-with-words.jpg", "struwwelpeter": "Struwwelpeter-cover-with-words.jpg", "the-war-of-the-worlds": "The-War-of-the-Worlds-cover-with-words.jpg", "the-invisible-man": "The-Invisible-Man-cover-with-words.jpg", "the-island-of-doctor-moreau": "The-Island-of-Doctor-Moreau-cover-with-words.jpg", "twenty-thousand-leagues-under-the-sea": "Twenty-Thousand-Leagues-Under-the-Sea-cover-with-words.jpg", "flatland": "Flatland-cover-with-words.jpg", "second-variety-and-other-stories": "Second-Variety-and-Other-Stories-cover-with-words.jpg", "war-and-peace": "War-and-Peace-cover-with-words.jpg", "gulliver-s-travels": "Gulliver-s-Travels-cover-with-words.jpg", "les-mis-rables": "Les-Miserables-cover-with-words.jpg", "the-scarlet-letter": "The-Scarlet-Letter-cover-with-words.jpg", "heidi": "Heidi-cover-with-words.jpg", "anne-of-green-gables": "Anne-of-Green-Gables-cover-with-words.jpg", "jane-eyre": "Jane-Eyre-cover-with-words.jpg", "robinson-crusoe": "Robinson-Crusoe-cover-with-words.jpg", "the-jungle-book": "The-Jungle-Book-cover-with-words.jpg", "the-autobiography-of-benjamin-franklin": "The-Autobiography-of-Benjamin-Franklin-cover-with-words.jpg", "the-science-of-getting-rich": "The-Science-of-Getting-Rich-cover-with-words.jpg", "the-art-of-war": "The-Art-of-War-cover-with-words.jpg", "the-prince": "The-Prince-cover-with-words.jpg", "the-art-of-public-speaking": "The-Art-of-Public-Speaking-cover-with-words.jpg", "the-interpretation-of-dreams": "The-Interpretation-of-Dreams-cover-with-words.jpg", "the-crowd": "The-Crowd-cover-with-words.jpg", "the-odyssey": "The-Odyssey-cover-with-words.jpg", "the-voyage-of-the-beagle": "The-Voyage-of-the-Beagle-cover-with-words.jpg", "the-arabian-nights": "The-Arabian-Nights-cover-with-words.jpg", "the-hound-of-the-baskervilles": "The-Hound-of-the-Baskervilles-cover-with-words.jpg", "the-velveteen-rabbit": "The-Velveteen-Rabbit-cover-with-words.jpg", "the-diary-of-samuel-pepys": "The-Diary-of-Samuel-Pepys-cover-with-words.jpg", "little-women": "Little-Women-cover-with-words.jpg", "the-call-of-the-wild": "The-Call-of-the-Wild-cover-with-words.jpg", "persuasion": "Persuasion-cover-with-words.jpg", "three-men-in-a-boat": "Three-Men-in-a-Boat-cover-with-words.jpg", "siddhartha": "Siddhartha-cover-with-words.jpg"}
-_COVER_SLUG = {"pride-and-prejudice-cover.jpg": "pride-and-prejudice", "frankenstein-cover.jpg": "frankenstein", "dracula-cover.jpg": "dracula", "moby-dick-cover.jpg": "moby-dick", "jekyll-and-hyde-cover.jpg": "the-strange-case-of-dr-jekyll-and-mr-hyde", "walden-cover.jpg": "walden", "wuthering-heights-cover.jpg": "wuthering-heights", "peter-pan-cover.jpg": "peter-pan", "great-expectations-cover.jpg": "great-expectations", "dorian-gray-cover.jpg": "the-picture-of-dorian-gray", "wizard-of-oz-cover.jpg": "the-wonderful-wizard-of-oz", "carmilla-cover.jpg": "carmilla", "the-time-machine-cover.jpg": "the-time-machine", "alice-in-wonderland-cover.jpg": "alice-s-adventures-in-wonderland", "wind-in-the-willows-cover.jpg": "the-wind-in-the-willows", "secret-garden-cover.jpg": "the-secret-garden", "grimms-fairy-tales-cover.jpg": "grimms-fairy-tales", "sherlock-holmes-cover.jpg": "the-adventures-of-sherlock-holmes", "christmas-carol-cover.jpg": "a-christmas-carol", "treasure-island-cover.jpg": "treasure-island", "great-gatsby-cover.jpg": "the-great-gatsby", "winnie-the-pooh-cover.jpg": "winnie-the-pooh", "tarzan-of-the-apes-cover.jpg": "tarzan-of-the-apes", "tom-sawyer-cover.jpg": "the-adventures-of-tom-sawyer", "huckleberry-finn-cover.jpg": "adventures-of-huckleberry-finn", "meditations-cover.jpg": "meditations", "don-quixote-cover.jpg": "don-quixote", "around-the-world-in-80-days-cover.jpg": "around-the-world-in-80-days", "count-of-monte-cristo-cover.jpg": "the-count-of-monte-cristo", "crime-and-punishment-cover.jpg": "crime-and-punishment", "through-the-looking-glass-cover.jpg": "through-the-looking-glass", "pinocchio-cover.jpg": "pinocchio", "struwwelpeter-cover.jpg": "struwwelpeter", "the-war-of-the-worlds-cover.jpg": "the-war-of-the-worlds", "the-invisible-man-cover.jpg": "the-invisible-man", "the-island-of-doctor-moreau-cover.jpg": "the-island-of-doctor-moreau", "twenty-thousand-leagues-cover.jpg": "twenty-thousand-leagues-under-the-sea", "flatland-cover.jpg": "flatland", "second-variety-cover.jpg": "second-variety-and-other-stories", "war-and-peace-cover.jpg": "war-and-peace", "gullivers-travels-cover.jpg": "gulliver-s-travels", "les-miserables-cover.jpg": "les-mis-rables", "the-scarlet-letter-cover.jpg": "the-scarlet-letter", "heidi-cover.jpg": "heidi", "anne-of-green-gables-cover.jpg": "anne-of-green-gables", "jane-eyre-cover.jpg": "jane-eyre", "robinson-crusoe-cover.jpg": "robinson-crusoe", "the-jungle-book-cover.jpg": "the-jungle-book", "the-autobiography-of-benjamin-franklin-cover.jpg": "the-autobiography-of-benjamin-franklin", "the-science-of-getting-rich-cover.jpg": "the-science-of-getting-rich", "the-art-of-war-cover.jpg": "the-art-of-war", "the-prince-cover.jpg": "the-prince", "the-art-of-public-speaking-cover.jpg": "the-art-of-public-speaking", "the-interpretation-of-dreams-cover.jpg": "the-interpretation-of-dreams", "the-crowd-cover.jpg": "the-crowd", "the-odyssey-cover.jpg": "the-odyssey", "the-voyage-of-the-beagle-cover.jpg": "the-voyage-of-the-beagle", "the-arabian-nights-cover.jpg": "the-arabian-nights", "the-hound-of-the-baskervilles-cover.jpg": "the-hound-of-the-baskervilles", "the-velveteen-rabbit-cover.jpg": "the-velveteen-rabbit", "the-diary-of-samuel-pepys-cover.jpg": "the-diary-of-samuel-pepys", "little-women-cover.jpg": "little-women", "the-call-of-the-wild-cover.jpg": "the-call-of-the-wild", "persuasion-cover.jpg": "persuasion", "three-men-in-a-boat-cover.jpg": "three-men-in-a-boat", "siddhartha-cover.jpg": "siddhartha"}
+_COVER_FILE = {"pride-and-prejudice": "Pride-and-Prejudice-cover-with-words.jpg", "frankenstein": "Frankenstein-cover-with-words.jpg", "dracula": "Dracula-cover-with-words.jpg", "moby-dick": "Moby-Dick-cover-with-words.jpg", "the-strange-case-of-dr-jekyll-and-mr-hyde": "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde-cover-with-words.jpg", "walden": "Walden-cover-with-words.jpg", "wuthering-heights": "Wuthering-Heights-cover-with-words.jpg", "peter-pan": "Peter-Pan-cover-with-words.jpg", "great-expectations": "Great-Expectations-cover-with-words.jpg", "the-picture-of-dorian-gray": "The-Picture-of-Dorian-Gray-cover-with-words.jpg", "the-wonderful-wizard-of-oz": "The-Wonderful-Wizard-of-Oz-cover-with-words.jpg", "carmilla": "Carmilla-cover-with-words.jpg", "the-time-machine": "The-Time-Machine-cover-with-words.jpg", "alice-s-adventures-in-wonderland": "Alices-Adventures-in-Wonderland-cover-with-words.jpg", "the-wind-in-the-willows": "The-Wind-in-the-Willows-cover-with-words.jpg", "the-secret-garden": "The-Secret-Garden-cover-with-words.jpg", "grimms-fairy-tales": "Grimms-Fairy-Tales-cover-with-words.jpg", "the-adventures-of-sherlock-holmes": "The-Adventures-of-Sherlock-Holmes-cover-with-words.jpg", "a-christmas-carol": "A-Christmas-Carol-cover-with-words.jpg", "treasure-island": "Treasure-Island-cover-with-words.jpg", "the-great-gatsby": "The-Great-Gatsby-cover-with-words.jpg", "winnie-the-pooh": "Winnie-the-Pooh-cover-with-words.jpg", "tarzan-of-the-apes": "Tarzan-of-the-Apes-cover-with-words.jpg", "the-adventures-of-tom-sawyer": "The-Adventures-of-Tom-Sawyer-cover-with-words.jpg", "adventures-of-huckleberry-finn": "Adventures-of-Huckleberry-Finn-cover-with-words.jpg", "meditations": "Meditations-cover-with-words.jpg", "don-quixote": "Don-Quixote-cover-with-words.jpg", "around-the-world-in-80-days": "Around-the-World-in-80-Days-cover-with-words.jpg", "the-count-of-monte-cristo": "The-Count-of-Monte-Cristo-cover-with-words.jpg", "crime-and-punishment": "Crime-and-Punishment-cover-with-words.jpg", "through-the-looking-glass": "Through-the-Looking-Glass-cover-with-words.jpg", "pinocchio": "Pinocchio-cover-with-words.jpg", "struwwelpeter": "Struwwelpeter-cover-with-words.jpg", "the-war-of-the-worlds": "The-War-of-the-Worlds-cover-with-words.jpg", "the-invisible-man": "The-Invisible-Man-cover-with-words.jpg", "the-island-of-doctor-moreau": "The-Island-of-Doctor-Moreau-cover-with-words.jpg", "twenty-thousand-leagues-under-the-sea": "Twenty-Thousand-Leagues-Under-the-Sea-cover-with-words.jpg", "flatland": "Flatland-cover-with-words.jpg", "second-variety-and-other-stories": "Second-Variety-and-Other-Stories-cover-with-words.jpg", "war-and-peace": "War-and-Peace-cover-with-words.jpg", "gulliver-s-travels": "Gulliver-s-Travels-cover-with-words.jpg", "les-mis-rables": "Les-Miserables-cover-with-words.jpg", "the-scarlet-letter": "The-Scarlet-Letter-cover-with-words.jpg", "heidi": "Heidi-cover-with-words.jpg", "anne-of-green-gables": "Anne-of-Green-Gables-cover-with-words.jpg", "jane-eyre": "Jane-Eyre-cover-with-words.jpg", "robinson-crusoe": "Robinson-Crusoe-cover-with-words.jpg", "the-jungle-book": "The-Jungle-Book-cover-with-words.jpg", "the-autobiography-of-benjamin-franklin": "The-Autobiography-of-Benjamin-Franklin-cover-with-words.jpg", "the-science-of-getting-rich": "The-Science-of-Getting-Rich-cover-with-words.jpg", "the-art-of-war": "The-Art-of-War-cover-with-words.jpg", "the-prince": "The-Prince-cover-with-words.jpg", "the-art-of-public-speaking": "The-Art-of-Public-Speaking-cover-with-words.jpg", "the-interpretation-of-dreams": "The-Interpretation-of-Dreams-cover-with-words.jpg", "the-crowd": "The-Crowd-cover-with-words.jpg", "the-odyssey": "The-Odyssey-cover-with-words.jpg", "the-voyage-of-the-beagle": "The-Voyage-of-the-Beagle-cover-with-words.jpg", "the-arabian-nights": "The-Arabian-Nights-cover-with-words.jpg", "the-hound-of-the-baskervilles": "The-Hound-of-the-Baskervilles-cover-with-words.jpg", "the-velveteen-rabbit": "The-Velveteen-Rabbit-cover-with-words.jpg", "the-diary-of-samuel-pepys": "The-Diary-of-Samuel-Pepys-cover-with-words.jpg", "little-women": "Little-Women-cover-with-words.jpg", "the-call-of-the-wild": "The-Call-of-the-Wild-cover-with-words.jpg", "persuasion": "Persuasion-cover-with-words.jpg", "three-men-in-a-boat": "Three-Men-in-a-Boat-cover-with-words.jpg", "siddhartha": "Siddhartha-cover-with-words.jpg", "the-legend-of-sleepy-hollow": "The-Legend-of-Sleepy-Hollow-cover-with-words.jpg", "gitanjali": "Gitanjali-cover-with-words.jpg", "the-compleat-angler": "The-Compleat-Angler-cover-with-words.jpg", "cranford": "Cranford-cover-with-words.jpg", "the-chemical-history-of-a-candle": "The-Chemical-History-of-a-Candle-cover-with-words.jpg"}
+_COVER_SLUG = {"pride-and-prejudice-cover.jpg": "pride-and-prejudice", "frankenstein-cover.jpg": "frankenstein", "dracula-cover.jpg": "dracula", "moby-dick-cover.jpg": "moby-dick", "jekyll-and-hyde-cover.jpg": "the-strange-case-of-dr-jekyll-and-mr-hyde", "walden-cover.jpg": "walden", "wuthering-heights-cover.jpg": "wuthering-heights", "peter-pan-cover.jpg": "peter-pan", "great-expectations-cover.jpg": "great-expectations", "dorian-gray-cover.jpg": "the-picture-of-dorian-gray", "wizard-of-oz-cover.jpg": "the-wonderful-wizard-of-oz", "carmilla-cover.jpg": "carmilla", "the-time-machine-cover.jpg": "the-time-machine", "alice-in-wonderland-cover.jpg": "alice-s-adventures-in-wonderland", "wind-in-the-willows-cover.jpg": "the-wind-in-the-willows", "secret-garden-cover.jpg": "the-secret-garden", "grimms-fairy-tales-cover.jpg": "grimms-fairy-tales", "sherlock-holmes-cover.jpg": "the-adventures-of-sherlock-holmes", "christmas-carol-cover.jpg": "a-christmas-carol", "treasure-island-cover.jpg": "treasure-island", "great-gatsby-cover.jpg": "the-great-gatsby", "winnie-the-pooh-cover.jpg": "winnie-the-pooh", "tarzan-of-the-apes-cover.jpg": "tarzan-of-the-apes", "tom-sawyer-cover.jpg": "the-adventures-of-tom-sawyer", "huckleberry-finn-cover.jpg": "adventures-of-huckleberry-finn", "meditations-cover.jpg": "meditations", "don-quixote-cover.jpg": "don-quixote", "around-the-world-in-80-days-cover.jpg": "around-the-world-in-80-days", "count-of-monte-cristo-cover.jpg": "the-count-of-monte-cristo", "crime-and-punishment-cover.jpg": "crime-and-punishment", "through-the-looking-glass-cover.jpg": "through-the-looking-glass", "pinocchio-cover.jpg": "pinocchio", "struwwelpeter-cover.jpg": "struwwelpeter", "the-war-of-the-worlds-cover.jpg": "the-war-of-the-worlds", "the-invisible-man-cover.jpg": "the-invisible-man", "the-island-of-doctor-moreau-cover.jpg": "the-island-of-doctor-moreau", "twenty-thousand-leagues-cover.jpg": "twenty-thousand-leagues-under-the-sea", "flatland-cover.jpg": "flatland", "second-variety-cover.jpg": "second-variety-and-other-stories", "war-and-peace-cover.jpg": "war-and-peace", "gullivers-travels-cover.jpg": "gulliver-s-travels", "les-miserables-cover.jpg": "les-mis-rables", "the-scarlet-letter-cover.jpg": "the-scarlet-letter", "heidi-cover.jpg": "heidi", "anne-of-green-gables-cover.jpg": "anne-of-green-gables", "jane-eyre-cover.jpg": "jane-eyre", "robinson-crusoe-cover.jpg": "robinson-crusoe", "the-jungle-book-cover.jpg": "the-jungle-book", "the-autobiography-of-benjamin-franklin-cover.jpg": "the-autobiography-of-benjamin-franklin", "the-science-of-getting-rich-cover.jpg": "the-science-of-getting-rich", "the-art-of-war-cover.jpg": "the-art-of-war", "the-prince-cover.jpg": "the-prince", "the-art-of-public-speaking-cover.jpg": "the-art-of-public-speaking", "the-interpretation-of-dreams-cover.jpg": "the-interpretation-of-dreams", "the-crowd-cover.jpg": "the-crowd", "the-odyssey-cover.jpg": "the-odyssey", "the-voyage-of-the-beagle-cover.jpg": "the-voyage-of-the-beagle", "the-arabian-nights-cover.jpg": "the-arabian-nights", "the-hound-of-the-baskervilles-cover.jpg": "the-hound-of-the-baskervilles", "the-velveteen-rabbit-cover.jpg": "the-velveteen-rabbit", "the-diary-of-samuel-pepys-cover.jpg": "the-diary-of-samuel-pepys", "little-women-cover.jpg": "little-women", "the-call-of-the-wild-cover.jpg": "the-call-of-the-wild", "persuasion-cover.jpg": "persuasion", "three-men-in-a-boat-cover.jpg": "three-men-in-a-boat", "siddhartha-cover.jpg": "siddhartha", "sleepy-hollow-cover.jpg": "the-legend-of-sleepy-hollow", "gitanjali-cover.jpg": "gitanjali", "compleat-angler-cover.jpg": "the-compleat-angler", "cranford-cover.jpg": "cranford", "candle-cover.jpg": "the-chemical-history-of-a-candle"}
 class _A:
     def __truediv__(self, name): return _BOOKS_DIR / _COVER_SLUG[name] / _COVER_FILE[_COVER_SLUG[name]]
 ASSETS = _A()
@@ -439,6 +439,82 @@ def fix_threemen(ps):
         out.append(_caps_italic_line(p))
     return out
 
+def fix_sleepy(ps):
+    out = []
+    for p in ps:
+        if p.startswith('FOUND AMONG THE PAPERS'): out.append('_Found among the papers of the late Diedrich Knickerbocker._'); continue
+        if p.startswith('A pleasing land of drowsy head'): out.append('_' + p.replace(' CASTLE OF INDOLENCE.', '') + '_ (Castle of Indolence)'); continue
+        if p == 'POSTSCRIPT.': out.append('Postscript'); EXTRA_HEADS.add('Postscript'); continue
+        if p.startswith('FOUND IN THE HANDWRITING'): out.append('_Found in the handwriting of Mr. Knickerbocker._'); continue
+        if p == 'THE END.': continue
+        out.append(p)
+    return out
+
+def fix_gitanjali(ps):
+    # gitanjali.txt is prepared from PG #7164 with 'SONG n' lines added (the PG text leaves the 103 songs unnumbered)
+    out = []
+    for p in ps:
+        if p == 'INTRODUCTION':
+            out += ['Introduction', '_by W. B. Yeats_']; EXTRA_HEADS.add('Introduction'); continue
+        m = re.fullmatch(r'SONG (\d+)', p)
+        if m:
+            h = m.group(1); EXTRA_HEADS.add(h); out.append(h); continue
+        out.append(p)
+    return out
+
+def fix_angler(ps):
+    out, i = [], 0
+    while i < len(ps):
+        p = ps[i]; i += 1
+        if re.fullmatch(r'The \w+ day', p):
+            h = p.title(); EXTRA_HEADS.add(h); out.append(h)
+            if i < len(ps) and not re.match(r'(Chapter |Piscator\.|Venator\.)', ps[i]):
+                out.append('_' + ps[i] + '_'); i += 1
+            continue
+        if re.fullmatch(r'Chapter [IVXL]+', p):
+            out.append(p)
+            if i < len(ps) and len(ps[i]) < 60 and not ps[i].endswith('.'):
+                out.append('_' + ps[i] + '_'); i += 1
+            continue
+        out.append(_caps_italic_line(p))
+    return out
+
+def fix_cranford(ps):
+    out = []
+    for p in ps:
+        p = re.sub(r'\[Picture:[^\]]*\]\s*', '', p).strip()
+        if not p: continue
+        if p.startswith('* * * * *'): break
+        m = re.fullmatch(r'CHAPTER ([IVXL]+)—(.+)', p)
+        if m:
+            h = 'Chapter ' + m.group(1); EXTRA_HEADS.add(h); out.append(h)
+            out.append('_' + _title_case(m.group(2)).replace('“your', '“Your') + '_'); continue
+        if len(out) > 1 and out[-2].startswith('Chapter ') and out[-1].startswith('_'):
+            p = re.sub(r'^((?:I |A )?)([A-Z])([A-Z]+)\b', lambda m: m.group(1) + ((m.group(2) + m.group(3)).lower() if m.group(1) else m.group(2) + m.group(3).lower()), p)  # drop-cap opening word
+        out.append(_caps_italic_line(p))
+    return out
+
+def fix_candle(ps):
+    out, i = [], 0
+    while i < len(ps):
+        p = ps[i]; i += 1
+        p = re.sub(r'\[(\d+)\]', '', p)
+        if p == 'PREFACE': out.append('Preface'); EXTRA_HEADS.add('Preface'); continue
+        if p == 'W. CROOKES.': out.append('_W. Crookes._'); continue
+        if p == 'CONTENTS.':
+            i = ps.index('THE CHEMICAL HISTORY OF A CANDLE', i) + 1; continue
+        if p == 'LECTURE ON PLATINUM.':
+            out.append('Lecture on Platinum'); EXTRA_HEADS.add('Lecture on Platinum'); continue
+        m = re.fullmatch(r'LECTURE ([IVX]+)\.', p)
+        if m:
+            h = 'Lecture ' + m.group(1); EXTRA_HEADS.add(h); out.append(h)
+            if i < len(ps) and ps[i].upper() == ps[i]:
+                out.append('_' + ps[i].rstrip('.').capitalize().replace('--', ', ') + '_'); i += 1
+            continue
+        if p == 'SUGAR.': out.append('_Sugar_'); continue
+        out.append(p)
+    return out
+
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
@@ -579,6 +655,16 @@ BOOKS = [
       start=lambda ps: ps.index('PREFACE.'), fix=fix_threemen),
  dict(src='siddhartha.txt', cover=ASSETS / 'siddhartha-cover.jpg', title='Siddhartha', subtitle='An Indian Tale', author='Hermann Hesse',
       start=lambda ps: ps.index('FIRST PART'), fix=fix_siddhartha),
+ dict(src='sleepy.txt', cover=ASSETS / 'sleepy-hollow-cover.jpg', title='The Legend of Sleepy Hollow', author='Washington Irving',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('FOUND AMONG THE PAPERS')][0], fix=fix_sleepy),
+ dict(src='gitanjali.txt', cover=ASSETS / 'gitanjali-cover.jpg', title='Gitanjali', subtitle='Song Offerings', author='Rabindranath Tagore',
+      start=lambda ps: ps.index('INTRODUCTION'), fix=fix_gitanjali),
+ dict(src='angler.txt', cover=ASSETS / 'compleat-angler-cover.jpg', title='The Compleat Angler', subtitle="or, the Contemplative Man's Recreation", author='Izaak Walton',
+      start=lambda ps: ps.index('The first day'), fix=fix_angler),
+ dict(src='cranford.txt', cover=ASSETS / 'cranford-cover.jpg', title='Cranford', author='Elizabeth Gaskell',
+      start=lambda ps: [i for i, p in enumerate(ps) if p.startswith('CHAPTER I—')][0], fix=fix_cranford),
+ dict(src='candle.txt', cover=ASSETS / 'candle-cover.jpg', title='The Chemical History of a Candle', subtitle='A Course of Lectures Delivered before a Juvenile Audience at the Royal Institution', author='Michael Faraday',
+      start=lambda ps: ps.index('PREFACE'), end=lambda ps: len(ps) - 1 - ps[::-1].index('NOTES.'), fix=fix_candle),
 ]
 
 def load(b):
