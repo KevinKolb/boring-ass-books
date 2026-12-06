@@ -141,8 +141,8 @@ function renderFarms(now){
       +'<div class="book">'+esc(title(f.slug))+'</div>'
       +'<div class="mbar"><div class="bar'+(P>=100?' done':'')+'"><i style="width:'+P+'%"></i></div><span>'+P+'%</span></div><dl>'
       +'<dt>Claim refreshed</dt><dd>'+ago(now-f.t)+(f.snap?' (as of the '+when(new Date(f.snap))+' snapshot)':'')+'</dd>'
-      +'<dt>Last section</dt><dd>'+(lastC?esc('#'+lastC.n+(lastC.label?' · '+lastC.label:''))+', '+ago(now-lastC.t):'none in the latest 100 commits')+'</dd>'
-      +'<dt>Last hour</dt><dd>'+sec1+' section'+(sec1===1?'':'s')+'</dd>'
+      +'<dt>Last section</dt><dd>'+(lastC?esc('#'+lastC.n+(lastC.label?' · '+lastC.label:''))+', '+ago(now-lastC.t):(COMMITS.length?'none in the latest 100 commits':'–'))+'</dd>'
+      +'<dt>Last hour</dt><dd>'+(COMMITS.length?sec1+' section'+(sec1===1?'':'s'):'–')+'</dd>'
       +'<dt>Pace</dt><dd>'+(gap?'one section every '+dur(gap/60)+', '+fmt(rate,1)+'% an hour':'not enough recent sections')+'</dd>'
       +'<dt>Finishes in</dt><dd>'+(eta||'–')+'</dd></dl></div>'}).join('');
 }
