@@ -1759,12 +1759,17 @@
     "r": "audio/tarzan-of-the-apes/031.mp3",
     "d": 229.63,
     "t": "XXV. The Outpost of the World"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/032.mp3",
+    "d": 1538.11,
+    "t": "TO TARZAN OF THE APES:"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 468.7,
-  "note": "About 78% of the book is recorded so far (through XXV. The Outpost of the World). One more chapter is added every 12 hours."
+  "size_mb": 487.3,
+  "note": "About 84% of the book is recorded so far (through TO TARZAN OF THE APES:). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
