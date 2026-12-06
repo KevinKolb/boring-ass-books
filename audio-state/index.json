@@ -4605,11 +4605,16 @@
     "r": "audio/the-odyssey/015.mp3",
     "d": 2531.646,
     "t": "Book XV"
+   },
+   {
+    "r": "audio/the-odyssey/016.mp3",
+    "d": 2136.339,
+    "t": "Book XVI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 430.6,
-  "note": "About 62% of the book is recorded so far (through Book XV). One more chapter is added every 12 hours."
+  "size_mb": 456.3,
+  "note": "About 66% of the book is recorded so far (through Book XVI). One more chapter is added every 12 hours."
  }
 }
