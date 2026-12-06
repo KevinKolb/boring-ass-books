@@ -690,10 +690,15 @@
     "r": "audio/wuthering-heights/022.mp3",
     "d": 3039.459,
     "t": "CHAPTER XXI"
+   },
+   {
+    "r": "audio/wuthering-heights/023.mp3",
+    "d": 154.206,
+    "t": "CHAPTER XXI (continued)"
    }
   ],
-  "size_mb": 479.8,
-  "note": "About 65% of the book is recorded so far (through CHAPTER XXI). One more chapter is added every 12 hours.",
+  "size_mb": 481.8,
+  "note": "About 66% of the book is recorded so far (through CHAPTER XXI (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
