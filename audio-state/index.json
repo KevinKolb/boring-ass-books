@@ -1129,10 +1129,15 @@
     "r": "audio/the-secret-garden/013.mp3",
     "d": 1784.755,
     "t": "XIV. A YOUNG RAJAH"
+   },
+   {
+    "r": "audio/the-secret-garden/014.mp3",
+    "d": 1885.097,
+    "t": "XV. NEST BUILDING"
    }
   ],
-  "size_mb": 238.1,
-  "note": "About 53% of the book is recorded so far (through XIV. A YOUNG RAJAH). One more chapter is added every 12 hours.",
+  "size_mb": 260.9,
+  "note": "About 58% of the book is recorded so far (through XV. NEST BUILDING). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
