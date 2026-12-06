@@ -2513,12 +2513,17 @@
     "r": "audio/winnie-the-pooh/014.mp3",
     "d": 557.753,
     "t": "BANG!!!???***!!!"
+   },
+   {
+    "r": "audio/winnie-the-pooh/015.mp3",
+    "d": 422.876,
+    "t": "CHAPTER VII"
    }
   ],
   "sample": true,
   "sd": 233,
-  "size_mb": 78.2,
-  "note": "About 55% of the book is recorded so far (through BANG!!!???***!!!). One more chapter is added every 12 hours."
+  "size_mb": 83.4,
+  "note": "About 58% of the book is recorded so far (through CHAPTER VII). One more chapter is added every 12 hours."
  },
  "don-quixote": {
   "parts": [
