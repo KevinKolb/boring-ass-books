@@ -380,8 +380,9 @@
   },
   "download": {
    "the-island-of-doctor-moreau.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/the-island-of-doctor-moreau.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/thumbnail.jpg"
-  }
+   "The-Island-of-Doctor-Moreau.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/The-Island-of-Doctor-Moreau.jpg"
+  },
+  "thumbnail": "The-Island-of-Doctor-Moreau.jpg"
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
