@@ -1403,10 +1403,15 @@
     "r": "audio/treasure-island/021.mp3",
     "d": 1031.305,
     "t": "PART FIVE--My Sea Adventure, 22. How My Sea Adventure Began"
+   },
+   {
+    "r": "audio/treasure-island/022.mp3",
+    "d": 797.929,
+    "t": "23. The Ebb-tide Runs"
    }
   ],
-  "size_mb": 252.7,
-  "note": "About 65% of the book is recorded so far (through PART FIVE--My Sea Adventure, 22. How My Sea Adventure Began). One more chapter is added every 12 hours.",
+  "size_mb": 262.4,
+  "note": "About 67% of the book is recorded so far (through 23. The Ebb-tide Runs). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
