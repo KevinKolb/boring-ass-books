@@ -1,0 +1,38 @@
+# Every hour, records a snapshot of audiobook recording (hours recorded, books done,
+# which farm computers are recording what) into stats/audio-snapshots.json.
+# The stats page admin/audio.html charts these snapshots.
+name: Audio stats snapshot
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audio-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            audio-state
+            stats
+            tools
+          fetch-depth: 1
+      - name: Take snapshot and commit
+        run: |
+          git config user.name "Audio stats"
+          git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            python3 tools/audio_stats.py snapshot
+            git add stats/audio-snapshots.json
+            git commit -q -m "Stats: hourly audio snapshot"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "push raced a farm commit, retrying"; sleep $((i * 7))
+          done
+          exit 1
