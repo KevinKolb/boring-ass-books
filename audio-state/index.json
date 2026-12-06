@@ -570,10 +570,15 @@
     "r": "audio/wuthering-heights/012.mp3",
     "d": 2467.193,
     "t": "CHAPTER XII"
+   },
+   {
+    "r": "audio/wuthering-heights/013.mp3",
+    "d": 2189.283,
+    "t": "CHAPTER XIII"
    }
   ],
-  "size_mb": 280.7,
-  "note": "About 39% of the book is recorded so far (through CHAPTER XII). One more chapter is added every 12 hours.",
+  "size_mb": 307.1,
+  "note": "About 42% of the book is recorded so far (through CHAPTER XIII). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
