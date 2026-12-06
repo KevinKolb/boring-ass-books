@@ -1383,10 +1383,15 @@
     "r": "audio/treasure-island/017.mp3",
     "d": 763.822,
     "t": "18. Narrative Continued by the Doctor: End of the First Day's Fighting"
+   },
+   {
+    "r": "audio/treasure-island/018.mp3",
+    "d": 985.625,
+    "t": "19. Narrative Resumed by Jim Hawkins: The Garrison in the Stockade"
    }
   ],
-  "size_mb": 204.6,
-  "note": "About 53% of the book is recorded so far (through 18. Narrative Continued by the Doctor: End of the First Day's Fighting). One more chapter is added every 12 hours.",
+  "size_mb": 216.6,
+  "note": "About 56% of the book is recorded so far (through 19. Narrative Resumed by Jim Hawkins: The Garrison in the Stockade). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
