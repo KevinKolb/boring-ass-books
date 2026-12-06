@@ -552,8 +552,9 @@
   },
   "download": {
    "treasure-island.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/treasure-island.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/thumbnail.jpg"
-  }
+   "Treasure-Island.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/Treasure-Island.jpg"
+  },
+  "thumbnail": "Treasure-Island.jpg"
  },
  "walden": {
   "computer": "elitebook0001",
