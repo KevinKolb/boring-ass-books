@@ -500,7 +500,7 @@ def pinned(slug, once=False):
         sys.exit(f'{title}: its audio lives in the bucket, so this computer needs its upload key (upload.key).')
     log(f'pinned farm on {NAME}: working only on {title}')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    held, fails = False, 0
+    held, fails, vskip = False, 0, set()
     try:
         while True:
             try:
@@ -521,6 +521,10 @@ def pinned(slug, once=False):
                         log('someone else just took it; trying again shortly'); time.sleep(30); continue
                     held = True
                     log(f'{title} is now marked as occupied for the other farms')
+                if not once and make_video(vskip):       # videos for finished books come first here too
+                    if held and not refresh_claim(slug):
+                        log('lost the claim; re-checking'); held = False
+                    continue
                 res = record(slug, title)
                 if res == 'done':
                     log(f'{title} is complete.'); return 'complete'
