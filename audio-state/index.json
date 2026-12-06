@@ -705,10 +705,15 @@
     "r": "audio/wuthering-heights/025.mp3",
     "d": 1456.083,
     "t": "CHAPTER XXIII"
+   },
+   {
+    "r": "audio/wuthering-heights/026.mp3",
+    "d": 1899.731,
+    "t": "CHAPTER XXIV"
    }
   ],
-  "size_mb": 513.8,
-  "note": "About 71% of the book is recorded so far (through CHAPTER XXIII). One more chapter is added every 12 hours.",
+  "size_mb": 536.7,
+  "note": "About 74% of the book is recorded so far (through CHAPTER XXIV). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
