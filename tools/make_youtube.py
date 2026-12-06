@@ -241,12 +241,16 @@ def main():
             title = title.replace("Full Audiobook", "Audiobook")
         if len(title) > 100:
             title = "%s | Audiobook for Sleep | %s" % (b["t"], AMBIENCE[amb])
+        page = "https://boringassbooks.com/books/%s/" % a.slug
         lines = [title, "", "--- DESCRIPTION ---", "",
+                 "Listen, read, or get the book: " + page,
+                 "More sleepy books: https://boringassbooks.com", "",
                  "%s by %s (%s), read slowly by a quiet voice with %s softly in the background. "
                  "The cover fades to black after a minute so the screen stays dark while you fall asleep."
                  % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], AMBIENCE[amb].lower()),
                  "", b.get("h", ""), "",
-                 "Read along, pick your own background sound, or set a sleep timer at https://boringassbooks.com",
+                 "On the website you can read along, pick your own background sound, set a sleep timer,"
+                 " or order a printed copy: " + page,
                  "", "The narration is AI-generated. The text is in the public domain.", "", "Chapters:"]
         t = 0.0
         for p in g:
