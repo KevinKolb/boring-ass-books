@@ -233,11 +233,17 @@ function vpill(s){var v=vstatus(s,LIVE);return v==='none'?'<span class="small">â
 var OPEN={};
 function kit(s,v){
   var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
-  var h='<div class="kit"><ol class="steps"><li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.</li>'
-    +'<li><a href="https://www.youtube.com/upload" target="_blank" rel="noopener">Open YouTube upload</a> and drag in the video file'+(files.length>1?'s (one upload each)':'')+'.</li>'
-    +'<li>Paste the title, description and tags below. Chapters come from the times in the description. Set the thumbnail to <code>thumbnail.jpg</code> from the same folder.</li>'
+  var dl=v.download||{},hasdl=files.length&&files.every(function(f){return dl[f]});
+  var first=hasdl
+    ?'<li>Download '+(files.length>1?'the videos':'the video')+' (works on a phone too): '+files.map(function(f){return'<a href="'+esc(dl[f])+'">'+esc(f)+'</a>'}).join(', ')
+      +(dl['thumbnail.jpg']?' and the <a href="'+esc(dl['thumbnail.jpg'])+'">thumbnail</a>':'')+'.'
+      +' <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video, so the YouTube app can see it.</span></li>'
+    :'<li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.'+(v.uploaded?'':' <span class="small">(No download link yet: that farm puts one online after its next chapter.)</span>')+'</li>';
+  var h='<div class="kit"><ol class="steps">'+first
+    +'<li>Upload it: in the YouTube app tap + then Upload a video, or on a computer <a href="https://www.youtube.com/upload" target="_blank" rel="noopener">open YouTube upload</a>'+(files.length>1?' (one upload per file)':'')+'.</li>'
+    +'<li>Paste the title, description and tags below. Chapters come from the times in the description. Set the thumbnail to <code>thumbnail.jpg</code>.</li>'
     +'<li>Under Audience pick "No, it\'s not made for kids". Under Altered content, pick Yes (the voice is AI).</li>'
-    +'<li>When it\'s live, mark it uploaded: set <code>"uploaded": true</code> for '+esc(s)+' in <a href="https://github.com/KevinKolb/boring-ass-books/edit/main/youtube/videos.json" target="_blank" rel="noopener">videos.json</a>, or just ask Claude.</li></ol>';
+    +'<li>When it\'s live, mark it uploaded: open <a href="https://github.com/KevinKolb/boring-ass-books/actions/workflows/youtube-uploaded.yml" target="_blank" rel="noopener">YouTube video uploaded</a>, tap Run workflow, type <code>'+esc(s)+'</code>, and run it. That also deletes the temporary download. Or just ask Claude.</li></ol>';
   files.forEach(function(f){var p=paste[f];
     h+='<div class="kitfile"><div class="kfname">'+esc(f)+'</div>';
     if(!p){h+='<p class="small">The text for this video is in <code>'+esc(f.replace(/\.mp4$/,'.txt'))+'</code> in the same folder.</p></div>';return}

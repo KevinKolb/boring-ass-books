@@ -35,6 +35,10 @@ YOUTUBE VIDEOS
   that has no video yet, one at a time. Only complete books get one, and no two farms make the same book.
   The video is saved on that computer in the farm folder: videos\<book>\  (the .mp4, a .txt with the title,
   description, chapter times and tags to paste, and thumbnail.jpg). Books over 11.5 hours come out in parts.
-  status.bat shows which computer has each book's video. Each video gets a random background sound at medium volume, under the voice.
+  status.bat shows which computer has each book's video.
+  A copy of each video (and its thumbnail) is also put online as a temporary GitHub download, so it can be
+  uploaded to YouTube from a phone or anywhere: the stats page (admin/audio.html) links it under Upload to YouTube.
+  After the video is on YouTube, run the "YouTube video uploaded" workflow in GitHub Actions with the book name:
+  it marks it uploaded and deletes the temporary copy. Videos over 2 GB stay on the computer only. Each video gets a random background sound at medium volume, under the voice.
   The whole video is set to YouTube's standard loudness, so ads don't jump out louder than the book.
   To stop a computer making videos, set BAB_VIDEOS=0 before starting run.bat.

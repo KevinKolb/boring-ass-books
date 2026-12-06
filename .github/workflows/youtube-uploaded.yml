@@ -1,0 +1,45 @@
+# After a video is on YouTube: Actions -> "YouTube video uploaded" -> Run workflow -> type the book.
+# Marks it uploaded in youtube/videos.json and deletes its temporary download copy (release yt-<book>).
+# Also runs when videos.json changes, so marking "uploaded": true by hand cleans up too.
+name: YouTube video uploaded
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book that is now on YouTube (name or title, e.g. peter-pan)'
+        required: true
+  push:
+    branches: [main]
+    paths: [youtube/videos.json]
+permissions:
+  contents: write
+concurrency:
+  group: youtube-uploaded
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark uploaded and delete temporary downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOOK: ${{ inputs.book }}
+        run: python3 tools/yt_uploaded.py "$BOOK"
+      - name: Commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BOOK: ${{ inputs.book }}
+        run: |
+          git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
+          git add youtube/videos.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "YouTube video uploaded: $BOOK"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:main && exit 0
+            # a farm pushed first: redo the change on the newest main
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/yt_uploaded.py "$BOOK" && git add youtube/videos.json && git commit -qm "YouTube video uploaded: $BOOK" || exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1
