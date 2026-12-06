@@ -1529,12 +1529,17 @@
     "r": "audio/tarzan-of-the-apes/008.mp3",
     "d": 1764.311,
     "t": "A BOY AND A DOG"
+   },
+   {
+    "r": "audio/tarzan-of-the-apes/009.mp3",
+    "d": 1028.526,
+    "t": "VIII. The Tree-top Hunter"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 132.0,
-  "note": "About 20% of the book is recorded so far (through A BOY AND A DOG). One more chapter is added every 12 hours."
+  "size_mb": 144.5,
+  "note": "About 22% of the book is recorded so far (through VIII. The Tree-top Hunter). One more chapter is added every 12 hours."
  },
  "the-adventures-of-tom-sawyer": {
   "parts": [
