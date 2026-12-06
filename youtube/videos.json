@@ -106,8 +106,9 @@
   "download": {
    "dracula-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/dracula-part1.mp4",
    "dracula-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/dracula-part2.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/thumbnail.jpg"
-  }
+   "Dracula.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/Dracula.jpg"
+  },
+  "thumbnail": "Dracula.jpg"
  },
  "frankenstein": {
   "computer": "HP_840_G10",
