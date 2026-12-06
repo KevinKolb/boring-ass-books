@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Build a YouTube sleep video for one book: the whole recorded audiobook, a random
+background sound under it at the site's "Medium" level, and the cover on screen that
+slowly fades to black.
+
+Usage:
+  python3 tools/make_youtube.py SLUG [--out DIR] [--ambience KEY] [--parts-dir DIR]
+                                     [--max-hours 11.5] [--limit-min N]
+
+What it makes in --out (default yt/<slug>/):
+  <slug>[-partN].mp4   1920x1080 video. Books over --max-hours are split at chapter
+                       boundaries into parts, since YouTube caps uploads at 12 hours.
+  <slug>[-partN].txt   Title, description with chapter timestamps, and tags, ready to paste.
+  thumbnail.jpg        1280x720 thumbnail (the same cover framing as the video).
+
+Audio sections are read from --parts-dir if given (files named like audio-state's
+"r" paths, e.g. 000.mp3), else downloaded from media.boringassbooks.com.
+--limit-min makes a short test render (first N minutes only).
+Needs ffmpeg and Pillow.
+"""
+import argparse, json, os, random, re, subprocess, sys, tempfile, urllib.request, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MEDIA = "https://media.boringassbooks.com"
+
+# Same names the site's player shows. "none" is never picked.
+AMBIENCE = {
+    "rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof",
+    "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek",
+    "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets",
+    "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan",
+    "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space",
+}
+MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html)
+HOLD = 45              # seconds the cover is fully visible
+FADE = 30              # seconds for the cover to fade to black
+INTRO = 90             # length of the rendered intro clip (cover, fade, then black)
+BLACK = 60             # length of the black clip that is repeated for the rest
+FPS = 24
+W, H = 1920, 1080
+
+
+def run(cmd):
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        sys.stderr.write(r.stderr[-3000:])
+        sys.exit("ffmpeg failed: " + " ".join(cmd[:6]) + " ...")
+    return r
+
+
+def book_info(slug):
+    s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    books = json.loads(re.search(r"const BOOKS=(\[.*?\]);\n", s, re.S).group(1))
+    for b in books:
+        sl = re.sub(r"[^a-z0-9]+", "-", b["t"].lower()).strip("-")
+        if sl == slug:
+            return b
+    sys.exit("No book with slug " + slug)
+
+
+def frame(cover, size):
+    """Cover centered on a dark, blurred copy of itself."""
+    from PIL import Image, ImageFilter, ImageEnhance
+    w, h = size
+    im = Image.open(cover).convert("RGB")
+    bg = im.copy()
+    s = max(w / bg.width, h / bg.height)
+    bg = bg.resize((int(bg.width * s) + 1, int(bg.height * s) + 1))
+    bg = bg.crop(((bg.width - w) // 2, (bg.height - h) // 2, (bg.width - w) // 2 + w, (bg.height - h) // 2 + h))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(40))).enhance(0.35)
+    fh = int(h * 0.9)
+    fg = im.resize((int(im.width * fh / im.height), fh), Image.LANCZOS)
+    bg.paste(fg, ((w - fg.width) // 2, (h - fh) // 2))
+    return bg
+
+
+def hms(t):
+    t = int(t)
+    return "%d:%02d:%02d" % (t // 3600, t % 3600 // 60, t % 60) if t >= 3600 else "%d:%02d" % (t // 60, t % 60)
+
+
+def fetch(part, parts_dir, cache):
+    name = os.path.basename(part["r"])
+    if parts_dir:
+        p = os.path.join(parts_dir, name)
+        if os.path.exists(p):
+            return p
+    local = os.path.join(ROOT, "books", part["r"].split("/")[1], "audio", name)
+    if os.path.exists(local):
+        return local
+    p = os.path.join(cache, name)
+    if not os.path.exists(p):
+        print("  downloading", part["r"], flush=True)
+        req = urllib.request.Request(MEDIA + "/" + part["r"], headers={"User-Agent": "bab-youtube/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(p + ".tmp", "wb") as f:
+            shutil.copyfileobj(r, f)
+        os.replace(p + ".tmp", p)
+    return p
+
+
+def split(parts, max_s):
+    groups, cur, t = [], [], 0
+    for p in parts:
+        if cur and t + p["d"] > max_s:
+            groups.append(cur); cur, t = [], 0
+        cur.append(p); t += p["d"]
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("slug")
+    ap.add_argument("--out")
+    ap.add_argument("--ambience", choices=sorted(AMBIENCE))
+    ap.add_argument("--parts-dir")
+    ap.add_argument("--max-hours", type=float, default=11.5)
+    ap.add_argument("--limit-min", type=float)
+    a = ap.parse_args()
+
+    b = book_info(a.slug)
+    idx = json.load(open(os.path.join(ROOT, "audio-state", "index.json")))
+    st = idx.get(a.slug) or sys.exit("No audio yet for " + a.slug)
+    parts = st["parts"]
+    complete = "Complete" in st.get("note", "")
+    out = a.out or os.path.join(ROOT, "yt", a.slug)
+    os.makedirs(out, exist_ok=True)
+    cache = os.path.join(out, "sections"); os.makedirs(cache, exist_ok=True)
+    amb = a.ambience or random.choice(sorted(AMBIENCE))
+    print("%s: %d sections, %.1f h, background: %s" % (b["t"], len(parts), sum(p["d"] for p in parts) / 3600, AMBIENCE[amb]))
+
+    tmp = tempfile.mkdtemp(prefix="bab-yt-")
+    cover = os.path.join(ROOT, b["cover"])
+    frame(cover, (W, H)).save(os.path.join(tmp, "frame.png"))
+    frame(cover, (1280, 720)).save(os.path.join(out, "thumbnail.jpg"), quality=92)
+
+    # Video: an intro clip (cover holds, fades to black) plus one black clip repeated by
+    # stream copy, so a 12-hour video costs about as much to make as a 3-minute one.
+    x264 = ["-c:v", "libx264", "-preset", "medium", "-tune", "stillimage", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS * 2), "-video_track_timescale", "12288"]
+    intro, black = os.path.join(tmp, "intro.mp4"), os.path.join(tmp, "black.mp4")
+    run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(tmp, "frame.png"),
+         "-vf", "fade=t=in:st=0:d=3,fade=t=out:st=%d:d=%d" % (HOLD, FADE), "-t", str(INTRO)] + x264 + [intro])
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=%dx%d:r=%d" % (W, H, FPS), "-t", str(BLACK)] + x264 + [black])
+
+    # Background: decode once to WAV so the 3-minute loop repeats with no gap.
+    ambwav = os.path.join(tmp, "amb.wav")
+    run(["ffmpeg", "-y", "-i", os.path.join(ROOT, "audio", "ambience", amb + ".mp3"), "-ac", "2", "-ar", "44100", ambwav])
+
+    groups = split(parts, a.max_hours * 3600)
+    for gi, g in enumerate(groups, 1):
+        name = a.slug + ("-part%d" % gi if len(groups) > 1 else "")
+        total = sum(p["d"] for p in g)
+        if a.limit_min:
+            total = min(total, a.limit_min * 60)
+        need, t = [], 0.0
+        for p in g:
+            if t < total:
+                need.append(p)
+            t += p["d"]
+        files = [fetch(p, a.parts_dir, cache) for p in need]
+        alist = os.path.join(tmp, name + "-a.txt")
+        with open(alist, "w") as f:
+            for p in files:
+                f.write("file '%s'\n" % os.path.abspath(p).replace("'", "'\\''"))
+        vlist = os.path.join(tmp, name + "-v.txt")
+        n_black = int(max(0, total - INTRO) // BLACK) + 2
+        with open(vlist, "w") as f:
+            f.write("file '%s'\n" % intro)
+            f.write(("file '%s'\n" % black) * n_black)
+        fade_out = max(0, total - 15)
+        af = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo[n];"
+              "[2:a]volume=%s,afade=t=in:d=8[b];"
+              "[n][b]amix=inputs=2:duration=first:normalize=0,afade=t=out:st=%.2f:d=15[o]" % (MEDIUM, fade_out))
+        mp4 = os.path.join(out, name + ".mp4")
+        print("  rendering", mp4, "(%s)" % hms(total), flush=True)
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", vlist,
+             "-f", "concat", "-safe", "0", "-i", alist,
+             "-stream_loop", "-1", "-i", ambwav,
+             "-filter_complex", af, "-map", "0:v", "-map", "[o]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % total,
+             "-movflags", "+faststart", mp4])
+
+        # Title, description with chapters, tags.
+        title = "%s by %s | Full Audiobook for Sleep | %s | Black Screen" % (b["t"], b["a"], AMBIENCE[amb])
+        if len(groups) > 1:
+            title = "%s (Part %d of %d) by %s | Audiobook for Sleep | %s" % (b["t"], gi, len(groups), b["a"], AMBIENCE[amb])
+        if not complete:
+            title = title.replace("Full Audiobook", "Audiobook")
+        if len(title) > 100:
+            title = "%s | Audiobook for Sleep | %s" % (b["t"], AMBIENCE[amb])
+        lines = [title, "", "--- DESCRIPTION ---", "",
+                 "%s by %s (%s), read slowly by a quiet voice with %s softly in the background. "
+                 "The cover fades to black after a minute so the screen stays dark while you fall asleep."
+                 % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], AMBIENCE[amb].lower()),
+                 "", b.get("h", ""), "",
+                 "Read along, pick your own background sound, or set a sleep timer at https://boringassbooks.com",
+                 "", "The narration is AI-generated. The text is in the public domain.", "", "Chapters:"]
+        t = 0.0
+        for p in g:
+            if t < total:
+                lines.append("%s %s" % (hms(t), p.get("t", "")))
+            t += p["d"]
+        lines += ["", "--- TAGS ---", ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook",
+                  "bedtime story", "audiobook for sleep", "black screen", AMBIENCE[amb].lower(),
+                  "public domain", "boring books for sleep"] + [x.lower() for x in b.get("tags", [])])]
+        open(os.path.join(out, name + ".txt"), "w").write("\n".join(lines) + "\n")
+    shutil.rmtree(tmp, ignore_errors=True)
+    print("done:", out)
+
+
+if __name__ == "__main__":
+    main()
