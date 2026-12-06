@@ -7,7 +7,7 @@
    "a-christmas-carol.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-christmas-carol.mp4": {
     "title": "A Christmas Carol by Charles Dickens | Full Audiobook for Sleep | Deep hum | Black Screen",
@@ -15,10 +15,7 @@
     "tags": "A Christmas Carol, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, ghosts, christmas, short"
    }
   },
-  "download": {
-   "a-christmas-carol.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-christmas-carol/a-christmas-carol.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-christmas-carol/thumbnail.jpg"
-  }
+  "uploaded_on": "2026-12-06"
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "elitebook0001",
