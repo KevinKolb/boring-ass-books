@@ -323,10 +323,15 @@
     "r": "audio/dracula/033.mp3",
     "d": 184.649,
     "t": "CHAPTER XXIV, DR. SEWARD'S PHONOGRAPH DIARY, SPOKEN BY VAN HELSING"
+   },
+   {
+    "r": "audio/dracula/034.mp3",
+    "d": 2794.11,
+    "t": "VAN HELSING"
    }
   ],
-  "size_mb": 779.3,
-  "note": "About 82% of the book is recorded so far (through CHAPTER XXIV, DR. SEWARD'S PHONOGRAPH DIARY, SPOKEN BY VAN HELSING). One more chapter is added every 12 hours.",
+  "size_mb": 812.9,
+  "note": "About 86% of the book is recorded so far (through VAN HELSING). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
