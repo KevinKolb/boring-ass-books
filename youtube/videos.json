@@ -423,8 +423,9 @@
   },
   "download": {
    "the-secret-garden.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-secret-garden/the-secret-garden.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-secret-garden/thumbnail.jpg"
-  }
+   "The-Secret-Garden.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-secret-garden/The-Secret-Garden.jpg"
+  },
+  "thumbnail": "The-Secret-Garden.jpg"
  },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "computer": "elitebook0001",
