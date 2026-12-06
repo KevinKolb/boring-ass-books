@@ -3479,12 +3479,17 @@
     "r": "audio/the-war-of-the-worlds/005.mp3",
     "d": 797.081,
     "t": "Chapter V"
+   },
+   {
+    "r": "audio/the-war-of-the-worlds/006.mp3",
+    "d": 453.021,
+    "t": "Chapter VI"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 46.6,
-  "note": "About 12% of the book is recorded so far (through Chapter V). One more chapter is added every 12 hours."
+  "size_mb": 52.1,
+  "note": "About 13% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
  },
  "the-invisible-man": {
   "parts": [
