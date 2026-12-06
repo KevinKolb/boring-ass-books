@@ -15,7 +15,8 @@
     "tags": "A Christmas Carol, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, ghosts, christmas, short"
    }
   },
-  "uploaded_on": "2026-12-06"
+  "uploaded_on": "2026-12-06",
+  "thumbnail": "A-Christmas-Carol.jpg"
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "elitebook0001",
@@ -35,8 +36,9 @@
   },
   "download": {
    "alice-s-adventures-in-wonderland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/alice-s-adventures-in-wonderland.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/thumbnail.jpg"
-  }
+   "Alices-Adventures-in-Wonderland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/Alices-Adventures-in-Wonderland.jpg"
+  },
+  "thumbnail": "Alices-Adventures-in-Wonderland.jpg"
  },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
@@ -78,8 +80,9 @@
   },
   "download": {
    "carmilla.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/carmilla.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/thumbnail.jpg"
-  }
+   "Carmilla.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/Carmilla.jpg"
+  },
+  "thumbnail": "Carmilla.jpg"
  },
  "dracula": {
   "computer": "HP_840_G10",
@@ -126,7 +129,8 @@
     "tags": "Frankenstein, Mary Shelley, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, gothic, science fiction, horror"
    }
   },
-  "uploaded_on": "2026-12-06"
+  "uploaded_on": "2026-12-06",
+  "thumbnail": "Frankenstein.jpg"
  },
  "meditations": {
   "computer": "elitebook0001",
@@ -146,8 +150,9 @@
   },
   "download": {
    "meditations.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/meditations.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/thumbnail.jpg"
-  }
+   "Meditations.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/Meditations.jpg"
+  },
+  "thumbnail": "Meditations.jpg"
  },
  "peter-pan": {
   "computer": "HP_840_G10",
@@ -218,8 +223,9 @@
   "download": {
    "pride-and-prejudice-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part1.mp4",
    "pride-and-prejudice-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part2.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/thumbnail.jpg"
-  }
+   "Pride-and-Prejudice.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/Pride-and-Prejudice.jpg"
+  },
+  "thumbnail": "Pride-and-Prejudice.jpg"
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
@@ -239,8 +245,9 @@
   },
   "download": {
    "struwwelpeter.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-struwwelpeter/struwwelpeter.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-struwwelpeter/thumbnail.jpg"
-  }
+   "Struwwelpeter.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-struwwelpeter/Struwwelpeter.jpg"
+  },
+  "thumbnail": "Struwwelpeter.jpg"
  },
  "tarzan-of-the-apes": {
   "computer": "HP_840_G10",
@@ -296,8 +303,9 @@
   "download": {
    "the-adventures-of-sherlock-holmes-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part1.mp4",
    "the-adventures-of-sherlock-holmes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part2.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/thumbnail.jpg"
-  }
+   "The-Adventures-of-Sherlock-Holmes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/The-Adventures-of-Sherlock-Holmes.jpg"
+  },
+  "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg"
  },
  "the-adventures-of-tom-sawyer": {
   "computer": "elitebook0001",
@@ -317,8 +325,9 @@
   },
   "download": {
    "the-adventures-of-tom-sawyer.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-tom-sawyer/the-adventures-of-tom-sawyer.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-tom-sawyer/thumbnail.jpg"
-  }
+   "The-Adventures-of-Tom-Sawyer.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-tom-sawyer/The-Adventures-of-Tom-Sawyer.jpg"
+  },
+  "thumbnail": "The-Adventures-of-Tom-Sawyer.jpg"
  },
  "the-great-gatsby": {
   "computer": "elitebook0001",
@@ -338,8 +347,9 @@
   },
   "download": {
    "the-great-gatsby.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-great-gatsby/the-great-gatsby.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-great-gatsby/thumbnail.jpg"
-  }
+   "The-Great-Gatsby.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-great-gatsby/The-Great-Gatsby.jpg"
+  },
+  "thumbnail": "The-Great-Gatsby.jpg"
  },
  "the-invisible-man": {
   "computer": "elitebook0001",
@@ -359,8 +369,9 @@
   },
   "download": {
    "the-invisible-man.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-invisible-man/the-invisible-man.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-invisible-man/thumbnail.jpg"
-  }
+   "The-Invisible-Man.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-invisible-man/The-Invisible-Man.jpg"
+  },
+  "thumbnail": "The-Invisible-Man.jpg"
  },
  "the-island-of-doctor-moreau": {
   "computer": "HP_840_G10",
@@ -402,8 +413,9 @@
   },
   "download": {
    "the-picture-of-dorian-gray.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-picture-of-dorian-gray/the-picture-of-dorian-gray.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-picture-of-dorian-gray/thumbnail.jpg"
-  }
+   "The-Picture-of-Dorian-Gray.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-picture-of-dorian-gray/The-Picture-of-Dorian-Gray.jpg"
+  },
+  "thumbnail": "The-Picture-of-Dorian-Gray.jpg"
  },
  "the-secret-garden": {
   "computer": "HP_840_G10",
@@ -445,8 +457,9 @@
   },
   "download": {
    "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/the-strange-case-of-dr-jekyll-and-mr-hyde.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/thumbnail.jpg"
-  }
+   "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg"
+  },
+  "thumbnail": "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg"
  },
  "the-time-machine": {
   "computer": "elitebook0001",
@@ -466,8 +479,9 @@
   },
   "download": {
    "the-time-machine.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-time-machine/the-time-machine.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-time-machine/thumbnail.jpg"
-  }
+   "The-Time-Machine.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-time-machine/The-Time-Machine.jpg"
+  },
+  "thumbnail": "The-Time-Machine.jpg"
  },
  "the-wind-in-the-willows": {
   "computer": "elitebook0001",
@@ -487,8 +501,9 @@
   },
   "download": {
    "the-wind-in-the-willows.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/the-wind-in-the-willows.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/thumbnail.jpg"
-  }
+   "The-Wind-in-the-Willows.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/The-Wind-in-the-Willows.jpg"
+  },
+  "thumbnail": "The-Wind-in-the-Willows.jpg"
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
@@ -581,8 +596,9 @@
   "download": {
    "walden-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part1.mp4",
    "walden-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part2.mp4",
-   "thumbnail.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/thumbnail.jpg"
-  }
+   "Walden.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/Walden.jpg"
+  },
+  "thumbnail": "Walden.jpg"
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
@@ -600,6 +616,7 @@
     "tags": "Winnie-the-Pooh, A. A. Milne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, animals"
    }
   },
-  "uploaded_on": "2026-12-06"
+  "uploaded_on": "2026-12-06",
+  "thumbnail": "Winnie-the-Pooh.jpg"
  }
 }
