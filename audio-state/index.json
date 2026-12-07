@@ -4466,12 +4466,17 @@
     "r": "audio/twenty-thousand-leagues-under-the-sea/043.mp3",
     "d": 1461.801,
     "t": "CHAPTER XXI"
+   },
+   {
+    "r": "audio/twenty-thousand-leagues-under-the-sea/044.mp3",
+    "d": 1190.526,
+    "t": "CHAPTER XXII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 657.8,
-  "note": "About 98% of the book is recorded so far (through CHAPTER XXI). One more chapter is added every 12 hours."
+  "size_mb": 672.2,
+  "note": "About 100% of the book is recorded so far (through CHAPTER XXII). One more chapter is added every 12 hours."
  },
  "flatland": {
   "parts": [
