@@ -159,7 +159,8 @@ function loadAll(){
   var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}}),get(RAW+'youtube/shorts.json').catch(function(){return{}})])
   .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
     BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t;AUTHOR[b.slug]=b.a||''});
-    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{};SHORTS=r[4]||{};buildHist()});
+    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{};SHORTS=r[4]||{};Object.keys(SHORTS).forEach(function(k){if(SHORTS[k].remake)delete SHORTS[k]});   // old Shorts waiting for their remake are hidden, so they can't be posted by mistake
+buildHist()});
   var api=Promise.all([
     get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
     get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
