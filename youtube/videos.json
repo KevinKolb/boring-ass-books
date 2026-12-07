@@ -34,11 +34,8 @@
     "tags": "Alice\u2019s Adventures in Wonderland, Lewis Carroll, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, children, fantasy, short"
    }
   },
-  "download": {
-   "alice-s-adventures-in-wonderland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/alice-s-adventures-in-wonderland.mp4",
-   "Alices-Adventures-in-Wonderland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/Alices-Adventures-in-Wonderland.jpg"
-  },
-  "thumbnail": "Alices-Adventures-in-Wonderland.jpg"
+  "thumbnail": "Alices-Adventures-in-Wonderland.jpg",
+  "remake": true
  },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
@@ -126,11 +123,8 @@
     "tags": "Flatland, Edwin A. Abbott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, science fiction, satire, short"
    }
   },
-  "download": {
-   "flatland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/flatland.mp4",
-   "Flatland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/Flatland.jpg"
-  },
-  "thumbnail": "Flatland.jpg"
+  "thumbnail": "Flatland.jpg",
+  "remake": true
  },
  "frankenstein": {
   "computer": "HP_840_G10",
@@ -239,12 +233,8 @@
     "tags": "Pride and Prejudice, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, satire, regency"
    }
   },
-  "download": {
-   "pride-and-prejudice-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part1.mp4",
-   "pride-and-prejudice-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part2.mp4",
-   "Pride-and-Prejudice.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/Pride-and-Prejudice.jpg"
-  },
-  "thumbnail": "Pride-and-Prejudice.jpg"
+  "thumbnail": "Pride-and-Prejudice.jpg",
+  "remake": true
  },
  "second-variety-and-other-stories": {
   "computer": "HP_840_G10",
@@ -268,12 +258,8 @@
     "tags": "Second Variety and Other Stories, Philip K. Dick, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, science fiction, short stories, cold war"
    }
   },
-  "download": {
-   "second-variety-and-other-stories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part1.mp4",
-   "second-variety-and-other-stories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part2.mp4",
-   "Second-Variety-and-Other-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/Second-Variety-and-Other-Stories.jpg"
-  },
-  "thumbnail": "Second-Variety-and-Other-Stories.jpg"
+  "thumbnail": "Second-Variety-and-Other-Stories.jpg",
+  "remake": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
@@ -348,12 +334,8 @@
     "tags": "The Adventures of Sherlock Holmes, Sir Arthur Conan Doyle, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, mystery, detectives, victorian"
    }
   },
-  "download": {
-   "the-adventures-of-sherlock-holmes-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part1.mp4",
-   "the-adventures-of-sherlock-holmes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part2.mp4",
-   "The-Adventures-of-Sherlock-Holmes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/The-Adventures-of-Sherlock-Holmes.jpg"
-  },
-  "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg"
+  "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg",
+  "remake": true
  },
  "the-adventures-of-tom-sawyer": {
   "computer": "elitebook0001",
@@ -437,11 +419,8 @@
     "tags": "The Island of Doctor Moreau, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science fiction, horror, short"
    }
   },
-  "download": {
-   "the-island-of-doctor-moreau.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/the-island-of-doctor-moreau.mp4",
-   "The-Island-of-Doctor-Moreau.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/The-Island-of-Doctor-Moreau.jpg"
-  },
-  "thumbnail": "The-Island-of-Doctor-Moreau.jpg"
+  "thumbnail": "The-Island-of-Doctor-Moreau.jpg",
+  "remake": true
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
@@ -547,11 +526,8 @@
     "tags": "The Wind in the Willows, Kenneth Grahame, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, children, animals, cozy"
    }
   },
-  "download": {
-   "the-wind-in-the-willows.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/the-wind-in-the-willows.mp4",
-   "The-Wind-in-the-Willows.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/The-Wind-in-the-Willows.jpg"
-  },
-  "thumbnail": "The-Wind-in-the-Willows.jpg"
+  "thumbnail": "The-Wind-in-the-Willows.jpg",
+  "remake": true
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
@@ -569,11 +545,8 @@
     "tags": "The Wonderful Wizard of Oz, L. Frank Baum, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, children, fantasy, adventure"
    }
   },
-  "download": {
-   "the-wonderful-wizard-of-oz.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/the-wonderful-wizard-of-oz.mp4",
-   "The-Wonderful-Wizard-of-Oz.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/The-Wonderful-Wizard-of-Oz.jpg"
-  },
-  "thumbnail": "The-Wonderful-Wizard-of-Oz.jpg"
+  "thumbnail": "The-Wonderful-Wizard-of-Oz.jpg",
+  "remake": true
  },
  "through-the-looking-glass": {
   "computer": "HP_840_G10",
@@ -613,11 +586,8 @@
     "tags": "Treasure Island, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, adventure, pirates, children"
    }
   },
-  "download": {
-   "treasure-island.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/treasure-island.mp4",
-   "Treasure-Island.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/Treasure-Island.jpg"
-  },
-  "thumbnail": "Treasure-Island.jpg"
+  "thumbnail": "Treasure-Island.jpg",
+  "remake": true
  },
  "walden": {
   "computer": "elitebook0001",
@@ -656,7 +626,7 @@
    "winnie-the-pooh.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": true,
+  "uploaded": false,
   "paste": {
    "winnie-the-pooh.mp4": {
     "title": "Winnie-the-Pooh by A. A. Milne | Full Audiobook for Sleep | Rain | Black Screen",
@@ -664,7 +634,7 @@
     "tags": "Winnie-the-Pooh, A. A. Milne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, animals"
    }
   },
-  "uploaded_on": "2026-12-06",
-  "thumbnail": "Winnie-the-Pooh.jpg"
+  "thumbnail": "Winnie-the-Pooh.jpg",
+  "remake": true
  }
 }
