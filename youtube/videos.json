@@ -754,6 +754,28 @@
   },
   "thumbnail": "The-Time-Machine.jpg"
  },
+ "the-war-of-the-worlds": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-war-of-the-worlds",
+  "ambience": "rain_heavy",
+  "files": [
+   "the-war-of-the-worlds.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-war-of-the-worlds.mp4": {
+    "title": "The War of the Worlds by H. G. Wells | Full Audiobook for Sleep | Downpour | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-war-of-the-worlds/\nMore sleepy books: https://boringassbooks.com\n\nThe War of the Worlds by H. G. Wells (1898), read slowly by a quiet voice with downpour softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nMartian tripods land in Surrey and the British Empire gets a taste of being invaded. Still the template for every alien-invasion story since.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-war-of-the-worlds/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book One\n0:12 Chapter I\n20:38 Chapter II\n32:15 Chapter III\n41:10 Chapter IV\n50:58 Chapter V\n1:04:15 Chapter VI\n1:11:48 Chapter VII\n1:23:25 Chapter VIII\n1:32:10 Chapter IX\n1:49:49 Chapter X\n2:09:07 Chapter XI\n2:26:32 Chapter XII\n3:00:23 Chapter XIII\n3:16:22 Chapter XIV\n3:50:33 Chapter XV\n4:15:53 Chapter XVI\n4:54:27 Chapter XVII\n5:23:49 Book Two\n5:23:57 Chapter I\n5:46:32 Chapter II\n6:17:04 Chapter III\n6:34:12 Chapter VI\n6:48:00 Chapter V\n6:56:25 Chapter VI\n7:07:25 Chapter VII\n7:54:19 Chapter VIII\n8:21:13 Chapter IX\n8:37:17 Chapter X",
+    "tags": "The War of the Worlds, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science fiction, invasion, classic"
+   }
+  },
+  "download": {
+   "the-war-of-the-worlds.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-war-of-the-worlds/the-war-of-the-worlds.mp4",
+   "The-War-of-the-Worlds.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-war-of-the-worlds/The-War-of-the-Worlds.jpg"
+  },
+  "thumbnail": "The-War-of-the-Worlds.jpg"
+ },
  "the-wind-in-the-willows": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-wind-in-the-willows",
