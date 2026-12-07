@@ -338,8 +338,8 @@
   "thumbnail": "Robinson-Crusoe.jpg"
  },
  "second-variety-and-other-stories": {
-  "computer": "HP_840_G10",
-  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\second-variety-and-other-stories",
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\second-variety-and-other-stories",
   "ambience": "thunderstorm",
   "files": [
    "second-variety-and-other-stories-part1.mp4",
@@ -359,8 +359,12 @@
     "tags": "Second Variety and Other Stories, Philip K. Dick, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, science fiction, short stories, cold war"
    }
   },
-  "thumbnail": "Second-Variety-and-Other-Stories.jpg",
-  "remake": true
+  "download": {
+   "second-variety-and-other-stories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part1.mp4",
+   "second-variety-and-other-stories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part2.mp4",
+   "Second-Variety-and-Other-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/Second-Variety-and-Other-Stories.jpg"
+  },
+  "thumbnail": "Second-Variety-and-Other-Stories.jpg"
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
