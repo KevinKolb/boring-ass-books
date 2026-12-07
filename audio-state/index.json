@@ -6526,5 +6526,18 @@
   "sd": 300,
   "size_mb": 35.9,
   "note": "About 1% of the book is recorded so far (through January 1659-1660). One more chapter is added every 12 hours."
+ },
+ "little-women": {
+  "parts": [
+   {
+    "r": "audio/little-women/000.mp3",
+    "d": 2036.145,
+    "t": "Part One, Chapter One"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 24.5,
+  "note": "About 2% of the book is recorded so far (through Part One, Chapter One). One more chapter is added every 12 hours."
  }
 }
