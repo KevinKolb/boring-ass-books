@@ -35,6 +35,9 @@ AMBIENCE = {
 }
 TARGET_LUFS = -14.0    # YouTube's playback reference; ads play at about this level, so no jump when one comes on
 MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html)
+# Rain is broadband hiss: at the same measured loudness it sounds much louder under a voice than crickets
+# or a fire, so it sits 6 dB lower (Kevin, 2026-12-07: "the rain in Winnie the Pooh is too loud").
+AMB_TRIM = {"rain_gentle": 0.5, "rain_heavy": 0.5, "rain_tin_roof": 0.5, "thunderstorm": 0.5}
 HOLD = 45              # seconds the cover is fully visible
 FADE = 30              # seconds for the cover to fade to black
 INTRO = 90             # length of the rendered intro clip (cover, fade, then black)
@@ -299,7 +302,7 @@ def main():
         mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
                "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
                "[2:a]volume=%s,afade=t=in:d=8[b];"
-               "[n][b]amix=inputs=2:duration=first:normalize=0" % MEDIUM)
+               "[n][b]amix=inputs=2:duration=first:normalize=0" % (MEDIUM * AMB_TRIM.get(amb, 1.0)))
         gain = loudness_gain(alist, ambwav, mix, min(total, 900))
         af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                     "afade=t=out:st=%.2f:d=15[o]" % (gain, fade_out))
