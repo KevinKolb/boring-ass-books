@@ -6324,12 +6324,17 @@
     "r": "audio/the-art-of-public-speaking/028.mp3",
     "d": 1776.254,
     "t": "Chapter XXVIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/029.mp3",
+    "d": 910.558,
+    "t": "Chapter XXIX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 639.0,
-  "note": "About 95% of the book is recorded so far (through Chapter XXVIII). One more chapter is added every 12 hours."
+  "size_mb": 650.1,
+  "note": "About 96% of the book is recorded so far (through Chapter XXIX). One more chapter is added every 12 hours."
  },
  "the-interpretation-of-dreams": {
   "parts": [
