@@ -4749,12 +4749,17 @@
     "r": "audio/the-scarlet-letter/024.mp3",
     "d": 2006.249,
     "t": "Chapter XXII"
+   },
+   {
+    "r": "audio/the-scarlet-letter/025.mp3",
+    "d": 1628.121,
+    "t": "Chapter XXIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 507.5,
-  "note": "About 93% of the book is recorded so far (through Chapter XXII). One more chapter is added every 12 hours."
+  "size_mb": 527.2,
+  "note": "About 98% of the book is recorded so far (through Chapter XXIII). One more chapter is added every 12 hours."
  },
  "heidi": {
   "parts": [
