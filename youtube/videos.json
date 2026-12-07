@@ -512,6 +512,28 @@
   },
   "thumbnail": "The-Autobiography-of-Benjamin-Franklin.jpg"
  },
+ "the-crowd": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-crowd",
+  "ambience": "night_train",
+  "files": [
+   "the-crowd.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "the-crowd.mp4": {
+    "title": "The Crowd by Gustave Le Bon | Full Audiobook for Sleep | Night train | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-crowd/\nMore sleepy books: https://boringassbooks.com\n\nThe Crowd by Gustave Le Bon (1895), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA short, punchy 1895 study of what people turn into in a mob: suggestible, emotional, easy to lead. Influential on politics and advertising, and very much a product of its time.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-crowd/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface\n12:54 Introduction\n37:05 Book I\n37:12 Chapter I\n1:07:52 Chapter II\n2:12:58 Chapter III\n2:44:10 Chapter IV\n3:01:01 Book II\n3:01:09 Chapter I\n3:57:04 Chapter II\n4:34:47 Chapter III\n5:37:42 Chapter IV\n6:14:01 Book III\n6:14:12 Chapter I\n6:26:13 Chapter II\n6:40:03 Chapter III\n6:59:36 Chapter IV\n7:27:29 Chapter V",
+    "tags": "The Crowd, Gustave Le Bon, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, psychology, historical, short"
+   }
+  },
+  "download": {
+   "the-crowd.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-crowd/the-crowd.mp4",
+   "The-Crowd.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-crowd/The-Crowd.jpg"
+  },
+  "thumbnail": "The-Crowd.jpg"
+ },
  "the-great-gatsby": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-great-gatsby",
