@@ -60,7 +60,6 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <p class="sub" id="upd">Loading…</p>
 <div class="tiles" id="tiles"></div>
 <div class="err" id="apierr"></div>
-<div class="filters" id="filters"></div>
 <div class="list" id="books"></div>
 <p class="small" style="margin-top:20px">Tap a book for details. Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a> and the farms' claims on GitHub.</p>
 <script>
@@ -164,8 +163,8 @@ function render(){
   var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null,comps={};
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
-  $('tiles').innerHTML=[[slugs.length,'all books','all'],[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books recorded'],[p,'in progress','p'],[z,'not started','z'],
-    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'videos to upload','upl'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
+  $('tiles').innerHTML=[[slugs.length,'all books','all'],[fmt(tot,1)+' <small>h</small>','audio recorded','aud'],[c+' <small>of '+slugs.length+'</small>','books recorded','c'],[p,'in progress','p'],[z,'not started','z'],
+    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours','day'],[Object.keys(comps).length,'farms working now','rec'],[nv+' <small>of '+c+'</small>','YouTube videos made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'videos to upload','upl'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload','sh']]
     .map(function(t){return t[2]?'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>':'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
@@ -201,16 +200,13 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-var FL=[['rec','Recording now'],['yt','YouTube'],['sh','Shorts to upload'],['c','Complete']];
-function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='vid'&&!!VIDS[s])||(filter==='aud'&&parts(s).length>0)||(filter==='day'&&COMMITS.some(function(c){return c.slug===s&&Date.now()-c.t<864e5}))}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
   KTXT={};KN=0;
-  var slugs=allSlugs(),cnt={};FL.forEach(function(f){var o=filter;filter=f[0];cnt[f[0]]=slugs.filter(inFilter).length;filter=o});
-  $('filters').innerHTML=FL.map(function(f){return'<button data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+' ('+cnt[f[0]]+')</button>'}).join('');
+  var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
-  $('filters').querySelectorAll('button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;renderBooks(Date.now())}});
   slugs=slugs.filter(inFilter).sort(function(a,b){return rankOf(a)-rankOf(b)||pct(b)-pct(a)||title(a).localeCompare(title(b))});
   $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),r=recBy(s),v=vstatus(s);
     var a=r?'<span class="chip rec">● '+P+'% · '+esc(r.who)+'</span>':st==='c'?'<span class="chip c">✓ Recorded</span>':st==='p'?'<span class="chip p">'+P+'% recorded</span>':'<span class="chip z">Not started</span>';
