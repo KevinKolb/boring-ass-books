@@ -233,7 +233,7 @@
    "peter-pan.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "peter-pan.mp4": {
     "title": "Peter Pan by J. M. Barrie | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -241,11 +241,8 @@
     "tags": "Peter Pan, J. M. Barrie, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, children, fantasy, adventure"
    }
   },
-  "download": {
-   "peter-pan.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-peter-pan/peter-pan.mp4",
-   "Peter-Pan.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-peter-pan/Peter-Pan.jpg"
-  },
-  "thumbnail": "Peter-Pan.jpg"
+  "thumbnail": "Peter-Pan.jpg",
+  "uploaded_on": "2026-12-07"
  },
  "pinocchio": {
   "computer": "HP_840_G10",
