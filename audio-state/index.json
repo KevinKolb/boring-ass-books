@@ -5148,12 +5148,17 @@
     "r": "audio/jane-eyre/005.mp3",
     "d": 1492.233,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/jane-eyre/006.mp3",
+    "d": 1875.929,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 135.6,
-  "note": "About 12% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 158.2,
+  "note": "About 13% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
  },
  "robinson-crusoe": {
   "parts": [
