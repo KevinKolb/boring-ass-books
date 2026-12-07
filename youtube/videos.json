@@ -19,8 +19,8 @@
   "thumbnail": "A-Christmas-Carol.jpg"
  },
  "alice-s-adventures-in-wonderland": {
-  "computer": "elitebook0001",
-  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
   "ambience": "thunderstorm",
   "files": [
    "alice-s-adventures-in-wonderland.mp4"
@@ -34,8 +34,11 @@
     "tags": "Alice\u2019s Adventures in Wonderland, Lewis Carroll, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, children, fantasy, short"
    }
   },
-  "thumbnail": "Alices-Adventures-in-Wonderland.jpg",
-  "remake": true
+  "download": {
+   "alice-s-adventures-in-wonderland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/alice-s-adventures-in-wonderland.mp4",
+   "Alices-Adventures-in-Wonderland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/Alices-Adventures-in-Wonderland.jpg"
+  },
+  "thumbnail": "Alices-Adventures-in-Wonderland.jpg"
  },
  "anne-of-green-gables": {
   "computer": "HP_840_G10",
