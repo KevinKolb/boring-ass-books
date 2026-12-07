@@ -5498,12 +5498,17 @@
     "r": "audio/jane-eyre/043.mp3",
     "d": 3097.923,
     "t": "Chapter XXXVII"
+   },
+   {
+    "r": "audio/jane-eyre/044.mp3",
+    "d": 728.803,
+    "t": "Chapter XXXVII (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1130.5,
-  "note": "About 98% of the book is recorded so far (through Chapter XXXVII). One more chapter is added every 12 hours."
+  "size_mb": 1139.3,
+  "note": "About 99% of the book is recorded so far (through Chapter XXXVII (continued)). One more chapter is added every 12 hours."
  },
  "robinson-crusoe": {
   "parts": [
