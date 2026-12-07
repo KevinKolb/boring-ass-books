@@ -31,7 +31,7 @@ AMBIENCE = {
     "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek",
     "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets",
     "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan",
-    "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space",
+    "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer Space",
 }
 TARGET_LUFS = -14.0    # YouTube's playback reference; ads play at about this level, so no jump when one comes on
 MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html)
@@ -62,6 +62,11 @@ def book_info(slug):
         if sl == slug:
             return b
     sys.exit("No book with slug " + slug)
+
+
+def amb_prose(amb):
+    """The background's name inside a sentence: lower case, except Outer Space, which is always written that way (Kevin, 2026-12-07)."""
+    return AMBIENCE[amb] if amb == "outerspace" else AMBIENCE[amb].lower()
 
 
 def thumb_name(title):
@@ -211,7 +216,7 @@ def write_text(b, slug, g, gi, ngroups, total, complete, amb, path):
              "More sleepy books: https://boringassbooks.com", "",
              "%s by %s (%s), read slowly by a quiet voice with %s softly in the background. "
              "The cover fades to black after a minute so the screen stays dark while you fall asleep."
-             % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], AMBIENCE[amb].lower()),
+             % (b["t"], b["a"], b["y"] if b["y"] > 0 else "%d BC" % -b["y"], amb_prose(amb)),
              "", b.get("h", ""), "",
              "On the website you can read along, pick your own background sound, set a sleep timer,"
              " or order a printed copy: " + page,
@@ -231,7 +236,7 @@ def write_text(b, slug, g, gi, ngroups, total, complete, amb, path):
             last = re.sub(r"\s*\(continued\)\s*$", "", name, flags=re.I)
         t += p["d"]
     lines += ["", "--- TAGS ---", ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook",
-              "bedtime story", "audiobook for sleep", "black screen", AMBIENCE[amb].lower(),
+              "bedtime story", "audiobook for sleep", "black screen", amb_prose(amb),
               "public domain", "boring books for sleep"] + [x.lower() for x in b.get("tags", [])])]
     open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 

@@ -158,7 +158,7 @@ def paste_text(b, sl, hrs, complete, amb):
         "Listen to %s: %s" % (whole, page),
         "More sleepy books: https://%s" % SITE, "",
         "The opening of %s by %s, read slowly by a quiet voice with %s in the background. %s"
-        % (b["t"], b["a"], yt.AMBIENCE[amb].lower(), b.get("h", "")), "",
+        % (b["t"], b["a"], yt.amb_prose(amb), b.get("h", "")), "",
         "On the website you can listen to the whole thing, read along, pick your own background sound and set a sleep timer.",
         "The full-length black-screen version is on this channel.", "",
         "The narration is AI-generated. The text is in the public domain.", "",
