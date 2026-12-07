@@ -609,6 +609,28 @@
   },
   "thumbnail": "The-Jungle-Book.jpg"
  },
+ "the-legend-of-sleepy-hollow": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-legend-of-sleepy-hollow",
+  "ambience": "ocean_waves",
+  "files": [
+   "the-legend-of-sleepy-hollow.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-legend-of-sleepy-hollow.mp4": {
+    "title": "The Legend of Sleepy Hollow | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-legend-of-sleepy-hollow/\nMore sleepy books: https://boringassbooks.com\n\nThe Legend of Sleepy Hollow by Washington Irving (1820), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA lanky schoolteacher eats an enormous dinner, rides home late through the woods, and meets someone who has misplaced his head. It's literally named after being sleepy.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-legend-of-sleepy-hollow/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Opening\n1:44:43 Postscript",
+    "tags": "The Legend of Sleepy Hollow, Washington Irving, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, ghosts, classic, short"
+   }
+  },
+  "download": {
+   "the-legend-of-sleepy-hollow.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-legend-of-sleepy-hollow/the-legend-of-sleepy-hollow.mp4",
+   "The-Legend-of-Sleepy-Hollow.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-legend-of-sleepy-hollow/The-Legend-of-Sleepy-Hollow.jpg"
+  },
+  "thumbnail": "The-Legend-of-Sleepy-Hollow.jpg"
+ },
  "the-odyssey": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-odyssey",
