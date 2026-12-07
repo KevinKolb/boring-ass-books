@@ -18,7 +18,7 @@ on:
         description: 'Short test render: only the first N minutes (leave empty for the whole book)'
         required: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -38,6 +38,10 @@ jobs:
           [ -n "$MINS" ] && args+=(--limit-min "$MINS")
           python3 tools/make_youtube.py "${args[@]}"
           rm -rf out/sections
+      - name: Push sample
+        run: |
+          mkdir /tmp/s && cp out/*.mp4 /tmp/s/ && cd /tmp/s && git init -q -b tmp/yt-sample && git add . && git -c user.name=bot -c user.email=bot@x commit -qm sample
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp/yt-sample
       - uses: actions/upload-artifact@v4
         with:
           name: youtube-${{ inputs.slug }}
