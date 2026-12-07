@@ -295,8 +295,12 @@
     "tags": "Pride and Prejudice, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, satire, regency"
    }
   },
-  "thumbnail": "Pride-and-Prejudice.jpg",
-  "remake": true
+  "download": {
+   "pride-and-prejudice-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part1.mp4",
+   "pride-and-prejudice-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part2.mp4",
+   "Pride-and-Prejudice.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/Pride-and-Prejudice.jpg"
+  },
+  "thumbnail": "Pride-and-Prejudice.jpg"
  },
  "second-variety-and-other-stories": {
   "computer": "HP_840_G10",
