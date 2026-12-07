@@ -6629,5 +6629,18 @@
   "sd": 300,
   "size_mb": 39.0,
   "note": "About 43% of the book is recorded so far (through Opening). One more chapter is added every 12 hours."
+ },
+ "gitanjali": {
+  "parts": [
+   {
+    "r": "audio/gitanjali/000.mp3",
+    "d": 1189.343,
+    "t": "Introduction"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 14.4,
+  "note": "About 2% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours."
  }
 }
