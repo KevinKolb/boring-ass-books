@@ -477,8 +477,8 @@
   "thumbnail": "The-Invisible-Man.jpg"
  },
  "the-island-of-doctor-moreau": {
-  "computer": "HP_840_G10",
-  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-island-of-doctor-moreau",
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-island-of-doctor-moreau",
   "ambience": "rain_heavy",
   "files": [
    "the-island-of-doctor-moreau.mp4"
@@ -492,8 +492,11 @@
     "tags": "The Island of Doctor Moreau, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science fiction, horror, short"
    }
   },
-  "thumbnail": "The-Island-of-Doctor-Moreau.jpg",
-  "remake": true
+  "download": {
+   "the-island-of-doctor-moreau.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/the-island-of-doctor-moreau.mp4",
+   "The-Island-of-Doctor-Moreau.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/The-Island-of-Doctor-Moreau.jpg"
+  },
+  "thumbnail": "The-Island-of-Doctor-Moreau.jpg"
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
