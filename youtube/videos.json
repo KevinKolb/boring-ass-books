@@ -144,8 +144,8 @@
   "thumbnail": "Dracula.jpg"
  },
  "flatland": {
-  "computer": "elitebook0001",
-  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\flatland",
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\flatland",
   "ambience": "rain_tin_roof",
   "files": [
    "flatland.mp4"
@@ -159,8 +159,11 @@
     "tags": "Flatland, Edwin A. Abbott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, science fiction, satire, short"
    }
   },
-  "thumbnail": "Flatland.jpg",
-  "remake": true
+  "download": {
+   "flatland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/flatland.mp4",
+   "Flatland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/Flatland.jpg"
+  },
+  "thumbnail": "Flatland.jpg"
  },
  "frankenstein": {
   "computer": "HP_840_G10",
