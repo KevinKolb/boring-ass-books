@@ -622,6 +622,28 @@
   },
   "thumbnail": "The-Picture-of-Dorian-Gray.jpg"
  },
+ "the-prince": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-prince",
+  "ambience": "fireplace",
+  "files": [
+   "the-prince.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "the-prince.mp4": {
+    "title": "The Prince by Niccol\u00f2 Machiavelli | Full Audiobook for Sleep | Fireplace | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-prince/\nMore sleepy books: https://boringassbooks.com\n\nThe Prince by Niccol\u00f2 Machiavelli (1532), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA Florentine diplomat's handbook for rulers on how to win a state and keep it. Armies, advisers, cruelty, and reputation. Cold, clear, and the reason we say 'Machiavellian.'\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-prince/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Dedication\n4:05 Chapter I\n5:24 Chapter II\n7:48 Chapter III\n33:33 Chapter IV\n41:51 Chapter V\n45:50 Chapter VI\n56:25 Chapter VII\n1:18:37 Chapter VIII\n1:32:08 Chapter IX\n1:43:20 Chapter X\n1:49:29 Chapter XI\n1:57:23 Chapter XII\n2:14:03 Chapter XIII\n2:25:32 Chapter XIV\n2:33:05 Chapter XV\n2:37:42 Chapter XVI\n2:44:48 Chapter XVII\n2:54:13 Chapter XVIII\n3:02:45 Chapter XIX\n3:33:56 Chapter XX\n3:47:06 Chapter XXI\n3:58:07 Chapter XXII\n4:02:02 Chapter XXIII\n4:08:02 Chapter XXIV\n4:12:26 Chapter XXV\n4:22:41 Chapter XXVI",
+    "tags": "The Prince, Niccol\u00f2 Machiavelli, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, philosophy, historical, business"
+   }
+  },
+  "download": {
+   "the-prince.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prince/the-prince.mp4",
+   "The-Prince.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prince/The-Prince.jpg"
+  },
+  "thumbnail": "The-Prince.jpg"
+ },
  "the-science-of-getting-rich": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-science-of-getting-rich",
