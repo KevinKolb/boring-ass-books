@@ -308,6 +308,35 @@
   },
   "thumbnail": "Pride-and-Prejudice.jpg"
  },
+ "robinson-crusoe": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\robinson-crusoe",
+  "ambience": "thunderstorm",
+  "files": [
+   "robinson-crusoe-part1.mp4",
+   "robinson-crusoe-part2.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "robinson-crusoe-part1.mp4": {
+    "title": "Robinson Crusoe (Part 1 of 2) by Daniel Defoe | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/robinson-crusoe/\nMore sleepy books: https://boringassbooks.com\n\nRobinson Crusoe by Daniel Defoe (1719), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA shipwrecked man spends twenty-eight years alone on an island, building furniture, taming goats, and keeping very detailed lists.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/robinson-crusoe/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n41:56 Chapter II\n1:22:29 Chapter III\n2:23:13 Chapter IV\n3:33:27 Chapter V\n4:17:23 Chapter VI\n5:02:38 Chapter VII\n5:34:03 Chapter VIII\n6:08:26 Chapter IX\n7:02:44 Chapter X\n7:41:14 Chapter XI\n8:25:37 Chapter XII\n9:22:18 Chapter XIII\n10:05:41 Chapter XIV",
+    "tags": "Robinson Crusoe, Daniel Defoe, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, adventure, classic, solitude"
+   },
+   "robinson-crusoe-part2.mp4": {
+    "title": "Robinson Crusoe (Part 2 of 2) by Daniel Defoe | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/robinson-crusoe/\nMore sleepy books: https://boringassbooks.com\n\nRobinson Crusoe by Daniel Defoe (1719), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA shipwrecked man spends twenty-eight years alone on an island, building furniture, taming goats, and keeping very detailed lists.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/robinson-crusoe/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XV\n48:41 Chapter XVI\n1:43:08 Chapter XVII\n2:33:15 Chapter XVIII\n3:26:18 Chapter XIX\n4:15:22 Chapter XX",
+    "tags": "Robinson Crusoe, Daniel Defoe, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, adventure, classic, solitude"
+   }
+  },
+  "download": {
+   "robinson-crusoe-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/robinson-crusoe-part1.mp4",
+   "robinson-crusoe-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/robinson-crusoe-part2.mp4",
+   "Robinson-Crusoe.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/Robinson-Crusoe.jpg"
+  },
+  "thumbnail": "Robinson-Crusoe.jpg"
+ },
  "second-variety-and-other-stories": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\second-variety-and-other-stories",
