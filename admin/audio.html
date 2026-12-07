@@ -48,6 +48,7 @@ h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--
 .todo b{font-weight:600}.todo .why{color:var(--mute);font-size:13px;margin:2px 0 0}.todo .kbtns{margin:8px 0 0}.todo .kb{padding:7px 12px;min-height:36px;font-size:14px}.todo.done{color:var(--mute)}
 .todo.more{display:none}.tdg{margin:0 0 14px}.tdh{font-weight:600;margin:0 0 6px}.tdh span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
 .tmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:10px 14px;margin:0 0 10px}.search:focus{outline:none;border-color:var(--gold)}
 .legend{color:var(--mute);font-size:12.5px;margin:0 0 8px}
 .kitfile{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.kfname{font-weight:600;margin-bottom:6px}
 .kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
@@ -79,6 +80,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <h2 class="sec">Pipeline</h2>
 <div class="tiles" id="tiles"></div>
 <p class="legend">Each row: text (PDF) → audio (MP3) → video (MP4) → on YouTube → Short made → Short posted. Filled dot = done; a filling line = in progress. Tap a badge to filter, a book for details.</p>
+<input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 <section id="net"><h2>Farm network</h2>
 <p class="s" style="margin-bottom:10px">What each farm computer is doing and where its work goes. Green = active. Tap a computer for details.</p>
@@ -240,7 +242,8 @@ function renderBooks(now){
   renderTodos();
   var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
-  slugs=slugs.filter(inFilter).sort(function(a,b){return rankOf(a)-rankOf(b)||pct(b)-pct(a)||title(a).localeCompare(title(b))});
+  var q=(($('q')||{}).value||'').trim().toLowerCase();
+  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return title(a).localeCompare(title(b))});
   $('books').innerHTML=slugs.map(function(s){
     return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
       +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
@@ -310,6 +313,7 @@ function details(s,now){
   h+='<p class="small" style="margin-top:12px"><a href="/books/'+esc(s)+'/">Book page</a></p>';
   return h;
 }
+$('q').oninput=function(){renderBooks(Date.now())};
 loadAll();
 setInterval(function(){if(!document.hidden)loadAll()},5*60000);
 </script><script>
