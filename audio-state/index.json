@@ -6601,12 +6601,17 @@
     "r": "audio/the-call-of-the-wild/000.mp3",
     "d": 1929.238,
     "t": "Chapter I. Into the Primitive"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/001.mp3",
+    "d": 1720.099,
+    "t": "Chapter II. The Law of Club and Fang"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 23.3,
-  "note": "About 15% of the book is recorded so far (through Chapter I. Into the Primitive). One more chapter is added every 12 hours."
+  "size_mb": 44.1,
+  "note": "About 23% of the book is recorded so far (through Chapter II. The Law of Club and Fang). One more chapter is added every 12 hours."
  },
  "persuasion": {
   "parts": [
