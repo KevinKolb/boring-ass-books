@@ -6490,5 +6490,18 @@
   "sd": 300,
   "size_mb": 14.7,
   "note": "About 4% of the book is recorded so far (through Chapter 1. Mr. Sherlock Holmes). One more chapter is added every 12 hours."
+ },
+ "the-velveteen-rabbit": {
+  "parts": [
+   {
+    "r": "audio/the-velveteen-rabbit/000.mp3",
+    "d": 1882.555,
+    "t": "Opening"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 22.7,
+  "note": "Complete recording."
  }
 }
