@@ -944,5 +944,34 @@
   },
   "thumbnail": "Winnie-the-Pooh.jpg",
   "old_on_youtube": true
+ },
+ "wuthering-heights": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\wuthering-heights",
+  "ambience": "deep_drone",
+  "files": [
+   "wuthering-heights-part1.mp4",
+   "wuthering-heights-part2.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "wuthering-heights-part1.mp4": {
+    "title": "Wuthering Heights (Part 1 of 2) by Emily Bront\u00eb | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/wuthering-heights/\nMore sleepy books: https://boringassbooks.com\n\nWuthering Heights by Emily Bront\u00eb (1847), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwo doomed families, one windswept moor, and a ghost knocking at the window. Everyone is furious.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/wuthering-heights/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER I\n17:55 CHAPTER II\n47:22 CHAPTER III\n1:29:26 CHAPTER IV\n1:51:36 CHAPTER V\n2:03:12 CHAPTER VI\n2:24:43 CHAPTER VII\n2:58:46 CHAPTER VIII\n3:27:54 CHAPTER IX\n4:18:16 CHAPTER X\n5:12:27 CHAPTER XI\n5:46:33 CHAPTER XII\n6:27:40 CHAPTER XIII\n7:04:09 CHAPTER XIV\n7:31:40 CHAPTER XV\n7:57:36 CHAPTER XVI\n8:12:37 CHAPTER XVII\n9:10:00 CHAPTER XVIII\n9:40:22 CHAPTER XIX\n9:53:43 CHAPTER XX\n10:12:03 CHAPTER XXI\n11:05:16 CHAPTER XXII",
+    "tags": "Wuthering Heights, Emily Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, gothic, romance, moors"
+   },
+   "wuthering-heights-part2.mp4": {
+    "title": "Wuthering Heights (Part 2 of 2) by Emily Bront\u00eb | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/wuthering-heights/\nMore sleepy books: https://boringassbooks.com\n\nWuthering Heights by Emily Bront\u00eb (1847), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwo doomed families, one windswept moor, and a ghost knocking at the window. Everyone is furious.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/wuthering-heights/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER XXIII\n24:16 CHAPTER XXIV\n55:55 CHAPTER XXV\n1:07:51 CHAPTER XXVI\n1:20:52 CHAPTER XXVII\n1:58:40 CHAPTER XXVIII\n2:20:01 CHAPTER XXIX\n2:38:10 CHAPTER XXX\n2:57:27 CHAPTER XXXI\n3:15:30 CHAPTER XXXII\n3:50:11 CHAPTER XXXIII\n4:16:40 CHAPTER XXXIV",
+    "tags": "Wuthering Heights, Emily Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, gothic, romance, moors"
+   }
+  },
+  "download": {
+   "wuthering-heights-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/wuthering-heights-part1.mp4",
+   "wuthering-heights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/wuthering-heights-part2.mp4",
+   "Wuthering-Heights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/Wuthering-Heights.jpg"
+  },
+  "thumbnail": "Wuthering-Heights.jpg"
  }
 }
