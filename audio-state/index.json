@@ -740,10 +740,15 @@
     "r": "audio/wuthering-heights/035.mp3",
     "d": 1588.782,
     "t": "CHAPTER XXXIII"
+   },
+   {
+    "r": "audio/wuthering-heights/036.mp3",
+    "d": 2216.707,
+    "t": "CHAPTER XXXIV"
    }
   ],
-  "size_mb": 682.3,
-  "note": "About 96% of the book is recorded so far (through CHAPTER XXXIII). One more chapter is added every 12 hours.",
+  "size_mb": 709.0,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
