@@ -468,6 +468,28 @@
   },
   "thumbnail": "The-Adventures-of-Tom-Sawyer.jpg"
  },
+ "the-art-of-war": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-art-of-war",
+  "ambience": "rain_heavy",
+  "files": [
+   "the-art-of-war.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "the-art-of-war.mp4": {
+    "title": "The Art of War by Sun Tzu | Full Audiobook for Sleep | Downpour | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-art-of-war/\nMore sleepy books: https://boringassbooks.com\n\nThe Art of War by Sun Tzu (500 BC), read slowly by a quiet voice with downpour softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThirteen short chapters of advice from an ancient Chinese general: plan well, move fast, use the ground, and win without fighting if you can. Ancient, brief, and still quoted in boardrooms.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-art-of-war/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n6:32 Chapter II\n12:28 Chapter III\n18:53 Chapter IV\n23:57 Chapter V\n30:36 Chapter VI\n40:31 Chapter VII\n49:34 Chapter VIII\n53:55 Chapter IX\n1:05:45 Chapter X\n1:15:35 Chapter XI\n1:33:54 Chapter XII\n1:39:04 Chapter XIII",
+    "tags": "The Art of War, Sun Tzu, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, philosophy, historical, short, business"
+   }
+  },
+  "download": {
+   "the-art-of-war.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-war/the-art-of-war.mp4",
+   "The-Art-of-War.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-war/The-Art-of-War.jpg"
+  },
+  "thumbnail": "The-Art-of-War.jpg"
+ },
  "the-great-gatsby": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-great-gatsby",
