@@ -11,7 +11,7 @@ Usage:
 
 For each book, in --out (default shorts/):
   <slug>-short.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
-                where to hear the whole book free, then an end card ("Want the rest? ...") for the last seconds.
+                where to hear the whole book, then an end card ("Want the rest? ...") for the last seconds.
   <slug>-short.json   title, description and tags to paste into YouTube, plus the background sound picked.
 
 The audio is the start of the book's first recorded section with a random background sound
@@ -27,6 +27,9 @@ import make_share as share         # noqa: E402  (fonts, wrapping, colors)
 ROOT = yt.ROOT
 W, H = 1080, 1920
 FPS = 30
+# Background sound in a Short sits 8 dB below the long videos' level: on a phone speaker, with no time to
+# drift off, the voice has to carry (Kevin, 2026-12-07: "the ambience is too loud on all shorts").
+SHORT_AMB = 0.4
 END = 7                            # seconds of end card
 SITE = "boringassbooks.com"
 # YouTube's buttons cover the right edge and the bottom (title, channel, comments), and the
@@ -117,7 +120,7 @@ def main_frame(b, sl, cover, hrs, complete):
     y = centered(d, lines, f, y, share.MUTE, round(s * 1.36))
     y = max(y + 30, BOTTOM - 150)
     d.line([(W / 2 - 40, y - 22), (W / 2 + 40, y - 22)], fill=share.GOLD, width=3)
-    d.text((W / 2, y), "The whole audiobook, free:" if complete else "Listen free:", font=share.inter(40, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y), "The whole audiobook:" if complete else "Keep listening at:", font=share.inter(40, 500), fill=share.INK, anchor="ma")
     d.text((W / 2, y + 60), SITE, font=share.inter(54, 700), fill=share.GOLD, anchor="ma")
     return im.convert("RGB")
 
@@ -136,7 +139,7 @@ def end_frame(b, sl, cover, hrs, complete):
     im = paste_cover(im, cover, ch, W // 2, y + 50)
     d = ImageDraw.Draw(im)
     y += 50 + ch + 70
-    d.text((W / 2, y), "Free at", font=share.inter(42, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y), "Listen at", font=share.inter(42, 500), fill=share.INK, anchor="ma")
     d.text((W / 2, y + 62), SITE, font=share.inter(62, 700), fill=share.GOLD, anchor="ma")
     d.text((W / 2, y + 170), "Full-length sleep videos on this channel", font=share.inter(36, 400),
            fill=share.MUTE, anchor="ma")
@@ -152,7 +155,7 @@ def paste_text(b, sl, hrs, complete, amb):
     if len(title) > 100:
         title = title[:90].rsplit(" ", 1)[0] + " #shorts"
     desc = "\n".join([
-        "Listen to %s free: %s" % (whole, page),
+        "Listen to %s: %s" % (whole, page),
         "More sleepy books: https://%s" % SITE, "",
         "The opening of %s by %s, read slowly by a quiet voice with %s in the background. %s"
         % (b["t"], b["a"], yt.AMBIENCE[amb].lower(), b.get("h", "")), "",
@@ -192,7 +195,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
     mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
            "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
            "[2:a]volume=%s,afade=t=in:d=2[b];"
-           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.MEDIUM * yt.AMB_TRIM.get(amb, 1.0)))
+           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.MEDIUM * yt.AMB_TRIM.get(amb, 1.0) * SHORT_AMB))
     gain = yt.loudness_gain(alist, ambwav, mix, seconds)
     af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                 "afade=t=out:st=%.2f:d=3[o]" % (gain, seconds - 3))
