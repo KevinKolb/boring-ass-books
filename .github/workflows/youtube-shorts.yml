@@ -1,0 +1,77 @@
+# YouTube Shorts: a one-minute vertical clip per book (the opening, read slowly, with on-screen
+# text pointing to the full book). See tools/make_short.py.
+# Actions -> "YouTube Shorts" -> Run workflow:
+#   Make (leave book empty)  every published book with audio that has no Short yet
+#   Make + book              just that book (makes it again if it already has one)
+#   Mark uploaded + book     after posting it on YouTube: marks it and deletes its download
+# Each finished Short goes on the release "shorts" (downloadable on a phone) and into
+# youtube/shorts.json, which the Listen Now Admin page shows with Copy buttons.
+name: YouTube Shorts
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        default: Make
+        options: [Make, Mark uploaded]
+      book:
+        description: 'Book (name or title). Empty with Make = every book that has no Short yet'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: youtube-shorts
+  cancel-in-progress: false
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        if: inputs.action == 'Make'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pillow==13.0.0
+      - name: Run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION: ${{ inputs.action }}
+          BOOK: ${{ inputs.book }}
+        run: |
+          git config user.name "YouTube Shorts"; git config user.email "audio@boringassbooks.com"
+          commit() {   # push youtube/shorts.json; if a farm pushed first, redo the bookkeeping on the newest main
+            for i in 1 2 3 4 5 6; do
+              git add youtube/shorts.json
+              git diff --cached --quiet && return 0
+              git commit -qm "$1"
+              git push -q origin HEAD:main && return 0
+              sleep $((RANDOM % 8 + 2))
+              git fetch -q origin main && git reset -q --hard origin/main
+              eval "$2"
+            done
+            return 1
+          }
+          if [ "$ACTION" = "Mark uploaded" ]; then
+            [ -n "$BOOK" ] || { echo "Type the book"; exit 1; }
+            python3 tools/shorts.py uploaded "$BOOK"
+            commit "YouTube Short uploaded: $BOOK" 'python3 tools/shorts.py uploaded "$BOOK"'
+            exit 0
+          fi
+          if [ -n "$BOOK" ]; then
+            SLUG=$(python3 -c "import sys;sys.path.insert(0,'tools');import shorts,make_short as m;print(shorts.find({s:1 for s in m.books()},sys.argv[1]))" "$BOOK")
+            list="$SLUG"
+          else
+            list=$(python3 tools/make_short.py --pending --list)
+          fi
+          [ -n "$list" ] || { echo "Every book with audio already has a Short."; exit 0; }
+          failed=""
+          for s in $list; do
+            rm -rf out; mkdir out
+            if python3 tools/make_short.py "$s" --out out; then
+              python3 tools/shorts.py publish out
+              commit "YouTube Short: $s" 'python3 tools/shorts.py publish out'
+            else
+              failed="$failed $s"
+            fi
+          done
+          [ -z "$failed" ] || { echo "Failed:$failed"; exit 1; }

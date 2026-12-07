@@ -94,8 +94,23 @@ function kit(s,v){
     +'<div class="kbtns"><a class="kb" href="https://github.com/KevinKolb/boring-ass-books/actions/workflows/youtube-uploaded.yml" target="_blank" rel="noopener">✓ Mark uploaded</a><span class="small">Run workflow, type <code>'+esc(s)+'</code></span></div>';
   return h+'</div>';
 }
+function shortKit(s,v,full){
+  var p=v.paste||{},h='<div class="kit"><div class="kitfile"><div class="kbtns">'+(v.download?'<a class="kb" href="'+esc(v.download)+'">⬇ Short</a>':'');
+  [['title','Title'],['description','Description'],['tags','Tags']].forEach(function(x){if(!p[x[0]])return;var k='k'+(KN++);KTXT[k]=p[x[0]];
+    h+='<button class="kb copy" data-k="'+k+'" data-l="'+x[1]+'">Copy '+x[1].toLowerCase()+'</button>'});
+  h+='</div>'+(p.title?'<details class="ktext"><summary>Show the text</summary><b>'+esc(p.title)+'</b><pre>'+esc(p.description)+'</pre><p class="small">'+esc(p.tags)+'</p></details>':'')+'</div>';
+  h+='<details class="ksteps"><summary>How to upload</summary><ol class="steps">'
+    +'<li>Download the Short (works on a phone). <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video.</span></li>'
+    +'<li>In the YouTube app tap + then Short (or Upload a video; it is vertical and under a minute, so it becomes a Short).</li>'
+    +'<li>Copy title, description and tags into it. Under Audience pick "No, it\'s not made for kids". Under Altered content pick Yes (the voice is AI).</li>'
+    +'<li>'+(full&&full.uploaded?'Under <b>Related video</b>, pick the full-length '+esc(title(s))+' video, so viewers can tap through to it.':'When the full-length video of this book is on YouTube, edit the Short and set its <b>Related video</b> to it.')+'</li>'
+    +(v.old_on_youtube?'<li>Delete the old Short on YouTube (YouTube Studio, Content, Shorts, ⋮, Delete forever).</li>':'')
+    +'<li>Mark it uploaded (button below): pick Mark uploaded and type the book.</li></ol></details>'
+    +'<div class="kbtns"><a class="kb" href="'+WF+'youtube-shorts.yml" target="_blank" rel="noopener">✓ Mark uploaded</a><span class="small">Mark uploaded, then <code>'+esc(s)+'</code></span></div>';
+  return h+'</div>';
+}
 var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
-var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},LIVE=[],HIST={},filter='all',BOPEN={};
+var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},SHORTS={},LIVE=[],HIST={},filter='all',BOPEN={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
@@ -115,10 +130,10 @@ function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about 
   if(!m)return null;return{slug:m[1],n:+m[2],label:m[3]||'',pct:+m[4],who:m[5]||'',t:new Date(c.commit.committer.date)}}
 
 function loadAll(){
-  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}})])
+  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}}),get(RAW+'youtube/shorts.json').catch(function(){return{}})])
   .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
     BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t;AUTHOR[b.slug]=b.a||''});
-    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{};buildHist()});
+    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{};SHORTS=r[4]||{};buildHist()});
   var api=Promise.all([
     get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
     get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
@@ -148,7 +163,7 @@ function render(){
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
   $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books complete'],[p,'in progress'],[z,'not started'],
-    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[nv-nu,'videos to upload']]
+    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[nv-nu,'videos to upload'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
     .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
   $('rf').onclick=loadAll;
@@ -170,8 +185,8 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['yt','YouTube'],['upl','To upload'],['c','Complete'],['z','Not started']];
-function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
+var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['yt','YouTube'],['upl','To upload'],['sh','Shorts to upload'],['c','Complete'],['z','Not started']];
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
@@ -226,6 +241,10 @@ function details(s,now){
   else if(v){h+='<dl><dt>Status</dt><dd>'+(v.uploaded?'Uploaded':v.old_on_youtube?'Remade, not uploaded yet':'Made, not uploaded yet')+'</dd><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer)+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'+(v.old_on_youtube&&!v.uploaded?old:'')+kit(s,v)}
   else if(mk)h+='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
   else h+='<p class="small">'+(st==='c'?'Waiting for a farm to make the video. To make it now on GitHub instead, <a href="'+WF+'youtube-video.yml" target="_blank" rel="noopener">run the YouTube video workflow</a> with <code>'+esc(s)+'</code>.':'A video is made once the whole book is recorded.')+'</p>';
+  h+='<h3 class="go-sh">YouTube Short</h3>';
+  var sh=SHORTS[s];
+  if(sh)h+='<dl><dt>Status</dt><dd>'+(sh.uploaded?'Uploaded':'Made '+esc(sh.made||'')+', not uploaded yet')+'</dd><dt>Background</dt><dd>'+esc(ambName(sh.ambience))+'</dd></dl>'+(sh.uploaded?'':shortKit(s,sh,v));
+  else h+='<p class="small">'+(n?'No Short yet. <a href="'+WF+'youtube-shorts.yml" target="_blank" rel="noopener">Run the YouTube Shorts workflow</a> (leave the book empty to make every missing one).':'A Short is made once the book has some audio.')+'</p>';
   h+='<p class="small" style="margin-top:12px"><a href="/books/'+esc(s)+'/">Book page</a></p>';
   return h;
 }
