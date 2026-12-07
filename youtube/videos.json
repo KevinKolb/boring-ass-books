@@ -622,6 +622,35 @@
   },
   "thumbnail": "The-Jungle-Book.jpg"
  },
+ "the-odyssey": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-odyssey",
+  "ambience": "wind",
+  "files": [
+   "the-odyssey-part1.mp4",
+   "the-odyssey-part2.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-odyssey-part1.mp4": {
+    "title": "The Odyssey (Part 1 of 2) by Homer | Audiobook for Sleep | Wind",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-odyssey/\nMore sleepy books: https://boringassbooks.com\n\nThe Odyssey by Homer (700 BC), read slowly by a quiet voice with wind softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAfter ten years at Troy, Ulysses takes ten more to sail home: a one-eyed giant, a witch, the Sirens, and a houseful of suitors eating him out of house and home. Samuel Butler\u2019s calm prose translation.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-odyssey/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book I\n32:50 Book II\n1:06:11 Book III\n1:44:25 Book IV\n2:48:37 Book V\n3:26:01 Book VI\n3:52:52 Book VII\n4:19:57 Book VIII\n5:05:28 Book IX\n5:50:33 Book X\n6:34:46 Book XI\n7:22:47 Book XII\n7:58:36 Book XIII\n8:31:57 Book XIV\n9:13:55 Book XV\n9:56:07 Book XVI\n10:31:43 Book XVII",
+    "tags": "The Odyssey, Homer, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, mythology, ancient, adventure"
+   },
+   "the-odyssey-part2.mp4": {
+    "title": "The Odyssey (Part 2 of 2) by Homer | Audiobook for Sleep | Wind",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-odyssey/\nMore sleepy books: https://boringassbooks.com\n\nThe Odyssey by Homer (700 BC), read slowly by a quiet voice with wind softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAfter ten years at Troy, Ulysses takes ten more to sail home: a one-eyed giant, a witch, the Sirens, and a houseful of suitors eating him out of house and home. Samuel Butler\u2019s calm prose translation.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-odyssey/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book XVIII\n32:52 Book XIX\n1:21:04 Book XX\n1:51:57 Book XXI\n2:25:08 Book XXII\n3:01:40 Book XXIII\n3:30:41 Book XXIV",
+    "tags": "The Odyssey, Homer, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, mythology, ancient, adventure"
+   }
+  },
+  "download": {
+   "the-odyssey-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/the-odyssey-part1.mp4",
+   "the-odyssey-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/the-odyssey-part2.mp4",
+   "The-Odyssey.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/The-Odyssey.jpg"
+  },
+  "thumbnail": "The-Odyssey.jpg"
+ },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-picture-of-dorian-gray",
