@@ -10,9 +10,9 @@ Usage:
   add --list to print the books instead of making them
 
 For each book, in --out (default shorts/):
-  <slug>.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
+  <slug>-short.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
                 where to hear the whole book free, then an end card ("Want the rest? ...") for the last seconds.
-  <slug>.json   title, description and tags to paste into YouTube, plus the background sound picked.
+  <slug>-short.json   title, description and tags to paste into YouTube, plus the background sound picked.
 
 The audio is the start of the book's first recorded section with a random background sound
 under it, mixed the same way as the full-length videos (tools/make_youtube.py). Needs ffmpeg and Pillow.
@@ -205,7 +205,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
           "[4:v]scale=%d:%d,fps=%d,trim=duration=%.2f,setpts=PTS-STARTPTS[e];"
           "[a][e]xfade=transition=fade:duration=1:offset=%.2f,format=yuv420p[v]"
           % (W * 2, H * 2, frames, frames, W, H, FPS, main_len + 1, W, H, FPS, END, main_len))
-    mp4 = os.path.join(out, sl + ".mp4")
+    mp4 = os.path.join(out, sl + "-short.mp4")
     yt.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist,
             "-f", "concat", "-safe", "0", "-i", alist,
             "-stream_loop", "-1", "-i", ambwav,
@@ -215,7 +215,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
             "-map", "[v]", "-map", "[o]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % seconds, "-movflags", "+faststart", mp4])
     info = dict(paste_text(b, sl, hrs, complete, amb), ambience=amb, seconds=round(seconds, 1))
-    json.dump(info, open(os.path.join(out, sl + ".json"), "w"), indent=1)
+    json.dump(info, open(os.path.join(out, sl + "-short.json"), "w"), indent=1)
     print("made", mp4, flush=True)
     return info
 
