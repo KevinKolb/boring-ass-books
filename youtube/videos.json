@@ -93,7 +93,7 @@
    "carmilla.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "carmilla.mp4": {
     "title": "Carmilla by J. Sheridan Le Fanu | Full Audiobook for Sleep | Outer Space | Black Screen",
@@ -101,11 +101,8 @@
     "tags": "Carmilla, J. Sheridan Le Fanu, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, gothic, short, vampires"
    }
   },
-  "download": {
-   "carmilla.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/carmilla.mp4",
-   "Carmilla.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-carmilla/Carmilla.jpg"
-  },
-  "thumbnail": "Carmilla.jpg"
+  "thumbnail": "Carmilla.jpg",
+  "uploaded_on": "2026-12-07"
  },
  "dracula": {
   "computer": "HP_840_G10",
