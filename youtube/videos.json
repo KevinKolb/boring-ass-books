@@ -455,6 +455,35 @@
   },
   "thumbnail": "The-Adventures-of-Tom-Sawyer.jpg"
  },
+ "the-art-of-public-speaking": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-art-of-public-speaking",
+  "ambience": "cat_purr",
+  "files": [
+   "the-art-of-public-speaking-part1.mp4",
+   "the-art-of-public-speaking-part2.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-art-of-public-speaking-part1.mp4": {
+    "title": "The Art of Public Speaking | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-art-of-public-speaking/\nMore sleepy books: https://boringassbooks.com\n\nThe Art of Public Speaking by Dale Carnegie and J. Berg Esenwein (1915), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA 1915 speaking course co-written by a young Dale Carnegie: beat stage fright, find your voice, prepare a talk, persuade a crowd. Thirty-one chapters with exercises and old-time speeches.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-art-of-public-speaking/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Foreword\n8:17 Chapter I\n28:30 Chapter II\n41:14 Chapter III\n1:07:53 Chapter IV\n1:40:36 Chapter V\n2:22:52 Chapter VI\n2:58:36 Chapter VII\n3:27:18 Chapter VIII\n3:43:48 Chapter IX\n4:17:32 Chapter X\n4:54:33 Chapter XI\n5:15:02 Chapter XII\n5:36:20 Chapter XIII\n6:01:07 Chapter XIV\n6:24:12 Chapter XV\n7:00:15 Chapter XVI\n7:30:07 Chapter XVII\n8:05:57 Chapter XVIII\n8:49:49 Chapter XIX\n9:22:57 Chapter XX\n10:11:54 Chapter XXI",
+    "tags": "The Art of Public Speaking, Dale Carnegie and J. Berg Esenwein, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, business"
+   },
+   "the-art-of-public-speaking-part2.mp4": {
+    "title": "The Art of Public Speaking | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-art-of-public-speaking/\nMore sleepy books: https://boringassbooks.com\n\nThe Art of Public Speaking by Dale Carnegie and J. Berg Esenwein (1915), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA 1915 speaking course co-written by a young Dale Carnegie: beat stage fright, find your voice, prepare a talk, persuade a crowd. Thirty-one chapters with exercises and old-time speeches.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-art-of-public-speaking/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXII\n45:54 Chapter XXIII\n1:20:41 Chapter XXIV\n1:57:05 Chapter XXV\n2:30:26 Chapter XXVI\n3:01:38 Chapter XXVII\n3:24:10 Chapter XXVIII\n3:53:46 Chapter XXIX\n4:08:57 Chapter XXX\n4:35:43 Chapter XXXI",
+    "tags": "The Art of Public Speaking, Dale Carnegie and J. Berg Esenwein, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, business"
+   }
+  },
+  "download": {
+   "the-art-of-public-speaking-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/the-art-of-public-speaking-part1.mp4",
+   "the-art-of-public-speaking-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/the-art-of-public-speaking-part2.mp4",
+   "The-Art-of-Public-Speaking.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/The-Art-of-Public-Speaking.jpg"
+  },
+  "thumbnail": "The-Art-of-Public-Speaking.jpg"
+ },
  "the-art-of-war": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-art-of-war",
