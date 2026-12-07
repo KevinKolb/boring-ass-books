@@ -83,7 +83,8 @@
    }
   },
   "thumbnail": "Around-the-World-in-80-Days.jpg",
-  "remake": true
+  "remake": true,
+  "old_on_youtube": true
  },
  "carmilla": {
   "computer": "elitebook0001",
@@ -693,6 +694,7 @@
    }
   },
   "thumbnail": "Winnie-the-Pooh.jpg",
-  "remake": true
+  "remake": true,
+  "old_on_youtube": true
  }
 }

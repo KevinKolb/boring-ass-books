@@ -59,7 +59,8 @@ def main():
         s = hits[0]
         d[s]['uploaded'] = True
         d[s]['uploaded_on'] = time.strftime('%Y-%m-%d')
-        d[s].pop('download', None)
+        for k in ('download', 'old_on_youtube'):
+            d[s].pop(k, None)
         with open(F, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(dict(sorted(d.items())), f, indent=1)
         print('marked uploaded:', s)
