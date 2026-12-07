@@ -710,8 +710,11 @@
     "tags": "Winnie-the-Pooh, A. A. Milne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, animals"
    }
   },
+  "download": {
+   "winnie-the-pooh.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-winnie-the-pooh/winnie-the-pooh.mp4",
+   "Winnie-the-Pooh.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-winnie-the-pooh/Winnie-the-Pooh.jpg"
+  },
   "thumbnail": "Winnie-the-Pooh.jpg",
-  "remake": true,
   "old_on_youtube": true
  }
 }
