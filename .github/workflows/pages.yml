@@ -26,6 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # The Amazon KDP print files (books/*/*-kdp.pdf, ~310 MB) are only for uploading to
+      # Amazon and nothing on the site links them. Leaving them out keeps the Pages artifact
+      # well under the 1 GB limit; at ~1 GB, deploys sat "in progress" past the 10-minute
+      # timeout and failed. The files stay in the repo.
+      - name: Leave print-only files out of the site
+        run: find books -name '*-kdp.pdf' -delete
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -40,3 +46,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000  # 30 min (default 10) so a slow GitHub-side deploy is not cut off
