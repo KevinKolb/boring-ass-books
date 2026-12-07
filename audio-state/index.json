@@ -4704,12 +4704,17 @@
     "r": "audio/the-scarlet-letter/018.mp3",
     "d": 1153.715,
     "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/the-scarlet-letter/019.mp3",
+    "d": 1712.99,
+    "t": "Chapter XVII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 387.9,
-  "note": "About 66% of the book is recorded so far (through Chapter XVI). One more chapter is added every 12 hours."
+  "size_mb": 408.6,
+  "note": "About 73% of the book is recorded so far (through Chapter XVII). One more chapter is added every 12 hours."
  },
  "heidi": {
   "parts": [
