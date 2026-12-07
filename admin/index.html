@@ -10,26 +10,11 @@ label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 
 input{margin-top:6px;width:18px;height:18px;flex:none;accent-color:#e8c98a}input:checked+span{opacity:.45;text-decoration:line-through}
 small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.5px;margin-top:3px}
 a.farm{display:block;margin:22px 0 0;padding:16px 18px;background:#101826;border:1px solid #e8c98a88;border-radius:12px;text-decoration:none}a.farm b{font-size:20px;font-weight:400}a.farm small{margin-top:4px}
-#net{margin:26px 0 0}#net h2{margin-top:0}
-#netmap{width:100%;display:block;background:#0c1320;border:1px solid #1d2840;border-radius:12px}
-#netmap text{font-family:system-ui,sans-serif;fill:#f1e9d6}#netmap .m{fill:#9aa4b8}
-#netmap .e{stroke:#2a3858;stroke-width:2;fill:none}#netmap .e.on{stroke:#7fc8a0;stroke-dasharray:6 6;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-12}}
-#netmap .n{fill:#101826;stroke:#2a3858;stroke-width:1.5}#netmap .n.f{cursor:pointer}#netmap .n.on{stroke:#7fc8a0}#netmap .n.warn{stroke:#e8c98a}
-.farms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
-.fc{background:#101826;border:1px solid #1d2840;border-radius:10px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px}.fc.hl{border-color:#e8c98a}
-.fc b{font-size:16px}.fc i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#5b6478}.fc i.on{background:#7fc8a0}.fc i.warn{background:#e8c98a}
-.fc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0}.fc dt{color:#9aa4b8}.fc dd{margin:0}
-#netnote{color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13px;margin:8px 0 0}
 </style></head><body><main>
 <p style="font-family:system-ui,sans-serif;font-size:13px;margin:0 0 14px"><a href="/">← Boring Ass Books</a></p>
 <h1>Admin to-do</h1>
 <p class="s">Things only a human can do. Not linked from the site, but this page is public, so keep secrets out. Checkmarks are saved in this browser only.</p>
-<a class="farm" href="/admin/audio.html"><b>Listen Now Admin →</b><small>What each farm computer is recording, YouTube videos, progress and stats</small></a>
-<section id="net"><h2>Farm network</h2>
-<p class="s" style="margin-bottom:10px">Every farm computer, what it is doing right now, and where its work goes. Green lines are active. Tap a computer for its details.</p>
-<svg id="netmap" viewBox="0 0 720 400" role="img" aria-label="Farm network map"></svg>
-<div class="farms" id="farms"></div><p id="netnote">Loading the farms…</p></section>
+<a class="farm" href="/admin/audio.html"><b>Listen Now Admin →</b><small>What each farm computer is recording, the farm network map, YouTube videos, progress and stats</small></a>
 <h2>Tools</h2>
 <div class="tools"><a href="/?heroedit">Hero book adjuster</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/books">All book folders (KDP files end in -kdp)</a><a href="https://kdp.amazon.com/">Amazon KDP</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/books">Audiobook files</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">Audiobook progress</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/make_book_audio.py">Audiobook script</a></div>
 <h2>Hardcover</h2>
@@ -61,74 +46,5 @@ L.l4=[
 Object.keys(L).forEach(function(k){var el=document.getElementById(k);L[k].forEach(function(it,i){var id=k+i,on=0;try{on=localStorage.getItem('adm_'+id)}catch(e){}
 var lb=document.createElement('label');lb.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span>';
 lb.firstChild.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}};el.appendChild(lb)})});
-</script><script>
-(function(){
-var REPO='KevinKolb/boring-ass-books',API='https://api.github.com/repos/'+REPO+'/',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',CLAIM_HOURS=12,QUIET=90;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function get(u){return fetch(u+(u.indexOf(RAW)===0?'?v='+Math.floor(Date.now()/60000):''),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<120)return m+' min ago';var h=m/60;return h<48?h.toFixed(1)+' h ago':(h/24).toFixed(1)+' days ago'}
-function nice(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}
-function cut(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
-var F={},ORDER=[],SNAP=null,COMMITS=null,CLAIMS=null,VIDS={},TITLE={};
-function farm(w){if(!F[w]){F[w]={who:w,jobs:[],seen:0,ch:0,vid:0,vtot:0,last:''};ORDER.push(w)}return F[w]}
-function title(s){return TITLE[s]||nice(s)}
-Promise.all([
-  get(RAW+'stats/audio-snapshots.json').then(function(d){SNAP=d.snapshots||[]}).catch(function(){SNAP=[]}),
-  get(RAW+'youtube/videos.json').then(function(d){VIDS=d||{}}).catch(function(){}),
-  fetch(RAW+'index.html?v='+Math.floor(Date.now()/60000)).then(function(r){return r.text()}).then(function(t){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(t);(m?JSON.parse(m[1]):[]).forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');if(mm)TITLE[mm[1]]=b.t})}).catch(function(){}),
-  get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs}).catch(function(){}),
-  get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','');
-    return{who:c.commit.message.split(' is recording')[0],slug:slug.replace(/^yt-/,''),video:slug.indexOf('yt-')===0,t:+new Date(c.commit.committer.date)}})}))}).then(function(c){CLAIMS=c}).catch(function(){})
-]).then(build,build);
-function build(){
-  var now=Date.now(),api=!!(COMMITS&&CLAIMS),oldest=now;
-  SNAP.forEach(function(sn){(sn.f||[]).forEach(function(f){var x=farm(f[0]);x.seen=Math.max(x.seen,+new Date(sn.t)-f[2]*36e5)})});
-  Object.keys(VIDS).forEach(function(s){if(VIDS[s].computer)farm(VIDS[s].computer).vtot++});
-  var claims=CLAIMS;
-  if(!claims){var last=SNAP[SNAP.length-1];claims=last?(last.f||[]).map(function(f){return{who:f[0],slug:f[1].replace(/^yt-/,''),video:/^yt-/.test(f[1]),t:+new Date(last.t)-f[2]*36e5}}):[]}
-  claims.forEach(function(c){if((now-c.t)/36e5<CLAIM_HOURS){var x=farm(c.who);x.jobs.push(c);x.seen=Math.max(x.seen,c.t)}});
-  (COMMITS||[]).forEach(function(c){var msg=c.commit.message.split('\n')[0],t=+new Date(c.commit.committer.date),m=/, on (.+)$/.exec(msg);oldest=Math.min(oldest,t);if(!m)return;
-    var x=farm(m[1]);if(t>x.seen){x.seen=t}if(/^Audio: /.test(msg)){x.ch++;if(!x.lastT||t>x.lastT){x.lastT=t;var a=/^Audio: (\S+) section (\d+)/.exec(msg);x.last=a?title(a[1])+', section '+a[2]:''}}var v=/^YouTube video: (\S+)/.exec(msg);if(v){x.vs=x.vs||{};if(!x.vs[v[1]]){x.vs[v[1]]=1;x.vid++}}});
-  ORDER.forEach(function(w){var x=F[w],q=(now-x.seen)/60000;x.state=x.jobs.length?(q<QUIET?'on':'warn'):(q<QUIET?'on':'off')});
-  var win=Math.max(1,Math.round((now-oldest)/36e5));
-  draw();cards(win);
-  var n=ORDER.filter(function(w){return F[w].state==='on'}).length;
-  document.getElementById('netnote').textContent=ORDER.length+' farm computer'+(ORDER.length==1?'':'s')+' known, '+n+' active now. '+(api?'Live from GitHub. Activity counts cover the last '+win+' h of commits.':'GitHub is not answering right now (about 60 checks an hour), so this comes from the last hourly snapshot.');
-}
-function jobText(j){return(j.video?'Making video: ':'Recording: ')+title(j.slug)}
-function draw(){
-  var svg=document.getElementById('netmap'),n=Math.max(ORDER.length,1),W=720,bw=Math.min(220,(W-20)/n-14),h='',top=20,bh=96;
-  var xs=ORDER.map(function(_,i){return 10+(W-20)*(i+.5)/n});
-  var hub={x:360,y:230},bucket={x:150,y:345},site={x:570,y:345};
-  function edge(a,b,on){var my=(a.y+b.y)/2;return'<path class="e'+(on?' on':'')+'" d="M'+a.x+' '+a.y+' C'+a.x+' '+my+' '+b.x+' '+my+' '+b.x+' '+b.y+'"/>'}
-  var anyOn=false;
-  ORDER.forEach(function(w,i){var x=F[w],on=x.state==='on'&&x.jobs.length>0;anyOn=anyOn||on;var p={x:xs[i],y:top+bh};
-    h+=edge(p,hub,on);h+=edge({x:p.x+(i<n/2?-20:20),y:top+bh},bucket,on&&x.jobs.some(function(j){return!j.video}))});
-  h+=edge(hub,site,anyOn)+edge(bucket,site,true);
-  function box(c,w2,ht,cls,lines,click){var s='<g'+(click?' onclick="babFarm(\''+esc(click)+'\')"':'')+'><rect class="n '+cls+'" x="'+(c.x-w2/2)+'" y="'+(c.y-ht/2)+'" width="'+w2+'" height="'+ht+'" rx="10"/>';
-    lines.forEach(function(l,k){s+='<text x="'+c.x+'" y="'+(c.y-ht/2+22+k*18)+'" text-anchor="middle" font-size="'+(k?12:15)+'"'+(k&&!l[1]?' class="m"':'')+(l[1]?' style="fill:'+l[1]+'"':'')+'>'+esc(l[0])+'</text>'});return s+'</g>'}
-  var chars=Math.floor(bw/6.6);
-  ORDER.forEach(function(w,i){var x=F[w],col=x.state==='on'?'#7fc8a0':x.state==='warn'?'#e8c98a':'#9aa4b8',ls=[[cut('💻 '+w,chars)]];
-    if(x.jobs.length)x.jobs.slice(0,2).forEach(function(j){ls.push([cut(jobText(j),chars),'#f1e9d6'])});else ls.push(['Idle','']);
-    ls.push([(x.state==='on'?'● ':x.state==='warn'?'● quiet, ':'○ ')+'seen '+(x.seen?ago(x.seen):'never'),col]);
-    h+=box({x:xs[i],y:top+bh/2},bw,bh,'f '+x.state,ls,w)});
-  if(!ORDER.length)h+='<text x="360" y="70" text-anchor="middle" class="m" font-size="14">No farm computers seen yet</text>';
-  h+=box(hub,230,70,'',[['GitHub repo'],['claims, chapter progress, videos']]);
-  h+=box(bucket,220,60,'',[['Media bucket'],['the audio files']]);
-  h+=box(site,220,60,'',[['boringassbooks.com'],['the site and player']]);
-  svg.innerHTML=h;
-}
-function cards(win){
-  document.getElementById('farms').innerHTML=ORDER.map(function(w){var x=F[w];
-    return'<div class="fc" id="farm-'+esc(w)+'"><b><i class="'+x.state+'"></i>'+esc(w)+'</b><dl>'
-      +'<dt>Now</dt><dd>'+(x.jobs.length?x.jobs.map(function(j){return esc(jobText(j))+' <span style="color:#9aa4b8">('+ago(j.t).replace(' ago','')+')</span>'}).join('<br>'):'Idle')+'</dd>'
-      +'<dt>Last seen</dt><dd>'+(x.seen?ago(x.seen):'never')+(x.state==='warn'?' <span style="color:#e8c98a">· quiet, it may have stopped</span>':'')+'</dd>'
-      +(x.last?'<dt>Last chapter</dt><dd>'+esc(x.last)+' ('+ago(x.lastT)+')</dd>':'')
-      +'<dt>Last '+win+' h</dt><dd>'+x.ch+' chapter'+(x.ch==1?'':'s')+', '+x.vid+' video'+(x.vid==1?'':'s')+'</dd>'
-      +'<dt>Videos made</dt><dd>'+x.vtot+' in all</dd></dl></div>'}).join('');
-}
-window.babFarm=function(w){var el=document.getElementById('farm-'+w);if(!el)return;[].forEach.call(document.querySelectorAll('.fc.hl'),function(e){e.classList.remove('hl')});el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'})};
-
-})();
 </script>
 </main></body></html>
