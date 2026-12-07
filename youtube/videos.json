@@ -695,6 +695,35 @@
   },
   "thumbnail": "The-Prince.jpg"
  },
+ "the-scarlet-letter": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-scarlet-letter",
+  "ambience": "thunderstorm",
+  "files": [
+   "the-scarlet-letter-part1.mp4",
+   "the-scarlet-letter-part2.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-scarlet-letter-part1.mp4": {
+    "title": "The Scarlet Letter (Part 1 of 2) by Nathaniel Hawthorne | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-scarlet-letter/\nMore sleepy books: https://boringassbooks.com\n\nThe Scarlet Letter by Nathaniel Hawthorne (1850), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA woman in Puritan Boston is made to wear a scarlet A for adultery, and refuses to name the father of her child. Grim, gorgeous, and shorter than you remember.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-scarlet-letter/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Custom-House\n2:14:34 Chapter I\n2:19:09 Chapter II\n2:50:16 Chapter III\n3:18:49 Chapter IV\n3:39:24 Chapter V\n4:10:24 Chapter VI\n4:42:00 Chapter VII\n5:04:43 Chapter VIII\n5:32:23 Chapter IX\n6:04:57 Chapter X\n6:35:05 Chapter XI\n6:57:18 Chapter XII\n7:31:24 Chapter XIII\n7:57:20 Chapter XIV\n8:16:28 Chapter XV\n8:36:22 Chapter XVI\n8:55:36 Chapter XVII\n9:24:09 Chapter XVIII\n9:42:59 Chapter XIX\n10:04:23 Chapter XX\n10:39:09 Chapter XXI",
+    "tags": "The Scarlet Letter, Nathaniel Hawthorne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, classic, historical, romance"
+   },
+   "the-scarlet-letter-part2.mp4": {
+    "title": "The Scarlet Letter (Part 2 of 2) by Nathaniel Hawthorne | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-scarlet-letter/\nMore sleepy books: https://boringassbooks.com\n\nThe Scarlet Letter by Nathaniel Hawthorne (1850), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA woman in Puritan Boston is made to wear a scarlet A for adultery, and refuses to name the father of her child. Grim, gorgeous, and shorter than you remember.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-scarlet-letter/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXII\n33:26 Chapter XXIII\n1:00:34 Chapter XXIV",
+    "tags": "The Scarlet Letter, Nathaniel Hawthorne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, classic, historical, romance"
+   }
+  },
+  "download": {
+   "the-scarlet-letter-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/the-scarlet-letter-part1.mp4",
+   "the-scarlet-letter-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/the-scarlet-letter-part2.mp4",
+   "The-Scarlet-Letter.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/The-Scarlet-Letter.jpg"
+  },
+  "thumbnail": "The-Scarlet-Letter.jpg"
+ },
  "the-science-of-getting-rich": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-science-of-getting-rich",
