@@ -6653,12 +6653,17 @@
     "r": "audio/the-legend-of-sleepy-hollow/000.mp3",
     "d": 3240.095,
     "t": "Opening"
+   },
+   {
+    "r": "audio/the-legend-of-sleepy-hollow/001.mp3",
+    "d": 3043.038,
+    "t": "Opening (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 39.0,
-  "note": "About 43% of the book is recorded so far (through Opening). One more chapter is added every 12 hours."
+  "size_mb": 75.6,
+  "note": "About 89% of the book is recorded so far (through Opening (continued)). One more chapter is added every 12 hours."
  },
  "gitanjali": {
   "parts": [
