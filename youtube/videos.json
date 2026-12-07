@@ -145,6 +145,35 @@
   "uploaded_on": "2026-12-06",
   "thumbnail": "Frankenstein.jpg"
  },
+ "heidi": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\heidi",
+  "ambience": "rain_gentle",
+  "files": [
+   "heidi-part1.mp4",
+   "heidi-part2.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "heidi-part1.mp4": {
+    "title": "Heidi (Part 1 of 2) by Johanna Spyri | Audiobook for Sleep | Rain",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/heidi/\nMore sleepy books: https://boringassbooks.com\n\nHeidi by Johanna Spyri (1881), read slowly by a quiet voice with rain softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn orphan sent to live with her gruff grandfather on an Alpine mountain. Goats, fresh bread, and some of the most soothing scenery in literature.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/heidi/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n40:39 Chapter II\n1:03:35 Chapter III\n1:43:16 Chapter IV\n2:23:29 Chapter V\n2:53:42 Chapter VI\n3:16:43 Chapter VII\n3:57:08 Chapter VIII\n4:27:41 Chapter IX\n4:44:21 Chapter X\n5:11:33 Chapter XI\n5:25:39 Chapter XII\n5:57:42 Chapter XIII\n6:44:41 Chapter XIV\n7:21:26 Chapter XV\n7:40:49 Chapter XVI\n8:05:59 Chapter XVII\n8:29:54 Chapter XVIII\n9:01:31 Chapter XIX\n9:22:00 Chapter XX\n10:08:14 Chapter XXI\n10:32:40 Chapter XXII",
+    "tags": "Heidi, Johanna Spyri, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, nature"
+   },
+   "heidi-part2.mp4": {
+    "title": "Heidi (Part 2 of 2) by Johanna Spyri | Audiobook for Sleep | Rain",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/heidi/\nMore sleepy books: https://boringassbooks.com\n\nHeidi by Johanna Spyri (1881), read slowly by a quiet voice with rain softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn orphan sent to live with her gruff grandfather on an Alpine mountain. Goats, fresh bread, and some of the most soothing scenery in literature.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/heidi/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXIII",
+    "tags": "Heidi, Johanna Spyri, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, nature"
+   }
+  },
+  "download": {
+   "heidi-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/heidi-part1.mp4",
+   "heidi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/heidi-part2.mp4",
+   "Heidi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/Heidi.jpg"
+  },
+  "thumbnail": "Heidi.jpg"
+ },
  "meditations": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\meditations",
