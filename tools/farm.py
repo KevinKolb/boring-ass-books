@@ -439,7 +439,8 @@ def make_video(skip):
         links = upload_video(slug, title, out, info['files'], replace=bool(remake), thumb=thumb)
         publish_video(slug, {'computer': NAME, 'folder': out, 'ambience': info['ambience'],
                              'files': info['files'], 'made': time.strftime('%Y-%m-%d'), 'uploaded': False,
-                             'paste': paste_texts(out, info['files']), 'download': links, 'thumbnail': thumb})
+                             'paste': paste_texts(out, info['files']), 'download': links, 'thumbnail': thumb,
+                             **({'old_on_youtube': True} if made.get(slug, {}).get('old_on_youtube') else {})})
         return True
     finally:
         release('yt-' + slug)

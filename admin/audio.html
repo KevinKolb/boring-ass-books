@@ -30,7 +30,7 @@ a{color:var(--gold)}
 .chip{display:inline-block;padding:0 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:18px}
 .chip.c{color:var(--good);border-color:#7fc8a055}.chip.p{color:var(--gold);border-color:#e8c98a55}.chip.z{color:var(--mute);border-color:#9aa4b844}
 .chip.rec{color:var(--good);border-color:#7fc8a088;background:#7fc8a014}
-.chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
+.chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.remaking{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
 .head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
 .act{flex:none;margin-right:12px;background:#1a2438;border:1px solid #e8c98a77;color:var(--gold);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .act:hover{background:#22304a}.act.none{background:none;border-color:transparent;color:var(--mute);cursor:default;padding:7px 6px;font-size:12.5px}
@@ -89,6 +89,7 @@ function kit(s,v){
     +'<li>Upload it: in the YouTube app tap + then Upload a video, or on a computer <a href="https://www.youtube.com/upload" target="_blank" rel="noopener">open YouTube upload</a>'+(files.length>1?' (one upload per file)':'')+'.</li>'
     +'<li>Tap Copy title, paste it into YouTube, then the same for description and tags. Chapters come from the times in the description. Set the thumbnail.</li>'
     +'<li>Under Audience pick "No, it\'s not made for kids". Under Altered content, pick Yes (the voice is AI).</li>'
+    +(v.old_on_youtube?'<li>Delete the old version on YouTube (YouTube Studio, Content, the old video\'s ⋮ menu, Delete forever).</li>':'')
     +'<li>When it\'s live, mark it uploaded (button below).</li></ol></details>'
     +'<div class="kbtns"><a class="kb" href="https://github.com/KevinKolb/boring-ass-books/actions/workflows/youtube-uploaded.yml" target="_blank" rel="noopener">✓ Mark uploaded</a><span class="small">Run workflow, type <code>'+esc(s)+'</code></span></div>';
   return h+'</div>';
@@ -109,7 +110,7 @@ function hours(s){return parts(s).reduce(function(a,p){return a+(p.d||0)},0)/360
 function status(s){return pct(s)===100?'c':parts(s).length?'p':'z'}
 function recBy(s){return LIVE.filter(function(f){return!f.video&&f.slug===s})[0]}
 function vidBy(s){return LIVE.filter(function(f){return f.video&&f.slug===s})[0]}
-function vstatus(s){if(VIDS[s])return VIDS[s].uploaded?'up':'made';if(vidBy(s))return'making';return status(s)==='c'?'wait':'none'}
+function vstatus(s){if(VIDS[s])return VIDS[s].remake?'remaking':VIDS[s].uploaded?'up':'made';if(vidBy(s))return'making';return status(s)==='c'?'wait':'none'}
 function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about (\d+)% recorded(?:, on (.+))?$/.exec(c.commit.message.split('\n')[0]);
   if(!m)return null;return{slug:m[1],n:+m[2],label:m[3]||'',pct:+m[4],who:m[5]||'',t:new Date(c.commit.committer.date)}}
 
@@ -170,9 +171,9 @@ function spark(s,w,h,big){
 }
 
 var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['yt','YouTube'],['upl','To upload'],['c','Complete'],['z','Not started']];
-function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='yt'&&['made','up','making'].indexOf(vstatus(s))>=0)}
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
-var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',wait:'▶ No video yet'};
+var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
   KTXT={};KN=0;
   var slugs=allSlugs(),cnt={};FL.forEach(function(f){var o=filter;filter=f[0];cnt[f[0]]=slugs.filter(inFilter).length;filter=o});
@@ -196,7 +197,7 @@ var GOTO=null,WF='https://github.com/KevinKolb/boring-ass-books/actions/workflow
 // The one next thing this book needs, as a button beside the expand arrow.
 function nextBtn(s){
   var st=status(s),v=vstatus(s);
-  if(recBy(s)||v==='making')return'<span class="act none">Working…</span>';
+  if(recBy(s)||v==='making'||v==='remaking')return'<span class="act none">Working…</span>';
   if(v==='made')return'<button class="act" data-go="yt">▶ Upload</button>';
   if(v==='up')return'<span class="act none">✓ Done</span>';
   if(v==='wait')return'<a class="act" href="'+WF+'youtube-video.yml" target="_blank" rel="noopener" title="Farms make it on their own. This renders it on GitHub now instead.">▶ Make video</a>';
@@ -219,7 +220,10 @@ function details(s,now){
   if(n)h+=spark(s,Math.max(280,Math.min(860,innerWidth-70)),110,true);
   h+='<h3 class="go-yt">YouTube</h3>';
   var v=VIDS[s],mk=vidBy(s);
-  if(v){h+='<dl><dt>Status</dt><dd>'+(v.uploaded?'Uploaded':'Made, not uploaded yet')+'</dd><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer)+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'+kit(s,v)}
+  var old='<p class="hint">⚠ The old version is still on YouTube. After you upload the new one, delete the old one in YouTube Studio (Content, the video\'s ⋮ menu, Delete forever).</p>';
+  if(v&&v.remake){h+='<dl><dt>Status</dt><dd>Being remade'+(mk?' on '+esc(mk.who)+', started '+ago(now-mk.t):', waiting for a farm')+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'
+    +'<p class="small">The new video appears here, ready to upload, when the farm finishes it.</p>'+(v.old_on_youtube?old:'')}
+  else if(v){h+='<dl><dt>Status</dt><dd>'+(v.uploaded?'Uploaded':v.old_on_youtube?'Remade, not uploaded yet':'Made, not uploaded yet')+'</dd><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer)+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'+(v.old_on_youtube&&!v.uploaded?old:'')+kit(s,v)}
   else if(mk)h+='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
   else h+='<p class="small">'+(st==='c'?'Waiting for a farm to make the video. To make it now on GitHub instead, <a href="'+WF+'youtube-video.yml" target="_blank" rel="noopener">run the YouTube video workflow</a> with <code>'+esc(s)+'</code>.':'A video is made once the whole book is recorded.')+'</p>';
   h+='<p class="small" style="margin-top:12px"><a href="/books/'+esc(s)+'/">Book page</a></p>';
