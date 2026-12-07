@@ -647,8 +647,8 @@
   "thumbnail": "Through-the-Looking-Glass.jpg"
  },
  "treasure-island": {
-  "computer": "HP_840_G10",
-  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\treasure-island",
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\treasure-island",
   "ambience": "rain_gentle",
   "files": [
    "treasure-island.mp4"
@@ -662,8 +662,11 @@
     "tags": "Treasure Island, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, adventure, pirates, children"
    }
   },
-  "thumbnail": "Treasure-Island.jpg",
-  "remake": true
+  "download": {
+   "treasure-island.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/treasure-island.mp4",
+   "Treasure-Island.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/Treasure-Island.jpg"
+  },
+  "thumbnail": "Treasure-Island.jpg"
  },
  "walden": {
   "computer": "elitebook0001",
