@@ -530,6 +530,28 @@
   },
   "thumbnail": "The-Island-of-Doctor-Moreau.jpg"
  },
+ "the-jungle-book": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-jungle-book",
+  "ambience": "brown_noise",
+  "files": [
+   "the-jungle-book.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "the-jungle-book.mp4": {
+    "title": "The Jungle Book by Rudyard Kipling | Full Audiobook for Sleep | Brown noise | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-jungle-book/\nMore sleepy books: https://boringassbooks.com\n\nThe Jungle Book by Rudyard Kipling (1894), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA boy raised by wolves, a bear who teaches the Law, a panther, and a python. Seven stories, including \u201cRikki-Tikki-Tavi,\u201d the mongoose with a snake problem, and \u201cToomai of the Elephants.\u201d Not the cartoon.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-jungle-book/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Mowgli\u2019s Brothers\n59:38 Hunting-Song of the Seeonee Pack\n1:00:48 Kaa\u2019s Hunting\n2:16:13 Road-Song of the Bandar-Log\n2:18:08 \u201cTiger! Tiger!\u201d\n3:10:05 Mowgli\u2019s Song\n3:15:02 The White Seal, Seal Lullaby\n4:13:16 Lukannon\n4:15:42 \u201cRikki-Tikki-Tavi\u201d\n5:02:47 Darzee\u2019s Chant\n5:04:18 Toomai of the Elephants\n6:05:12 Shiv and the Grasshopper\n6:07:50 Her Majesty\u2019s Servants\n6:54:47 Parade Song of the Camp Animals, ELEPHANTS OF THE GUN TEAMS\n6:58:05 ALL THE BEASTS TOGETHER",
+    "tags": "The Jungle Book, Rudyard Kipling, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, adventure, animals, children"
+   }
+  },
+  "download": {
+   "the-jungle-book.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-jungle-book/the-jungle-book.mp4",
+   "The-Jungle-Book.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-jungle-book/The-Jungle-Book.jpg"
+  },
+  "thumbnail": "The-Jungle-Book.jpg"
+ },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-picture-of-dorian-gray",
