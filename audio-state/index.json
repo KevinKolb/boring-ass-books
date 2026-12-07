@@ -5423,12 +5423,17 @@
     "r": "audio/jane-eyre/034.mp3",
     "d": 2310.649,
     "t": "Chapter XXIX"
+   },
+   {
+    "r": "audio/jane-eyre/035.mp3",
+    "d": 1966.211,
+    "t": "Chapter XXX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 882.4,
-  "note": "About 76% of the book is recorded so far (through Chapter XXIX). One more chapter is added every 12 hours."
+  "size_mb": 906.1,
+  "note": "About 78% of the book is recorded so far (through Chapter XXX). One more chapter is added every 12 hours."
  },
  "robinson-crusoe": {
   "parts": [
