@@ -163,7 +163,7 @@ function render(){
   var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null,comps={};
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
-  $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books complete'],[p,'in progress'],[z,'not started'],
+  $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books recorded'],[p,'in progress'],[z,'not started'],
     [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[nv-nu,'videos to upload'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
     .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
