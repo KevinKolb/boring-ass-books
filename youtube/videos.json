@@ -490,6 +490,28 @@
   },
   "thumbnail": "The-Art-of-War.jpg"
  },
+ "the-autobiography-of-benjamin-franklin": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-autobiography-of-benjamin-franklin",
+  "ambience": "night_crickets",
+  "files": [
+   "the-autobiography-of-benjamin-franklin.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "the-autobiography-of-benjamin-franklin.mp4": {
+    "title": "The Autobiography of Benjamin Franklin | Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-autobiography-of-benjamin-franklin/\nMore sleepy books: https://boringassbooks.com\n\nThe Autobiography of Benjamin Franklin by Benjamin Franklin (1791), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA runaway printer's apprentice arrives in Philadelphia with three rolls of bread and builds a printing business, a library and a list of thirteen virtues. Franklin's own story, told with a wink.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-autobiography-of-benjamin-franklin/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Opening\n3:47:05 Letter from Mr. Benjamin Vaughan. \"PARIS, January 31, 1783",
+    "tags": "The Autobiography of Benjamin Franklin, Benjamin Franklin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, biography, historical, business"
+   }
+  },
+  "download": {
+   "the-autobiography-of-benjamin-franklin.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-autobiography-of-benjamin-franklin/the-autobiography-of-benjamin-franklin.mp4",
+   "The-Autobiography-of-Benjamin-Franklin.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-autobiography-of-benjamin-franklin/The-Autobiography-of-Benjamin-Franklin.jpg"
+  },
+  "thumbnail": "The-Autobiography-of-Benjamin-Franklin.jpg"
+ },
  "the-great-gatsby": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-great-gatsby",
