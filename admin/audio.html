@@ -23,11 +23,11 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .book{border-top:1px solid var(--line)}.book:first-child{border-top:0}
 .book:nth-child(even) .head{background:#162036}
-.row{display:grid;grid-template-columns:1fr 96px 180px 14px;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 160px 180px 14px;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
 .row:hover{background:#1d2a44}
 .row .t{min-width:0}.row .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .t span{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spark{width:96px;height:30px;display:block}
+.spark{width:96px;height:30px;display:block}.dots{width:160px;height:16px;display:block}
 .chips{display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:12px}
 .chip{display:inline-block;padding:0 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:18px}
 .chip.c{color:var(--good);border-color:#7fc8a055}.chip.p{color:var(--gold);border-color:#e8c98a55}.chip.z{color:var(--mute);border-color:#9aa4b844}
@@ -53,7 +53,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .ktext pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:240px;overflow:auto}
 .steps{margin:4px 0;padding-left:20px}.steps li{margin:3px 0}
 code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
-@media (max-width:560px){.chev{display:none}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.spark{width:56px}.row{grid-template-columns:1fr 56px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
+@media (max-width:560px){.chev{display:none}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.dots{width:96px}.row{grid-template-columns:1fr 96px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
 </style></head><body><main>
 <p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← Admin</a></p>
 <h1>Listen Now Admin</h1>
@@ -174,7 +174,20 @@ function render(){
 }
 function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
 
-// Tiny sections-over-time graph: one series, so no legend.
+// Row progress: one dot per section (total estimated from the % recorded), a line through the recorded ones.
+function dots(s){
+  var n=parts(s).length,P=pct(s),W=160,H=16,y=H/2,pad=4,col=P===100?'#7fc8a0':'#e8c98a';
+  var tot=P===100?n:P>0?Math.max(n+1,Math.round(n*100/P)):0;
+  var out='<svg class="dots" viewBox="0 0 '+W+' '+H+'" aria-label="'+esc(title(s))+': '+(tot?n+' of about '+tot+' sections':'not started')+'">';
+  if(!tot)return out+'<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2" stroke-linecap="round"/></svg>';
+  var step=tot>1?(W-2*pad)/(tot-1):0,rad=Math.max(.8,Math.min(3.5,step*.32)),X=function(i){return tot>1?pad+i*step:W/2};
+  out+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2" stroke-linecap="round"/>';
+  if(n>1)out+='<line x1="'+X(0)+'" x2="'+X(n-1).toFixed(1)+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
+  for(var i=0;i<tot;i++)out+='<circle cx="'+X(i).toFixed(1)+'" cy="'+y+'" r="'+rad.toFixed(2)+'" fill="'+(i<n?col:'#2a3654')+'"/>';
+  if(recBy(s)&&n<tot)out+='<circle cx="'+X(n).toFixed(1)+'" cy="'+y+'" r="'+(rad+1).toFixed(2)+'" fill="none" stroke="'+col+'" stroke-width="1"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>';
+  return out+'</svg>';
+}
+// Sections-over-time graph: one series, so no legend.
 function spark(s,w,h,big){
   var pts=HIST[s]||[],tot=Math.max(1,parts(s).length),P=pct(s),col=P===100?'#7fc8a0':'#e8c98a';
   if(!pts.length)return'<svg class="'+(big?'big':'spark')+'" viewBox="0 0 '+w+' '+h+'"><line x1="0" x2="'+w+'" y1="'+(h-1)+'" y2="'+(h-1)+'" stroke="#1d2840" stroke-width="2"/></svg>';
@@ -203,7 +216,7 @@ function renderBooks(now){
     var a=r?'<span class="chip rec">● '+P+'% · '+esc(r.who)+'</span>':st==='c'?'<span class="chip c">✓ Recorded</span>':st==='p'?'<span class="chip p">'+P+'% recorded</span>':'<span class="chip z">Not started</span>';
     var y=v==='none'?'':'<span class="chip '+v+'">'+VL[v]+'</span>';
     return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
-      +spark(s,96,30)+'<span class="chips">'+a+y+'</span><span class="chev">›</span></button>'+nextBtn(s)+'</div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
+      +dots(s)+'<span class="chips">'+a+y+'</span><span class="chev">›</span></button>'+nextBtn(s)+'</div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
   $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
   $('books').querySelectorAll('button.act').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
