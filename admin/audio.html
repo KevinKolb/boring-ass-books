@@ -16,6 +16,7 @@ a{color:var(--gold)}
 .tile b{display:block;font:400 28px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
 .tile b small{font-size:15px;color:var(--mute)}
 .tile span{color:var(--mute);font-size:13px}
+button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.tile:hover{border-color:#e8c98a77}button.tile[aria-pressed=true]{border-color:var(--gold)}button.tile[aria-pressed=true] span{color:var(--gold)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
 .filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
@@ -163,9 +164,10 @@ function render(){
   var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null,comps={};
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
-  $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books recorded'],[p,'in progress'],[z,'not started'],
+  $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books recorded'],[p,'in progress','p'],[z,'not started'],
     [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[nv-nu,'videos to upload'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
-    .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+    .map(function(t){return t[2]?'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>':'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
   $('rf').onclick=loadAll;
   renderBooks(now);
@@ -186,7 +188,7 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-var FL=[['all','All'],['rec','Recording now'],['p','In progress'],['yt','YouTube'],['upl','To upload'],['sh','Shorts to upload'],['c','Complete'],['z','Not started']];
+var FL=[['all','All'],['rec','Recording now'],['yt','YouTube'],['upl','To upload'],['sh','Shorts to upload'],['c','Complete'],['z','Not started']];
 function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
@@ -194,6 +196,7 @@ function renderBooks(now){
   KTXT={};KN=0;
   var slugs=allSlugs(),cnt={};FL.forEach(function(f){var o=filter;filter=f[0];cnt[f[0]]=slugs.filter(inFilter).length;filter=o});
   $('filters').innerHTML=FL.map(function(f){return'<button data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+' ('+cnt[f[0]]+')</button>'}).join('');
+  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
   $('filters').querySelectorAll('button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;renderBooks(Date.now())}});
   slugs=slugs.filter(inFilter).sort(function(a,b){return rankOf(a)-rankOf(b)||pct(b)-pct(a)||title(a).localeCompare(title(b))});
   $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),r=recBy(s),v=vstatus(s);
