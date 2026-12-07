@@ -71,6 +71,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <p class="sub" id="upd">Loading…</p>
 <div class="tiles" id="tiles"></div>
 <div class="err" id="apierr"></div>
+<p class="small" style="margin:0 0 8px">Dots, left to right: text ready · audio recorded · video made · on YouTube · Short made · Short posted. A line between dots fills as that step is in progress.</p>
 <div class="list" id="books"></div>
 <p class="small" style="margin-top:20px">Tap a book for details. Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a> and the farms' claims on GitHub.</p>
 <section id="net"><h2>Farm network</h2>
@@ -188,18 +189,23 @@ function render(){
 }
 function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
 
-// Row progress: one dot per section (total estimated from the % recorded), a line through the recorded ones.
+// Row progress: the book's pipeline. Dots are finished steps; the line between two dots is the step in progress.
+var STEPS=['Text ready','Audio recorded','Video made','On YouTube','Short made','Short posted'];
+function steps(s){var v=VIDS[s],sh=SHORTS[s],P=pct(s);
+  var done=[true,P===100,!!(v&&!v.remake)||!!(v&&v.remake&&v.uploaded),!!(v&&v.uploaded),!!sh,!!(sh&&sh.uploaded)];
+  var fill=[P/100,vidBy(s)||(v&&v.remake)?.5:0,0,0,0];   // partial progress on the line after each dot
+  var live=[!!recBy(s),!!vidBy(s),false,false,false];
+  return{done:done,fill:fill,live:live,P:P}}
 function dots(s){
-  var n=parts(s).length,P=pct(s),W=160,H=16,y=H/2,pad=4,col=P===100?'#7fc8a0':'#e8c98a';
-  var tot=P===100?n:P>0?Math.max(n+1,Math.round(n*100/P)):0;
-  var out='<svg class="dots" viewBox="0 0 '+W+' '+H+'" aria-label="'+esc(title(s))+': '+(tot?n+' of about '+tot+' sections':'not started')+'">';
-  if(!tot)return out+'<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2" stroke-linecap="round"/></svg>';
-  var step=tot>1?(W-2*pad)/(tot-1):0,rad=Math.max(.8,Math.min(3.5,step*.32)),X=function(i){return tot>1?pad+i*step:W/2};
-  out+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2" stroke-linecap="round"/>';
-  if(n>1)out+='<line x1="'+X(0)+'" x2="'+X(n-1).toFixed(1)+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
-  for(var i=0;i<tot;i++)out+='<circle cx="'+X(i).toFixed(1)+'" cy="'+y+'" r="'+rad.toFixed(2)+'" fill="'+(i<n?col:'#2a3654')+'"/>';
-  if(recBy(s)&&n<tot)out+='<circle cx="'+X(n).toFixed(1)+'" cy="'+y+'" r="'+(rad+1).toFixed(2)+'" fill="none" stroke="'+col+'" stroke-width="1"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>';
-  return out+'</svg>';
+  var st=steps(s),W=160,H=16,y=H/2,pad=6,N=STEPS.length,gap=(W-2*pad)/(N-1),R=4.5,X=function(i){return pad+i*gap};
+  var all=st.done.every(Boolean),col=all?'#7fc8a0':'#e8c98a',lbl=[];
+  var out='',i;
+  for(i=0;i<N-1;i++){var f=st.done[i]&&st.done[i+1]?1:st.done[i]?st.fill[i]:0,x0=X(i)+R,x1=X(i+1)-R;
+    out+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2"/>';
+    if(f>0)out+='<line x1="'+x0+'" x2="'+(x0+(x1-x0)*f).toFixed(1)+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"'+(f<1&&st.live[i]?' stroke-dasharray="3 2"><animate attributeName="stroke-dashoffset" values="5;0" dur=".8s" repeatCount="indefinite"/></line>':'/>')}
+  for(i=0;i<N;i++){var t=STEPS[i]+(st.done[i]?': done':i===1&&st.P?': '+st.P+'% so far':': not yet');lbl.push(t);
+    out+='<circle cx="'+X(i)+'" cy="'+y+'" r="'+R+'" fill="'+(st.done[i]?col:'#101826')+'" stroke="'+(st.done[i]?col:'#3a4868')+'" stroke-width="1.5"><title>'+esc(t)+'</title></circle>'}
+  return'<svg class="dots" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title(s)+': '+lbl.join(', '))+'">'+out+'</svg>';
 }
 // Sections-over-time graph: one series, so no legend.
 function spark(s,w,h,big){
