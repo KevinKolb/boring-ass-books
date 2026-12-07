@@ -11,7 +11,7 @@ a{color:var(--gold)}
 .small{color:var(--mute);font-size:12.5px}
 .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
 .sub button{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;margin-left:8px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:26px}
+.tiles{display:flex;flex-wrap:wrap;gap:14px 18px;margin-bottom:26px}.tgrp{flex:1 1 auto;min-width:0}.tgrp.farm{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}.tgl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}.tgt{display:flex;flex-wrap:wrap;gap:8px}.tgt .tile{flex:1 1 118px;min-width:0}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tile b{display:block;font:400 28px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
 .tile b small{font-size:15px;color:var(--mute)}
@@ -71,7 +71,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <p class="sub" id="upd">Loading…</p>
 <div class="tiles" id="tiles"></div>
 <div class="err" id="apierr"></div>
-<p class="small" style="margin:0 0 8px">Dots, left to right: text ready · audio recorded · video made · on YouTube · Short made · Short posted. A line between dots fills as that step is in progress.</p>
+<p class="small" style="margin:0 0 8px">Dots, left to right: text ready (PDF) · audio recorded (MP3) · video made (MP4) · on YouTube · Short made · Short posted. A line between dots fills as that step is in progress.</p>
 <div class="list" id="books"></div>
 <p class="small" style="margin-top:20px">Tap a book for details. Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a> and the farms' claims on GitHub.</p>
 <section id="net"><h2>Farm network</h2>
@@ -179,9 +179,13 @@ function render(){
   var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null,comps={};
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
-  $('tiles').innerHTML=[[slugs.length,'all books','all'],[fmt(tot,1)+' <small>h</small>','audio recorded','aud'],[c+' <small>of '+slugs.length+'</small>','books recorded','c'],[p,'in progress','p'],[z,'not started','z'],
-    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours','day'],[Object.keys(comps).length,'farms working now','rec'],[nv+' <small>of '+c+'</small>','YouTube videos made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'videos to upload','upl'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload','sh']]
-    .map(function(t){return t[2]?'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>':'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+  var nup=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length,nsh=Object.keys(SHORTS).length,nsp=Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length;
+  var G=[['Text · PDF',[[slugs.length,'All books','all'],[z,'Text ready, no audio yet','z']]],
+    ['Audio · MP3',[[p,'Audio recording','p'],[c+' <small>of '+slugs.length+'</small>','Audio recorded','c'],[fmt(tot,1)+' <small>h</small>','Hours of MP3','aud']]],
+    ['Video · MP4',[[nv+' <small>of '+c+'</small>','Video made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'MP4 to upload','upl']]],
+    ['YouTube',[[nup,'On YouTube','onyt'],[nsh,'Short made','shm'],[nsp,'Shorts to post','sh']]],
+    ['Farms',[[Object.keys(comps).length,'Farms working now','rec'],[added==null?'–':'+'+fmt(added,1)+' <small>h</small>','MP3 recorded, last 24 h','day']],'farm']];
+  $('tiles').innerHTML=G.map(function(g){return'<div class="tgrp'+(g[2]?' '+g[2]:'')+'"><div class="tgl">'+g[0]+'</div><div class="tgt">'+g[1].map(function(t){return'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>'}).join('')+'</div></div>'}).join('');
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
   $('rf').onclick=loadAll;
@@ -190,7 +194,7 @@ function render(){
 function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
 
 // Row progress: the book's pipeline. Dots are finished steps; the line between two dots is the step in progress.
-var STEPS=['Text ready','Audio recorded','Video made','On YouTube','Short made','Short posted'];
+var STEPS=['Text ready (PDF)','Audio recorded (MP3)','Video made (MP4)','On YouTube','Short made','Short posted'];
 function steps(s){var v=VIDS[s],sh=SHORTS[s],P=pct(s);
   var done=[true,P===100,!!(v&&!v.remake)||!!(v&&v.remake&&v.uploaded),!!(v&&v.uploaded),!!sh,!!(sh&&sh.uploaded)];
   var fill=[P/100,vidBy(s)||(v&&v.remake)?.5:0,0,0,0];   // partial progress on the line after each dot
@@ -221,7 +225,7 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='vid'&&!!VIDS[s])||(filter==='aud'&&parts(s).length>0)||(filter==='day'&&COMMITS.some(function(c){return c.slug===s&&Date.now()-c.t<864e5}))}
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='vid'&&!!VIDS[s])||(filter==='onyt'&&!!(VIDS[s]&&VIDS[s].uploaded))||(filter==='shm'&&!!SHORTS[s])||(filter==='aud'&&parts(s).length>0)||(filter==='day'&&COMMITS.some(function(c){return c.slug===s&&Date.now()-c.t<864e5}))}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
