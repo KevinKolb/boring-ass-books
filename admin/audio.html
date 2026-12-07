@@ -34,8 +34,6 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .chip.rec{color:var(--good);border-color:#7fc8a088;background:#7fc8a014}
 .chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.remaking{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
 .head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
-.act{flex:none;margin-right:12px;background:#1a2438;border:1px solid #e8c98a77;color:var(--gold);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.act:hover{background:#22304a}.act.none{background:none;border-color:transparent;color:var(--mute);cursor:default;padding:7px 6px;font-size:12.5px}
 .hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
 .chev{color:var(--mute);font-size:30px;line-height:1;text-align:center;transition:transform .15s}.row:hover .chev{color:var(--gold)}.open .chev{transform:rotate(90deg)}
 .det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
@@ -45,6 +43,12 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .big{width:100%;height:110px;display:block;margin:6px 0 2px}
 .big text{fill:var(--mute);font-size:10.5px}
 .err{color:#e7a07a;font-size:13px;margin:-14px 0 16px}
+h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px;font-weight:600}h2.sec:first-of-type{margin-top:6px}
+.todos{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.todo{padding:12px 14px;border-top:1px solid var(--line)}.todo:first-child{border-top:0}
+.todo b{font-weight:600}.todo .why{color:var(--mute);font-size:13px;margin:2px 0 0}.todo .kbtns{margin:8px 0 0}.todo .kb{padding:7px 12px;min-height:36px;font-size:14px}.todo.done{color:var(--mute)}
+.todo.more{display:none}.tdg{margin:0 0 14px}.tdh{font-weight:600;margin:0 0 6px}.tdh span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.tmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.legend{color:var(--mute);font-size:12.5px;margin:0 0 8px}
 .kitfile{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.kfname{font-weight:600;margin-bottom:6px}
 .kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .kb{display:inline-block;background:#1a2438;border:1px solid #e8c98a66;color:var(--gold);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px}
@@ -69,15 +73,18 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← Admin</a></p>
 <h1>Listen Now Admin</h1>
 <p class="sub" id="upd">Loading…</p>
-<div class="tiles" id="tiles"></div>
 <div class="err" id="apierr"></div>
-<p class="small" style="margin:0 0 8px">Dots, left to right: text ready (PDF) · audio recorded (MP3) · video made (MP4) · on YouTube · Short made · Short posted. A line between dots fills as that step is in progress.</p>
+<h2 class="sec">Your to-dos</h2>
+<div id="todos"><p class="small">Loading…</p></div>
+<h2 class="sec">Pipeline</h2>
+<div class="tiles" id="tiles"></div>
+<p class="legend">Each row: text (PDF) → audio (MP3) → video (MP4) → on YouTube → Short made → Short posted. Filled dot = done; a filling line = in progress. Tap a badge to filter, a book for details.</p>
 <div class="list" id="books"></div>
-<p class="small" style="margin-top:20px">Tap a book for details. Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a>, <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">youtube/videos.json</a> and the farms' claims on GitHub.</p>
 <section id="net"><h2>Farm network</h2>
-<p class="s" style="margin-bottom:10px">Every farm computer, what it is doing right now, and where its work goes. Green lines are active. Tap a computer for its details.</p>
+<p class="s" style="margin-bottom:10px">What each farm computer is doing and where its work goes. Green = active. Tap a computer for details.</p>
 <svg id="netmap" viewBox="0 0 720 400" role="img" aria-label="Farm network map"></svg>
 <div class="farms" id="farms"></div><p id="netnote">Loading the farms…</p></section>
+<p class="small" style="margin-top:24px">Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">videos</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/shorts.json">Shorts</a> · <a href="https://github.com/KevinKolb/boring-ass-books/actions">GitHub Actions</a></p>
 <script>
 var AUTHOR={},KTXT={},KN=0,OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer space"};
 function ambName(k){return AMB[k]||String(k||'').replace(/_/g,' ')}
@@ -127,7 +134,7 @@ function shortKit(s,v,full){
   return h+'</div>';
 }
 var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
-var CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},SHORTS={},LIVE=[],HIST={},filter='all',BOPEN={};
+var GOTO=null,CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},SHORTS={},LIVE=[],HIST={},filter='all',BOPEN={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
@@ -230,6 +237,7 @@ function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
   KTXT={};KN=0;
+  renderTodos();
   var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
   slugs=slugs.filter(inFilter).sort(function(a,b){return rankOf(a)-rankOf(b)||pct(b)-pct(a)||title(a).localeCompare(title(b))});
@@ -238,22 +246,40 @@ function renderBooks(now){
       +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
   $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
-  $('books').querySelectorAll('button.act').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
   if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  $('books').querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
+  document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
 }
 
-var GOTO=null,WF='https://github.com/KevinKolb/boring-ass-books/actions/workflows/';
-// The one next thing this book needs, as a button beside the expand arrow.
-function nextBtn(s){
-  var st=status(s),v=vstatus(s);
-  if(recBy(s)||v==='making'||v==='remaking')return'<span class="act none">Working…</span>';
-  if(v==='made')return'<button class="act" data-go="yt">▶ Upload</button>';
-  if(v==='up')return'<span class="act none">✓ Done</span>';
-  if(v==='wait')return'<a class="act" href="'+WF+'youtube-video.yml" target="_blank" rel="noopener" title="Farms make it on their own. This renders it on GitHub now instead.">▶ Make video</a>';
-  return'<button class="act" data-go="rec">● Record</button>';
+var WF='https://github.com/KevinKolb/boring-ass-books/actions/workflows/';
+// Things only Kevin can do, each with the links to do it.
+var TOPN=3,TALL={},YTS='https://studio.youtube.com/',YTU='https://www.youtube.com/upload';
+function renderTodos(){
+  var T=[];
+  allSlugs().forEach(function(s){var v=VIDS[s],sh=SHORTS[s];
+    if(v&&!v.remake&&!v.uploaded){var dl=v.download||{},fs=(v.files||[]).filter(function(f){return dl[f]});
+      T.push({r:0,h:'<b>'+esc(title(s))+'</b>'+((v.files||[]).length>1?' ('+v.files.length+' parts)':'')
+        +'<div class="why">'+(fs.length?'Video ready to download.':'Video is on '+esc(v.computer)+'; the download link appears after its next chapter.')+(v.old_on_youtube?' Then delete the old version.':'')+'</div>'
+        +'<div class="kbtns">'+fs.map(function(f,i){return'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(fs.length>1?'Part '+(i+1):'Video')+'</a>'}).join('')
+        +'<button class="kb open" data-s="'+esc(s)+'" data-go="yt">Copy text &amp; steps</button><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a>'
+        +(v.old_on_youtube?'<a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Delete old (Studio)</a>':'')
+        +'<a class="kb" href="'+WF+'youtube-uploaded.yml" target="_blank" rel="noopener">✓ Mark uploaded</a>'+slugCopy(s)+'</div>'})}
+    if(sh&&!sh.uploaded)T.push({r:1,h:'<b>'+esc(title(s))+'</b><div class="why">Short ready to download.'+(v&&v.uploaded?' Set its Related video to the full book.':'')+'</div>'
+      +'<div class="kbtns">'+(sh.download?'<a class="kb" href="'+esc(sh.download)+'">⬇ Short</a>':'')
+      +'<button class="kb open" data-s="'+esc(s)+'" data-go="sh">Copy text &amp; steps</button><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a>'
+      +'<a class="kb" href="'+WF+'youtube-shorts.yml" target="_blank" rel="noopener">✓ Mark uploaded</a>'+slugCopy(s)+'</div>'});
+    if(v&&v.remake&&v.old_on_youtube&&v.uploaded)T.push({r:2,h:'<b>'+esc(title(s))+'</b><div class="why">The remake is up; the old one is still on YouTube.</div><div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Open YouTube Studio</a></div>'});
+  });
+  var GN=['Upload videos to YouTube','Post Shorts','Delete old videos'];
+  $('todos').innerHTML=T.length?[0,1,2].map(function(g){var L=T.filter(function(t){return t.r===g});if(!L.length)return'';
+      return'<div class="tdg"><div class="tdh">'+GN[g]+' <span>'+L.length+' waiting</span></div><div class="todos">'+L.map(function(t,i){return'<div class="todo'+(i>=TOPN&&!TALL[g]?' more':'')+'">'+t.h+'</div>'}).join('')
+        +(L.length>TOPN?'<button class="todo tmore" data-g="'+g+'">'+(TALL[g]?'Show fewer':'Show all '+L.length)+'</button>':'')+'</div></div>'}).join('')
+    +'<p class="small">“Mark uploaded” opens a GitHub workflow: tap Run workflow and paste the book name (Copy name button).</p>'
+    :'<div class="todos"><div class="todo done">Nothing needs you right now. Farms record and make videos on their own.</div></div>';
+  $('todos').querySelectorAll('button.tmore').forEach(function(b){b.onclick=function(){TALL[b.dataset.g]=!TALL[b.dataset.g];renderBooks(Date.now())}});
+  $('todos').querySelectorAll('button.open').forEach(function(b){b.onclick=function(){var s=b.dataset.s;BOPEN[s]=true;filter='all';GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
 }
+function slugCopy(s){var k='k'+(KN++);KTXT[k]=s;return'<button class="kb copy" data-k="'+k+'" data-l="name">Copy name</button>'}
 function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
 function details(s,now){
   var st=status(s),P=pct(s),n=parts(s).length,r=recBy(s),mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0];
