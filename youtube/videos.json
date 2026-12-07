@@ -26,7 +26,7 @@
    "alice-s-adventures-in-wonderland.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "alice-s-adventures-in-wonderland.mp4": {
     "title": "Alice\u2019s Adventures in Wonderland | Audiobook for Sleep | Thunderstorm",
@@ -34,11 +34,8 @@
     "tags": "Alice\u2019s Adventures in Wonderland, Lewis Carroll, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, children, fantasy, short"
    }
   },
-  "download": {
-   "alice-s-adventures-in-wonderland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/alice-s-adventures-in-wonderland.mp4",
-   "Alices-Adventures-in-Wonderland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-alice-s-adventures-in-wonderland/Alices-Adventures-in-Wonderland.jpg"
-  },
-  "thumbnail": "Alices-Adventures-in-Wonderland.jpg"
+  "thumbnail": "Alices-Adventures-in-Wonderland.jpg",
+  "uploaded_on": "2026-12-07"
  },
  "anne-of-green-gables": {
   "computer": "HP_840_G10",
