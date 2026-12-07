@@ -601,6 +601,7 @@ function wireScreen(i,b){
   const od=dlg.querySelector('[data-act=order]'),oo=dlg.querySelector(".dorder");
   if(od&&oo)od.addEventListener("click",e=>{e.preventDefault();oo.hidden=!oo.hidden});
   const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
+  const pt=dlg.querySelector('[data-act=printpdf]');if(pt)pt.addEventListener("click",e=>{e.preventDefault();printPdf(i)});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
   const ls=dlg.querySelector('[data-act=listen]');if(ls)ls.addEventListener("click",e=>{e.preventDefault();openPlayer(i)});
   const lsS=dlg.querySelector('[data-act=sample]');if(lsS)lsS.addEventListener("click",e=>{e.preventDefault();openPlayer(i)});
@@ -652,6 +653,14 @@ function rSave(){if(!R.items)return;try{localStorage.setItem("bab_pos_"+R.slug,S
 function rProg(){const b=rBody(),mx=b.scrollHeight-b.clientHeight;document.getElementById("rpi").style.width=(mx>0?Math.min(100,b.scrollTop/mx*100):0)+"%"}
 rBody().addEventListener("scroll",()=>{rProg();clearTimeout(R.tm);R.tm=setTimeout(rSave,400)},{passive:true});
 const rHtml=t=>esc(t).replace(/_(.+?)_/g,"<i>$1</i>");
+let PDF_TOK=null;
+async function printPdf(i){
+  const b=BOOKS[i],sl=slug(b.t),nm=b.t.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf";
+  try{if(!PDF_TOK)PDF_TOK=await (await fetch("tools/stripe_tokens.json")).json()}catch(e){}
+  const t=PDF_TOK&&PDF_TOK[sl];
+  if(!t){soonToast("COULDN\u2019T FIND THE PDF. TRY AGAIN.");return}
+  printNow("get/"+t+"/"+encodeURIComponent(nm));
+}
 async function openReader(i,noPush){
   const b=BOOKS[i],sl=slug(b.t);R.slug=sl;R.items=null;
   if(dlg.open){window.__keepHash=true;dlg.close();window.__keepHash=false}
@@ -922,7 +931,7 @@ function openBook(i,fmt,noPush){
     +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" target="_blank" rel="noopener"`,IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB):DR(IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB))
     +`</div>`;
   const rScreen="";
-  const rGroup=`<div class="dlrows dgrp"><div class="dlh"><h3>Read</h3></div>`+(SHOW_BUY_READ?`<div class="dgcols">${rPaper}</div>`:`<div class="dlhero"><a class="dlbig dlbook" href="#" role="button" data-act="read" aria-label="Read ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></a><span class="dlamb dlfulltx">Put yourself to sleep the old fashioned way, read <b><i>${esc(b.t)}</i></b> to yourself.</span></div>`)+(amz?`<div class="dlmore"><a class="dlsm" href="${esc(b.buy.paperback||b.buy.amazon||b.buy.hardcover)}" target="_blank" rel="noopener">${IP.book}<span>Also available in print</span></a></div>`:"")+`</div>`;
+  const rGroup=`<div class="dlrows dgrp"><div class="dlh"><h3>Read</h3></div>`+(SHOW_BUY_READ?`<div class="dgcols">${rPaper}</div>`:`<div class="dlhero"><a class="dlbig dlbook" href="#" role="button" data-act="read" aria-label="Read ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></a><span class="dlamb dlfulltx">Put yourself to sleep the old fashioned way, read <b><i>${esc(b.t)}</i></b> to yourself.</span></div>`)+`<div class="dlmore">`+(b.files.pdf?`<a class="dlsm" href="#" role="button" data-act="printpdf">${IP.print}<span>Also available to print</span></a>`:"")+(amz?`<a class="dlsm" href="${esc(b.buy.paperback||b.buy.amazon||b.buy.hardcover)}" target="_blank" rel="noopener">${IP.book}<span>Also available in print</span></a>`:"")+`</div>`+`</div>`;
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dall">${pListen}${rGroup}</div></div>`;
   const G=t=>`<h4 class="grp">${t}</h4>`;
