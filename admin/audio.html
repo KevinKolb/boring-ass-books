@@ -165,7 +165,7 @@ function render(){
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
   $('tiles').innerHTML=[[fmt(tot,1)+' <small>h</small>','audio recorded'],[c+' <small>of '+slugs.length+'</small>','books recorded'],[p,'in progress','p'],[z,'not started'],
-    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[nv-nu,'videos to upload'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
+    [added==null?'–':'+'+fmt(added,1)+' <small>h</small>','last 24 hours'],[Object.keys(comps).length,'farms working now'],[nv+' <small>of '+c+'</small>','YouTube videos made'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'videos to upload','upl'],[Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length,'Shorts to upload']]
     .map(function(t){return t[2]?'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>':'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
@@ -188,7 +188,7 @@ function spark(s,w,h,big){
   return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
 }
 
-var FL=[['all','All'],['rec','Recording now'],['yt','YouTube'],['upl','To upload'],['sh','Shorts to upload'],['c','Complete'],['z','Not started']];
+var FL=[['all','All'],['rec','Recording now'],['yt','YouTube'],['sh','Shorts to upload'],['c','Complete'],['z','Not started']];
 function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='yt'&&['made','up','making','remaking'].indexOf(vstatus(s))>=0)}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
