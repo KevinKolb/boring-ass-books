@@ -6673,5 +6673,18 @@
   "sd": 300,
   "size_mb": 24.3,
   "note": "About 6% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-chemical-history-of-a-candle": {
+  "parts": [
+   {
+    "r": "audio/the-chemical-history-of-a-candle/000.mp3",
+    "d": 186.097,
+    "t": "Preface"
+   }
+  ],
+  "sample": true,
+  "sd": 186,
+  "size_mb": 2.3,
+  "note": "About 4% of the book is recorded so far (through Preface). One more chapter is added every 12 hours."
  }
 }
