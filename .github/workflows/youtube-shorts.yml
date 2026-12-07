@@ -3,6 +3,7 @@
 # Actions -> "YouTube Shorts" -> Run workflow:
 #   Make (leave book empty)  every published book with audio that has no Short yet
 #   Make + book              just that book (makes it again if it already has one)
+#   Remake all               every book again (after a change to how Shorts look or sound)
 #   Mark uploaded + book     after posting it on YouTube: marks it and deletes its download
 # Each finished Short (<book>-short.mp4) goes on the release "shorts" (downloadable on a phone) and into
 # youtube/shorts.json, which the Listen Now Admin page shows with Copy buttons.
@@ -14,7 +15,7 @@ on:
         description: 'What to do'
         type: choice
         default: Make
-        options: [Make, Mark uploaded]
+        options: [Make, Remake all, Mark uploaded]
       book:
         description: 'Book (name or title). Empty with Make = every book that has no Short yet'
         required: false
@@ -30,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install
-        if: inputs.action == 'Make'
+        if: inputs.action != 'Mark uploaded'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pillow==13.0.0
       - name: Run
         env:
@@ -59,7 +60,9 @@ jobs:
             commit "YouTube Short uploaded: $BOOK" 'python3 tools/shorts.py uploaded "$BOOK"'
             exit 0
           fi
-          if [ -n "$BOOK" ]; then
+          if [ "$ACTION" = "Remake all" ]; then
+            list=$(python3 tools/make_short.py --all --list)
+          elif [ -n "$BOOK" ]; then
             SLUG=$(python3 -c "import sys;sys.path.insert(0,'tools');import shorts,make_short as m;print(shorts.find({s:1 for s in m.books()},sys.argv[1]))" "$BOOK")
             list="$SLUG"
           else
