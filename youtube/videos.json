@@ -37,6 +37,35 @@
   "thumbnail": "Alices-Adventures-in-Wonderland.jpg",
   "remake": true
  },
+ "anne-of-green-gables": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\anne-of-green-gables",
+  "ambience": "fireplace",
+  "files": [
+   "anne-of-green-gables-part1.mp4",
+   "anne-of-green-gables-part2.mp4"
+  ],
+  "made": "2026-12-06",
+  "uploaded": false,
+  "paste": {
+   "anne-of-green-gables-part1.mp4": {
+    "title": "Anne of Green Gables (Part 1 of 2) by L. M. Montgomery | Audiobook for Sleep | Fireplace",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/anne-of-green-gables/\nMore sleepy books: https://boringassbooks.com\n\nAnne of Green Gables by L. M. Montgomery (1908), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA talkative red-haired orphan is sent by mistake to an elderly brother and sister on Prince Edward Island. Charm, disasters, and a great many apple blossoms.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/anne-of-green-gables/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n23:58 Chapter II\n1:03:58 Chapter III\n1:22:14 Chapter IV\n1:41:00 Chapter V\n1:57:33 Chapter VI\n2:13:06 Chapter VII\n2:22:51 Chapter VIII\n2:46:38 Chapter IX\n3:07:26 Chapter X\n3:28:09 Chapter XI\n3:43:08 Chapter XII\n3:59:45 Chapter XIII\n4:14:37 Chapter XIV\n4:39:22 Chapter XV\n5:23:19 Chapter XVI\n5:55:58 Chapter XVII\n6:13:29 Chapter XVIII\n6:41:28 Chapter XIX\n7:14:53 Chapter XX\n7:33:33 Chapter XXI\n8:04:12 Chapter XXII\n8:16:26 Chapter XXIII\n8:35:53 Chapter XXIV\n8:48:44 Chapter XXV\n9:17:39 Chapter XXVI\n9:39:37 Chapter XXVII\n10:00:20 Chapter XXVIII\n10:24:30 Chapter XXIX\n10:50:15 Chapter XXX",
+    "tags": "Anne of Green Gables, L. M. Montgomery, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, coming of age, children, cozy"
+   },
+   "anne-of-green-gables-part2.mp4": {
+    "title": "Anne of Green Gables (Part 2 of 2) by L. M. Montgomery | Audiobook for Sleep | Fireplace",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/anne-of-green-gables/\nMore sleepy books: https://boringassbooks.com\n\nAnne of Green Gables by L. M. Montgomery (1908), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA talkative red-haired orphan is sent by mistake to an elderly brother and sister on Prince Edward Island. Charm, disasters, and a great many apple blossoms.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/anne-of-green-gables/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXXI\n18:55 Chapter XXXII\n41:19 Chapter XXXIII\n1:09:48 Chapter XXXIV\n1:30:37 Chapter XXXV\n1:44:42 Chapter XXXVI\n2:00:37 Chapter XXXVII\n2:19:45 Chapter XXXVIII",
+    "tags": "Anne of Green Gables, L. M. Montgomery, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, coming of age, children, cozy"
+   }
+  },
+  "download": {
+   "anne-of-green-gables-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/anne-of-green-gables-part1.mp4",
+   "anne-of-green-gables-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/anne-of-green-gables-part2.mp4",
+   "Anne-of-Green-Gables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/Anne-of-Green-Gables.jpg"
+  },
+  "thumbnail": "Anne-of-Green-Gables.jpg"
+ },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\around-the-world-in-80-days",
