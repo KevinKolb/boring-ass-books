@@ -6575,5 +6575,18 @@
   "sd": 300,
   "size_mb": 17.2,
   "note": "About 2% of the book is recorded so far (through Chapter 1). One more chapter is added every 12 hours."
+ },
+ "three-men-in-a-boat": {
+  "parts": [
+   {
+    "r": "audio/three-men-in-a-boat/000.mp3",
+    "d": 96.683,
+    "t": "Preface"
+   }
+  ],
+  "sample": true,
+  "sd": 97,
+  "size_mb": 1.3,
+  "note": "About 1% of the book is recorded so far (through Preface). One more chapter is added every 12 hours."
  }
 }
