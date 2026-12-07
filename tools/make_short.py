@@ -14,8 +14,8 @@ For each book, in --out (default shorts/):
                 where to hear the whole book, then an end card ("Want the rest? ...") for the last seconds.
   <slug>-short.json   title, description and tags to paste into YouTube, plus the background sound picked.
 
-The audio is the start of the book's first recorded section with a random background sound
-under it, mixed the same way as the full-length videos (tools/make_youtube.py). Needs ffmpeg and Pillow.
+The audio is the start of the book's first recorded section with the same background sound as the
+book's full-length video (random if it has none yet; that video then uses the Short's) under it, mixed the same way as the full-length videos (tools/make_youtube.py). Needs ffmpeg and Pillow.
 """
 import argparse, json, os, random, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -168,6 +168,16 @@ def paste_text(b, sl, hrs, complete, amb):
     return {"title": title, "description": desc, "tags": tags}
 
 
+def video_ambience(slug):
+    """The background sound of the book's full-length YouTube video: a book's Short sounds the same (Kevin, 2026-12-07).
+    Books with no video yet get a random one, and make_youtube.py then uses the Short's for the video."""
+    try:
+        v = json.load(open(os.path.join(ROOT, "youtube", "videos.json"), encoding="utf-8")).get(slug) or {}
+    except (OSError, ValueError):
+        return None
+    return v.get("ambience") if v.get("ambience") in yt.AMBIENCE else None
+
+
 def make(sl, b, st, out, amb, seconds, tmp):
     parts = st["parts"]
     hrs = sum(p["d"] for p in parts) / 3600
@@ -260,7 +270,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="bab-short-")
     try:
         for s in slugs:
-            make(s, bk[s], idx[s], a.out, a.ambience or random.choice(sorted(yt.AMBIENCE)), a.seconds, tmp)
+            make(s, bk[s], idx[s], a.out, a.ambience or video_ambience(s) or random.choice(sorted(yt.AMBIENCE)), a.seconds, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

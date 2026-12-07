@@ -131,6 +131,23 @@ def repo_file(rel, cache):
     return p
 
 
+def short_ambience(slug):
+    """The background sound of the book's YouTube Short, if it has one: a book's Short and video sound the same
+    (Kevin, 2026-12-07). Read from youtube/shorts.json, or from GitHub on a farm whose copy doesn't have it."""
+    try:
+        p = os.path.join(ROOT, "youtube", "shorts.json")
+        if os.path.exists(p):
+            d = json.load(open(p, encoding="utf-8"))
+        else:
+            req = urllib.request.Request(RAW + "youtube/shorts.json", headers={"User-Agent": "bab-youtube/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read())
+        amb = (d.get(slug) or {}).get("ambience")
+        return amb if amb in AMBIENCE else None
+    except Exception:
+        return None
+
+
 def cpath(p):
     """A path for an ffmpeg concat list (forward slashes work on Windows too)."""
     return os.path.abspath(p).replace("\\", "/").replace("'", "'\\''")
@@ -247,7 +264,7 @@ def main():
     out = a.out or os.path.join(ROOT, "yt", a.slug)
     os.makedirs(out, exist_ok=True)
     cache = os.path.join(out, "sections"); os.makedirs(cache, exist_ok=True)
-    amb = a.ambience or random.choice(sorted(AMBIENCE))
+    amb = a.ambience or short_ambience(a.slug) or random.choice(sorted(AMBIENCE))
     print("%s: %d sections, %.1f h, background: %s" % (b["t"], len(parts), sum(p["d"] for p in parts) / 3600, AMBIENCE[amb]))
 
     tmp = tempfile.mkdtemp(prefix="bab-yt-")
