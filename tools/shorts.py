@@ -4,6 +4,7 @@
   python3 tools/shorts.py publish DIR     put each DIR/<slug>.mp4 on the GitHub release "shorts" (a temporary
                                           download, phone friendly) and record it in youtube/shorts.json
   python3 tools/shorts.py uploaded BOOK   mark BOOK's Short uploaded and delete its download
+  python3 tools/shorts.py rename          rename downloads from the old <slug>.mp4 to <slug>-short.mp4
 
 Needs the gh CLI and GH_TOKEN with contents: write.
 """
@@ -29,6 +30,27 @@ def gh(*args, check=True):
     return subprocess.run(["gh"] + list(args), check=check, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 
+def url(slug):
+    return "https://github.com/%s/releases/download/%s/%s-short.mp4" % (REPO, TAG, slug)
+
+
+def rename(_=""):
+    """Kevin (2026-12-07): Shorts are named like a-christmas-carol-short.mp4. Renames the older <slug>.mp4 downloads."""
+    if gh("release", "view", TAG, "-R", REPO, check=False).returncode:
+        return
+    rel = json.loads(gh("api", "repos/%s/releases/tags/%s" % (REPO, TAG)).stdout)
+    d = load()
+    for a in rel["assets"]:
+        n = a["name"]
+        if n.endswith(".mp4") and not n.endswith("-short.mp4"):
+            gh("api", "-X", "PATCH", "repos/%s/releases/assets/%d" % (REPO, a["id"]), "-f", "name=" + n[:-4] + "-short.mp4")
+            print("renamed", n, flush=True)
+    for s, v in d.items():
+        if v.get("download"):
+            v["download"] = url(s)
+    save(d)
+
+
 def ensure_release():
     if gh("release", "view", TAG, "-R", REPO, check=False).returncode:
         gh("release", "create", TAG, "-R", REPO, "--prerelease", "--title", "YouTube Shorts (temporary downloads)",
@@ -37,16 +59,16 @@ def ensure_release():
 
 def publish(folder):
     d = load()
-    files = sorted(glob.glob(os.path.join(folder, "*.mp4")))
+    files = sorted(glob.glob(os.path.join(folder, "*-short.mp4")))
     if files:
         ensure_release()
     for mp4 in files:
-        slug = os.path.basename(mp4)[:-4]
+        slug = os.path.basename(mp4)[:-len("-short.mp4")]
         info = json.load(open(mp4[:-4] + ".json", encoding="utf-8"))
         gh("release", "upload", TAG, mp4, "--clobber", "-R", REPO)
         old = d.get(slug, {})
         d[slug] = {"made": time.strftime("%Y-%m-%d"), "ambience": info["ambience"], "seconds": info["seconds"],
-                   "download": "https://github.com/%s/releases/download/%s/%s.mp4" % (REPO, TAG, slug),
+                   "download": url(slug),
                    "paste": {k: info[k] for k in ("title", "description", "tags")}, "uploaded": False}
         if old.get("uploaded") or old.get("old_on_youtube"):
             d[slug]["old_on_youtube"] = True          # a remake: the earlier Short is still on YouTube
@@ -87,11 +109,12 @@ def uploaded(want):
     for k in ("download", "old_on_youtube", "remake"):
         d[s].pop(k, None)
     save(d)
-    gh("release", "delete-asset", TAG, s + ".mp4", "-y", "-R", REPO, check=False)
+    for n in (s + "-short.mp4", s + ".mp4"):
+        gh("release", "delete-asset", TAG, n, "-y", "-R", REPO, check=False)
     print("marked uploaded:", s)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("publish", "uploaded"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("publish", "uploaded", "rename") or (sys.argv[1] != "rename" and len(sys.argv) < 3):
         sys.exit(__doc__)
-    (publish if sys.argv[1] == "publish" else uploaded)(" ".join(sys.argv[2:]).strip())
+    {"publish": publish, "uploaded": uploaded, "rename": rename}[sys.argv[1]](" ".join(sys.argv[2:]).strip())

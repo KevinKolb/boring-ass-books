@@ -4,7 +4,7 @@
 #   Make (leave book empty)  every published book with audio that has no Short yet
 #   Make + book              just that book (makes it again if it already has one)
 #   Mark uploaded + book     after posting it on YouTube: marks it and deletes its download
-# Each finished Short goes on the release "shorts" (downloadable on a phone) and into
+# Each finished Short (<book>-short.mp4) goes on the release "shorts" (downloadable on a phone) and into
 # youtube/shorts.json, which the Listen Now Admin page shows with Copy buttons.
 name: YouTube Shorts
 on:
@@ -51,6 +51,8 @@ jobs:
             done
             return 1
           }
+          python3 tools/shorts.py rename          # older downloads were <slug>.mp4; now <slug>-short.mp4
+          commit "YouTube Shorts: files named <book>-short.mp4" 'python3 tools/shorts.py rename'
           if [ "$ACTION" = "Mark uploaded" ]; then
             [ -n "$BOOK" ] || { echo "Type the book"; exit 1; }
             python3 tools/shorts.py uploaded "$BOOK"
