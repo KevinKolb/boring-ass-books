@@ -23,7 +23,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .book{border-top:1px solid var(--line)}.book:first-child{border-top:0}
 .book:nth-child(even) .head{background:#162036}
-.row{display:grid;grid-template-columns:1fr 160px 180px 14px;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 160px 28px;gap:16px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
 .row:hover{background:#1d2a44}
 .row .t{min-width:0}.row .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .t span{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -37,7 +37,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .act{flex:none;margin-right:12px;background:#1a2438;border:1px solid #e8c98a77;color:var(--gold);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .act:hover{background:#22304a}.act.none{background:none;border-color:transparent;color:var(--mute);cursor:default;padding:7px 6px;font-size:12.5px}
 .hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
-.chev{color:var(--mute);transition:transform .15s}.open .chev{transform:rotate(90deg)}
+.chev{color:var(--mute);font-size:30px;line-height:1;text-align:center;transition:transform .15s}.row:hover .chev{color:var(--gold)}.open .chev{transform:rotate(90deg)}
 .det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
 .det h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px;font-weight:600}
 .det dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;font-size:14px;border-radius:6px;overflow:hidden}.det dt{color:var(--mute);padding:4px 14px 4px 8px}.det dd{margin:0;padding:4px 8px;font-variant-numeric:tabular-nums}.det dt:nth-of-type(odd),.det dt:nth-of-type(odd)+dd{background:#152036}
@@ -53,7 +53,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .ktext pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:240px;overflow:auto}
 .steps{margin:4px 0;padding-left:20px}.steps li{margin:3px 0}
 code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
-@media (max-width:560px){.chev{display:none}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.dots{width:96px}.row{grid-template-columns:1fr 96px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
+@media (max-width:560px){.chev{font-size:26px}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.dots{width:96px}.row{grid-template-columns:1fr 96px 22px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
 #net{margin:30px 0 0}#net h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}#net p.s{color:var(--mute);font-size:14px;margin:0 0 10px}
 #netmap{width:100%;display:block;background:#0c1320;border:1px solid #1d2840;border-radius:12px}
 #netmap text{font-family:system-ui,sans-serif;fill:#f1e9d6}#netmap .m{fill:#9aa4b8}
@@ -233,11 +233,9 @@ function renderBooks(now){
   var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
   slugs=slugs.filter(inFilter).sort(function(a,b){return rankOf(a)-rankOf(b)||pct(b)-pct(a)||title(a).localeCompare(title(b))});
-  $('books').innerHTML=slugs.map(function(s){var st=status(s),P=pct(s),r=recBy(s),v=vstatus(s);
-    var a=r?'<span class="chip rec">● '+P+'% · '+esc(r.who)+'</span>':st==='c'?'<span class="chip c">✓ Recorded</span>':st==='p'?'<span class="chip p">'+P+'% recorded</span>':'<span class="chip z">Not started</span>';
-    var y=v==='none'?'':'<span class="chip '+v+'">'+VL[v]+'</span>';
+  $('books').innerHTML=slugs.map(function(s){
     return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
-      +dots(s)+'<span class="chips">'+a+y+'</span><span class="chev">›</span></button>'+nextBtn(s)+'</div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
+      +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
   $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
   $('books').querySelectorAll('button.act').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
