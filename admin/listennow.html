@@ -291,6 +291,7 @@ function taskCard(t){var s=t.s,h='',n=0;function st(c){n++;return'<li><span clas
     h+=st('<div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div><p>Phone: in the YouTube app tap + then Upload a video.'+(files.length>1?' One upload per part.':'')+'</p>');
     files.forEach(function(f,i){var p=paste[f];if(!p)return;h+=st((files.length>1?'<p style="margin:0 0 6px">Part '+(i+1)+':</p>':'')+'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>')});
     h+=st('<p style="margin-top:4px">Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p>');
+    if(files.length>1)h+=st('<div class="kbtns">'+copyBtn(title(s),'playlist name')+'</div><p>Playlist: on each part\'s upload, under Playlists, pick <b>'+esc(title(s))+'</b>. For Part 1, tap Create (New playlist), paste the name, and make it Public.</p>');
     if(v.old_on_youtube)h+=st('<div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Delete the old one in Studio</a></div>');
   }else if(t.type==='s'){var sh=SHORTS[s],p=sh.paste||{},full=VIDS[s];
     h+=st(sh.download?'<div class="kbtns"><a class="kb" href="'+esc(sh.download)+'">⬇ Short</a></div><p>On iPhone: open the download, Share, Save Video.</p>':'<p>No download link yet.</p>');
