@@ -11,7 +11,7 @@ a{color:var(--gold)}
 .small{color:var(--mute);font-size:12.5px}
 .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
 .sub button{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;margin-left:8px}
-.tiles{display:flex;flex-wrap:wrap;gap:14px 18px;margin-bottom:26px}.tgrp{flex:1 1 auto;min-width:0}.tgrp.farm{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}.tgl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}.tgt{display:flex;flex-wrap:wrap;gap:8px}.tgt .tile{flex:1 1 118px;min-width:0}
+.tiles{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}.tgrp{min-width:0}.tgrp.farm{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}.tgl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}.tgt{display:flex;flex-wrap:wrap;gap:8px}.tgt .tile{flex:1 1 118px;min-width:0}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tile b{display:block;font:400 28px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
 .tile b small{font-size:15px;color:var(--mute)}
@@ -79,14 +79,26 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 .fc b{font-size:16px}.fc i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#5b6478}.fc i.on{background:#7fc8a0}.fc i.warn{background:#e8c98a}
 .fc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0}.fc dt{color:#9aa4b8}.fc dd{margin:0}
 #netnote{color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13px;margin:8px 0 0}
+.head{display:flex;align-items:center;gap:10px;padding-right:12px}.head .row{display:block;flex:1;min-width:0}
+.pills{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
+.pl{font:inherit;font-size:12px;line-height:22px;padding:0 9px;border-radius:999px;border:1px solid #3a4868;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
+.pl.doing{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,#e8c98a33 var(--f,50%),transparent var(--f,50%))}
+.stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:70px}.sth .pl{cursor:default}
+.redo{margin-left:auto;background:none;border:1px solid #3a4868;color:var(--mute);border-radius:8px;font:inherit;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}.redo:hover{color:var(--gold);border-color:var(--gold)}
+.rmsg{background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}.rmsg p{margin:0 0 4px}
+.part{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}.tdw{margin:10px 0 4px}.tdw .tdone{width:100%}.tdw .tmsg{margin:4px 0 0}
+#keybox input{flex:1;min-width:200px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}
+@media (max-width:560px){.head{flex-wrap:wrap;padding:0 10px 10px}.head .row{flex-basis:100%;padding-bottom:4px}.pills{flex-wrap:wrap}.pl{font-size:11.5px;padding:0 7px}}
 </style></head><body><main>
 <p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← BAB Admin</a></p>
 <h1>Listen Now Admin</h1>
 <p class="sub" id="upd">Loading…</p>
 <div class="err" id="apierr"></div>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
 <div class="tiles" id="tiles"></div>
 <div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
-<p class="legend">Books that need you are on top, the next one already open. Each row's dots: text → audio → video → on YouTube → Short made → Short posted. Tap a badge to filter, a book to open it.</p>
+<p class="legend">Books that need you are on top, the first one open. Pills: Text → Audio → Video → YouTube → Short → Posted. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 </div>
@@ -96,49 +108,6 @@ var AUTHOR={},KTXT={},KN=0,OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Do
 function ambName(k){return AMB[k]||String(k||'').replace(/_/g,' ')}
 function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+(AUTHOR[s]?' · '+AUTHOR[s]:'')+' · Ambience: '+ambName(v.ambience)}
 function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
-function kit(s,v){
-  var dir=v.folder||('videos\\'+s),paste=v.paste||{},files=v.files||[];
-  var dl=v.download||{},th=dl[v.thumbnail]||dl['thumbnail.jpg']||Object.keys(dl).filter(function(k){return/\.jpg$/.test(k)}).map(function(k){return dl[k]})[0],hasdl=files.length&&files.every(function(f){return dl[f]});
-  var first=hasdl
-    ?'<li>Download '+(files.length>1?'the videos':'the video')+' (works on a phone too): '+files.map(function(f){return'<a href="'+esc(dl[f])+'">'+esc(f)+'</a>'}).join(', ')
-      +(th?' and the <a href="'+esc(th)+'">thumbnail</a>':'')+'.'
-      +' <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video, so the YouTube app can see it.</span></li>'
-    :'<li>On <b>'+esc(v.computer)+'</b>, open <code>'+esc(dir)+'</code>.'+(v.uploaded?'':' <span class="small">(No download link yet: that farm puts one online after its next chapter.)</span>')+'</li>';
-  var h='<div class="kit">';
-  files.forEach(function(f){var p=paste[f];
-    h+='<div class="kitfile"><div class="kfname">'+esc(vidName(s,v,f,files.length))+'</div><div class="kbtns">'
-      +(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')
-      +(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ Video</a>':'');
-    if(p){[['title','Title'],['description','Description'],['tags','Tags']].forEach(function(x){var k='k'+(KN++);KTXT[k]=p[x[0]];
-      h+='<button class="kb copy" data-k="'+k+'" data-l="'+x[1]+'">Copy '+x[1].toLowerCase()+'</button>'})}
-    h+='</div>';
-    if(p)h+='<details class="ktext"><summary>Show the text</summary><b>'+esc(p.title)+'</b> <span class="small">('+p.title.length+'/100)</span><pre>'+esc(p.description)+'</pre><p class="small">'+esc(p.tags)+'</p></details>';
-    else h+='<p class="small">The text for this video is in <code>'+esc(f.replace(/\.mp4$/,'.txt'))+'</code> in the video folder.</p>';
-    h+='</div>'});
-  h+='<details class="ksteps"><summary>How to upload</summary><ol class="steps">'+first
-    +'<li>Upload it: in the YouTube app tap + then Upload a video, or on a computer <a href="https://www.youtube.com/upload" target="_blank" rel="noopener">open YouTube upload</a>'+(files.length>1?' (one upload per file)':'')+'.</li>'
-    +'<li>Tap Copy title, paste it into YouTube, then the same for description and tags. Chapters come from the times in the description. Set the thumbnail.</li>'
-    +'<li>Under Audience pick "No, it\'s not made for kids". Under Altered content, pick Yes (the voice is AI).</li>'
-    +(v.old_on_youtube?'<li>Delete the old version on YouTube (YouTube Studio, Content, the old video\'s ⋮ menu, Delete forever).</li>':'')
-    +'<li>When it\'s live, tap ✓ Mark uploaded below.</li></ol></details>'
-    +'<div class="kbtns"><button class="kb" data-mark="v:'+esc(s)+'">✓ Mark uploaded</button></div>';
-  return h+'</div>';
-}
-function shortKit(s,v,full){
-  var p=v.paste||{},h='<div class="kit"><div class="kitfile"><div class="kbtns">'+(v.download?'<a class="kb" href="'+esc(v.download)+'">⬇ Short</a>':'');
-  [['title','Title'],['description','Description'],['tags','Tags']].forEach(function(x){if(!p[x[0]])return;var k='k'+(KN++);KTXT[k]=p[x[0]];
-    h+='<button class="kb copy" data-k="'+k+'" data-l="'+x[1]+'">Copy '+x[1].toLowerCase()+'</button>'});
-  h+='</div>'+(p.title?'<details class="ktext"><summary>Show the text</summary><b>'+esc(p.title)+'</b><pre>'+esc(p.description)+'</pre><p class="small">'+esc(p.tags)+'</p></details>':'')+'</div>';
-  h+='<details class="ksteps"><summary>How to upload</summary><ol class="steps">'
-    +'<li>Download the Short (works on a phone). <span class="small">On iPhone: tap the link, then in Downloads tap the file, Share, Save Video.</span></li>'
-    +'<li>In the YouTube app tap + then Short (or Upload a video; it is vertical and under a minute, so it becomes a Short).</li>'
-    +'<li>Copy title, description and tags into it. Under Audience pick "No, it\'s not made for kids". Under Altered content pick Yes (the voice is AI).</li>'
-    +'<li>'+(full&&full.uploaded?'Under <b>Related video</b>, pick the full-length '+esc(title(s))+' video, so viewers can tap through to it.':'When the full-length video of this book is on YouTube, edit the Short and set its <b>Related video</b> to it.')+'</li>'
-    +(v.old_on_youtube?'<li>Delete the old Short on YouTube (YouTube Studio, Content, Shorts, ⋮, Delete forever).</li>':'')
-    +'<li>When it\'s posted, tap ✓ Mark uploaded below.</li></ol></details>'
-    +'<div class="kbtns"><button class="kb" data-mark="s:'+esc(s)+'">✓ Mark uploaded</button></div>';
-  return h+'</div>';
-}
 var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
 var GOTO=null,CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},SHORTS={},LIVE=[],HIST={},filter='all',BOPEN={};
 function $(id){return document.getElementById(id)}
@@ -194,11 +163,10 @@ function render(){
   LIVE.forEach(function(f){comps[f.who]=1});
   var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
   var nup=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length,nsh=Object.keys(SHORTS).length,nsp=Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length;
-  var G=[['Text · PDF',[[slugs.length,'All books','all'],[z,'Text ready, no audio yet','z']]],
-    ['Audio · MP3',[[p,'Audio recording','p'],[c+' <small>of '+slugs.length+'</small>','Audio recorded','c'],[fmt(tot,1)+' <small>h</small>','Hours of MP3','aud']]],
-    ['Video · MP4',[[nv+' <small>of '+c+'</small>','Video made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'MP4 to upload','upl']]],
-    ['YouTube',[[nup,'On YouTube','onyt'],[nsh,'Short made','shm'],[nsp,'Shorts to post','sh']]],
-    ['Farms',[[Object.keys(comps).length,'Farms working now','rec'],[added==null?'–':'+'+fmt(added,1)+' <small>h</small>','MP3 recorded, last 24 h','day']],'farm']];
+  var G=[['Books · text acquired',[[slugs.length,'All books','all'],[z,'Text ready, no audio yet','z']]],
+    ['Audio / Farms',[[p,'Audio recording','p'],[c+' <small>of '+slugs.length+'</small>','Audio recorded','c'],[fmt(tot,1)+' <small>h</small>','Hours of MP3','aud'],[Object.keys(comps).length,'Farms working now','rec'],[added==null?'–':'+'+fmt(added,1)+' <small>h</small>','MP3 recorded, last 24 h','day']]],
+    ['YouTube',[[nv+' <small>of '+c+'</small>','Video made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'Video to upload','upl'],[nup,'On YouTube','onyt']]],
+    ['YouTube Shorts',[[nsh,'Short made','shm'],[nsp,'Shorts to post','sh']]]];
   $('tiles').innerHTML=G.map(function(g){return'<div class="tgrp'+(g[2]?' '+g[2]:'')+'"><div class="tgl">'+g[0]+'</div><div class="tgt">'+g[1].map(function(t){return'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>'}).join('')+'</div></div>'}).join('');
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
@@ -242,33 +210,7 @@ function spark(s,w,h,big){
 function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='vid'&&!!VIDS[s])||(filter==='onyt'&&!!(VIDS[s]&&VIDS[s].uploaded))||(filter==='shm'&&!!SHORTS[s])||(filter==='aud'&&parts(s).length>0)||(filter==='day'&&COMMITS.some(function(c){return c.slug===s&&Date.now()-c.t<864e5}))}
 function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
-function renderBooks(now){
-  KTXT={};KN=0;
-  TASKS=buildTasks();var TB={},TO={};TASKS.forEach(function(t,i){(TB[t.s]=TB[t.s]||[]).push(t);if(!(t.s in TO))TO[t.s]=i});
-  if($('tcount'))$('tcount').textContent=TASKS.length?'· '+TASKS.length+' to do':'· nothing needs you';
-  if(FIRST&&TASKS.length){FIRST=false;BOPEN[TASKS[0].s]=true}
-  var slugs=allSlugs();
-  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
-  var q=(($('q')||{}).value||'').trim().toLowerCase();
-  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){var x=a in TO?TO[a]:1e4+rankOf(a)*1e3,y=b in TO?TO[b]:1e4+rankOf(b)*1e3;return x-y||title(a).localeCompare(title(b))});
-  $('books').innerHTML=slugs.map(function(s){var tk=TB[s]||[];
-    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span>'+(tk.length?'<em class="tch">'+tk.map(function(t){return'<i class="chip todo">'+{v:'Upload to YouTube',s:'Post Short',d:'Delete old video'}[t.type]+'</i>'}).join('')+'</em>':'')+'</span>'
-      +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+tk.map(function(t){return'<div class="tk">'+taskCard(t)+'</div>'}).join('')+details(s,now)+'</div>':'')+'</div>'}).join('')
-    ||'<p class="small" style="padding:14px">No books here.</p>';
-  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
-  bindTasks($('books'));
-  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-  document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
-}
-
 var WF='https://github.com/KevinKolb/boring-ass-books/actions/workflows/';
-// "Done, it's on YouTube" runs the marking workflow straight from this page, with a GitHub key saved on this device only.
-function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
-function markPosted(wf,slug){var inputs=wf==='youtube-shorts.yml'?{action:'Mark uploaded',book:slug}:{book:slug};
-  return fetch('https://api.github.com/repos/KevinKolb/boring-ass-books/actions/workflows/'+wf+'/dispatches',{method:'POST',
-    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:inputs})})
-    .then(function(r){if(!r.ok){var e=new Error('GitHub '+r.status);e.status=r.status;throw e}})}
 // Things only Kevin can do: one task at a time (Tasks tab).
 var YTS='https://studio.youtube.com/',YTU='https://www.youtube.com/upload',TI=0,TASKS=[],SKIP={},SENT={},BALL={};
 try{SKIP=JSON.parse(localStorage.getItem('bab_skip')||'{}');SENT=JSON.parse(localStorage.getItem('bab_sent')||'{}')}catch(e){}
@@ -283,80 +225,141 @@ function buildTasks(){var T=[],now=Date.now();
   T=T.filter(function(t){return!(SENT[t.k]&&now-SENT[t.k]<864e5)});
   T.sort(function(a,b){return(SKIP[a.k]||0)-(SKIP[b.k]||0)||{d:0,v:1,s:2}[a.type]-{d:0,v:1,s:2}[b.type]||title(a.s).localeCompare(title(b.s))});
   return T}
-var TKIND={v:'Upload to YouTube · MP4',s:'Post a Short · MP4',d:'Delete the old video'};
-function taskCard(t){var s=t.s,h='',n=0;function st(c){n++;return'<li><span class="n">'+n+'</span><div class="c">'+c+'</div></li>'}
-  if(t.type==='v'){var v=VIDS[s],dl=v.download||{},files=v.files||[],paste=v.paste||{},th=dl[v.thumbnail]||dl['thumbnail.jpg'];
-    var D=files.map(function(f,i){return dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(files.length>1?'Part '+(i+1):'Video')+'</a>':''}).join('')+(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'');
-    h+=st(D?'<div class="kbtns">'+D+'</div><p>On iPhone: open the download, Share, Save Video.</p>':'<p>The video is on '+esc(v.computer)+'. Its download link appears after that farm\'s next chapter.</p>');
-    h+=st('<div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div><p>Phone: in the YouTube app tap + then Upload a video.'+(files.length>1?' One upload per part.':'')+'</p>');
-    files.forEach(function(f,i){var p=paste[f];if(!p)return;h+=st((files.length>1?'<p style="margin:0 0 6px">Part '+(i+1)+':</p>':'')+'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>')});
-    h+=st('<p style="margin-top:4px">Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p>');
-    if(files.length>1)h+=st('<div class="kbtns">'+copyBtn(title(s),'playlist name')+'</div><p>Playlist: on each part\'s upload, under Playlists, pick <b>'+esc(title(s))+'</b>. For Part 1, tap Create (New playlist), paste the name, and make it Public.</p>');
-    if(v.old_on_youtube)h+=st('<div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Delete the old one in Studio</a></div>');
-  }else if(t.type==='s'){var sh=SHORTS[s],p=sh.paste||{},full=VIDS[s];
-    h+=st(sh.download?'<div class="kbtns"><a class="kb" href="'+esc(sh.download)+'">⬇ Short</a></div><p>On iPhone: open the download, Share, Save Video.</p>':'<p>No download link yet.</p>');
-    h+=st('<div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div><p>Phone: in the YouTube app tap + then Short.</p>');
-    if(p.title)h+=st('<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>');
-    h+=st('<p style="margin-top:4px">Audience: not made for kids. Altered content: Yes.'+(full&&full.uploaded?' Related video: the full '+esc(title(s))+' video.':'')+'</p>');
-  }else{h+=st('<div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Open YouTube Studio</a></div><p>Content, the old video\'s ⋮ menu, Delete forever. The new one is already up.</p>')}
-  var wf=t.type==='v'?'youtube-uploaded.yml':t.type==='s'?'youtube-shorts.yml':'';
-  return'<div class="tcard"><div class="tkind">'+TKIND[t.type]+'</div><div><div class="tname">'+esc(title(s))+'</div><div class="small">'+esc(AUTHOR[s]||'')+(t.type==='v'&&(VIDS[s].files||[]).length>1?' · '+VIDS[s].files.length+' parts':'')+'</div></div>'
-    +'<ol class="tsteps">'+h+'</ol>'
-    +(wf?'<button class="tdone" data-k="'+esc(t.k)+'" data-s="'+esc(s)+'" data-wf="'+wf+'">Done, it\'s on YouTube</button><p class="small tmsg" style="margin:-6px 0 0">'+(ghTok()?'Marks it done in one tap.':'The first time, this asks for a GitHub key so it can mark it for you.')+'</p>'
-        +'<div class="tkey" hidden><p class="small" style="margin:0">One-time setup on this device: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything, Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate, copy it, paste it here.</p><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key and mark it</button></div>'
-        :'<button class="tdone" data-k="'+esc(t.k)+'">Done, it\'s deleted</button>')
-    +'<div class="tnav"><button data-skip="'+esc(t.k)+'">Skip for now (moves it down)</button></div></div>'}
-function bindTasks(box){
-  box.querySelectorAll('.tdone').forEach(function(b){b.onclick=function(){var k=b.dataset.k;
-    if(!b.dataset.wf){SENT[k]=Date.now();delete SKIP[k];saveLS();renderBooks(Date.now());return}
-    var card=b.parentNode,msg=card.querySelector('.tmsg'),key=card.querySelector('.tkey');
-    function go(){b.disabled=true;msg.textContent='Marking it…';
-      markPosted(b.dataset.wf,b.dataset.s).then(function(){SENT[k]=Date.now();delete SKIP[k];saveLS();
-          msg.textContent='Marked ✓ This list catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},
-        function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}key.hidden=false;msg.textContent='That key did not work. Make a new one below.'}
-          else msg.textContent='Could not reach GitHub. Try again in a moment.'})}
-    if(ghTok())return go();
-    key.hidden=false;msg.textContent='';var inp=key.querySelector('input');inp.focus();
-    key.querySelector('button').onclick=function(){var v=inp.value.trim();if(!v)return inp.focus();try{localStorage.setItem('bab_gh',v)}catch(x){}key.hidden=true;go()}}});
-  box.querySelectorAll('[data-skip]').forEach(function(b){b.onclick=function(){SKIP[b.dataset.skip]=Date.now();saveLS();var t=b.dataset.skip.split(':')[1];BOPEN[t]=false;renderBooks(Date.now())}});
-  box.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openBook(b.dataset.open)}});
-}
-function openBook(s){BOPEN[s]=true;filter='all';$('q').value='';GOTO=s+':head';renderBooks(Date.now())}
-document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-mark]');if(x)openTask(x.dataset.mark)});
-function openTask(k){openBook(k.split(':')[1])}
 function showTab(t){if(t==='farms')location.href='/admin/farms.html'}
 var TAB=(location.hash||'').slice(1),FIRST=true;
 function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
-function details(s,now){
-  var st=status(s),P=pct(s),n=parts(s).length,r=recBy(s),mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0];
-  var h='<h3 class="go-rec">Recording</h3><div class="bar'+(P===100?' done':'')+'"><i style="width:'+P+'%"></i></div><dl>'
-    +'<dt>Status</dt><dd>'+(st==='c'?'Complete':st==='p'?P+'% recorded':'Not started')+'</dd>'
+// ---- One row per book: title + author, then a one-word pill per step. Tap a pill to open the book. ----
+var PW={text:'Text',audio:'Audio',video:'Video',yt:'YouTube',short:'Short',posted:'Posted'},PK=['text','audio','video','yt','short','posted'];
+function hidden(k){return!!(SENT[k]&&Date.now()-SENT[k]<864e5)}
+function pills(s){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=IX[s]||{},st={};
+  st.text='done';
+  st.audio=e.redo?'doing':P===100?'done':(n||recBy(s))?'doing':'wait';
+  st.video=v&&!v.remake?'done':(vidBy(s)||(v&&v.remake))?'doing':'wait';
+  st.yt=v&&v.remake&&v.old_on_youtube&&v.uploaded&&!hidden('d:'+s)?'you':v&&v.uploaded&&!v.remake?'done':v&&!v.remake&&!hidden('v:'+s)?'you':v&&!v.remake?'done':'wait';
+  st.short=sh?'done':'wait';
+  st.posted=sh&&sh.uploaded?'done':sh&&!hidden('s:'+s)?'you':sh?'done':'wait';
+  return st}
+function needsYou(s){var p=pills(s);return PK.some(function(k){return p[k]==='you'})}
+function pillRow(s){var p=pills(s),P=pct(s);
+  return'<span class="pills">'+PK.map(function(k){var fill=k==='audio'&&p[k]==='doing'?' style="--f:'+P+'%"':'';
+    return'<button class="pl '+p[k]+'" data-go="'+k+'"'+fill+' title="'+esc(PW[k]+': '+{done:'done',doing:'in progress',you:'needs you',wait:'not yet'}[p[k]])+'">'+PW[k]+'</button>'}).join('')+'</span>'}
+function renderBooks(now){
+  KTXT={};KN=0;TASKS=buildTasks();
+  var slugs=allSlugs(),todo=slugs.filter(needsYou);
+  if($('tcount'))$('tcount').textContent=todo.length?'· '+todo.length+' need you':'· nothing needs you';
+  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
+  var q=(($('q')||{}).value||'').trim().toLowerCase(),TO={};TASKS.forEach(function(t,i){if(!(t.s in TO))TO[t.s]=i});
+  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0})
+    .sort(function(a,b){var x=needsYou(a)?(TO[a]||0):1e4+rankOf(a)*1e3,y=needsYou(b)?(TO[b]||0):1e4+rankOf(b)*1e3;return x-y||title(a).localeCompare(title(b))});
+  if(FIRST&&slugs.length&&needsYou(slugs[0])){FIRST=false;BOPEN[slugs[0]]=true}
+  $('books').innerHTML=slugs.map(function(s){
+    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+pillRow(s)+'</div>'
+      +(BOPEN[s]?'<div class="det">'+bookBody(s,now)+'</div>':'')+'</div>'}).join('')
+    ||'<p class="small" style="padding:14px">No books here.</p>';
+  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
+  $('books').querySelectorAll('.pl').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
+  bindActs($('books'));
+  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
+}
+// ---- An open book: every step, done or not. Finished steps have a Redo button. ----
+var REDO={text:'The text is rebuilt by Claude. Tell Claude in your project: "redo the text for this book".',
+  audio:'Records the whole book again from the start. The old audio keeps playing until each chapter is replaced, then the video is made again.',
+  video:'Makes a new video. After you upload it, you delete the old one on YouTube.',
+  yt:'Makes a new video to upload. After you upload it, you delete the old one on YouTube.',
+  short:'Makes a new Short. After you post it, you delete the old one on YouTube.',
+  posted:'Makes a new Short to post. After you post it, you delete the old one on YouTube.'};
+function sec(s,k,st,label,body){return'<section class="stp go-'+k+'"><div class="sth"><h3>'+PW[k]+'</h3><span class="pl '+st+'">'+label+'</span>'
+  +(st==='done'?'<button class="redo" data-redo="'+k+'" data-s="'+esc(s)+'">Redo</button>':'')+'</div><div class="rmsg" hidden></div>'+body+'</section>'}
+function doneBtn(k,s,wf,label){return'<div class="tdw"><button class="tdone" data-k="'+esc(k)+'" data-s="'+esc(s)+'"'+(wf?' data-wf="'+wf+'"':'')+'>'+label+'</button><p class="small tmsg"></p></div>'}
+function copies(p){return p?'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>':''}
+function bookBody(s,now){var p=pills(s),P=pct(s),n=parts(s).length,r=recBy(s),v=VIDS[s],sh=SHORTS[s],mk=vidBy(s),e=IX[s]||{},h='';
+  var LBL={done:'Done',doing:'In progress',you:'Needs you',wait:'Not yet'};
+  // Text
+  h+=sec(s,'text','done','Done','<p><a href="/books/'+esc(s)+'/">Book page</a> &nbsp;·&nbsp; '+esc(AUTHOR[s]||'')+'</p>');
+  // Audio
+  var mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0],a='<div class="bar'+(P===100?' done':'')+'"><i style="width:'+P+'%"></i></div><dl>'
+    +'<dt>Status</dt><dd>'+(e.redo&&P<100?'Being recorded again, '+P+'% so far':P===100?'Complete':n?P+'% recorded':'Not started')+'</dd>'
     +(n?'<dt>Recorded</dt><dd>'+n+' section'+(n===1?'':'s')+', '+fmt(hours(s),1)+' hours</dd>':'');
   if(r){var recent=mine.filter(function(c){return now-c.t<3*36e5}),rate=null,gap=null;
-    if(recent.length>=2){var a=recent[recent.length-1],b=recent[0],hrs=(b.t-a.t)/36e5;if(hrs>0){rate=(b.pct-a.pct)/hrs;gap=hrs*60/(recent.length-1)}}
-    h+='<dt>Recording now</dt><dd>on '+esc(r.who)+'</dd>';
-    if(gap)h+='<dt>Pace</dt><dd>a section every '+dur(gap/60)+', '+fmt(rate,1)+'% an hour</dd>';
-    if(rate>0&&P<100){var left=(100-P)/rate;h+='<dt>Done in</dt><dd>about '+dur(left)+' ('+new Date(now+left*36e5).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+')</dd>'}}
-  if(lastC)h+='<dt>Last section</dt><dd>#'+lastC.n+(lastC.label?' · '+esc(lastC.label):'')+', '+ago(now-lastC.t)+(lastC.who?' on '+esc(lastC.who):'')+'</dd>';
-  h+='</dl>';
-  if(st!=='c'&&!r)h+='<p class="hint">To record it next: on a farm computer, run <b>book.bat</b> and type <b>'+bookNo(s)+'</b>. That farm then records this book to the end. (Farms running <b>run.bat</b> pick books on their own.)</p>';
-  if(n)h+=spark(s,Math.max(280,Math.min(860,innerWidth-70)),110,true);
-  h+='<h3 class="go-yt">YouTube</h3>';
-  var v=VIDS[s],mk=vidBy(s);
-  var old='<p class="hint">⚠ The old version is still on YouTube. After you upload the new one, delete the old one in YouTube Studio (Content, the video\'s ⋮ menu, Delete forever).</p>';
-  if(v&&v.remake){h+='<dl><dt>Status</dt><dd>Being remade'+(mk?' on '+esc(mk.who)+', started '+ago(now-mk.t):', waiting for a farm')+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'
-    +'<p class="small">The new video appears here, ready to upload, when the farm finishes it.</p>'+(v.old_on_youtube?old:'')}
-  else if(v){h+='<dl><dt>Status</dt><dd>'+(v.uploaded?'Uploaded':v.old_on_youtube?'Remade, not uploaded yet':'Made, not uploaded yet')+'</dd><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer)+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd></dl>'+(v.old_on_youtube&&!v.uploaded?old:'')+kit(s,v)}
-  else if(mk)h+='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
-  else h+='<p class="small">'+(st==='c'?'Waiting for a farm to make the video. To make it now on GitHub instead, <a href="'+WF+'youtube-video.yml" target="_blank" rel="noopener">run the YouTube video workflow</a> with <code>'+esc(s)+'</code>.':'A video is made once the whole book is recorded.')+'</p>';
-  h+='<h3 class="go-sh">YouTube Short</h3>';
-  var sh=SHORTS[s];
-  if(sh)h+='<dl><dt>Status</dt><dd>'+(sh.uploaded?'Uploaded':'Made '+esc(sh.made||'')+', not uploaded yet')+'</dd><dt>Background</dt><dd>'+esc(ambName(sh.ambience))+'</dd></dl>'+(sh.uploaded?'':shortKit(s,sh,v));
-  else h+='<p class="small">'+(n?'No Short yet. <a href="'+WF+'youtube-shorts.yml" target="_blank" rel="noopener">Run the YouTube Shorts workflow</a> (leave the book empty to make every missing one).':'A Short is made once the book has some audio.')+'</p>';
-  h+='<p class="small" style="margin-top:12px"><a href="/books/'+esc(s)+'/">Book page</a></p>';
-  return h;
+    if(recent.length>=2){var x=recent[recent.length-1],y=recent[0],hrs=(y.t-x.t)/36e5;if(hrs>0){rate=(y.pct-x.pct)/hrs;gap=hrs*60/(recent.length-1)}}
+    a+='<dt>Recording now</dt><dd>on '+esc(r.who)+'</dd>';
+    if(gap)a+='<dt>Pace</dt><dd>a section every '+dur(gap/60)+', '+fmt(rate,1)+'% an hour</dd>';
+    if(rate>0&&P<100){var left=(100-P)/rate;a+='<dt>Done in</dt><dd>about '+dur(left)+' ('+new Date(now+left*36e5).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+')</dd>'}}
+  if(lastC)a+='<dt>Last section</dt><dd>#'+lastC.n+(lastC.label?' · '+esc(lastC.label):'')+', '+ago(now-lastC.t)+(lastC.who?' on '+esc(lastC.who):'')+'</dd>';
+  a+='</dl>';
+  if(P<100&&!r)a+='<p class="hint">To record it next: on a farm computer, run <b>book.bat</b> and type <b>'+bookNo(s)+'</b>. Farms running <b>run.bat</b> pick books on their own.</p>';
+  if(n)a+=spark(s,Math.max(280,Math.min(860,innerWidth-70)),110,true);
+  h+=sec(s,'audio',p.audio,p.audio==='doing'?(e.redo?'Redoing':P+'%'):LBL[p.audio],a);
+  // Video
+  var files=(v&&v.files)||[],NF=files.length,vb;
+  if(v&&v.remake)vb='<p>Being made again'+(mk?' on '+esc(mk.who)+', started '+ago(now-mk.t):P<100?', after the audio is finished':', waiting for a farm')+'.</p>';
+  else if(v)vb='<dl><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer||'')+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd><dt>Files</dt><dd>'+(NF>1?NF+' parts':'1 video')+'</dd></dl>';
+  else if(mk)vb='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
+  else vb='<p class="small">'+(P===100?'Waiting for a farm to make it.':'Made once the whole book is recorded.')+'</p>';
+  h+=sec(s,'video',p.video,LBL[p.video],vb);
+  // YouTube
+  var yb='',dl=(v&&v.download)||{},paste=(v&&v.paste)||{},th=v&&(dl[v.thumbnail]||dl['thumbnail.jpg']);
+  if(p.yt==='you'&&v.remake){yb='<p>The new video is being made. Delete the old one now or after you upload the new one.</p><div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Open YouTube Studio</a></div><p class="small">Content, the old video\'s ⋮ menu, Delete forever.</p>'+doneBtn('d:'+s,s,'','Done, the old one is deleted')}
+  else if(p.yt==='you'){
+    if(v.old_on_youtube)yb+='<p class="hint">The old version is still on YouTube. Delete it after you upload this one (YouTube Studio, Content, ⋮, Delete forever).</p>';
+    files.forEach(function(f,i){var pp=paste[f];
+      yb+='<div class="part"><div class="kfname">'+(NF>1?'Part '+(i+1)+' of '+NF:'The video')+'</div>'
+        +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(NF>1?'Part '+(i+1):'Video')+'</a>':'<span class="small">Download link appears after '+esc(v.computer||'the farm')+'\'s next chapter.</span>')+(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')+'</div></div></li>'
+        +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
+        +(pp?'<li><span class="n">3</span><div class="c">'+copies(pp)+'</div></li>':'')
+        +'<li><span class="n">'+(pp?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p></div></li>'
+        +(NF>1?'<li><span class="n">'+(pp?5:4)+'</span><div class="c"><div class="kbtns">'+copyBtn(title(s),'playlist name')+'</div><p>Under Playlists, pick <b>'+esc(title(s))+'</b>'+(i===0?' (tap Create the first time, paste the name, make it Public)':'')+'.</p></div></li>':'')
+        +'</ol></div>'});
+    yb+=doneBtn('v:'+s,s,'youtube-uploaded.yml',NF>1?'Done, all '+NF+' parts are on YouTube':'Done, it\'s on YouTube')}
+  else if(p.yt==='done')yb='<p>On YouTube'+(v.uploaded_on?' since '+esc(v.uploaded_on):'')+(NF>1?', '+NF+' parts':'')+'.</p>';
+  else yb='<p class="small">Uploaded once the video is made.</p>';
+  h+=sec(s,'yt',p.yt,LBL[p.yt],yb);
+  // Short
+  var sb=sh?'<dl><dt>Made</dt><dd>'+esc(sh.made||'')+'</dd><dt>Background</dt><dd>'+esc(ambName(sh.ambience))+'</dd></dl>':'<p class="small">'+(n?'Made from the opening chapter soon.':'Made once the book has some audio.')+'</p>';
+  h+=sec(s,'short',p.short,LBL[p.short],sb);
+  // Posted
+  var pb='';
+  if(p.posted==='you'){var sp=sh.paste||{};
+    if(sh.old_on_youtube)pb+='<p class="hint">The old Short is still on YouTube. Delete it after you post this one.</p>';
+    pb+='<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(sh.download?'<a class="kb" href="'+esc(sh.download)+'">⬇ Short</a>':'<span class="small">No download link yet.</span>')+'</div></div></li>'
+      +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
+      +(sp.title?'<li><span class="n">3</span><div class="c">'+copies(sp)+'</div></li>':'')
+      +'<li><span class="n">'+(sp.title?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes.'+(v&&v.uploaded?' Related video: the full '+esc(title(s))+' video.':'')+'</p></div></li></ol>'
+      +doneBtn('s:'+s,s,'youtube-shorts.yml','Done, it\'s on YouTube')}
+  else if(p.posted==='done')pb='<p>Posted'+(sh.uploaded_on?' '+esc(sh.uploaded_on):'')+'.</p>';
+  else pb='<p class="small">Posted once the Short is made.</p>';
+  h+=sec(s,'posted',p.posted,LBL[p.posted],pb);
+  return h}
+// ---- Buttons that start a GitHub workflow, with a key saved on this device only ----
+function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
+function dispatch(wf,inputs){
+  return fetch('https://api.github.com/repos/KevinKolb/boring-ass-books/actions/workflows/'+wf+'/dispatches',{method:'POST',
+    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:inputs})})
+    .then(function(r){if(!r.ok){var e=new Error('GitHub '+r.status);e.status=r.status;throw e}})}
+var KEYNEXT=null;
+function withKey(fn){if(ghTok())return fn();KEYNEXT=fn;var k=$('keybox');k.hidden=false;k.scrollIntoView({behavior:'smooth',block:'center'});k.querySelector('input').focus()}
+function keyFail(e,msg){if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
+  else msg.textContent='Could not reach GitHub. Try again in a moment.'}
+function bindActs(box){
+  box.querySelectorAll('.tdone').forEach(function(b){b.onclick=function(){var k=b.dataset.k,s=b.dataset.s,msg=b.parentNode.querySelector('.tmsg');
+    if(!b.dataset.wf){SENT[k]=Date.now();saveLS();renderBooks(Date.now());return}
+    withKey(function(){b.disabled=true;msg.textContent='Marking it…';
+      dispatch(b.dataset.wf,b.dataset.wf==='youtube-shorts.yml'?{action:'Mark uploaded',book:s}:{book:s}).then(function(){SENT[k]=Date.now();saveLS();
+        msg.textContent='Marked ✓ This catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},function(e){b.disabled=false;keyFail(e,msg)})})}});
+  box.querySelectorAll('.redo').forEach(function(b){b.onclick=function(){var k=b.dataset.redo,s=b.dataset.s,m=b.closest('.stp').querySelector('.rmsg');
+    m.hidden=false;
+    if(k==='text'){m.innerHTML='<p>'+REDO.text+'</p>';return}
+    m.innerHTML='<p>'+REDO[k]+'</p><div class="kbtns"><button class="kb rgo">Yes, redo '+PW[k].toLowerCase()+'</button><button class="kb rno">Cancel</button></div><p class="small rst"></p>';
+    m.querySelector('.rno').onclick=function(){m.hidden=true};
+    m.querySelector('.rgo').onclick=function(){var go=this,st=m.querySelector('.rst');withKey(function(){go.disabled=true;st.textContent='Starting it…';
+      var call=k==='audio'?dispatch('admin-redo.yml',{step:'audio',book:s}):(k==='video'||k==='yt')?dispatch('admin-redo.yml',{step:'video',book:s}):dispatch('youtube-shorts.yml',{action:'Make',book:s});
+      call.then(function(){st.textContent='Started ✓ This page shows it within a few minutes.'},function(e){go.disabled=false;keyFail(e,st)})})}}});
 }
+function openBook(s){BOPEN[s]=true;filter='all';$('q').value='';GOTO=s+':head';renderBooks(Date.now())}
 $('q').oninput=function(){renderBooks(Date.now())};
+$('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
 if(TAB==='farms')location.replace('/admin/farms.html');
 else if(TAB)history.replaceState(null,'',location.pathname);
 loadAll();

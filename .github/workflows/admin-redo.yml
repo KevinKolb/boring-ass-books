@@ -1,0 +1,38 @@
+# Run by the Listen Now Admin page's Redo buttons (see tools/admin_redo.py).
+name: Admin redo
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'What to redo'
+        type: choice
+        options: [audio, video]
+      book:
+        description: 'Book slug, e.g. peter-pan'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: admin-redo
+  cancel-in-progress: false
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redo and commit
+        env:
+          STEP: ${{ inputs.step }}
+          BOOK: ${{ inputs.book }}
+        run: |
+          git config user.name "Admin redo"; git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/admin_redo.py "$STEP" "$BOOK"
+            git add -A audio-state books/*/audio/progress.json youtube/videos.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Redo $STEP: $BOOK"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

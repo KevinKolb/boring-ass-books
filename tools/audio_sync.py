@@ -168,6 +168,9 @@ def push(slug, work, section, next_para, total):
             else:
                 e['parts'].append(part)  # sections are always added in order, so n == len(parts) here
                 e['size_mb'] = round(e.get('size_mb', 0) + added, 1)
+            if int(next_para) >= int(total):
+                del e['parts'][n + 1:]                                  # a re-recorded book may end up with fewer sections
+                e.pop('redo', None)
             pct = max(1, round(100 * int(next_para) / max(1, int(total))))
             e['note'] = ('Complete recording.' if int(next_para) >= int(total)
                          else f'About {pct}% of the book is recorded so far' + (f' (through {label})' if label else '') + '. One more chapter is added every 12 hours.')
