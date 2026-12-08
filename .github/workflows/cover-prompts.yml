@@ -1,0 +1,30 @@
+# Keeps covers/new.txt and covers/all.txt (what ChatGPT reads) in step with
+# covers/prompts.json, the daily suggestions in covers/suggestions/, and the
+# "needsCover" books in index.html. See tools/cover_prompts.py.
+name: Cover prompts
+on:
+  push:
+    branches: [main]
+    paths: ['covers/prompts.json', 'covers/suggestions/**', 'index.html', 'tools/cover_prompts.py']
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cover-prompts
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/cover_prompts.py
+      - name: Commit if changed
+        run: |
+          git add covers/new.txt covers/all.txt
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cover prompts: rebuild new.txt and all.txt"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
