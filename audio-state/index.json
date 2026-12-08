@@ -1069,10 +1069,15 @@
     "r": "audio/great-expectations/026.mp3",
     "d": 1513.171,
     "t": "Chapter XXVII"
+   },
+   {
+    "r": "audio/great-expectations/027.mp3",
+    "d": 1222.909,
+    "t": "Chapter XXVIII"
    }
   ],
-  "size_mb": 514.5,
-  "note": "About 46% of the book is recorded so far (through Chapter XXVII). One more chapter is added every 12 hours.",
+  "size_mb": 529.3,
+  "note": "About 47% of the book is recorded so far (through Chapter XXVIII). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
