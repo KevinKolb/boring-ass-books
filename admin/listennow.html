@@ -36,6 +36,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
 .hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
 .chev{color:var(--mute);font-size:30px;line-height:1;text-align:center;transition:transform .15s}.row:hover .chev{color:var(--gold)}.open .chev{transform:rotate(90deg)}
+.det .tk{max-width:none;margin:12px 0 4px}.row .t em.tch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-style:normal}.row .t em.tch i{font-style:normal;font-size:12px;font-weight:600;line-height:20px;padding:0 9px;min-height:0}.chip.todo{color:#080d17;background:var(--gold);border-color:var(--gold)}
 .det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
 .det h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px;font-weight:600}
 .det dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;font-size:14px;border-radius:6px;overflow:hidden}.det dt{color:var(--mute);padding:4px 14px 4px 8px}.det dd{margin:0;padding:4px 8px;font-variant-numeric:tabular-nums}.det dt:nth-of-type(odd),.det dt:nth-of-type(odd)+dd{background:#152036}
@@ -83,10 +84,9 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <h1>Listen Now Admin</h1>
 <p class="sub" id="upd">Loading…</p>
 <div class="err" id="apierr"></div>
-<div class="pane" id="p-tasks"><div id="task"><p class="small">Loading…</p></div></div>
-<div class="pane" id="p-board"><h2 class="sec">Board</h2><p class="legend">Each book moves left to right. Gold columns are waiting on you. Tap a card.</p><div id="board"></div></div>
-<div class="pane" id="p-books"><h2 class="sec">All books</h2><div class="tiles" id="tiles"></div>
-<p class="legend">Each row: text (PDF) → audio (MP3) → video (MP4) → on YouTube → Short made → Short posted. Filled dot = done; a filling line = in progress. Tap a badge to filter, a book for details.</p>
+<div class="tiles" id="tiles"></div>
+<div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
+<p class="legend">Books that need you are on top, the next one already open. Each row's dots: text → audio → video → on YouTube → Short made → Short posted. Tap a badge to filter, a book to open it.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 </div>
@@ -244,16 +244,19 @@ function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
   KTXT={};KN=0;
-  renderTodos();renderBoard();if(FIRST){FIRST=false;if(TAB!=='tasks')setTimeout(scrollTab,50)}
+  TASKS=buildTasks();var TB={},TO={};TASKS.forEach(function(t,i){(TB[t.s]=TB[t.s]||[]).push(t);if(!(t.s in TO))TO[t.s]=i});
+  if($('tcount'))$('tcount').textContent=TASKS.length?'· '+TASKS.length+' to do':'· nothing needs you';
+  if(FIRST&&TASKS.length){FIRST=false;BOPEN[TASKS[0].s]=true}
   var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
   var q=(($('q')||{}).value||'').trim().toLowerCase();
-  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return title(a).localeCompare(title(b))});
-  $('books').innerHTML=slugs.map(function(s){
-    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span>'
-      +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+details(s,now)+'</div>':'')+'</div>'}).join('')
+  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){var x=a in TO?TO[a]:1e4+rankOf(a)*1e3,y=b in TO?TO[b]:1e4+rankOf(b)*1e3;return x-y||title(a).localeCompare(title(b))});
+  $('books').innerHTML=slugs.map(function(s){var tk=TB[s]||[];
+    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span>'+(tk.length?'<em class="tch">'+tk.map(function(t){return'<i class="chip todo">'+{v:'Upload to YouTube',s:'Post Short',d:'Delete old video'}[t.type]+'</i>'}).join('')+'</em>':'')+'</span>'
+      +dots(s)+'<span class="chev" aria-hidden="true">›</span></button></div>'+(BOPEN[s]?'<div class="det">'+tk.map(function(t){return'<div class="tk">'+taskCard(t)+'</div>'}).join('')+details(s,now)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
   $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
+  bindTasks($('books'));
   if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
@@ -298,70 +301,30 @@ function taskCard(t){var s=t.s,h='',n=0;function st(c){n++;return'<li><span clas
   var wf=t.type==='v'?'youtube-uploaded.yml':t.type==='s'?'youtube-shorts.yml':'';
   return'<div class="tcard"><div class="tkind">'+TKIND[t.type]+'</div><div><div class="tname">'+esc(title(s))+'</div><div class="small">'+esc(AUTHOR[s]||'')+(t.type==='v'&&(VIDS[s].files||[]).length>1?' · '+VIDS[s].files.length+' parts':'')+'</div></div>'
     +'<ol class="tsteps">'+h+'</ol>'
-    +(wf?'<button class="tdone" data-k="'+esc(t.k)+'" data-s="'+esc(s)+'" data-wf="'+wf+'">Done, it\'s on YouTube</button><p class="small tmsg" style="margin:-6px 0 0">'+(ghTok()?'Marks it on the board in one tap.':'The first time, this asks for a GitHub key so it can mark it for you.')+'</p>'
+    +(wf?'<button class="tdone" data-k="'+esc(t.k)+'" data-s="'+esc(s)+'" data-wf="'+wf+'">Done, it\'s on YouTube</button><p class="small tmsg" style="margin:-6px 0 0">'+(ghTok()?'Marks it done in one tap.':'The first time, this asks for a GitHub key so it can mark it for you.')+'</p>'
         +'<div class="tkey" hidden><p class="small" style="margin:0">One-time setup on this device: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything, Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate, copy it, paste it here.</p><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key and mark it</button></div>'
         :'<button class="tdone" data-k="'+esc(t.k)+'">Done, it\'s deleted</button>')
-    +'<div class="tnav"><button data-skip="'+esc(t.k)+'">Skip for now</button><button data-open="'+esc(s)+'">Book details</button></div></div>'}
-function renderTodos(){
-  TASKS=buildTasks();if(TI>=TASKS.length)TI=0;
-  if($('tcount'))$('tcount').textContent=TASKS.length||'';
-  if(!TASKS.length){$('task').innerHTML='<div class="tk"><div class="tcard"><div class="tname">All caught up</div><p class="small" style="margin:0">Nothing needs you right now. Farms record and make videos on their own.</p></div></div>';return}
-  var t=TASKS[TI],nx=[];for(var q=1;q<=3&&q<TASKS.length;q++)nx.push(TASKS[(TI+q)%TASKS.length]);
-  $('task').innerHTML='<div class="tk"><div class="tkhd"><b>Your next task</b><span class="small">'+(TI+1)+' of '+TASKS.length+'</span></div><div class="tkbar"><i style="width:'+Math.max(2,Math.round((TI+1)/TASKS.length*100))+'%"></i></div>'
-    +taskCard(t)
-    +(nx.length?'<h2 class="sec">Up next</h2><div class="upnext">'+nx.map(function(u){return'<button data-go="'+esc(u.k)+'">'+esc(title(u.s))+'<span>'+{v:'Upload',s:'Post Short',d:'Delete old'}[u.type]+'</span></button>'}).join('')+'</div>':'')+'</div>';
-  var box=$('task');
+    +'<div class="tnav"><button data-skip="'+esc(t.k)+'">Skip for now (moves it down)</button></div></div>'}
+function bindTasks(box){
   box.querySelectorAll('.tdone').forEach(function(b){b.onclick=function(){var k=b.dataset.k;
     if(!b.dataset.wf){SENT[k]=Date.now();delete SKIP[k];saveLS();renderBooks(Date.now());return}
     var card=b.parentNode,msg=card.querySelector('.tmsg'),key=card.querySelector('.tkey');
     function go(){b.disabled=true;msg.textContent='Marking it…';
       markPosted(b.dataset.wf,b.dataset.s).then(function(){SENT[k]=Date.now();delete SKIP[k];saveLS();
-          msg.textContent='Marked ✓ The board catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},
+          msg.textContent='Marked ✓ This list catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},
         function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}key.hidden=false;msg.textContent='That key did not work. Make a new one below.'}
           else msg.textContent='Could not reach GitHub. Try again in a moment.'})}
     if(ghTok())return go();
     key.hidden=false;msg.textContent='';var inp=key.querySelector('input');inp.focus();
     key.querySelector('button').onclick=function(){var v=inp.value.trim();if(!v)return inp.focus();try{localStorage.setItem('bab_gh',v)}catch(x){}key.hidden=true;go()}}});
-  box.querySelectorAll('[data-skip]').forEach(function(b){b.onclick=function(){SKIP[b.dataset.skip]=Date.now();saveLS();renderBooks(Date.now())}});
-  box.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){for(var i=0;i<TASKS.length;i++)if(TASKS[i].k===b.dataset.go)TI=i;renderBooks(Date.now());scrollTo(0,0)}});
+  box.querySelectorAll('[data-skip]').forEach(function(b){b.onclick=function(){SKIP[b.dataset.skip]=Date.now();saveLS();var t=b.dataset.skip.split(':')[1];BOPEN[t]=false;renderBooks(Date.now())}});
   box.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openBook(b.dataset.open)}});
 }
-function openBook(s){BOPEN[s]=true;filter='all';$('q').value='';showTab('books');GOTO=s+':rec';renderBooks(Date.now())}
+function openBook(s){BOPEN[s]=true;filter='all';$('q').value='';GOTO=s+':head';renderBooks(Date.now())}
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-mark]');if(x)openTask(x.dataset.mark)});
-function openTask(k){showTab('tasks');TASKS=buildTasks();for(var i=0;i<TASKS.length;i++)if(TASKS[i].k===k)TI=i;renderBooks(Date.now());scrollTo(0,0)}
-// Pipeline board (Board tab): each book in the column of its next step; a book with a Short to post also shows there.
-function renderBoard(){var C={rec:[],vid:[],up:[],sh:[],done:[]},z=0;
-  allSlugs().forEach(function(s){var st=status(s),v=VIDS[s],sh=SHORTS[s];
-    if(st==='z'){z++;return}
-    if(st==='p')C.rec.push(s);else if(!v||v.remake||vidBy(s))C.vid.push(s);else if(!v.uploaded)C.up.push(s);
-    if(sh&&!sh.uploaded)C.sh.push(s);
-    if(st==='c'&&v&&v.uploaded&&!v.remake&&(!sh||sh.uploaded))C.done.push(s)});
-  ['vid','up','sh','done'].forEach(function(k){C[k].sort(function(a,b){return title(a).localeCompare(title(b))})});
-  C.rec.sort(function(a,b){return(recBy(b)?1:0)-(recBy(a)?1:0)||pct(b)-pct(a)});
-  function card(s,col){var P=pct(s),r=recBy(s),mk=vidBy(s),v=VIDS[s],sub;
-    if(col==='rec')sub=P+'%'+(r?' · recording on '+esc(r.who):'');
-    else if(col==='vid')sub=mk?'Rendering on '+esc(mk.who):v&&v.remake?'Being remade':'Waiting for a farm';
-    else if(col==='up')sub=(v.files||[]).length>1?v.files.length+' parts':'1 video';
-    else if(col==='sh')sub=v&&v.uploaded?'Full video is live: link it':'Short ready';
-    else sub=SHORTS[s]?'Video and Short live':'Video live';
-    var act=col==='up'?'data-task="v:'+esc(s)+'"':col==='sh'?'data-task="s:'+esc(s)+'"':'data-book="'+esc(s)+'"';
-    return'<button class="bc" '+act+'><b>'+esc(title(s))+'</b><span>'+sub+'</span>'+(col==='rec'?'<i><em style="width:'+P+'%"></em></i>':'')+'</button>'}
-  var COLS=[['rec','Recording · MP3',''],['vid','Making video · MP4',''],['up','Upload to YouTube','you'],['sh','Post Short','you'],['done','All done','done']],N=8;
-  $('board').innerHTML='<div class="board">'+COLS.map(function(c){var L=C[c[0]];return'<section class="col '+c[2]+'"><h3>'+c[1]+' <span>'+L.length+'</span></h3>'
-      +L.slice(0,BALL[c[0]]?L.length:N).map(function(s){return card(s,c[0])}).join('')
-      +(L.length>N?'<button class="bmore" data-col="'+c[0]+'">'+(BALL[c[0]]?'Show fewer':'+ '+(L.length-N)+' more')+'</button>':'')+'</section>'}).join('')+'</div>'
-    +'<div class="bfoot"><span>Not started: <button data-f="z">'+z+' books</button></span><span>Farms: <button data-t="farms">'+LIVE.map(function(f){return f.who}).filter(function(w,i,a){return a.indexOf(w)===i}).length+' working now</button></span></div>';
-  var b=$('board');
-  b.querySelectorAll('[data-task]').forEach(function(x){x.onclick=function(){openTask(x.dataset.task)}});
-  b.querySelectorAll('[data-book]').forEach(function(x){x.onclick=function(){openBook(x.dataset.book)}});
-  b.querySelectorAll('.bmore').forEach(function(x){x.onclick=function(){BALL[x.dataset.col]=!BALL[x.dataset.col];renderBooks(Date.now())}});
-  b.querySelectorAll('[data-f]').forEach(function(x){x.onclick=function(){filter=x.dataset.f;showTab('books');renderBooks(Date.now());scrollTab()}});
-  b.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(){showTab(x.dataset.t)}});
-}
-function showTab(t){if(t==='farms'){location.href='/admin/farms.html';return}if(!$('p-'+t))t='tasks';TAB=t;
-  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
-function scrollTab(){var el=$('p-'+TAB);if(el&&TAB!=='tasks')el.scrollIntoView({block:'start'});else scrollTo(0,0)}
-var TAB=(location.hash||'#tasks').slice(1),FIRST=true;
+function openTask(k){openBook(k.split(':')[1])}
+function showTab(t){if(t==='farms')location.href='/admin/farms.html'}
+var TAB=(location.hash||'').slice(1),FIRST=true;
 function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
 function details(s,now){
   var st=status(s),P=pct(s),n=parts(s).length,r=recBy(s),mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0];
@@ -394,7 +357,7 @@ function details(s,now){
 }
 $('q').oninput=function(){renderBooks(Date.now())};
 if(TAB==='farms')location.replace('/admin/farms.html');
-showTab(TAB);
+else if(TAB)history.replaceState(null,'',location.pathname);
 loadAll();
 setInterval(function(){if(!document.hidden)loadAll()},5*60000);
 </script></main></body></html>
