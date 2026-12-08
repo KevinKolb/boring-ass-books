@@ -7040,11 +7040,16 @@
     "r": "audio/the-chemical-history-of-a-candle/002.mp3",
     "d": 2310.291,
     "t": "Lecture II"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/003.mp3",
+    "d": 2739.71,
+    "t": "Lecture III"
    }
   ],
   "sample": true,
   "sd": 186,
-  "size_mb": 63.1,
-  "note": "About 27% of the book is recorded so far (through Lecture II). One more chapter is added every 12 hours."
+  "size_mb": 96.1,
+  "note": "About 42% of the book is recorded so far (through Lecture III). One more chapter is added every 12 hours."
  }
 }
