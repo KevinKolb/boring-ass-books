@@ -6964,12 +6964,17 @@
     "r": "audio/the-compleat-angler/001.mp3",
     "d": 3099.891,
     "t": "Chapter I"
+   },
+   {
+    "r": "audio/the-compleat-angler/002.mp3",
+    "d": 2788.738,
+    "t": "Chapter I (continued)"
    }
   ],
   "sample": true,
   "sd": 19,
-  "size_mb": 37.8,
-  "note": "About 9% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 71.4,
+  "note": "About 17% of the book is recorded so far (through Chapter I (continued)). One more chapter is added every 12 hours."
  },
  "cranford": {
   "parts": [
