@@ -82,9 +82,9 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 .head{display:flex;align-items:center;gap:10px;padding-right:12px}.head .row{display:block;flex:1;min-width:0}
 .pills{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .pl{font:inherit;font-size:12px;line-height:22px;padding:0 9px;border-radius:999px;border:1px solid #3a4868;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
-.pl.ghost{visibility:hidden}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
+.pl.ghost{visibility:hidden}.pills .pl[data-go=short],.pills .pl.ghost:nth-last-child(2){margin-left:8px}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
 .pl.doing{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,#e8c98a33 var(--f,50%),transparent var(--f,50%))}
-.stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:70px}.sth .pl{cursor:default}
+.stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:150px}.sth .pl{cursor:default}
 .redo{margin-left:auto;background:none;border:1px solid #3a4868;color:var(--mute);border-radius:8px;font:inherit;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}.redo:hover{color:var(--gold);border-color:var(--gold)}
 .rmsg{background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}.rmsg p{margin:0 0 4px}
 .part{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}.tdw{margin:10px 0 4px}.tdw .tdone{width:100%}.tdw .tmsg{margin:4px 0 0}
@@ -98,7 +98,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
 <div class="tiles" id="tiles"></div>
 <div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
-<p class="legend">Books that need you are on top, the first one open. Pills: Text → Audio → Video → YouTube → Short → Posted. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
+<p class="legend">Books that need you are on top, the first one open. Pills: Text → Audio → Video → Posted (full video on YouTube) → Short → Posted (Short on YouTube). Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 </div>
@@ -229,7 +229,7 @@ function showTab(t){if(t==='farms')location.href='/admin/farms.html'}
 var TAB=(location.hash||'').slice(1),FIRST=true;
 function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
 // ---- One row per book: title + author, then a one-word pill per step. Tap a pill to open the book. ----
-var PW={text:'Text',audio:'Audio',video:'Video',yt:'YouTube',short:'Short',posted:'Posted'},PK=['text','audio','video','yt','short','posted'];
+var PW={text:'Text',audio:'Audio',video:'Video',yt:'Posted',short:'Short',posted:'Posted'},PH={text:'Text',audio:'Audio',video:'Full video',yt:'Full video posted',short:'Short',posted:'Short posted'},PK=['text','audio','video','yt','short','posted'];
 function hidden(k){return!!(SENT[k]&&Date.now()-SENT[k]<864e5)}
 function nParts(s){var v=VIDS[s];return v&&!v.remake?(v.files||[]).length:0}
 function partUp(s,i){var v=VIDS[s];return!!(v&&(v.uploaded||(v.uploaded_parts||[]).indexOf(i)>=0))}
@@ -245,7 +245,7 @@ function pills(s,part){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=I
 function needsYou(s,part){var p=pills(s,part);return PK.some(function(k){return p[k]==='you'})}
 function pillRow(s,part){var p=pills(s,part),P=pct(s);
   return'<span class="pills">'+PK.map(function(k){if(part>1&&(k==='short'||k==='posted'))return'<span class="pl ghost">'+PW[k]+'</span>';var fill=k==='audio'&&p[k]==='doing'?' style="--f:'+P+'%"':'';
-    return'<button class="pl '+p[k]+'" data-go="'+k+'"'+fill+' title="'+esc(PW[k]+': '+{done:'done',doing:'in progress',you:'needs you',wait:'not yet'}[p[k]])+'">'+PW[k]+'</button>'}).join('')+'</span>'}
+    return'<button class="pl '+p[k]+'" data-go="'+k+'"'+fill+' title="'+esc(PH[k]+': '+{done:'done',doing:'in progress',you:'needs you',wait:'not yet'}[p[k]])+'">'+PW[k]+'</button>'}).join('')+'</span>'}
 function renderBooks(now){
   KTXT={};KN=0;TASKS=buildTasks();
   var slugs=allSlugs(),q=(($('q')||{}).value||'').trim().toLowerCase(),TO={},R=[];TASKS.forEach(function(t,i){if(!(t.s in TO))TO[t.s]=i});
@@ -274,7 +274,7 @@ var REDO={text:'The text is rebuilt by Claude. Tell Claude in your project: "red
   yt:'Makes a new video to upload. After you upload it, you delete the old one on YouTube.',
   short:'Makes a new Short. After you post it, you delete the old one on YouTube.',
   posted:'Makes a new Short to post. After you post it, you delete the old one on YouTube.'};
-function sec(s,k,st,label,body){return'<section class="stp go-'+k+'"><div class="sth"><h3>'+PW[k]+'</h3><span class="pl '+st+'">'+label+'</span>'
+function sec(s,k,st,label,body){return'<section class="stp go-'+k+'"><div class="sth"><h3>'+PH[k]+'</h3><span class="pl '+st+'">'+label+'</span>'
   +(st==='done'?'<button class="redo" data-redo="'+k+'" data-s="'+esc(s)+'">Redo</button>':'')+'</div><div class="rmsg" hidden></div>'+body+'</section>'}
 function doneBtn(k,s,wf,label,part){return'<div class="tdw"><button class="tdone" data-k="'+esc(k)+'" data-s="'+esc(s)+'"'+(part?' data-part="'+part+'"':'')+(wf?' data-wf="'+wf+'"':'')+'>'+label+'</button><p class="small tmsg"></p></div>'}
 function copies(p){return p?'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>':''}
