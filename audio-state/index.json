@@ -7130,12 +7130,17 @@
     "r": "audio/siddhartha/011.mp3",
     "d": 1626.627,
     "t": "The Son"
+   },
+   {
+    "r": "audio/siddhartha/012.mp3",
+    "d": 1252.843,
+    "t": "Om"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 204.5,
-  "note": "About 87% of the book is recorded so far (through The Son). One more chapter is added every 12 hours."
+  "size_mb": 219.7,
+  "note": "About 92% of the book is recorded so far (through Om). One more chapter is added every 12 hours."
  },
  "the-legend-of-sleepy-hollow": {
   "parts": [
