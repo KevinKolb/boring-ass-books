@@ -6779,12 +6779,17 @@
     "r": "audio/the-hound-of-the-baskervilles/007.mp3",
     "d": 1366.899,
     "t": "Chapter 8. First Report of Dr. Watson"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/008.mp3",
+    "d": 2865.561,
+    "t": "Chapter 9. The Light upon the Moor [Second Report of Dr. Watson]"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 170.0,
-  "note": "About 51% of the book is recorded so far (through Chapter 8. First Report of Dr. Watson). One more chapter is added every 12 hours."
+  "size_mb": 204.5,
+  "note": "About 60% of the book is recorded so far (through Chapter 9. The Light upon the Moor [Second Report of Dr. Watson]). One more chapter is added every 12 hours."
  },
  "the-velveteen-rabbit": {
   "parts": [
