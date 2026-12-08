@@ -6819,12 +6819,17 @@
     "r": "audio/the-hound-of-the-baskervilles/010.mp3",
     "d": 1738.99,
     "t": "Chapter 10. Extract from the Diary of Dr. Watson"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/011.mp3",
+    "d": 2239.561,
+    "t": "Chapter 11. The Man on the Tor"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 229.3,
-  "note": "About 66% of the book is recorded so far (through Chapter 10. Extract from the Diary of Dr. Watson). One more chapter is added every 12 hours."
+  "size_mb": 256.3,
+  "note": "About 74% of the book is recorded so far (through Chapter 11. The Man on the Tor). One more chapter is added every 12 hours."
  },
  "the-velveteen-rabbit": {
   "parts": [
