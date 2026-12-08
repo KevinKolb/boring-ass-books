@@ -6834,12 +6834,17 @@
     "r": "audio/the-hound-of-the-baskervilles/011.mp3",
     "d": 2239.561,
     "t": "Chapter 11. The Man on the Tor"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/012.mp3",
+    "d": 2090.654,
+    "t": "Chapter 12. Death on the Moor"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 256.3,
-  "note": "About 74% of the book is recorded so far (through Chapter 11. The Man on the Tor). One more chapter is added every 12 hours."
+  "size_mb": 281.5,
+  "note": "About 83% of the book is recorded so far (through Chapter 12. Death on the Moor). One more chapter is added every 12 hours."
  },
  "the-velveteen-rabbit": {
   "parts": [
