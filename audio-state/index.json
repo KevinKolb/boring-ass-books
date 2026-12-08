@@ -4978,12 +4978,17 @@
     "r": "audio/gulliver-s-travels/016.mp3",
     "d": 2390.35,
     "t": "PART II. A VOYAGE TO BROBDINGNAG, CHAPTER I"
+   },
+   {
+    "r": "audio/gulliver-s-travels/017.mp3",
+    "d": 1076.35,
+    "t": "CHAPTER II"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 189.7,
-  "note": "About 27% of the book is recorded so far (through PART II. A VOYAGE TO BROBDINGNAG, CHAPTER I). One more chapter is added every 12 hours."
+  "size_mb": 202.7,
+  "note": "About 28% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
