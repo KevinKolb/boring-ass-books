@@ -6787,12 +6787,17 @@
     "r": "audio/three-men-in-a-boat/001.mp3",
     "d": 1781.369,
     "t": "Chapter I"
+   },
+   {
+    "r": "audio/three-men-in-a-boat/002.mp3",
+    "d": 1123.985,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 97,
-  "size_mb": 22.8,
-  "note": "About 6% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 36.4,
+  "note": "About 10% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  },
  "siddhartha": {
   "parts": [
