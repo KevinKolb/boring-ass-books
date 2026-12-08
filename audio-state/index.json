@@ -1004,10 +1004,15 @@
     "r": "audio/great-expectations/013.mp3",
     "d": 402.457,
     "t": "Chapter XIV"
+   },
+   {
+    "r": "audio/great-expectations/014.mp3",
+    "d": 2154.921,
+    "t": "Chapter XV"
    }
   ],
-  "size_mb": 245.5,
-  "note": "About 22% of the book is recorded so far (through Chapter XIV). One more chapter is added every 12 hours.",
+  "size_mb": 271.5,
+  "note": "About 24% of the book is recorded so far (through Chapter XV). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
