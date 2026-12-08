@@ -10,12 +10,12 @@ Usage:
   add --list to print the books instead of making them
 
 For each book, in --out (default shorts/):
-  <slug>.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
-                where to hear the whole book free, then an end card ("Want the rest? ...") for the last seconds.
-  <slug>.json   title, description and tags to paste into YouTube, plus the background sound picked.
+  <slug>-short.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
+                where to hear the whole book, then an end card ("Want the rest? ...") for the last seconds.
+  <slug>-short.json   title, description and tags to paste into YouTube, plus the background sound picked.
 
-The audio is the start of the book's first recorded section with a random background sound
-under it, mixed the same way as the full-length videos (tools/make_youtube.py). Needs ffmpeg and Pillow.
+The audio is the start of the book's first recorded section with the same background sound as the
+book's full-length video (random if it has none yet; that video then uses the Short's) under it, mixed the same way as the full-length videos (tools/make_youtube.py). Needs ffmpeg and Pillow.
 """
 import argparse, json, os, random, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -27,6 +27,9 @@ import make_share as share         # noqa: E402  (fonts, wrapping, colors)
 ROOT = yt.ROOT
 W, H = 1080, 1920
 FPS = 30
+# Background sound in a Short sits 8 dB below the long videos' level: on a phone speaker, with no time to
+# drift off, the voice has to carry (Kevin, 2026-12-07: "the ambience is too loud on all shorts").
+SHORT_AMB = 0.4
 END = 7                            # seconds of end card
 SITE = "boringassbooks.com"
 # YouTube's buttons cover the right edge and the bottom (title, channel, comments), and the
@@ -117,7 +120,7 @@ def main_frame(b, sl, cover, hrs, complete):
     y = centered(d, lines, f, y, share.MUTE, round(s * 1.36))
     y = max(y + 30, BOTTOM - 150)
     d.line([(W / 2 - 40, y - 22), (W / 2 + 40, y - 22)], fill=share.GOLD, width=3)
-    d.text((W / 2, y), "The whole audiobook, free:" if complete else "Listen free:", font=share.inter(40, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y), "The whole audiobook:" if complete else "Keep listening at:", font=share.inter(40, 500), fill=share.INK, anchor="ma")
     d.text((W / 2, y + 60), SITE, font=share.inter(54, 700), fill=share.GOLD, anchor="ma")
     return im.convert("RGB")
 
@@ -136,7 +139,7 @@ def end_frame(b, sl, cover, hrs, complete):
     im = paste_cover(im, cover, ch, W // 2, y + 50)
     d = ImageDraw.Draw(im)
     y += 50 + ch + 70
-    d.text((W / 2, y), "Free at", font=share.inter(42, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y), "Listen at", font=share.inter(42, 500), fill=share.INK, anchor="ma")
     d.text((W / 2, y + 62), SITE, font=share.inter(62, 700), fill=share.GOLD, anchor="ma")
     d.text((W / 2, y + 170), "Full-length sleep videos on this channel", font=share.inter(36, 400),
            fill=share.MUTE, anchor="ma")
@@ -152,10 +155,10 @@ def paste_text(b, sl, hrs, complete, amb):
     if len(title) > 100:
         title = title[:90].rsplit(" ", 1)[0] + " #shorts"
     desc = "\n".join([
-        "Listen to %s free: %s" % (whole, page),
+        "Listen to %s: %s" % (whole, page),
         "More sleepy books: https://%s" % SITE, "",
         "The opening of %s by %s, read slowly by a quiet voice with %s in the background. %s"
-        % (b["t"], b["a"], yt.AMBIENCE[amb].lower(), b.get("h", "")), "",
+        % (b["t"], b["a"], yt.amb_prose(amb), b.get("h", "")), "",
         "On the website you can listen to the whole thing, read along, pick your own background sound and set a sleep timer.",
         "The full-length black-screen version is on this channel.", "",
         "The narration is AI-generated. The text is in the public domain.", "",
@@ -163,6 +166,16 @@ def paste_text(b, sl, hrs, complete, amb):
     tags = ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook", "bedtime story", "can't sleep",
                       "audiobook for sleep", "shorts", "public domain", "boring books for sleep"])
     return {"title": title, "description": desc, "tags": tags}
+
+
+def video_ambience(slug):
+    """The background sound of the book's full-length YouTube video: a book's Short sounds the same (Kevin, 2026-12-07).
+    Books with no video yet get a random one, and make_youtube.py then uses the Short's for the video."""
+    try:
+        v = json.load(open(os.path.join(ROOT, "youtube", "videos.json"), encoding="utf-8")).get(slug) or {}
+    except (OSError, ValueError):
+        return None
+    return v.get("ambience") if v.get("ambience") in yt.AMBIENCE else None
 
 
 def make(sl, b, st, out, amb, seconds, tmp):
@@ -192,7 +205,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
     mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
            "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
            "[2:a]volume=%s,afade=t=in:d=2[b];"
-           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.MEDIUM * yt.AMB_TRIM.get(amb, 1.0)))
+           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.MEDIUM * yt.AMB_TRIM.get(amb, 1.0) * SHORT_AMB))
     gain = yt.loudness_gain(alist, ambwav, mix, seconds)
     af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                 "afade=t=out:st=%.2f:d=3[o]" % (gain, seconds - 3))
@@ -205,7 +218,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
           "[4:v]scale=%d:%d,fps=%d,trim=duration=%.2f,setpts=PTS-STARTPTS[e];"
           "[a][e]xfade=transition=fade:duration=1:offset=%.2f,format=yuv420p[v]"
           % (W * 2, H * 2, frames, frames, W, H, FPS, main_len + 1, W, H, FPS, END, main_len))
-    mp4 = os.path.join(out, sl + ".mp4")
+    mp4 = os.path.join(out, sl + "-short.mp4")
     yt.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist,
             "-f", "concat", "-safe", "0", "-i", alist,
             "-stream_loop", "-1", "-i", ambwav,
@@ -215,7 +228,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
             "-map", "[v]", "-map", "[o]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % seconds, "-movflags", "+faststart", mp4])
     info = dict(paste_text(b, sl, hrs, complete, amb), ambience=amb, seconds=round(seconds, 1))
-    json.dump(info, open(os.path.join(out, sl + ".json"), "w"), indent=1)
+    json.dump(info, open(os.path.join(out, sl + "-short.json"), "w"), indent=1)
     print("made", mp4, flush=True)
     return info
 
@@ -257,7 +270,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="bab-short-")
     try:
         for s in slugs:
-            make(s, bk[s], idx[s], a.out, a.ambience or random.choice(sorted(yt.AMBIENCE)), a.seconds, tmp)
+            make(s, bk[s], idx[s], a.out, a.ambience or video_ambience(s) or random.choice(sorted(yt.AMBIENCE)), a.seconds, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

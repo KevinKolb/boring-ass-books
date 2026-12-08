@@ -964,10 +964,160 @@
     "r": "audio/great-expectations/005.mp3",
     "d": 386.233,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/great-expectations/006.mp3",
+    "d": 2003.683,
+    "t": "Chapter VII"
+   },
+   {
+    "r": "audio/great-expectations/007.mp3",
+    "d": 2320.846,
+    "t": "Chapter VIII"
+   },
+   {
+    "r": "audio/great-expectations/008.mp3",
+    "d": 1328.83,
+    "t": "Chapter IX"
+   },
+   {
+    "r": "audio/great-expectations/009.mp3",
+    "d": 1281.817,
+    "t": "Chapter X"
+   },
+   {
+    "r": "audio/great-expectations/010.mp3",
+    "d": 2660.626,
+    "t": "Chapter XI"
+   },
+   {
+    "r": "audio/great-expectations/011.mp3",
+    "d": 1116.413,
+    "t": "Chapter XII"
+   },
+   {
+    "r": "audio/great-expectations/012.mp3",
+    "d": 1441.907,
+    "t": "Chapter XIII"
+   },
+   {
+    "r": "audio/great-expectations/013.mp3",
+    "d": 402.457,
+    "t": "Chapter XIV"
+   },
+   {
+    "r": "audio/great-expectations/014.mp3",
+    "d": 2154.921,
+    "t": "Chapter XV"
+   },
+   {
+    "r": "audio/great-expectations/015.mp3",
+    "d": 970.483,
+    "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/great-expectations/016.mp3",
+    "d": 1627.929,
+    "t": "Chapter XVII"
+   },
+   {
+    "r": "audio/great-expectations/017.mp3",
+    "d": 2544.402,
+    "t": "Chapter XVIII"
+   },
+   {
+    "r": "audio/great-expectations/018.mp3",
+    "d": 2828.046,
+    "t": "Chapter XIX"
+   },
+   {
+    "r": "audio/great-expectations/019.mp3",
+    "d": 1574.039,
+    "t": "Chapter XX"
+   },
+   {
+    "r": "audio/great-expectations/020.mp3",
+    "d": 894.649,
+    "t": "Chapter XXI"
+   },
+   {
+    "r": "audio/great-expectations/021.mp3",
+    "d": 2483.533,
+    "t": "Chapter XXII"
+   },
+   {
+    "r": "audio/great-expectations/022.mp3",
+    "d": 1641.165,
+    "t": "Chapter XXIII"
+   },
+   {
+    "r": "audio/great-expectations/023.mp3",
+    "d": 1169.406,
+    "t": "Chapter XXIV"
+   },
+   {
+    "r": "audio/great-expectations/024.mp3",
+    "d": 1455.171,
+    "t": "Chapter XXV"
+   },
+   {
+    "r": "audio/great-expectations/025.mp3",
+    "d": 1405.71,
+    "t": "Chapter XXVI"
+   },
+   {
+    "r": "audio/great-expectations/026.mp3",
+    "d": 1513.171,
+    "t": "Chapter XXVII"
+   },
+   {
+    "r": "audio/great-expectations/027.mp3",
+    "d": 1222.909,
+    "t": "Chapter XXVIII"
+   },
+   {
+    "r": "audio/great-expectations/028.mp3",
+    "d": 2442.515,
+    "t": "Chapter XXIX"
+   },
+   {
+    "r": "audio/great-expectations/029.mp3",
+    "d": 1696.637,
+    "t": "Chapter XXX"
+   },
+   {
+    "r": "audio/great-expectations/030.mp3",
+    "d": 1112.626,
+    "t": "Chapter XXXI"
+   },
+   {
+    "r": "audio/great-expectations/031.mp3",
+    "d": 1110.313,
+    "t": "Chapter XXXII"
+   },
+   {
+    "r": "audio/great-expectations/032.mp3",
+    "d": 1336.686,
+    "t": "Chapter XXXIII"
+   },
+   {
+    "r": "audio/great-expectations/033.mp3",
+    "d": 1201.694,
+    "t": "Chapter XXXIV"
+   },
+   {
+    "r": "audio/great-expectations/034.mp3",
+    "d": 1514.51,
+    "t": "Chapter XXXV"
+   },
+   {
+    "r": "audio/great-expectations/035.mp3",
+    "d": 1273.353,
+    "t": "Chapter XXXVI"
    }
   ],
-  "size_mb": 93.7,
-  "note": "About 8% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours.",
+  "size_mb": 670.5,
+  "note": "About 60% of the book is recorded so far (through Chapter XXXVI). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
@@ -5488,12 +5638,32 @@
     "r": "audio/jane-eyre/041.mp3",
     "d": 2203.582,
     "t": "Chapter XXXV"
+   },
+   {
+    "r": "audio/jane-eyre/042.mp3",
+    "d": 1965.209,
+    "t": "Chapter XXXVI"
+   },
+   {
+    "r": "audio/jane-eyre/043.mp3",
+    "d": 3097.923,
+    "t": "Chapter XXXVII"
+   },
+   {
+    "r": "audio/jane-eyre/044.mp3",
+    "d": 728.803,
+    "t": "Chapter XXXVII (continued)"
+   },
+   {
+    "r": "audio/jane-eyre/045.mp3",
+    "d": 921.518,
+    "t": "Chapter XXXVIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1069.5,
-  "note": "About 91% of the book is recorded so far (through Chapter XXXV). One more chapter is added every 12 hours."
+  "size_mb": 1150.5,
+  "note": "Complete recording."
  },
  "robinson-crusoe": {
   "parts": [
@@ -6184,12 +6354,147 @@
     "r": "audio/the-art-of-public-speaking/004.mp3",
     "d": 1962.427,
     "t": "Chapter IV"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/005.mp3",
+    "d": 2536.057,
+    "t": "Chapter V"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/006.mp3",
+    "d": 2143.943,
+    "t": "Chapter VI"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/007.mp3",
+    "d": 1722.397,
+    "t": "Chapter VII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/008.mp3",
+    "d": 989.673,
+    "t": "Chapter VIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/009.mp3",
+    "d": 2023.87,
+    "t": "Chapter IX"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/010.mp3",
+    "d": 2221.667,
+    "t": "Chapter X"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/011.mp3",
+    "d": 1229.246,
+    "t": "Chapter XI"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/012.mp3",
+    "d": 1277.475,
+    "t": "Chapter XII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/013.mp3",
+    "d": 1486.995,
+    "t": "Chapter XIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/014.mp3",
+    "d": 1385.395,
+    "t": "Chapter XIV"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/015.mp3",
+    "d": 2162.83,
+    "t": "Chapter XV"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/016.mp3",
+    "d": 1791.806,
+    "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/017.mp3",
+    "d": 2149.736,
+    "t": "Chapter XVII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/018.mp3",
+    "d": 2632.618,
+    "t": "Chapter XVIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/019.mp3",
+    "d": 1987.337,
+    "t": "Chapter XIX"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/020.mp3",
+    "d": 2937.385,
+    "t": "Chapter XX"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/021.mp3",
+    "d": 2180.019,
+    "t": "Chapter XXI"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/022.mp3",
+    "d": 2754.414,
+    "t": "Chapter XXII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/023.mp3",
+    "d": 2086.59,
+    "t": "Chapter XXIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/024.mp3",
+    "d": 2184.499,
+    "t": "Chapter XXIV"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/025.mp3",
+    "d": 2000.537,
+    "t": "Chapter XXV"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/026.mp3",
+    "d": 1872.266,
+    "t": "Chapter XXVI"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/027.mp3",
+    "d": 1352.126,
+    "t": "Chapter XXVII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/028.mp3",
+    "d": 1776.254,
+    "t": "Chapter XXVIII"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/029.mp3",
+    "d": 910.558,
+    "t": "Chapter XXIX"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/030.mp3",
+    "d": 1606.35,
+    "t": "Chapter XXX"
+   },
+   {
+    "r": "audio/the-art-of-public-speaking/031.mp3",
+    "d": 895.769,
+    "t": "Chapter XXXI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 73.1,
-  "note": "About 10% of the book is recorded so far (through Chapter IV). One more chapter is added every 12 hours."
+  "size_mb": 680.4,
+  "note": "Complete recording."
  },
  "the-interpretation-of-dreams": {
   "parts": [
@@ -6355,6 +6660,421 @@
   "sample": true,
   "sd": 300,
   "size_mb": 672.4,
+  "note": "Complete recording."
+ },
+ "the-voyage-of-the-beagle": {
+  "parts": [
+   {
+    "r": "audio/the-voyage-of-the-beagle/000.mp3",
+    "d": 365.841,
+    "t": "Preface"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/001.mp3",
+    "d": 3453.817,
+    "t": "Chapter I: St. Jago, Cape de Verd Islands"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/002.mp3",
+    "d": 140.227,
+    "t": "Chapter I: St. Jago, Cape de Verd Islands (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/003.mp3",
+    "d": 3411.459,
+    "t": "Chapter II: Rio de Janeiro"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 89.0,
+  "note": "About 7% of the book is recorded so far (through Chapter II: Rio de Janeiro). One more chapter is added every 12 hours."
+ },
+ "the-arabian-nights": {
+  "parts": [
+   {
+    "r": "audio/the-arabian-nights/000.mp3",
+    "d": 428.977,
+    "t": "Preface"
+   },
+   {
+    "r": "audio/the-arabian-nights/001.mp3",
+    "d": 664.03,
+    "t": "The Arabian Nights"
+   },
+   {
+    "r": "audio/the-arabian-nights/002.mp3",
+    "d": 725.39,
+    "t": "The Story of the Merchant and the Genius"
+   },
+   {
+    "r": "audio/the-arabian-nights/003.mp3",
+    "d": 557.283,
+    "t": "The Story of the First Old Man and of the Hind"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 29.0,
+  "note": "About 6% of the book is recorded so far (through The Story of the First Old Man and of the Hind). One more chapter is added every 12 hours."
+ },
+ "the-hound-of-the-baskervilles": {
+  "parts": [
+   {
+    "r": "audio/the-hound-of-the-baskervilles/000.mp3",
+    "d": 1214.075,
+    "t": "Chapter 1. Mr. Sherlock Holmes"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/001.mp3",
+    "d": 1982.745,
+    "t": "Chapter 2. The Curse of the Baskervilles"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/002.mp3",
+    "d": 1511.699,
+    "t": "Chapter 3. The Problem"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/003.mp3",
+    "d": 2055.369,
+    "t": "Chapter 4. Sir Henry Baskerville"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 81.6,
+  "note": "About 26% of the book is recorded so far (through Chapter 4. Sir Henry Baskerville). One more chapter is added every 12 hours."
+ },
+ "the-velveteen-rabbit": {
+  "parts": [
+   {
+    "r": "audio/the-velveteen-rabbit/000.mp3",
+    "d": 1882.555,
+    "t": "Opening"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 22.7,
+  "note": "Complete recording."
+ },
+ "the-diary-of-samuel-pepys": {
+  "parts": [
+   {
+    "r": "audio/the-diary-of-samuel-pepys/000.mp3",
+    "d": 2981.839,
+    "t": "January 1659-1660"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/001.mp3",
+    "d": 1826.097,
+    "t": "January 1659-1660 (continued)"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/002.mp3",
+    "d": 2891.684,
+    "t": "February 1659-1660"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/003.mp3",
+    "d": 2390.038,
+    "t": "February 1659-1660 (continued)"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 121.5,
+  "note": "About 2% of the book is recorded so far (through February 1659-1660 (continued)). One more chapter is added every 12 hours."
+ },
+ "little-women": {
+  "parts": [
+   {
+    "r": "audio/little-women/000.mp3",
+    "d": 2036.145,
+    "t": "Part One, Chapter One"
+   },
+   {
+    "r": "audio/little-women/001.mp3",
+    "d": 2096.601,
+    "t": "Chapter Two"
+   },
+   {
+    "r": "audio/little-women/002.mp3",
+    "d": 1969.913,
+    "t": "Chapter Three"
+   },
+   {
+    "r": "audio/little-women/003.mp3",
+    "d": 2397.586,
+    "t": "Chapter Four"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 102.5,
+  "note": "About 9% of the book is recorded so far (through Chapter Four). One more chapter is added every 12 hours."
+ },
+ "the-call-of-the-wild": {
+  "parts": [
+   {
+    "r": "audio/the-call-of-the-wild/000.mp3",
+    "d": 1929.238,
+    "t": "Chapter I. Into the Primitive"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/001.mp3",
+    "d": 1720.099,
+    "t": "Chapter II. The Law of Club and Fang"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/002.mp3",
+    "d": 2647.929,
+    "t": "Chapter III. The Dominant Primordial Beast"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/003.mp3",
+    "d": 1621.689,
+    "t": "Chapter IV. Who Has Won to Mastership"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/004.mp3",
+    "d": 2733.374,
+    "t": "Chapter V. The Toil of Trace and Trail"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/005.mp3",
+    "d": 2459.145,
+    "t": "Chapter VI. For the Love of a Man"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/006.mp3",
+    "d": 3134.286,
+    "t": "Chapter VII. The Sounding of the Call"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/007.mp3",
+    "d": 91.918,
+    "t": "Chapter VII. The Sounding of the Call (continued)"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 197.0,
+  "note": "Complete recording."
+ },
+ "persuasion": {
+  "parts": [
+   {
+    "r": "audio/persuasion/000.mp3",
+    "d": 1428.321,
+    "t": "Chapter 1"
+   },
+   {
+    "r": "audio/persuasion/001.mp3",
+    "d": 1027.534,
+    "t": "Chapter 2"
+   },
+   {
+    "r": "audio/persuasion/002.mp3",
+    "d": 1443.853,
+    "t": "Chapter 3"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 47.0,
+  "note": "About 8% of the book is recorded so far (through Chapter 3). One more chapter is added every 12 hours."
+ },
+ "three-men-in-a-boat": {
+  "parts": [
+   {
+    "r": "audio/three-men-in-a-boat/000.mp3",
+    "d": 96.683,
+    "t": "Preface"
+   },
+   {
+    "r": "audio/three-men-in-a-boat/001.mp3",
+    "d": 1781.369,
+    "t": "Chapter I"
+   },
+   {
+    "r": "audio/three-men-in-a-boat/002.mp3",
+    "d": 1123.985,
+    "t": "Chapter II"
+   }
+  ],
+  "sample": true,
+  "sd": 97,
+  "size_mb": 36.4,
+  "note": "About 10% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
+ },
+ "siddhartha": {
+  "parts": [
+   {
+    "r": "audio/siddhartha/000.mp3",
+    "d": 12.993,
+    "t": "First Part"
+   },
+   {
+    "r": "audio/siddhartha/001.mp3",
+    "d": 1419.843,
+    "t": "The Son of the Brahman"
+   },
+   {
+    "r": "audio/siddhartha/002.mp3",
+    "d": 1740.338,
+    "t": "With the Samanas"
+   }
+  ],
+  "sample": true,
+  "sd": 13,
+  "size_mb": 38.5,
+  "note": "About 19% of the book is recorded so far (through With the Samanas). One more chapter is added every 12 hours."
+ },
+ "the-legend-of-sleepy-hollow": {
+  "parts": [
+   {
+    "r": "audio/the-legend-of-sleepy-hollow/000.mp3",
+    "d": 3240.095,
+    "t": "Opening"
+   },
+   {
+    "r": "audio/the-legend-of-sleepy-hollow/001.mp3",
+    "d": 3043.038,
+    "t": "Opening (continued)"
+   },
+   {
+    "r": "audio/the-legend-of-sleepy-hollow/002.mp3",
+    "d": 240.387,
+    "t": "Postscript"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 78.6,
+  "note": "Complete recording."
+ },
+ "gitanjali": {
+  "parts": [
+   {
+    "r": "audio/gitanjali/000.mp3",
+    "d": 1189.343,
+    "t": "Introduction"
+   },
+   {
+    "r": "audio/gitanjali/001.mp3",
+    "d": 56.579,
+    "t": "1"
+   },
+   {
+    "r": "audio/gitanjali/002.mp3",
+    "d": 60.894,
+    "t": "2"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 16.1,
+  "note": "About 4% of the book is recorded so far (through 2). One more chapter is added every 12 hours."
+ },
+ "the-compleat-angler": {
+  "parts": [
+   {
+    "r": "audio/the-compleat-angler/000.mp3",
+    "d": 19.393,
+    "t": "The First Day"
+   },
+   {
+    "r": "audio/the-compleat-angler/001.mp3",
+    "d": 3099.891,
+    "t": "Chapter I"
+   },
+   {
+    "r": "audio/the-compleat-angler/002.mp3",
+    "d": 2788.738,
+    "t": "Chapter I (continued)"
+   }
+  ],
+  "sample": true,
+  "sd": 19,
+  "size_mb": 71.4,
+  "note": "About 17% of the book is recorded so far (through Chapter I (continued)). One more chapter is added every 12 hours."
+ },
+ "cranford": {
+  "parts": [
+   {
+    "r": "audio/cranford/000.mp3",
+    "d": 2012.527,
+    "t": "Chapter I"
+   },
+   {
+    "r": "audio/cranford/001.mp3",
+    "d": 2799.326,
+    "t": "Chapter II"
+   },
+   {
+    "r": "audio/cranford/002.mp3",
+    "d": 1706.894,
+    "t": "Chapter III"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 78.6,
+  "note": "About 19% of the book is recorded so far (through Chapter III). One more chapter is added every 12 hours."
+ },
+ "the-chemical-history-of-a-candle": {
+  "parts": [
+   {
+    "r": "audio/the-chemical-history-of-a-candle/000.mp3",
+    "d": 186.097,
+    "t": "Preface"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/001.mp3",
+    "d": 2745.843,
+    "t": "Lecture I"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/002.mp3",
+    "d": 2310.291,
+    "t": "Lecture II"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/003.mp3",
+    "d": 2739.71,
+    "t": "Lecture III"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/004.mp3",
+    "d": 2546.881,
+    "t": "Lecture IV"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/005.mp3",
+    "d": 2927.505,
+    "t": "Lecture V"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/006.mp3",
+    "d": 3015.097,
+    "t": "Lecture VI"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/007.mp3",
+    "d": 3171.637,
+    "t": "Lecture on Platinum"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/008.mp3",
+    "d": 90.585,
+    "t": "Lecture on Platinum (continued)"
+   }
+  ],
+  "sample": true,
+  "sd": 186,
+  "size_mb": 237.5,
   "note": "Complete recording."
  }
 }
