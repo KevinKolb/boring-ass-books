@@ -203,6 +203,42 @@
   },
   "thumbnail": "Heidi.jpg"
  },
+ "jane-eyre": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\jane-eyre",
+  "ambience": "deep_drone",
+  "files": [
+   "jane-eyre-part1.mp4",
+   "jane-eyre-part2.mp4",
+   "jane-eyre-part3.mp4"
+  ],
+  "made": "2026-12-08",
+  "uploaded": false,
+  "paste": {
+   "jane-eyre-part1.mp4": {
+    "title": "Jane Eyre (Part 1 of 3) by Charlotte Bront\u00eb | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/jane-eyre/\nMore sleepy books: https://boringassbooks.com\n\nJane Eyre by Charlotte Bront\u00eb (1847), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA poor, plain orphan becomes a governess at a mansion with a brooding master and something odd in the attic. Gothic, passionate, and very quotable.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/jane-eyre/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n17:20 Chapter II\n41:27 Chapter III\n1:09:03 Chapter IV\n1:59:12 Chapter V\n2:42:34 Chapter VI\n3:07:26 Chapter VII\n3:38:42 Chapter VIII\n4:04:33 Chapter IX\n4:32:31 Chapter X\n5:09:52 Chapter XI\n6:05:09 Chapter XII\n6:41:30 Chapter XIII\n7:16:34 Chapter XIV\n7:58:59 Chapter XV\n8:41:48 Chapter XVI\n9:14:43 Chapter XVII\n10:25:07 Chapter XVIII",
+    "tags": "Jane Eyre, Charlotte Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, classic, romance, gothic"
+   },
+   "jane-eyre-part2.mp4": {
+    "title": "Jane Eyre (Part 2 of 3) by Charlotte Bront\u00eb | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/jane-eyre/\nMore sleepy books: https://boringassbooks.com\n\nJane Eyre by Charlotte Bront\u00eb (1847), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA poor, plain orphan becomes a governess at a mansion with a brooding master and something odd in the attic. Gothic, passionate, and very quotable.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/jane-eyre/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XIX\n32:28 Chapter XX\n1:22:49 Chapter XXI\n2:37:19 Chapter XXII\n3:01:04 Chapter XXIII\n3:34:47 Chapter XXIV\n4:34:21 Chapter XXV\n5:16:39 Chapter XXVI\n5:54:01 Chapter XXVII\n7:26:51 Chapter XXVIII\n8:24:46 Chapter XXIX\n9:03:17 Chapter XXX\n9:36:03 Chapter XXXI\n10:02:54 Chapter XXXII\n10:43:25 Chapter XXXIII",
+    "tags": "Jane Eyre, Charlotte Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, classic, romance, gothic"
+   },
+   "jane-eyre-part3.mp4": {
+    "title": "Jane Eyre (Part 3 of 3) by Charlotte Bront\u00eb | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/jane-eyre/\nMore sleepy books: https://boringassbooks.com\n\nJane Eyre by Charlotte Bront\u00eb (1847), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA poor, plain orphan becomes a governess at a mansion with a brooding master and something odd in the attic. Gothic, passionate, and very quotable.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/jane-eyre/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXXIV\n1:19:45 Chapter XXXV\n1:56:29 Chapter XXXVI\n2:29:14 Chapter XXXVII\n3:33:01 Chapter XXXVIII",
+    "tags": "Jane Eyre, Charlotte Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, classic, romance, gothic"
+   }
+  },
+  "download": {
+   "jane-eyre-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part1.mp4",
+   "jane-eyre-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part2.mp4",
+   "jane-eyre-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part3.mp4",
+   "Jane-Eyre.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/Jane-Eyre.jpg"
+  },
+  "thumbnail": "Jane-Eyre.jpg"
+ },
  "meditations": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\meditations",
