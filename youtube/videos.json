@@ -389,6 +389,28 @@
   },
   "thumbnail": "Second-Variety-and-Other-Stories.jpg"
  },
+ "siddhartha": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\siddhartha",
+  "ambience": "creek",
+  "files": [
+   "siddhartha.mp4"
+  ],
+  "made": "2026-12-08",
+  "uploaded": false,
+  "paste": {
+   "siddhartha.mp4": {
+    "title": "Siddhartha by Hermann Hesse | Full Audiobook for Sleep | Creek | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/siddhartha/\nMore sleepy books: https://boringassbooks.com\n\nSiddhartha by Hermann Hesse (1922), read slowly by a quiet voice with creek softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA young man in ancient India tries teachers, hunger, money and love, then learns the most from a river and an old ferryman. Short, slow and calm.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/siddhartha/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 First Part\n0:12 The Son of the Brahman\n23:52 With the Samanas\n52:53 Gotama\n1:19:45 Awakening\n1:32:31 Second Part\n1:32:41 Kamala\n2:11:59 With the Childlike People\n2:36:57 Sansara\n3:04:26 By the River\n3:38:44 The Ferryman\n4:14:55 The Son\n4:42:02 Om\n5:02:55 Govinda",
+    "tags": "Siddhartha, Hermann Hesse, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, philosophy, spiritual, short"
+   }
+  },
+  "download": {
+   "siddhartha.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-siddhartha/siddhartha.mp4",
+   "Siddhartha.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-siddhartha/Siddhartha.jpg"
+  },
+  "thumbnail": "Siddhartha.jpg"
+ },
  "struwwelpeter": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\struwwelpeter",
