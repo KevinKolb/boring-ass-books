@@ -6734,12 +6734,17 @@
     "r": "audio/the-hound-of-the-baskervilles/002.mp3",
     "d": 1511.699,
     "t": "Chapter 3. The Problem"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/003.mp3",
+    "d": 2055.369,
+    "t": "Chapter 4. Sir Henry Baskerville"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 56.8,
-  "note": "About 17% of the book is recorded so far (through Chapter 3. The Problem). One more chapter is added every 12 hours."
+  "size_mb": 81.6,
+  "note": "About 26% of the book is recorded so far (through Chapter 4. Sir Henry Baskerville). One more chapter is added every 12 hours."
  },
  "the-velveteen-rabbit": {
   "parts": [
