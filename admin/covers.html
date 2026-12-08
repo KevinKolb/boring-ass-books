@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Book covers</title>
+<style>
+:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
+main{max-width:980px;margin:0 auto}
+.top{font-size:14px;margin:0 0 14px}.top a{color:var(--gold);text-decoration:none}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
+a{color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.feed{background:var(--card);border:1px solid #e8c98a66;border-radius:12px;padding:14px 16px;margin:0 0 22px}
+.feed b{font:400 19px Georgia,serif;display:block;margin-bottom:4px}
+.feed p{margin:6px 0;color:var(--mute);font-size:14px}.feed code{color:var(--ink);word-break:break-all}
+.btn{background:none;border:1px solid #e8c98a88;color:var(--gold);border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#e8c98a18}.btn.ok{color:var(--good);border-color:var(--good)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.filters input{flex:1 1 200px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.bk{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.bk img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:#1d2840}
+.bk h2{font:400 21px/1.2 Georgia,serif;margin:0}.bk .a{color:var(--mute);font-size:13.5px}
+.bk .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;border:1px solid;border-radius:999px;padding:0 9px;margin-top:5px}
+.tag.used{color:var(--good);border-color:#7fc8a066}.tag.new{color:var(--gold);border-color:#e8c98a66}.tag.need{color:#e89a9a;border-color:#e89a9a77;margin-left:6px}
+.pr{white-space:pre-wrap;font-size:13.5px;line-height:1.55;color:#d9d2c0;background:#0c1320;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.pl{color:var(--mute);font-size:12px;margin:5px 0 0}.std{white-space:pre-wrap;font-size:13px;color:var(--mute);margin:8px 0 0}
+.none{color:var(--mute);font-style:italic}
+@media(max-width:600px){.bk{grid-template-columns:96px 1fr;gap:12px}.bk img{width:96px}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
+</style></head><body><main>
+<div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
+<h1>Book covers</h1>
+<p class="sub" id="sub">Loading…</p>
+
+<div class="feed">
+  <b>For ChatGPT</b>
+  <p>Paste this into ChatGPT and it fetches whatever covers need making now (books waiting for a cover, plus the newest suggested books):</p>
+  <p><code id="ask"></code></p>
+  <button class="btn" id="askbtn">Copy for ChatGPT</button>
+  <details><summary style="cursor:pointer;color:var(--gold);font-size:14px;margin-top:8px">Standard opening every prompt starts with</summary><p class="std" id="std"></p></details>
+  <p>Every prompt in one file: <a id="allurl" href="#" target="_blank" rel="noopener">all.txt</a> · Rules: <a id="rulesurl" href="#" target="_blank" rel="noopener">RULES.txt</a></p>
+</div>
+
+<div class="filters">
+  <input id="q" type="search" placeholder="Find a book">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="used">Prompt used for the cover</button>
+  <button data-f="new">New prompt</button>
+  <button data-f="need">Waiting for a cover</button>
+</div>
+<div id="list"></div>
+</main>
+<script>
+var REPO='KevinKolb/boring-ass-books',LOCAL=/^(localhost|127\.)/.test(location.hostname),
+RAW=LOCAL?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',SITE='https://boringassbooks.com/';
+var NEWURL=SITE+'covers/new.txt',RAWNEW='https://raw.githubusercontent.com/'+REPO+'/main/covers/new.txt';
+var BOOKS=[],P={books:{}},F='all';
+document.getElementById('allurl').href=RAW+'covers/all.txt';
+document.getElementById('rulesurl').href=RAW+'covers/RULES.txt';
+var ASK='Open '+RAWNEW+' (or '+NEWURL+' if that one will not load). It lists book covers to make. Make each cover in it as its own separate image, one at a time, exactly as each prompt says. Do not combine covers into one image.';
+document.getElementById('ask').textContent=ASK;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(u,json){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return json?r.json():r.text()})}
+function full(s){var p=P.books[s];return P.header+'\n\nBook: '+p.t+' by '+p.a+'.\nScene: '+p.scene}
+function copy(text,btn,label){
+  function done(){btn.textContent='Copied ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=label;btn.classList.remove('ok')},2200)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fall);else fall();
+  function fall(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+}
+document.getElementById('askbtn').onclick=function(){copy(ASK,this,'Copy for ChatGPT')};
+function fmtDate(d){if(!d)return'';var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],x=d.split('-');return m[+x[1]-1]+' '+(+x[2])+', '+x[0]}
+function render(){
+  var q=document.getElementById('q').value.toLowerCase().trim(),h='',n=0;
+  BOOKS.forEach(function(b){
+    var p=P.books[b.slug],src=p?p.src:'none';
+    if(F==='used'&&src!=='used')return;if(F==='new'&&src!=='new')return;if(F==='need'&&!b.needsCover)return;
+    if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
+    var thumb='/'+b.cover.replace('-cover-with-words.jpg','-thumb.jpg');
+    h+='<div class="bk"><img loading="lazy" src="'+esc(thumb)+'" alt="'+esc(b.t)+' cover" onerror="this.onerror=null;this.src=\'/'+esc(b.cover)+'\'"><div>'+
+      '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
+      (src==='used'?'<span class="tag used">Prompt used for this cover, '+fmtDate(p.date)+'</span>':src==='new'?'<span class="tag new">New prompt from the text (the original wasn’t saved)</span>':'<span class="tag new">No prompt yet</span>')+
+      (b.needsCover?'<span class="tag need">Waiting for a cover</span>':'')+'</div>'+
+      (p?'<button class="btn" data-redo="'+esc(b.slug)+'">Redo</button>':'')+'</div>'+
+      (p?'<p class="pr">'+esc(p.scene)+'</p><p class="pl">+ the standard opening above. Redo copies the whole prompt.</p>':'<p class="none">No prompt yet. The daily cover task writes one from the book’s text.</p>')+
+      '</div></div>';
+  });
+  document.getElementById('list').innerHTML=h||'<p class="none">Nothing matches.</p>';
+}
+document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)copy(full(b.getAttribute('data-redo')),b,'Redo')};
+document.getElementById('q').oninput=render;
+document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
+Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true)]).then(function(r){
+  var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];P=r[1];
+  document.getElementById('std').textContent=P.header;
+  BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:''});
+  var used=0,nw=0,none=0;BOOKS.forEach(function(b){var p=P.books[b.slug];if(!p)none++;else if(p.src==='used')used++;else nw++});
+  document.getElementById('sub').textContent=BOOKS.length+' books · '+used+' with the prompt used for the cover · '+nw+' with a new prompt from the text'+(none?' · '+none+' without a prompt yet':'')+'. Redo copies that book’s prompt.';
+  render();
+}).catch(function(e){document.getElementById('sub').textContent='Could not load: '+e.message});
+</script>
+</body></html>
