@@ -7140,12 +7140,17 @@
     "r": "audio/siddhartha/012.mp3",
     "d": 1252.843,
     "t": "Om"
+   },
+   {
+    "r": "audio/siddhartha/013.mp3",
+    "d": 1984.395,
+    "t": "Govinda"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 219.7,
-  "note": "About 92% of the book is recorded so far (through Om). One more chapter is added every 12 hours."
+  "size_mb": 243.6,
+  "note": "Complete recording."
  },
  "the-legend-of-sleepy-hollow": {
   "parts": [
