@@ -7065,11 +7065,16 @@
     "r": "audio/the-chemical-history-of-a-candle/007.mp3",
     "d": 3171.637,
     "t": "Lecture on Platinum"
+   },
+   {
+    "r": "audio/the-chemical-history-of-a-candle/008.mp3",
+    "d": 90.585,
+    "t": "Lecture on Platinum (continued)"
    }
   ],
   "sample": true,
   "sd": 186,
-  "size_mb": 236.3,
-  "note": "About 99% of the book is recorded so far (through Lecture on Platinum). One more chapter is added every 12 hours."
+  "size_mb": 237.5,
+  "note": "Complete recording."
  }
 }
