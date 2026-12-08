@@ -26,12 +26,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # The Amazon KDP print files (books/*/*-kdp.pdf, ~310 MB) are only for uploading to
-      # Amazon and nothing on the site links them. Leaving them out keeps the Pages artifact
-      # well under the 1 GB limit; at ~1 GB, deploys sat "in progress" past the 10-minute
-      # timeout and failed. The files stay in the repo.
-      - name: Leave print-only files out of the site
-        run: find books -name '*-kdp.pdf' -delete
+      # Keep the Pages artifact small. GitHub's deploy-pages caps its wait at 10 minutes (a larger
+      # "timeout" is silently cut back to 10), and a ~760 MB artifact took about 10 minutes to sync,
+      # so deploys started failing with "Timeout reached". Nothing on the site links these files;
+      # they stay in the repo for the tools that use them:
+      #   books/*/*-kdp.pdf            Amazon KDP print files (~310 MB)
+      #   books/*/*-original-art.png   full-size cover art, source for make_covers.py (~190 MB)
+      #   books/*/**/*.mp3             narration copies; the site streams audio from media.boringassbooks.com (~265 MB)
+      - name: Leave files the site never serves out of the artifact
+        run: |
+          find books -name '*-kdp.pdf' -delete
+          find books -name '*-original-art.png' -delete
+          find books -name '*.mp3' -delete
+          du -sh --exclude=.git . || true
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -46,5 +53,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 1800000  # 30 min (default 10) so a slow GitHub-side deploy is not cut off
