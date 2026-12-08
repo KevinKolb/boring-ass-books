@@ -1,4 +1,4 @@
-# Run by the Listen Now Admin page's Redo buttons (see tools/admin_redo.py).
+# Run by the BAB Dashboard's Redo buttons (see tools/admin_redo.py).
 name: Admin redo
 on:
   workflow_dispatch:

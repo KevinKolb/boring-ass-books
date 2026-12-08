@@ -3,6 +3,7 @@
 
   python3 tools/yt_uploaded.py [BOOK]     BOOK = slug, title or part of the title (optional)
   PART=2 python3 tools/yt_uploaded.py BOOK  just that part of a multi-part video (all parts up = uploaded)
+  PART=playlist python3 tools/yt_uploaded.py BOOK   all its parts are in the book's playlist
 
 With BOOK, sets "uploaded": true for it in youtube/videos.json and drops its download links.
 Always: deletes the GitHub release yt-<slug> (and its tag) for every video marked uploaded.
@@ -59,6 +60,12 @@ def main():
                      '. Use the book name as in youtube/videos.json, e.g. peter-pan.')
         s = hits[0]
         part = os.environ.get('PART', '').strip()
+        if part == 'playlist':                  # every part is in the book's playlist on YouTube
+            d[s]['playlist'] = True
+            with open(F, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(dict(sorted(d.items())), f, indent=1)
+            print('playlist done:', s)
+            return
         n = len(d[s].get('files', []))
         if part and n > 1:                      # one part of a multi-part video: remember it, finish when all are up
             got = sorted(set(d[s].get('uploaded_parts', [])) | {int(part)})
