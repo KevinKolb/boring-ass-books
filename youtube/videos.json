@@ -586,6 +586,28 @@
   },
   "thumbnail": "The-Call-of-the-Wild.jpg"
  },
+ "the-chemical-history-of-a-candle": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-chemical-history-of-a-candle",
+  "ambience": "rain_heavy",
+  "files": [
+   "the-chemical-history-of-a-candle.mp4"
+  ],
+  "made": "2026-12-08",
+  "uploaded": false,
+  "paste": {
+   "the-chemical-history-of-a-candle.mp4": {
+    "title": "The Chemical History of a Candle | Audiobook for Sleep | Downpour",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-chemical-history-of-a-candle/\nMore sleepy books: https://boringassbooks.com\n\nThe Chemical History of a Candle by Michael Faraday (1861), read slowly by a quiet voice with downpour softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA genius spends six Christmas lectures explaining one candle to children. You will fall asleep knowing exactly why it's dark.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-chemical-history-of-a-candle/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface\n3:06 Lecture I\n48:51 Lecture II\n1:27:22 Lecture III\n2:13:01 Lecture IV\n2:55:28 Lecture V\n3:44:16 Lecture VI\n4:34:31 Lecture on Platinum",
+    "tags": "The Chemical History of a Candle, Michael Faraday, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science, christmas, short"
+   }
+  },
+  "download": {
+   "the-chemical-history-of-a-candle.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chemical-history-of-a-candle/the-chemical-history-of-a-candle.mp4",
+   "The-Chemical-History-of-a-Candle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chemical-history-of-a-candle/The-Chemical-History-of-a-Candle.jpg"
+  },
+  "thumbnail": "The-Chemical-History-of-a-Candle.jpg"
+ },
  "the-crowd": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-crowd",
