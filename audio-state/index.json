@@ -6775,12 +6775,17 @@
     "r": "audio/the-diary-of-samuel-pepys/002.mp3",
     "d": 2891.684,
     "t": "February 1659-1660"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/003.mp3",
+    "d": 2390.038,
+    "t": "February 1659-1660 (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 92.7,
-  "note": "About 2% of the book is recorded so far (through February 1659-1660). One more chapter is added every 12 hours."
+  "size_mb": 121.5,
+  "note": "About 2% of the book is recorded so far (through February 1659-1660 (continued)). One more chapter is added every 12 hours."
  },
  "little-women": {
   "parts": [
