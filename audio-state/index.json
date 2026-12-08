@@ -1129,10 +1129,15 @@
     "r": "audio/great-expectations/038.mp3",
     "d": 2344.467,
     "t": "Chapter XXXIX"
+   },
+   {
+    "r": "audio/great-expectations/039.mp3",
+    "d": 2574.374,
+    "t": "Chapter XL"
    }
   ],
-  "size_mb": 745.6,
-  "note": "About 67% of the book is recorded so far (through Chapter XXXIX). One more chapter is added every 12 hours.",
+  "size_mb": 776.6,
+  "note": "About 70% of the book is recorded so far (through Chapter XL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
