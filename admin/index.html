@@ -1,50 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Admin to-do · Boring Ass Books</title>
+<meta name="robots" content="noindex,nofollow"><title>BAB Admin</title>
 <style>
 body{margin:0;background:#080d17;color:#f1e9d6;font:17px/1.5 Georgia,serif;padding:28px 18px 60px}
-main{max-width:720px;margin:0 auto}h1{font-size:28px;margin:0 0 4px}h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#e8c98a;margin:34px 0 10px;font-family:system-ui,sans-serif}
-p.s{color:#9aa4b8;margin:0 0 18px;font-family:system-ui,sans-serif;font-size:14px}a{color:#e8c98a}
-.tools a{display:inline-block;margin:0 10px 10px 0;padding:10px 16px;border:1px solid #e8c98a55;border-radius:999px;text-decoration:none;font-family:system-ui,sans-serif;font-size:15px}
-label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 8px;background:#101826;border:1px solid #1d2840;border-radius:10px;cursor:pointer}
-input{margin-top:6px;width:18px;height:18px;flex:none;accent-color:#e8c98a}input:checked+span{opacity:.45;text-decoration:line-through}
-small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.5px;margin-top:3px}
-a.farm{display:block;margin:22px 0 0;padding:16px 18px;background:#101826;border:1px solid #e8c98a88;border-radius:12px;text-decoration:none}a.farm b{font-size:20px;font-weight:400}a.farm small{margin-top:4px}
+main{max-width:720px;margin:0 auto}h1{font-size:28px;margin:0 0 18px}a{color:#e8c98a}
+a.pg{display:block;margin:0 0 10px;padding:16px 18px;background:#101826;border:1px solid #e8c98a88;border-radius:12px;text-decoration:none}a.pg b{font-size:20px;font-weight:400}
+a.pg small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.5px;margin-top:4px}
 </style></head><body><main>
 <p style="font-family:system-ui,sans-serif;font-size:13px;margin:0 0 14px"><a href="/">← Boring Ass Books</a></p>
-<h1>Admin to-do</h1>
-<p class="s">Things only a human can do. Not linked from the site, but this page is public, so keep secrets out. Checkmarks are saved in this browser only.</p>
-<a class="farm" href="/admin/audio.html"><b>Listen Now Admin →</b><small>Your next task, the board, and every book: audio, videos, Shorts</small></a>
-<a class="farm" href="/admin/farms.html"><b>Farms →</b><small>What each farm computer is doing, the farm network map</small></a>
-<h2>Tools</h2>
-<div class="tools"><a href="/?heroedit">Hero book adjuster</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/books">All book folders (KDP files end in -kdp)</a><a href="https://kdp.amazon.com/">Amazon KDP</a><a href="https://github.com/KevinKolb/boring-ass-books/tree/main/books">Audiobook files</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">Audiobook progress</a><a href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/make_book_audio.py">Audiobook script</a></div>
-<h2>Hardcover</h2>
-<div id="l1"></div>
-<h2>Amazon and KDP</h2>
-<div id="l2"></div>
-<h2>Audiobooks</h2>
-<div id="l4"></div>
-<h2>Site</h2>
-<div id="l3"></div>
-<script>
-var L={l1:[
-["Struwwelpeter is only 18 pages. KDP hardcovers need at least 75. Pad it, or fold it into a combined edition.",""],
-["Six books are over KDP's hardcover page limit (about 550 pages): Moby-Dick (660), Crime and Punishment (578), Don Quixote (1,092), The Count of Monte Cristo (1,438), War and Peace (1,824), Les Misérables (1,898).","Decide: split into volumes, or skip hardcover for these."],
-["Read the back-cover blurbs I drafted for the other 41 books and fix anything wrong.","Text is in tools/blurbs.py."]],
-l2:[
-["Run the first few wraps through KDP's previewer and check the spine width against KDP's cover calculator.","Hardcover spine numbers came from third-party sources."],
-["Once books are live, add the real Amazon, paperback and hardcover links to each book in index.html.","Fields: buy.amazon, buy.paperback, buy.hardcover."],
-["Front art on the print covers is upscaled from 1024x1536. Send the original full-size art for sharper print covers.","The three newest books already have bigger art."]],
-l3:[
-["Decide: require an email or login before download, or a password gate?",""],
-["Test the iPhone background-sound volume on a real iPhone.","Fix is in, not tested on a device."],
-["Say the word to remove the dead popup code.",""]]};
-L.l4=[
-["Work on audio storage solutions.","The repo is holding every audio section, and a full novel is hundreds of MB. Options to look at: an outside file host, GitHub releases (blocked from Claude sessions), or shorter books first."],
-["Check the repo size now and then. Keep it well under a few GB.",""],
-["The audiobook automation is the scheduled task \"BAB Audiobook Creation\" (every 12 hours, one chapter per run). Find it in your scheduled tasks list.","Its instructions and progress live in CONTEXT.md, tools/make_book_audio.py and audio-state/index.json."]];
-Object.keys(L).forEach(function(k){var el=document.getElementById(k);L[k].forEach(function(it,i){var id=k+i,on=0;try{on=localStorage.getItem('adm_'+id)}catch(e){}
-var lb=document.createElement('label');lb.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span>';
-lb.firstChild.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}};el.appendChild(lb)})});
-</script>
+<h1>BAB Admin</h1>
+<a class="pg" href="/admin/audio.html"><b>Listen Now Admin →</b><small>Your next task, the board, and every book: audio, videos, Shorts</small></a>
+<a class="pg" href="/admin/farms.html"><b>Farms →</b><small>What each farm computer is doing, the farm network map</small></a>
+<a class="pg" href="/admin/todo.html"><b>To-do →</b><small>Things only a human can do, with checkmarks, plus handy links</small></a>
+<a class="pg" href="/?heroedit"><b>Hero book adjuster →</b><small>Pick and tune the hero book on the home page</small></a>
 </main></body></html>
