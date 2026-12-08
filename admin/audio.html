@@ -49,8 +49,7 @@ h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--
 .todo.more{display:none}.tdg{margin:0 0 14px}.tdh{font-weight:600;margin:0 0 6px}.tdh span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
 .tmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:10px 14px;margin:0 0 10px}.search:focus{outline:none;border-color:var(--gold)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:inherit;font-size:15px;padding:10px 16px;cursor:pointer;min-height:44px}.tabs button[aria-selected=true]{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}.tabs span{background:var(--gold);color:#080d17;border-radius:999px;padding:0 7px;font-size:12px;font-weight:600}
-.pane{display:none}.pane.on{display:block}#net{margin-top:0}
+.pane{display:block;margin:0 0 34px;scroll-margin-top:12px}#net{margin-top:0}
 .tk{max-width:560px}.tkhd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.tkhd b{font:400 22px/1.2 Georgia,serif}.tkbar{height:6px;background:#1a2438;border-radius:3px;overflow:hidden;margin:0 0 14px}.tkbar i{display:block;height:100%;background:var(--gold)}
 .tcard{background:var(--card);border:1px solid #e8c98a88;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}.tkind{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}.tname{font:400 26px/1.2 Georgia,serif}
 .tsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.tsteps li{display:flex;gap:10px;align-items:flex-start}.tsteps .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:9px}.tsteps .c{flex:1;min-width:0}.tsteps .kbtns{margin:0}.tsteps .kb{flex:1 1 auto;text-align:center}.tsteps p{margin:6px 0 0;font-size:14px;color:#c9cfdb}
@@ -58,7 +57,6 @@ h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--
 .upnext{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:6px}.upnext button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:11px 14px;cursor:pointer;text-align:left}.upnext button:first-child{border-top:0}.upnext span{color:var(--mute)}
 .board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}.col{background:#0c1320;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}.col.you{background:#141b28;border-color:#e8c98a88}.col h3{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}.col.you h3{color:var(--gold)}.col.done h3{color:var(--good)}.col h3 span{font-weight:400}
 .bc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);font:inherit;cursor:pointer}.col.you .bc{border-color:#e8c98a55}.bc b{display:block;font-size:14px;font-weight:600}.bc span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.bc i{display:block;height:4px;background:#1a2438;border-radius:2px;margin-top:6px;overflow:hidden}.bc i em{display:block;height:100%;background:var(--gold)}.bmore{background:none;border:0;color:var(--gold);font:inherit;font-size:13px;text-align:left;cursor:pointer;padding:4px 2px}.bfoot{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}.bfoot button{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;padding:0}
-@media (max-width:560px){.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0c1320;border-top:1px solid var(--line);border-bottom:0;margin:0;justify-content:space-around}.tabs button{border-bottom:0;border-top:2px solid transparent;padding:12px 6px}.tabs button[aria-selected=true]{border-top-color:var(--gold)}body{padding-bottom:84px}}
 .legend{color:var(--mute);font-size:12.5px;margin:0 0 8px}
 .kitfile{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.kfname{font-weight:600;margin-bottom:6px}
 .kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
@@ -85,18 +83,13 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <h1>Listen Now Admin</h1>
 <p class="sub" id="upd">Loading…</p>
 <div class="err" id="apierr"></div>
-<nav class="tabs" id="tabs"><button data-tab="tasks">Tasks <span id="tcount"></span></button><button data-tab="board">Board</button><button data-tab="books">Books</button><button data-tab="farms">Farms</button></nav>
 <div class="pane" id="p-tasks"><div id="task"><p class="small">Loading…</p></div></div>
-<div class="pane" id="p-board"><p class="legend">Each book moves left to right. Gold columns are waiting on you. Tap a card.</p><div id="board"></div></div>
-<div class="pane" id="p-books"><div class="tiles" id="tiles"></div>
+<div class="pane" id="p-board"><h2 class="sec">Board</h2><p class="legend">Each book moves left to right. Gold columns are waiting on you. Tap a card.</p><div id="board"></div></div>
+<div class="pane" id="p-books"><h2 class="sec">All books</h2><div class="tiles" id="tiles"></div>
 <p class="legend">Each row: text (PDF) → audio (MP3) → video (MP4) → on YouTube → Short made → Short posted. Filled dot = done; a filling line = in progress. Tap a badge to filter, a book for details.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 </div>
-<div class="pane" id="p-farms"><section id="net"><h2>Farm network</h2>
-<p class="s" style="margin-bottom:10px">What each farm computer is doing and where its work goes. Green = active. Tap a computer for details.</p>
-<svg id="netmap" viewBox="0 0 720 400" role="img" aria-label="Farm network map"></svg>
-<div class="farms" id="farms"></div><p id="netnote">Loading the farms…</p></section></div>
 <p class="small" style="margin-top:24px">Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">videos</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/shorts.json">Shorts</a> · <a href="https://github.com/KevinKolb/boring-ass-books/actions">GitHub Actions</a></p>
 <script>
 var AUTHOR={},KTXT={},KN=0,OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer Space"};
@@ -251,7 +244,7 @@ function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 
 var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
 function renderBooks(now){
   KTXT={};KN=0;
-  renderTodos();renderBoard();
+  renderTodos();renderBoard();if(FIRST){FIRST=false;if(TAB!=='tasks')setTimeout(scrollTab,50)}
   var slugs=allSlugs();
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
   var q=(($('q')||{}).value||'').trim().toLowerCase();
@@ -311,7 +304,7 @@ function taskCard(t){var s=t.s,h='',n=0;function st(c){n++;return'<li><span clas
     +'<div class="tnav"><button data-skip="'+esc(t.k)+'">Skip for now</button><button data-open="'+esc(s)+'">Book details</button></div></div>'}
 function renderTodos(){
   TASKS=buildTasks();if(TI>=TASKS.length)TI=0;
-  $('tcount').textContent=TASKS.length||'';
+  if($('tcount'))$('tcount').textContent=TASKS.length||'';
   if(!TASKS.length){$('task').innerHTML='<div class="tk"><div class="tcard"><div class="tname">All caught up</div><p class="small" style="margin:0">Nothing needs you right now. Farms record and make videos on their own.</p></div></div>';return}
   var t=TASKS[TI],nx=[];for(var q=1;q<=3&&q<TASKS.length;q++)nx.push(TASKS[(TI+q)%TASKS.length]);
   $('task').innerHTML='<div class="tk"><div class="tkhd"><b>Your next task</b><span class="small">'+(TI+1)+' of '+TASKS.length+'</span></div><div class="tkbar"><i style="width:'+Math.max(2,Math.round((TI+1)/TASKS.length*100))+'%"></i></div>'
@@ -362,14 +355,13 @@ function renderBoard(){var C={rec:[],vid:[],up:[],sh:[],done:[]},z=0;
   b.querySelectorAll('[data-task]').forEach(function(x){x.onclick=function(){openTask(x.dataset.task)}});
   b.querySelectorAll('[data-book]').forEach(function(x){x.onclick=function(){openBook(x.dataset.book)}});
   b.querySelectorAll('.bmore').forEach(function(x){x.onclick=function(){BALL[x.dataset.col]=!BALL[x.dataset.col];renderBooks(Date.now())}});
-  b.querySelectorAll('[data-f]').forEach(function(x){x.onclick=function(){filter=x.dataset.f;showTab('books');renderBooks(Date.now())}});
+  b.querySelectorAll('[data-f]').forEach(function(x){x.onclick=function(){filter=x.dataset.f;showTab('books');renderBooks(Date.now());scrollTab()}});
   b.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(){showTab(x.dataset.t)}});
 }
-function showTab(t){if(!$('p-'+t))t='tasks';TAB=t;
-  ['tasks','board','books','farms'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t)});
-  $('tabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+function showTab(t){if(t==='farms'){location.href='/admin/farms.html';return}if(!$('p-'+t))t='tasks';TAB=t;
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
-var TAB=(location.hash||'#tasks').slice(1);
+function scrollTab(){var el=$('p-'+TAB);if(el&&TAB!=='tasks')el.scrollIntoView({block:'start'});else scrollTo(0,0)}
+var TAB=(location.hash||'#tasks').slice(1),FIRST=true;
 function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
 function details(s,now){
   var st=status(s),P=pct(s),n=parts(s).length,r=recBy(s),mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0];
@@ -401,77 +393,8 @@ function details(s,now){
   return h;
 }
 $('q').oninput=function(){renderBooks(Date.now())};
-$('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab);scrollTo(0,0)}});
+if(TAB==='farms')location.replace('/admin/farms.html');
 showTab(TAB);
 loadAll();
 setInterval(function(){if(!document.hidden)loadAll()},5*60000);
-</script><script>
-(function(){
-var REPO='KevinKolb/boring-ass-books',API='https://api.github.com/repos/'+REPO+'/',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',CLAIM_HOURS=12,QUIET=90;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function get(u){return fetch(u+(u.indexOf(RAW)===0?'?v='+Math.floor(Date.now()/60000):''),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<120)return m+' min ago';var h=m/60;return h<48?h.toFixed(1)+' h ago':(h/24).toFixed(1)+' days ago'}
-function nice(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}
-function cut(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
-var F={},ORDER=[],SNAP=null,COMMITS=null,CLAIMS=null,VIDS={},TITLE={};
-function farm(w){if(!F[w]){F[w]={who:w,jobs:[],seen:0,ch:0,vid:0,vtot:0,last:''};ORDER.push(w)}return F[w]}
-function title(s){return TITLE[s]||nice(s)}
-Promise.all([
-  get(RAW+'stats/audio-snapshots.json').then(function(d){SNAP=d.snapshots||[]}).catch(function(){SNAP=[]}),
-  get(RAW+'youtube/videos.json').then(function(d){VIDS=d||{}}).catch(function(){}),
-  fetch(RAW+'index.html?v='+Math.floor(Date.now()/60000)).then(function(r){return r.text()}).then(function(t){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(t);(m?JSON.parse(m[1]):[]).forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');if(mm)TITLE[mm[1]]=b.t})}).catch(function(){}),
-  get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs}).catch(function(){}),
-  get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','');
-    return{who:c.commit.message.split(' is recording')[0],slug:slug.replace(/^yt-/,''),video:slug.indexOf('yt-')===0,t:+new Date(c.commit.committer.date)}})}))}).then(function(c){CLAIMS=c}).catch(function(){})
-]).then(build,build);
-function build(){
-  var now=Date.now(),api=!!(COMMITS&&CLAIMS),oldest=now;
-  SNAP.forEach(function(sn){(sn.f||[]).forEach(function(f){var x=farm(f[0]);x.seen=Math.max(x.seen,+new Date(sn.t)-f[2]*36e5)})});
-  Object.keys(VIDS).forEach(function(s){if(VIDS[s].computer)farm(VIDS[s].computer).vtot++});
-  var claims=CLAIMS;
-  if(!claims){var last=SNAP[SNAP.length-1];claims=last?(last.f||[]).map(function(f){return{who:f[0],slug:f[1].replace(/^yt-/,''),video:/^yt-/.test(f[1]),t:+new Date(last.t)-f[2]*36e5}}):[]}
-  claims.forEach(function(c){if((now-c.t)/36e5<CLAIM_HOURS){var x=farm(c.who);x.jobs.push(c);x.seen=Math.max(x.seen,c.t)}});
-  (COMMITS||[]).forEach(function(c){var msg=c.commit.message.split('\n')[0],t=+new Date(c.commit.committer.date),m=/, on (.+)$/.exec(msg);oldest=Math.min(oldest,t);if(!m)return;
-    var x=farm(m[1]);if(t>x.seen){x.seen=t}if(/^Audio: /.test(msg)){x.ch++;if(!x.lastT||t>x.lastT){x.lastT=t;var a=/^Audio: (\S+) section (\d+)/.exec(msg);x.last=a?title(a[1])+', section '+a[2]:''}}var v=/^YouTube video: (\S+)/.exec(msg);if(v){x.vs=x.vs||{};if(!x.vs[v[1]]){x.vs[v[1]]=1;x.vid++}}});
-  ORDER.forEach(function(w){var x=F[w],q=(now-x.seen)/60000;x.state=x.jobs.length?(q<QUIET?'on':'warn'):(q<QUIET?'on':'off')});
-  var win=Math.max(1,Math.round((now-oldest)/36e5));
-  draw();cards(win);
-  var n=ORDER.filter(function(w){return F[w].state==='on'}).length;
-  document.getElementById('netnote').textContent=ORDER.length+' farm computer'+(ORDER.length==1?'':'s')+' known, '+n+' active now. '+(api?'Live from GitHub. Activity counts cover the last '+win+' h of commits.':'GitHub is not answering right now (about 60 checks an hour), so this comes from the last hourly snapshot.');
-}
-function jobText(j){return(j.video?'Making video: ':'Recording: ')+title(j.slug)}
-function draw(){
-  var svg=document.getElementById('netmap'),n=Math.max(ORDER.length,1),W=720,bw=Math.min(220,(W-20)/n-14),h='',top=20,bh=96;
-  var xs=ORDER.map(function(_,i){return 10+(W-20)*(i+.5)/n});
-  var hub={x:360,y:230},bucket={x:150,y:345},site={x:570,y:345};
-  function edge(a,b,on){var my=(a.y+b.y)/2;return'<path class="e'+(on?' on':'')+'" d="M'+a.x+' '+a.y+' C'+a.x+' '+my+' '+b.x+' '+my+' '+b.x+' '+b.y+'"/>'}
-  var anyOn=false;
-  ORDER.forEach(function(w,i){var x=F[w],on=x.state==='on'&&x.jobs.length>0;anyOn=anyOn||on;var p={x:xs[i],y:top+bh};
-    h+=edge(p,hub,on);h+=edge({x:p.x+(i<n/2?-20:20),y:top+bh},bucket,on&&x.jobs.some(function(j){return!j.video}))});
-  h+=edge(hub,site,anyOn)+edge(bucket,site,true);
-  function box(c,w2,ht,cls,lines,click){var s='<g'+(click?' onclick="babFarm(\''+esc(click)+'\')"':'')+'><rect class="n '+cls+'" x="'+(c.x-w2/2)+'" y="'+(c.y-ht/2)+'" width="'+w2+'" height="'+ht+'" rx="10"/>';
-    lines.forEach(function(l,k){s+='<text x="'+c.x+'" y="'+(c.y-ht/2+22+k*18)+'" text-anchor="middle" font-size="'+(k?12:15)+'"'+(k&&!l[1]?' class="m"':'')+(l[1]?' style="fill:'+l[1]+'"':'')+'>'+esc(l[0])+'</text>'});return s+'</g>'}
-  var chars=Math.floor(bw/6.6);
-  ORDER.forEach(function(w,i){var x=F[w],col=x.state==='on'?'#7fc8a0':x.state==='warn'?'#e8c98a':'#9aa4b8',ls=[[cut('💻 '+w,chars)]];
-    if(x.jobs.length)x.jobs.slice(0,2).forEach(function(j){ls.push([cut(jobText(j),chars),'#f1e9d6'])});else ls.push(['Idle','']);
-    ls.push([(x.state==='on'?'● ':x.state==='warn'?'● quiet, ':'○ ')+'seen '+(x.seen?ago(x.seen):'never'),col]);
-    h+=box({x:xs[i],y:top+bh/2},bw,bh,'f '+x.state,ls,w)});
-  if(!ORDER.length)h+='<text x="360" y="70" text-anchor="middle" class="m" font-size="14">No farm computers seen yet</text>';
-  h+=box(hub,230,70,'',[['GitHub repo'],['claims, chapter progress, videos']]);
-  h+=box(bucket,220,60,'',[['Media bucket'],['the audio files']]);
-  h+=box(site,220,60,'',[['boringassbooks.com'],['the site and player']]);
-  svg.innerHTML=h;
-}
-function cards(win){
-  document.getElementById('farms').innerHTML=ORDER.map(function(w){var x=F[w];
-    return'<div class="fc" id="farm-'+esc(w)+'"><b><i class="'+x.state+'"></i>'+esc(w)+'</b><dl>'
-      +'<dt>Now</dt><dd>'+(x.jobs.length?x.jobs.map(function(j){return esc(jobText(j))+' <span style="color:#9aa4b8">('+ago(j.t).replace(' ago','')+')</span>'}).join('<br>'):'Idle')+'</dd>'
-      +'<dt>Last seen</dt><dd>'+(x.seen?ago(x.seen):'never')+(x.state==='warn'?' <span style="color:#e8c98a">· quiet, it may have stopped</span>':'')+'</dd>'
-      +(x.last?'<dt>Last chapter</dt><dd>'+esc(x.last)+' ('+ago(x.lastT)+')</dd>':'')
-      +'<dt>Last '+win+' h</dt><dd>'+x.ch+' chapter'+(x.ch==1?'':'s')+', '+x.vid+' video'+(x.vid==1?'':'s')+'</dd>'
-      +'<dt>Videos made</dt><dd>'+x.vtot+' in all</dd></dl></div>'}).join('');
-}
-window.babFarm=function(w){var el=document.getElementById('farm-'+w);if(!el)return;[].forEach.call(document.querySelectorAll('.fc.hl'),function(e){e.classList.remove('hl')});el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'})};
-
-})();
 </script></main></body></html>
