@@ -7100,12 +7100,17 @@
     "r": "audio/siddhartha/007.mp3",
     "d": 1497.401,
     "t": "With the Childlike People"
+   },
+   {
+    "r": "audio/siddhartha/008.mp3",
+    "d": 1649.341,
+    "t": "Sansara"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 114.0,
-  "note": "About 54% of the book is recorded so far (through With the Childlike People). One more chapter is added every 12 hours."
+  "size_mb": 133.9,
+  "note": "About 57% of the book is recorded so far (through Sansara). One more chapter is added every 12 hours."
  },
  "the-legend-of-sleepy-hollow": {
   "parts": [
