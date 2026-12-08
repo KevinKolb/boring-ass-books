@@ -82,7 +82,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 .head{display:flex;align-items:center;gap:10px;padding-right:12px}.head .row{display:block;flex:1;min-width:0}
 .pills{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .pl{font:inherit;font-size:12px;line-height:22px;padding:0 9px;border-radius:999px;border:1px solid #3a4868;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
-.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
+.pl.ghost{visibility:hidden}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
 .pl.doing{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,#e8c98a33 var(--f,50%),transparent var(--f,50%))}
 .stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:70px}.sth .pl{cursor:default}
 .redo{margin-left:auto;background:none;border:1px solid #3a4868;color:var(--mute);border-radius:8px;font:inherit;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}.redo:hover{color:var(--gold);border-color:var(--gold)}
@@ -231,35 +231,39 @@ function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+
 // ---- One row per book: title + author, then a one-word pill per step. Tap a pill to open the book. ----
 var PW={text:'Text',audio:'Audio',video:'Video',yt:'YouTube',short:'Short',posted:'Posted'},PK=['text','audio','video','yt','short','posted'];
 function hidden(k){return!!(SENT[k]&&Date.now()-SENT[k]<864e5)}
-function pills(s){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=IX[s]||{},st={};
+function nParts(s){var v=VIDS[s];return v&&!v.remake?(v.files||[]).length:0}
+function partUp(s,i){var v=VIDS[s];return!!(v&&(v.uploaded||(v.uploaded_parts||[]).indexOf(i)>=0))}
+function pills(s,part){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=IX[s]||{},st={};
   st.text='done';
   st.audio=e.redo?'doing':P===100?'done':(n||recBy(s))?'doing':'wait';
   st.video=v&&!v.remake?'done':(vidBy(s)||(v&&v.remake))?'doing':'wait';
   st.yt=v&&v.remake&&v.old_on_youtube&&v.uploaded&&!hidden('d:'+s)?'you':v&&v.uploaded&&!v.remake?'done':v&&!v.remake&&!hidden('v:'+s)?'you':v&&!v.remake?'done':'wait';
+  if(part)st.yt=v&&v.remake&&v.old_on_youtube&&v.uploaded?st.yt:partUp(s,part)||hidden('v:'+s+':'+part)||hidden('v:'+s)?'done':'you';
   st.short=sh?'done':'wait';
   st.posted=sh&&sh.uploaded?'done':sh&&!hidden('s:'+s)?'you':sh?'done':'wait';
   return st}
-function needsYou(s){var p=pills(s);return PK.some(function(k){return p[k]==='you'})}
-function pillRow(s){var p=pills(s),P=pct(s);
-  return'<span class="pills">'+PK.map(function(k){var fill=k==='audio'&&p[k]==='doing'?' style="--f:'+P+'%"':'';
+function needsYou(s,part){var p=pills(s,part);return PK.some(function(k){return p[k]==='you'})}
+function pillRow(s,part){var p=pills(s,part),P=pct(s);
+  return'<span class="pills">'+PK.map(function(k){if(part>1&&(k==='short'||k==='posted'))return'<span class="pl ghost">'+PW[k]+'</span>';var fill=k==='audio'&&p[k]==='doing'?' style="--f:'+P+'%"':'';
     return'<button class="pl '+p[k]+'" data-go="'+k+'"'+fill+' title="'+esc(PW[k]+': '+{done:'done',doing:'in progress',you:'needs you',wait:'not yet'}[p[k]])+'">'+PW[k]+'</button>'}).join('')+'</span>'}
 function renderBooks(now){
   KTXT={};KN=0;TASKS=buildTasks();
-  var slugs=allSlugs(),todo=slugs.filter(needsYou);
-  if($('tcount'))$('tcount').textContent=todo.length?'· '+todo.length+' need you':'· nothing needs you';
+  var slugs=allSlugs(),q=(($('q')||{}).value||'').trim().toLowerCase(),TO={},R=[];TASKS.forEach(function(t,i){if(!(t.s in TO))TO[t.s]=i});
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
-  var q=(($('q')||{}).value||'').trim().toLowerCase(),TO={};TASKS.forEach(function(t,i){if(!(t.s in TO))TO[t.s]=i});
-  slugs=slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0})
-    .sort(function(a,b){var x=needsYou(a)?(TO[a]||0):1e4+rankOf(a)*1e3,y=needsYou(b)?(TO[b]||0):1e4+rankOf(b)*1e3;return x-y||title(a).localeCompare(title(b))});
-  if(FIRST&&slugs.length&&needsYou(slugs[0])){FIRST=false;BOPEN[slugs[0]]=true}
-  $('books').innerHTML=slugs.map(function(s){
-    return'<div class="book'+(BOPEN[s]?' open':'')+'" data-s="'+esc(s)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[s]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+pillRow(s)+'</div>'
-      +(BOPEN[s]?'<div class="det">'+bookBody(s,now)+'</div>':'')+'</div>'}).join('')
+  slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).forEach(function(s){var n=nParts(s);
+    if(n>1)for(var i=1;i<=n;i++)R.push({s:s,p:i,k:s+'#'+i});else R.push({s:s,p:0,k:s})});
+  var todo=R.filter(function(r){return needsYou(r.s,r.p)});
+  if($('tcount'))$('tcount').textContent=todo.length?'· '+todo.length+' need you':'· nothing needs you';
+  R.sort(function(a,b){var x=needsYou(a.s,a.p)?(TO[a.s]||0):1e4+rankOf(a.s)*1e3,y=needsYou(b.s,b.p)?(TO[b.s]||0):1e4+rankOf(b.s)*1e3;return x-y||title(a.s).localeCompare(title(b.s))||a.p-b.p});
+  if(FIRST&&R.length&&needsYou(R[0].s,R[0].p)){FIRST=false;BOPEN[R[0].k]=true}
+  $('books').innerHTML=R.map(function(r){var s=r.s,k=r.k,n=nParts(s);
+    return'<div class="book'+(BOPEN[k]?' open':'')+'" data-k="'+esc(k)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[k]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+(r.p?' <em class="pt">Part '+r.p+' of '+n+'</em>':'')+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+pillRow(s,r.p)+'</div>'
+      +(BOPEN[k]?'<div class="det">'+bookBody(s,now,r.p)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
-  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=!BOPEN[s];renderBooks(Date.now())}});
-  $('books').querySelectorAll('.pl').forEach(function(b){b.onclick=function(){var s=b.closest('.book').dataset.s;BOPEN[s]=true;GOTO=s+':'+b.dataset.go;renderBooks(Date.now())}});
+  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var k=b.closest('.book').dataset.k;BOPEN[k]=!BOPEN[k];renderBooks(Date.now())}});
+  $('books').querySelectorAll('button.pl').forEach(function(b){b.onclick=function(){var k=b.closest('.book').dataset.k;BOPEN[k]=true;GOTO=k+':'+b.dataset.go;renderBooks(Date.now())}});
   bindActs($('books'));
-  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-s="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-k="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
   document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
 }
@@ -272,9 +276,9 @@ var REDO={text:'The text is rebuilt by Claude. Tell Claude in your project: "red
   posted:'Makes a new Short to post. After you post it, you delete the old one on YouTube.'};
 function sec(s,k,st,label,body){return'<section class="stp go-'+k+'"><div class="sth"><h3>'+PW[k]+'</h3><span class="pl '+st+'">'+label+'</span>'
   +(st==='done'?'<button class="redo" data-redo="'+k+'" data-s="'+esc(s)+'">Redo</button>':'')+'</div><div class="rmsg" hidden></div>'+body+'</section>'}
-function doneBtn(k,s,wf,label){return'<div class="tdw"><button class="tdone" data-k="'+esc(k)+'" data-s="'+esc(s)+'"'+(wf?' data-wf="'+wf+'"':'')+'>'+label+'</button><p class="small tmsg"></p></div>'}
+function doneBtn(k,s,wf,label,part){return'<div class="tdw"><button class="tdone" data-k="'+esc(k)+'" data-s="'+esc(s)+'"'+(part?' data-part="'+part+'"':'')+(wf?' data-wf="'+wf+'"':'')+'>'+label+'</button><p class="small tmsg"></p></div>'}
 function copies(p){return p?'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>':''}
-function bookBody(s,now){var p=pills(s),P=pct(s),n=parts(s).length,r=recBy(s),v=VIDS[s],sh=SHORTS[s],mk=vidBy(s),e=IX[s]||{},h='';
+function bookBody(s,now,part){var p=pills(s,part),P=pct(s),n=parts(s).length,r=recBy(s),v=VIDS[s],sh=SHORTS[s],mk=vidBy(s),e=IX[s]||{},h='';
   var LBL={done:'Done',doing:'In progress',you:'Needs you',wait:'Not yet'};
   // Text
   h+=sec(s,'text','done','Done','<p><a href="/books/'+esc(s)+'/">Book page</a> &nbsp;·&nbsp; '+esc(AUTHOR[s]||'')+'</p>');
@@ -304,7 +308,7 @@ function bookBody(s,now){var p=pills(s),P=pct(s),n=parts(s).length,r=recBy(s),v=
   if(p.yt==='you'&&v.remake){yb='<p>The new video is being made. Delete the old one now or after you upload the new one.</p><div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Open YouTube Studio</a></div><p class="small">Content, the old video\'s ⋮ menu, Delete forever.</p>'+doneBtn('d:'+s,s,'','Done, the old one is deleted')}
   else if(p.yt==='you'){
     if(v.old_on_youtube)yb+='<p class="hint">The old version is still on YouTube. Delete it after you upload this one (YouTube Studio, Content, ⋮, Delete forever).</p>';
-    files.forEach(function(f,i){var pp=paste[f];
+    files.forEach(function(f,i){if(part&&i+1!==part)return;var pp=paste[f];
       yb+='<div class="part"><div class="kfname">'+(NF>1?'Part '+(i+1)+' of '+NF:'The video')+'</div>'
         +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(NF>1?'Part '+(i+1):'Video')+'</a>':'<span class="small">Download link appears after '+esc(v.computer||'the farm')+'\'s next chapter.</span>')+(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')+'</div></div></li>'
         +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
@@ -312,12 +316,13 @@ function bookBody(s,now){var p=pills(s),P=pct(s),n=parts(s).length,r=recBy(s),v=
         +'<li><span class="n">'+(pp?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p></div></li>'
         +(NF>1?'<li><span class="n">'+(pp?5:4)+'</span><div class="c"><div class="kbtns">'+copyBtn(title(s),'playlist name')+'</div><p>Under Playlists, pick <b>'+esc(title(s))+'</b>'+(i===0?' (tap Create the first time, paste the name, make it Public)':'')+'.</p></div></li>':'')
         +'</ol></div>'});
-    yb+=doneBtn('v:'+s,s,'youtube-uploaded.yml',NF>1?'Done, all '+NF+' parts are on YouTube':'Done, it\'s on YouTube')}
-  else if(p.yt==='done')yb='<p>On YouTube'+(v.uploaded_on?' since '+esc(v.uploaded_on):'')+(NF>1?', '+NF+' parts':'')+'.</p>';
+    yb+=part?doneBtn('v:'+s+':'+part,s,'youtube-uploaded.yml','Done, Part '+part+' is on YouTube',part):doneBtn('v:'+s,s,'youtube-uploaded.yml','Done, it\'s on YouTube')}
+  else if(p.yt==='done')yb='<p>'+(part?'Part '+part+' is on YouTube'+(v.uploaded?'':' ('+((v.uploaded_parts||[]).length)+' of '+NF+' parts up)'):'On YouTube'+(v.uploaded_on?' since '+esc(v.uploaded_on):''))+'.</p>';
   else yb='<p class="small">Uploaded once the video is made.</p>';
   h+=sec(s,'yt',p.yt,LBL[p.yt],yb);
   // Short
   var sb=sh?'<dl><dt>Made</dt><dd>'+esc(sh.made||'')+'</dd><dt>Background</dt><dd>'+esc(ambName(sh.ambience))+'</dd></dl>':'<p class="small">'+(n?'Made from the opening chapter soon.':'Made once the book has some audio.')+'</p>';
+  if(part>1)return h+'<p class="small" style="margin-top:10px">The Short and its posting are on Part 1.</p>';
   h+=sec(s,'short',p.short,LBL[p.short],sb);
   // Posted
   var pb='';
@@ -346,7 +351,7 @@ function bindActs(box){
   box.querySelectorAll('.tdone').forEach(function(b){b.onclick=function(){var k=b.dataset.k,s=b.dataset.s,msg=b.parentNode.querySelector('.tmsg');
     if(!b.dataset.wf){SENT[k]=Date.now();saveLS();renderBooks(Date.now());return}
     withKey(function(){b.disabled=true;msg.textContent='Marking it…';
-      dispatch(b.dataset.wf,b.dataset.wf==='youtube-shorts.yml'?{action:'Mark uploaded',book:s}:{book:s}).then(function(){SENT[k]=Date.now();saveLS();
+      dispatch(b.dataset.wf,b.dataset.wf==='youtube-shorts.yml'?{action:'Mark uploaded',book:s}:b.dataset.part?{book:s,part:b.dataset.part}:{book:s}).then(function(){SENT[k]=Date.now();saveLS();
         msg.textContent='Marked ✓ This catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},function(e){b.disabled=false;keyFail(e,msg)})})}});
   box.querySelectorAll('.redo').forEach(function(b){b.onclick=function(){var k=b.dataset.redo,s=b.dataset.s,m=b.closest('.stp').querySelector('.rmsg');
     m.hidden=false;
@@ -357,7 +362,7 @@ function bindActs(box){
       var call=k==='audio'?dispatch('admin-redo.yml',{step:'audio',book:s}):(k==='video'||k==='yt')?dispatch('admin-redo.yml',{step:'video',book:s}):dispatch('youtube-shorts.yml',{action:'Make',book:s});
       call.then(function(){st.textContent='Started ✓ This page shows it within a few minutes.'},function(e){go.disabled=false;keyFail(e,st)})})}}});
 }
-function openBook(s){BOPEN[s]=true;filter='all';$('q').value='';GOTO=s+':head';renderBooks(Date.now())}
+function openBook(s){var k=nParts(s)>1?s+'#1':s;BOPEN[k]=true;filter='all';$('q').value='';GOTO=k+':head';renderBooks(Date.now())}
 $('q').oninput=function(){renderBooks(Date.now())};
 $('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
 if(TAB==='farms')location.replace('/admin/farms.html');
