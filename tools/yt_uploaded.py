@@ -2,6 +2,7 @@
 """Mark a YouTube video as uploaded, and delete the temporary download copies of every uploaded video.
 
   python3 tools/yt_uploaded.py [BOOK]     BOOK = slug, title or part of the title (optional)
+  PART=2 python3 tools/yt_uploaded.py BOOK  just that part of a multi-part video (all parts up = uploaded)
 
 With BOOK, sets "uploaded": true for it in youtube/videos.json and drops its download links.
 Always: deletes the GitHub release yt-<slug> (and its tag) for every video marked uploaded.
@@ -57,6 +58,17 @@ def main():
             sys.exit(f'"{want}" matches {len(hits)} videos' + (': ' + ', '.join(hits) if hits else '') +
                      '. Use the book name as in youtube/videos.json, e.g. peter-pan.')
         s = hits[0]
+        part = os.environ.get('PART', '').strip()
+        n = len(d[s].get('files', []))
+        if part and n > 1:                      # one part of a multi-part video: remember it, finish when all are up
+            got = sorted(set(d[s].get('uploaded_parts', [])) | {int(part)})
+            d[s]['uploaded_parts'] = got
+            if len(got) < n:
+                with open(F, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(dict(sorted(d.items())), f, indent=1)
+                print(f'marked part {part} of {n} uploaded:', s)
+                return
+        d[s].pop('uploaded_parts', None)
         d[s]['uploaded'] = True
         d[s]['uploaded_on'] = time.strftime('%Y-%m-%d')
         for k in ('download', 'old_on_youtube'):

@@ -8,6 +8,9 @@ on:
       book:
         description: 'Book that is now on YouTube (name or title, e.g. peter-pan)'
         required: true
+      part:
+        description: 'Only this part of a multi-part video (1, 2, ...). Empty = the whole video'
+        required: false
   push:
     branches: [main]
     paths: [youtube/videos.json]
@@ -25,18 +28,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BOOK: ${{ inputs.book }}
+          PART: ${{ inputs.part }}
         run: python3 tools/yt_uploaded.py "$BOOK"
       - name: Commit
         if: github.event_name == 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BOOK: ${{ inputs.book }}
+          PART: ${{ inputs.part }}
         run: |
           git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
           for i in 1 2 3 4 5 6; do
             git add youtube/videos.json
             git diff --cached --quiet && exit 0          # nothing to change (already marked)
-            git commit -qm "YouTube video uploaded: $BOOK"
+            git commit -qm "YouTube video uploaded: $BOOK${PART:+ part $PART}"
             git push -q origin HEAD:main && exit 0
             # a farm pushed first: redo the change on the newest main
             sleep $((RANDOM % 8 + 2))
