@@ -1,4 +1,4 @@
-"""Hourly snapshots of audiobook recording, for the stats page (admin/audio.html).
+"""Hourly snapshots of audiobook recording, for the stats page (admin/listennow.html).
 
   python tools/audio_stats.py snapshot          append one snapshot of now to stats/audio-snapshots.json
   python tools/audio_stats.py backfill <git-dir> rebuild hourly history from audio-state/index.json's git history

@@ -1,6 +1,6 @@
 # Every hour, records a snapshot of audiobook recording (hours recorded, books done,
 # which farm computers are recording what) into stats/audio-snapshots.json.
-# The stats page admin/audio.html charts these snapshots.
+# The stats page admin/listennow.html charts these snapshots.
 name: Audio stats snapshot
 on:
   schedule:
