@@ -260,4 +260,9 @@ CONTEXT = {
  'The Book of Tea': [('Published 1906', [('United States', 'An earthquake and fire destroyed much of San Francisco in April.'), ('Japan', 'The Russo-Japanese War had ended with Japan’s victory the year before.')])],
  'Travels with a Donkey in the Cevennes': [('Published 1879', [('Southern Africa', 'British troops were defeated by the Zulu army at Isandlwana in January.'), ('United States', 'Thomas Edison demonstrated his electric light bulb at the end of the year.')]), ('Walked in 1878', [('France', 'Paris held a World’s Fair, where the head of the Statue of Liberty was shown.')])],
  'Black Beauty': [('Published November 1877', [('Britain', 'Queen Victoria had been proclaimed Empress of India on 1 January.'), ('United States', 'Thomas Edison invented the phonograph.')])],
+ 'Kwaidan': [('Published 1904', [('Japan', 'Japan went to war with Russia in February.'), ('United States', 'The World’s Fair opened in St. Louis in April.')])],
+ 'The Consolation of Philosophy': [('Written around 524', [('Italy', 'Theodoric the Great, king of the Ostrogoths, ruled Italy from Ravenna.')]), ('This translation 1897', [('Britain', 'Queen Victoria celebrated her Diamond Jubilee in June.')])],
+ 'Far from the Madding Crowd': [('Published 1874', [('Britain', 'Benjamin Disraeli became Prime Minister for the second time in February.'), ('France', 'The first Impressionist exhibition opened in Paris in April.')])],
+ 'The Natural History of Selborne': [('Published 1789', [('United States', 'George Washington became the first President in April.'), ('France', 'The Bastille was stormed in July, the start of the French Revolution.')])],
+ 'Just So Stories': [('Published 1902', [('Southern Africa', 'The Boer War ended in May.'), ('Britain', 'Edward VII was crowned in August.')])],
 }
