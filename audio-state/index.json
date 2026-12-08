@@ -5018,12 +5018,17 @@
     "r": "audio/gulliver-s-travels/024.mp3",
     "d": 1056.851,
     "t": "PART III. A VOYAGE TO LAPUTA, BALNIBARBI, LUGGNAGG, GLUBBDUBDRIB, AND JAPAN, CHAPTER I"
+   },
+   {
+    "r": "audio/gulliver-s-travels/025.mp3",
+    "d": 1616.141,
+    "t": "CHAPTER II"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 335.0,
-  "note": "About 45% of the book is recorded so far (through PART III. A VOYAGE TO LAPUTA, BALNIBARBI, LUGGNAGG, GLUBBDUBDRIB, AND JAPAN, CHAPTER I). One more chapter is added every 12 hours."
+  "size_mb": 354.5,
+  "note": "About 48% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
