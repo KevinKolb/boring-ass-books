@@ -6626,12 +6626,17 @@
     "r": "audio/the-call-of-the-wild/003.mp3",
     "d": 1621.689,
     "t": "Chapter IV. Who Has Won to Mastership"
+   },
+   {
+    "r": "audio/the-call-of-the-wild/004.mp3",
+    "d": 2733.374,
+    "t": "Chapter V. The Toil of Trace and Trail"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 95.6,
-  "note": "About 46% of the book is recorded so far (through Chapter IV. Who Has Won to Mastership). One more chapter is added every 12 hours."
+  "size_mb": 128.5,
+  "note": "About 66% of the book is recorded so far (through Chapter V. The Toil of Trace and Trail). One more chapter is added every 12 hours."
  },
  "persuasion": {
   "parts": [
