@@ -4948,12 +4948,17 @@
     "r": "audio/gulliver-s-travels/010.mp3",
     "d": 266.537,
     "t": "CHAPTER VII"
+   },
+   {
+    "r": "audio/gulliver-s-travels/011.mp3",
+    "d": 68.617,
+    "t": "ARTICLE I"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 130.9,
-  "note": "About 18% of the book is recorded so far (through CHAPTER VII). One more chapter is added every 12 hours."
+  "size_mb": 131.8,
+  "note": "About 19% of the book is recorded so far (through ARTICLE I). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
