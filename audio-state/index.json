@@ -7125,12 +7125,17 @@
     "r": "audio/siddhartha/010.mp3",
     "d": 2171.043,
     "t": "The Ferryman"
+   },
+   {
+    "r": "audio/siddhartha/011.mp3",
+    "d": 1626.627,
+    "t": "The Son"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 184.9,
-  "note": "About 80% of the book is recorded so far (through The Ferryman). One more chapter is added every 12 hours."
+  "size_mb": 204.5,
+  "note": "About 87% of the book is recorded so far (through The Son). One more chapter is added every 12 hours."
  },
  "the-legend-of-sleepy-hollow": {
   "parts": [
