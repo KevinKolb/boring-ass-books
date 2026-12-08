@@ -6859,12 +6859,17 @@
     "r": "audio/the-hound-of-the-baskervilles/014.mp3",
     "d": 2064.99,
     "t": "Chapter 14. The Hound of the Baskervilles"
+   },
+   {
+    "r": "audio/the-hound-of-the-baskervilles/015.mp3",
+    "d": 2058.621,
+    "t": "Chapter 15. A Retrospection"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 330.6,
-  "note": "About 98% of the book is recorded so far (through Chapter 14. The Hound of the Baskervilles). One more chapter is added every 12 hours."
+  "size_mb": 355.4,
+  "note": "Complete recording."
  },
  "the-velveteen-rabbit": {
   "parts": [
