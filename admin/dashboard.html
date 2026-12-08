@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BAB Dashboard</title>
+<style>
+:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--red:#e89a9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
+main{max-width:900px;margin:0 auto}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
+a{color:var(--gold)}
+.small{color:var(--mute);font-size:12.5px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.sub button{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;margin-left:8px}
+.tiles{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}.tgrp{min-width:0}.tgrp.farm{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}.tgl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}.tgt{display:flex;flex-wrap:wrap;gap:8px}.tgt .tile{flex:1 1 118px;min-width:0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font:400 28px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.tile b small{font-size:15px;color:var(--mute)}
+.tile span{color:var(--mute);font-size:13px}
+button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.tile:hover{border-color:#e8c98a77}button.tile[aria-pressed=true]{border-color:var(--gold)}button.tile[aria-pressed=true] span{color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.book{border-top:1px solid var(--line)}.book:first-child{border-top:0}
+.book:nth-child(even) .head{background:#162036}
+.row{display:grid;grid-template-columns:1fr 160px 28px;gap:16px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.row:hover{background:#1d2a44}
+.row .t{min-width:0}.row .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{width:96px;height:30px;display:block}.dots{width:160px;height:16px;display:block}
+.chips{display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:12px}
+.chip{display:inline-block;padding:0 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:18px}
+.chip.c{color:var(--good);border-color:#7fc8a055}.chip.p{color:var(--gold);border-color:#e8c98a55}.chip.z{color:var(--mute);border-color:#9aa4b844}
+.chip.rec{color:var(--good);border-color:#7fc8a088;background:#7fc8a014}
+.chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.remaking{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
+.head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
+.hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
+.chev{color:var(--mute);font-size:30px;line-height:1;text-align:center;transition:transform .15s}.row:hover .chev{color:var(--gold)}.open .chev{transform:rotate(90deg)}
+.det .tk{max-width:none;margin:12px 0 4px}.row .t em.tch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-style:normal}.row .t em.tch i{font-style:normal;font-size:12px;font-weight:600;line-height:20px;padding:0 9px;min-height:0}.chip.todo{color:#080d17;background:var(--gold);border-color:var(--gold)}
+.det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
+.det h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px;font-weight:600}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;font-size:14px;border-radius:6px;overflow:hidden}.det dt{color:var(--mute);padding:4px 14px 4px 8px}.det dd{margin:0;padding:4px 8px;font-variant-numeric:tabular-nums}.det dt:nth-of-type(odd),.det dt:nth-of-type(odd)+dd{background:#152036}
+.bar{height:8px;background:#1a2438;border-radius:4px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}.bar.done i{background:var(--good)}
+.big{width:100%;height:110px;display:block;margin:6px 0 2px}
+.big text{fill:var(--mute);font-size:10.5px}
+.err{color:#e7a07a;font-size:13px;margin:-14px 0 16px}
+h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px;font-weight:600}h2.sec:first-of-type{margin-top:6px}
+.todos{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.todo{padding:12px 14px;border-top:1px solid var(--line)}.todo:first-child{border-top:0}
+.todo b{font-weight:600}.todo .why{color:var(--mute);font-size:13px;margin:2px 0 0}.todo .kbtns{margin:8px 0 0}.todo .kb{padding:7px 12px;min-height:36px;font-size:14px}.todo.done{color:var(--mute)}
+.todo.more{display:none}.tdg{margin:0 0 14px}.tdh{font-weight:600;margin:0 0 6px}.tdh span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.tmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:10px 14px;margin:0 0 10px}.search:focus{outline:none;border-color:var(--gold)}
+.pane{display:block;margin:0 0 34px;scroll-margin-top:12px}#net{margin-top:0}
+.tk{max-width:560px}.tkhd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.tkhd b{font:400 22px/1.2 Georgia,serif}.tkbar{height:6px;background:#1a2438;border-radius:3px;overflow:hidden;margin:0 0 14px}.tkbar i{display:block;height:100%;background:var(--gold)}
+.tcard{background:var(--card);border:1px solid #e8c98a88;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}.tkind{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}.tname{font:400 26px/1.2 Georgia,serif}
+.tsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.tsteps li{display:flex;gap:10px;align-items:flex-start}.tsteps .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:9px}.tsteps .c{flex:1;min-width:0}.tsteps .kbtns{margin:0}.tsteps .kb{flex:1 1 auto;text-align:center}.tsteps p{margin:6px 0 0;font-size:14px;color:#c9cfdb}
+.tdone{min-height:52px;background:var(--gold);border:0;border-radius:12px;color:#080d17;font:inherit;font-size:17px;font-weight:600;cursor:pointer}.tkey{display:flex;flex-direction:column;gap:8px}.tkey[hidden]{display:none}.tkey input{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}.tnav{display:flex;justify-content:space-between;font-size:14px}.tnav button{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;padding:8px 0}
+.upnext{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:6px}.upnext button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:11px 14px;cursor:pointer;text-align:left}.upnext button:first-child{border-top:0}.upnext span{color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}.col{background:#0c1320;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}.col.you{background:#141b28;border-color:#e8c98a88}.col h3{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}.col.you h3{color:var(--gold)}.col.done h3{color:var(--good)}.col h3 span{font-weight:400}
+.bc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);font:inherit;cursor:pointer}.col.you .bc{border-color:#e8c98a55}.bc b{display:block;font-size:14px;font-weight:600}.bc span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.bc i{display:block;height:4px;background:#1a2438;border-radius:2px;margin-top:6px;overflow:hidden}.bc i em{display:block;height:100%;background:var(--gold)}.bmore{background:none;border:0;color:var(--gold);font:inherit;font-size:13px;text-align:left;cursor:pointer;padding:4px 2px}.bfoot{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}.bfoot button{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;padding:0}
+.legend{color:var(--mute);font-size:12.5px;margin:0 0 8px}
+.kitfile{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.kfname{font-weight:600;margin-bottom:6px}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.kb{display:inline-block;background:#1a2438;border:1px solid #e8c98a66;color:var(--gold);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px}
+.kb.ok{color:var(--good);border-color:#7fc8a088}
+.ktext,.ksteps{margin:6px 0;font-size:14px}.ktext summary,.ksteps summary{cursor:pointer;color:var(--mute);padding:4px 0}
+.ktext pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:240px;overflow:auto}
+.steps{margin:4px 0;padding-left:20px}.steps li{margin:3px 0}
+code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
+@media (max-width:560px){.chev{font-size:26px}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.dots{width:96px}.row{grid-template-columns:1fr 96px 22px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
+#net{margin:30px 0 0}#net h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}#net p.s{color:var(--mute);font-size:14px;margin:0 0 10px}
+#netmap{width:100%;display:block;background:#0c1320;border:1px solid #1d2840;border-radius:12px}
+#netmap text{font-family:system-ui,sans-serif;fill:#f1e9d6}#netmap .m{fill:#9aa4b8}
+#netmap .e{stroke:#2a3858;stroke-width:2;fill:none}#netmap .e.on{stroke:#7fc8a0;stroke-dasharray:6 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+#netmap .n{fill:#101826;stroke:#2a3858;stroke-width:1.5}#netmap .n.f{cursor:pointer}#netmap .n.on{stroke:#7fc8a0}#netmap .n.warn{stroke:#e8c98a}
+.farms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.fc{background:#101826;border:1px solid #1d2840;border-radius:10px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:14px}.fc.hl{border-color:#e8c98a}
+.fc b{font-size:16px}.fc i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#5b6478}.fc i.on{background:#7fc8a0}.fc i.warn{background:#e8c98a}
+.fc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0}.fc dt{color:#9aa4b8}.fc dd{margin:0}
+#netnote{color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13px;margin:8px 0 0}
+.head{display:flex;align-items:center;gap:10px;padding-right:12px}.head .row{display:block;flex:1;min-width:0}
+.pills{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
+.pl{font:inherit;font-size:12px;line-height:22px;padding:0 9px;border-radius:999px;border:1px solid #3a4868;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.pl.ghost{visibility:hidden}.cov{width:90px;border-radius:6px;display:block;margin:6px 0}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
+.pl.doing{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,#e8c98a33 var(--f,50%),transparent var(--f,50%))}
+.stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:150px}.sth .pl{cursor:default}
+.redo{margin-left:auto;background:none;border:1px solid #3a4868;color:var(--mute);border-radius:8px;font:inherit;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}.redo:hover{color:var(--gold);border-color:var(--gold)}
+.rmsg{background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}.rmsg p{margin:0 0 4px}
+.part{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}.tdw{margin:10px 0 4px}.tdw .tdone{width:100%}.tdw .tmsg{margin:4px 0 0}
+#keybox input{flex:1;min-width:200px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}
+@media (max-width:560px){.head{flex-wrap:wrap;padding:0 10px 10px}.head .row{flex-basis:100%;padding-bottom:4px}.pills{flex-wrap:wrap}.pl{font-size:11.5px;padding:0 7px}}
+</style></head><body><main>
+<p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← BAB Admin</a></p>
+<h1>BAB Dashboard</h1>
+<p class="sub" id="upd">Loading…</p>
+<div class="err" id="apierr"></div>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
+<div class="tiles" id="tiles"></div>
+<div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
+<p class="legend">Books that need you are on top, the first one open. Pills: Text → Cover → Audio → Live → Video → Short → Posted → Playlist (videos in parts) → Print. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
+<input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
+<div class="list" id="books"></div>
+</div>
+<p class="small" style="margin-top:24px">Data: <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">audio-state</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/stats/audio-snapshots.json">hourly snapshots</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/videos.json">videos</a> · <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/youtube/shorts.json">Shorts</a> · <a href="https://github.com/KevinKolb/boring-ass-books/actions">GitHub Actions</a></p>
+<script>
+var AUTHOR={},KTXT={},KN=0,OPEN={},AMB={"rain_gentle": "Rain", "rain_heavy": "Downpour", "rain_tin_roof": "Rain on a tin roof", "thunderstorm": "Thunderstorm", "ocean_waves": "Ocean waves", "creek": "Creek", "wind": "Wind", "fireplace": "Fireplace", "night_crickets": "Night crickets", "night_train": "Night train", "cat_purr": "Purring cat", "fan": "Fan", "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer Space"};
+function ambName(k){return AMB[k]||String(k||'').replace(/_/g,' ')}
+function vidName(s,v,f,n){var m=/-part(\d+)\.mp4$/.exec(f);return title(s)+(m?' (Part '+m[1]+' of '+n+')':'')+(AUTHOR[s]?' · '+AUTHOR[s]:'')+' · Ambience: '+ambName(v.ambience)}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+var REPO='KevinKolb/boring-ass-books',RAW=/^(localhost|127\.)/.test(location.hostname)?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',API='https://api.github.com/repos/'+REPO+'/';
+var GOTO=null,CLAIM_HOURS=12,BOOKS=[],TITLE={},IX={},SNAPS=[],COMMITS=[],FARMS=null,VIDS={},SHORTS={},LIVE=[],HIST={},filter='all',BOPEN={};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function ago(ms){var m=Math.round(ms/60000);if(m<1)return'just now';if(m<120)return m+' min ago';var h=m/60;return h<48?fmt(h,1)+' h ago':fmt(h/24,1)+' days ago'}
+function dur(h){var m=Math.round(h*60);return m<120?m+' min':fmt(h,1)+' h'}
+function title(s){return TITLE[s]||s.replace(/-/g,' ')}
+function get(u,json){var bust=(u.indexOf(RAW)===0?(u.indexOf('?')<0?'?':'&')+'v='+Math.floor(Date.now()/60000):'');
+  return fetch(u+bust,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return json===false?r.text():r.json()})}
+function parts(s){return(IX[s]||{}).parts||[]}
+function pct(s){var e=IX[s];if(!e||!parts(s).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var m=/About (\d+)%/.exec(e.note||'');return m?+m[1]:0}
+function hours(s){return parts(s).reduce(function(a,p){return a+(p.d||0)},0)/3600}
+function status(s){return pct(s)===100?'c':parts(s).length?'p':'z'}
+function recBy(s){return LIVE.filter(function(f){return!f.video&&f.slug===s})[0]}
+function vidBy(s){return LIVE.filter(function(f){return f.video&&f.slug===s})[0]}
+function vstatus(s){if(VIDS[s])return VIDS[s].remake?'remaking':VIDS[s].uploaded?'up':'made';if(vidBy(s))return'making';return status(s)==='c'?'wait':'none'}
+function parseCommit(c){var m=/^Audio: (\S+) section (\d+)(?: \((.*)\))?, about (\d+)% recorded(?:, on (.+))?$/.exec(c.commit.message.split('\n')[0]);
+  if(!m)return null;return{slug:m[1],n:+m[2],label:m[3]||'',pct:+m[4],who:m[5]||'',t:new Date(c.commit.committer.date)}}
+
+function loadAll(){
+  var core=Promise.all([get(RAW+'index.html',false),get(RAW+'audio-state/index.json'),get(RAW+'stats/audio-snapshots.json').catch(function(){return{snapshots:[]}}),get(RAW+'youtube/videos.json').catch(function(){return{}}),get(RAW+'youtube/shorts.json').catch(function(){return{}})])
+  .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];TITLE={};
+    BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');TITLE[b.slug]=b.t;AUTHOR[b.slug]=b.a||''});
+    IX=r[1];SNAPS=r[2].snapshots||[];VIDS=r[3]||{};SHORTS=r[4]||{};Object.keys(SHORTS).forEach(function(k){if(SHORTS[k].remake)delete SHORTS[k]});   // old Shorts waiting for their remake are hidden, so they can't be posted by mistake
+buildHist()});
+  var api=Promise.all([
+    get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
+    get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
+      return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/',''),vid=slug.indexOf('yt-')===0;
+        return{who:c.commit.message.split(' is recording')[0],slug:vid?slug.slice(3):slug,video:vid,t:new Date(c.commit.committer.date)}})}))})
+      .then(function(f){FARMS=f})
+  ]).then(function(){$('apierr').textContent=''},function(){FARMS=null;$('apierr').textContent='GitHub is not answering right now (it allows about 60 checks an hour), so "recording now" comes from the last hourly snapshot.'});
+  return core.then(function(){return api}).then(render,function(e){$('upd').textContent='Could not load: '+e.message});
+}
+
+// Per-book sections over time, from the hourly snapshots' "n" (sections gained since the previous snapshot).
+function buildHist(){HIST={};var run={};
+  SNAPS.forEach(function(sn){var t=+new Date(sn.t);Object.keys(sn.n||{}).forEach(function(k){run[k]=(run[k]||0)+sn.n[k];(HIST[k]=HIST[k]||[]).push([t,run[k]])})});
+  Object.keys(IX).forEach(function(k){(HIST[k]=HIST[k]||[]).push([Date.now(),parts(k).length])});
+}
+function liveFarms(now){
+  if(FARMS)return FARMS.filter(function(f){return(now-f.t)/36e5<CLAIM_HOURS});
+  var last=SNAPS[SNAPS.length-1];if(!last)return[];
+  return(last.f||[]).map(function(f){return{who:f[0],slug:f[1].replace(/^yt-/,''),video:/^yt-/.test(f[1]),t:new Date(new Date(last.t)-f[2]*36e5)}});
+}
+
+function render(){
+  var now=Date.now();LIVE=liveFarms(now);
+  var slugs=allSlugs(),tot=0,sec=0,c=0,p=0,z=0;
+  slugs.forEach(function(s){tot+=hours(s);sec+=parts(s).length;var st=status(s);st==='c'?c++:st==='p'?p++:z++});
+  var day=SNAPS.filter(function(s){return new Date(s.t)>=now-864e5})[0],added=day?tot-day.h:null,comps={};
+  LIVE.forEach(function(f){comps[f.who]=1});
+  var nv=Object.keys(VIDS).length,nu=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length;
+  var nup=Object.keys(VIDS).filter(function(k){return VIDS[k].uploaded}).length,nsh=Object.keys(SHORTS).length,nsp=Object.keys(SHORTS).filter(function(k){return!SHORTS[k].uploaded}).length;
+  var G=[['Books · text acquired',[[slugs.length,'All books','all'],[z,'Text ready, no audio yet','z']]],
+    ['Audio / Farms',[[p,'Audio recording','p'],[c+' <small>of '+slugs.length+'</small>','Audio recorded','c'],[fmt(tot,1)+' <small>h</small>','Hours of MP3','aud'],[Object.keys(comps).length,'Farms working now','rec'],[added==null?'–':'+'+fmt(added,1)+' <small>h</small>','MP3 recorded, last 24 h','day']]],
+    ['YouTube',[[nv+' <small>of '+c+'</small>','Video made','vid'],[Object.keys(VIDS).filter(function(k){return vstatus(k)==='made'}).length,'Video to upload','upl'],[nup,'On YouTube','onyt']]],
+    ['YouTube Shorts',[[nsh,'Short made','shm'],[nsp,'Shorts to post','sh']]]];
+  $('tiles').innerHTML=G.map(function(g){return'<div class="tgrp'+(g[2]?' '+g[2]:'')+'"><div class="tgl">'+g[0]+'</div><div class="tgt">'+g[1].map(function(t){return'<button class="tile" data-f="'+t[2]+'" aria-pressed="false"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>'}).join('')+'</div></div>'}).join('');
+  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
+  $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
+  $('rf').onclick=loadAll;
+  renderBooks(now);
+}
+function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
+
+// Row progress: the book's pipeline. Dots are finished steps; the line between two dots is the step in progress.
+var STEPS=['Text ready (PDF)','Audio recorded (MP3)','Video made (MP4)','On YouTube','Short made','Short posted'];
+function steps(s){var v=VIDS[s],sh=SHORTS[s],P=pct(s);
+  var done=[true,P===100,!!(v&&!v.remake)||!!(v&&v.remake&&v.uploaded),!!(v&&v.uploaded),!!sh,!!(sh&&sh.uploaded)];
+  var fill=[P/100,vidBy(s)||(v&&v.remake)?.5:0,0,0,0];   // partial progress on the line after each dot
+  var live=[!!recBy(s),!!vidBy(s),false,false,false];
+  return{done:done,fill:fill,live:live,P:P}}
+function dots(s){
+  var st=steps(s),W=160,H=16,y=H/2,pad=6,N=STEPS.length,gap=(W-2*pad)/(N-1),R=4.5,X=function(i){return pad+i*gap};
+  var all=st.done.every(Boolean),col=all?'#7fc8a0':'#e8c98a',lbl=[];
+  var out='',i;
+  for(i=0;i<N-1;i++){var f=st.done[i]&&st.done[i+1]?1:st.done[i]?st.fill[i]:0,x0=X(i)+R,x1=X(i+1)-R;
+    out+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#1d2840" stroke-width="2"/>';
+    if(f>0)out+='<line x1="'+x0+'" x2="'+(x0+(x1-x0)*f).toFixed(1)+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="2"'+(f<1&&st.live[i]?' stroke-dasharray="3 2"><animate attributeName="stroke-dashoffset" values="5;0" dur=".8s" repeatCount="indefinite"/></line>':'/>')}
+  for(i=0;i<N;i++){var t=STEPS[i]+(st.done[i]?': done':i===1&&st.P?': '+st.P+'% so far':': not yet');lbl.push(t);
+    out+='<circle cx="'+X(i)+'" cy="'+y+'" r="'+R+'" fill="'+(st.done[i]?col:'#101826')+'" stroke="'+(st.done[i]?col:'#3a4868')+'" stroke-width="1.5"><title>'+esc(t)+'</title></circle>'}
+  return'<svg class="dots" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title(s)+': '+lbl.join(', '))+'">'+out+'</svg>';
+}
+// Sections-over-time graph: one series, so no legend.
+function spark(s,w,h,big){
+  var pts=HIST[s]||[],tot=Math.max(1,parts(s).length),P=pct(s),col=P===100?'#7fc8a0':'#e8c98a';
+  if(!pts.length)return'<svg class="'+(big?'big':'spark')+'" viewBox="0 0 '+w+' '+h+'"><line x1="0" x2="'+w+'" y1="'+(h-1)+'" y2="'+(h-1)+'" stroke="#1d2840" stroke-width="2"/></svg>';
+  var full=P>0?Math.max(tot,Math.round(tot*100/P)):tot,t0=Math.min(pts[0][0],Date.now()-864e5),t1=Date.now(),L=big?30:1,B=big?16:1,T=big?6:2;
+  function X(t){return L+(t-t0)/(t1-t0)*(w-L-2)}function Y(v){return T+(h-T-B)-(Math.min(v,full)/full)*(h-T-B)}
+  var d='M'+X(t0).toFixed(1)+','+Y(0).toFixed(1);pts.forEach(function(q){d+='H'+X(q[0]).toFixed(1)+'V'+Y(q[1]).toFixed(1)});d+='H'+X(t1).toFixed(1);
+  var out='<svg class="'+(big?'big':'spark')+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-label="'+esc(title(s))+': '+P+'% recorded">';
+  if(big){[0,.5,1].forEach(function(f){var y=Y(full*f);out+='<line x1="'+L+'" x2="'+w+'" y1="'+y+'" y2="'+y+'" stroke="#1a2438"/><text x="'+(L-4)+'" y="'+(y+3.5)+'" text-anchor="end">'+Math.round(f*100)+'%</text>'});
+    var d0=new Date(t0);d0.setHours(0,0,0,0);for(var dd=+d0+864e5;dd<t1;dd+=864e5)out+='<text x="'+X(dd)+'" y="'+(h-3)+'" text-anchor="middle">'+new Date(dd).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</text>'}
+  else out+='<line x1="0" x2="'+w+'" y1="'+Y(full)+'" y2="'+Y(full)+'" stroke="#1d2840" stroke-dasharray="2 2"/>';
+  return out+'<path d="'+d+'V'+Y(0)+'H'+X(t0)+'Z" fill="'+col+'22"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(big?2:1.5)+'" vector-effect="non-scaling-stroke"/></svg>';
+}
+
+function inFilter(s){var st=status(s);return filter==='all'||filter===st||(filter==='rec'&&(recBy(s)||vidBy(s)))||(filter==='upl'&&vstatus(s)==='made')||(filter==='sh'&&SHORTS[s]&&!SHORTS[s].uploaded)||(filter==='vid'&&!!VIDS[s])||(filter==='onyt'&&!!(VIDS[s]&&VIDS[s].uploaded))||(filter==='shm'&&!!SHORTS[s])||(filter==='aud'&&parts(s).length>0)||(filter==='day'&&COMMITS.some(function(c){return c.slug===s&&Date.now()-c.t<864e5}))}
+function rankOf(s){if(recBy(s)||vidBy(s))return 0;if(vstatus(s)==='made')return 1;return{p:2,c:3,z:4}[status(s)]}
+var VL={up:'▶ Uploaded',made:'▶ To upload',making:'▶ Video being made',remaking:'▶ Being remade',wait:'▶ No video yet'};
+var WF='https://github.com/KevinKolb/boring-ass-books/actions/workflows/';
+// Things only Kevin can do: one task at a time (Tasks tab).
+var YTS='https://studio.youtube.com/',YTU='https://www.youtube.com/upload',TI=0,TASKS=[],SKIP={},SENT={},BALL={};
+try{SKIP=JSON.parse(localStorage.getItem('bab_skip')||'{}');SENT=JSON.parse(localStorage.getItem('bab_sent')||'{}')}catch(e){}
+function saveLS(){try{localStorage.setItem('bab_skip',JSON.stringify(SKIP));localStorage.setItem('bab_sent',JSON.stringify(SENT))}catch(e){}}
+function copyBtn(t,l){var k='k'+(KN++);KTXT[k]=t;return'<button class="kb copy" data-k="'+k+'" data-l="'+l+'">Copy '+l+'</button>'}
+function buildTasks(){var T=[],now=Date.now();
+  allSlugs().forEach(function(s){var v=VIDS[s],sh=SHORTS[s];
+    if(v&&!v.remake&&!v.uploaded)T.push({k:'v:'+s,s:s,type:'v'});
+    if(sh&&!sh.uploaded)T.push({k:'s:'+s,s:s,type:'s'});
+    if(v&&v.remake&&v.old_on_youtube&&v.uploaded)T.push({k:'d:'+s,s:s,type:'d'})});
+  // Hide what was just marked (until the data catches up, max 1 day); skipped ones go last.
+  T=T.filter(function(t){return!(SENT[t.k]&&now-SENT[t.k]<864e5)});
+  T.sort(function(a,b){return(SKIP[a.k]||0)-(SKIP[b.k]||0)||{d:0,v:1,s:2}[a.type]-{d:0,v:1,s:2}[b.type]||title(a.s).localeCompare(title(b.s))});
+  return T}
+function showTab(t){if(t==='farms')location.href='/admin/farms.html'}
+var TAB=(location.hash||'').slice(1),FIRST=true;
+function bookNo(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return i+1;return'?'}
+// ---- One row per book (or per video part): title + author, then a one-word pill per step. Tap a pill to open the book. ----
+var PK=['text','cover','audio','live','video','short','posted','playlist','print'];
+var PW={text:'Text',cover:'Cover',audio:'Audio',live:'Live',video:'Video',short:'Short',posted:'Posted',playlist:'Playlist',print:'Print'};
+var PH={text:'Text',cover:'Cover',audio:'Audio',live:'Live on the site',video:'Full video',short:'Short',posted:'Posted on YouTube',playlist:'Playlist',print:'Print'};
+function hidden(k){return!!(SENT[k]&&Date.now()-SENT[k]<864e5)}
+function book(s){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].slug===s)return BOOKS[i];return{}}
+function nParts(s){var v=VIDS[s];return v&&!v.remake?(v.files||[]).length:0}
+function partUp(s,i){var v=VIDS[s];return!!(v&&(v.uploaded||(v.uploaded_parts||[]).indexOf(i)>=0))}
+function buyPrint(s){var b=(book(s).buy)||{};return b.paperback||b.hardcover||b.amazon||''}
+function vidUp(s,part){var v=VIDS[s];return!!(v&&!v.remake&&(part?partUp(s,part)||hidden('v:'+s+':'+part)||hidden('v:'+s):v.uploaded||hidden('v:'+s)))}
+function shortUp(s){var sh=SHORTS[s];return!sh||!!sh.uploaded||hidden('s:'+s)}
+function delOld(s){var v=VIDS[s];return!!(v&&v.remake&&v.old_on_youtube&&v.uploaded&&!hidden('d:'+s))}
+function pills(s,part){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=IX[s]||{},b=book(s),st={};
+  st.text='done';
+  st.cover=b.needsCover?'you':'done';
+  st.audio=e.redo?'doing':P===100?'done':(n||recBy(s))?'doing':'wait';
+  st.live=!b.needsCover&&n?'done':'wait';
+  st.video=v&&!v.remake?'done':(vidBy(s)||(v&&v.remake))?'doing':'wait';
+  st.short=sh?'done':'wait';
+  st.posted=delOld(s)?'you':!v||v.remake?'wait':vidUp(s,part)&&(part>1||shortUp(s))?'done':'you';
+  st.playlist=nParts(s)>1?(v.playlist||hidden('p:'+s)?'done':v.uploaded?'you':'wait'):'none';
+  st.print=buyPrint(s)?'done':'wait';
+  return st}
+function needsYou(s,part){var p=pills(s,part);return PK.some(function(k){return p[k]==='you'})}
+function pillRow(s,part){var p=pills(s,part),P=pct(s);
+  return'<span class="pills">'+PK.map(function(k){if(p[k]==='none')return'<span class="pl ghost">'+PW[k]+'</span>';var fill=k==='audio'&&p[k]==='doing'?' style="--f:'+P+'%"':'';
+    return'<button class="pl '+p[k]+'" data-go="'+k+'"'+fill+' title="'+esc(PH[k]+': '+{done:'done',doing:'in progress',you:'needs you',wait:'not yet'}[p[k]])+'">'+PW[k]+'</button>'}).join('')+'</span>'}
+function renderBooks(now){
+  KTXT={};KN=0;TASKS=buildTasks();
+  var slugs=allSlugs(),q=(($('q')||{}).value||'').trim().toLowerCase(),TO={},R=[];TASKS.forEach(function(t,i){if(!(t.s in TO))TO[t.s]=i});
+  $('tiles').querySelectorAll('button.tile').forEach(function(b){b.setAttribute('aria-pressed',filter===b.dataset.f)});
+  slugs.filter(inFilter).filter(function(s){return!q||(title(s)+' '+(AUTHOR[s]||'')).toLowerCase().indexOf(q)>=0}).forEach(function(s){var n=nParts(s);
+    if(n>1)for(var i=1;i<=n;i++)R.push({s:s,p:i,k:s+'#'+i});else R.push({s:s,p:0,k:s})});
+  var todo=R.filter(function(r){return needsYou(r.s,r.p)});
+  if($('tcount'))$('tcount').textContent=todo.length?'· '+todo.length+' need you':'· nothing needs you';
+  R.sort(function(a,b){var x=needsYou(a.s,a.p)?(a.s in TO?TO[a.s]:900):1e4+rankOf(a.s)*1e3,y=needsYou(b.s,b.p)?(b.s in TO?TO[b.s]:900):1e4+rankOf(b.s)*1e3;return x-y||title(a.s).localeCompare(title(b.s))||a.p-b.p});
+  if(FIRST&&R.length&&needsYou(R[0].s,R[0].p)){FIRST=false;BOPEN[R[0].k]=true}
+  $('books').innerHTML=R.map(function(r){var s=r.s,k=r.k,n=nParts(s);
+    return'<div class="book'+(BOPEN[k]?' open':'')+'" data-k="'+esc(k)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[k]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+(r.p?' <em class="pt">Part '+r.p+' of '+n+'</em>':'')+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+pillRow(s,r.p)+'</div>'
+      +(BOPEN[k]?'<div class="det">'+bookBody(s,now,r.p)+'</div>':'')+'</div>'}).join('')
+    ||'<p class="small" style="padding:14px">No books here.</p>';
+  $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var k=b.closest('.book').dataset.k;BOPEN[k]=!BOPEN[k];renderBooks(Date.now())}});
+  $('books').querySelectorAll('button.pl').forEach(function(b){b.onclick=function(){var k=b.closest('.book').dataset.k;BOPEN[k]=true;GOTO=k+':'+b.dataset.go;renderBooks(Date.now())}});
+  bindActs($('books'));
+  if(GOTO){var g=GOTO.split(':'),el=document.querySelector('.book[data-k="'+g[0]+'"] .go-'+g[1]);GOTO=null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=KTXT[b.dataset.k],done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy '+b.dataset.l.toLowerCase();b.classList.remove('ok')},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}}});
+}
+// ---- An open book: every step, done or not. Finished steps have a Redo button. ----
+var REDO={text:['msg','The text is rebuilt by Claude. Tell Claude in your project: "redo the text for this book".'],
+  cover:['msg','Send Claude the new cover art in your project, and it replaces this one.'],
+  audio:['run','Records the whole book again from the start. The old audio keeps playing until each chapter is replaced, then the video is made again.'],
+  video:['run','Makes a new video. When you post it, you also delete the old one on YouTube.'],
+  short:['run','Makes a new Short. When you post it, you also delete the old one on YouTube.']};
+function sec(s,k,st,label,body){return'<section class="stp go-'+k+'"><div class="sth"><h3>'+PH[k]+'</h3><span class="pl '+st+'">'+label+'</span>'
+  +(st==='done'&&REDO[k]?'<button class="redo" data-redo="'+k+'" data-s="'+esc(s)+'">Redo</button>':'')+'</div><div class="rmsg" hidden></div>'+body+'</section>'}
+function copies(p){return p?'<div class="kbtns">'+copyBtn(p.title,'title')+copyBtn(p.description,'description')+copyBtn(p.tags,'tags')+'</div>':''}
+function bookBody(s,now,part){var p=pills(s,part),P=pct(s),n=parts(s).length,r=recBy(s),v=VIDS[s],sh=SHORTS[s],mk=vidBy(s),e=IX[s]||{},b=book(s),h='';
+  var LBL={done:'Done',doing:'In progress',you:'Needs you',wait:'Not yet'};
+  // Text
+  h+=sec(s,'text','done','Done','<p><a href="/books/'+esc(s)+'/">Book page</a> &nbsp;·&nbsp; '+esc(AUTHOR[s]||'')+'</p>');
+  // Cover
+  h+=sec(s,'cover',p.cover,LBL[p.cover],p.cover==='done'?(b.cover?'<img class="cov" src="/'+esc(b.cover)+'" alt="" loading="lazy">':'<p>Your cover is in.</p>')
+    :'<p>This book is on a placeholder cover. Send Claude your cover art in your project. The book goes live once it has your cover and its first recorded chapter.</p>');
+  // Audio
+  var mine=COMMITS.filter(function(c){return c.slug===s}),lastC=mine[0],a='<div class="bar'+(P===100?' done':'')+'"><i style="width:'+P+'%"></i></div><dl>'
+    +'<dt>Status</dt><dd>'+(e.redo&&P<100?'Being recorded again, '+P+'% so far':P===100?'Complete':n?P+'% recorded':'Not started')+'</dd>'
+    +(n?'<dt>Recorded</dt><dd>'+n+' section'+(n===1?'':'s')+', '+fmt(hours(s),1)+' hours</dd>':'');
+  if(r){var recent=mine.filter(function(c){return now-c.t<3*36e5}),rate=null,gap=null;
+    if(recent.length>=2){var x=recent[recent.length-1],y=recent[0],hrs=(y.t-x.t)/36e5;if(hrs>0){rate=(y.pct-x.pct)/hrs;gap=hrs*60/(recent.length-1)}}
+    a+='<dt>Recording now</dt><dd>on '+esc(r.who)+'</dd>';
+    if(gap)a+='<dt>Pace</dt><dd>a section every '+dur(gap/60)+', '+fmt(rate,1)+'% an hour</dd>';
+    if(rate>0&&P<100){var left=(100-P)/rate;a+='<dt>Done in</dt><dd>about '+dur(left)+' ('+new Date(now+left*36e5).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+')</dd>'}}
+  if(lastC)a+='<dt>Last section</dt><dd>#'+lastC.n+(lastC.label?' · '+esc(lastC.label):'')+', '+ago(now-lastC.t)+(lastC.who?' on '+esc(lastC.who):'')+'</dd>';
+  a+='</dl>';
+  if(P<100&&!r)a+='<p class="hint">To record it next: on a farm computer, run <b>book.bat</b> and type <b>'+bookNo(s)+'</b>. Farms running <b>run.bat</b> pick books on their own.</p>';
+  if(n)a+=spark(s,Math.max(280,Math.min(860,innerWidth-70)),110,true);
+  h+=sec(s,'audio',p.audio,p.audio==='doing'?(e.redo?'Redoing':P+'%'):LBL[p.audio],a);
+  // Live
+  h+=sec(s,'live',p.live,LBL[p.live],p.live==='done'?'<p>Live: <a href="/books/'+esc(s)+'/">book page</a>.</p>'
+    :'<p class="small">Goes live on its own once it has '+(b.needsCover&&!n?'your cover and its first recorded chapter':b.needsCover?'your cover':'its first recorded chapter')+'.</p>');
+  // Video
+  var files=(v&&v.files)||[],NF=files.length,vb;
+  if(v&&v.remake)vb='<p>Being made again'+(mk?' on '+esc(mk.who)+', started '+ago(now-mk.t):P<100?', after the audio is finished':', waiting for a farm')+'.</p>';
+  else if(v)vb='<dl><dt>Made</dt><dd>'+esc(v.made||'')+' on '+esc(v.computer||'')+'</dd><dt>Background</dt><dd>'+esc(ambName(v.ambience))+'</dd><dt>Files</dt><dd>'+(NF>1?NF+' parts':'1 video')+'</dd></dl>';
+  else if(mk)vb='<p>Being made on '+esc(mk.who)+', started '+ago(now-mk.t)+'.</p>';
+  else vb='<p class="small">'+(P===100?'Waiting for a farm to make it.':'Made once the whole book is recorded.')+'</p>';
+  h+=sec(s,'video',p.video,LBL[p.video],vb);
+  // Short
+  h+=sec(s,'short',p.short,LBL[p.short],sh?'<dl><dt>Made</dt><dd>'+esc(sh.made||'')+'</dd><dt>Background</dt><dd>'+esc(ambName(sh.ambience))+'</dd></dl>':'<p class="small">'+(n?'Made from the opening chapter soon.':'Made once the book has some audio.')+'</p>');
+  // Posted: the full video (or this part) and the Short, one Done for both
+  var pb='',dl=(v&&v.download)||{},paste=(v&&v.paste)||{},th=v&&(dl[v.thumbnail]||dl['thumbnail.jpg']),doV=v&&!v.remake&&!vidUp(s,part),doS=part<=1&&sh&&!shortUp(s);
+  if(delOld(s)){pb='<p>A new video is being made. Delete the old one on YouTube now or after you post the new one.</p><div class="kbtns"><a class="kb" href="'+YTS+'" target="_blank" rel="noopener">Open YouTube Studio</a></div><p class="small">Content, the old video\'s ⋮ menu, Delete forever.</p>'
+    +'<div class="tdw"><button class="tdone" data-del="'+esc(s)+'">Done, the old one is deleted</button></div>'}
+  else if(p.posted==='you'){
+    if(doV){if(v.old_on_youtube)pb+='<p class="hint">The old version is still on YouTube. Delete it after you post this one (YouTube Studio, Content, ⋮, Delete forever).</p>';
+      files.forEach(function(f,i){if(part&&i+1!==part)return;var pp=paste[f];
+        pb+='<div class="part"><div class="kfname">'+(NF>1?'Full video, Part '+(i+1)+' of '+NF:'Full video')+'</div>'
+          +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(NF>1?'Part '+(i+1):'Video')+'</a>':'<span class="small">Download link appears after '+esc(v.computer||'the farm')+'\'s next chapter.</span>')+(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')+'</div></div></li>'
+          +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
+          +(pp?'<li><span class="n">3</span><div class="c">'+copies(pp)+'</div></li>':'')
+          +'<li><span class="n">'+(pp?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p></div></li></ol></div>'})}
+    if(doS){var sp=sh.paste||{};
+      pb+='<div class="part"><div class="kfname">Short</div>'+(sh.old_on_youtube?'<p class="hint">The old Short is still on YouTube. Delete it after you post this one.</p>':'')
+        +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(sh.download?'<a class="kb" href="'+esc(sh.download)+'">⬇ Short</a>':'<span class="small">No download link yet.</span>')+'</div></div></li>'
+        +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
+        +(sp.title?'<li><span class="n">3</span><div class="c">'+copies(sp)+'</div></li>':'')
+        +'<li><span class="n">'+(sp.title?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Related video: the full '+esc(title(s))+' video.</p></div></li></ol></div>'}
+    pb+='<div class="tdw"><button class="tdone tpost" data-s="'+esc(s)+'" data-part="'+(part||'')+'" data-v="'+(doV?1:0)+'" data-sh="'+(doS?1:0)+'">Done, '+(doV&&doS?'both are':'it\'s')+' on YouTube</button><p class="small tmsg"></p></div>'}
+  else if(p.posted==='done')pb='<p>'+(part?'Part '+part+' is on YouTube':'Full video on YouTube'+(v.uploaded_on?' since '+esc(v.uploaded_on):''))+(part>1?'':sh?'. Short posted'+(sh.uploaded_on?' '+esc(sh.uploaded_on):''):'. No Short yet')+'.</p>';
+  else pb='<p class="small">Posted once the full video is made.</p>';
+  h+=sec(s,'posted',p.posted,LBL[p.posted],pb);
+  // Playlist (videos in parts)
+  if(p.playlist!=='none')h+=sec(s,'playlist',p.playlist,LBL[p.playlist],p.playlist==='done'?'<p>All '+NF+' parts are in the playlist <b>'+esc(title(s))+'</b>.</p>'
+    :p.playlist==='you'?'<div class="kbtns">'+copyBtn(title(s),'playlist name')+'<a class="kb" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio</a></div><p>Content, Playlists, New playlist: paste the name and make it Public. Then add all '+NF+' parts in order.</p>'
+      +'<div class="tdw"><button class="tdone tplay" data-s="'+esc(s)+'">Done, all parts are in the playlist</button><p class="small tmsg"></p></div>'
+    :'<p class="small">Once all '+NF+' parts are posted, they go into one playlist named <b>'+esc(title(s))+'</b>.</p>');
+  // Print
+  var bu=b.buy||{};
+  h+=sec(s,'print',p.print,p.print==='done'?'Listed':'Not listed',p.print==='done'?'<p>'+[['paperback','Paperback'],['hardcover','Hardcover'],['amazon','Amazon']].filter(function(x){return bu[x[0]]}).map(function(x){return'<a href="'+esc(bu[x[0]])+'" target="_blank" rel="noopener">'+x[1]+'</a>'}).join(' &nbsp;·&nbsp; ')+'</p>'
+    :'<p class="small">Not listed in print yet. The print-ready KDP files are in the book\'s folder (books/'+esc(s)+'/, ending in -kdp). When it\'s live on Amazon, send Claude the links.</p>');
+  return h}
+// ---- Buttons that start a GitHub workflow, with a key saved on this device only ----
+function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
+function dispatch(wf,inputs){
+  return fetch('https://api.github.com/repos/KevinKolb/boring-ass-books/actions/workflows/'+wf+'/dispatches',{method:'POST',
+    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:inputs})})
+    .then(function(r){if(!r.ok){var e=new Error('GitHub '+r.status);e.status=r.status;throw e}})}
+var KEYNEXT=null;
+function withKey(fn){if(ghTok())return fn();KEYNEXT=fn;var k=$('keybox');k.hidden=false;k.scrollIntoView({behavior:'smooth',block:'center'});k.querySelector('input').focus()}
+function keyFail(e,msg){if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
+  else msg.textContent='Could not reach GitHub. Try again in a moment.'}
+function bindActs(box){
+  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){SENT['d:'+b.dataset.del]=Date.now();saveLS();renderBooks(Date.now())}});
+  box.querySelectorAll('.tpost').forEach(function(b){b.onclick=function(){var s=b.dataset.s,part=b.dataset.part,msg=b.parentNode.querySelector('.tmsg');
+    withKey(function(){b.disabled=true;msg.textContent='Marking it…';var go=Promise.resolve();
+      if(b.dataset.v==='1')go=go.then(function(){return dispatch('youtube-uploaded.yml',part?{book:s,part:part}:{book:s})}).then(function(){SENT[part?'v:'+s+':'+part:'v:'+s]=Date.now()});
+      if(b.dataset.sh==='1')go=go.then(function(){return dispatch('youtube-shorts.yml',{action:'Mark uploaded',book:s})}).then(function(){SENT['s:'+s]=Date.now()});
+      go.then(function(){saveLS();msg.textContent='Marked ✓ The download copies are cleared too. This catches up in a minute or two.';setTimeout(function(){renderBooks(Date.now())},1800)},
+        function(e){saveLS();b.disabled=false;keyFail(e,msg)})})}});
+  box.querySelectorAll('.tplay').forEach(function(b){b.onclick=function(){var s=b.dataset.s,msg=b.parentNode.querySelector('.tmsg');
+    withKey(function(){b.disabled=true;msg.textContent='Marking it…';
+      dispatch('youtube-uploaded.yml',{book:s,part:'playlist'}).then(function(){SENT['p:'+s]=Date.now();saveLS();msg.textContent='Marked ✓';setTimeout(function(){renderBooks(Date.now())},1500)},function(e){b.disabled=false;keyFail(e,msg)})})}});
+  box.querySelectorAll('.redo').forEach(function(b){b.onclick=function(){var k=b.dataset.redo,s=b.dataset.s,m=b.closest('.stp').querySelector('.rmsg'),R=REDO[k];
+    m.hidden=false;
+    if(R[0]==='msg'){m.innerHTML='<p>'+R[1]+'</p>';return}
+    m.innerHTML='<p>'+R[1]+'</p><div class="kbtns"><button class="kb rgo">Yes, redo the '+PH[k].toLowerCase()+'</button><button class="kb rno">Cancel</button></div><p class="small rst"></p>';
+    m.querySelector('.rno').onclick=function(){m.hidden=true};
+    m.querySelector('.rgo').onclick=function(){var go=this,st=m.querySelector('.rst');withKey(function(){go.disabled=true;st.textContent='Starting it…';
+      var call=k==='audio'?dispatch('admin-redo.yml',{step:'audio',book:s}):k==='video'?dispatch('admin-redo.yml',{step:'video',book:s}):dispatch('youtube-shorts.yml',{action:'Make',book:s});
+      call.then(function(){st.textContent='Started ✓ This page shows it within a few minutes.'},function(e){go.disabled=false;keyFail(e,st)})})}}});
+}
+function openBook(s){var k=nParts(s)>1?s+'#1':s;BOPEN[k]=true;filter='all';$('q').value='';GOTO=k+':head';renderBooks(Date.now())}
+$('q').oninput=function(){renderBooks(Date.now())};
+$('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
+if(TAB==='farms')location.replace('/admin/farms.html');
+else if(TAB)history.replaceState(null,'',location.pathname);
+loadAll();
+setInterval(function(){if(!document.hidden)loadAll()},5*60000);
+</script></main></body></html>

@@ -241,7 +241,7 @@ def publish_video(slug, entry):
 
 def paste_texts(out, files):
     """Title, description and tags of each video file, read from the .txt make_youtube.py wrote next to it,
-    so the stats page (admin/listennow.html) can offer them with copy buttons."""
+    so the stats page (admin/dashboard.html) can offer them with copy buttons."""
     res = {}
     for f in files:
         try:

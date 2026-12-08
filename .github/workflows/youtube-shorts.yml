@@ -6,7 +6,7 @@
 #   Remake all               every book again (after a change to how Shorts look or sound)
 #   Mark uploaded + book     after posting it on YouTube: marks it and deletes its download
 # Each finished Short (<book>-short.mp4) goes on the release "shorts" (downloadable on a phone) and into
-# youtube/shorts.json, which the Listen Now Admin page shows with Copy buttons.
+# youtube/shorts.json, which the BAB Dashboard shows with Copy buttons.
 name: YouTube Shorts
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: youtube-shorts
+  group: youtube-shorts-${{ inputs.action == 'Mark uploaded' && inputs.book || 'make' }}   # a Mark uploaded never waits behind (or cancels) another
   cancel-in-progress: false
 jobs:
   shorts:

@@ -9,7 +9,7 @@ on:
         description: 'Book that is now on YouTube (name or title, e.g. peter-pan)'
         required: true
       part:
-        description: 'Only this part of a multi-part video (1, 2, ...). Empty = the whole video'
+        description: 'Only this part of a multi-part video (1, 2, ...), or playlist. Empty = the whole video'
         required: false
   push:
     branches: [main]
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: youtube-uploaded
+  group: youtube-uploaded-${{ inputs.book || 'push' }}-${{ inputs.part || 'all' }}   # one queue per book and part, so quick taps on several never cancel each other
   cancel-in-progress: false
 jobs:
   cleanup:

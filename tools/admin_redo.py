@@ -1,4 +1,4 @@
-"""Redo a step for one book, from the Listen Now Admin page (workflow "Admin redo").
+"""Redo a step for one book, from the BAB Dashboard (workflow "Admin redo").
 
   python tools/admin_redo.py audio <book>   record the whole book again from the start. The old
                                             sections keep playing until each is replaced; the video
