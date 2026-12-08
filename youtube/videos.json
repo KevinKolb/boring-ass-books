@@ -528,6 +528,28 @@
   },
   "thumbnail": "The-Autobiography-of-Benjamin-Franklin.jpg"
  },
+ "the-call-of-the-wild": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-call-of-the-wild",
+  "ambience": "night_crickets",
+  "files": [
+   "the-call-of-the-wild.mp4"
+  ],
+  "made": "2026-12-07",
+  "uploaded": false,
+  "paste": {
+   "the-call-of-the-wild.mp4": {
+    "title": "The Call of the Wild by Jack London | Full Audiobook for Sleep | Night crickets | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-call-of-the-wild/\nMore sleepy books: https://boringassbooks.com\n\nThe Call of the Wild by Jack London (1903), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA pampered California dog is stolen and sold to pull sleds in the Yukon gold rush. Snow, more snow, and a very good dog.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-call-of-the-wild/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I. Into the Primitive\n32:09 Chapter II. The Law of Club and Fang\n1:00:49 Chapter III. The Dominant Primordial Beast\n1:44:57 Chapter IV. Who Has Won to Mastership\n2:11:58 Chapter V. The Toil of Trace and Trail\n2:57:32 Chapter VI. For the Love of a Man\n3:38:31 Chapter VII. The Sounding of the Call",
+    "tags": "The Call of the Wild, Jack London, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, adventure, animals, short"
+   }
+  },
+  "download": {
+   "the-call-of-the-wild.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-call-of-the-wild/the-call-of-the-wild.mp4",
+   "The-Call-of-the-Wild.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-call-of-the-wild/The-Call-of-the-Wild.jpg"
+  },
+  "thumbnail": "The-Call-of-the-Wild.jpg"
+ },
  "the-crowd": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-crowd",
