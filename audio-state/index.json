@@ -7095,12 +7095,17 @@
     "r": "audio/siddhartha/006.mp3",
     "d": 2358.558,
     "t": "Kamala"
+   },
+   {
+    "r": "audio/siddhartha/007.mp3",
+    "d": 1497.401,
+    "t": "With the Childlike People"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 95.9,
-  "note": "About 45% of the book is recorded so far (through Kamala). One more chapter is added every 12 hours."
+  "size_mb": 114.0,
+  "note": "About 54% of the book is recorded so far (through With the Childlike People). One more chapter is added every 12 hours."
  },
  "the-legend-of-sleepy-hollow": {
   "parts": [
