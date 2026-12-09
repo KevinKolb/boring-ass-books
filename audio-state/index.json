@@ -8020,12 +8020,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/001.mp3",
     "d": 25.917,
     "t": "Velay"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/002.mp3",
+    "d": 954.846,
+    "t": "The Donkey, the Pack, and the Pack-Saddle"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 2.0,
-  "note": "About 2% of the book is recorded so far (through Velay). One more chapter is added every 12 hours."
+  "size_mb": 13.6,
+  "note": "About 5% of the book is recorded so far (through The Donkey, the Pack, and the Pack-Saddle). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
