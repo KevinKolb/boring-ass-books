@@ -7814,12 +7814,17 @@
     "r": "audio/the-moonstone/000.mp3",
     "d": 20.081,
     "t": "Prologue"
+   },
+   {
+    "r": "audio/the-moonstone/001.mp3",
+    "d": 100.862,
+    "t": "I"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 0.4,
-  "note": "About 1% of the book is recorded so far (through Prologue). One more chapter is added every 12 hours."
+  "size_mb": 1.7,
+  "note": "About 1% of the book is recorded so far (through I). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
