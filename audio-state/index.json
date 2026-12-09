@@ -7763,12 +7763,17 @@
     "r": "audio/the-book-of-tea/005.mp3",
     "d": 1742.041,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/the-book-of-tea/006.mp3",
+    "d": 686.59,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 113.1,
-  "note": "About 91% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 121.5,
+  "note": "Complete recording."
  },
  "far-from-the-madding-crowd": {
   "parts": [
