@@ -7404,12 +7404,17 @@
     "r": "audio/the-compleat-angler/010.mp3",
     "d": 2028.953,
     "t": "The Fourth Day (continued)"
+   },
+   {
+    "r": "audio/the-compleat-angler/011.mp3",
+    "d": 342.291,
+    "t": "Chapter VI"
    }
   ],
   "sample": true,
   "sd": 19,
-  "size_mb": 192.2,
-  "note": "About 56% of the book is recorded so far (through The Fourth Day (continued)). One more chapter is added every 12 hours."
+  "size_mb": 196.5,
+  "note": "About 56% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
  },
  "cranford": {
   "parts": [
