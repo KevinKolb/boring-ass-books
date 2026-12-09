@@ -7519,12 +7519,17 @@
     "r": "audio/the-compleat-angler/025.mp3",
     "d": 540.665,
     "t": "Chapter XX"
+   },
+   {
+    "r": "audio/the-compleat-angler/026.mp3",
+    "d": 2207.739,
+    "t": "Chapter XXI"
    }
   ],
   "sample": true,
   "sd": 19,
-  "size_mb": 354.4,
-  "note": "About 96% of the book is recorded so far (through Chapter XX). One more chapter is added every 12 hours."
+  "size_mb": 381.1,
+  "note": "Complete recording."
  },
  "cranford": {
   "parts": [
