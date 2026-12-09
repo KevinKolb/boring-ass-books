@@ -8160,11 +8160,16 @@
     "r": "audio/the-wonderful-adventures-of-nils/000.mp3",
     "d": 1146.033,
     "t": "The Boy, The Elf"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/001.mp3",
+    "d": 1199.427,
+    "t": "The Wild Geese"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 13.8,
-  "note": "About 1% of the book is recorded so far (through The Boy, The Elf). One more chapter is added every 12 hours."
+  "size_mb": 28.2,
+  "note": "About 3% of the book is recorded so far (through The Wild Geese). One more chapter is added every 12 hours."
  }
 }
