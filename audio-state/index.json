@@ -7359,12 +7359,17 @@
     "r": "audio/the-compleat-angler/005.mp3",
     "d": 806.553,
     "t": "The Third Day"
+   },
+   {
+    "r": "audio/the-compleat-angler/006.mp3",
+    "d": 934.867,
+    "t": "Chapter III"
    }
   ],
   "sample": true,
   "sd": 19,
-  "size_mb": 87.4,
-  "note": "About 25% of the book is recorded so far (through The Third Day). One more chapter is added every 12 hours."
+  "size_mb": 98.8,
+  "note": "About 28% of the book is recorded so far (through Chapter III). One more chapter is added every 12 hours."
  },
  "cranford": {
   "parts": [
