@@ -5203,12 +5203,17 @@
     "r": "audio/gulliver-s-travels/038.mp3",
     "d": 1001.507,
     "t": "CHAPTER IV"
+   },
+   {
+    "r": "audio/gulliver-s-travels/039.mp3",
+    "d": 1211.869,
+    "t": "CHAPTER V"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 523.4,
-  "note": "About 78% of the book is recorded so far (through CHAPTER IV). One more chapter is added every 12 hours."
+  "size_mb": 538.1,
+  "note": "About 80% of the book is recorded so far (through CHAPTER V). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
