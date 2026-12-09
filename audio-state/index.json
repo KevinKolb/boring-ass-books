@@ -8485,11 +8485,16 @@
     "r": "audio/the-wonderful-adventures-of-nils/002.mp3",
     "d": 709.433,
     "t": "The Big Checked Cloth"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/003.mp3",
+    "d": 1581.459,
+    "t": "Akka from Kebnekaise, Evening"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 36.8,
-  "note": "About 4% of the book is recorded so far (through The Big Checked Cloth). One more chapter is added every 12 hours."
+  "size_mb": 55.9,
+  "note": "About 6% of the book is recorded so far (through Akka from Kebnekaise, Evening). One more chapter is added every 12 hours."
  }
 }
