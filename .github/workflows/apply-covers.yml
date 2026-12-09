@@ -16,7 +16,12 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
+      # Always start from the newest main, not the commit that triggered this run: when two
+      # covers land a minute apart, the second run would otherwise redo the first cover and
+      # conflict with what the first run already pushed.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Anything to do?
         id: any
         run: |
@@ -45,4 +50,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git commit -m "New cover art in place:$SLUGS"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main; then git push && exit 0
+            else
+              # Another run already put a cover in place: drop this commit, redo from the newest main.
+              git rebase --abort; git reset -q --hard origin/main
+              python3 tools/apply_cover.py | tee /tmp/apply.log
+              s=$(grep '^APPLIED:' /tmp/apply.log | cut -d: -f2)
+              [ -z "$(echo $s)" ] && exit 0
+              python3 tools/make_share.py --only $s
+              for x in $s; do git add "books/$x"; done
+              git add -A covers/inbox get index.html
+              git commit -qm "New cover art in place:$s"
+            fi
+            sleep 5
+          done; exit 1
