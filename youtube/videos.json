@@ -174,6 +174,42 @@
   "uploaded_on": "2026-12-06",
   "thumbnail": "Frankenstein.jpg"
  },
+ "great-expectations": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\great-expectations",
+  "ambience": "brown_noise",
+  "files": [
+   "great-expectations-part1.mp4",
+   "great-expectations-part2.mp4",
+   "great-expectations-part3.mp4"
+  ],
+  "made": "2026-12-08",
+  "uploaded": false,
+  "paste": {
+   "great-expectations-part1.mp4": {
+    "title": "Great Expectations (Part 1 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/great-expectations/\nMore sleepy books: https://boringassbooks.com\n\nGreat Expectations by Charles Dickens (1861), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn orphan, a convict on the marsh, a jilted woman in a stopped-clock wedding dress. Long, foggy, and Victorian to the bone.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/great-expectations/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n15:04 Chapter II\n43:31 Chapter III\n59:27 Chapter IV\n1:28:08 Chapter V\n2:02:30 Chapter VI\n2:08:56 Chapter VII\n2:42:20 Chapter VIII\n3:21:01 Chapter IX\n3:43:09 Chapter X\n4:04:31 Chapter XI\n4:48:52 Chapter XII\n5:07:28 Chapter XIII\n5:31:30 Chapter XIV\n5:38:13 Chapter XV\n6:14:07 Chapter XVI\n6:30:18 Chapter XVII\n6:57:26 Chapter XVIII\n7:39:50 Chapter XIX\n8:26:58 Chapter XX\n8:53:12 Chapter XXI\n9:08:07 Chapter XXII\n9:49:31 Chapter XXIII\n10:16:52 Chapter XXIV\n10:36:21 Chapter XXV\n11:00:36 Chapter XXVI",
+    "tags": "Great Expectations, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, victorian, long, coming of age"
+   },
+   "great-expectations-part2.mp4": {
+    "title": "Great Expectations (Part 2 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/great-expectations/\nMore sleepy books: https://boringassbooks.com\n\nGreat Expectations by Charles Dickens (1861), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn orphan, a convict on the marsh, a jilted woman in a stopped-clock wedding dress. Long, foggy, and Victorian to the bone.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/great-expectations/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXVII\n25:13 Chapter XXVIII\n45:36 Chapter XXIX\n1:26:18 Chapter XXX\n1:54:35 Chapter XXXI\n2:13:07 Chapter XXXII\n2:31:38 Chapter XXXIII\n2:53:54 Chapter XXXIV\n3:13:56 Chapter XXXV\n3:39:11 Chapter XXXVI\n4:00:24 Chapter XXXVII\n4:24:14 Chapter XXXVIII\n5:04:59 Chapter XXXIX\n5:44:03 Chapter XL\n6:26:57 Chapter XLI\n6:44:44 Chapter XLII\n7:08:21 Chapter XLIII\n7:24:41 Chapter XLIV\n7:48:15 Chapter XLV\n8:12:50 Chapter XLVI\n8:37:47 Chapter XLVII\n8:58:56 Chapter XLVIII\n9:21:21 Chapter XLIX\n9:50:23 Chapter L\n10:03:00 Chapter LI\n10:28:03 Chapter LII\n10:44:50 Chapter LIII",
+    "tags": "Great Expectations, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, victorian, long, coming of age"
+   },
+   "great-expectations-part3.mp4": {
+    "title": "Great Expectations (Part 3 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/great-expectations/\nMore sleepy books: https://boringassbooks.com\n\nGreat Expectations by Charles Dickens (1861), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn orphan, a convict on the marsh, a jilted woman in a stopped-clock wedding dress. Long, foggy, and Victorian to the bone.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/great-expectations/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter LIV\n46:11 Chapter LV\n1:09:57 Chapter LVI\n1:27:55 Chapter LVII\n2:07:19 Chapter LVIII\n2:32:36 Chapter LIX",
+    "tags": "Great Expectations, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, victorian, long, coming of age"
+   }
+  },
+  "download": {
+   "great-expectations-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part1.mp4",
+   "great-expectations-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part2.mp4",
+   "great-expectations-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part3.mp4",
+   "Great-Expectations.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/Great-Expectations.jpg"
+  },
+  "thumbnail": "Great-Expectations.jpg"
+ },
  "heidi": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\heidi",
