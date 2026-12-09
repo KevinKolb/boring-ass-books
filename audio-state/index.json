@@ -8007,12 +8007,17 @@
     "r": "audio/the-natural-history-of-selborne/000.mp3",
     "d": 270.261,
     "t": "Advertisement"
+   },
+   {
+    "r": "audio/the-natural-history-of-selborne/001.mp3",
+    "d": 550.574,
+    "t": "Letters to Thomas Pennant, Letter I"
    }
   ],
   "sample": true,
   "sd": 270,
-  "size_mb": 3.4,
-  "note": "About 1% of the book is recorded so far (through Advertisement). One more chapter is added every 12 hours."
+  "size_mb": 10.2,
+  "note": "About 1% of the book is recorded so far (through Letters to Thomas Pennant, Letter I). One more chapter is added every 12 hours."
  },
  "just-so-stories": {
   "parts": [
