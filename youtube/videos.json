@@ -348,6 +348,35 @@
   },
   "thumbnail": "Meditations.jpg"
  },
+ "persuasion": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\persuasion",
+  "ambience": "creek",
+  "files": [
+   "persuasion-part1.mp4",
+   "persuasion-part2.mp4"
+  ],
+  "made": "2026-12-09",
+  "uploaded": false,
+  "paste": {
+   "persuasion-part1.mp4": {
+    "title": "Persuasion (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Creek",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/persuasion/\nMore sleepy books: https://boringassbooks.com\n\nPersuasion by Jane Austen (1817), read slowly by a quiet voice with creek softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA quiet woman meets the naval captain she turned down eight years ago. Long walks in Bath, a fall at Lyme, and some very meaningful glances.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/persuasion/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 1\n23:48 Chapter 2\n40:55 Chapter 3\n1:04:59 Chapter 4\n1:21:17 Chapter 5\n1:48:55 Chapter 6\n2:20:45 Chapter 7\n2:48:37 Chapter 8\n3:16:27 Chapter 9\n3:40:28 Chapter 10\n4:12:45 Chapter 11\n4:39:16 Chapter 12\n5:25:48 Chapter 13\n5:48:49 Chapter 14\n6:09:42 Chapter 15\n6:33:37 Chapter 16\n6:54:26 Chapter 17\n7:25:05 Chapter 18\n7:58:00 Chapter 19\n8:18:21 Chapter 20\n8:48:04 Chapter 21\n9:45:32 Chapter 22\n10:35:10 Chapter 23",
+    "tags": "Persuasion, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, romance, regency, classic"
+   },
+   "persuasion-part2.mp4": {
+    "title": "Persuasion (Part 2 of 2) by Jane Austen | Audiobook for Sleep | Creek",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/persuasion/\nMore sleepy books: https://boringassbooks.com\n\nPersuasion by Jane Austen (1817), read slowly by a quiet voice with creek softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA quiet woman meets the naval captain she turned down eight years ago. Long walks in Bath, a fall at Lyme, and some very meaningful glances.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/persuasion/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 23\n4:05 Chapter 24",
+    "tags": "Persuasion, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, romance, regency, classic"
+   }
+  },
+  "download": {
+   "persuasion-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-persuasion/persuasion-part1.mp4",
+   "persuasion-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-persuasion/persuasion-part2.mp4",
+   "Persuasion.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-persuasion/Persuasion.jpg"
+  },
+  "thumbnail": "Persuasion.jpg"
+ },
  "peter-pan": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\peter-pan",
