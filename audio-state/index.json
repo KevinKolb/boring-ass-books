@@ -7008,12 +7008,17 @@
     "r": "audio/the-voyage-of-the-beagle/003.mp3",
     "d": 3411.459,
     "t": "Chapter II: Rio de Janeiro"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/004.mp3",
+    "d": 757.561,
+    "t": "Chapter II: Rio de Janeiro (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 89.0,
-  "note": "About 7% of the book is recorded so far (through Chapter II: Rio de Janeiro). One more chapter is added every 12 hours."
+  "size_mb": 98.2,
+  "note": "About 8% of the book is recorded so far (through Chapter II: Rio de Janeiro (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
