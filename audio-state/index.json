@@ -7397,12 +7397,17 @@
     "r": "audio/cranford/010.mp3",
     "d": 2189.101,
     "t": "Chapter XI"
+   },
+   {
+    "r": "audio/cranford/011.mp3",
+    "d": 1573.498,
+    "t": "Chapter XII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 291.6,
-  "note": "About 72% of the book is recorded so far (through Chapter XI). One more chapter is added every 12 hours."
+  "size_mb": 310.6,
+  "note": "About 76% of the book is recorded so far (through Chapter XII). One more chapter is added every 12 hours."
  },
  "the-chemical-history-of-a-candle": {
   "parts": [
