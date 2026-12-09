@@ -7364,12 +7364,17 @@
     "r": "audio/persuasion/015.mp3",
     "d": 1249.502,
     "t": "Chapter 16"
+   },
+   {
+    "r": "audio/persuasion/016.mp3",
+    "d": 1838.339,
+    "t": "Chapter 17"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 299.8,
-  "note": "About 57% of the book is recorded so far (through Chapter 16). One more chapter is added every 12 hours."
+  "size_mb": 322.0,
+  "note": "About 60% of the book is recorded so far (through Chapter 17). One more chapter is added every 12 hours."
  },
  "three-men-in-a-boat": {
   "parts": [
