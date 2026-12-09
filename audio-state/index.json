@@ -7612,12 +7612,17 @@
     "r": "audio/three-men-in-a-boat/014.mp3",
     "d": 2051.123,
     "t": "Chapter XIV"
+   },
+   {
+    "r": "audio/three-men-in-a-boat/015.mp3",
+    "d": 2539.737,
+    "t": "Chapter XV"
    }
   ],
   "sample": true,
   "sd": 97,
-  "size_mb": 307.5,
-  "note": "About 77% of the book is recorded so far (through Chapter XIV). One more chapter is added every 12 hours."
+  "size_mb": 338.1,
+  "note": "About 84% of the book is recorded so far (through Chapter XV). One more chapter is added every 12 hours."
  },
  "siddhartha": {
   "parts": [
