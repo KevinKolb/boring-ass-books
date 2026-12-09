@@ -5183,12 +5183,17 @@
     "r": "audio/gulliver-s-travels/034.mp3",
     "d": 657.609,
     "t": "CHAPTER XI"
+   },
+   {
+    "r": "audio/gulliver-s-travels/035.mp3",
+    "d": 1324.009,
+    "t": "PART IV. A VOYAGE TO THE COUNTRY OF THE HOUYHNHNMS, CHAPTER I"
    }
   ],
   "sample": true,
   "sd": 246,
-  "size_mb": 468.8,
-  "note": "About 70% of the book is recorded so far (through CHAPTER XI). One more chapter is added every 12 hours."
+  "size_mb": 484.8,
+  "note": "About 72% of the book is recorded so far (through PART IV. A VOYAGE TO THE COUNTRY OF THE HOUYHNHNMS, CHAPTER I). One more chapter is added every 12 hours."
  },
  "les-mis-rables": {
   "parts": [
