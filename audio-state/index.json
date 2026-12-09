@@ -8066,12 +8066,17 @@
     "r": "audio/kwaidan/001.mp3",
     "d": 1689.246,
     "t": "The Story of Mimi-Nashi-Hoichi"
+   },
+   {
+    "r": "audio/kwaidan/002.mp3",
+    "d": 237.673,
+    "t": "Oshidori"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 21.8,
-  "note": "About 11% of the book is recorded so far (through The Story of Mimi-Nashi-Hoichi). One more chapter is added every 12 hours."
+  "size_mb": 24.8,
+  "note": "About 13% of the book is recorded so far (through Oshidori). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
