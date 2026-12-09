@@ -24,7 +24,7 @@ jobs:
         run: pip install -q pillow && python3 tools/make_art_thumbs.py
       - name: Commit if changed
         run: |
-          git add covers/new.txt covers/all.txt covers/pending.json books/*/*-art-thumb.jpg
+          git add covers/new.txt covers/all.txt covers/pending.json covers/existing.txt books/*/*-art-thumb.jpg
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"

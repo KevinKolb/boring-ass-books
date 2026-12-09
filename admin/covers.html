@@ -60,7 +60,7 @@ var NEWURL=SITE+'covers/new.txt',RAWNEW='https://raw.githubusercontent.com/'+REP
 var BOOKS=[],PEND=[],P={books:{}},F='all',RAWFULL='https://raw.githubusercontent.com/'+REPO+'/main/';
 document.getElementById('allurl').href=RAW+'covers/all.txt';
 document.getElementById('rulesurl').href=RAW+'covers/RULES.txt';
-var ASK='Open '+RAWNEW+' (or '+NEWURL+' if that one will not load). It lists book covers to make. Make each cover in it as its own separate image, one at a time, exactly as each prompt says. Do not combine covers into one image.';
+var ASK='Open '+RAWNEW+' (or '+NEWURL+' if that one will not load). It lists book covers to make. Make each cover in it as its own separate image, one at a time, exactly as each prompt says. Do not combine covers into one image. Save each image to the GitHub repo KevinKolb/boring-ass-books at the SAVE AS path given above its prompt.';
 document.getElementById('ask').textContent=ASK;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(u,json){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return json?r.json():r.text()})}

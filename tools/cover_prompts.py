@@ -2,8 +2,9 @@
 """Cover prompts: builds the files ChatGPT reads and the Book covers admin page uses.
 
   covers/prompts.json   one scene per book (slug -> t, a, scene, src, date); edit this
-  covers/new.txt        what needs making now: site books with "needsCover", plus the
-                        newest daily suggestions in covers/suggestions/ (last 3 days)
+  covers/new.txt        what needs making now, each with its SAVE AS path in covers/inbox/:
+                        site books with "needsCover", then suggested books not on the site yet
+  covers/existing.txt   thumbnail URLs of every finished cover (so new people don't repeat)
   covers/all.txt        every book's single-cover prompt
   covers/pending.json   suggested books (covers/suggestions/, last 14 days) not on the site yet,
                         so they have no cover: [{t, a, scene, date}], newest first
@@ -28,9 +29,19 @@ def books():
     return B
 
 
+def slugify(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
 def prompt(data, slug):
     p = data['books'][slug]
     return data['header'] + '\n\nBook: ' + p['t'] + ' by ' + p['a'] + '.\nScene: ' + p['scene']
+
+
+def save_as(slug):
+    return 'SAVE AS: covers/inbox/' + slug + '.png'
 
 
 def norm(t):
@@ -78,6 +89,14 @@ def main():
         if b['slug'] in data['books']:
             all_parts.append('=' * 70 + '\n' + prompt(data, b['slug']) + '\n')
     (COV / 'all.txt').write_text('\n'.join(all_parts))
+    ex = ['BORING ASS BOOKS: EXISTING COVERS (look before drawing new people, so nobody repeats a face)',
+          'Each line: title | cover with words | original art', '']
+    for b in B:
+        if b.get('needsCover'):
+            continue
+        art = b['cover'].replace('-cover-with-words.jpg', '-art-thumb.jpg')
+        ex.append(b['t'] + ' | ' + RAW + b['cover'].replace('-cover-with-words.jpg', '-thumb.jpg') + ' | ' + RAW + art)
+    (COV / 'existing.txt').write_text('\n'.join(ex) + '\n')
 
     out = ['BORING ASS BOOKS: COVERS TO MAKE NOW',
            'Updated ' + today.isoformat() + '. Rules every cover follows: ' + RAW + 'covers/RULES.txt',
@@ -88,17 +107,17 @@ def main():
     if not need:
         out.append('None right now.')
     for i, b in enumerate(need, 1):
-        out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', prompt(data, b['slug'])]
-    sug = sorted((COV / 'suggestions').glob('20??-??-??*.md'))
-    out += ['', '']
-    recent = [f for f in sug if (today - datetime.date.fromisoformat(f.name[:10])).days <= 3]
-    if recent:
-        f = recent[-1]
-        m = re.search(r'```\n(.*?)```', f.read_text(), re.S)
-        out.append('PART 2: NEWEST SUGGESTED BOOKS (' + f.name[:10] + '), 5 SEPARATE COVERS')
-        out.append(m.group(1).strip() if m else f.read_text())
-    else:
-        out.append('PART 2: NEWEST SUGGESTED BOOKS: none in the last 3 days.')
+        out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
+    pend = pending(B, today)
+    out += ['', '', 'PART 2: SUGGESTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
+    if not pend:
+        out.append('None right now.')
+    for i, x in enumerate(pend, 1):
+        out += ['', '--- Suggested cover ' + str(i) + ' of ' + str(len(pend)) + ' (' + x['date'] + ') ---',
+                save_as(slugify(x['t'])),
+                data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\nScene: ' + x['scene']]
+    if not need and not pend:
+        out += ['', 'No new covers needed today.']
     (COV / 'new.txt').write_text('\n'.join(out) + '\n')
 
 
