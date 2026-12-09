@@ -7344,12 +7344,17 @@
     "r": "audio/the-compleat-angler/003.mp3",
     "d": 7.337,
     "t": "The Second Day"
+   },
+   {
+    "r": "audio/the-compleat-angler/004.mp3",
+    "d": 488.979,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 19,
-  "size_mb": 71.6,
-  "note": "About 18% of the book is recorded so far (through The Second Day). One more chapter is added every 12 hours."
+  "size_mb": 77.6,
+  "note": "About 20% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  },
  "cranford": {
   "parts": [
