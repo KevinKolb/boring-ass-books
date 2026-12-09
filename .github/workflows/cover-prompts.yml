@@ -5,7 +5,7 @@ name: Cover prompts
 on:
   push:
     branches: [main]
-    paths: ['covers/prompts.json', 'covers/suggestions/**', 'index.html', 'tools/cover_prompts.py']
+    paths: ['books/*/*-original-art.png', 'covers/prompts.json', 'covers/suggestions/**', 'index.html', 'tools/cover_prompts.py']
   schedule:
     - cron: '17 11 * * *'
   workflow_dispatch:
@@ -20,11 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/cover_prompts.py
+      - name: Thumbnails of the original cover art (for admin/covers.html)
+        run: pip install -q pillow && python3 tools/make_art_thumbs.py
       - name: Commit if changed
         run: |
-          git add covers/new.txt covers/all.txt
+          git add covers/new.txt covers/all.txt books/*/*-art-thumb.jpg
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Cover prompts: rebuild new.txt and all.txt"
+          git commit -m "Cover prompts: rebuild new.txt, all.txt and art thumbs"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

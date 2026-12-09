@@ -19,8 +19,9 @@ a{color:var(--gold)}
 .filters input{flex:1 1 200px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit}
 .filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
 .filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-.bk{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
-.bk img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:#1d2840}
+.pics{display:flex;gap:10px;align-self:start}.pics a{display:block;text-decoration:none;color:var(--mute);font-size:12px;text-align:center}.pics a:hover img{outline:2px solid var(--gold)}.pics span{display:block;margin-top:3px}
+.bk{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.bk img{width:130px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:#1d2840}
 .bk h2{font:400 21px/1.2 Georgia,serif;margin:0}.bk .a{color:var(--mute);font-size:13.5px}
 .bk .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
 .tag{display:inline-block;font-size:12px;border:1px solid;border-radius:999px;padding:0 9px;margin-top:5px}
@@ -28,7 +29,7 @@ a{color:var(--gold)}
 .pr{white-space:pre-wrap;font-size:13.5px;line-height:1.55;color:#d9d2c0;background:#0c1320;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
 .pl{color:var(--mute);font-size:12px;margin:5px 0 0}.std{white-space:pre-wrap;font-size:13px;color:var(--mute);margin:8px 0 0}
 .none{color:var(--mute);font-style:italic}
-@media(max-width:600px){.bk{grid-template-columns:96px 1fr;gap:12px}.bk img{width:96px}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
+@media(max-width:600px){.bk{display:block}.pics{margin-bottom:12px}.pics a{flex:1}.bk img{width:100%}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
 </style></head><body><main>
 <div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
 <h1>Book covers</h1>
@@ -56,7 +57,7 @@ a{color:var(--gold)}
 var REPO='KevinKolb/boring-ass-books',LOCAL=/^(localhost|127\.)/.test(location.hostname),
 RAW=LOCAL?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',SITE='https://boringassbooks.com/';
 var NEWURL=SITE+'covers/new.txt',RAWNEW='https://raw.githubusercontent.com/'+REPO+'/main/covers/new.txt';
-var BOOKS=[],P={books:{}},F='all';
+var BOOKS=[],P={books:{}},F='all',RAWFULL='https://raw.githubusercontent.com/'+REPO+'/main/';
 document.getElementById('allurl').href=RAW+'covers/all.txt';
 document.getElementById('rulesurl').href=RAW+'covers/RULES.txt';
 var ASK='Open '+RAWNEW+' (or '+NEWURL+' if that one will not load). It lists book covers to make. Make each cover in it as its own separate image, one at a time, exactly as each prompt says. Do not combine covers into one image.';
@@ -80,8 +81,11 @@ function render(){
     var p=P.books[b.slug],src=p?p.src:'none';
     if(F==='used'&&src!=='used')return;if(F==='new'&&src!=='new')return;if(F==='need'&&!b.needsCover)return;
     if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
-    var thumb='/'+b.cover.replace('-cover-with-words.jpg','-thumb.jpg');
-    h+='<div class="bk"><img loading="lazy" src="'+esc(thumb)+'" alt="'+esc(b.t)+' cover" onerror="this.onerror=null;this.src=\'/'+esc(b.cover)+'\'"><div>'+
+    var thumb='/'+b.cover.replace('-cover-with-words.jpg','-thumb.jpg'),base=b.cover.replace('-cover-with-words.jpg','');
+    h+='<div class="bk"><div class="pics">'+
+      '<a href="'+RAWFULL+esc(base)+'-original-art.png" target="_blank" rel="noopener" title="Original art, full size"><img loading="lazy" src="/'+esc(base)+'-art-thumb.jpg" alt="'+esc(b.t)+' original art" onerror="this.onerror=null;this.src=\''+RAWFULL+esc(base)+'-original-art.png\'"><span>Original</span></a>'+
+      '<a href="/'+esc(b.cover)+'" target="_blank" rel="noopener" title="Cover with words, full size"><img loading="lazy" src="'+esc(thumb)+'" alt="'+esc(b.t)+' cover" onerror="this.onerror=null;this.src=\'/'+esc(b.cover)+'\'"><span>With words</span></a>'+
+      '</div><div>'+
       '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
       (src==='used'?'<span class="tag used">Prompt used for this cover, '+fmtDate(p.date)+'</span>':src==='new'?'<span class="tag new">New prompt from the text (the original wasn’t saved)</span>':'<span class="tag new">No prompt yet</span>')+
       (b.needsCover?'<span class="tag need">Waiting for a cover</span>':'')+'</div>'+
