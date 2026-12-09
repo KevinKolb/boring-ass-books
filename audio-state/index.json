@@ -7835,5 +7835,18 @@
   "sd": 13,
   "size_mb": 0.3,
   "note": "About 1% of the book is recorded so far (through Book I). One more chapter is added every 12 hours."
+ },
+ "the-natural-history-of-selborne": {
+  "parts": [
+   {
+    "r": "audio/the-natural-history-of-selborne/000.mp3",
+    "d": 270.261,
+    "t": "Advertisement"
+   }
+  ],
+  "sample": true,
+  "sd": 270,
+  "size_mb": 3.4,
+  "note": "About 1% of the book is recorded so far (through Advertisement). One more chapter is added every 12 hours."
  }
 }
