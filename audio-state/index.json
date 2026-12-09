@@ -7133,12 +7133,17 @@
     "r": "audio/little-women/011.mp3",
     "d": 2168.398,
     "t": "Chapter Eleven"
+   },
+   {
+    "r": "audio/little-women/012.mp3",
+    "d": 3082.889,
+    "t": "Chapter Twelve"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 274.1,
-  "note": "About 26% of the book is recorded so far (through Chapter Eleven). One more chapter is added every 12 hours."
+  "size_mb": 311.2,
+  "note": "About 30% of the book is recorded so far (through Chapter Twelve). One more chapter is added every 12 hours."
  },
  "the-call-of-the-wild": {
   "parts": [
