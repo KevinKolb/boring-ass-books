@@ -8323,12 +8323,17 @@
     "r": "audio/the-rime-of-the-ancient-mariner/002.mp3",
     "d": 274.377,
     "t": "Part the Third"
+   },
+   {
+    "r": "audio/the-rime-of-the-ancient-mariner/003.mp3",
+    "d": 212.494,
+    "t": "Part the Fourth"
    }
   ],
   "sample": true,
   "sd": 270,
-  "size_mb": 8.9,
-  "note": "About 35% of the book is recorded so far (through Part the Third). One more chapter is added every 12 hours."
+  "size_mb": 11.6,
+  "note": "About 46% of the book is recorded so far (through Part the Fourth). One more chapter is added every 12 hours."
  },
  "the-mysterious-affair-at-styles": {
   "parts": [
