@@ -19,7 +19,7 @@ a{color:var(--gold)}
 .filters input{flex:1 1 200px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit}
 .filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
 .filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-.pics{display:flex;gap:10px;align-self:start}.pics a{display:block;text-decoration:none;color:var(--mute);font-size:12px;text-align:center}.pics a:hover img{outline:2px solid var(--gold)}.pics span{display:block;margin-top:3px}
+.ph{width:130px;aspect-ratio:2/3;border:1px dashed #e89a9a77;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#e89a9a;font-size:13px;text-align:center}.pics{display:flex;gap:10px;align-self:start}.pics a{display:block;text-decoration:none;color:var(--mute);font-size:12px;text-align:center}.pics a:hover img{outline:2px solid var(--gold)}.pics span{display:block;margin-top:3px}
 .bk{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
 .bk img{width:130px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:#1d2840}
 .bk h2{font:400 21px/1.2 Georgia,serif;margin:0}.bk .a{color:var(--mute);font-size:13.5px}
@@ -29,7 +29,7 @@ a{color:var(--gold)}
 .pr{white-space:pre-wrap;font-size:13.5px;line-height:1.55;color:#d9d2c0;background:#0c1320;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
 .pl{color:var(--mute);font-size:12px;margin:5px 0 0}.std{white-space:pre-wrap;font-size:13px;color:var(--mute);margin:8px 0 0}
 .none{color:var(--mute);font-style:italic}
-@media(max-width:600px){.bk{display:block}.pics{margin-bottom:12px}.pics a{flex:1}.bk img{width:100%}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
+@media(max-width:600px){.bk{display:block}.ph{width:96px}.pics{margin-bottom:12px}.pics a{flex:1}.bk img{width:100%}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
 </style></head><body><main>
 <div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
 <h1>Book covers</h1>
@@ -49,7 +49,7 @@ a{color:var(--gold)}
   <button data-f="all" aria-pressed="true">All</button>
   <button data-f="used">Prompt used for the cover</button>
   <button data-f="new">New prompt</button>
-  <button data-f="need">Waiting for a cover</button>
+  <button data-f="need">No cover yet</button>
 </div>
 <div id="list"></div>
 </main>
@@ -57,7 +57,7 @@ a{color:var(--gold)}
 var REPO='KevinKolb/boring-ass-books',LOCAL=/^(localhost|127\.)/.test(location.hostname),
 RAW=LOCAL?'/':'https://raw.githubusercontent.com/'+REPO+'/main/',SITE='https://boringassbooks.com/';
 var NEWURL=SITE+'covers/new.txt',RAWNEW='https://raw.githubusercontent.com/'+REPO+'/main/covers/new.txt';
-var BOOKS=[],P={books:{}},F='all',RAWFULL='https://raw.githubusercontent.com/'+REPO+'/main/';
+var BOOKS=[],PEND=[],P={books:{}},F='all',RAWFULL='https://raw.githubusercontent.com/'+REPO+'/main/';
 document.getElementById('allurl').href=RAW+'covers/all.txt';
 document.getElementById('rulesurl').href=RAW+'covers/RULES.txt';
 var ASK='Open '+RAWNEW+' (or '+NEWURL+' if that one will not load). It lists book covers to make. Make each cover in it as its own separate image, one at a time, exactly as each prompt says. Do not combine covers into one image.';
@@ -93,17 +93,28 @@ function render(){
       (p?'<p class="pr">'+esc(p.scene)+'</p><p class="pl">+ the standard opening above. Redo copies the whole prompt.</p>':'<p class="none">No prompt yet. The daily cover task writes one from the book’s text.</p>')+
       '</div></div>';
   });
+  var ph='';
+  if(F==='all'||F==='need')PEND.forEach(function(b,i){
+    if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
+    ph+='<div class="bk nocov"><div class="pics"><div class="ph">No cover yet</div></div><div>'+
+      '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
+      '<span class="tag need">No cover yet · suggested '+fmtDate(b.date)+', not on the site</span></div>'+
+      '<button class="btn" data-pend="'+i+'">Copy prompt</button></div>'+
+      '<p class="pr">'+esc(b.scene)+'</p><p class="pl">+ the standard opening above. Copy prompt copies the whole prompt.</p></div></div>';
+  });
+  h=ph+h;
   document.getElementById('list').innerHTML=h||'<p class="none">Nothing matches.</p>';
 }
-document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)copy(full(b.getAttribute('data-redo')),b,'Redo')};
+document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)return copy(full(b.getAttribute('data-redo')),b,'Redo');
+  b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
 document.getElementById('q').oninput=render;
 document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
-Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true)]).then(function(r){
+Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]})]).then(function(r){PEND=r[2]||[];
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];P=r[1];
   document.getElementById('std').textContent=P.header;
   BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:''});
   var used=0,nw=0,none=0;BOOKS.forEach(function(b){var p=P.books[b.slug];if(!p)none++;else if(p.src==='used')used++;else nw++});
-  document.getElementById('sub').textContent=BOOKS.length+' books · '+used+' with the prompt used for the cover · '+nw+' with a new prompt from the text'+(none?' · '+none+' without a prompt yet':'')+'. Redo copies that book’s prompt.';
+  document.getElementById('sub').textContent=BOOKS.length+' books · '+used+' with the prompt used for the cover · '+nw+' with a new prompt from the text'+(none?' · '+none+' without a prompt yet':'')+(PEND.length?' · '+PEND.length+' suggested books with no cover yet (at the top)':'')+'. Redo copies that book’s prompt.';
   render();
 }).catch(function(e){document.getElementById('sub').textContent='Could not load: '+e.message});
 </script>
