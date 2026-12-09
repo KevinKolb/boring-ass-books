@@ -19,3 +19,8 @@ BORING ASS BOOKS: COVER PROMPT RULES
    or the same pale young woman with long dark wavy hair. Where the text is
    silent, choose something different, and vary framing (close-up, full
    figure, small in a landscape, from behind).
+
+5. WHERE THE ART GOES. Save each finished picture (no words) as
+   covers/inbox/<slug>.png in KevinKolb/boring-ass-books, using the SAVE AS
+   path in covers/new.txt. The site adds the title and author and puts the
+   cover in place by itself.
