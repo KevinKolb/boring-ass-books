@@ -7866,5 +7866,18 @@
   "sd": 300,
   "size_mb": 6.5,
   "note": "About 3% of the book is recorded so far (through How the Whale Got his Throat). One more chapter is added every 12 hours."
+ },
+ "the-rime-of-the-ancient-mariner": {
+  "parts": [
+   {
+    "r": "audio/the-rime-of-the-ancient-mariner/000.mp3",
+    "d": 269.745,
+    "t": "Part the First"
+   }
+  ],
+  "sample": true,
+  "sd": 270,
+  "size_mb": 3.3,
+  "note": "About 14% of the book is recorded so far (through Part the First). One more chapter is added every 12 hours."
  }
 }
