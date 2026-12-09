@@ -7853,5 +7853,18 @@
   "sd": 270,
   "size_mb": 3.4,
   "note": "About 1% of the book is recorded so far (through Advertisement). One more chapter is added every 12 hours."
+ },
+ "just-so-stories": {
+  "parts": [
+   {
+    "r": "audio/just-so-stories/000.mp3",
+    "d": 526.127,
+    "t": "How the Whale Got his Throat"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 6.5,
+  "note": "About 3% of the book is recorded so far (through How the Whale Got his Throat). One more chapter is added every 12 hours."
  }
 }
