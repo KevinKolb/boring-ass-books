@@ -5,6 +5,8 @@
   covers/new.txt        what needs making now: site books with "needsCover", plus the
                         newest daily suggestions in covers/suggestions/ (last 3 days)
   covers/all.txt        every book's single-cover prompt
+  covers/pending.json   suggested books (covers/suggestions/, last 14 days) not on the site yet,
+                        so they have no cover: [{t, a, scene, date}], newest first
 
 python3 tools/cover_prompts.py          rebuild new.txt and all.txt
 python3 tools/cover_prompts.py --check  list BOOKS entries with no prompt yet (exit 1 if any)
@@ -31,6 +33,34 @@ def prompt(data, slug):
     return data['header'] + '\n\nBook: ' + p['t'] + ' by ' + p['a'] + '.\nScene: ' + p['scene']
 
 
+def norm(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+
+
+def pending(B, today):
+    """Suggested books from recent covers/suggestions/*.md that aren't in BOOKS yet."""
+    have = {norm(b['t']) for b in B}
+    out, seen = [], set()
+    for f in sorted((COV / 'suggestions').glob('20??-??-??*.md'), reverse=True):
+        date = f.name[:10]
+        if (today - datetime.date.fromisoformat(date)).days > 14:
+            continue
+        s = f.read_text()
+        authors = {}
+        for m in re.finditer(r'^\d+\.\s+\*\*(.+?)\*\*(?:,| by)\s+(.+?)\s+\(', s, re.M):
+            authors[norm(m.group(1))] = m.group(2).strip().rstrip(',')
+        for m in re.finditer(r'Image \d of 5 \(([^)]+)\): (.*?)(?=\n\s*\n|\n```)', s, re.S):
+            t = m.group(1).strip(); k = norm(t)
+            if k in have or k in seen or any(k.startswith(h) or h.startswith(k) for h in have if len(h) > 8):
+                continue
+            seen.add(k)
+            a = authors.get(k) or next((v for kk, v in authors.items() if kk.startswith(k) or k.startswith(kk)), '')
+            out.append({'t': t, 'a': a, 'scene': ' '.join(m.group(2).split()), 'date': date})
+    return out
+
+
 def main():
     data = json.loads((COV / 'prompts.json').read_text())
     B = books()
@@ -42,6 +72,7 @@ def main():
     for b in missing:
         print('no prompt yet:', b['slug'])
     today = datetime.date.today()
+    (COV / 'pending.json').write_text(json.dumps(pending(B, today), ensure_ascii=False, indent=1) + '\n')
     all_parts = ['BORING ASS BOOKS: every cover prompt (one image per book). Rules: ' + RAW + 'covers/RULES.txt\n']
     for b in B:
         if b['slug'] in data['books']:
