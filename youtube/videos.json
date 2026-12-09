@@ -104,6 +104,28 @@
   "thumbnail": "Carmilla.jpg",
   "uploaded_on": "2026-12-07"
  },
+ "cranford": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\cranford",
+  "ambience": "ocean_waves",
+  "files": [
+   "cranford.mp4"
+  ],
+  "made": "2026-12-08",
+  "uploaded": false,
+  "paste": {
+   "cranford.mp4": {
+    "title": "Cranford by Elizabeth Gaskell | Full Audiobook for Sleep | Ocean waves | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/cranford/\nMore sleepy books: https://boringassbooks.com\n\nCranford by Elizabeth Gaskell (1853), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nElderly ladies in a small English town worry about caps, candles and a cow in a flannel waistcoat. Nothing happens, beautifully.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/cranford/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n33:32 Chapter II\n1:20:11 Chapter III\n1:48:38 Chapter IV\n2:23:15 Chapter V\n2:58:11 Chapter VI\n3:35:00 Chapter VII\n4:07:57 Chapter VIII\n4:49:54 Chapter IX\n5:21:25 Chapter X\n6:06:52 Chapter XI\n6:43:21 Chapter XII\n7:09:35 Chapter XIII\n7:44:44 Chapter XIV\n8:40:40 Chapter XV\n9:21:00 Chapter XVI",
+    "tags": "Cranford, Elizabeth Gaskell, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, cozy, victorian, comedy"
+   }
+  },
+  "download": {
+   "cranford.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cranford/cranford.mp4",
+   "Cranford.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cranford/Cranford.jpg"
+  },
+  "thumbnail": "Cranford.jpg"
+ },
  "dracula": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\dracula",
