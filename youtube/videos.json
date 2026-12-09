@@ -232,6 +232,35 @@
   },
   "thumbnail": "Great-Expectations.jpg"
  },
+ "gulliver-s-travels": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\gulliver-s-travels",
+  "ambience": "night_train",
+  "files": [
+   "gulliver-s-travels-part1.mp4",
+   "gulliver-s-travels-part2.mp4"
+  ],
+  "made": "2026-12-09",
+  "uploaded": false,
+  "paste": {
+   "gulliver-s-travels-part1.mp4": {
+    "title": "Gulliver's Travels (Part 1 of 2) by Jonathan Swift | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/gulliver-s-travels/\nMore sleepy books: https://boringassbooks.com\n\nGulliver's Travels by Jonathan Swift (1726), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA ship's surgeon is stranded among six-inch people, then giants, then flying islands and talking horses. A savage satire of everything, disguised as a travel book.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/gulliver-s-travels/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 THE PUBLISHER TO THE READER\n4:15 WRITTEN IN THE YEAR 1727\n17:23 PART I. A VOYAGE TO LILLIPUT, CHAPTER I\n50:35 CHAPTER II\n1:16:44 MARSI FRELOCK.\u201d\n1:21:52 CHAPTER III\n1:46:32 CHAPTER IV\n2:02:36 CHAPTER V\n2:23:24 CHAPTER VI\n2:55:35 CHAPTER VII\n3:20:58 CHAPTER VIII\n3:40:53 PART II. A VOYAGE TO BROBDINGNAG, CHAPTER I\n4:20:44 CHAPTER II\n4:38:40 CHAPTER III\n5:11:05 CHAPTER IV\n5:26:34 CHAPTER V\n5:57:20 CHAPTER VI\n6:24:52 CHAPTER VII\n6:46:01 CHAPTER VIII\n7:23:29 PART III. A VOYAGE TO LAPUTA, BALNIBARBI, LUGGNAGG, GLUBBDUBDRIB, AND JAPAN, CHAPTER I\n7:41:06 CHAPTER II\n8:08:02 CHAPTER III\n8:24:45 CHAPTER IV\n8:43:53 CHAPTER V\n9:07:00 CHAPTER VI\n9:25:06 CHAPTER VII\n9:37:51 CHAPTER VIII\n9:55:55 CHAPTER IX\n10:07:28 CHAPTER X\n10:34:22 CHAPTER XI\n10:45:19 PART IV. A VOYAGE TO THE COUNTRY OF THE HOUYHNHNMS, CHAPTER I\n11:07:23 CHAPTER II",
+    "tags": "Gulliver's Travels, Jonathan Swift, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, satire, classic"
+   },
+   "gulliver-s-travels-part2.mp4": {
+    "title": "Gulliver's Travels (Part 2 of 2) by Jonathan Swift | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/gulliver-s-travels/\nMore sleepy books: https://boringassbooks.com\n\nGulliver's Travels by Jonathan Swift (1726), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA ship's surgeon is stranded among six-inch people, then giants, then flying islands and talking horses. A savage satire of everything, disguised as a travel book.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/gulliver-s-travels/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER III\n17:49 CHAPTER IV\n34:31 CHAPTER V\n54:43 CHAPTER VI\n1:16:17 CHAPTER VII\n1:40:16 CHAPTER VIII\n1:59:20 CHAPTER IX\n2:16:24 CHAPTER X\n2:40:17 CHAPTER XI\n3:05:29 CHAPTER XII",
+    "tags": "Gulliver's Travels, Jonathan Swift, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, satire, classic"
+   }
+  },
+  "download": {
+   "gulliver-s-travels-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/gulliver-s-travels-part1.mp4",
+   "gulliver-s-travels-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/gulliver-s-travels-part2.mp4",
+   "Gulliver-s-Travels.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/Gulliver-s-Travels.jpg"
+  },
+  "thumbnail": "Gulliver-s-Travels.jpg"
+ },
  "heidi": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\heidi",
