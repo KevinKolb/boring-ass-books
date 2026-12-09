@@ -71,9 +71,12 @@ function copy(text,btn,label){
 }
 document.getElementById('askbtn').onclick=function(){copy(ASK,this,'Copy for ChatGPT')};
 function fmtDate(d){if(!d)return'';var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],x=d.split('-');return m[+x[1]-1]+' '+(+x[2])+', '+x[0]}
+function key(b){return b.t.toLowerCase().replace(/^(the|a|an) /,'').replace(/[^a-z0-9 ]/g,'')}
+// No-cover books first, then A to Z (ignoring a leading The/A/An)
+function sorted(){return BOOKS.slice().sort(function(x,y){return (y.needsCover?1:0)-(x.needsCover?1:0)||key(x).localeCompare(key(y))})}
 function render(){
   var q=document.getElementById('q').value.toLowerCase().trim(),h='',n=0;
-  BOOKS.forEach(function(b){
+  sorted().forEach(function(b){
     var p=P.books[b.slug],src=p?p.src:'none';
     if(F==='used'&&src!=='used')return;if(F==='new'&&src!=='new')return;if(F==='need'&&!b.needsCover)return;
     if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
