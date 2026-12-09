@@ -8336,12 +8336,17 @@
     "r": "audio/kwaidan/003.mp3",
     "d": 542.563,
     "t": "The Story of O-Tei"
+   },
+   {
+    "r": "audio/kwaidan/004.mp3",
+    "d": 264.083,
+    "t": "Ubazakura"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 31.5,
-  "note": "About 18% of the book is recorded so far (through The Story of O-Tei). One more chapter is added every 12 hours."
+  "size_mb": 34.8,
+  "note": "About 20% of the book is recorded so far (through Ubazakura). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
