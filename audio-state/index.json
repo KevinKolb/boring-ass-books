@@ -7936,12 +7936,17 @@
     "r": "audio/kwaidan/000.mp3",
     "d": 107.041,
     "t": "Author\u2019s Note"
+   },
+   {
+    "r": "audio/kwaidan/001.mp3",
+    "d": 1689.246,
+    "t": "The Story of Mimi-Nashi-Hoichi"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 1.4,
-  "note": "About 1% of the book is recorded so far (through Author\u2019s Note). One more chapter is added every 12 hours."
+  "size_mb": 21.8,
+  "note": "About 11% of the book is recorded so far (through The Story of Mimi-Nashi-Hoichi). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
