@@ -1301,7 +1301,7 @@
    "the-time-machine.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-time-machine.mp4": {
     "title": "The Time Machine by H. G. Wells | Full Audiobook for Sleep | Deep hum | Black Screen",
@@ -1309,11 +1309,8 @@
     "tags": "The Time Machine, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, science fiction, short, adventure"
    }
   },
-  "download": {
-   "the-time-machine.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-time-machine/the-time-machine.mp4",
-   "The-Time-Machine.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-time-machine/The-Time-Machine.jpg"
-  },
-  "thumbnail": "The-Time-Machine.jpg"
+  "thumbnail": "The-Time-Machine.jpg",
+  "uploaded_on": "2026-12-10"
  },
  "the-velveteen-rabbit": {
   "computer": "KevinsSurface",
