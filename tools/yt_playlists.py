@@ -123,7 +123,8 @@ def run(dry):
     print('%d videos and Shorts on the channel' % len(on_yt))
 
     def find(known, title, book=None, part=None):
-        if known and known in on_yt:
+        if known:   # recorded by the uploader: trust it, even if the uploads list hasn't caught up yet
+            on_yt.setdefault(known, title)
             return known
         hit = by_title.get(norm(title))
         if hit:
