@@ -2,23 +2,16 @@ BORING ASS BOOKS: COVERS TO MAKE NOW
 Updated 2026-12-10. Rules every cover follows: https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/RULES.txt
 To ChatGPT: make each cover below as its own separate image, one at a time, 2:3 portrait 1024x1536. Never put two covers in one image.
 
-PART 1: BOOKS ON THE SITE WAITING FOR A COVER (3)
+PART 1: BOOKS ON THE SITE WAITING FOR A COVER (2)
 
---- Cover 1 of 3 ---
-SAVE AS: covers/inbox/the-night-before-christmas-and-other-popular-stories-for-children.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: The Night Before Christmas and Other Popular Stories for Children by Clement C. Moore and Others.
-Scene: A moonlit Christmas Eve over a quiet snow-covered town. The moon on the breast of the new-fallen snow lights a steep house-top with a chimney. Above the roof, flying up toward it, a miniature sleigh full of toys drawn by eight tiny reindeer, and in it a little old driver, lively and quick: a chubby and plump, jolly old elf, dressed all in fur from his head to his foot, his clothes tarnished with ashes and soot, a bundle of toys flung on his back, twinkling eyes, cheeks like roses, nose like a cherry, a small mouth drawn up in a bow, a beard as white as the snow, and the stump of a pipe in his teeth. Seen small in the scene, from the side. Palette: deep midnight blue, silver moonlight on snow, a few warm yellow windows. Still and hushed.
-
---- Cover 2 of 3 ---
+--- Cover 1 of 2 ---
 SAVE AS: covers/inbox/the-gift-of-the-magi-and-other-stories.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
 Book: The Gift of the Magi and Other Stories by O. Henry.
 Scene: Christmas Eve in a shabby furnished New York flat at eight dollars a week, around 1905, lit by a gas jet and the grey city outside the window. Della stands in front of a narrow pier-glass between the windows, seen from behind and a little to the side: a slender young woman, her beautiful brown hair let down, rippling and shining like a cascade of brown waters, reaching below her knee and falling about her almost like a garment. She wears an old brown jacket and an old brown hat set aside on the chair, and looks at herself with a few tears; on the worn red carpet beside her, a little shabby couch. On the table, one dollar and eighty-seven cents in coins. Palette: dim greys and browns, a single warm gaslight glow on the hair, a cold blue window. Quiet and tender.
 
---- Cover 3 of 3 ---
+--- Cover 2 of 2 ---
 SAVE AS: covers/inbox/the-life-and-adventures-of-santa-claus.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
