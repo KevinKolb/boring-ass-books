@@ -946,7 +946,7 @@
    "the-chimes.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-chimes.mp4": {
     "title": "The Chimes by Charles Dickens | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
@@ -954,11 +954,12 @@
     "tags": "The Chimes, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, christmas, ghosts, short"
    }
   },
-  "download": {
-   "the-chimes.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chimes/the-chimes.mp4",
-   "The-Chimes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chimes/The-Chimes.jpg"
+  "thumbnail": "The-Chimes.jpg",
+  "youtube_ids": {
+   "the-chimes.mp4": "OGecG5UVLA8"
   },
-  "thumbnail": "The-Chimes.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-compleat-angler": {
   "computer": "HP_840_G10",
