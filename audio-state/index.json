@@ -8460,12 +8460,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/020.mp3",
     "d": 704.238,
     "t": "In the Valley of the Mimente"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/021.mp3",
+    "d": 1223.294,
+    "t": "The Heart of the Country"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 186.7,
-  "note": "About 85% of the book is recorded so far (through In the Valley of the Mimente). One more chapter is added every 12 hours."
+  "size_mb": 201.5,
+  "note": "About 93% of the book is recorded so far (through The Heart of the Country). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
