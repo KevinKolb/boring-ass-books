@@ -9294,12 +9294,17 @@
     "r": "audio/christmas-stories/001.mp3",
     "d": 293.943,
     "t": "A Christmas Tree (continued)"
+   },
+   {
+    "r": "audio/christmas-stories/002.mp3",
+    "d": 923.929,
+    "t": "What Christmas Is as We Grow Older"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 43.0,
-  "note": "About 6% of the book is recorded so far (through A Christmas Tree (continued)). One more chapter is added every 12 hours."
+  "size_mb": 54.3,
+  "note": "About 10% of the book is recorded so far (through What Christmas Is as We Grow Older). One more chapter is added every 12 hours."
  },
  "ghost-stories-of-an-antiquary": {
   "parts": [
