@@ -8536,12 +8536,17 @@
     "r": "audio/kwaidan/018.mp3",
     "d": 540.025,
     "t": "Insect Studies, Butterflies, I"
+   },
+   {
+    "r": "audio/kwaidan/019.mp3",
+    "d": 1124.259,
+    "t": "II"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 157.0,
-  "note": "About 74% of the book is recorded so far (through Insect Studies, Butterflies, I). One more chapter is added every 12 hours."
+  "size_mb": 170.6,
+  "note": "About 86% of the book is recorded so far (through II). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
