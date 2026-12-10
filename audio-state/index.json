@@ -8906,12 +8906,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/010.mp3",
     "d": 913.102,
     "t": "Memoirs of a Yellow Dog"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/011.mp3",
+    "d": 931.529,
+    "t": "The Love-Philtre of Ikey Schoenstein"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 149.3,
-  "note": "About 46% of the book is recorded so far (through Memoirs of a Yellow Dog). One more chapter is added every 12 hours."
+  "size_mb": 160.6,
+  "note": "About 49% of the book is recorded so far (through The Love-Philtre of Ikey Schoenstein). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
