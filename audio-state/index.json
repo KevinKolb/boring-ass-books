@@ -9223,12 +9223,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/001.mp3",
     "d": 727.283,
     "t": "2. The Child of the Forest"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/002.mp3",
+    "d": 217.374,
+    "t": "3. The Adoption"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 10.7,
-  "note": "About 4% of the book is recorded so far (through 2. The Child of the Forest). One more chapter is added every 12 hours."
+  "size_mb": 13.5,
+  "note": "About 6% of the book is recorded so far (through 3. The Adoption). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
