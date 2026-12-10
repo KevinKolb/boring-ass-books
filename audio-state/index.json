@@ -9688,12 +9688,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/017.mp3",
     "d": 929.187,
     "t": "11. How the First Stockings Were Hung by the Chimneys"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/018.mp3",
+    "d": 526.654,
+    "t": "12. The First Christmas Tree"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 150.0,
-  "note": "About 83% of the book is recorded so far (through 11. How the First Stockings Were Hung by the Chimneys). One more chapter is added every 12 hours."
+  "size_mb": 156.5,
+  "note": "About 86% of the book is recorded so far (through 12. The First Christmas Tree). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
