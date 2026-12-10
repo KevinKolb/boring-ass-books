@@ -8385,12 +8385,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/007.mp3",
     "d": 690.499,
     "t": "Cheylard and Luc"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/008.mp3",
+    "d": 15.321,
+    "t": "Our Lady of the Snows"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 73.7,
-  "note": "About 37% of the book is recorded so far (through Cheylard and Luc). One more chapter is added every 12 hours."
+  "size_mb": 74.0,
+  "note": "About 38% of the book is recorded so far (through Our Lady of the Snows). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
