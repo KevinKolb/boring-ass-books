@@ -211,6 +211,28 @@
   "uploaded_on": "2026-12-06",
   "thumbnail": "Frankenstein.jpg"
  },
+ "ghost-stories-of-an-antiquary": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\ghost-stories-of-an-antiquary",
+  "ambience": "rain_gentle",
+  "files": [
+   "ghost-stories-of-an-antiquary.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "ghost-stories-of-an-antiquary.mp4": {
+    "title": "Ghost Stories of an Antiquary by M. R. James | Full Audiobook for Sleep | Rain | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/ghost-stories-of-an-antiquary/\nMore sleepy books: https://boringassbooks.com\n\nGhost Stories of an Antiquary by M. R. James (1904), read slowly by a quiet voice with rain softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA polite English scholar finds an old book, a whistle or a picture, and comes to regret it, very quietly. Eight stories, all candlelit.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/ghost-stories-of-an-antiquary/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Canon Alberic's Scrap-Book\n40:59 Lost Hearts\n1:15:01 The Mezzotint\n1:53:37 The Ash-Tree\n2:38:24 Number 13\n3:31:08 Count Magnus\n4:16:35 'Oh, Whistle, and I'll Come to You, My Lad'\n5:22:22 The Treasure of Abbot Thomas",
+    "tags": "Ghost Stories of an Antiquary, M. R. James, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, ghosts, short stories, victorian"
+   }
+  },
+  "download": {
+   "ghost-stories-of-an-antiquary.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-ghost-stories-of-an-antiquary/ghost-stories-of-an-antiquary.mp4",
+   "Ghost-Stories-of-an-Antiquary.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-ghost-stories-of-an-antiquary/Ghost-Stories-of-an-Antiquary.jpg"
+  },
+  "thumbnail": "Ghost-Stories-of-an-Antiquary.jpg"
+ },
  "great-expectations": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\great-expectations",
