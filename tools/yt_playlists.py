@@ -15,7 +15,7 @@ the Shorts playlist's description.
 Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN with the "youtube" scope (youtube.upload alone
 can't edit playlists). Run by the "YouTube upload (private)" workflow after the uploads.
 """
-import argparse, json, os, re, sys, urllib.parse, urllib.request, urllib.error
+import argparse, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_youtube import AMBIENCE, amb_prose      # same sound names as the video titles
@@ -201,7 +201,13 @@ def run(dry):
                 sn = {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}
                 if pos is not None:
                     sn['position'] = min(pos, len(inside))
-                call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
+                try:
+                    call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
+                except RuntimeError as e:
+                    # YouTube answers 409 "already exists" now and then, often right after making a playlist;
+                    # the next run sees what is really there. One bad item shouldn't stop the rest.
+                    print('::warning::%s: could not add %s (%s)' % (title, vid, str(e).split(':')[0]))
+                    time.sleep(3)
             inside.add(vid)
     print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
 
