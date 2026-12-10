@@ -1002,6 +1002,28 @@
   },
   "thumbnail": "The-Legend-of-Sleepy-Hollow.jpg"
  },
+ "the-mysterious-affair-at-styles": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-mysterious-affair-at-styles",
+  "ambience": "night_crickets",
+  "files": [
+   "the-mysterious-affair-at-styles.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-mysterious-affair-at-styles.mp4": {
+    "title": "The Mysterious Affair at Styles | Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-mysterious-affair-at-styles/\nMore sleepy books: https://boringassbooks.com\n\nThe Mysterious Affair at Styles by Agatha Christie (1920), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA country house, a poisoned rich lady, and a tiny Belgian who straightens your ornaments while he solves it. Very tidy murder.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-mysterious-affair-at-styles/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n36:10 Chapter II\n59:29 Chapter III\n1:18:43 Chapter IV\n2:12:17 Chapter V\n3:24:17 Chapter VI\n3:57:55 Chapter VII\n4:30:28 Chapter VIII\n5:14:36 Chapter IX\n5:50:19 Chapter X\n6:32:08 Chapter XI\n7:21:46 Chapter XII\n7:52:32 Chapter XIII",
+    "tags": "The Mysterious Affair at Styles, Agatha Christie, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, mystery, detective, country house"
+   }
+  },
+  "download": {
+   "the-mysterious-affair-at-styles.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-mysterious-affair-at-styles/the-mysterious-affair-at-styles.mp4",
+   "The-Mysterious-Affair-at-Styles.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-mysterious-affair-at-styles/The-Mysterious-Affair-at-Styles.jpg"
+  },
+  "thumbnail": "The-Mysterious-Affair-at-Styles.jpg"
+ },
  "the-odyssey": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-odyssey",
