@@ -9532,12 +9532,17 @@
     "r": "audio/ghost-stories-of-an-antiquary/005.mp3",
     "d": 70.606,
     "t": "Number 13 (continued)"
+   },
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/006.mp3",
+    "d": 2727.187,
+    "t": "Count Magnus"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 152.6,
-  "note": "About 59% of the book is recorded so far (through Number 13 (continued)). One more chapter is added every 12 hours."
+  "size_mb": 185.4,
+  "note": "About 69% of the book is recorded so far (through Count Magnus). One more chapter is added every 12 hours."
  },
  "the-pilgrim-s-progress": {
   "parts": [
