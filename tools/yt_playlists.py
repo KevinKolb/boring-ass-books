@@ -37,6 +37,17 @@ class NoScope(Exception):
 
 
 def call(method, path, params=None, body=None):
+    for attempt in range(4):
+        try:
+            return _call(method, path, params, body)
+        except RuntimeError as e:
+            # 429 = YouTube's short-term limit (it hits when making several playlists in a row): wait it out.
+            if ' 429' not in str(e) or attempt == 3:
+                raise
+            time.sleep(30 * (attempt + 1))
+
+
+def _call(method, path, params=None, body=None):
     url = API + path + '?' + urllib.parse.urlencode(params or {})
     req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
                                  headers={'Authorization': 'Bearer ' + up.token(),
@@ -206,9 +217,13 @@ def run(dry):
             if dry:
                 pid, inside = None, set()
             else:
-                p = call('POST', 'playlists', {'part': 'snippet,status'}, {
-                    'snippet': {'title': title, 'description': desc},
-                    'status': {'privacyStatus': 'public'}})
+                try:
+                    p = call('POST', 'playlists', {'part': 'snippet,status'}, {
+                        'snippet': {'title': title, 'description': desc},
+                        'status': {'privacyStatus': 'public'}})
+                except RuntimeError as e:
+                    print('::warning::could not make playlist %s (%s); next run tries again' % (title, str(e).split(':')[0]))
+                    continue
                 pid, inside = p['id'], set()
                 time.sleep(10)     # YouTube needs a moment before a new playlist takes videos
         else:
