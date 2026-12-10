@@ -1513,7 +1513,7 @@
    "the-story-of-the-other-wise-man.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-story-of-the-other-wise-man.mp4": {
     "title": "The Story of the Other Wise Man | Audiobook for Sleep | Deep hum",
@@ -1521,11 +1521,12 @@
     "tags": "The Story of the Other Wise Man, Henry van Dyke, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, christmas, short, spiritual"
    }
   },
-  "download": {
-   "the-story-of-the-other-wise-man.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/the-story-of-the-other-wise-man.mp4",
-   "The-Story-of-the-Other-Wise-Man.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/The-Story-of-the-Other-Wise-Man.jpg"
+  "thumbnail": "The-Story-of-the-Other-Wise-Man.jpg",
+  "youtube_ids": {
+   "the-story-of-the-other-wise-man.mp4": "wyWkvRqdAQM"
   },
-  "thumbnail": "The-Story-of-the-Other-Wise-Man.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "computer": "elitebook0001",
