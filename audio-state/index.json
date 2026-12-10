@@ -8556,12 +8556,17 @@
     "r": "audio/kwaidan/021.mp3",
     "d": 64.745,
     "t": "IV"
+   },
+   {
+    "r": "audio/kwaidan/022.mp3",
+    "d": 584.329,
+    "t": "Mosquitoes"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 175.5,
-  "note": "About 88% of the book is recorded so far (through IV). One more chapter is added every 12 hours."
+  "size_mb": 182.7,
+  "note": "About 90% of the book is recorded so far (through Mosquitoes). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
