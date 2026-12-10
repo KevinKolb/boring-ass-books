@@ -9633,12 +9633,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/010.mp3",
     "d": 591.251,
     "t": "4. How Little Mayrie Became Frightened"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/011.mp3",
+    "d": 929.395,
+    "t": "5. How Bessie Blithesome Came to the Laughing Valley"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 73.2,
-  "note": "About 38% of the book is recorded so far (through 4. How Little Mayrie Became Frightened). One more chapter is added every 12 hours."
+  "size_mb": 84.5,
+  "note": "About 45% of the book is recorded so far (through 5. How Bessie Blithesome Came to the Laughing Valley). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
