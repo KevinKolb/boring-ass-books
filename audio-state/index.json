@@ -9188,5 +9188,18 @@
   "sd": 300,
   "size_mb": 29.6,
   "note": "About 11% of the book is recorded so far (through Canon Alberic's Scrap-Book). One more chapter is added every 12 hours."
+ },
+ "the-pilgrim-s-progress": {
+  "parts": [
+   {
+    "r": "audio/the-pilgrim-s-progress/000.mp3",
+    "d": 982.758,
+    "t": "The Author's Apology for his Book"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 11.8,
+  "note": "About 4% of the book is recorded so far (through The Author's Apology for his Book). One more chapter is added every 12 hours."
  }
 }
