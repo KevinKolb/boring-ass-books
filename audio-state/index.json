@@ -9888,12 +9888,17 @@
     "r": "audio/the-bhagavad-gita/012.mp3",
     "d": 531.049,
     "t": "Chapter XIII"
+   },
+   {
+    "r": "audio/the-bhagavad-gita/013.mp3",
+    "d": 406.382,
+    "t": "Chapter XIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 101.2,
-  "note": "About 71% of the book is recorded so far (through Chapter XIII). One more chapter is added every 12 hours."
+  "size_mb": 106.2,
+  "note": "About 76% of the book is recorded so far (through Chapter XIV). One more chapter is added every 12 hours."
  },
  "the-life-of-the-spider": {
   "parts": [
