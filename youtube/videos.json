@@ -734,7 +734,7 @@
    "the-adventures-of-sherlock-holmes-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-adventures-of-sherlock-holmes-part1.mp4": {
     "title": "The Adventures of Sherlock Holmes (Part 1 of 2) | Audiobook for Sleep | Rain",
@@ -747,15 +747,13 @@
     "tags": "The Adventures of Sherlock Holmes, Sir Arthur Conan Doyle, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, mystery, detectives, victorian"
    }
   },
-  "download": {
-   "the-adventures-of-sherlock-holmes-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part1.mp4",
-   "the-adventures-of-sherlock-holmes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part2.mp4",
-   "The-Adventures-of-Sherlock-Holmes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/The-Adventures-of-Sherlock-Holmes.jpg"
-  },
   "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg",
   "youtube_ids": {
-   "the-adventures-of-sherlock-holmes-part1.mp4": "11yHAmlvvlI"
-  }
+   "the-adventures-of-sherlock-holmes-part1.mp4": "11yHAmlvvlI",
+   "the-adventures-of-sherlock-holmes-part2.mp4": "ee5RNEiDqyI"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-adventures-of-tom-sawyer": {
   "computer": "elitebook0001",
