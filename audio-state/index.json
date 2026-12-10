@@ -8939,5 +8939,18 @@
   "sd": 138,
   "size_mb": 1.8,
   "note": "About 1% of the book is recorded so far (through Youth, 1. Burzee). One more chapter is added every 12 hours."
+ },
+ "the-story-of-the-other-wise-man": {
+  "parts": [
+   {
+    "r": "audio/the-story-of-the-other-wise-man/000.mp3",
+    "d": 90.641,
+    "t": "Opening"
+   }
+  ],
+  "sample": true,
+  "sd": 91,
+  "size_mb": 1.2,
+  "note": "About 1% of the book is recorded so far (through Opening). One more chapter is added every 12 hours."
  }
 }
