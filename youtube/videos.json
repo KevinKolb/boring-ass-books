@@ -596,7 +596,7 @@
    "robinson-crusoe-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "robinson-crusoe-part1.mp4": {
     "title": "Robinson Crusoe (Part 1 of 2) by Daniel Defoe | Audiobook for Sleep | Thunderstorm",
@@ -609,15 +609,13 @@
     "tags": "Robinson Crusoe, Daniel Defoe, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, adventure, classic, solitude"
    }
   },
-  "download": {
-   "robinson-crusoe-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/robinson-crusoe-part1.mp4",
-   "robinson-crusoe-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/robinson-crusoe-part2.mp4",
-   "Robinson-Crusoe.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/Robinson-Crusoe.jpg"
-  },
   "thumbnail": "Robinson-Crusoe.jpg",
   "youtube_ids": {
-   "robinson-crusoe-part1.mp4": "Hfokfy_pdmQ"
-  }
+   "robinson-crusoe-part1.mp4": "Hfokfy_pdmQ",
+   "robinson-crusoe-part2.mp4": "xmTgpX4dz34"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "second-variety-and-other-stories": {
   "computer": "elitebook0001",
