@@ -489,10 +489,15 @@
     "r": "audio/moby-dick/005.mp3",
     "d": 850.169,
     "t": "CHAPTER 4. The Counterpane"
+   },
+   {
+    "r": "audio/moby-dick/006.mp3",
+    "d": 388.483,
+    "t": "CHAPTER 5. Breakfast"
    }
   ],
-  "size_mb": 94.7,
-  "note": "About 8% of the book is recorded so far (through CHAPTER 4. The Counterpane). One more chapter is added every 12 hours.",
+  "size_mb": 99.5,
+  "note": "About 8% of the book is recorded so far (through CHAPTER 5. Breakfast). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
