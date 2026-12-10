@@ -5281,12 +5281,17 @@
     "r": "audio/les-mis-rables/004.mp3",
     "d": 396.569,
     "t": "CHAPTER III--A HARD BISHOPRIC FOR A GOOD BISHOP"
+   },
+   {
+    "r": "audio/les-mis-rables/005.mp3",
+    "d": 1509.353,
+    "t": "CHAPTER IV--WORKS CORRESPONDING TO WORDS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 27.3,
-  "note": "About 1% of the book is recorded so far (through CHAPTER III--A HARD BISHOPRIC FOR A GOOD BISHOP). One more chapter is added every 12 hours."
+  "size_mb": 45.5,
+  "note": "About 1% of the book is recorded so far (through CHAPTER IV--WORKS CORRESPONDING TO WORDS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
