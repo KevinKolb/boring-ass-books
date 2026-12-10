@@ -9089,11 +9089,16 @@
     "r": "audio/christmas-stories/000.mp3",
     "d": 3257.69,
     "t": "A Christmas Tree"
+   },
+   {
+    "r": "audio/christmas-stories/001.mp3",
+    "d": 293.943,
+    "t": "A Christmas Tree (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 39.3,
-  "note": "About 6% of the book is recorded so far (through A Christmas Tree). One more chapter is added every 12 hours."
+  "size_mb": 43.0,
+  "note": "About 6% of the book is recorded so far (through A Christmas Tree (continued)). One more chapter is added every 12 hours."
  }
 }
