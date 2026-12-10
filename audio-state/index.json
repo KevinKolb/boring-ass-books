@@ -9232,12 +9232,17 @@
     "r": "audio/ghost-stories-of-an-antiquary/000.mp3",
     "d": 2459.467,
     "t": "Canon Alberic's Scrap-Book"
+   },
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/001.mp3",
+    "d": 2041.571,
+    "t": "Lost Hearts"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 29.6,
-  "note": "About 11% of the book is recorded so far (through Canon Alberic's Scrap-Book). One more chapter is added every 12 hours."
+  "size_mb": 54.1,
+  "note": "About 20% of the book is recorded so far (through Lost Hearts). One more chapter is added every 12 hours."
  },
  "the-pilgrim-s-progress": {
   "parts": [
