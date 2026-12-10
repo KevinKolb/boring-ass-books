@@ -8456,12 +8456,17 @@
     "r": "audio/kwaidan/006.mp3",
     "d": 840.558,
     "t": "Of a Mirror and a Bell"
+   },
+   {
+    "r": "audio/kwaidan/007.mp3",
+    "d": 837.657,
+    "t": "Jikininki"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 49.6,
-  "note": "About 27% of the book is recorded so far (through Of a Mirror and a Bell). One more chapter is added every 12 hours."
+  "size_mb": 59.8,
+  "note": "About 31% of the book is recorded so far (through Jikininki). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
