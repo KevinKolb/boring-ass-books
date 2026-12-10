@@ -8400,12 +8400,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/010.mp3",
     "d": 1257.219,
     "t": "The Monks"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/011.mp3",
+    "d": 978.089,
+    "t": "The Boarders"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 99.0,
-  "note": "About 47% of the book is recorded so far (through The Monks). One more chapter is added every 12 hours."
+  "size_mb": 110.9,
+  "note": "About 56% of the book is recorded so far (through The Boarders). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
