@@ -9413,12 +9413,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/002.mp3",
     "d": 217.374,
     "t": "3. The Adoption"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/003.mp3",
+    "d": 515.63,
+    "t": "4. Claus"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 13.5,
-  "note": "About 6% of the book is recorded so far (through 3. The Adoption). One more chapter is added every 12 hours."
+  "size_mb": 19.8,
+  "note": "About 8% of the book is recorded so far (through 4. Claus). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
