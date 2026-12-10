@@ -8445,12 +8445,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/017.mp3",
     "d": 1060.649,
     "t": "Pont de Montvert"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/018.mp3",
+    "d": 1644.409,
+    "t": "In the Valley of the Tarn"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 152.5,
-  "note": "About 71% of the book is recorded so far (through Pont de Montvert). One more chapter is added every 12 hours."
+  "size_mb": 172.4,
+  "note": "About 81% of the book is recorded so far (through In the Valley of the Tarn). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
