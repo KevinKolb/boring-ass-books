@@ -8375,12 +8375,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/005.mp3",
     "d": 25.15,
     "t": "Upper G\u00e9vaudan"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/006.mp3",
+    "d": 1719.966,
+    "t": "A Camp in the Dark"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 44.5,
-  "note": "About 21% of the book is recorded so far (through Upper G\u00e9vaudan). One more chapter is added every 12 hours."
+  "size_mb": 65.3,
+  "note": "About 33% of the book is recorded so far (through A Camp in the Dark). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
