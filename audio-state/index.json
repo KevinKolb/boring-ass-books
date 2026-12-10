@@ -9608,12 +9608,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/006.mp3",
     "d": 466.446,
     "t": "7. Claus Leaves the Forest"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/007.mp3",
+    "d": 797.747,
+    "t": "Manhood, 1. The Laughing Valley"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 36.3,
-  "note": "About 16% of the book is recorded so far (through 7. Claus Leaves the Forest). One more chapter is added every 12 hours."
+  "size_mb": 46.0,
+  "note": "About 21% of the book is recorded so far (through Manhood, 1. The Laughing Valley). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
