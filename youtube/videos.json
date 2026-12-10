@@ -1258,6 +1258,28 @@
   },
   "thumbnail": "The-Secret-Garden.jpg"
  },
+ "the-story-of-the-other-wise-man": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-story-of-the-other-wise-man",
+  "ambience": "deep_drone",
+  "files": [
+   "the-story-of-the-other-wise-man.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-story-of-the-other-wise-man.mp4": {
+    "title": "The Story of the Other Wise Man | Audiobook for Sleep | Deep hum",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-story-of-the-other-wise-man/\nMore sleepy books: https://boringassbooks.com\n\nThe Story of the Other Wise Man by Henry van Dyke (1895), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThere was a fourth Wise Man. He kept stopping to help people and missed everything. Short, slow and lovely.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-story-of-the-other-wise-man/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Opening\n1:30 The Sign in the Sky\n26:15 By the Waters of Babylon\n44:10 For the Sake of a Little Child\n55:46 In the Hidden Way of Sorrow\n1:03:20 A Pearl of Great Price",
+    "tags": "The Story of the Other Wise Man, Henry van Dyke, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, christmas, short, spiritual"
+   }
+  },
+  "download": {
+   "the-story-of-the-other-wise-man.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/the-story-of-the-other-wise-man.mp4",
+   "The-Story-of-the-Other-Wise-Man.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/The-Story-of-the-Other-Wise-Man.jpg"
+  },
+  "thumbnail": "The-Story-of-the-Other-Wise-Man.jpg"
+ },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-strange-case-of-dr-jekyll-and-mr-hyde",
