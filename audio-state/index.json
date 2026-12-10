@@ -8496,12 +8496,17 @@
     "r": "audio/kwaidan/014.mp3",
     "d": 1069.513,
     "t": "The Dream of Akinosuke"
+   },
+   {
+    "r": "audio/kwaidan/015.mp3",
+    "d": 337.721,
+    "t": "Riki-Baka"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 134.2,
-  "note": "About 64% of the book is recorded so far (through The Dream of Akinosuke). One more chapter is added every 12 hours."
+  "size_mb": 138.4,
+  "note": "About 66% of the book is recorded so far (through Riki-Baka). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
