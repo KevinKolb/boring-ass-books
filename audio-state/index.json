@@ -8410,12 +8410,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/012.mp3",
     "d": 28.515,
     "t": "Upper G\u00e9vaudan (continued)"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/013.mp3",
+    "d": 532.649,
+    "t": "Across the Goulet"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 111.4,
-  "note": "About 57% of the book is recorded so far (through Upper G\u00e9vaudan (continued)). One more chapter is added every 12 hours."
+  "size_mb": 117.9,
+  "note": "About 59% of the book is recorded so far (through Across the Goulet). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
