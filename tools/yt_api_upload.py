@@ -121,6 +121,11 @@ def token():
                     '(usually starts GOCSPX-, here it %s), both from the same Web client.'
                     % ('does' if cid.endswith('.apps.googleusercontent.com') else 'does NOT',
                        'does' if csec.startswith('GOCSPX-') else 'does NOT'))
+        elif 'unauthorized_client' in t:
+            hint = ('The refresh token was made with a different OAuth client than YT_CLIENT_ID / YT_CLIENT_SECRET. '
+                    'In the OAuth Playground, open the gear icon, tick "Use your own OAuth credentials" and paste '
+                    'that same Client ID and secret BEFORE clicking Authorize APIs, then put the new refresh token '
+                    'in YT_REFRESH_TOKEN.')
         else:
             hint = 'The refresh token may have expired: make a new one and update the YT_REFRESH_TOKEN secret.'
         sys.exit('Google sign-in failed (%s): %s\n%s' % (e.code, t, hint))
