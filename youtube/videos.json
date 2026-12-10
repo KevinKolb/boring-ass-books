@@ -584,7 +584,10 @@
    "pride-and-prejudice-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part2.mp4",
    "Pride-and-Prejudice.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/Pride-and-Prejudice.jpg"
   },
-  "thumbnail": "Pride-and-Prejudice.jpg"
+  "thumbnail": "Pride-and-Prejudice.jpg",
+  "youtube_ids": {
+   "pride-and-prejudice-part1.mp4": "FRYtP3GMvdI"
+  }
  },
  "robinson-crusoe": {
   "computer": "HP_840_G10",
