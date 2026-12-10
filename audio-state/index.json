@@ -8913,5 +8913,18 @@
   "sd": 300,
   "size_mb": 37.6,
   "note": "About 14% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-night-before-christmas-and-other-popular-stories-for-children": {
+  "parts": [
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/000.mp3",
+    "d": 270.817,
+    "t": "The Night Before Christmas"
+   }
+  ],
+  "sample": true,
+  "sd": 271,
+  "size_mb": 3.4,
+  "note": "About 4% of the book is recorded so far (through The Night Before Christmas). One more chapter is added every 12 hours."
  }
 }
