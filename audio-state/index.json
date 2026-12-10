@@ -8511,12 +8511,17 @@
     "r": "audio/kwaidan/016.mp3",
     "d": 398.547,
     "t": "Hi-Mawari"
+   },
+   {
+    "r": "audio/kwaidan/017.mp3",
+    "d": 575.971,
+    "t": "Horai"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 143.3,
-  "note": "About 70% of the book is recorded so far (through Hi-Mawari). One more chapter is added every 12 hours."
+  "size_mb": 150.4,
+  "note": "About 72% of the book is recorded so far (through Horai). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
