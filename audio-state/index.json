@@ -9410,12 +9410,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/004.mp3",
     "d": 17.033,
     "t": "The Ball Game"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/005.mp3",
+    "d": 552.707,
+    "t": "Christmas Day"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 11.7,
-  "note": "About 20% of the book is recorded so far (through The Ball Game). One more chapter is added every 12 hours."
+  "size_mb": 18.5,
+  "note": "About 36% of the book is recorded so far (through Christmas Day). One more chapter is added every 12 hours."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
