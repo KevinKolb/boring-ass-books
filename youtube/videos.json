@@ -1216,6 +1216,28 @@
   "thumbnail": "The-Picture-of-Dorian-Gray.jpg",
   "uploaded_on": "2026-12-10"
  },
+ "the-pilgrim-s-progress": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-pilgrim-s-progress",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "the-pilgrim-s-progress.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-pilgrim-s-progress.mp4": {
+    "title": "The Pilgrim's Progress by John Bunyan | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-pilgrim-s-progress/\nMore sleepy books: https://boringassbooks.com\n\nThe Pilgrim's Progress by John Bunyan (1678), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man with an enormous backpack walks to Heaven, and everyone he meets has an opinion about it. The original road trip, with sermons.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-pilgrim-s-progress/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Author's Apology for his Book\n16:22 The Pilgrim's Progress\n7:47:25 The Conclusion",
+    "tags": "The Pilgrim's Progress, John Bunyan, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, allegory, religion, classic"
+   }
+  },
+  "download": {
+   "the-pilgrim-s-progress.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-pilgrim-s-progress/the-pilgrim-s-progress.mp4",
+   "The-Pilgrim-s-Progress.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-pilgrim-s-progress/The-Pilgrim-s-Progress.jpg"
+  },
+  "thumbnail": "The-Pilgrim-s-Progress.jpg"
+ },
  "the-prince": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-prince",
