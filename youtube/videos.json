@@ -1281,7 +1281,7 @@
    "the-night-before-christmas-and-other-popular-stories-for-children.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-night-before-christmas-and-other-popular-stories-for-children.mp4": {
     "title": "The Night Before Christmas and Other Popular Stories for Children | Audiobook for Sleep | Brown noise",
@@ -1289,11 +1289,12 @@
     "tags": "The Night Before Christmas and Other Popular Stories for Children, Clement C. Moore and Others, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, christmas, children, short"
    }
   },
-  "download": {
-   "the-night-before-christmas-and-other-popular-stories-for-children.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-night-before-christmas-and-other-popular-stories-for-children/the-night-before-christmas-and-other-popular-stories-for-children.mp4",
-   "The-Night-Before-Christmas-and-Other-Popular-Stories-for-Children.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-night-before-christmas-and-other-popular-stories-for-children/The-Night-Before-Christmas-and-Other-Popular-Stories-for-Children.jpg"
+  "thumbnail": "The-Night-Before-Christmas-and-Other-Popular-Stories-for-Children.jpg",
+  "youtube_ids": {
+   "the-night-before-christmas-and-other-popular-stories-for-children.mp4": "zb5r-4VqkJo"
   },
-  "thumbnail": "The-Night-Before-Christmas-and-Other-Popular-Stories-for-Children.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-odyssey": {
   "computer": "elitebook0001",
