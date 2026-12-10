@@ -9448,12 +9448,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/004.mp3",
     "d": 342.355,
     "t": "5. The Master Woodsman"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/005.mp3",
+    "d": 523.401,
+    "t": "6. Claus Discovers Humanity"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 24.1,
-  "note": "About 10% of the book is recorded so far (through 5. The Master Woodsman). One more chapter is added every 12 hours."
+  "size_mb": 30.5,
+  "note": "About 13% of the book is recorded so far (through 6. Claus Discovers Humanity). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
