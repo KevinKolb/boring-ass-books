@@ -130,7 +130,7 @@
    "christmas-stories.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "christmas-stories.mp4": {
     "title": "Christmas Stories by Charles Dickens | Full Audiobook for Sleep | Night train | Black Screen",
@@ -138,11 +138,12 @@
     "tags": "Christmas Stories, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, christmas, short stories, victorian"
    }
   },
-  "download": {
-   "christmas-stories.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-christmas-stories/christmas-stories.mp4",
-   "Christmas-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-christmas-stories/Christmas-Stories.jpg"
+  "thumbnail": "Christmas-Stories.jpg",
+  "youtube_ids": {
+   "christmas-stories.mp4": "NnGb58rQTaQ"
   },
-  "thumbnail": "Christmas-Stories.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "cranford": {
   "computer": "HP_840_G10",
