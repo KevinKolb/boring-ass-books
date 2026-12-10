@@ -8829,5 +8829,18 @@
   "sd": 300,
   "size_mb": 37.4,
   "note": "About 16% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-gift-of-the-magi-and-other-stories": {
+  "parts": [
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/000.mp3",
+    "d": 1065.179,
+    "t": "The Gift of the Magi"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 12.9,
+  "note": "About 4% of the book is recorded so far (through The Gift of the Magi). One more chapter is added every 12 hours."
  }
 }
