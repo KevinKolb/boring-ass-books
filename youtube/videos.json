@@ -68,7 +68,7 @@
    "anne-of-green-gables-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "anne-of-green-gables-part1.mp4": {
     "title": "Anne of Green Gables (Part 1 of 2) by L. M. Montgomery | Audiobook for Sleep | Fireplace",
@@ -81,12 +81,8 @@
     "tags": "Anne of Green Gables, L. M. Montgomery, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, coming of age, children, cozy"
    }
   },
-  "download": {
-   "anne-of-green-gables-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/anne-of-green-gables-part1.mp4",
-   "anne-of-green-gables-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/anne-of-green-gables-part2.mp4",
-   "Anne-of-Green-Gables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-anne-of-green-gables/Anne-of-Green-Gables.jpg"
-  },
-  "thumbnail": "Anne-of-Green-Gables.jpg"
+  "thumbnail": "Anne-of-Green-Gables.jpg",
+  "uploaded_on": "2026-12-10"
  },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
