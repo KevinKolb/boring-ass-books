@@ -3655,12 +3655,17 @@
     "r": "audio/crime-and-punishment/005.mp3",
     "d": 2136.695,
     "t": "CHAPTER V"
+   },
+   {
+    "r": "audio/crime-and-punishment/006.mp3",
+    "d": 2537.422,
+    "t": "CHAPTER VI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 153.9,
-  "note": "About 7% of the book is recorded so far (through CHAPTER V). One more chapter is added every 12 hours."
+  "size_mb": 184.4,
+  "note": "About 9% of the book is recorded so far (through CHAPTER VI). One more chapter is added every 12 hours."
  },
  "through-the-looking-glass": {
   "parts": [
