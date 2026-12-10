@@ -9663,12 +9663,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/013.mp3",
     "d": 912.249,
     "t": "7. The Great Battle Between Good and Evil"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/014.mp3",
+    "d": 1259.806,
+    "t": "8. The First Journey with the Reindeer"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 107.6,
-  "note": "About 58% of the book is recorded so far (through 7. The Great Battle Between Good and Evil). One more chapter is added every 12 hours."
+  "size_mb": 122.9,
+  "note": "About 69% of the book is recorded so far (through 8. The First Journey with the Reindeer). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
