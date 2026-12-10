@@ -9485,12 +9485,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/014.mp3",
     "d": 217.833,
     "t": "Santa Claus's Letter"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/015.mp3",
+    "d": 183.833,
+    "t": "A Ragged Christmas Feast"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 41.5,
-  "note": "About 98% of the book is recorded so far (through Santa Claus's Letter). One more chapter is added every 12 hours."
+  "size_mb": 43.8,
+  "note": "Complete recording."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
