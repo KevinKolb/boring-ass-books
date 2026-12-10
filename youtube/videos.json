@@ -826,6 +826,28 @@
   },
   "thumbnail": "The-Chemical-History-of-a-Candle.jpg"
  },
+ "the-chimes": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-chimes",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "the-chimes.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-chimes.mp4": {
+    "title": "The Chimes by Charles Dickens | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-chimes/\nMore sleepy books: https://boringassbooks.com\n\nThe Chimes by Charles Dickens (1844), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA poor old porter falls asleep in a bell tower on New Year's Eve and the goblins of the bells show him the future. Dickens, but angrier.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-chimes/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n1:13:10 Chapter II\n2:17:10 Chapter III\n3:20:29 Chapter IV",
+    "tags": "The Chimes, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, christmas, ghosts, short"
+   }
+  },
+  "download": {
+   "the-chimes.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chimes/the-chimes.mp4",
+   "The-Chimes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chimes/The-Chimes.jpg"
+  },
+  "thumbnail": "The-Chimes.jpg"
+ },
  "the-compleat-angler": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-compleat-angler",
