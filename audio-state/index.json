@@ -8486,12 +8486,17 @@
     "r": "audio/kwaidan/012.mp3",
     "d": 1561.806,
     "t": "The Story of Aoyagi"
+   },
+   {
+    "r": "audio/kwaidan/013.mp3",
+    "d": 237.65,
+    "t": "Jiu-Roku-Zakura"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 118.2,
-  "note": "About 56% of the book is recorded so far (through The Story of Aoyagi). One more chapter is added every 12 hours."
+  "size_mb": 121.2,
+  "note": "About 57% of the book is recorded so far (through Jiu-Roku-Zakura). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
