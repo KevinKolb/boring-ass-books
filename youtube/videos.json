@@ -1081,7 +1081,7 @@
    "the-haunted-man-and-the-ghost-s-bargain.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-haunted-man-and-the-ghost-s-bargain.mp4": {
     "title": "The Haunted Man and the Ghost's Bargain | Audiobook for Sleep | Wind",
@@ -1089,11 +1089,12 @@
     "tags": "The Haunted Man and the Ghost's Bargain, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, christmas, ghosts, short"
    }
   },
-  "download": {
-   "the-haunted-man-and-the-ghost-s-bargain.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-haunted-man-and-the-ghost-s-bargain/the-haunted-man-and-the-ghost-s-bargain.mp4",
-   "The-Haunted-Man-and-the-Ghost-s-Bargain.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-haunted-man-and-the-ghost-s-bargain/The-Haunted-Man-and-the-Ghost-s-Bargain.jpg"
+  "thumbnail": "The-Haunted-Man-and-the-Ghost-s-Bargain.jpg",
+  "youtube_ids": {
+   "the-haunted-man-and-the-ghost-s-bargain.mp4": "vrtHBb_WxxQ"
   },
-  "thumbnail": "The-Haunted-Man-and-the-Ghost-s-Bargain.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-hound-of-the-baskervilles": {
   "computer": "HP_840_G10",
