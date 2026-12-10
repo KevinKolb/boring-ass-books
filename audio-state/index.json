@@ -9668,12 +9668,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/014.mp3",
     "d": 1259.806,
     "t": "8. The First Journey with the Reindeer"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/015.mp3",
+    "d": 227.257,
+    "t": "9. \"Santa Claus!\""
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 122.9,
-  "note": "About 69% of the book is recorded so far (through 8. The First Journey with the Reindeer). One more chapter is added every 12 hours."
+  "size_mb": 125.8,
+  "note": "About 71% of the book is recorded so far (through 9. \"Santa Claus!\"). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
