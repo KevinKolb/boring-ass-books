@@ -8425,12 +8425,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/015.mp3",
     "d": 32.451,
     "t": "The Country of the Camisards"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/016.mp3",
+    "d": 895.39,
+    "t": "Across the Loz\u00e8re"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 128.7,
-  "note": "About 62% of the book is recorded so far (through The Country of the Camisards). One more chapter is added every 12 hours."
+  "size_mb": 139.6,
+  "note": "About 65% of the book is recorded so far (through Across the Loz\u00e8re). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
