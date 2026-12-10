@@ -105,15 +105,23 @@ _token = {}
 def token():
     if _token.get('exp', 0) > time.time() + 120:
         return _token['t']
+    cid, csec, rt = (os.environ[k].strip().strip('"\'') for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
     body = urllib.parse.urlencode({
-        'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-        'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()
+        'client_id': cid, 'client_secret': csec, 'refresh_token': rt, 'grant_type': 'refresh_token'}).encode()
     try:
         with urllib.request.urlopen('https://oauth2.googleapis.com/token', body, timeout=60) as r:
             j = json.load(r)
     except urllib.error.HTTPError as e:
-        sys.exit('Google sign-in failed (%s): %s\nThe refresh token may have expired: make a new one and update the '
-                 'YT_REFRESH_TOKEN secret.' % (e.code, e.read().decode()[:300]))
+        t = e.read().decode()[:300]
+        if 'invalid_client' in t:
+            hint = ('Google does not recognise YT_CLIENT_ID / YT_CLIENT_SECRET. YT_CLIENT_ID should be the Client ID '
+                    '(ends in .apps.googleusercontent.com, here it %s) and YT_CLIENT_SECRET the Client secret '
+                    '(usually starts GOCSPX-, here it %s), both from the same Web client.'
+                    % ('does' if cid.endswith('.apps.googleusercontent.com') else 'does NOT',
+                       'does' if csec.startswith('GOCSPX-') else 'does NOT'))
+        else:
+            hint = 'The refresh token may have expired: make a new one and update the YT_REFRESH_TOKEN secret.'
+        sys.exit('Google sign-in failed (%s): %s\n%s' % (e.code, t, hint))
     _token.update(t=j['access_token'], exp=time.time() + j.get('expires_in', 3600))
     return _token['t']
 
