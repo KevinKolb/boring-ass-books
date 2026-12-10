@@ -752,7 +752,10 @@
    "the-adventures-of-sherlock-holmes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/the-adventures-of-sherlock-holmes-part2.mp4",
    "The-Adventures-of-Sherlock-Holmes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-sherlock-holmes/The-Adventures-of-Sherlock-Holmes.jpg"
   },
-  "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg"
+  "thumbnail": "The-Adventures-of-Sherlock-Holmes.jpg",
+  "youtube_ids": {
+   "the-adventures-of-sherlock-holmes-part1.mp4": "11yHAmlvvlI"
+  }
  },
  "the-adventures-of-tom-sawyer": {
   "computer": "elitebook0001",
