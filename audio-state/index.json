@@ -8691,12 +8691,17 @@
     "r": "audio/the-mysterious-affair-at-styles/008.mp3",
     "d": 1953.561,
     "t": "Chapter VII"
+   },
+   {
+    "r": "audio/the-mysterious-affair-at-styles/009.mp3",
+    "d": 2647.971,
+    "t": "Chapter VIII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 195.4,
-  "note": "About 55% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
+  "size_mb": 227.3,
+  "note": "About 63% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
  },
  "the-kalevala": {
   "parts": [
