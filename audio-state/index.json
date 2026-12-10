@@ -9522,12 +9522,17 @@
     "r": "audio/ghost-stories-of-an-antiquary/003.mp3",
     "d": 2686.349,
     "t": "The Ash-Tree"
+   },
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/004.mp3",
+    "d": 3093.273,
+    "t": "Number 13"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 114.4,
-  "note": "About 44% of the book is recorded so far (through The Ash-Tree). One more chapter is added every 12 hours."
+  "size_mb": 151.6,
+  "note": "About 59% of the book is recorded so far (through Number 13). One more chapter is added every 12 hours."
  },
  "the-pilgrim-s-progress": {
   "parts": [
