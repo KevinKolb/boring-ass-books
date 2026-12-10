@@ -9703,12 +9703,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/018.mp3",
     "d": 526.654,
     "t": "12. The First Christmas Tree"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/019.mp3",
+    "d": 1215.118,
+    "t": "Old Age, 1. The Mantle of Immortality"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 156.5,
-  "note": "About 86% of the book is recorded so far (through 12. The First Christmas Tree). One more chapter is added every 12 hours."
+  "size_mb": 171.2,
+  "note": "About 93% of the book is recorded so far (through Old Age, 1. The Mantle of Immortality). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
