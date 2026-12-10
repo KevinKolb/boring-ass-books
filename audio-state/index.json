@@ -9623,12 +9623,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/008.mp3",
     "d": 613.934,
     "t": "2. How Claus Made the First Toy"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/009.mp3",
+    "d": 1029.673,
+    "t": "3. How the Ryls Colored the Toys"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 53.5,
-  "note": "About 25% of the book is recorded so far (through 2. How Claus Made the First Toy). One more chapter is added every 12 hours."
+  "size_mb": 66.0,
+  "note": "About 34% of the book is recorded so far (through 3. How the Ryls Colored the Toys). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
