@@ -9567,12 +9567,17 @@
     "r": "audio/ghost-stories-of-an-antiquary/009.mp3",
     "d": 3180.297,
     "t": "The Treasure of Abbot Thomas"
+   },
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/010.mp3",
+    "d": 585.897,
+    "t": "The Treasure of Abbot Thomas (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 271.4,
-  "note": "About 98% of the book is recorded so far (through The Treasure of Abbot Thomas). One more chapter is added every 12 hours."
+  "size_mb": 278.6,
+  "note": "Complete recording."
  },
  "the-pilgrim-s-progress": {
   "parts": [
