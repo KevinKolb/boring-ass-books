@@ -9629,12 +9629,17 @@
     "r": "audio/christmas-stories/007.mp3",
     "d": 1742.498,
     "t": "The Seven Poor Travellers, Chapter I"
+   },
+   {
+    "r": "audio/christmas-stories/008.mp3",
+    "d": 2964.137,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 149.4,
-  "note": "About 50% of the book is recorded so far (through The Seven Poor Travellers, Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 185.1,
+  "note": "About 69% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  },
  "ghost-stories-of-an-antiquary": {
   "parts": [
