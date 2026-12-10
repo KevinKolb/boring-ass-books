@@ -9843,12 +9843,17 @@
     "r": "audio/the-bhagavad-gita/005.mp3",
     "d": 677.449,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/the-bhagavad-gita/006.mp3",
+    "d": 444.126,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 50.0,
-  "note": "About 29% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 55.4,
+  "note": "About 33% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
  },
  "the-life-of-the-spider": {
   "parts": [
