@@ -9618,12 +9618,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/007.mp3",
     "d": 797.747,
     "t": "Manhood, 1. The Laughing Valley"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/008.mp3",
+    "d": 613.934,
+    "t": "2. How Claus Made the First Toy"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 46.0,
-  "note": "About 21% of the book is recorded so far (through Manhood, 1. The Laughing Valley). One more chapter is added every 12 hours."
+  "size_mb": 53.5,
+  "note": "About 25% of the book is recorded so far (through 2. How Claus Made the First Toy). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
