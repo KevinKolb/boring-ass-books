@@ -8405,12 +8405,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/011.mp3",
     "d": 978.089,
     "t": "The Boarders"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/012.mp3",
+    "d": 28.515,
+    "t": "Upper G\u00e9vaudan (continued)"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 110.9,
-  "note": "About 56% of the book is recorded so far (through The Boarders). One more chapter is added every 12 hours."
+  "size_mb": 111.4,
+  "note": "About 57% of the book is recorded so far (through Upper G\u00e9vaudan (continued)). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
