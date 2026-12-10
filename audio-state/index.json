@@ -9225,12 +9225,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/005.mp3",
     "d": 581.902,
     "t": "Goose-play"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/006.mp3",
+    "d": 2904.91,
+    "t": "The Wonderful Journey of Nils, On the Farm"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 72.8,
-  "note": "About 8% of the book is recorded so far (through Goose-play). One more chapter is added every 12 hours."
+  "size_mb": 107.8,
+  "note": "About 10% of the book is recorded so far (through The Wonderful Journey of Nils, On the Farm). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
