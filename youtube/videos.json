@@ -882,6 +882,28 @@
   },
   "thumbnail": "The-Compleat-Angler.jpg"
  },
+ "the-cricket-on-the-hearth": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-cricket-on-the-hearth",
+  "ambience": "night_crickets",
+  "files": [
+   "the-cricket-on-the-hearth.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-cricket-on-the-hearth.mp4": {
+    "title": "The Cricket on the Hearth | Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-cricket-on-the-hearth/\nMore sleepy books: https://boringassbooks.com\n\nThe Cricket on the Hearth by Charles Dickens (1845), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA carrier, his young wife, a baby, a dog, a singing kettle and a lucky cricket. Cozier than the Carol, and it outsold it at the time.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-cricket-on-the-hearth/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n1:21:19 Chapter II\n2:54:49 Chapter III",
+    "tags": "The Cricket on the Hearth, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, christmas, cozy, short"
+   }
+  },
+  "download": {
+   "the-cricket-on-the-hearth.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-cricket-on-the-hearth/the-cricket-on-the-hearth.mp4",
+   "The-Cricket-on-the-Hearth.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-cricket-on-the-hearth/The-Cricket-on-the-Hearth.jpg"
+  },
+  "thumbnail": "The-Cricket-on-the-Hearth.jpg"
+ },
  "the-crowd": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-crowd",
