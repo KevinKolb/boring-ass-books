@@ -8491,12 +8491,17 @@
     "r": "audio/kwaidan/013.mp3",
     "d": 237.65,
     "t": "Jiu-Roku-Zakura"
+   },
+   {
+    "r": "audio/kwaidan/014.mp3",
+    "d": 1069.513,
+    "t": "The Dream of Akinosuke"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 121.2,
-  "note": "About 57% of the book is recorded so far (through Jiu-Roku-Zakura). One more chapter is added every 12 hours."
+  "size_mb": 134.2,
+  "note": "About 64% of the book is recorded so far (through The Dream of Akinosuke). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
