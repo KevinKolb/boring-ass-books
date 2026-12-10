@@ -8390,12 +8390,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/008.mp3",
     "d": 15.321,
     "t": "Our Lady of the Snows"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/009.mp3",
+    "d": 802.115,
+    "t": "Father Apollinaris"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 74.0,
-  "note": "About 38% of the book is recorded so far (through Our Lady of the Snows). One more chapter is added every 12 hours."
+  "size_mb": 83.8,
+  "note": "About 42% of the book is recorded so far (through Father Apollinaris). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
