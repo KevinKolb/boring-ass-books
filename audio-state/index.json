@@ -9480,12 +9480,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/013.mp3",
     "d": 247.534,
     "t": "Susy's Christmas Present"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/014.mp3",
+    "d": 217.833,
+    "t": "Santa Claus's Letter"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 38.7,
-  "note": "About 86% of the book is recorded so far (through Susy's Christmas Present). One more chapter is added every 12 hours."
+  "size_mb": 41.5,
+  "note": "About 98% of the book is recorded so far (through Santa Claus's Letter). One more chapter is added every 12 hours."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
