@@ -481,7 +481,7 @@
    "pinocchio.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "pinocchio.mp4": {
     "title": "Pinocchio by Carlo Collodi | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -489,11 +489,8 @@
     "tags": "Pinocchio, Carlo Collodi, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, children, fantasy, italian"
    }
   },
-  "download": {
-   "pinocchio.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pinocchio/pinocchio.mp4",
-   "Pinocchio.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pinocchio/Pinocchio.jpg"
-  },
-  "thumbnail": "Pinocchio.jpg"
+  "thumbnail": "Pinocchio.jpg",
+  "uploaded_on": "2026-12-10"
  },
  "pride-and-prejudice": {
   "computer": "elitebook0001",
