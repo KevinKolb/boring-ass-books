@@ -9713,12 +9713,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/020.mp3",
     "d": 489.139,
     "t": "2. When the World Grew Old"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/021.mp3",
+    "d": 846.366,
+    "t": "3. The Deputies of Santa Claus"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 177.2,
-  "note": "About 95% of the book is recorded so far (through 2. When the World Grew Old). One more chapter is added every 12 hours."
+  "size_mb": 187.5,
+  "note": "Complete recording."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
