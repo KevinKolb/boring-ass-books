@@ -9181,12 +9181,17 @@
     "r": "audio/the-story-of-the-other-wise-man/004.mp3",
     "d": 454.19,
     "t": "In the Hidden Way of Sorrow"
+   },
+   {
+    "r": "audio/the-story-of-the-other-wise-man/005.mp3",
+    "d": 715.897,
+    "t": "A Pearl of Great Price"
    }
   ],
   "sample": true,
   "sd": 91,
-  "size_mb": 46.3,
-  "note": "About 81% of the book is recorded so far (through In the Hidden Way of Sorrow). One more chapter is added every 12 hours."
+  "size_mb": 55.0,
+  "note": "Complete recording."
  },
  "christmas-stories": {
   "parts": [
