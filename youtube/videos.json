@@ -326,6 +326,28 @@
   },
   "thumbnail": "Jane-Eyre.jpg"
  },
+ "just-so-stories": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\just-so-stories",
+  "ambience": "rain_heavy",
+  "files": [
+   "just-so-stories.mp4"
+  ],
+  "made": "2026-12-09",
+  "uploaded": false,
+  "paste": {
+   "just-so-stories.mp4": {
+    "title": "Just So Stories by Rudyard Kipling | Full Audiobook for Sleep | Downpour | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/just-so-stories/\nMore sleepy books: https://boringassbooks.com\n\nJust So Stories by Rudyard Kipling (1902), read slowly by a quiet voice with downpour softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nHow the camel got his hump, told the way a dad tells it at bedtime: repetitively, on purpose.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/just-so-stories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 How the Whale Got his Throat\n8:46 How the Camel Got his Hump\n17:28 How the Rhinoceros Got his Skin\n24:52 How the Leopard Got his Spots\n43:03 The Elephant\u2019s Child\n1:05:25 The Sing-song of Old Man Kangaroo\n1:15:47 The Beginning of the Armadillos\n1:37:45 How the First Letter Was Written\n2:05:52 How the Alphabet Was Made\n2:33:29 The Crab that Played with the Sea\n3:02:18 The Cat that Walked by Himself\n3:34:03 The Butterfly that Stamped",
+    "tags": "Just So Stories, Rudyard Kipling, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, children, animals, short stories"
+   }
+  },
+  "download": {
+   "just-so-stories.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-just-so-stories/just-so-stories.mp4",
+   "Just-So-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-just-so-stories/Just-So-Stories.jpg"
+  },
+  "thumbnail": "Just-So-Stories.jpg"
+ },
  "little-women": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\little-women",
