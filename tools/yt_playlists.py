@@ -181,6 +181,7 @@ def run(dry):
                     'snippet': {'title': title, 'description': desc},
                     'status': {'privacyStatus': 'public'}})
                 pid, inside = p['id'], set()
+                time.sleep(10)     # YouTube needs a moment before a new playlist takes videos
         else:
             pid = p['id']
             inside = {it['snippet']['resourceId']['videoId']
@@ -198,16 +199,18 @@ def run(dry):
             print('%s: + %s' % (title, on_yt.get(vid, vid)))
             added += 1
             if not dry:
+                # Added one by one in order, so a book's parts land in order without asking for a position.
                 sn = {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}
-                if pos is not None:
-                    sn['position'] = min(pos, len(inside))
-                try:
-                    call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
-                except RuntimeError as e:
-                    # YouTube answers 409 "already exists" now and then, often right after making a playlist;
-                    # the next run sees what is really there. One bad item shouldn't stop the rest.
-                    print('::warning::%s: could not add %s (%s)' % (title, vid, str(e).split(':')[0]))
-                    time.sleep(3)
+                for attempt in range(4):
+                    try:
+                        call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
+                        break
+                    except RuntimeError as e:
+                        # A brand-new playlist answers 409 for a little while; wait and try again.
+                        if ' 409' not in str(e) or attempt == 3:
+                            print('::warning::%s: could not add %s (%s)' % (title, vid, str(e).split(':')[0]))
+                            break
+                        time.sleep(10 * (attempt + 1))
             inside.add(vid)
     print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
 
