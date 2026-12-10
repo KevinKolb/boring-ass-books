@@ -494,10 +494,15 @@
     "r": "audio/moby-dick/006.mp3",
     "d": 388.483,
     "t": "CHAPTER 5. Breakfast"
+   },
+   {
+    "r": "audio/moby-dick/007.mp3",
+    "d": 454.553,
+    "t": "CHAPTER 6. The Street"
    }
   ],
-  "size_mb": 99.5,
-  "note": "About 8% of the book is recorded so far (through CHAPTER 5. Breakfast). One more chapter is added every 12 hours.",
+  "size_mb": 105.1,
+  "note": "About 9% of the book is recorded so far (through CHAPTER 6. The Street). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
