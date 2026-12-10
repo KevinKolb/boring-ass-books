@@ -9200,12 +9200,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/001.mp3",
     "d": 168.755,
     "t": "The Night After Christmas"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/002.mp3",
+    "d": 200.537,
+    "t": "Santa Claus Does Not Forget"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 5.6,
-  "note": "About 6% of the book is recorded so far (through The Night After Christmas). One more chapter is added every 12 hours."
+  "size_mb": 8.1,
+  "note": "About 12% of the book is recorded so far (through Santa Claus Does Not Forget). One more chapter is added every 12 hours."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
