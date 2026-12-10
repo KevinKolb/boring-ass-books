@@ -7066,12 +7066,17 @@
     "r": "audio/the-arabian-nights/004.mp3",
     "d": 542.942,
     "t": "The Story of the Second Old Man, and of the Two Black Dogs"
+   },
+   {
+    "r": "audio/the-arabian-nights/005.mp3",
+    "d": 573.155,
+    "t": "The Story of the Fisherman"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 35.6,
-  "note": "About 7% of the book is recorded so far (through The Story of the Second Old Man, and of the Two Black Dogs). One more chapter is added every 12 hours."
+  "size_mb": 42.6,
+  "note": "About 9% of the book is recorded so far (through The Story of the Fisherman). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
