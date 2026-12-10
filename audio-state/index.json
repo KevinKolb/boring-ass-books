@@ -8481,12 +8481,17 @@
     "r": "audio/kwaidan/011.mp3",
     "d": 727.331,
     "t": "Yuki-Onna"
+   },
+   {
+    "r": "audio/kwaidan/012.mp3",
+    "d": 1561.806,
+    "t": "The Story of Aoyagi"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 99.3,
-  "note": "About 48% of the book is recorded so far (through Yuki-Onna). One more chapter is added every 12 hours."
+  "size_mb": 118.2,
+  "note": "About 56% of the book is recorded so far (through The Story of Aoyagi). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
