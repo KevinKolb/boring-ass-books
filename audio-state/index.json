@@ -8576,12 +8576,17 @@
     "r": "audio/kwaidan/023.mp3",
     "d": 400.462,
     "t": "Ants, I"
+   },
+   {
+    "r": "audio/kwaidan/024.mp3",
+    "d": 349.742,
+    "t": "II"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 187.6,
-  "note": "About 92% of the book is recorded so far (through Ants, I). One more chapter is added every 12 hours."
+  "size_mb": 191.9,
+  "note": "About 94% of the book is recorded so far (through II). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
