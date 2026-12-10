@@ -8951,12 +8951,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/016.mp3",
     "d": 1228.783,
     "t": "An Unfinished Story"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/017.mp3",
+    "d": 1162.691,
+    "t": "The Caliph, Cupid and the Clock"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 232.8,
-  "note": "About 72% of the book is recorded so far (through An Unfinished Story). One more chapter is added every 12 hours."
+  "size_mb": 246.9,
+  "note": "About 76% of the book is recorded so far (through The Caliph, Cupid and the Clock). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
