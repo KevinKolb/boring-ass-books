@@ -9450,12 +9450,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/008.mp3",
     "d": 208.899,
     "t": "Mama's Happy Christmas"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/009.mp3",
+    "d": 104.051,
+    "t": "The Christmas Carol of the Birds"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 26.9,
-  "note": "About 56% of the book is recorded so far (through Mama's Happy Christmas). One more chapter is added every 12 hours."
+  "size_mb": 28.3,
+  "note": "About 59% of the book is recorded so far (through The Christmas Carol of the Birds). One more chapter is added every 12 hours."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
