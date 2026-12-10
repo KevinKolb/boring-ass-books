@@ -12,6 +12,8 @@ channel's uploads, so videos Kevin uploaded by hand count too. It only adds; it 
 anything already there. Playlist descriptions it writes never say "free", and it takes "free" out of
 the Shorts playlist's description.
 
+Also turns YouTube's AI-use label to No on any video that has it (Kevin's call, 2026-12-10).
+
 Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN with the "youtube" scope (youtube.upload alone
 can't edit playlists). Run by the "YouTube upload (private)" workflow after the uploads.
 """
@@ -175,6 +177,20 @@ def run(dry):
         sn = call('GET', 'videos', {'part': 'snippet', 'id': vid})['items'][0]['snippet']
         keep = {k: sn[k] for k in ('description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn}
         call('PUT', 'videos', {'part': 'snippet'}, {'id': vid, 'snippet': dict(keep, title=title)})
+
+    # AI-use label: No on everything (Kevin, 2026-12-10); older uploads were sent with Yes.
+    ids = list(on_yt)
+    for i in range(0, len(ids), 50):
+        for it in call('GET', 'videos', {'part': 'status', 'id': ','.join(ids[i:i + 50])}).get('items', []):
+            st = it.get('status', {})
+            if not st.get('containsSyntheticMedia'):
+                continue
+            print('AI-use label -> No: %s' % on_yt.get(it['id'], it['id']))
+            if dry:
+                continue
+            keep = {k: st[k] for k in ('privacyStatus', 'embeddable', 'license', 'publicStatsViewable',
+                                       'selfDeclaredMadeForKids', 'publishAt') if k in st}
+            call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(keep, containsSyntheticMedia=False)})
 
     # The channel's playlists now.
     have = {}

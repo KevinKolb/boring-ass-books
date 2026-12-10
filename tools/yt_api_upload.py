@@ -142,7 +142,9 @@ def upload(path, title, description, tags):
     size = os.path.getsize(path)
     meta = {
         'snippet': {'title': title[:100], 'description': description[:5000], 'tags': tags, 'categoryId': CATEGORY},
-        'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True},
+        # AI-use label No (Kevin, 2026-12-10): YouTube's criteria are real people, real events/places,
+        # realistic scenes or AI music; the descriptions still say the narration is AI-generated.
+        'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False},
     }
     req = urllib.request.Request(
         'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false',
