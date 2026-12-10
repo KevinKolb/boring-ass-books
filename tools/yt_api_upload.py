@@ -4,7 +4,8 @@
   python3 tools/yt_api_upload.py [--kind videos|shorts|both] [--book SLUG] [--max N]
 
 Takes the videos in youtube/videos.json (and Shorts in youtube/shorts.json) that are not uploaded yet
-and have a temporary download on a GitHub release, oldest first. For each one it downloads the .mp4,
+and have a temporary download on a GitHub release, Shorts first, then oldest first. Without --book, a Short
+only goes up once its book's full video is up. For each one it downloads the .mp4,
 uploads it with the title, description and tags from its "paste" text, sets the thumbnail, then marks it
 uploaded (with "private": true and the YouTube id) and commits that to main, one book at a time.
 Kevin makes them public in YouTube Studio when he is ready.
@@ -12,7 +13,8 @@ Kevin makes them public in YouTube Studio when he is ready.
 Videos being remade ("remake" or "old_on_youtube") are skipped. Stops quietly when the day's
 API quota runs out; the next run carries on.
 
-Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Google OAuth, scope youtube.upload)
+Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Google OAuth, scope youtube.upload; the playlist step
+after it, tools/yt_playlists.py, also needs scope youtube)
 and GH_TOKEN (contents: write). Run by the "YouTube upload (private)" workflow.
 """
 import argparse, http.client, json, os, subprocess, sys, tempfile, time, urllib.parse, urllib.request, urllib.error
@@ -250,13 +252,19 @@ def todo(kind, book):
                 continue
             jobs.append((v.get('made', ''), 'video', s))
     if kind in ('shorts', 'both'):
+        vids = load(VIDEOS)
         for s, v in load(SHORTS).items():
             if v.get('uploaded') or not v.get('download') or v.get('remake'):
                 continue
             if book and s != book:
                 continue
+            # A Short points people to the book's full video on the channel, so without a book picked
+            # only Shorts whose full video is already up go (Kevin, 2026-12-10).
+            if not book and not (vids.get(s) or {}).get('uploaded'):
+                continue
             jobs.append((v.get('made', ''), 'short', s))
-    return [j[1:] for j in sorted(jobs)]
+    # Shorts first: they're few, and each one sends people to a video that is already up.
+    return [j[1:] for j in sorted(jobs, key=lambda j: (j[1] != 'short', j[0]))]
 
 
 def do_video(slug, tmp):
