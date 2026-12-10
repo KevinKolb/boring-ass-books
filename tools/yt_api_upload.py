@@ -25,6 +25,7 @@ SHORTS = os.path.join(ROOT, 'youtube', 'shorts.json')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'KevinKolb/boring-ass-books')
 CHUNK = 64 * 1024 * 1024
 CATEGORY = '24'   # Entertainment
+LANG = 'en-US'    # title/description and audio language: English (United States) (Kevin, 2026-12-10)
 
 
 class QuotaOut(Exception):
@@ -141,7 +142,8 @@ def upload(path, title, description, tags):
     """Resumable upload; returns the new video id."""
     size = os.path.getsize(path)
     meta = {
-        'snippet': {'title': title[:100], 'description': description[:5000], 'tags': tags, 'categoryId': CATEGORY},
+        'snippet': {'title': title[:100], 'description': description[:5000], 'tags': tags, 'categoryId': CATEGORY,
+                    'defaultLanguage': LANG, 'defaultAudioLanguage': LANG},
         # AI-use label No (Kevin, 2026-12-10): YouTube's criteria are real people, real events/places,
         # realistic scenes or AI music; the descriptions still say the narration is AI-generated.
         'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False},
