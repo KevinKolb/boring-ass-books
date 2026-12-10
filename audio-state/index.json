@@ -9176,12 +9176,17 @@
     "r": "audio/the-story-of-the-other-wise-man/003.mp3",
     "d": 696.179,
     "t": "For the Sake of a Little Child"
+   },
+   {
+    "r": "audio/the-story-of-the-other-wise-man/004.mp3",
+    "d": 454.19,
+    "t": "In the Hidden Way of Sorrow"
    }
   ],
   "sample": true,
   "sd": 91,
-  "size_mb": 40.7,
-  "note": "About 75% of the book is recorded so far (through For the Sake of a Little Child). One more chapter is added every 12 hours."
+  "size_mb": 46.3,
+  "note": "About 81% of the book is recorded so far (through In the Hidden Way of Sorrow). One more chapter is added every 12 hours."
  },
  "christmas-stories": {
   "parts": [
