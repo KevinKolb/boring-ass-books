@@ -9660,12 +9660,17 @@
     "r": "audio/the-pilgrim-s-progress/009.mp3",
     "d": 3019.102,
     "t": "The Pilgrim's Progress (continued)"
+   },
+   {
+    "r": "audio/the-pilgrim-s-progress/010.mp3",
+    "d": 90.377,
+    "t": "The Conclusion"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 337.5,
-  "note": "About 100% of the book is recorded so far (through The Pilgrim's Progress (continued)). One more chapter is added every 12 hours."
+  "size_mb": 338.7,
+  "note": "Complete recording."
  },
  "the-bhagavad-gita": {
   "parts": [
