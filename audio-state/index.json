@@ -9094,12 +9094,17 @@
     "r": "audio/the-cricket-on-the-hearth/002.mp3",
     "d": 3130.035,
     "t": "Chapter II"
+   },
+   {
+    "r": "audio/the-cricket-on-the-hearth/003.mp3",
+    "d": 2480.807,
+    "t": "Chapter II (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 96.5,
-  "note": "About 48% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
+  "size_mb": 126.4,
+  "note": "About 64% of the book is recorded so far (through Chapter II (continued)). One more chapter is added every 12 hours."
  },
  "the-haunted-man-and-the-ghost-s-bargain": {
   "parts": [
