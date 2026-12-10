@@ -82,7 +82,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 .head{display:flex;align-items:center;gap:10px;padding-right:12px}.head .row{display:block;flex:1;min-width:0}
 .pills{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .pl{font:inherit;font-size:12px;line-height:22px;padding:0 9px;border-radius:999px;border:1px solid #3a4868;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
-.pl.ghost{visibility:hidden}.cov{width:90px;border-radius:6px;display:block;margin:6px 0}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
+.pl.ghost{visibility:hidden}.head .shdl{min-height:30px;padding:3px 12px;font-size:13px;flex:none}.cov{width:90px;border-radius:6px;display:block;margin:6px 0}.row .t b em.pt{font-style:normal;font-weight:400;color:var(--gold);font-size:13px;margin-left:6px}.pl.done{background:#7fc8a022;border-color:#7fc8a088;color:var(--good)}.pl.you{background:var(--gold);border-color:var(--gold);color:#080d17;font-weight:600}
 .pl.doing{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,#e8c98a33 var(--f,50%),transparent var(--f,50%))}
 .stp{border-top:1px solid var(--line);padding:12px 0 6px;scroll-margin-top:10px}.stp:first-child{border-top:0}.sth{display:flex;align-items:center;gap:10px}.sth h3{margin:0!important;min-width:150px}.sth .pl{cursor:default}
 .redo{margin-left:auto;background:none;border:1px solid #3a4868;color:var(--mute);border-radius:8px;font:inherit;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}.redo:hover{color:var(--gold);border-color:var(--gold)}
@@ -98,7 +98,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
 <div class="tiles" id="tiles"></div>
 <div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
-<p class="legend">Books that need you are on top, the first one open. Pills: Text → Cover → Audio → Live → Video → Short → Posted → Playlist (videos in parts) → Print. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
+<p class="legend">Every book is always listed. Books with only a Short left to post are on top (⬇ Short downloads it), then the rest that need you; finished books stay at the bottom. Pills: Text → Cover → Audio → Live → Video → Short → Posted → Playlist (videos in parts) → Print. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
 <div class="list" id="books"></div>
 </div>
@@ -263,10 +263,12 @@ function renderBooks(now){
     if(n>1)for(var i=1;i<=n;i++)R.push({s:s,p:i,k:s+'#'+i});else R.push({s:s,p:0,k:s})});
   var todo=R.filter(function(r){return needsYou(r.s,r.p)});
   if($('tcount'))$('tcount').textContent=todo.length?'· '+todo.length+' need you':'· nothing needs you';
-  R.sort(function(a,b){var x=needsYou(a.s,a.p)?(a.s in TO?TO[a.s]:900):1e4+rankOf(a.s)*1e3,y=needsYou(b.s,b.p)?(b.s in TO?TO[b.s]:900):1e4+rankOf(b.s)*1e3;return x-y||title(a.s).localeCompare(title(b.s))||a.p-b.p});
+  function shortOnly(r){var v=VIDS[r.s];return r.p<=1&&SHORTS[r.s]&&!shortUp(r.s)&&v&&!v.remake&&vidUp(r.s,r.p)}   // video already up: just the Short left
+  function rank(r){return shortOnly(r)?0:needsYou(r.s,r.p)?1+(r.s in TO?TO[r.s]:900):1e4+rankOf(r.s)*1e3}
+  R.sort(function(a,b){var x=rank(a),y=rank(b);return x-y||title(a.s).localeCompare(title(b.s))||a.p-b.p});
   if(FIRST&&R.length&&needsYou(R[0].s,R[0].p)){FIRST=false;BOPEN[R[0].k]=true}
   $('books').innerHTML=R.map(function(r){var s=r.s,k=r.k,n=nParts(s);
-    return'<div class="book'+(BOPEN[k]?' open':'')+'" data-k="'+esc(k)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[k]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+(r.p?' <em class="pt">Part '+r.p+' of '+n+'</em>':'')+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+pillRow(s,r.p)+'</div>'
+    return'<div class="book'+(BOPEN[k]?' open':'')+'" data-k="'+esc(k)+'"><div class="head go-head"><button class="row" aria-expanded="'+(BOPEN[k]?'true':'false')+'"><span class="t"><b>'+esc(title(s))+(r.p?' <em class="pt">Part '+r.p+' of '+n+'</em>':'')+'</b><span>'+esc(AUTHOR[s]||'')+'</span></span></button>'+(r.p<=1&&SHORTS[s]&&!shortUp(s)&&SHORTS[s].download?'<a class="kb shdl" href="'+esc(SHORTS[s].download)+'">⬇ Short</a>':'')+pillRow(s,r.p)+'</div>'
       +(BOPEN[k]?'<div class="det">'+bookBody(s,now,r.p)+'</div>':'')+'</div>'}).join('')
     ||'<p class="small" style="padding:14px">No books here.</p>';
   $('books').querySelectorAll('.row').forEach(function(b){b.onclick=function(){var k=b.closest('.book').dataset.k;BOPEN[k]=!BOPEN[k];renderBooks(Date.now())}});
