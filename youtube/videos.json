@@ -193,7 +193,10 @@
    "dracula-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/dracula-part2.mp4",
    "Dracula.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-dracula/Dracula.jpg"
   },
-  "thumbnail": "Dracula.jpg"
+  "thumbnail": "Dracula.jpg",
+  "youtube_ids": {
+   "dracula-part1.mp4": "4Z4U4K76XT4"
+  }
  },
  "flatland": {
   "computer": "HP_840_G10",
