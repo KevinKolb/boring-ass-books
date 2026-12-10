@@ -8836,12 +8836,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/000.mp3",
     "d": 1065.179,
     "t": "The Gift of the Magi"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/001.mp3",
+    "d": 1412.622,
+    "t": "Tobin's Palm"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 12.9,
-  "note": "About 4% of the book is recorded so far (through The Gift of the Magi). One more chapter is added every 12 hours."
+  "size_mb": 30.0,
+  "note": "About 9% of the book is recorded so far (through Tobin's Palm). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
