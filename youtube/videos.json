@@ -648,7 +648,12 @@
   "private": true,
   "uploaded_parts": [
    2
-  ]
+  ],
+  "download": {
+   "second-variety-and-other-stories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part1.mp4",
+   "second-variety-and-other-stories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part2.mp4",
+   "Second-Variety-and-Other-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/Second-Variety-and-Other-Stories.jpg"
+  }
  },
  "siddhartha": {
   "computer": "HP_840_G10",
