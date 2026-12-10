@@ -8501,12 +8501,17 @@
     "r": "audio/kwaidan/015.mp3",
     "d": 337.721,
     "t": "Riki-Baka"
+   },
+   {
+    "r": "audio/kwaidan/016.mp3",
+    "d": 398.547,
+    "t": "Hi-Mawari"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 138.4,
-  "note": "About 66% of the book is recorded so far (through Riki-Baka). One more chapter is added every 12 hours."
+  "size_mb": 143.3,
+  "note": "About 70% of the book is recorded so far (through Hi-Mawari). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
