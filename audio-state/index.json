@@ -9724,11 +9724,16 @@
     "r": "audio/the-railway-children/004.mp3",
     "d": 1835.678,
     "t": "Chapter V"
+   },
+   {
+    "r": "audio/the-railway-children/005.mp3",
+    "d": 1940.926,
+    "t": "Chapter VI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 136.1,
-  "note": "About 36% of the book is recorded so far (through Chapter V). One more chapter is added every 12 hours."
+  "size_mb": 159.5,
+  "note": "About 43% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
  }
 }
