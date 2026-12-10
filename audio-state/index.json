@@ -1867,10 +1867,15 @@
     "r": "audio/grimms-fairy-tales/007.mp3",
     "d": 601.411,
     "t": "THE DOG AND THE SPARROW"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/008.mp3",
+    "d": 737.017,
+    "t": "THE TWELVE DANCING PRINCESSES"
    }
   ],
-  "size_mb": 64.4,
-  "note": "About 9% of the book is recorded so far (through THE DOG AND THE SPARROW). One more chapter is added every 12 hours.",
+  "size_mb": 73.4,
+  "note": "About 11% of the book is recorded so far (through THE TWELVE DANCING PRINCESSES). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
