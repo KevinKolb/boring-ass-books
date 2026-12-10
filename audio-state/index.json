@@ -9648,12 +9648,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/012.mp3",
     "d": 988.19,
     "t": "6. The Wickedness of the Awgwas"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/013.mp3",
+    "d": 912.249,
+    "t": "7. The Great Battle Between Good and Evil"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 96.5,
-  "note": "About 52% of the book is recorded so far (through 6. The Wickedness of the Awgwas). One more chapter is added every 12 hours."
+  "size_mb": 107.6,
+  "note": "About 58% of the book is recorded so far (through 7. The Great Battle Between Good and Evil). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
