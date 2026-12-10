@@ -1053,6 +1053,28 @@
   },
   "thumbnail": "The-Prince.jpg"
  },
+ "the-rime-of-the-ancient-mariner": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-rime-of-the-ancient-mariner",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "the-rime-of-the-ancient-mariner.mp4"
+  ],
+  "made": "2026-12-09",
+  "uploaded": false,
+  "paste": {
+   "the-rime-of-the-ancient-mariner.mp4": {
+    "title": "The Rime of the Ancient Mariner | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-rime-of-the-ancient-mariner/\nMore sleepy books: https://boringassbooks.com\n\nThe Rime of the Ancient Mariner by Samuel Taylor Coleridge (1798), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man shoots one bird and then won't stop telling wedding guests about it. Short, eerie, and rhymes all the way to the bottom of the sea.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-rime-of-the-ancient-mariner/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Part the First\n4:29 Part the Second\n7:38 Part the Third\n12:12 Part the Fourth\n15:45 Part the Fifth\n22:00 Part the Sixth\n27:33 Part the Seventh",
+    "tags": "The Rime of the Ancient Mariner, Samuel Taylor Coleridge, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, poetry, sea, ghostly"
+   }
+  },
+  "download": {
+   "the-rime-of-the-ancient-mariner.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-rime-of-the-ancient-mariner/the-rime-of-the-ancient-mariner.mp4",
+   "The-Rime-of-the-Ancient-Mariner.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-rime-of-the-ancient-mariner/The-Rime-of-the-Ancient-Mariner.jpg"
+  },
+  "thumbnail": "The-Rime-of-the-Ancient-Mariner.jpg"
+ },
  "the-scarlet-letter": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-scarlet-letter",
