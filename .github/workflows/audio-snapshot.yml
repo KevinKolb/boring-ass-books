@@ -17,11 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Non-cone patterns: only each book's text and progress (for the hours-left estimate), not its PDFs and art.
           sparse-checkout: |
-            audio-state
-            stats
-            tools
-            youtube
+            /audio-state/
+            /stats/
+            /tools/
+            /youtube/
+            /index.html
+            /books/*/read.json
+            /books/*/audio/progress.json
+          sparse-checkout-cone-mode: false
           fetch-depth: 1
       - name: Take snapshot and commit
         run: |

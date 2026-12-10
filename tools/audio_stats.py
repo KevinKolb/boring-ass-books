@@ -6,11 +6,13 @@
 
 Each snapshot: t (UTC time), h (hours of audio recorded), s (sections), c (books complete),
 p (books in progress), f (farms holding a claim: [computer, book, hours held]),
-n (sections each book gained since the previous snapshot), v (YouTube videos made), u (videos uploaded).
+n (sections each book gained since the previous snapshot), v (YouTube videos made), u (videos uploaded),
+r (estimated hours of audio still to record for the site's unfinished books, from their text length),
+b (unfinished books counted in r).
 A farm making a video holds a claim on 'yt-<book>', so those show in f with that prefix.
 The GitHub Action "Audio stats snapshot" runs `snapshot` every hour.
 """
-import json, os, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +33,56 @@ def summary(ix):
         elif parts:
             started += 1
     return {'h': round(secs / 3600, 2), 's': sections, 'c': complete, 'p': started}, counts
+
+
+def speakable(slug):
+    """Character count of each speakable paragraph, the same list make_book_audio.py reads (None if no text)."""
+    try:
+        d = json.load(open(os.path.join(ROOT, 'books', slug, 'read.json'), encoding='utf-8'))
+    except (FileNotFoundError, ValueError):
+        return None
+    out = []
+    for _, t in d.get('items', []):
+        t = re.sub(r'\s+', ' ', t.replace('_', '').replace('—', ', ')).strip()
+        if t:
+            out.append(len(t))
+    return out
+
+
+def remaining(ix):
+    """(hours of audio left to record, books left) for every unfinished book on the site.
+    Each book's own seconds-per-character so far sets its pace; books not started use the overall pace."""
+    try:
+        h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+        site = json.loads(re.search(r'const BOOKS=(\[.*?\]);\n', h, re.S).group(1))
+    except (FileNotFoundError, AttributeError, ValueError):
+        return None, None
+    slugs = []
+    for b in site:
+        m = re.match(r'books/([^/]+)/', b.get('cover', ''))
+        slugs.append(m.group(1) if m else re.sub(r'[^a-z0-9]+', '-', b['t'].lower()).strip('-'))
+    rows, all_s, all_c = [], 0, 0
+    for slug in slugs:
+        e = ix.get(slug, {})
+        paras = speakable(slug)
+        if not paras:
+            continue
+        secs = sum(p.get('d', 0) for p in e.get('parts', []))
+        if e.get('note', '').startswith('Complete'):
+            all_s += secs; all_c += sum(paras)
+            continue
+        try:
+            nxt = int(json.load(open(os.path.join(ROOT, 'books', slug, 'audio', 'progress.json'), encoding='utf-8'))['next_para'])
+        except (FileNotFoundError, ValueError, KeyError):
+            nxt = 0
+        done = sum(paras[:nxt])
+        if done and secs:
+            all_s += secs; all_c += done
+        rows.append((sum(paras) - done, secs / done if done > 20000 and secs else None))
+    if not rows:
+        return 0, 0
+    pace = all_s / all_c if all_c else 0.095
+    return round(sum(left * (own or pace) for left, own in rows) / 3600, 1), len(rows)
 
 
 def load():
@@ -82,6 +134,9 @@ def snapshot():
         vids = {}
     s = {'t': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), **s, 'f': claims(), 'n': gained(prev, counts),
          'v': len(vids), 'u': sum(1 for v in vids.values() if v.get('uploaded'))}
+    left, nb = remaining(ix)
+    if left is not None:
+        s['r'], s['b'] = left, nb
     d['snapshots'].append(s)
     d['counts'] = counts
     save(d)
