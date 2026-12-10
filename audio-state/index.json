@@ -8913,12 +8913,17 @@
     "r": "audio/the-chimes/004.mp3",
     "d": 3115.454,
     "t": "Chapter III"
+   },
+   {
+    "r": "audio/the-chimes/005.mp3",
+    "d": 683.518,
+    "t": "Chapter III (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 136.7,
-  "note": "About 69% of the book is recorded so far (through Chapter III). One more chapter is added every 12 hours."
+  "size_mb": 145.0,
+  "note": "About 76% of the book is recorded so far (through Chapter III (continued)). One more chapter is added every 12 hours."
  },
  "the-gift-of-the-magi-and-other-stories": {
   "parts": [
