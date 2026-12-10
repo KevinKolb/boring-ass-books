@@ -3637,12 +3637,17 @@
     "r": "audio/the-count-of-monte-cristo/006.mp3",
     "d": 1852.611,
     "t": "Chapter 7. The Examination"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/007.mp3",
+    "d": 1651.235,
+    "t": "Chapter 8. The Ch\u00e2teau d\u2019If"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 160.3,
-  "note": "About 5% of the book is recorded so far (through Chapter 7. The Examination). One more chapter is added every 12 hours."
+  "size_mb": 180.2,
+  "note": "About 6% of the book is recorded so far (through Chapter 8. The Ch\u00e2teau d\u2019If). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
