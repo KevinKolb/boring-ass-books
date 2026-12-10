@@ -1124,7 +1124,7 @@
    "the-picture-of-dorian-gray.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-picture-of-dorian-gray.mp4": {
     "title": "The Picture of Dorian Gray by Oscar Wilde | Full Audiobook for Sleep | Outer Space | Black Screen",
@@ -1132,11 +1132,8 @@
     "tags": "The Picture of Dorian Gray, Oscar Wilde, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, gothic, short, horror"
    }
   },
-  "download": {
-   "the-picture-of-dorian-gray.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-picture-of-dorian-gray/the-picture-of-dorian-gray.mp4",
-   "The-Picture-of-Dorian-Gray.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-picture-of-dorian-gray/The-Picture-of-Dorian-Gray.jpg"
-  },
-  "thumbnail": "The-Picture-of-Dorian-Gray.jpg"
+  "thumbnail": "The-Picture-of-Dorian-Gray.jpg",
+  "uploaded_on": "2026-12-10"
  },
  "the-prince": {
   "computer": "elitebook0001",
