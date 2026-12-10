@@ -268,8 +268,25 @@ def todo(kind, book):
             if not book and not (vids.get(s) or {}).get('uploaded'):
                 continue
             jobs.append((v.get('made', ''), 'short', s))
-    # Shorts first: they're few, and each one sends people to a video that is already up.
-    return [j[1:] for j in sorted(jobs, key=lambda j: (j[1] != 'short', j[0]))]
+    # Christmas books first while it's the season (Nov 15 to Dec 25), so they're up before Christmas.
+    # Then Shorts: they're few, and each one sends people to a video that is already up. Then oldest first.
+    season = seasonal()
+    return [j[1:] for j in sorted(jobs, key=lambda j: (j[2] not in season, j[1] != 'short', j[0]))]
+
+
+def seasonal():
+    """Slugs of Christmas-tagged books, from Nov 15 to Dec 25 (empty the rest of the year)."""
+    import datetime, re
+    d = datetime.date.today()
+    if not ((d.month == 11 and d.day >= 15) or (d.month == 12 and d.day <= 25)):
+        return set()
+    try:
+        s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+        books = json.loads(re.search(r'const BOOKS=(\[.*?\]);\n', s, re.S).group(1))
+    except Exception:
+        return set()
+    slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+    return {slug(b['t']) for b in books if 'Christmas' in (b.get('tags') or [])}
 
 
 def do_video(slug, tmp):
