@@ -9110,12 +9110,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/004.mp3",
     "d": 812.105,
     "t": "Night"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/005.mp3",
+    "d": 581.902,
+    "t": "Goose-play"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 65.7,
-  "note": "About 7% of the book is recorded so far (through Night). One more chapter is added every 12 hours."
+  "size_mb": 72.8,
+  "note": "About 8% of the book is recorded so far (through Goose-play). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
