@@ -8981,12 +8981,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/021.mp3",
     "d": 1204.494,
     "t": "Lost on Dress Parade"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/022.mp3",
+    "d": 699.539,
+    "t": "By Courier"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 292.5,
-  "note": "About 90% of the book is recorded so far (through Lost on Dress Parade). One more chapter is added every 12 hours."
+  "size_mb": 301.0,
+  "note": "About 93% of the book is recorded so far (through By Courier). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
