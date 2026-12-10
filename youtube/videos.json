@@ -465,7 +465,10 @@
    "little-women-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/little-women-part3.mp4",
    "Little-Women.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/Little-Women.jpg"
   },
-  "thumbnail": "Little-Women.jpg"
+  "thumbnail": "Little-Women.jpg",
+  "youtube_ids": {
+   "little-women-part1.mp4": "n4ArpOMH4Qg"
+  }
  },
  "meditations": {
   "computer": "elitebook0001",
