@@ -626,7 +626,7 @@
    "second-variety-and-other-stories-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "second-variety-and-other-stories-part1.mp4": {
     "title": "Second Variety and Other Stories | Audiobook for Sleep | Thunderstorm",
@@ -639,15 +639,13 @@
     "tags": "Second Variety and Other Stories, Philip K. Dick, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, science fiction, short stories, cold war"
    }
   },
-  "download": {
-   "second-variety-and-other-stories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part1.mp4",
-   "second-variety-and-other-stories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/second-variety-and-other-stories-part2.mp4",
-   "Second-Variety-and-Other-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-second-variety-and-other-stories/Second-Variety-and-Other-Stories.jpg"
-  },
   "thumbnail": "Second-Variety-and-Other-Stories.jpg",
   "youtube_ids": {
-   "second-variety-and-other-stories-part1.mp4": "pqChiNas5Sw"
-  }
+   "second-variety-and-other-stories-part1.mp4": "pqChiNas5Sw",
+   "second-variety-and-other-stories-part2.mp4": "ft0DlwirB5c"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "siddhartha": {
   "computer": "HP_840_G10",
