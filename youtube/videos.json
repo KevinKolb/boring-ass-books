@@ -991,7 +991,7 @@
    "the-cricket-on-the-hearth.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-cricket-on-the-hearth.mp4": {
     "title": "The Cricket on the Hearth | Audiobook for Sleep | Night crickets",
@@ -999,11 +999,12 @@
     "tags": "The Cricket on the Hearth, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, christmas, cozy, short"
    }
   },
-  "download": {
-   "the-cricket-on-the-hearth.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-cricket-on-the-hearth/the-cricket-on-the-hearth.mp4",
-   "The-Cricket-on-the-Hearth.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-cricket-on-the-hearth/The-Cricket-on-the-Hearth.jpg"
+  "thumbnail": "The-Cricket-on-the-Hearth.jpg",
+  "youtube_ids": {
+   "the-cricket-on-the-hearth.mp4": "_djcBiXktY0"
   },
-  "thumbnail": "The-Cricket-on-the-Hearth.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-crowd": {
   "computer": "HP_840_G10",
