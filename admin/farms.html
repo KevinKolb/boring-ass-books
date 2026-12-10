@@ -85,6 +85,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <h1>Farms</h1>
 <section id="net">
 <p class="s" style="margin-bottom:10px">What each farm computer is doing and where its work goes. Green = active. Tap a computer for details.</p>
+<p id="eta" class="s" style="margin:0 0 10px"></p>
 <svg id="netmap" viewBox="0 0 720 400" role="img" aria-label="Farm network map"></svg>
 <div class="farms" id="farms"></div><p id="netnote">Loading the farms…</p></section>
 <script>
@@ -117,9 +118,25 @@ function build(){
     var x=farm(m[1]);if(t>x.seen){x.seen=t}if(/^Audio: /.test(msg)){x.ch++;if(!x.lastT||t>x.lastT){x.lastT=t;var a=/^Audio: (\S+) section (\d+)/.exec(msg);x.last=a?title(a[1])+', section '+a[2]:''}}var v=/^YouTube video: (\S+)/.exec(msg);if(v){x.vs=x.vs||{};if(!x.vs[v[1]]){x.vs[v[1]]=1;x.vid++}}});
   ORDER.forEach(function(w){var x=F[w],q=(now-x.seen)/60000;x.state=x.jobs.length?(q<QUIET?'on':'warn'):(q<QUIET?'on':'off')});
   var win=Math.max(1,Math.round((now-oldest)/36e5));
-  draw();cards(win);
+  draw();cards(win);eta();
   var n=ORDER.filter(function(w){return F[w].state==='on'}).length;
   document.getElementById('netnote').textContent=ORDER.length+' farm computer'+(ORDER.length==1?'':'s')+' known, '+n+' active now. '+(api?'Live from GitHub. Activity counts cover the last '+win+' h of commits.':'GitHub is not answering right now (about 60 checks an hour), so this comes from the last hourly snapshot.');
+}
+// When all recording would be done at the last 24 hours' pace, if no new books are added.
+// r (hours of audio left) comes from the hourly snapshot (tools/audio_stats.py); the pace is the growth of h over the last day.
+function eta(){
+  var el=document.getElementById('eta'),last=SNAP[SNAP.length-1];
+  if(!last||last.r==null){el.textContent='Finish estimate appears after the next hourly snapshot.';return}
+  var lt=+new Date(last.t),base=null;
+  for(var i=SNAP.length-1;i>=0;i--){if(lt-new Date(SNAP[i].t)>=23*36e5){base=SNAP[i];break}}
+  if(!base)base=SNAP[0];
+  var hrs=(lt-new Date(base.t))/36e5,rate=hrs>0?(last.h-base.h)/hrs:0;
+  if(!last.r){el.innerHTML='<b>All books on the site are fully recorded.</b>';return}
+  if(rate<=0.05){el.innerHTML='<b>No finish estimate:</b> nothing was recorded in the last '+Math.round(hrs)+' h. '+Math.round(last.r).toLocaleString()+' hours of audio are left across '+last.b+' books.';return}
+  var left=last.r/rate,end=new Date(lt+left*36e5),d=left/24;
+  var when=end.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+', about '+end.toLocaleTimeString(undefined,{hour:'numeric'});
+  el.innerHTML='<b>Estimated finish: '+esc(when)+'</b> ('+(d<2?Math.round(left)+' hours':d.toFixed(1)+' days')+' from the last snapshot), if no new books are added. '
+    +Math.round(last.r).toLocaleString()+' hours of audio left across '+last.b+' book'+(last.b==1?'':'s')+', at the last '+Math.round(hrs)+' h pace of '+rate.toFixed(1)+' hours of audio per hour.';
 }
 function jobText(j){return(j.video?'Making video: ':'Recording: ')+title(j.slug)}
 function draw(){
