@@ -9475,12 +9475,17 @@
     "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/012.mp3",
     "d": 270.569,
     "t": "What Happened Christmas Eve"
+   },
+   {
+    "r": "audio/the-night-before-christmas-and-other-popular-stories-for-children/013.mp3",
+    "d": 247.534,
+    "t": "Susy's Christmas Present"
    }
   ],
   "sample": true,
   "sd": 271,
-  "size_mb": 35.6,
-  "note": "About 79% of the book is recorded so far (through What Happened Christmas Eve). One more chapter is added every 12 hours."
+  "size_mb": 38.7,
+  "note": "About 86% of the book is recorded so far (through Susy's Christmas Present). One more chapter is added every 12 hours."
  },
  "the-life-and-adventures-of-santa-claus": {
   "parts": [
