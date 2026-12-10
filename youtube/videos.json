@@ -1036,7 +1036,7 @@
    "the-gift-of-the-magi-and-other-stories.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-gift-of-the-magi-and-other-stories.mp4": {
     "title": "The Gift of the Magi and Other Stories | Audiobook for Sleep | Night crickets",
@@ -1044,11 +1044,12 @@
     "tags": "The Gift of the Magi and Other Stories, O. Henry, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, christmas, short stories, new york"
    }
   },
-  "download": {
-   "the-gift-of-the-magi-and-other-stories.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-gift-of-the-magi-and-other-stories/the-gift-of-the-magi-and-other-stories.mp4",
-   "The-Gift-of-the-Magi-and-Other-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-gift-of-the-magi-and-other-stories/The-Gift-of-the-Magi-and-Other-Stories.jpg"
+  "thumbnail": "The-Gift-of-the-Magi-and-Other-Stories.jpg",
+  "youtube_ids": {
+   "the-gift-of-the-magi-and-other-stories.mp4": "I7ZSD4SnRHc"
   },
-  "thumbnail": "The-Gift-of-the-Magi-and-Other-Stories.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-great-gatsby": {
   "computer": "elitebook0001",
