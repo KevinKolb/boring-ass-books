@@ -475,7 +475,7 @@
    "meditations.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "meditations.mp4": {
     "title": "Meditations by Marcus Aurelius | Full Audiobook for Sleep | Fan | Black Screen",
@@ -483,11 +483,12 @@
     "tags": "Meditations, Marcus Aurelius, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, philosophy, ancient, calm"
    }
   },
-  "download": {
-   "meditations.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/meditations.mp4",
-   "Meditations.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-meditations/Meditations.jpg"
+  "thumbnail": "Meditations.jpg",
+  "youtube_ids": {
+   "meditations.mp4": "VqBz56k1bsY"
   },
-  "thumbnail": "Meditations.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "persuasion": {
   "computer": "elitebook0001",
