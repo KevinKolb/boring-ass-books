@@ -8852,12 +8852,17 @@
     "r": "audio/a-lady-s-life-in-the-rocky-mountains/016.mp3",
     "d": 1750.963,
     "t": "Letter XVI"
+   },
+   {
+    "r": "audio/a-lady-s-life-in-the-rocky-mountains/017.mp3",
+    "d": 1444.718,
+    "t": "Letter XVII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 436.2,
-  "note": "About 96% of the book is recorded so far (through Letter XVI). One more chapter is added every 12 hours."
+  "size_mb": 453.6,
+  "note": "Complete recording."
  },
  "the-wonderful-adventures-of-nils": {
   "parts": [
