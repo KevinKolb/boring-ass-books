@@ -9638,12 +9638,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/011.mp3",
     "d": 929.395,
     "t": "5. How Bessie Blithesome Came to the Laughing Valley"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/012.mp3",
+    "d": 988.19,
+    "t": "6. The Wickedness of the Awgwas"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 84.5,
-  "note": "About 45% of the book is recorded so far (through 5. How Bessie Blithesome Came to the Laughing Valley). One more chapter is added every 12 hours."
+  "size_mb": 96.5,
+  "note": "About 52% of the book is recorded so far (through 6. The Wickedness of the Awgwas). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
