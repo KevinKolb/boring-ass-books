@@ -8466,12 +8466,17 @@
     "r": "audio/kwaidan/008.mp3",
     "d": 321.838,
     "t": "Mujina"
+   },
+   {
+    "r": "audio/kwaidan/009.mp3",
+    "d": 1742.803,
+    "t": "Rokuro-Kubi"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 63.8,
-  "note": "About 34% of the book is recorded so far (through Mujina). One more chapter is added every 12 hours."
+  "size_mb": 84.9,
+  "note": "About 42% of the book is recorded so far (through Rokuro-Kubi). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
