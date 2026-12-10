@@ -614,7 +614,10 @@
    "robinson-crusoe-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/robinson-crusoe-part2.mp4",
    "Robinson-Crusoe.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-robinson-crusoe/Robinson-Crusoe.jpg"
   },
-  "thumbnail": "Robinson-Crusoe.jpg"
+  "thumbnail": "Robinson-Crusoe.jpg",
+  "youtube_ids": {
+   "robinson-crusoe-part1.mp4": "Hfokfy_pdmQ"
+  }
  },
  "second-variety-and-other-stories": {
   "computer": "elitebook0001",
