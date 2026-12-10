@@ -8500,12 +8500,17 @@
     "r": "audio/just-so-stories/004.mp3",
     "d": 1341.833,
     "t": "The Elephant\u2019s Child"
+   },
+   {
+    "r": "audio/just-so-stories/005.mp3",
+    "d": 622.766,
+    "t": "The Sing-song of Old Man Kangaroo"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 47.8,
-  "note": "About 26% of the book is recorded so far (through The Elephant\u2019s Child). One more chapter is added every 12 hours."
+  "size_mb": 55.4,
+  "note": "About 33% of the book is recorded so far (through The Sing-song of Old Man Kangaroo). One more chapter is added every 12 hours."
  },
  "the-rime-of-the-ancient-mariner": {
   "parts": [
