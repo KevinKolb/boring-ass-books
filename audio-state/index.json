@@ -8842,5 +8842,18 @@
   "sd": 300,
   "size_mb": 12.9,
   "note": "About 4% of the book is recorded so far (through The Gift of the Magi). One more chapter is added every 12 hours."
+ },
+ "the-cricket-on-the-hearth": {
+  "parts": [
+   {
+    "r": "audio/the-cricket-on-the-hearth/000.mp3",
+    "d": 3074.817,
+    "t": "Chapter I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 37.0,
+  "note": "About 17% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
