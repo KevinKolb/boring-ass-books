@@ -185,7 +185,7 @@
    "flatland.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "flatland.mp4": {
     "title": "Flatland by Edwin A. Abbott | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
@@ -193,11 +193,8 @@
     "tags": "Flatland, Edwin A. Abbott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, science fiction, satire, short"
    }
   },
-  "download": {
-   "flatland.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/flatland.mp4",
-   "Flatland.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-flatland/Flatland.jpg"
-  },
-  "thumbnail": "Flatland.jpg"
+  "thumbnail": "Flatland.jpg",
+  "uploaded_on": "2026-12-10"
  },
  "frankenstein": {
   "computer": "HP_840_G10",
