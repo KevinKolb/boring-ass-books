@@ -209,7 +209,9 @@ def write_text(b, slug, g, gi, ngroups, total, complete, amb, path):
     if not complete:
         title = title.replace("Full Audiobook", "Audiobook")
     if len(title) > 100:
-        title = "%s | Audiobook for Sleep | %s" % (b["t"], AMBIENCE[amb])
+        # Too long: drop the author, but never the part number, or parts share one title.
+        part = " (Part %d of %d)" % (gi, ngroups) if ngroups > 1 else ""
+        title = "%s%s | Audiobook for Sleep | %s" % (b["t"], part, AMBIENCE[amb])
     page = "https://boringassbooks.com/books/%s/" % slug
     lines = [title, "", "--- DESCRIPTION ---", "",
              "Listen, read, or get the book: " + page,
