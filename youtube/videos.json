@@ -921,7 +921,7 @@
    "the-chemical-history-of-a-candle.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-chemical-history-of-a-candle.mp4": {
     "title": "The Chemical History of a Candle | Audiobook for Sleep | Downpour",
@@ -929,11 +929,12 @@
     "tags": "The Chemical History of a Candle, Michael Faraday, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science, christmas, short"
    }
   },
-  "download": {
-   "the-chemical-history-of-a-candle.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chemical-history-of-a-candle/the-chemical-history-of-a-candle.mp4",
-   "The-Chemical-History-of-a-Candle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-chemical-history-of-a-candle/The-Chemical-History-of-a-Candle.jpg"
+  "thumbnail": "The-Chemical-History-of-a-Candle.jpg",
+  "youtube_ids": {
+   "the-chemical-history-of-a-candle.mp4": "ZjKFFkkjIYQ"
   },
-  "thumbnail": "The-Chemical-History-of-a-Candle.jpg"
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-chimes": {
   "computer": "elitebook0001",
