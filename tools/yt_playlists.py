@@ -12,7 +12,8 @@ channel's uploads, so videos Kevin uploaded by hand count too. It only adds; it 
 anything already there. Playlist descriptions it writes never say "free", and it takes "free" out of
 the Shorts playlist's description.
 
-Also turns YouTube's AI-use label to No on any video that has it (Kevin's call, 2026-12-10).
+Also sets every video's languages to English (United States) and turns YouTube's AI-use label to No
+(Kevin's calls, 2026-12-10).
 
 Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN with the "youtube" scope (youtube.upload alone
 can't edit playlists). Run by the "YouTube upload (private)" workflow after the uploads.
@@ -190,10 +191,17 @@ def run(dry):
         keep = {k: sn[k] for k in ('description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn}
         call('PUT', 'videos', {'part': 'snippet'}, {'id': vid, 'snippet': dict(keep, title=title)})
 
-    # AI-use label: No on everything (Kevin, 2026-12-10); older uploads were sent with Yes.
+    # Every video and Short: languages English (United States), and the AI-use label No (Kevin, 2026-12-10).
     ids = list(on_yt)
     for i in range(0, len(ids), 50):
-        for it in call('GET', 'videos', {'part': 'status', 'id': ','.join(ids[i:i + 50])}).get('items', []):
+        for it in call('GET', 'videos', {'part': 'snippet,status', 'id': ','.join(ids[i:i + 50])}).get('items', []):
+            sn = it.get('snippet', {})
+            if sn.get('defaultLanguage') != up.LANG or sn.get('defaultAudioLanguage') != up.LANG:
+                print('language -> en-US: %s' % sn.get('title', it['id']))
+                if not dry:
+                    keep = {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId') if k in sn}
+                    call('PUT', 'videos', {'part': 'snippet'}, {'id': it['id'], 'snippet': dict(
+                        keep, defaultLanguage=up.LANG, defaultAudioLanguage=up.LANG)})
             st = it.get('status', {})
             if not st.get('containsSyntheticMedia'):
                 continue
