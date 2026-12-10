@@ -8365,12 +8365,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/004.mp3",
     "d": 1026.478,
     "t": "I Have a Goad"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/005.mp3",
+    "d": 25.15,
+    "t": "Upper G\u00e9vaudan"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 44.1,
-  "note": "About 20% of the book is recorded so far (through I Have a Goad). One more chapter is added every 12 hours."
+  "size_mb": 44.5,
+  "note": "About 21% of the book is recorded so far (through Upper G\u00e9vaudan). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
