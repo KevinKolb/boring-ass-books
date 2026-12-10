@@ -566,7 +566,7 @@
    "pride-and-prejudice-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "pride-and-prejudice-part1.mp4": {
     "title": "Pride and Prejudice (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Rain on a tin roof",
@@ -579,15 +579,13 @@
     "tags": "Pride and Prejudice, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, satire, regency"
    }
   },
-  "download": {
-   "pride-and-prejudice-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part1.mp4",
-   "pride-and-prejudice-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/pride-and-prejudice-part2.mp4",
-   "Pride-and-Prejudice.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-pride-and-prejudice/Pride-and-Prejudice.jpg"
-  },
   "thumbnail": "Pride-and-Prejudice.jpg",
   "youtube_ids": {
-   "pride-and-prejudice-part1.mp4": "FRYtP3GMvdI"
-  }
+   "pride-and-prejudice-part1.mp4": "FRYtP3GMvdI",
+   "pride-and-prejudice-part2.mp4": "O3ypgVmI5Mo"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "robinson-crusoe": {
   "computer": "HP_840_G10",
