@@ -363,6 +363,28 @@
   },
   "thumbnail": "Just-So-Stories.jpg"
  },
+ "kwaidan": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\kwaidan",
+  "ambience": "thunderstorm",
+  "files": [
+   "kwaidan.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "kwaidan.mp4": {
+    "title": "Kwaidan by Lafcadio Hearn | Full Audiobook for Sleep | Thunderstorm | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/kwaidan/\nMore sleepy books: https://boringassbooks.com\n\nKwaidan by Lafcadio Hearn (1904), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nPolite Japanese ghosts, short tales, and a closing essay about ants. Spooky, but in a whisper.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/kwaidan/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Author\u2019s Note\n1:47 The Story of Mimi-Nashi-Hoichi\n29:56 Oshidori\n33:53 The Story of O-Tei\n42:56 Ubazakura\n47:20 Diplomacy\n53:33 Of a Mirror and a Bell\n1:07:33 Jikininki\n1:21:31 Mujina\n1:26:53 Rokuro-Kubi\n1:55:55 A Dead Secret\n2:03:21 Yuki-Onna\n2:15:29 The Story of Aoyagi\n2:41:30 Jiu-Roku-Zakura\n2:45:28 The Dream of Akinosuke\n3:03:18 Riki-Baka\n3:08:55 Hi-Mawari\n3:15:34 Horai\n3:25:10 Insect Studies, Butterflies, I\n3:34:10 II\n3:52:54 III\n3:58:14 IV\n3:59:19 Mosquitoes\n4:09:03 Ants, I\n4:15:44 II\n4:21:33 III\n4:30:01 IV\n4:38:09 V\n4:48:13 VI\n4:55:51 VII",
+    "tags": "Kwaidan, Lafcadio Hearn, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, ghosts, japan, short stories"
+   }
+  },
+  "download": {
+   "kwaidan.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-kwaidan/kwaidan.mp4",
+   "Kwaidan.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-kwaidan/Kwaidan.jpg"
+  },
+  "thumbnail": "Kwaidan.jpg"
+ },
  "little-women": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\little-women",
