@@ -9536,12 +9536,17 @@
     "r": "audio/the-life-of-the-spider/001.mp3",
     "d": 851.043,
     "t": "Chapter I (continued)"
+   },
+   {
+    "r": "audio/the-life-of-the-spider/002.mp3",
+    "d": 2764.451,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 48.9,
-  "note": "About 7% of the book is recorded so far (through Chapter I (continued)). One more chapter is added every 12 hours."
+  "size_mb": 82.2,
+  "note": "About 16% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  },
  "the-railway-children": {
   "parts": [
