@@ -125,6 +125,7 @@ def run(dry):
         return None
 
     want = {}            # playlist title -> (description, [video ids in order])
+    retitle = []         # (video id, right title)
 
     def add(pl, desc, vid, pos=None):
         want.setdefault(pl, (desc, []))[1].append((vid, pos))
@@ -141,6 +142,10 @@ def run(dry):
             vid = find(ids.get(f), p['title'], book_title(p['title']), i + 1 if len(files) > 1 else None)
             if vid:
                 found.append(vid)
+                # Fix titles that lost their "(Part N of M)" to an old bug (PR #152); leaves Kevin's own edits alone.
+                bare = re.sub(r' \(Part \d+ of \d+\)', '', p['title'])
+                if len(files) > 1 and bare != p['title'] and on_yt.get(vid) == bare:
+                    retitle.append((vid, p['title']))
         if not found:
             continue
         sound = AMBIENCE[v['ambience']]
@@ -162,6 +167,14 @@ def run(dry):
         vid = find(s.get('youtube_id'), t) if t else None
         if vid:
             add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
+
+    for vid, title in retitle:
+        print('retitle: %s -> %s' % (on_yt[vid], title))
+        if dry:
+            continue
+        sn = call('GET', 'videos', {'part': 'snippet', 'id': vid})['items'][0]['snippet']
+        keep = {k: sn[k] for k in ('description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn}
+        call('PUT', 'videos', {'part': 'snippet'}, {'id': vid, 'snippet': dict(keep, title=title)})
 
     # The channel's playlists now.
     have = {}
@@ -199,8 +212,12 @@ def run(dry):
             print('%s: + %s' % (title, on_yt.get(vid, vid)))
             added += 1
             if not dry:
-                # Added one by one in order, so a book's parts land in order without asking for a position.
                 sn = {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}
+                if pos is not None:     # a book's part that went up late goes in front of the later parts
+                    earlier = [v for v, q in vids if q is not None and q < pos and v in inside]
+                    later = [v for v, q in vids if q is not None and q > pos and v in inside]
+                    if later:
+                        sn['position'] = len(earlier)
                 for attempt in range(4):
                     try:
                         call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
