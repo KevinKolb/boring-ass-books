@@ -1,0 +1,50 @@
+# Uploads finished videos (and, if picked, Shorts) to YouTube as PRIVATE through the YouTube API.
+# See tools/yt_api_upload.py. Actions -> "YouTube upload (private)" -> Run workflow.
+# Also runs every night and uploads whatever the farms finished, until the day's API limit.
+# Needs repo secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (does nothing until they are set).
+# Make them public in YouTube Studio when ready.
+name: YouTube upload (private)
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'What to upload'
+        type: choice
+        default: videos
+        options: [videos, shorts, both]
+      book:
+        description: 'Only this book (e.g. dracula). Empty = everything waiting, oldest first'
+        required: false
+      max:
+        description: 'Most books this run (the free YouTube API allows only a few uploads a day)'
+        default: '6'
+  schedule:
+    - cron: '17 8 * * *'   # every night, ~3 AM US Eastern
+permissions:
+  contents: write
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KIND: ${{ inputs.kind || 'videos' }}
+          BOOK: ${{ inputs.book }}
+          MAX: ${{ inputs.max || '6' }}
+        run: |
+          git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
+          python3 tools/yt_api_upload.py --kind "$KIND" --book "$BOOK" --max "$MAX"
+      - name: Delete temporary downloads of uploaded videos
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git pull -q --ff-only origin main || true; python3 tools/yt_uploaded.py
