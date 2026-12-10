@@ -8890,5 +8890,18 @@
   "sd": 300,
   "size_mb": 37.0,
   "note": "About 17% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+ },
+ "the-haunted-man-and-the-ghost-s-bargain": {
+  "parts": [
+   {
+    "r": "audio/the-haunted-man-and-the-ghost-s-bargain/000.mp3",
+    "d": 3124.966,
+    "t": "Chapter I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 37.6,
+  "note": "About 14% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
