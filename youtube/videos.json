@@ -702,7 +702,7 @@
    "tarzan-of-the-apes-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "tarzan-of-the-apes-part1.mp4": {
     "title": "Tarzan of the Apes (Part 1 of 2) by Edgar Rice Burroughs | Audiobook for Sleep | Brown noise",
@@ -715,15 +715,13 @@
     "tags": "Tarzan of the Apes, Edgar Rice Burroughs, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, adventure, jungle, classic"
    }
   },
-  "download": {
-   "tarzan-of-the-apes-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/tarzan-of-the-apes-part1.mp4",
-   "tarzan-of-the-apes-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/tarzan-of-the-apes-part2.mp4",
-   "Tarzan-of-the-Apes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-tarzan-of-the-apes/Tarzan-of-the-Apes.jpg"
-  },
   "thumbnail": "Tarzan-of-the-Apes.jpg",
   "youtube_ids": {
-   "tarzan-of-the-apes-part1.mp4": "s83AWuX4tfM"
-  }
+   "tarzan-of-the-apes-part1.mp4": "s83AWuX4tfM",
+   "tarzan-of-the-apes-part2.mp4": "5giyNNgVJIQ"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "the-adventures-of-sherlock-holmes": {
   "computer": "HP_840_G10",
