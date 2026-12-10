@@ -8415,12 +8415,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/013.mp3",
     "d": 532.649,
     "t": "Across the Goulet"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/014.mp3",
+    "d": 848.677,
+    "t": "A Night Among the Pines"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 117.9,
-  "note": "About 59% of the book is recorded so far (through Across the Goulet). One more chapter is added every 12 hours."
+  "size_mb": 128.2,
+  "note": "About 61% of the book is recorded so far (through A Night Among the Pines). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
