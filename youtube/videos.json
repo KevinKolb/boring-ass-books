@@ -626,7 +626,7 @@
    "second-variety-and-other-stories-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": true,
+  "uploaded": false,
   "paste": {
    "second-variety-and-other-stories-part1.mp4": {
     "title": "Second Variety and Other Stories (Part 1 of 2) | Audiobook for Sleep | Thunderstorm",
@@ -641,11 +641,12 @@
   },
   "thumbnail": "Second-Variety-and-Other-Stories.jpg",
   "youtube_ids": {
-   "second-variety-and-other-stories-part1.mp4": "pqChiNas5Sw",
    "second-variety-and-other-stories-part2.mp4": "ft0DlwirB5c"
   },
-  "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "uploaded_parts": [
+   2
+  ]
  },
  "siddhartha": {
   "computer": "HP_840_G10",
