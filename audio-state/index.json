@@ -8471,12 +8471,17 @@
     "r": "audio/kwaidan/009.mp3",
     "d": 1742.803,
     "t": "Rokuro-Kubi"
+   },
+   {
+    "r": "audio/kwaidan/010.mp3",
+    "d": 445.843,
+    "t": "A Dead Secret"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 84.9,
-  "note": "About 42% of the book is recorded so far (through Rokuro-Kubi). One more chapter is added every 12 hours."
+  "size_mb": 90.4,
+  "note": "About 44% of the book is recorded so far (through A Dead Secret). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
