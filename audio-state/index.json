@@ -3662,12 +3662,17 @@
     "r": "audio/the-count-of-monte-cristo/007.mp3",
     "d": 1651.235,
     "t": "Chapter 8. The Ch\u00e2teau d\u2019If"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/008.mp3",
+    "d": 974.291,
+    "t": "Chapter 9. The Evening of the Betrothal"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 180.2,
-  "note": "About 6% of the book is recorded so far (through Chapter 8. The Ch\u00e2teau d\u2019If). One more chapter is added every 12 hours."
+  "size_mb": 192.0,
+  "note": "About 6% of the book is recorded so far (through Chapter 9. The Evening of the Betrothal). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
