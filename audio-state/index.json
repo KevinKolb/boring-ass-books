@@ -9425,12 +9425,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/006.mp3",
     "d": 2904.91,
     "t": "The Wonderful Journey of Nils, On the Farm"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/007.mp3",
+    "d": 729.374,
+    "t": "On the Farm (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 107.8,
-  "note": "About 10% of the book is recorded so far (through The Wonderful Journey of Nils, On the Farm). One more chapter is added every 12 hours."
+  "size_mb": 116.7,
+  "note": "About 11% of the book is recorded so far (through On the Farm (continued)). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
