@@ -3612,12 +3612,17 @@
     "r": "audio/the-count-of-monte-cristo/005.mp3",
     "d": 2310.114,
     "t": "Chapter 6. The Deputy Procureur du Roi"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/006.mp3",
+    "d": 1852.611,
+    "t": "Chapter 7. The Examination"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 138.0,
-  "note": "About 4% of the book is recorded so far (through Chapter 6. The Deputy Procureur du Roi). One more chapter is added every 12 hours."
+  "size_mb": 160.3,
+  "note": "About 5% of the book is recorded so far (through Chapter 7. The Examination). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
