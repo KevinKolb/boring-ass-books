@@ -330,7 +330,7 @@
    "heidi-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "heidi-part1.mp4": {
     "title": "Heidi (Part 1 of 2) by Johanna Spyri | Audiobook for Sleep | Rain",
@@ -343,15 +343,13 @@
     "tags": "Heidi, Johanna Spyri, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, cozy, nature"
    }
   },
-  "download": {
-   "heidi-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/heidi-part1.mp4",
-   "heidi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/heidi-part2.mp4",
-   "Heidi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/Heidi.jpg"
-  },
   "thumbnail": "Heidi.jpg",
   "youtube_ids": {
-   "heidi-part1.mp4": "Rufw_AYvlVU"
-  }
+   "heidi-part1.mp4": "Rufw_AYvlVU",
+   "heidi-part2.mp4": "IgEzQZ5vZRI"
+  },
+  "uploaded_on": "2026-12-10",
+  "private": true
  },
  "jane-eyre": {
   "computer": "KevinsSurface",
