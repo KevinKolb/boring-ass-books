@@ -8441,12 +8441,17 @@
     "r": "audio/kwaidan/004.mp3",
     "d": 264.083,
     "t": "Ubazakura"
+   },
+   {
+    "r": "audio/kwaidan/005.mp3",
+    "d": 372.537,
+    "t": "Diplomacy"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 34.8,
-  "note": "About 20% of the book is recorded so far (through Ubazakura). One more chapter is added every 12 hours."
+  "size_mb": 39.4,
+  "note": "About 23% of the book is recorded so far (through Diplomacy). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
