@@ -9171,12 +9171,17 @@
     "r": "audio/the-story-of-the-other-wise-man/002.mp3",
     "d": 1074.249,
     "t": "By the Waters of Babylon"
+   },
+   {
+    "r": "audio/the-story-of-the-other-wise-man/003.mp3",
+    "d": 696.179,
+    "t": "For the Sake of a Little Child"
    }
   ],
   "sample": true,
   "sd": 91,
-  "size_mb": 32.2,
-  "note": "About 59% of the book is recorded so far (through By the Waters of Babylon). One more chapter is added every 12 hours."
+  "size_mb": 40.7,
+  "note": "About 75% of the book is recorded so far (through For the Sake of a Little Child). One more chapter is added every 12 hours."
  },
  "christmas-stories": {
   "parts": [
