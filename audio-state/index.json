@@ -9170,5 +9170,18 @@
   "sd": 300,
   "size_mb": 43.0,
   "note": "About 6% of the book is recorded so far (through A Christmas Tree (continued)). One more chapter is added every 12 hours."
+ },
+ "ghost-stories-of-an-antiquary": {
+  "parts": [
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/000.mp3",
+    "d": 2459.467,
+    "t": "Canon Alberic's Scrap-Book"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 29.6,
+  "note": "About 11% of the book is recorded so far (through Canon Alberic's Scrap-Book). One more chapter is added every 12 hours."
  }
 }
