@@ -9664,12 +9664,17 @@
     "r": "audio/christmas-stories/011.mp3",
     "d": 1198.37,
     "t": "First Branch (continued)"
+   },
+   {
+    "r": "audio/christmas-stories/012.mp3",
+    "d": 2053.177,
+    "t": "Second Branch"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 242.7,
-  "note": "About 81% of the book is recorded so far (through First Branch (continued)). One more chapter is added every 12 hours."
+  "size_mb": 267.5,
+  "note": "About 96% of the book is recorded so far (through Second Branch). One more chapter is added every 12 hours."
  },
  "ghost-stories-of-an-antiquary": {
   "parts": [
