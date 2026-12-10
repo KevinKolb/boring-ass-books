@@ -8455,12 +8455,17 @@
     "r": "audio/travels-with-a-donkey-in-the-cevennes/019.mp3",
     "d": 458.766,
     "t": "Florac"
+   },
+   {
+    "r": "audio/travels-with-a-donkey-in-the-cevennes/020.mp3",
+    "d": 704.238,
+    "t": "In the Valley of the Mimente"
    }
   ],
   "sample": true,
   "sd": 113,
-  "size_mb": 178.1,
-  "note": "About 82% of the book is recorded so far (through Florac). One more chapter is added every 12 hours."
+  "size_mb": 186.7,
+  "note": "About 85% of the book is recorded so far (through In the Valley of the Mimente). One more chapter is added every 12 hours."
  },
  "black-beauty": {
   "parts": [
