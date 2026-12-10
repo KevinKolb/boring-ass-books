@@ -8606,12 +8606,17 @@
     "r": "audio/kwaidan/026.mp3",
     "d": 487.454,
     "t": "IV"
+   },
+   {
+    "r": "audio/kwaidan/027.mp3",
+    "d": 604.446,
+    "t": "V"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 204.1,
-  "note": "About 96% of the book is recorded so far (through IV). One more chapter is added every 12 hours."
+  "size_mb": 211.5,
+  "note": "About 98% of the book is recorded so far (through V). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
