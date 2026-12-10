@@ -499,10 +499,15 @@
     "r": "audio/moby-dick/007.mp3",
     "d": 454.553,
     "t": "CHAPTER 6. The Street"
+   },
+   {
+    "r": "audio/moby-dick/008.mp3",
+    "d": 527.017,
+    "t": "CHAPTER 7. The Chapel"
    }
   ],
-  "size_mb": 105.1,
-  "note": "About 9% of the book is recorded so far (through CHAPTER 6. The Street). One more chapter is added every 12 hours.",
+  "size_mb": 111.6,
+  "note": "About 9% of the book is recorded so far (through CHAPTER 7. The Chapel). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
