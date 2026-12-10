@@ -224,11 +224,12 @@ def make(sl, b, st, out, amb, seconds, tmp):
     af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                 "afade=t=out:st=%.2f:d=3[o]" % (gain, seconds - 3))
 
-    # Picture: the main card with a slow push-in, then a soft cross-fade to the end card.
+    # Picture: the main card with a slow push-in, then a soft cross-fade to the end card. No fade-in from black:
+    # YouTube uses a Short's first frame as its thumbnail, so frame one is the full cover card (Kevin, 2026-12-10).
     main_len = seconds - END
     frames = int(main_len * FPS) + FPS
     vf = ("[3:v]scale=%d:%d,zoompan=z='1+0.03*on/%d':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=%d:s=%dx%d:fps=%d,"
-          "fade=t=in:st=0:d=0.6,trim=duration=%.2f,setpts=PTS-STARTPTS[a];"
+          "trim=duration=%.2f,setpts=PTS-STARTPTS[a];"
           "[4:v]scale=%d:%d,fps=%d,trim=duration=%.2f,setpts=PTS-STARTPTS[e];"
           "[a][e]xfade=transition=fade:duration=1:offset=%.2f,format=yuv420p[v]"
           % (W * 2, H * 2, frames, frames, W, H, FPS, main_len + 1, W, H, FPS, END, main_len))
