@@ -37,6 +37,13 @@ SITE = "boringassbooks.com"
 TOP, BOTTOM, SIDE = 210, 1540, 70
 
 
+def in_season(b, today=None):
+    """A Christmas-tagged book between Nov 15 and Dec 25: made and uploaded ahead of everything else."""
+    import datetime
+    d = today or datetime.date.today()
+    return "Christmas" in (b.get("tags") or []) and ((d.month == 11 and d.day >= 15) or (d.month == 12 and d.day <= 25))
+
+
 def books():
     """Published books, by the site's own rule: Kevin's cover, and at least one chapter of audio."""
     try:
@@ -261,6 +268,8 @@ def main():
         except (OSError, ValueError):
             done = {}
         slugs = [s for s in have if s not in done or done[s].get("remake")]
+        # In season (Nov 15 to Dec 25) Christmas books go first, so their Shorts are ready in time.
+        slugs.sort(key=lambda s: not in_season(bk[s]))
     else:
         slugs = []
         for s in a.slugs:
