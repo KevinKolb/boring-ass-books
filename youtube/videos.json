@@ -326,6 +326,42 @@
   },
   "thumbnail": "Jane-Eyre.jpg"
  },
+ "little-women": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\little-women",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "little-women-part1.mp4",
+   "little-women-part2.mp4",
+   "little-women-part3.mp4"
+  ],
+  "made": "2026-12-09",
+  "uploaded": false,
+  "paste": {
+   "little-women-part1.mp4": {
+    "title": "Little Women (Part 1 of 3) by Louisa May Alcott | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/little-women/\nMore sleepy books: https://boringassbooks.com\n\nLittle Women by Louisa May Alcott (1868), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nFour sisters, one absent father, a lot of sewing, a family newspaper and the boy next door. Long, warm, and mostly about supper.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/little-women/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Part One, Chapter One\n33:56 Chapter Two\n1:08:52 Chapter Three\n1:41:42 Chapter Four\n2:21:40 Chapter Five\n2:58:24 Chapter Six\n3:21:07 Chapter Seven\n3:44:00 Chapter Eight\n4:19:39 Chapter Nine\n5:12:28 Chapter Ten\n5:42:38 Chapter Eleven\n6:18:46 Chapter Twelve\n7:21:05 Chapter Thirteen\n7:50:25 Chapter Fourteen\n8:19:05 Chapter Fifteen\n8:46:27 Chapter Sixteen\n9:10:42 Chapter Seventeen\n9:32:40 Chapter Eighteen\n10:00:02 Chapter Nineteen\n10:27:43 Chapter Twenty\n10:49:44 Chapter Twenty-One",
+    "tags": "Little Women, Louisa May Alcott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, classic, coming of age, cozy"
+   },
+   "little-women-part2.mp4": {
+    "title": "Little Women (Part 2 of 3) by Louisa May Alcott | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/little-women/\nMore sleepy books: https://boringassbooks.com\n\nLittle Women by Louisa May Alcott (1868), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nFour sisters, one absent father, a lot of sewing, a family newspaper and the boy next door. Long, warm, and mostly about supper.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/little-women/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter Twenty-Two\n21:45 Chapter Twenty-Three\n57:48 Part Two, Chapter Twenty-Four\n1:35:47 Chapter Twenty-Five\n1:57:10 Chapter Twenty-Six\n2:31:26 Chapter Twenty-Seven\n2:56:00 Chapter Twenty-Eight\n3:44:29 Chapter Twenty-Nine\n4:25:21 Chapter Thirty\n5:03:10 Chapter Thirty-One\n5:35:44 Chapter Thirty-Two\n6:12:09 Chapter Thirty-Three\n6:52:34 Chapter Thirty-Four\n7:43:32 Chapter Thirty-Five\n8:16:53 Chapter Thirty-Six\n8:34:44 Chapter Thirty-Seven\n9:11:35 Chapter Thirty-Eight\n9:52:37 Chapter Thirty-Nine\n10:36:05 Chapter Forty",
+    "tags": "Little Women, Louisa May Alcott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, classic, coming of age, cozy"
+   },
+   "little-women-part3.mp4": {
+    "title": "Little Women (Part 3 of 3) by Louisa May Alcott | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/little-women/\nMore sleepy books: https://boringassbooks.com\n\nLittle Women by Louisa May Alcott (1868), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nFour sisters, one absent father, a lot of sewing, a family newspaper and the boy next door. Long, warm, and mostly about supper.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/little-women/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter Forty-One\n41:03 Chapter Forty-Two\n1:07:13 Chapter Forty-Three\n1:59:22 Chapter Forty-Four\n2:15:13 Chapter Forty-Five\n2:35:06 Chapter Forty-Six\n3:17:55 Chapter Forty-Seven",
+    "tags": "Little Women, Louisa May Alcott, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, classic, coming of age, cozy"
+   }
+  },
+  "download": {
+   "little-women-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/little-women-part1.mp4",
+   "little-women-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/little-women-part2.mp4",
+   "little-women-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/little-women-part3.mp4",
+   "Little-Women.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-little-women/Little-Women.jpg"
+  },
+  "thumbnail": "Little-Women.jpg"
+ },
  "meditations": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\meditations",
