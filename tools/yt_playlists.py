@@ -182,6 +182,9 @@ def run(dry):
         vid = find(s.get('youtube_id'), t) if t else None
         if vid:
             add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
+    for vid, t in list(on_yt.items()):          # Shorts uploaded by hand, not in shorts.json (Kevin, 2026-12-10)
+        if '#shorts' in t.lower():
+            add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
 
     for vid, title in retitle:
         print('retitle: %s -> %s' % (on_yt[vid], title))
@@ -203,14 +206,17 @@ def run(dry):
                     call('PUT', 'videos', {'part': 'snippet'}, {'id': it['id'], 'snippet': dict(
                         keep, defaultLanguage=up.LANG, defaultAudioLanguage=up.LANG)})
             st = it.get('status', {})
-            if not st.get('containsSyntheticMedia'):
+            ai, kids = st.get('containsSyntheticMedia'), st.get('selfDeclaredMadeForKids') or st.get('madeForKids')
+            if not ai and not kids:
                 continue
-            print('AI-use label -> No: %s' % on_yt.get(it['id'], it['id']))
+            print('%s%s: %s' % ('AI-use label -> No ' if ai else '', 'made for kids -> No' if kids else '',
+                                on_yt.get(it['id'], it['id'])))
             if dry:
                 continue
-            keep = {k: st[k] for k in ('privacyStatus', 'embeddable', 'license', 'publicStatsViewable',
-                                       'selfDeclaredMadeForKids', 'publishAt') if k in st}
-            call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(keep, containsSyntheticMedia=False)})
+            keep = {k: st[k] for k in ('privacyStatus', 'embeddable', 'license', 'publicStatsViewable', 'publishAt')
+                    if k in st}
+            call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(
+                keep, containsSyntheticMedia=False, selfDeclaredMadeForKids=False)})
 
     # The channel's playlists now.
     have = {}
