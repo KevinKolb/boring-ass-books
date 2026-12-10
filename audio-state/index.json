@@ -8461,12 +8461,17 @@
     "r": "audio/kwaidan/007.mp3",
     "d": 837.657,
     "t": "Jikininki"
+   },
+   {
+    "r": "audio/kwaidan/008.mp3",
+    "d": 321.838,
+    "t": "Mujina"
    }
   ],
   "sample": true,
   "sd": 107,
-  "size_mb": 59.8,
-  "note": "About 31% of the book is recorded so far (through Jikininki). One more chapter is added every 12 hours."
+  "size_mb": 63.8,
+  "note": "About 34% of the book is recorded so far (through Mujina). One more chapter is added every 12 hours."
  },
  "the-consolation-of-philosophy": {
   "parts": [
