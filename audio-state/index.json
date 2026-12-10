@@ -8545,12 +8545,17 @@
     "r": "audio/just-so-stories/008.mp3",
     "d": 1657.714,
     "t": "How the Alphabet Was Made"
+   },
+   {
+    "r": "audio/just-so-stories/009.mp3",
+    "d": 1729.059,
+    "t": "The Crab that Played with the Sea"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 111.8,
-  "note": "About 68% of the book is recorded so far (through How the Alphabet Was Made). One more chapter is added every 12 hours."
+  "size_mb": 132.7,
+  "note": "About 78% of the book is recorded so far (through The Crab that Played with the Sea). One more chapter is added every 12 hours."
  },
  "the-rime-of-the-ancient-mariner": {
   "parts": [
