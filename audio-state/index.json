@@ -7248,12 +7248,17 @@
     "r": "audio/the-voyage-of-the-beagle/007.mp3",
     "d": 3207.625,
     "t": "Chapter IV: Rio Negro to Bahia Blanca"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/008.mp3",
+    "d": 600.782,
+    "t": "Chapter IV: Rio Negro to Bahia Blanca (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 197.6,
-  "note": "About 14% of the book is recorded so far (through Chapter IV: Rio Negro to Bahia Blanca). One more chapter is added every 12 hours."
+  "size_mb": 204.9,
+  "note": "About 15% of the book is recorded so far (through Chapter IV: Rio Negro to Bahia Blanca (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
