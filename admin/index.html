@@ -6,6 +6,10 @@ body{margin:0;background:#080d17;color:#f1e9d6;font:17px/1.5 Georgia,serif;paddi
 main{max-width:720px;margin:0 auto}h1{font-size:28px;margin:0 0 18px}a{color:#e8c98a}
 a.pg{display:block;margin:0 0 10px;padding:16px 18px;background:#101826;border:1px solid #e8c98a88;border-radius:12px;text-decoration:none}a.pg b{font-size:20px;font-weight:400}
 a.pg small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.5px;margin-top:4px}
+h2{font-size:22px;font-weight:400;margin:34px 0 4px}p.sub{margin:0 0 12px;color:#9aa4b8;font:14px/1.5 system-ui,sans-serif}
+ol.how{list-style:none;margin:0;padding:0;font:15px/1.5 system-ui,sans-serif;color:#d9d2c2}ol.how li{padding:10px 0;border-top:1px solid #e8c98a33}
+ol.how b{color:#f1e9d6;font:400 17px Georgia,serif}.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:2px}
+.auto{background:#1f3a2c;color:#9fdcb4}.you{background:#4a3418;color:#f3c27a}
 </style></head><body><main>
 <h1><a href="/" style="color:inherit;text-decoration:none">BAB Admin</a></h1>
 <a class="pg" href="/admin/dashboard.html"><b>BAB Dashboard →</b><small>Every book, step by step: text, cover, audio, video, Short, YouTube, print</small></a>
@@ -13,4 +17,17 @@ a.pg small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-siz
 <a class="pg" href="/admin/farms.html"><b>Farms →</b><small>What each farm computer is doing, the farm network map</small></a>
 <a class="pg" href="/admin/todo.html"><b>To-do →</b><small>Things only a human can do, with checkmarks, plus handy links</small></a>
 <a class="pg" href="/?heroedit"><b>Hero book adjuster →</b><small>Pick and tune the hero book on the home page</small></a>
+<h2>How everything gets made</h2>
+<p class="sub">Times are US Central. <span class="tag auto">Auto</span> runs by itself. <span class="tag you">You</span> is the only part that needs you.</p>
+<ol class="how">
+<li><b>1. Book text</b><span class="tag auto">Auto</span><br>Every night at 1:30 AM Claude picks 5 public-domain books, pulls the text from Project Gutenberg and builds the read-along text, ebook, PDF and print files. New books stay hidden until they have your cover and some audio.</li>
+<li><b>2. Cover</b><span class="tag you">You: make the art</span><br>At 1:45 AM Claude writes each cover prompt (<a href="/admin/covers.html">Book covers</a>). You make the picture in ChatGPT, no words, and <a href="https://github.com/KevinKolb/boring-ass-books/upload/main/covers/inbox">upload it to covers/inbox</a> named after the book (e.g. <code>peter-pan.png</code>). A workflow adds the title, thumbnails, ebook cover and share card.</li>
+<li><b>3. Audio</b><span class="tag auto">Auto</span><br>The farm computers read books aloud with an AI voice, one chapter at a time, and upload each chapter. A book goes live on the site by itself after its first chapter. Just keep the farms on (<a href="/admin/farms.html">Farms</a>).</li>
+<li><b>4. Sleep video</b><span class="tag auto">Auto</span><br>When a book's audio is finished, a farm makes the YouTube video: cover, fade to black, a random background sound, plus title, description, chapters and thumbnail.</li>
+<li><b>5. Short</b><span class="tag auto">Auto</span><br>At 12:47 AM a 1-minute vertical Short is made for every live book that doesn't have one.</li>
+<li><b>6. YouTube upload</b><span class="tag you">You: make public</span><br>At 2:17 AM new Shorts and videos go up to YouTube as private, the playlists get filled, and the temporary copies are deleted. You switch them to public in YouTube Studio.</li>
+<li><b>7. YouTube link on the site</b><span class="tag auto">Auto</span><br>The night after you make a video public, its book page gets the "Also available on YouTube" link.</li>
+<li><b>8. Print books</b><span class="tag you">You: upload to Amazon</span><br>Paperback and hardcover files are made with the book. You upload them to Amazon KDP and send Claude the Amazon link for the book page.</li>
+<li><b>9. Website and stats</b><span class="tag auto">Auto</span><br>Every change publishes in a few minutes. Farm stats update hourly. Something wrong? Use Redo on the <a href="/admin/dashboard.html">Dashboard</a> for audio, video or Short; for text or a cover, ask Claude.</li>
+</ol>
 </main></body></html>

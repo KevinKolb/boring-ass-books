@@ -5,6 +5,8 @@
 #   Make + book              just that book (makes it again if it already has one)
 #   Remake all               every book again (after a change to how Shorts look or sound)
 #   Mark uploaded + book     after posting it on YouTube: marks it and deletes its download
+# It also runs by itself every night (Make, every book missing a Short), 90 minutes before the
+# nightly "YouTube upload (private)", so new Shorts go up without anyone tapping anything.
 # Each finished Short (<book>-short.mp4) goes on the release "shorts" (downloadable on a phone) and into
 # youtube/shorts.json, which the BAB Dashboard shows with Copy buttons.
 name: YouTube Shorts
@@ -19,6 +21,8 @@ on:
       book:
         description: 'Book (name or title). Empty with Make = every book that has no Short yet'
         required: false
+  schedule:
+    - cron: '47 6 * * *'   # every night, ~12:47 AM US Central
 permissions:
   contents: write
 concurrency:
@@ -36,7 +40,7 @@ jobs:
       - name: Run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACTION: ${{ inputs.action }}
+          ACTION: ${{ inputs.action || 'Make' }}
           BOOK: ${{ inputs.book }}
         run: |
           git config user.name "YouTube Shorts"; git config user.email "audio@boringassbooks.com"

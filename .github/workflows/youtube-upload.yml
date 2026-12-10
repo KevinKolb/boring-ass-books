@@ -58,3 +58,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: git pull -q --ff-only origin main || true; python3 tools/yt_uploaded.py
+      - name: Website links for videos that are public now
+        if: always()
+        run: |
+          git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
+          git pull -q --ff-only origin main || true; python3 tools/yt_site_links.py

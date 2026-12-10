@@ -38,11 +38,18 @@ TOP, BOTTOM, SIDE = 210, 1540, 70
 
 
 def books():
+    """Published books, by the site's own rule: Kevin's cover, and at least one chapter of audio."""
+    try:
+        recorded = {k for k, v in json.load(open(os.path.join(ROOT, "audio-state", "index.json"), encoding="utf-8")).items()
+                    if (v or {}).get("parts")}
+    except Exception:
+        recorded = set()
     out = {}
     for b in share.books():
-        if b.get("needsAudio"):
+        s = share.slug(b["t"])
+        if b.get("needsCover") or (b.get("needsAudio") and s not in recorded):
             continue                # not published yet
-        out[share.slug(b["t"])] = b
+        out[s] = b
     return out
 
 
