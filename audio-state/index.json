@@ -8971,12 +8971,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/019.mp3",
     "d": 756.729,
     "t": "The Romance of a Busy Broker"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/020.mp3",
+    "d": 626.345,
+    "t": "After Twenty Years"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 270.3,
-  "note": "About 83% of the book is recorded so far (through The Romance of a Busy Broker). One more chapter is added every 12 hours."
+  "size_mb": 277.9,
+  "note": "About 86% of the book is recorded so far (through After Twenty Years). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
