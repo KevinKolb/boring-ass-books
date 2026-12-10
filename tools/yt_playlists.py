@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Keep the channel's playlists complete, through the YouTube Data API.
+
+  python3 tools/yt_playlists.py [--dry-run]
+
+For every full-length video and Short that is on the channel (public or private), makes sure it is in:
+  - its sound's playlist, "<Sound> Ambience" (e.g. "Rain on a Tin Roof Ambience"), made if missing;
+  - for books in more than one part, the book's own playlist (e.g. "Dracula"), parts in order;
+  - for Shorts, "Can't Sleep? Try a Boring Book".
+It finds the videos by their YouTube id in youtube/videos.json / shorts.json, or else by title in the
+channel's uploads, so videos Kevin uploaded by hand count too. It only adds; it never removes or reorders
+anything already there. Playlist descriptions it writes never say "free", and it takes "free" out of
+the Shorts playlist's description.
+
+Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN with the "youtube" scope (youtube.upload alone
+can't edit playlists). Run by the "YouTube upload (private)" workflow after the uploads.
+"""
+import argparse, json, os, re, sys, urllib.parse, urllib.request, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_youtube import AMBIENCE, amb_prose      # same sound names as the video titles
+import yt_api_upload as up                          # the Google sign-in
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = 'https://www.googleapis.com/youtube/v3/'
+SHORTS_PLAYLIST = "Can't Sleep? Try a Boring Book"
+SHORTS_DESC = ("One-minute tastes of classic books read slowly for sleep. Each Short gives you the opening of a "
+               "public-domain classic over rain, thunder or a deep hum. If it starts to work, the full audiobook "
+               "is on this channel and at https://boringassbooks.com.")
+SMALL = {'a', 'an', 'the', 'on', 'of', 'in', 'and', 'to', 'at', 'for'}
+
+
+class NoScope(Exception):
+    pass
+
+
+def call(method, path, params=None, body=None):
+    url = API + path + '?' + urllib.parse.urlencode(params or {})
+    req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': 'Bearer ' + up.token(),
+                                          'Content-Type': 'application/json; charset=UTF-8'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            t = r.read()
+            return json.loads(t) if t else {}
+    except urllib.error.HTTPError as e:
+        t = e.read().decode()
+        if e.code == 403 and ('insufficient' in t.lower() or 'ACCESS_TOKEN_SCOPE_INSUFFICIENT' in t):
+            raise NoScope(t[:300])
+        if up.is_quota(t):
+            raise up.QuotaOut(t[:300])
+        raise RuntimeError('%s %s failed %s: %s' % (method, path, e.code, t[:400]))
+
+
+def pages(path, params):
+    params = dict(params, maxResults=50)
+    while True:
+        j = call('GET', path, params)
+        yield from j.get('items', [])
+        if not j.get('nextPageToken'):
+            return
+        params['pageToken'] = j['nextPageToken']
+
+
+def title_case(s):
+    w = s.split()
+    return ' '.join(x if (i and x.lower() in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', s.replace('’', "'")).strip().lower()
+
+
+def book_title(paste_title):
+    """'Dracula (Part 1 of 2) by Bram Stoker | ...' -> 'Dracula'."""
+    t = paste_title.split(' | ')[0]
+    t = re.split(r' \(Part \d+ of \d+\)', t)[0]
+    return t.split(' by ')[0].strip()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry-run', action='store_true', help='say what would change, change nothing')
+    a = ap.parse_args()
+    for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'):
+        if not os.environ.get(k):
+            print('::warning::%s secret is not set yet, so playlists were not checked.' % k)
+            return
+    try:
+        run(a.dry_run)
+    except NoScope:
+        print('::warning::Playlists not updated: the YouTube sign-in can only upload. Make a new refresh token '
+              'with the "https://www.googleapis.com/auth/youtube" scope too, and put it in YT_REFRESH_TOKEN.')
+    except up.QuotaOut:
+        print("Today's YouTube API limit is used up; playlists get finished on the next run.")
+
+
+def run(dry):
+    videos, shorts = up.load(up.VIDEOS), up.load(up.SHORTS)
+
+    # What's on the channel (private too, since we are signed in as the owner).
+    ch = call('GET', 'channels', {'part': 'contentDetails', 'mine': 'true'})['items'][0]
+    uploads = ch['contentDetails']['relatedPlaylists']['uploads']
+    on_yt = {}                                   # id -> title
+    for it in pages('playlistItems', {'part': 'snippet', 'playlistId': uploads}):
+        on_yt[it['snippet']['resourceId']['videoId']] = it['snippet']['title']
+    by_title = {}
+    for vid, t in on_yt.items():
+        by_title.setdefault(norm(t), []).append(vid)
+    print('%d videos and Shorts on the channel' % len(on_yt))
+
+    def find(known, title, book=None, part=None):
+        if known and known in on_yt:
+            return known
+        hit = by_title.get(norm(title))
+        if hit:
+            return hit[0]
+        if book:   # Kevin may have edited the title in Studio: match the book (and part) instead
+            for vid, t in on_yt.items():
+                n = norm(t)
+                if '#shorts' in n or not n.startswith(norm(book)):
+                    continue
+                if (part and 'part %d of' % part in n) or (not part and 'part ' not in n):
+                    return vid
+        return None
+
+    want = {}            # playlist title -> (description, [video ids in order])
+
+    def add(pl, desc, vid, pos=None):
+        want.setdefault(pl, (desc, []))[1].append((vid, pos))
+
+    for slug, v in sorted(videos.items()):
+        files, paste, ids = v.get('files') or [], v.get('paste') or {}, v.get('youtube_ids') or {}
+        if not files or not v.get('ambience') in AMBIENCE:
+            continue
+        found = []
+        for i, f in enumerate(files):
+            p = paste.get(f) or {}
+            if not p.get('title'):
+                continue
+            vid = find(ids.get(f), p['title'], book_title(p['title']), i + 1 if len(files) > 1 else None)
+            if vid:
+                found.append(vid)
+        if not found:
+            continue
+        sound = AMBIENCE[v['ambience']]
+        desc = ('Classic books read slowly by a quiet voice, with %s softly in the background, made to help '
+                'you fall asleep. Public-domain classics from start to finish, and nothing exciting happens. '
+                'Press play, turn off the light, and let it do the rest.' % amb_prose(v['ambience']))
+        for vid in found:
+            add(title_case(sound) + ' Ambience', desc, vid)
+        if len(files) > 1:
+            bt = book_title((paste.get(files[0]) or {}).get('title', slug))
+            bdesc = ('%s, read slowly for sleep in %d parts, with %s softly in the background. Play the parts in order. '
+                     'Listen, read, or get the book: https://boringassbooks.com/books/%s/'
+                     % (bt, len(files), amb_prose(v['ambience']), slug))
+            for i, vid in enumerate(found):
+                add(bt, bdesc, vid, i)     # parts in order, even when a later part went up first
+
+    for slug, s in sorted(shorts.items()):
+        t = (s.get('paste') or {}).get('title')
+        vid = find(s.get('youtube_id'), t) if t else None
+        if vid:
+            add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
+
+    # The channel's playlists now.
+    have = {}
+    for p in pages('playlists', {'part': 'snippet', 'mine': 'true'}):
+        have[norm(p['snippet']['title'])] = p
+
+    added, made = 0, 0
+    for title, (desc, vids) in want.items():
+        p = have.get(norm(title))
+        if not p:
+            print('new playlist: %s' % title)
+            made += 1
+            if dry:
+                pid, inside = None, set()
+            else:
+                p = call('POST', 'playlists', {'part': 'snippet,status'}, {
+                    'snippet': {'title': title, 'description': desc},
+                    'status': {'privacyStatus': 'public'}})
+                pid, inside = p['id'], set()
+        else:
+            pid = p['id']
+            inside = {it['snippet']['resourceId']['videoId']
+                      for it in pages('playlistItems', {'part': 'snippet', 'playlistId': pid})}
+            old = p['snippet'].get('description', '')
+            if re.search(r'\bfree\b', old, re.I):
+                new = desc if title != SHORTS_PLAYLIST else SHORTS_DESC
+                print('%s: taking "free" out of the description' % title)
+                if not dry:
+                    call('PUT', 'playlists', {'part': 'snippet'}, {
+                        'id': pid, 'snippet': {'title': p['snippet']['title'], 'description': new}})
+        for vid, pos in vids:
+            if vid in inside:
+                continue
+            print('%s: + %s' % (title, on_yt.get(vid, vid)))
+            added += 1
+            if not dry:
+                sn = {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}
+                if pos is not None:
+                    sn['position'] = min(pos, len(inside))
+                call('POST', 'playlistItems', {'part': 'snippet'}, {'snippet': sn})
+            inside.add(vid)
+    print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
+
+
+if __name__ == '__main__':
+    main()

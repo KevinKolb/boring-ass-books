@@ -1,7 +1,10 @@
-# Uploads finished videos (and, if picked, Shorts) to YouTube as PRIVATE through the YouTube API.
+# Uploads finished videos and Shorts to YouTube as PRIVATE through the YouTube API, then fills the playlists
+# (sound playlists, one per multi-part book, and the Shorts playlist; see tools/yt_playlists.py).
+# Shorts go first, and only for books whose full video is already up.
 # See tools/yt_api_upload.py. Actions -> "YouTube upload (private)" -> Run workflow.
 # Also runs every night and uploads whatever the farms finished, until the day's API limit.
 # Needs repo secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (does nothing until they are set).
+# The refresh token needs scopes youtube.upload AND youtube (playlists); with upload only, the playlist step just warns.
 # Make them public in YouTube Studio when ready.
 name: YouTube upload (private)
 on:
@@ -10,7 +13,7 @@ on:
       kind:
         description: 'What to upload'
         type: choice
-        default: videos
+        default: both
         options: [videos, shorts, both]
       book:
         description: 'Only this book (e.g. dracula). Empty = everything waiting, oldest first'
@@ -37,12 +40,19 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          KIND: ${{ inputs.kind || 'videos' }}
+          KIND: ${{ inputs.kind || 'both' }}
           BOOK: ${{ inputs.book }}
           MAX: ${{ inputs.max || '6' }}
         run: |
           git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
           python3 tools/yt_api_upload.py --kind "$KIND" --book "$BOOK" --max "$MAX"
+      - name: Playlists
+        if: always()
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: git pull -q --ff-only origin main || true; python3 tools/yt_playlists.py
       - name: Delete temporary downloads of uploaded videos
         if: always()
         env:
