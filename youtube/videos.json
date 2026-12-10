@@ -1282,6 +1282,28 @@
   },
   "thumbnail": "The-Prince.jpg"
  },
+ "the-railway-children": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-railway-children",
+  "ambience": "outerspace",
+  "files": [
+   "the-railway-children.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "the-railway-children.mp4": {
+    "title": "The Railway Children by E. Nesbit | Full Audiobook for Sleep | Outer Space | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-railway-children/\nMore sleepy books: https://boringassbooks.com\n\nThe Railway Children by E. Nesbit (1906), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThree children move to the country and wave at trains until life gets better. It mostly works.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-railway-children/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n34:41 Chapter II\n1:17:52 Chapter III\n1:55:48 Chapter IV\n2:37:56 Chapter V\n3:08:31 Chapter VI\n3:40:52 Chapter VII\n4:18:50 Chapter VIII\n4:52:16 Chapter IX\n5:28:17 Chapter X\n5:59:47 Chapter XI\n6:40:48 Chapter XII\n7:12:03 Chapter XIII\n7:46:54 Chapter XIV",
+    "tags": "The Railway Children, E. Nesbit, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, children, family, trains"
+   }
+  },
+  "download": {
+   "the-railway-children.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-railway-children/the-railway-children.mp4",
+   "The-Railway-Children.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-railway-children/The-Railway-Children.jpg"
+  },
+  "thumbnail": "The-Railway-Children.jpg"
+ },
  "the-rime-of-the-ancient-mariner": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-rime-of-the-ancient-mariner",
