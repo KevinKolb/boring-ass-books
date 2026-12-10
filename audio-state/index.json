@@ -9708,12 +9708,17 @@
     "r": "audio/the-life-and-adventures-of-santa-claus/019.mp3",
     "d": 1215.118,
     "t": "Old Age, 1. The Mantle of Immortality"
+   },
+   {
+    "r": "audio/the-life-and-adventures-of-santa-claus/020.mp3",
+    "d": 489.139,
+    "t": "2. When the World Grew Old"
    }
   ],
   "sample": true,
   "sd": 138,
-  "size_mb": 171.2,
-  "note": "About 93% of the book is recorded so far (through Old Age, 1. The Mantle of Immortality). One more chapter is added every 12 hours."
+  "size_mb": 177.2,
+  "note": "About 95% of the book is recorded so far (through 2. When the World Grew Old). One more chapter is added every 12 hours."
  },
  "the-story-of-the-other-wise-man": {
   "parts": [
