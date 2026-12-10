@@ -348,7 +348,10 @@
    "heidi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/heidi-part2.mp4",
    "Heidi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-heidi/Heidi.jpg"
   },
-  "thumbnail": "Heidi.jpg"
+  "thumbnail": "Heidi.jpg",
+  "youtube_ids": {
+   "heidi-part1.mp4": "Rufw_AYvlVU"
+  }
  },
  "jane-eyre": {
   "computer": "KevinsSurface",
