@@ -8881,12 +8881,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/006.mp3",
     "d": 1336.777,
     "t": "The Coming-Out of Maggie"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/007.mp3",
+    "d": 886.931,
+    "t": "Man About Town"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 100.2,
-  "note": "About 32% of the book is recorded so far (through The Coming-Out of Maggie). One more chapter is added every 12 hours."
+  "size_mb": 111.0,
+  "note": "About 35% of the book is recorded so far (through Man About Town). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
