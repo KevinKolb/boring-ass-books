@@ -8851,12 +8851,17 @@
     "r": "audio/the-gift-of-the-magi-and-other-stories/002.mp3",
     "d": 1072.14,
     "t": "A Cosmopolite in a Cafe"
+   },
+   {
+    "r": "audio/the-gift-of-the-magi-and-other-stories/003.mp3",
+    "d": 1099.934,
+    "t": "Between Rounds"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 43.0,
-  "note": "About 12% of the book is recorded so far (through A Cosmopolite in a Cafe). One more chapter is added every 12 hours."
+  "size_mb": 56.3,
+  "note": "About 17% of the book is recorded so far (through Between Rounds). One more chapter is added every 12 hours."
  },
  "the-cricket-on-the-hearth": {
   "parts": [
