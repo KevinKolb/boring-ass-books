@@ -122,6 +122,28 @@
   "thumbnail": "Carmilla.jpg",
   "uploaded_on": "2026-12-07"
  },
+ "christmas-stories": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\christmas-stories",
+  "ambience": "night_train",
+  "files": [
+   "christmas-stories.mp4"
+  ],
+  "made": "2026-12-10",
+  "uploaded": false,
+  "paste": {
+   "christmas-stories.mp4": {
+    "title": "Christmas Stories by Charles Dickens | Full Audiobook for Sleep | Night train | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/christmas-stories/\nMore sleepy books: https://boringassbooks.com\n\nChristmas Stories by Charles Dickens (1850), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nEight more Christmases from Dickens: memories of childhood Christmas trees, seven travellers at an inn in Rochester, and a shy man snowed in at the Holly-Tree.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/christmas-stories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 A Christmas Tree\n59:11 What Christmas Is as We Grow Older\n1:14:35 The Poor Relation\u2019s Story\n1:50:12 The Child\u2019s Story\n2:03:48 The Schoolboy\u2019s Story\n2:37:35 Nobody\u2019s Story\n2:56:24 The Seven Poor Travellers, Chapter I\n3:25:27 Chapter II\n4:14:51 Chapter III\n4:23:01 The Holly-Tree, First Branch\n5:33:57 Second Branch\n6:08:10 Third Branch",
+    "tags": "Christmas Stories, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, christmas, short stories, victorian"
+   }
+  },
+  "download": {
+   "christmas-stories.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-christmas-stories/christmas-stories.mp4",
+   "Christmas-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-christmas-stories/Christmas-Stories.jpg"
+  },
+  "thumbnail": "Christmas-Stories.jpg"
+ },
  "cranford": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\cranford",
