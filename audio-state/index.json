@@ -9367,12 +9367,17 @@
     "r": "audio/ghost-stories-of-an-antiquary/001.mp3",
     "d": 2041.571,
     "t": "Lost Hearts"
+   },
+   {
+    "r": "audio/ghost-stories-of-an-antiquary/002.mp3",
+    "d": 2316.873,
+    "t": "The Mezzotint"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 54.1,
-  "note": "About 20% of the book is recorded so far (through Lost Hearts). One more chapter is added every 12 hours."
+  "size_mb": 82.0,
+  "note": "About 32% of the book is recorded so far (through The Mezzotint). One more chapter is added every 12 hours."
  },
  "the-pilgrim-s-progress": {
   "parts": [
