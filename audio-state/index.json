@@ -8799,12 +8799,17 @@
     "r": "audio/the-moonstone/009.mp3",
     "d": 1632.803,
     "t": "Chapter IV"
+   },
+   {
+    "r": "audio/the-moonstone/010.mp3",
+    "d": 1498.734,
+    "t": "Chapter V"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 67.6,
-  "note": "About 4% of the book is recorded so far (through Chapter IV). One more chapter is added every 12 hours."
+  "size_mb": 85.7,
+  "note": "About 5% of the book is recorded so far (through Chapter V). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
