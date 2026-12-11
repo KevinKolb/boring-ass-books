@@ -7147,12 +7147,17 @@
     "r": "audio/the-interpretation-of-dreams/030.mp3",
     "d": 3409.842,
     "t": "Chapter VI (continued)"
+   },
+   {
+    "r": "audio/the-interpretation-of-dreams/031.mp3",
+    "d": 3304.665,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 274,
-  "size_mb": 1009.8,
-  "note": "About 85% of the book is recorded so far (through Chapter VI (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1049.6,
+  "note": "About 88% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
  },
  "the-odyssey": {
   "parts": [
