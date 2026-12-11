@@ -7796,12 +7796,17 @@
     "r": "audio/the-arabian-nights/015.mp3",
     "d": 509.619,
     "t": "The Seven Voyages of Sindbad the Sailor"
+   },
+   {
+    "r": "audio/the-arabian-nights/016.mp3",
+    "d": 860.558,
+    "t": "First Voyage"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 185.4,
-  "note": "About 31% of the book is recorded so far (through The Seven Voyages of Sindbad the Sailor). One more chapter is added every 12 hours."
+  "size_mb": 195.8,
+  "note": "About 32% of the book is recorded so far (through First Voyage). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
