@@ -1366,7 +1366,7 @@
    "the-odyssey-part2.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-odyssey-part1.mp4": {
     "title": "The Odyssey (Part 1 of 2) by Homer | Audiobook for Sleep | Wind",
@@ -1379,15 +1379,13 @@
     "tags": "The Odyssey, Homer, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, mythology, ancient, adventure"
    }
   },
-  "download": {
-   "the-odyssey-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/the-odyssey-part1.mp4",
-   "the-odyssey-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/the-odyssey-part2.mp4",
-   "The-Odyssey.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/The-Odyssey.jpg"
-  },
   "thumbnail": "The-Odyssey.jpg",
   "youtube_ids": {
-   "the-odyssey-part1.mp4": "rVUCPZKkfks"
-  }
+   "the-odyssey-part1.mp4": "rVUCPZKkfks",
+   "the-odyssey-part2.mp4": "DLQZPvXTr7M"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
