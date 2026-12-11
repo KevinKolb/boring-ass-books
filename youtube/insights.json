@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:19:44Z",
+ "updated": "2026-12-11T09:31:09Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -10,6 +10,90 @@
   "videos": 61
  },
  "videos": [
+  {
+   "id": "SragRsLbyEY",
+   "title": "Can't sleep? Tarzan of the Apes by Edgar Rice Burroughs, read slowly #shorts",
+   "book": "tarzan-of-the-apes",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/SragRsLbyEY/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLBLI5q6f_-_8b5EDX2x_J-L3Eoyfg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "ujxHa9q_-fE",
+   "title": "Can't sleep? Struwwelpeter by Heinrich Hoffmann, read slowly #shorts",
+   "book": "struwwelpeter",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/ujxHa9q_-fE/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLDyJqdjh2zfDeQq9UdeFFa6UT561w",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "I8bliAyPiV0",
+   "title": "Can't sleep? Robinson Crusoe by Daniel Defoe, read slowly #shorts",
+   "book": "robinson-crusoe",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/I8bliAyPiV0/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLAwXnS6aCmtfSNP3Jh_1pnQuWE_0A",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "B7FhLgRdsHM",
+   "title": "Can't sleep? Pride and Prejudice by Jane Austen, read slowly #shorts",
+   "book": "pride-and-prejudice",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/B7FhLgRdsHM/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLAqhT2nzuWB--H4QNRTtFgqZ7PYOw",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "2stfR3KE3DA",
+   "title": "Can't sleep? Meditations by Marcus Aurelius, read slowly #shorts",
+   "book": "meditations",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/2stfR3KE3DA/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLB2WFlQZIUB2xppK4Le_-cwOgv0ag",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "uBfbhRGmiaU",
+   "title": "Can't sleep? Heidi by Johanna Spyri, read slowly #shorts",
+   "book": "heidi",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg?sqp=CJiF79gG&rs=AOn4CLCu95K7liDUDugFt5pLA3cGgActYQ",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "s83AWuX4tfM",
    "title": "Tarzan of the Apes (Part 1 of 2) by Edgar Rice Burroughs | Audiobook for Sleep | Brown noise",
@@ -76,7 +160,7 @@
    "published": "2026-12-11",
    "seconds": 38504,
    "thumb": "https://i.ytimg.com/vi/11yHAmlvvlI/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -104,7 +188,7 @@
    "published": "2026-12-10",
    "seconds": 59,
    "thumb": "https://i.ytimg.com/vi/InAaXgHB1eg/mqdefault.jpg",
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -146,7 +230,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/nWo7K3oVU5M/mqdefault.jpg",
-   "views": 2,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -160,7 +244,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UCeZqdHkE1U/mqdefault.jpg",
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -216,7 +300,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ZV5ueIyjrvc/mqdefault.jpg",
-   "views": 4,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -258,7 +342,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/vPl6doODeWk/mqdefault.jpg",
-   "views": 5,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -622,22 +706,8 @@
    "published": "2026-12-10",
    "seconds": 59,
    "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
-   "views": 18,
+   "views": 19,
    "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "Q300wKCKmaw",
-   "title": "Can't sleep? Carmilla by J. Sheridan Le Fanu, read slowly #shorts",
-   "book": "carmilla",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-10",
-   "seconds": 60,
-   "thumb": "https://i.ytimg.com/vi/Q300wKCKmaw/mqdefault.jpg",
-   "views": 17,
-   "likes": 0,
    "comments": 0
   },
   {
@@ -692,7 +762,7 @@
    "published": "2026-12-10",
    "seconds": 16685,
    "thumb": "https://i.ytimg.com/vi/UVOx_bP-1yc/mqdefault.jpg",
-   "views": 8,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -706,7 +776,21 @@
    "published": "2026-12-09",
    "seconds": 21320,
    "thumb": "https://i.ytimg.com/vi/xKurfUKCUDQ/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "0a2ZbouYxmM",
+   "title": "Can't sleep? Peter Pan by J. M. Barrie, read slowly #shorts",
+   "book": "peter-pan",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-09",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/0a2ZbouYxmM/mqdefault.jpg",
+   "views": 13,
    "likes": 0,
    "comments": 0
   },
@@ -748,7 +832,7 @@
    "published": "2026-12-07",
    "seconds": 23878,
    "thumb": "https://i.ytimg.com/vi/utItvwGL0lk/mqdefault.jpg",
-   "views": 11,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -846,7 +930,7 @@
    "published": "2026-12-06",
    "seconds": 14673,
    "thumb": "https://i.ytimg.com/vi/pqhghlHBoSc/mqdefault.jpg",
-   "views": 66,
+   "views": 67,
    "likes": 2,
    "comments": 0
   }
@@ -857,5 +941,5 @@
  "countries": [],
  "devices": [],
  "analytics_error": "per video: YouTube Analytics API has not been used in project 20554430441 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=20554430441 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry. (403)",
- "data_updated": "2026-12-11T08:19:44Z"
+ "data_updated": "2026-12-11T09:31:09Z"
 }
