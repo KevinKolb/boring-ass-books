@@ -207,6 +207,20 @@ def run(dry):
     # Every video and Short: languages English (United States), and the AI-use label No (Kevin, 2026-12-10).
     ids = list(on_yt)
     aistat = {}
+    ai_file = os.path.join(ROOT, 'youtube', 'ai_no.json')
+    ai_done = set(json.load(open(ai_file))) if os.path.exists(ai_file) else set()
+    ai_new = []
+
+    def save_ai_new():
+        if not ai_new or dry:
+            return
+        def save_ai():
+            have = set(json.load(open(ai_file))) if os.path.exists(ai_file) else set()
+            with open(ai_file, 'w', newline='\n') as f:
+                json.dump(sorted(have | set(ai_new)), f, indent=1)
+                f.write('\n')
+        save_ai()
+        up.commit('YouTube: AI-use label set to No on %d videos' % len(ai_new), save_ai)
     for i in range(0, len(ids), 50):
         for it in call('GET', 'videos', {'part': 'snippet,status', 'id': ','.join(ids[i:i + 50])}).get('items', []):
             sn = it.get('snippet', {})
@@ -218,8 +232,9 @@ def run(dry):
                         keep, defaultLanguage=up.LANG, defaultAudioLanguage=up.LANG)})
             st = it.get('status', {})
             aistat[str(st.get('containsSyntheticMedia', 'missing'))] = aistat.get(str(st.get('containsSyntheticMedia', 'missing')), 0) + 1
-            if 'containsSyntheticMedia' not in st and os.environ.get('YT_FORCE_AI_NO'):
-                st['containsSyntheticMedia'] = True     # unknown: set No explicitly (one-off, YT_FORCE_AI_NO=1)
+            # YouTube doesn't report the label back, so set No once on every video not yet done (youtube/ai_no.json).
+            if 'containsSyntheticMedia' not in st and (it['id'] not in ai_done or os.environ.get('YT_FORCE_AI_NO')):
+                st['containsSyntheticMedia'] = True
             ai, kids = st.get('containsSyntheticMedia'), st.get('selfDeclaredMadeForKids') or st.get('madeForKids')
             if not ai and not kids:
                 continue
@@ -229,10 +244,16 @@ def run(dry):
                 continue
             keep = {k: st[k] for k in ('privacyStatus', 'embeddable', 'license', 'publicStatsViewable', 'publishAt')
                     if k in st}
-            call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(
-                keep, containsSyntheticMedia=False, selfDeclaredMadeForKids=False)})
+            try:
+                call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(
+                    keep, containsSyntheticMedia=False, selfDeclaredMadeForKids=False)})
+            except up.QuotaOut:
+                save_ai_new()      # keep what got done, so the next run carries on from there
+                raise
+            ai_new.append(it['id'])
 
     print('AI-use label as YouTube reports it: %s' % aistat)
+    save_ai_new()
 
     # The channel's playlists now.
     have = {}
