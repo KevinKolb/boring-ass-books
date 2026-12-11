@@ -1916,7 +1916,7 @@
    "wuthering-heights-part2.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "wuthering-heights-part1.mp4": {
     "title": "Wuthering Heights (Part 1 of 2) by Emily Bront\u00eb | Audiobook for Sleep | Deep hum",
@@ -1929,14 +1929,12 @@
     "tags": "Wuthering Heights, Emily Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, gothic, romance, moors"
    }
   },
-  "download": {
-   "wuthering-heights-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/wuthering-heights-part1.mp4",
-   "wuthering-heights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/wuthering-heights-part2.mp4",
-   "Wuthering-Heights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/Wuthering-Heights.jpg"
-  },
   "thumbnail": "Wuthering-Heights.jpg",
   "youtube_ids": {
-   "wuthering-heights-part1.mp4": "diNsNxcrUBs"
-  }
+   "wuthering-heights-part1.mp4": "diNsNxcrUBs",
+   "wuthering-heights-part2.mp4": "JRK73IhnWxs"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  }
 }
