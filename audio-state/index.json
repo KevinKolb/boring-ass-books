@@ -3687,12 +3687,17 @@
     "r": "audio/the-count-of-monte-cristo/008.mp3",
     "d": 974.291,
     "t": "Chapter 9. The Evening of the Betrothal"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/009.mp3",
+    "d": 1577.127,
+    "t": "Chapter 10. The King\u2019s Closet at the Tuileries"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 192.0,
-  "note": "About 6% of the book is recorded so far (through Chapter 9. The Evening of the Betrothal). One more chapter is added every 12 hours."
+  "size_mb": 211.0,
+  "note": "About 7% of the book is recorded so far (through Chapter 10. The King\u2019s Closet at the Tuileries). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
