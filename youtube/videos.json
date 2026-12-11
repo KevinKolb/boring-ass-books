@@ -1934,6 +1934,9 @@
    "wuthering-heights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/wuthering-heights-part2.mp4",
    "Wuthering-Heights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-wuthering-heights/Wuthering-Heights.jpg"
   },
-  "thumbnail": "Wuthering-Heights.jpg"
+  "thumbnail": "Wuthering-Heights.jpg",
+  "youtube_ids": {
+   "wuthering-heights-part1.mp4": "diNsNxcrUBs"
+  }
  }
 }
