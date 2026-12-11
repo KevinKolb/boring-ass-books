@@ -1045,7 +1045,7 @@
    "the-crowd.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-crowd.mp4": {
     "title": "The Crowd by Gustave Le Bon | Full Audiobook for Sleep | Night train | Black Screen",
@@ -1053,11 +1053,12 @@
     "tags": "The Crowd, Gustave Le Bon, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, psychology, historical, short"
    }
   },
-  "download": {
-   "the-crowd.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-crowd/the-crowd.mp4",
-   "The-Crowd.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-crowd/The-Crowd.jpg"
+  "thumbnail": "The-Crowd.jpg",
+  "youtube_ids": {
+   "the-crowd.mp4": "47I4qVP_lvo"
   },
-  "thumbnail": "The-Crowd.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-gift-of-the-magi-and-other-stories": {
   "computer": "elitebook0001",
