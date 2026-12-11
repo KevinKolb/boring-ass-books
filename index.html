@@ -282,24 +282,32 @@ header.nav{display:none}
 .pcbuy{background:#e0c68a;color:#0a0f26}.pcbuy:hover{filter:brightness(1.08)}
 .pccode{background:transparent;color:#f3e7c9;border:1px solid rgba(224,198,138,.45)}.pccode:hover{background:rgba(224,198,138,.12)}
 #codeDlg{border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f1526;color:#ece6d6;padding:0;width:min(400px,calc(100vw - 32px));font:400 .95rem Inter,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
-#ytDlg{border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f1526;color:#ece6d6;padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;font:400 .95rem Inter,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-#ytDlg::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(5px)}
-#ytDlg .ytx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#c9cde0;font-size:1.4rem;line-height:1;cursor:pointer}
-#ytDlg .ytx:hover{background:rgba(255,255,255,.12)}
-#ytDlg .ytin{padding:28px 24px 22px;text-align:center}
-#ytDlg h3{margin:0 0 4px;font:700 1.5rem Fraunces,Georgia,serif;color:#fff6e0}
-#ytDlg .ytsub{margin:0 0 16px;font-size:.92rem;color:#a9aec6}
-#ytDlg .ytbig{width:96px;height:96px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
-#ytDlg .ytbig svg{width:48px;height:48px}
-#ytDlg .ytbig:hover{transform:scale(1.05);filter:brightness(1.1)}
-#ytDlg .ytbig:focus-visible{outline:3px solid #ece6d6;outline-offset:4px}
-#ytDlg .ytgo{display:block;margin:10px 0 18px;font:800 .9rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ece6d6}
-#ytDlg .ytlim{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left}
-#ytDlg .ytlim b{display:block;margin-bottom:6px;font:700 .82rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e0c68a}
-#ytDlg .ytlim ul{margin:0;padding-left:1.15em;font-size:.9rem;line-height:1.5;color:#c9cde0}
-#ytDlg .ytlim li+li{margin-top:4px}
-#ytDlg p.ytwhy{margin:0 0 12px;font-size:.88rem;line-height:1.5;color:#a9aec6;text-align:left}
-#ytDlg p.ytend{margin:0;font:italic 400 1rem Fraunces,Georgia,serif;color:#fff6e0}
+:is(#ytDlg,#rdDlg){border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f1526;color:#ece6d6;padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;font:400 .95rem Inter,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+:is(#ytDlg,#rdDlg)::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(5px)}
+:is(#ytDlg,#rdDlg) .ytx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#c9cde0;font-size:1.4rem;line-height:1;cursor:pointer}
+:is(#ytDlg,#rdDlg) .ytx:hover{background:rgba(255,255,255,.12)}
+:is(#ytDlg,#rdDlg) .ytin{padding:28px 24px 22px;text-align:center}
+:is(#ytDlg,#rdDlg) h3{margin:0 0 4px;font:700 1.5rem Fraunces,Georgia,serif;color:#fff6e0}
+:is(#ytDlg,#rdDlg) .ytsub{margin:0 0 16px;font-size:.92rem;color:#a9aec6}
+:is(#ytDlg,#rdDlg) .ytbig{width:96px;height:96px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+:is(#ytDlg,#rdDlg) .ytbig svg{width:48px;height:48px}
+:is(#ytDlg,#rdDlg) .ytbig:hover{transform:scale(1.05);filter:brightness(1.1)}
+:is(#ytDlg,#rdDlg) .ytbig:focus-visible{outline:3px solid #ece6d6;outline-offset:4px}
+:is(#ytDlg,#rdDlg) .ytgo{display:block;margin:10px 0 18px;font:800 .9rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ece6d6}
+:is(#ytDlg,#rdDlg) .ytlim{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left}
+:is(#ytDlg,#rdDlg) .ytlim b{display:block;margin-bottom:6px;font:700 .82rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e0c68a}
+:is(#ytDlg,#rdDlg) .ytlim ul{margin:0;padding-left:1.15em;font-size:.9rem;line-height:1.5;color:#c9cde0}
+:is(#ytDlg,#rdDlg) .ytlim li+li{margin-top:4px}
+:is(#ytDlg,#rdDlg) p.ytwhy{margin:0 0 12px;font-size:.88rem;line-height:1.5;color:#a9aec6;text-align:left}
+:is(#ytDlg,#rdDlg) p.ytend{margin:0;font:italic 400 1rem Fraunces,Georgia,serif;color:#fff6e0}
+#rdDlg .rdl{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;text-align:left}
+#rdDlg .rdo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+#rdDlg .rdo:hover{background:rgba(255,255,255,.08);border-color:#e0c68a}
+#rdDlg .rdo:focus-visible{outline:3px solid #e0c68a;outline-offset:2px}
+#rdDlg .rdi{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#rdDlg .rdi svg{width:28px;height:28px}
+#rdDlg .rdo b{display:block;font:800 .88rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ece6d6}
+#rdDlg .rdo span.rdd{display:block;margin-top:3px;font-size:.88rem;line-height:1.4;color:#a9aec6}
 #codeDlg::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(5px)}
 #codeDlg .cdx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#c9cde0;font-size:1.4rem;line-height:1;cursor:pointer}
 #codeDlg .cdx:hover{background:rgba(255,255,255,.12)}
@@ -622,6 +630,7 @@ function wireScreen(i,b){
   }));
   const od=dlg.querySelector('[data-act=order]'),oo=dlg.querySelector(".dorder");
   if(od&&oo)od.addEventListener("click",e=>{e.preventDefault();oo.hidden=!oo.hidden});
+  const rw=dlg.querySelector('[data-act=rdways]');if(rw)rw.addEventListener("click",e=>{e.preventDefault();rdWays(i)});
   const pr=dlg.querySelector('[data-act=print]');if(pr)pr.addEventListener("click",e=>{e.preventDefault();printNow(url(b,"pdf"))});
   const pt=dlg.querySelector('[data-act=printpdf]');if(pt)pt.addEventListener("click",e=>{e.preventDefault();printPdf(i)});
   const rd=dlg.querySelector('[data-act=read]');if(rd)rd.addEventListener("click",e=>{e.preventDefault();openReader(i)});
@@ -806,6 +815,26 @@ ytd.querySelector(".ytbig").addEventListener("click",()=>setTimeout(()=>ytd.clos
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-ytways]");if(!a)return;e.preventDefault();ytWays(null)});
 function ytWays(b){const v=b&&b.yt;ytd.querySelector(".ytbig").href=v||YT_CH;ytd.querySelector(".ytgo").textContent=v?"Listen on YouTube":"Our YouTube channel";
 ytd.querySelector(".ytsub").textContent=v?b.t+" is also on YouTube.":b?b.t+" isn’t on YouTube yet, but other books are.":"Our books are also on YouTube.";if(!ytd.open)ytd.showModal();setTimeout(()=>ytd.querySelector(".ytbig").focus(),30)}
+/* "Other ways to read": print the PDF, the EPUB for eReaders, or the printed book. */
+const rdd=document.createElement("dialog");rdd.id="rdDlg";rdd.setAttribute("aria-labelledby","rdh");
+rdd.innerHTML='<button type="button" class="ytx" aria-label="Close">&times;</button><div class="ytin"><h3 id="rdh">Other ways to read</h3><p class="ytsub"></p><div class="rdl"></div><p class="ytend">Whatever gets you to sleep.</p></div>';
+document.body.appendChild(rdd);
+rdd.querySelector(".ytx").addEventListener("click",()=>rdd.close());
+rdd.addEventListener("click",e=>{if(e.target===rdd)rdd.close()});
+const RDI={print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></svg>',
+ tab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>'};
+async function rdWays(i){const b=BOOKS[i],sl=slug(b.t),bu=b.buy||{},amz=bu.paperback||bu.amazon||bu.hardcover;
+const nm=b.t.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const o=(ic,h,d,attrs)=>'<a class="rdo" '+attrs+'><span class="rdi" aria-hidden="true">'+RDI[ic]+'</span><span><b>'+h+'</b><span class="rdd">'+d+'</span></span></a>';
+let t=null;if(b.files.epub){try{if(!PDF_TOK)PDF_TOK=await (await fetch("tools/stripe_tokens.json")).json()}catch(e){}t=PDF_TOK&&PDF_TOK[sl]}
+const kinds=bu.paperback&&bu.hardcover?"Paperback or hardcover":bu.hardcover?"Hardcover":"Paperback";
+rdd.querySelector(".ytsub").textContent=b.t+", however you like to read.";
+rdd.querySelector(".rdl").innerHTML=(b.files.pdf?o("print","Print it","A PDF made for printing. Read on paper, with no screen glowing in your face.",'href="#" role="button" data-k="pdf"'):"")
+ +(b.files.epub&&t?o("tab","eReader file","An EPUB file for Kindle, Apple Books, Kobo and most other eReaders.",'href="get/'+t+'/'+encodeURIComponent(nm)+'.epub" download'):"")
+ +(amz?o("book","Buy the book",kinds+" from Amazon. Looks good on a nightstand.",'href="'+esc(amz)+'" target="_blank" rel="noopener"'):"");
+const pp=rdd.querySelector('[data-k=pdf]');if(pp)pp.addEventListener("click",e=>{e.preventDefault();rdd.close();printPdf(i)});
+if(!rdd.open)rdd.showModal();setTimeout(()=>{const f=rdd.querySelector(".rdo");if(f)f.focus()},30)}
 const cdl=document.createElement("dialog");cdl.id="codeDlg";cdl.setAttribute("aria-labelledby","cdh");
 cdl.innerHTML='<button type="button" class="cdx" aria-label="Close">&times;</button><div class="cdin"><div class="cdic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><h3 id="cdh">Unlock the whole audiobook</h3><p class="cdp">Type the bedtime code from the front of your copy of the book.</p><form class="cdf" autocomplete="off" novalidate><input type="text" name="c" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="submit">Unlock</button></form><p class="cdm" aria-live="polite"></p></div><div class="cdok" hidden><div class="cdic ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Unlocked</h3><p class="cdp">Loading the whole book&hellip;</p></div><div class="cdno"><b>No code yet?</b><span>Every version of the book comes with one: hardcover, paperback, or ebook.</span><a class="cdbuy" target="_blank" rel="noopener">Get the book</a><a class="cdhow" href="bedtime/#get">How codes work</a></div>';
 document.body.appendChild(cdl);
@@ -969,7 +998,7 @@ function openBook(i,fmt,noPush){
     +(b.buy&&b.buy.pdf?LR(`href="${esc(b.buy.pdf)}" target="_blank" rel="noopener"`,IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB):DR(IP.print,"Buy the Files","$1.99 for a Printable File AND an eReader File",TAB))
     +`</div>`;
   const rScreen="";
-  const rGroup=`<div class="dlrows dgrp"><div class="dlh"><h3>Read</h3></div>`+(SHOW_BUY_READ?`<div class="dgcols">${rPaper}</div>`:`<div class="dlhero"><a class="dlbig dlbook" href="#" role="button" data-act="read" aria-label="Read ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></a><span class="dlamb dlfulltx">Put yourself to sleep the old fashioned way, read <b><i>${esc(b.t)}</i></b> to yourself.</span></div>`)+`<div class="dlmore">`+(b.files.pdf?`<a class="dlsm" href="#" role="button" data-act="printpdf">${IP.print}<span>Also available to print</span></a>`:"")+(amz?`<a class="dlsm" href="${esc(b.buy.paperback||b.buy.amazon||b.buy.hardcover)}" target="_blank" rel="noopener">${IP.book}<span>Also available in print</span></a>`:"")+`</div>`+`</div>`;
+  const rGroup=`<div class="dlrows dgrp"><div class="dlh"><h3>Read</h3></div>`+(SHOW_BUY_READ?`<div class="dgcols">${rPaper}</div>`:`<div class="dlhero"><a class="dlbig dlbook" href="#" role="button" data-act="read" aria-label="Read ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></a><span class="dlamb dlfulltx">Put yourself to sleep the old fashioned way, read <b><i>${esc(b.t)}</i></b> to yourself.</span></div>`)+`<div class="dlmore">`+(b.files.pdf||b.files.epub||amz?`<a class="dlsm" href="#" role="button" data-act="rdways">${IP.book}<span>Other ways to read</span></a>`:"")+`</div>`+`</div>`;
   const K=(id,ic,l,dis)=>`<button type="button" class="dkey" data-tab="${id}" aria-pressed="${start===id}"${dis?" disabled":""}><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span></button>`;
   const dopt=`<div class="dopt"><div class="dall">${pListen}${rGroup}</div></div>`;
   const G=t=>`<h4 class="grp">${t}</h4>`;
