@@ -955,7 +955,7 @@
    "the-call-of-the-wild.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-call-of-the-wild.mp4": {
     "title": "The Call of the Wild by Jack London | Full Audiobook for Sleep | Night crickets | Black Screen",
@@ -963,11 +963,12 @@
     "tags": "The Call of the Wild, Jack London, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, adventure, animals, short"
    }
   },
-  "download": {
-   "the-call-of-the-wild.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-call-of-the-wild/the-call-of-the-wild.mp4",
-   "The-Call-of-the-Wild.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-call-of-the-wild/The-Call-of-the-Wild.jpg"
+  "thumbnail": "The-Call-of-the-Wild.jpg",
+  "youtube_ids": {
+   "the-call-of-the-wild.mp4": "s9BqYv41y0E"
   },
-  "thumbnail": "The-Call-of-the-Wild.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-chemical-history-of-a-candle": {
   "computer": "HP_840_G10",
