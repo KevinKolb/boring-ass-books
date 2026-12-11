@@ -5450,12 +5450,17 @@
     "r": "audio/war-and-peace/052.mp3",
     "d": 1766.233,
     "t": "BOOK THREE: 1805, CHAPTER I"
+   },
+   {
+    "r": "audio/war-and-peace/053.mp3",
+    "d": 1768.465,
+    "t": "CHAPTER II"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 597.3,
-  "note": "About 19% of the book is recorded so far (through BOOK THREE: 1805, CHAPTER I). One more chapter is added every 12 hours."
+  "size_mb": 618.6,
+  "note": "About 19% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
