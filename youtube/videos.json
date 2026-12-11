@@ -1650,7 +1650,7 @@
    "the-velveteen-rabbit.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-velveteen-rabbit.mp4": {
     "title": "The Velveteen Rabbit by Margery Williams | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -1658,11 +1658,12 @@
     "tags": "The Velveteen Rabbit, Margery Williams, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, children, short, cozy"
    }
   },
-  "download": {
-   "the-velveteen-rabbit.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-velveteen-rabbit/the-velveteen-rabbit.mp4",
-   "The-Velveteen-Rabbit.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-velveteen-rabbit/The-Velveteen-Rabbit.jpg"
+  "thumbnail": "The-Velveteen-Rabbit.jpg",
+  "youtube_ids": {
+   "the-velveteen-rabbit.mp4": "L5P3CUParJk"
   },
-  "thumbnail": "The-Velveteen-Rabbit.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-war-of-the-worlds": {
   "computer": "HP_840_G10",
