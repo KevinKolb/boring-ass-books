@@ -5410,12 +5410,17 @@
     "r": "audio/war-and-peace/044.mp3",
     "d": 44.857,
     "t": "NAPOLEON"
+   },
+   {
+    "r": "audio/war-and-peace/045.mp3",
+    "d": 1158.862,
+    "t": "CHAPTER XV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 487.3,
-  "note": "About 16% of the book is recorded so far (through NAPOLEON). One more chapter is added every 12 hours."
+  "size_mb": 501.3,
+  "note": "About 17% of the book is recorded so far (through CHAPTER XV). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
