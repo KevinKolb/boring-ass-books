@@ -1,3 +1,4 @@
+# Also gives every home page filter its share page (<name>/share.jpg + index.html, tools/make_category_share.py).
 # Gives every book its share card and share page (books/<slug>/share.jpg + index.html)
 # whenever a book is added or changed, then commits them. See tools/make_share.py.
 name: Book share previews
@@ -9,6 +10,7 @@ on:
       - 'books/*/*-cover-with-words.jpg'
       - 'books/*/*-original-art.png'
       - tools/make_share.py
+      - tools/make_category_share.py
       - 'tools/fonts/**'
   workflow_dispatch:
 permissions:
@@ -26,9 +28,11 @@ jobs:
           python-version: '3.13'
       - run: pip install pillow==13.0.0
       - run: python3 tools/make_share.py
+      - run: python3 tools/make_category_share.py
       - name: Commit new or changed share previews
         run: |
           git add books/*/share.jpg books/*/index.html
+          for d in $(python3 tools/make_category_share.py --dirs); do [ -d "$d" ] && git add "$d/share.jpg" "$d/index.html" || true; done
           if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
