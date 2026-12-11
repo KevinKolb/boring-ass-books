@@ -1494,7 +1494,7 @@
    "the-rime-of-the-ancient-mariner.mp4"
   ],
   "made": "2026-12-09",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-rime-of-the-ancient-mariner.mp4": {
     "title": "The Rime of the Ancient Mariner | Audiobook for Sleep | Rain on a tin roof",
@@ -1502,11 +1502,12 @@
     "tags": "The Rime of the Ancient Mariner, Samuel Taylor Coleridge, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, poetry, sea, ghostly"
    }
   },
-  "download": {
-   "the-rime-of-the-ancient-mariner.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-rime-of-the-ancient-mariner/the-rime-of-the-ancient-mariner.mp4",
-   "The-Rime-of-the-Ancient-Mariner.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-rime-of-the-ancient-mariner/The-Rime-of-the-Ancient-Mariner.jpg"
+  "thumbnail": "The-Rime-of-the-Ancient-Mariner.jpg",
+  "youtube_ids": {
+   "the-rime-of-the-ancient-mariner.mp4": "xLoISo8RukU"
   },
-  "thumbnail": "The-Rime-of-the-Ancient-Mariner.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-scarlet-letter": {
   "computer": "HP_840_G10",
