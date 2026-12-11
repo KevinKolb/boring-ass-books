@@ -1673,7 +1673,7 @@
    "the-war-of-the-worlds.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-war-of-the-worlds.mp4": {
     "title": "The War of the Worlds by H. G. Wells | Full Audiobook for Sleep | Downpour | Black Screen",
@@ -1681,11 +1681,12 @@
     "tags": "The War of the Worlds, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science fiction, invasion, classic"
    }
   },
-  "download": {
-   "the-war-of-the-worlds.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-war-of-the-worlds/the-war-of-the-worlds.mp4",
-   "The-War-of-the-Worlds.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-war-of-the-worlds/The-War-of-the-Worlds.jpg"
+  "thumbnail": "The-War-of-the-Worlds.jpg",
+  "youtube_ids": {
+   "the-war-of-the-worlds.mp4": "qKCdiSmOIjU"
   },
-  "thumbnail": "The-War-of-the-Worlds.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-wind-in-the-willows": {
   "computer": "HP_840_G10",
