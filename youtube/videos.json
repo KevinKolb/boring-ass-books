@@ -1833,7 +1833,7 @@
    "twenty-thousand-leagues-under-the-sea-part2.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "twenty-thousand-leagues-under-the-sea-part1.mp4": {
     "title": "Twenty Thousand Leagues Under the Sea (Part 1 of 2) by Jules Verne | Audiobook for Sleep | Creek",
@@ -1846,15 +1846,13 @@
     "tags": "Twenty Thousand Leagues Under the Sea, Jules Verne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, science fiction, adventure, classic"
    }
   },
-  "download": {
-   "twenty-thousand-leagues-under-the-sea-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-twenty-thousand-leagues-under-the-sea/twenty-thousand-leagues-under-the-sea-part1.mp4",
-   "twenty-thousand-leagues-under-the-sea-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-twenty-thousand-leagues-under-the-sea/twenty-thousand-leagues-under-the-sea-part2.mp4",
-   "Twenty-Thousand-Leagues-Under-the-Sea.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-twenty-thousand-leagues-under-the-sea/Twenty-Thousand-Leagues-Under-the-Sea.jpg"
-  },
   "thumbnail": "Twenty-Thousand-Leagues-Under-the-Sea.jpg",
   "youtube_ids": {
-   "twenty-thousand-leagues-under-the-sea-part1.mp4": "SvWlWDnNoeE"
-  }
+   "twenty-thousand-leagues-under-the-sea-part1.mp4": "SvWlWDnNoeE",
+   "twenty-thousand-leagues-under-the-sea-part2.mp4": "_cMvSjkD7Eg"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "walden": {
   "computer": "elitebook0001",
