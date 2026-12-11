@@ -1,4 +1,5 @@
 # Also gives every home page filter its share page (<name>/share.jpg + index.html, tools/make_category_share.py).
+# Also writes /books/, sitemap.xml and llms.txt for search engines and AI assistants (tools/make_seo.py).
 # Gives every book its share card and share page (books/<slug>/share.jpg + index.html)
 # whenever a book is added or changed, then commits them. See tools/make_share.py.
 name: Book share previews
@@ -11,7 +12,11 @@ on:
       - 'books/*/*-original-art.png'
       - tools/make_share.py
       - tools/make_category_share.py
+      - tools/make_seo.py
+      - tools/seo_common.py
       - 'tools/fonts/**'
+  schedule:
+    - cron: '17 9 * * *'  # daily: a book whose first audio landed joins the sitemap, /books/ and llms.txt
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,9 +34,10 @@ jobs:
       - run: pip install pillow==13.0.0
       - run: python3 tools/make_share.py
       - run: python3 tools/make_category_share.py
+      - run: python3 tools/make_seo.py
       - name: Commit new or changed share previews
         run: |
-          git add books/*/share.jpg books/*/index.html
+          git add books/*/share.jpg books/*/index.html books/index.html sitemap.xml llms.txt
           for d in $(python3 tools/make_category_share.py --dirs); do [ -d "$d" ] && git add "$d/share.jpg" "$d/index.html" || true; done
           if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
           git config user.name "github-actions[bot]"

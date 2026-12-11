@@ -15,7 +15,7 @@ An online shop and sleep-friendly library of public domain books, ebooks and aud
 ## Share previews (since 2026-12-03)
 - Every book has `books/<slug>/share.jpg` (1200 x 630 card: cover on its own art, title, author, year, one-liner, site name, tagline, address) and `books/<slug>/index.html`, a share page at https://boringassbooks.com/books/<slug>/ with that book's og/twitter tags that redirects to `/#book/<slug>`. Hash URLs can't carry per-book previews, so the popup's Share button hands out the share page link.
 - Made by `tools/make_share.py` (fonts in `tools/fonts/`). The "Book share previews" GitHub Action reruns it on any push to main touching `index.html` or cover art and commits the results, so new books get theirs automatically. `--check` fails if any are missing.
-- `robots.txt` lets link-preview bots (X, Facebook, LinkedIn, Slack, Discord, etc.) read pages; search engines are still blocked.
+- Search (2026-12-11, Kevin: help people find the site on Google): `robots.txt` lets everyone in except /admin/ and /get/, and points to `sitemap.xml`. Book pages and shelf pages (/christmas/ etc.) are real readable pages with schema.org data, not instant redirects; `/books/` lists every published book; `llms.txt` describes the site for AI assistants. `tools/make_seo.py` writes /books/, sitemap.xml and llms.txt (only published books); the "Book share previews" Action runs it, and daily.
 
 ## Rules the owner has set
 - Every PDF/ebook front page reads "This public domain work is brought to you by BoringAssBooks.com". Do not put "Boring Ass Books" in running page footers; use the chapter name or book title there.
