@@ -1907,10 +1907,15 @@
     "r": "audio/grimms-fairy-tales/011.mp3",
     "d": 541.625,
     "t": "THE FROG-PRINCE"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/012.mp3",
+    "d": 451.475,
+    "t": "CAT AND MOUSE IN PARTNERSHIP"
    }
   ],
-  "size_mb": 97.0,
-  "note": "About 15% of the book is recorded so far (through THE FROG-PRINCE). One more chapter is added every 12 hours.",
+  "size_mb": 102.6,
+  "note": "About 16% of the book is recorded so far (through CAT AND MOUSE IN PARTNERSHIP). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
