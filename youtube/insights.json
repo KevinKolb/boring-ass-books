@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T12:05:53Z",
+ "updated": "2026-12-11T12:21:40Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -20,8 +20,8 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
+   "views": 9,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -34,8 +34,8 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/2stfR3KE3DA/mqdefault.jpg",
-   "views": 3,
-   "likes": 0,
+   "views": 6,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -820,7 +820,14 @@
    "thumb": "https://i.ytimg.com/vi/M2-fxsG8KpM/mqdefault.jpg",
    "views": 17,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 3,
+   "avg_sec": 27,
+   "avg_pct": 0.2,
+   "subs": 0,
+   "shares": 0,
+   "views28": 12,
+   "watch28_min": 3
   },
   {
    "id": "utItvwGL0lk",
@@ -834,7 +841,14 @@
    "thumb": "https://i.ytimg.com/vi/utItvwGL0lk/mqdefault.jpg",
    "views": 12,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 1,
+   "avg_sec": 19,
+   "avg_pct": 0.1,
+   "subs": 0,
+   "shares": 0,
+   "views28": 7,
+   "watch28_min": 1
   },
   {
    "id": "CIfOmF0s428",
@@ -848,7 +862,14 @@
    "thumb": "https://i.ytimg.com/vi/CIfOmF0s428/mqdefault.jpg",
    "views": 3,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 9,
+   "avg_pct": 0.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 3,
+   "watch28_min": 0
   },
   {
    "id": "R5O0DScfFhM",
@@ -862,7 +883,14 @@
    "thumb": "https://i.ytimg.com/vi/R5O0DScfFhM/mqdefault.jpg",
    "views": 33,
    "likes": 1,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 2,
+   "avg_sec": 22,
+   "avg_pct": 38.3,
+   "subs": 0,
+   "shares": 0,
+   "views28": 27,
+   "watch28_min": 2
   },
   {
    "id": "LbhX6m3bOB4",
@@ -876,7 +904,14 @@
    "thumb": "https://i.ytimg.com/vi/LbhX6m3bOB4/mqdefault.jpg",
    "views": 67,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 6,
+   "avg_sec": 26,
+   "avg_pct": 43.6,
+   "subs": 0,
+   "shares": 4,
+   "views28": 55,
+   "watch28_min": 6
   },
   {
    "id": "3U5mFBIA_4Q",
@@ -890,7 +925,14 @@
    "thumb": "https://i.ytimg.com/vi/3U5mFBIA_4Q/mqdefault.jpg",
    "views": 74,
    "likes": 1,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 587,
+   "avg_sec": 4400,
+   "avg_pct": 12.6,
+   "subs": 0,
+   "shares": 0,
+   "views28": 25,
+   "watch28_min": 587
   },
   {
    "id": "cUei16DsH4M",
@@ -904,7 +946,14 @@
    "thumb": "https://i.ytimg.com/vi/cUei16DsH4M/mqdefault.jpg",
    "views": 5,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 16,
+   "avg_pct": 0.1,
+   "subs": 0,
+   "shares": 0,
+   "views28": 4,
+   "watch28_min": 0
   },
   {
    "id": "XO-d7HaQAvE",
@@ -918,7 +967,14 @@
    "thumb": "https://i.ytimg.com/vi/XO-d7HaQAvE/mqdefault.jpg",
    "views": 14,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 1,
+   "avg_sec": 11,
+   "avg_pct": 0.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 13,
+   "watch28_min": 1
   },
   {
    "id": "pqhghlHBoSc",
@@ -932,14 +988,812 @@
    "thumb": "https://i.ytimg.com/vi/pqhghlHBoSc/mqdefault.jpg",
    "views": 67,
    "likes": 2,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 160,
+   "avg_sec": 533,
+   "avg_pct": 3.6,
+   "subs": 0,
+   "shares": 0,
+   "views28": 45,
+   "watch28_min": 160
   }
  ],
- "daily": [],
- "traffic": [],
- "search": [],
- "countries": [],
- "devices": [],
- "analytics_error": "per video: YouTube Analytics API has not been used in project 20554430441 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=20554430441 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry. (403)",
- "data_updated": "2026-12-11T12:05:53Z"
+ "daily": [
+  {
+   "date": "2026-09-12",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-13",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-14",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-15",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-16",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-17",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-18",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-19",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-20",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-21",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-22",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-23",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-24",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-25",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-26",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-27",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-28",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-29",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-09-30",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-01",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-02",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-03",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-04",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-05",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-06",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-07",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-08",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-09",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-10",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-11",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-12",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-13",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-14",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-15",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-16",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-17",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-18",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-19",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-20",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-21",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-22",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-23",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-24",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-25",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-26",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-27",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-28",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-29",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-30",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-10-31",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-01",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-02",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-03",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-04",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-05",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-06",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-07",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-08",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-09",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-10",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-11",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-12",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-13",
+   "views": 1,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-14",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-15",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-16",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-17",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-18",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-19",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-20",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-21",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-22",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-23",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-24",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-25",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-26",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-27",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-28",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-29",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-11-30",
+   "views": 9,
+   "watch_min": 8,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-01",
+   "views": 2,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-02",
+   "views": 1,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-03",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-04",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-05",
+   "views": 0,
+   "watch_min": 0,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-06",
+   "views": 11,
+   "watch_min": 24,
+   "subs": 2,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-07",
+   "views": 91,
+   "watch_min": 613,
+   "subs": 0,
+   "lost": 0
+  },
+  {
+   "date": "2026-12-08",
+   "views": 97,
+   "watch_min": 129,
+   "subs": 0,
+   "lost": 0
+  }
+ ],
+ "traffic": [
+  {
+   "source": "YT_SEARCH",
+   "views": 83,
+   "watch_min": 150
+  },
+  {
+   "source": "SUBSCRIBER",
+   "views": 59,
+   "watch_min": 51
+  },
+  {
+   "source": "SHORTS",
+   "views": 26,
+   "watch_min": 4
+  },
+  {
+   "source": "YT_CHANNEL",
+   "views": 19,
+   "watch_min": 10
+  },
+  {
+   "source": "EXT_URL",
+   "views": 10,
+   "watch_min": 9
+  },
+  {
+   "source": "NO_LINK_OTHER",
+   "views": 4,
+   "watch_min": 543
+  },
+  {
+   "source": "YT_OTHER_PAGE",
+   "views": 4,
+   "watch_min": 1
+  },
+  {
+   "source": "RELATED_VIDEO",
+   "views": 3,
+   "watch_min": 0
+  },
+  {
+   "source": "PLAYLIST",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "source": "NOTIFICATION",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "source": "SHORTS_CONTENT_LINKS",
+   "views": 1,
+   "watch_min": 4
+  }
+ ],
+ "search": [
+  {
+   "term": "audiobooks full length",
+   "views": 26,
+   "watch_min": 0
+  },
+  {
+   "term": "a christmas carol audiobook",
+   "views": 3,
+   "watch_min": 20
+  },
+  {
+   "term": "dark screen audiobook",
+   "views": 3,
+   "watch_min": 0
+  },
+  {
+   "term": "peter pan",
+   "views": 3,
+   "watch_min": 0
+  },
+  {
+   "term": "black screen audiobook",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "carmilla audiobook",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "dorian gray",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "oscar wilde",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "oscar wilde audiobook",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "the picture of dorian gray",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "alice in wonderland",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "alice in wonderland pool of tears",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "alice's adventures in wonderland audiobook",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "around the world in 80 days",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "around the world in 80 days audiobook",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "charles dickens",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "dickens audiobook",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
+   "term": "new audiobooks full length",
+   "views": 1,
+   "watch_min": 0
+  }
+ ],
+ "countries": [
+  {
+   "country": "US",
+   "views": 67,
+   "watch_min": 44
+  }
+ ],
+ "devices": [
+  {
+   "device": "MOBILE",
+   "views": 142,
+   "watch_min": 44
+  },
+  {
+   "device": "DESKTOP",
+   "views": 61,
+   "watch_min": 608
+  },
+  {
+   "device": "TV",
+   "views": 6,
+   "watch_min": 0
+  },
+  {
+   "device": "TABLET",
+   "views": 3,
+   "watch_min": 123
+  }
+ ],
+ "analytics_error": null,
+ "data_updated": "2026-12-11T12:21:40Z"
 }
