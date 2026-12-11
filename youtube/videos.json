@@ -1802,7 +1802,7 @@
    "treasure-island.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "treasure-island.mp4": {
     "title": "Treasure Island by Robert Louis Stevenson | Full Audiobook for Sleep | Rain | Black Screen",
@@ -1810,11 +1810,12 @@
     "tags": "Treasure Island, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, adventure, pirates, children"
    }
   },
-  "download": {
-   "treasure-island.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/treasure-island.mp4",
-   "Treasure-Island.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-treasure-island/Treasure-Island.jpg"
+  "thumbnail": "Treasure-Island.jpg",
+  "youtube_ids": {
+   "treasure-island.mp4": "hHaehe9CAlE"
   },
-  "thumbnail": "Treasure-Island.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "twenty-thousand-leagues-under-the-sea": {
   "computer": "elitebook0001",
