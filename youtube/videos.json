@@ -921,7 +921,7 @@
    "the-bhagavad-gita.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-bhagavad-gita.mp4": {
     "title": "The Bhagavad Gita by Vyasa | Full Audiobook for Sleep | Ocean waves | Black Screen",
@@ -929,11 +929,12 @@
     "tags": "The Bhagavad Gita, Vyasa, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, spiritual, poetry, india"
    }
   },
-  "download": {
-   "the-bhagavad-gita.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-bhagavad-gita/the-bhagavad-gita.mp4",
-   "The-Bhagavad-Gita.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-bhagavad-gita/The-Bhagavad-Gita.jpg"
+  "thumbnail": "The-Bhagavad-Gita.jpg",
+  "youtube_ids": {
+   "the-bhagavad-gita.mp4": "YAHKqw6v684"
   },
-  "thumbnail": "The-Bhagavad-Gita.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-book-of-tea": {
   "computer": "HP_840_G10",
