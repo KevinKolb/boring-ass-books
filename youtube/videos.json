@@ -1028,7 +1028,7 @@
    "the-compleat-angler.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-compleat-angler.mp4": {
     "title": "The Compleat Angler by Izaak Walton | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
@@ -1036,11 +1036,12 @@
     "tags": "The Compleat Angler, Izaak Walton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, nature, river, calm"
    }
   },
-  "download": {
-   "the-compleat-angler.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-compleat-angler/the-compleat-angler.mp4",
-   "The-Compleat-Angler.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-compleat-angler/The-Compleat-Angler.jpg"
+  "thumbnail": "The-Compleat-Angler.jpg",
+  "youtube_ids": {
+   "the-compleat-angler.mp4": "hwg4rMoizRE"
   },
-  "thumbnail": "The-Compleat-Angler.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-cricket-on-the-hearth": {
   "computer": "HP_840_G10",
