@@ -1252,7 +1252,7 @@
    "the-legend-of-sleepy-hollow.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-legend-of-sleepy-hollow.mp4": {
     "title": "The Legend of Sleepy Hollow | Audiobook for Sleep | Ocean waves",
@@ -1260,11 +1260,12 @@
     "tags": "The Legend of Sleepy Hollow, Washington Irving, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, ghosts, classic, short"
    }
   },
-  "download": {
-   "the-legend-of-sleepy-hollow.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-legend-of-sleepy-hollow/the-legend-of-sleepy-hollow.mp4",
-   "The-Legend-of-Sleepy-Hollow.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-legend-of-sleepy-hollow/The-Legend-of-Sleepy-Hollow.jpg"
+  "thumbnail": "The-Legend-of-Sleepy-Hollow.jpg",
+  "youtube_ids": {
+   "the-legend-of-sleepy-hollow.mp4": "kN3EKW5Qp78"
   },
-  "thumbnail": "The-Legend-of-Sleepy-Hollow.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-life-and-adventures-of-santa-claus": {
   "computer": "HP_840_G10",
