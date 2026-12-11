@@ -29,7 +29,7 @@
    "a-lady-s-life-in-the-rocky-mountains.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-lady-s-life-in-the-rocky-mountains.mp4": {
     "title": "A Lady's Life in the Rocky Mountains | Audiobook for Sleep | Deep hum",
@@ -37,11 +37,12 @@
     "tags": "A Lady's Life in the Rocky Mountains, Isabella L. Bird, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, travel, letters, mountains"
    }
   },
-  "download": {
-   "a-lady-s-life-in-the-rocky-mountains.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-lady-s-life-in-the-rocky-mountains/a-lady-s-life-in-the-rocky-mountains.mp4",
-   "A-Lady-s-Life-in-the-Rocky-Mountains.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-lady-s-life-in-the-rocky-mountains/A-Lady-s-Life-in-the-Rocky-Mountains.jpg"
+  "thumbnail": "A-Lady-s-Life-in-the-Rocky-Mountains.jpg",
+  "youtube_ids": {
+   "a-lady-s-life-in-the-rocky-mountains.mp4": "SmPjquq7qCQ"
   },
-  "thumbnail": "A-Lady-s-Life-in-the-Rocky-Mountains.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
