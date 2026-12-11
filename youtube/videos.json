@@ -1433,7 +1433,7 @@
    "the-pilgrim-s-progress.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-pilgrim-s-progress.mp4": {
     "title": "The Pilgrim's Progress by John Bunyan | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
@@ -1441,11 +1441,12 @@
     "tags": "The Pilgrim's Progress, John Bunyan, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, allegory, religion, classic"
    }
   },
-  "download": {
-   "the-pilgrim-s-progress.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-pilgrim-s-progress/the-pilgrim-s-progress.mp4",
-   "The-Pilgrim-s-Progress.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-pilgrim-s-progress/The-Pilgrim-s-Progress.jpg"
+  "thumbnail": "The-Pilgrim-s-Progress.jpg",
+  "youtube_ids": {
+   "the-pilgrim-s-progress.mp4": "Y6xtgERoEIs"
   },
-  "thumbnail": "The-Pilgrim-s-Progress.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-prince": {
   "computer": "elitebook0001",
