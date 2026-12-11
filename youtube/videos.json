@@ -1181,7 +1181,7 @@
    "the-invisible-man.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-invisible-man.mp4": {
     "title": "The Invisible Man by H. G. Wells | Full Audiobook for Sleep | Fan | Black Screen",
@@ -1189,11 +1189,12 @@
     "tags": "The Invisible Man, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, science fiction, horror, short"
    }
   },
-  "download": {
-   "the-invisible-man.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-invisible-man/the-invisible-man.mp4",
-   "The-Invisible-Man.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-invisible-man/The-Invisible-Man.jpg"
+  "thumbnail": "The-Invisible-Man.jpg",
+  "youtube_ids": {
+   "the-invisible-man.mp4": "UWRG_SrWc3g"
   },
-  "thumbnail": "The-Invisible-Man.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-island-of-doctor-moreau": {
   "computer": "elitebook0001",
