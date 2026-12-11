@@ -408,7 +408,7 @@
    "jane-eyre-part3.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "jane-eyre-part1.mp4": {
     "title": "Jane Eyre (Part 1 of 3) by Charlotte Bront\u00eb | Audiobook for Sleep | Deep hum",
@@ -426,17 +426,14 @@
     "tags": "Jane Eyre, Charlotte Bront\u00eb, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, classic, romance, gothic"
    }
   },
-  "download": {
-   "jane-eyre-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part1.mp4",
-   "jane-eyre-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part2.mp4",
-   "jane-eyre-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part3.mp4",
-   "Jane-Eyre.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/Jane-Eyre.jpg"
-  },
   "thumbnail": "Jane-Eyre.jpg",
   "youtube_ids": {
    "jane-eyre-part1.mp4": "m4Kibv41KAk",
-   "jane-eyre-part2.mp4": "1DleIHIVjHo"
-  }
+   "jane-eyre-part2.mp4": "1DleIHIVjHo",
+   "jane-eyre-part3.mp4": "LbSe3_8mD-A"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "just-so-stories": {
   "computer": "HP_840_G10",
