@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:32:21Z",
+ "updated": "2026-12-11T21:26:36Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,9 +7,163 @@
   "started": "2022-12-08",
   "subscribers": 5,
   "views": 471,
-  "videos": 129
+  "videos": 140
  },
  "videos": [
+  {
+   "id": "sq2s2Z08E6o",
+   "title": "Can't sleep? The Prince by Niccolò Machiavelli, read slowly #shorts",
+   "book": "the-prince",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/sq2s2Z08E6o/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "6gGsib0RutU",
+   "title": "The Railway Children by E. Nesbit | Full Audiobook for Sleep | Outer Space | Black Screen",
+   "book": "the-railway-children",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 29914,
+   "thumb": "https://i.ytimg.com/vi/6gGsib0RutU/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "DADSLY4N4fw",
+   "title": "Can't sleep? The Secret Garden by Frances Hodgson Burnett, read slowly #shorts",
+   "book": "the-secret-garden",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/DADSLY4N4fw/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "gQwEHUznqtA",
+   "title": "Can't sleep? The War of the Worlds by H. G. Wells, read slowly #shorts",
+   "book": "the-war-of-the-worlds",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/gQwEHUznqtA/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "WqDYoXVmMRk",
+   "title": "Great Expectations (Part 1 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
+   "book": "great-expectations",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 41043,
+   "thumb": "https://i.ytimg.com/vi/WqDYoXVmMRk/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "p5Z8mDcIGoo",
+   "title": "The Secret Garden by Frances Hodgson Burnett | Full Audiobook for Sleep | Fan | Black Screen",
+   "book": "the-secret-garden",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 39596,
+   "thumb": "https://i.ytimg.com/vi/p5Z8mDcIGoo/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "tvN3LWsaL8k",
+   "title": "Walden (Part 1 of 2) by Henry David Thoreau | Audiobook for Sleep | Outer Space",
+   "book": "walden",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 38706,
+   "thumb": "https://i.ytimg.com/vi/tvN3LWsaL8k/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "JfS0_6SXizc",
+   "title": "The Art of Public Speaking (Part 1 of 2) | Audiobook for Sleep | Purring cat",
+   "book": "the-art-of-public-speaking",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 38895,
+   "thumb": "https://i.ytimg.com/vi/JfS0_6SXizc/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "BKfKrQgESMk",
+   "title": "Cranford by Elizabeth Gaskell | Full Audiobook for Sleep | Ocean waves | Black Screen",
+   "book": "cranford",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 35138,
+   "thumb": "https://i.ytimg.com/vi/BKfKrQgESMk/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "z3FHqlwqI8o",
+   "title": "Gulliver's Travels (Part 1 of 2) by Jonathan Swift | Audiobook for Sleep | Night train",
+   "book": "gulliver-s-travels",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 41160,
+   "thumb": "https://i.ytimg.com/vi/z3FHqlwqI8o/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "m4Kibv41KAk",
+   "title": "Jane Eyre (Part 1 of 3) by Charlotte Brontë | Audiobook for Sleep | Deep hum",
+   "book": "jane-eyre",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 40650,
+   "thumb": "https://i.ytimg.com/vi/m4Kibv41KAk/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "G-l2N1F2PoU",
    "title": "Can't sleep? The Jungle Book by Rudyard Kipling, read slowly #shorts",
@@ -48,7 +202,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/tDvXywsDavQ/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -328,7 +482,7 @@
    "published": "2026-12-11",
    "seconds": 23110,
    "thumb": "https://i.ytimg.com/vi/s3qTBZJh5rg/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -384,7 +538,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/vuGKyHaC_DE/mqdefault.jpg",
-   "views": 0,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -557,160 +711,6 @@
    "comments": 0
   },
   {
-   "id": "LbSe3_8mD-A",
-   "title": "Jane Eyre (Part 3 of 3) by Charlotte Brontë | Audiobook for Sleep | Deep hum",
-   "book": "jane-eyre",
-   "kind": "video",
-   "part": 3,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 13703,
-   "thumb": "https://i.ytimg.com/vi/LbSe3_8mD-A/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "W9TlfoZxWR8",
-   "title": "Great Expectations (Part 3 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
-   "book": "great-expectations",
-   "kind": "video",
-   "part": 3,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 9875,
-   "thumb": "https://i.ytimg.com/vi/W9TlfoZxWR8/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "tDGFtwzI3vA",
-   "title": "Gulliver's Travels (Part 2 of 2) by Jonathan Swift | Audiobook for Sleep | Night train",
-   "book": "gulliver-s-travels",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 12351,
-   "thumb": "https://i.ytimg.com/vi/tDGFtwzI3vA/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "0mnMOJZ4ukk",
-   "title": "Just So Stories by Rudyard Kipling | Full Audiobook for Sleep | Downpour | Black Screen",
-   "book": "just-so-stories",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 14581,
-   "thumb": "https://i.ytimg.com/vi/0mnMOJZ4ukk/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "SqKvlxk4yQQ",
-   "title": "Persuasion (Part 2 of 2) by Jane Austen | Audiobook for Sleep | Creek",
-   "book": "persuasion",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 1071,
-   "thumb": "https://i.ytimg.com/vi/SqKvlxk4yQQ/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "OVgE1K-_RPY",
-   "title": "The Book of Tea by Kakuzo Okakura | Full Audiobook for Sleep | Ocean waves | Black Screen",
-   "book": "the-book-of-tea",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 10042,
-   "thumb": "https://i.ytimg.com/vi/OVgE1K-_RPY/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "83Nzyxm9o-I",
-   "title": "Kwaidan by Lafcadio Hearn | Full Audiobook for Sleep | Thunderstorm | Black Screen",
-   "book": "kwaidan",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 17839,
-   "thumb": "https://i.ytimg.com/vi/83Nzyxm9o-I/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "YAHKqw6v684",
-   "title": "The Bhagavad Gita by Vyasa | Full Audiobook for Sleep | Ocean waves | Black Screen",
-   "book": "the-bhagavad-gita",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 11063,
-   "thumb": "https://i.ytimg.com/vi/YAHKqw6v684/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "gY6KanhkbCI",
-   "title": "Can't sleep? Cranford by Elizabeth Gaskell, read slowly #shorts",
-   "book": "cranford",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/gY6KanhkbCI/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLBCATfks6Wnv6o2V1ZITnxSqu4YLA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "LTwDJhwXJH8",
-   "title": "Can't sleep? Wuthering Heights by Emily Brontë, read slowly #shorts",
-   "book": "wuthering-heights",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/LTwDJhwXJH8/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLBVhBYoj1ZpXwhwXOSAdCBNmUD65g",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "KKxbrRFKXac",
-   "title": "Can't sleep? The Wind in the Willows by Kenneth Grahame, read slowly #shorts",
-   "book": "the-wind-in-the-willows",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 59,
-   "thumb": "https://i9.ytimg.com/vi/KKxbrRFKXac/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLBuVo92gddfr4MLkX8F6JWe8xgXyA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "SWxG73G-7d0",
    "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
    "book": "the-science-of-getting-rich",
@@ -767,48 +767,6 @@
    "comments": 0
   },
   {
-   "id": "JfS0_6SXizc",
-   "title": "The Art of Public Speaking (Part 1 of 2) | Audiobook for Sleep | Purring cat",
-   "book": "the-art-of-public-speaking",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 38895,
-   "thumb": "https://i9.ytimg.com/vi/JfS0_6SXizc/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLDi07YaKgEl5WCqGZeeVolWZIoR2Q",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "tvN3LWsaL8k",
-   "title": "Walden (Part 1 of 2) by Henry David Thoreau | Audiobook for Sleep | Outer Space",
-   "book": "walden",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 38706,
-   "thumb": "https://i9.ytimg.com/vi/tvN3LWsaL8k/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLCXNYm9WN4uQRtZuGD3Cd5PMG1icg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "p5Z8mDcIGoo",
-   "title": "The Secret Garden by Frances Hodgson Burnett | Full Audiobook for Sleep | Fan | Black Screen",
-   "book": "the-secret-garden",
-   "kind": "video",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-11",
-   "seconds": 39596,
-   "thumb": "https://i9.ytimg.com/vi/p5Z8mDcIGoo/mqdefault.jpg?sqp=CKiC8dgG&rs=AOn4CLAhJzaUV9fx4Vb1-NMLcsIU-kUhSw",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "Z5aihPvROzM",
    "title": "Can't sleep? Second Variety and Other Stories by Philip K. Dick, read slowly #shorts",
    "book": "second-variety-and-other-stories",
@@ -832,7 +790,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Gv4YlXvcipU/mqdefault.jpg",
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -958,7 +916,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg",
-   "views": 21,
+   "views": 23,
    "likes": 1,
    "comments": 0
   },
@@ -1014,7 +972,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ujxHa9q_-fE/mqdefault.jpg",
-   "views": 12,
+   "views": 19,
    "likes": 0,
    "comments": 0
   },
@@ -1112,7 +1070,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/1-0UBXO5Dqg/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -1140,7 +1098,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ctO5iGwiukM/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -1196,7 +1154,7 @@
    "published": "2026-12-10",
    "seconds": 15694,
    "thumb": "https://i.ytimg.com/vi/OGecG5UVLA8/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -1322,7 +1280,7 @@
    "published": "2026-12-10",
    "seconds": 40521,
    "thumb": "https://i.ytimg.com/vi/Rufw_AYvlVU/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -1364,7 +1322,7 @@
    "published": "2026-12-10",
    "seconds": 3837,
    "thumb": "https://i.ytimg.com/vi/IgEzQZ5vZRI/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -1478,7 +1436,12 @@
    "thumb": "https://i.ytimg.com/vi/ws4nGdz0CRw/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0
   },
   {
    "id": "FzkKCkfoDDM",
@@ -1492,7 +1455,14 @@
    "thumb": "https://i.ytimg.com/vi/FzkKCkfoDDM/mqdefault.jpg",
    "views": 11,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 6,
+   "avg_pct": 11.4,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "4pzaGqVgIas",
@@ -1506,7 +1476,14 @@
    "thumb": "https://i.ytimg.com/vi/4pzaGqVgIas/mqdefault.jpg",
    "views": 11,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 11,
+   "avg_pct": 20.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 7,
+   "watch28_min": 0
   },
   {
    "id": "r1hqQ9ZD4Yw",
@@ -1520,7 +1497,14 @@
    "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
    "views": 19,
    "likes": 1,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 10,
+   "avg_pct": 17.3,
+   "subs": 0,
+   "shares": 0,
+   "views28": 5,
+   "watch28_min": 0
   },
   {
    "id": "Q300wKCKmaw",
@@ -1532,9 +1516,16 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Q300wKCKmaw/mqdefault.jpg",
-   "views": 19,
+   "views": 20,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 17,
+   "avg_pct": 28.4,
+   "subs": 0,
+   "shares": 0,
+   "views28": 5,
+   "watch28_min": 0
   },
   {
    "id": "qQfozWK9DFI",
@@ -1562,7 +1553,14 @@
    "thumb": "https://i.ytimg.com/vi/En9Gx2XZY5Q/mqdefault.jpg",
    "views": 27,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 5,
+   "avg_pct": 8.8,
+   "subs": 0,
+   "shares": 0,
+   "views28": 10,
+   "watch28_min": 0
   },
   {
    "id": "WPuSN4nkKoY",
@@ -1576,7 +1574,12 @@
    "thumb": "https://i.ytimg.com/vi/WPuSN4nkKoY/mqdefault.jpg",
    "views": 0,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0
   },
   {
    "id": "UVOx_bP-1yc",
@@ -1588,9 +1591,16 @@
    "published": "2026-12-10",
    "seconds": 16685,
    "thumb": "https://i.ytimg.com/vi/UVOx_bP-1yc/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 132,
+   "avg_sec": 3977,
+   "avg_pct": 23.8,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 132
   },
   {
    "id": "xKurfUKCUDQ",
@@ -1604,7 +1614,14 @@
    "thumb": "https://i.ytimg.com/vi/xKurfUKCUDQ/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 5,
+   "avg_pct": 0.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "0a2ZbouYxmM",
@@ -1618,7 +1635,14 @@
    "thumb": "https://i.ytimg.com/vi/0a2ZbouYxmM/mqdefault.jpg",
    "views": 13,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 11,
+   "avg_pct": 18.4,
+   "subs": 0,
+   "shares": 0,
+   "views28": 5,
+   "watch28_min": 0
   },
   {
    "id": "cSrRCHcLBpM",
@@ -1632,7 +1656,14 @@
    "thumb": "https://i.ytimg.com/vi/cSrRCHcLBpM/mqdefault.jpg",
    "views": 5,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "M2-fxsG8KpM",
@@ -1648,11 +1679,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 3,
-   "avg_sec": 27,
+   "avg_sec": 24,
    "avg_pct": 0.2,
    "subs": 0,
    "shares": 0,
-   "views28": 12,
+   "views28": 17,
    "watch28_min": 3
   },
   {
@@ -1673,7 +1704,7 @@
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 7,
+   "views28": 10,
    "watch28_min": 1
   },
   {
@@ -1710,13 +1741,13 @@
    "views": 33,
    "likes": 1,
    "comments": 0,
-   "watch_min": 2,
-   "avg_sec": 22,
-   "avg_pct": 38.3,
+   "watch_min": 3,
+   "avg_sec": 20,
+   "avg_pct": 34.1,
    "subs": 0,
    "shares": 0,
-   "views28": 27,
-   "watch28_min": 2
+   "views28": 34,
+   "watch28_min": 3
   },
   {
    "id": "LbhX6m3bOB4",
@@ -1731,13 +1762,13 @@
    "views": 67,
    "likes": 0,
    "comments": 0,
-   "watch_min": 6,
-   "avg_sec": 26,
-   "avg_pct": 43.6,
+   "watch_min": 7,
+   "avg_sec": 25,
+   "avg_pct": 42.5,
    "subs": 0,
    "shares": 4,
-   "views28": 55,
-   "watch28_min": 6
+   "views28": 66,
+   "watch28_min": 7
   },
   {
    "id": "3U5mFBIA_4Q",
@@ -1752,13 +1783,13 @@
    "views": 74,
    "likes": 1,
    "comments": 0,
-   "watch_min": 587,
-   "avg_sec": 4400,
-   "avg_pct": 12.6,
+   "watch_min": 597,
+   "avg_sec": 2103,
+   "avg_pct": 6.0,
    "subs": 0,
    "shares": 0,
-   "views28": 25,
-   "watch28_min": 587
+   "views28": 52,
+   "watch28_min": 597
   },
   {
    "id": "cUei16DsH4M",
@@ -1815,13 +1846,13 @@
    "views": 67,
    "likes": 2,
    "comments": 0,
-   "watch_min": 160,
-   "avg_sec": 533,
-   "avg_pct": 3.6,
-   "subs": 0,
+   "watch_min": 164,
+   "avg_sec": 426,
+   "avg_pct": 2.9,
+   "subs": 1,
    "shares": 0,
-   "views28": 45,
-   "watch28_min": 160
+   "views28": 63,
+   "watch28_min": 164
   }
  ],
  "daily": [
@@ -2440,28 +2471,35 @@
    "watch_min": 129,
    "subs": 0,
    "lost": 0
+  },
+  {
+   "date": "2026-12-09",
+   "views": 110,
+   "watch_min": 150,
+   "subs": 1,
+   "lost": 0
   }
  ],
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 83,
-   "watch_min": 150
+   "views": 116,
+   "watch_min": 283
   },
   {
    "source": "SUBSCRIBER",
-   "views": 59,
-   "watch_min": 51
+   "views": 104,
+   "watch_min": 63
   },
   {
    "source": "SHORTS",
-   "views": 26,
-   "watch_min": 4
+   "views": 51,
+   "watch_min": 6
   },
   {
    "source": "YT_CHANNEL",
-   "views": 19,
-   "watch_min": 10
+   "views": 22,
+   "watch_min": 11
   },
   {
    "source": "EXT_URL",
@@ -2469,19 +2507,19 @@
    "watch_min": 9
   },
   {
+   "source": "YT_OTHER_PAGE",
+   "views": 7,
+   "watch_min": 1
+  },
+  {
    "source": "NO_LINK_OTHER",
    "views": 4,
    "watch_min": 543
   },
   {
-   "source": "YT_OTHER_PAGE",
-   "views": 4,
-   "watch_min": 1
-  },
-  {
    "source": "RELATED_VIDEO",
-   "views": 3,
-   "watch_min": 0
+   "views": 4,
+   "watch_min": 2
   },
   {
    "source": "PLAYLIST",
@@ -2502,7 +2540,12 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 26,
+   "views": 36,
+   "watch_min": 0
+  },
+  {
+   "term": "black screen audiobook",
+   "views": 6,
    "watch_min": 0
   },
   {
@@ -2521,7 +2564,12 @@
    "watch_min": 0
   },
   {
-   "term": "black screen audiobook",
+   "term": "peter pan audiobook",
+   "views": 3,
+   "watch_min": 0
+  },
+  {
+   "term": "alice in wonderland",
    "views": 2,
    "watch_min": 0
   },
@@ -2551,7 +2599,7 @@
    "watch_min": 0
   },
   {
-   "term": "alice in wonderland",
+   "term": "a christmas carol read aloud",
    "views": 1,
    "watch_min": 0
   },
@@ -2576,6 +2624,11 @@
    "watch_min": 0
   },
   {
+   "term": "audiobook black screen",
+   "views": 1,
+   "watch_min": 0
+  },
+  {
    "term": "charles dickens",
    "views": 1,
    "watch_min": 0
@@ -2589,37 +2642,42 @@
    "term": "new audiobooks full length",
    "views": 1,
    "watch_min": 0
+  },
+  {
+   "term": "pinocchio",
+   "views": 1,
+   "watch_min": 0
   }
  ],
  "countries": [
   {
    "country": "US",
-   "views": 67,
-   "watch_min": 44
+   "views": 138,
+   "watch_min": 59
   }
  ],
  "devices": [
   {
    "device": "MOBILE",
-   "views": 142,
-   "watch_min": 44
+   "views": 224,
+   "watch_min": 190
   },
   {
    "device": "DESKTOP",
-   "views": 61,
-   "watch_min": 608
+   "views": 85,
+   "watch_min": 611
   },
   {
    "device": "TV",
-   "views": 6,
-   "watch_min": 0
+   "views": 9,
+   "watch_min": 1
   },
   {
    "device": "TABLET",
-   "views": 3,
-   "watch_min": 123
+   "views": 4,
+   "watch_min": 124
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-11T18:32:21Z"
+ "data_updated": "2026-12-11T21:26:36Z"
 }
