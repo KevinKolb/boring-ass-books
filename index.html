@@ -1146,11 +1146,11 @@ function f(){if(window.__heroEditing)return;window.__heroFit(window.__heroSpec()
   b.addEventListener("click",()=>window.babShare());
 })();
 </script>
-<script>/* Hero editor: open /?heroedit. Separate position + size for phone (<=560px wide), tablet (<=1024px) and desktop. */
+<script>/* Hero adjuster: open /?heroedit. Separate position + size for phone (<=560px wide), tablet (<=1024px) and desktop. */
 (function(){
 if(!/[?&]heroedit/.test(location.search))return;
 var h=document.querySelector('.hero');if(!h||!window.__heroFit)return;
-window.__heroEditing=true;
+window.__heroEditing=true;document.title='Hero adjuster';var _ns=document.createElement('style');_ns.textContent='body *{pointer-events:none!important;user-select:none!important}.hero,#heBar,#heBar *{pointer-events:auto!important}.hero *{pointer-events:none!important}';document.head.appendChild(_ns);document.addEventListener('click',function(e){if(!e.target.closest('#heBar')){e.preventDefault();e.stopPropagation()}},true);document.addEventListener('keydown',function(e){if(!e.target.closest('#heBar')&&(e.key=='Enter'||e.key==' '||e.key=='/')){e.preventDefault();e.stopPropagation()}},true);
 var LAB={phone:'Phone',tablet:'Tablet',desktop:'Desktop'},TYPES=['phone','tablet','desktop'];
 var keys=Object.keys(window.__HS||{}).sort(),ALL=window.__HPall||{},ed={};
 try{ed=JSON.parse(localStorage.getItem('bab_hero_edits2')||'{}')}catch(e){}
@@ -1164,7 +1164,7 @@ function status(){var t=window.__heroType(),b=base(cur),n=Object.keys(ed).length
  ty.textContent='Editing: '+LAB[t]+' ('+innerWidth+'px wide)';
  msg.textContent=TYPES.map(function(x){return LAB[x]+(b[x]?' ✓':' –')}).join('  ')+(dirty?'  · unsaved':'')+'  · '+n+' book'+(n==1?'':'s')+' changed'}
 var bar=document.createElement('div');bar.id='heBar';
-bar.innerHTML='<b>Hero editor</b> <span id="heType"></span><span class="heRow"><button id="hePrev">◀</button><select id="heSel"></select><button id="heNext">▶</button></span><label class="heRow">Size <input id="heZoom" type="range" min="100" max="300" step="1"><span id="heZv"></span></label><span class="heRow"><button id="heSave">Save</button><button id="heReset">Reset</button><button id="heCopy">Copy all saved</button></span><span id="heMsg"></span><small id="heHelp">Drag the photo to move it. Each screen type is saved separately: resize the window (or open this page on a phone or tablet) to edit the others.</small>';
+bar.innerHTML='<b>Hero adjuster</b> <span id="heType"></span><span class="heRow"><button id="hePrev">◀</button><select id="heSel"></select><button id="heNext">▶</button></span><label class="heRow">Size <input id="heZoom" type="range" min="100" max="300" step="1"><span id="heZv"></span></label><span class="heRow"><button id="heSave">Save</button><button id="heReset">Reset</button><button id="heCopy">Copy all saved</button></span><span id="heMsg"></span><small id="heHelp">Drag the photo to move it. Each screen type is saved separately: resize the window (or open this page on a phone or tablet) to edit the others.</small>';
 document.body.appendChild(bar);
 var sel=bar.querySelector('#heSel'),msg=bar.querySelector('#heMsg'),ty=bar.querySelector('#heType'),zr=bar.querySelector('#heZoom'),zv=bar.querySelector('#heZv');
 keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
