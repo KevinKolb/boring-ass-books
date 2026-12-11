@@ -29,7 +29,7 @@ WORDS = {
     'full': ('Full audiobooks', 'Full audiobooks to fall asleep to',
              'Whole books, read start to finish in a slow, quiet voice. Press play and go to sleep.'),
     'christmas': ('Christmas', 'Christmas books to fall asleep to',
-                  'Christmas classics read aloud slowly, for long winter nights and the sleep that comes after.'),
+                  'Maybe you\u2019ll get visions of sugar-plums dancing in your head.'),
     'adventure': ('Adventure', 'Adventure books to fall asleep to',
                   'Shipwrecks, jungles and treasure maps, read so slowly you’ll be asleep before anyone gets anywhere.'),
     'children': ('Children’s books', 'Children’s books to fall asleep to',
