@@ -1113,7 +1113,7 @@
    "the-great-gatsby.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-great-gatsby.mp4": {
     "title": "The Great Gatsby by F. Scott Fitzgerald | Full Audiobook for Sleep | Outer Space | Black Screen",
@@ -1121,11 +1121,12 @@
     "tags": "The Great Gatsby, F. Scott Fitzgerald, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, jazz age, romance, short"
    }
   },
-  "download": {
-   "the-great-gatsby.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-great-gatsby/the-great-gatsby.mp4",
-   "The-Great-Gatsby.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-great-gatsby/The-Great-Gatsby.jpg"
+  "thumbnail": "The-Great-Gatsby.jpg",
+  "youtube_ids": {
+   "the-great-gatsby.mp4": "OQ1QDSGQ_Pk"
   },
-  "thumbnail": "The-Great-Gatsby.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-haunted-man-and-the-ghost-s-bargain": {
   "computer": "elitebook0001",
