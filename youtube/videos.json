@@ -1335,7 +1335,7 @@
    "the-mysterious-affair-at-styles.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-mysterious-affair-at-styles.mp4": {
     "title": "The Mysterious Affair at Styles | Audiobook for Sleep | Night crickets",
@@ -1343,11 +1343,12 @@
     "tags": "The Mysterious Affair at Styles, Agatha Christie, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, mystery, detective, country house"
    }
   },
-  "download": {
-   "the-mysterious-affair-at-styles.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-mysterious-affair-at-styles/the-mysterious-affair-at-styles.mp4",
-   "The-Mysterious-Affair-at-Styles.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-mysterious-affair-at-styles/The-Mysterious-Affair-at-Styles.jpg"
+  "thumbnail": "The-Mysterious-Affair-at-Styles.jpg",
+  "youtube_ids": {
+   "the-mysterious-affair-at-styles.mp4": "Xu7eWy6IT04"
   },
-  "thumbnail": "The-Mysterious-Affair-at-Styles.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-night-before-christmas-and-other-popular-stories-for-children": {
   "computer": "elitebook0001",
