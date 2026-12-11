@@ -8001,12 +8001,17 @@
     "r": "audio/the-arabian-nights/033.mp3",
     "d": 1266.825,
     "t": "The Story of the Blind Baba-Abdalla"
+   },
+   {
+    "r": "audio/the-arabian-nights/034.mp3",
+    "d": 1990.398,
+    "t": "The Story of Sidi-Nouman"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 507.8,
-  "note": "About 78% of the book is recorded so far (through The Story of the Blind Baba-Abdalla). One more chapter is added every 12 hours."
+  "size_mb": 531.8,
+  "note": "About 81% of the book is recorded so far (through The Story of Sidi-Nouman). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
