@@ -940,7 +940,7 @@
    "the-book-of-tea.mp4"
   ],
   "made": "2026-12-09",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-book-of-tea.mp4": {
     "title": "The Book of Tea by Kakuzo Okakura | Full Audiobook for Sleep | Ocean waves | Black Screen",
@@ -948,11 +948,12 @@
     "tags": "The Book of Tea, Kakuzo Okakura, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, essays, japan, short"
    }
   },
-  "download": {
-   "the-book-of-tea.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-book-of-tea/the-book-of-tea.mp4",
-   "The-Book-of-Tea.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-book-of-tea/The-Book-of-Tea.jpg"
+  "thumbnail": "The-Book-of-Tea.jpg",
+  "youtube_ids": {
+   "the-book-of-tea.mp4": "OVgE1K-_RPY"
   },
-  "thumbnail": "The-Book-of-Tea.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-call-of-the-wild": {
   "computer": "elitebook0001",
