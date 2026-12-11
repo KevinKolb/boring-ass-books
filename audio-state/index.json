@@ -7906,12 +7906,17 @@
     "r": "audio/the-arabian-nights/023.mp3",
     "d": 1413.385,
     "t": "The Little Hunchback"
+   },
+   {
+    "r": "audio/the-arabian-nights/024.mp3",
+    "d": 1736.531,
+    "t": "The Story of the Barber's Fifth Brother"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 293.1,
-  "note": "About 41% of the book is recorded so far (through The Little Hunchback). One more chapter is added every 12 hours."
+  "size_mb": 314.1,
+  "note": "About 43% of the book is recorded so far (through The Story of the Barber's Fifth Brother). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
