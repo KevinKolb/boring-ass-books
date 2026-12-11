@@ -4015,12 +4015,17 @@
     "r": "audio/crime-and-punishment/047.mp3",
     "d": 3119.993,
     "t": "EPILOGUE"
+   },
+   {
+    "r": "audio/crime-and-punishment/048.mp3",
+    "d": 138.094,
+    "t": "EPILOGUE (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1264.7,
-  "note": "About 100% of the book is recorded so far (through EPILOGUE). One more chapter is added every 12 hours."
+  "size_mb": 1266.5,
+  "note": "Complete recording."
  },
  "through-the-looking-glass": {
   "parts": [
