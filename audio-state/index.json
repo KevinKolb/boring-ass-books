@@ -7761,12 +7761,17 @@
     "r": "audio/the-arabian-nights/012.mp3",
     "d": 1391.022,
     "t": "The Story of the Second Calendar, Son of a King"
+   },
+   {
+    "r": "audio/the-arabian-nights/013.mp3",
+    "d": 2165.335,
+    "t": "The Story of the Envious Man and of Him Who Was Envied"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 124.9,
-  "note": "About 23% of the book is recorded so far (through The Story of the Second Calendar, Son of a King). One more chapter is added every 12 hours."
+  "size_mb": 151.0,
+  "note": "About 27% of the book is recorded so far (through The Story of the Envious Man and of Him Who Was Envied). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
