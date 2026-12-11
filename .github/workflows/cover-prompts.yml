@@ -27,11 +27,23 @@ jobs:
         run: python3 tools/cover_dates.py
       - name: Thumbnails of the original cover art (for admin/covers.html)
         run: pip install -q pillow && python3 tools/make_art_thumbs.py
+      # Two runs can start from the same commit (pushes seconds apart). The second one's
+      # covers/dates.json then conflicts with the first one's on rebase (run #38, 2026-12-11).
+      # These files are all generated, so on a failed push start again from the latest main
+      # and rebuild them, instead of rebasing.
       - name: Commit if changed
         run: |
-          git add covers/new.txt covers/all.txt covers/pending.json covers/dates.json covers/existing.txt books/*/*-art-thumb.jpg
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Cover prompts: rebuild new.txt, all.txt and art thumbs"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3 4 5; do
+            if [ "$i" -gt 1 ]; then
+              sleep 5
+              git fetch -q origin main && git reset -q --hard origin/main || continue
+              python3 tools/cover_prompts.py && python3 tools/cover_dates.py && python3 tools/make_art_thumbs.py || exit 1
+            fi
+            git add covers/new.txt covers/all.txt covers/pending.json covers/dates.json covers/existing.txt books/*/*-art-thumb.jpg
+            if git diff --cached --quiet; then echo "no change"; exit 0; fi
+            git commit -q -m "Cover prompts: rebuild new.txt, all.txt and art thumbs"
+            git push -q origin HEAD:main && exit 0
+          done
+          exit 1
