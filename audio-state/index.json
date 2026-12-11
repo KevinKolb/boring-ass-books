@@ -7951,12 +7951,17 @@
     "r": "audio/the-arabian-nights/028.mp3",
     "d": 648.601,
     "t": "The Adventures of Prince Camaralzaman and the Princess Badoura (continued)"
+   },
+   {
+    "r": "audio/the-arabian-nights/029.mp3",
+    "d": 3080.553,
+    "t": "Noureddin and the Fair Persian"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 408.0,
-  "note": "About 60% of the book is recorded so far (through The Adventures of Prince Camaralzaman and the Princess Badoura (continued)). One more chapter is added every 12 hours."
+  "size_mb": 445.1,
+  "note": "About 66% of the book is recorded so far (through Noureddin and the Fair Persian). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
