@@ -4,8 +4,8 @@ Usage: python3 tools/make_ambience.py OUT_DIR [track ...] [--loop SECONDS] [--va
 Every track is LOOP seconds long (default 900 = 15 minutes) and loops with no audible seam: the
 generator makes XF seconds extra and crossfades that tail into the head, so the last sample flows
 straight into the first. Each written file is decoded back and checked for exact length and a clean seam.
---variants also writes NAME_m.mp3 and NAME_q.mp3, the pre-attenuated Medium/Quiet copies the site
-player uses on iPhone/iPad (where web volume control is ignored).
+--variants also writes NAME_m.mp3, NAME_q.mp3, NAME_s.mp3 and NAME_w.mp3, the pre-attenuated
+Medium/Quiet/Hush/Whisper copies the site player uses on iPhone/iPad (where web volume control is ignored).
 Loudness: each file is levelled to the value in tools/ambience_levels.json (measured from the original
 3-minute tracks), so longer loops sound exactly as loud as the ones they replace."""
 import sys, os, json, subprocess, tempfile
@@ -327,7 +327,9 @@ LEVELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ambience_leve
 # 15-minute files at the old 112k/96k would add ~400 MB to the site and push GitHub Pages deploys back
 # toward the 10-minute timeout, so: 80k for the main file (desktop/Android player, YouTube videos and
 # Shorts), 56k for the iPhone Medium/Quiet copies, which always play quietly under the narration.
-VARIANTS = (('', 'full', 80), ('_m', 'm', 56), ('_q', 'q', 56))
+# Hush (_s) and Whisper (_w), added 2026-12-11 when Kevin asked for quieter choices, sit 6 and 12 dB
+# under Quiet and play so softly that 40k is plenty (keeps the site artifact small).
+VARIANTS = (('', 'full', 80), ('_m', 'm', 56), ('_q', 'q', 56), ('_s', 's', 40), ('_w', 'w', 40))
 
 def write_levelled(x, path, target, kbps):
     """Encode, measure the mp3 itself, and nudge the gain until it lands within 0.15 LU of target."""
