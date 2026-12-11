@@ -7961,12 +7961,17 @@
     "r": "audio/the-arabian-nights/029.mp3",
     "d": 3080.553,
     "t": "Noureddin and the Fair Persian"
+   },
+   {
+    "r": "audio/the-arabian-nights/030.mp3",
+    "d": 781.795,
+    "t": "Noureddin and the Fair Persian (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 445.1,
-  "note": "About 66% of the book is recorded so far (through Noureddin and the Fair Persian). One more chapter is added every 12 hours."
+  "size_mb": 454.6,
+  "note": "About 68% of the book is recorded so far (through Noureddin and the Fair Persian (continued)). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
