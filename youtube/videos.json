@@ -1689,7 +1689,7 @@
    "the-wind-in-the-willows.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-wind-in-the-willows.mp4": {
     "title": "The Wind in the Willows | Audiobook for Sleep | Rain on a tin roof",
@@ -1697,11 +1697,12 @@
     "tags": "The Wind in the Willows, Kenneth Grahame, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, children, animals, cozy"
    }
   },
-  "download": {
-   "the-wind-in-the-willows.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/the-wind-in-the-willows.mp4",
-   "The-Wind-in-the-Willows.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wind-in-the-willows/The-Wind-in-the-Willows.jpg"
+  "thumbnail": "The-Wind-in-the-Willows.jpg",
+  "youtube_ids": {
+   "the-wind-in-the-willows.mp4": "rkqo9kz8EW8"
   },
-  "thumbnail": "The-Wind-in-the-Willows.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
