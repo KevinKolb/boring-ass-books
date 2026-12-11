@@ -1873,7 +1873,10 @@
    "walden-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part2.mp4",
    "Walden.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/Walden.jpg"
   },
-  "thumbnail": "Walden.jpg"
+  "thumbnail": "Walden.jpg",
+  "youtube_ids": {
+   "walden-part1.mp4": "tvN3LWsaL8k"
+  }
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
