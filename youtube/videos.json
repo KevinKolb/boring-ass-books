@@ -1600,7 +1600,7 @@
    "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": {
     "title": "The Strange Case of Dr Jekyll and Mr Hyde | Audiobook for Sleep | Deep hum",
@@ -1608,11 +1608,12 @@
     "tags": "The Strange Case of Dr Jekyll and Mr Hyde, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, gothic, short, mystery"
    }
   },
-  "download": {
-   "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/the-strange-case-of-dr-jekyll-and-mr-hyde.mp4",
-   "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-strange-case-of-dr-jekyll-and-mr-hyde/The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg"
+  "thumbnail": "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg",
+  "youtube_ids": {
+   "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": "EaAtC-wxRTc"
   },
-  "thumbnail": "The-Strange-Case-of-Dr-Jekyll-and-Mr-Hyde.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-time-machine": {
   "computer": "elitebook0001",
