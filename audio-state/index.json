@@ -5561,12 +5561,17 @@
     "r": "audio/les-mis-rables/011.mp3",
     "d": 164.915,
     "t": "BAPTISTINE"
+   },
+   {
+    "r": "audio/les-mis-rables/012.mp3",
+    "d": 2437.859,
+    "t": "CHAPTER X--THE BISHOP IN THE PRESENCE OF AN UNKNOWN LIGHT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 92.7,
-  "note": "About 2% of the book is recorded so far (through BAPTISTINE). One more chapter is added every 12 hours."
+  "size_mb": 122.0,
+  "note": "About 3% of the book is recorded so far (through CHAPTER X--THE BISHOP IN THE PRESENCE OF AN UNKNOWN LIGHT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
