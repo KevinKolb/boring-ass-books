@@ -7,7 +7,10 @@
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   POST /checkout   {slug,title,cover,back}  public   starts a Stripe Checkout for the book's eBook (PDF + EPUB), answers {"url": "<stripe page>"}
 //   POST /signin     {email}                  public   emails a "Find my books" sign-in link (answers ok whether or not they bought anything)
-//   GET  /library?s=SESSION                   public   with a signed session from the link: {"email","s","books":[{"slug","token"}]}
+//   GET  /library?s=SESSION                   public   with a signed session from the link: {"email","s","books":[{"slug"}]}
+//   GET  /claim?cs=<checkout session id>      public   right after paying: checks the purchase with Stripe, answers like /library (signs this device in)
+//   GET  /ebook/<slug>.<pdf|epub>?s=SESSION&n=<File-Name>   owner   the bought file, from the private bucket (R2 key ebooks/<slug>.<ext>)
+//   POST /ebooks/import?slug=&path=&sha=      public   copies one PDF/EPUB from the repo at that commit into R2 (used by the "Move eBooks" workflow)
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
@@ -174,7 +177,7 @@ async function checkout(env, req) {
   const title = String(b.title || slug).replace(/[\u0000-\u001f<>]/g, '').slice(0, 120);
   const cover = /^books\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(b.cover || '') ? `${SITE}/${b.cover}` : undefined;
   const back = typeof b.back === 'string' && b.back.startsWith(SITE + '/') ? b.back : SITE + '/';
-  const dl = `${SITE}/get/${token}/`;
+  const dl = `${SITE}/mybooks/`;
   const s = await stripe(env, 'POST', 'checkout/sessions', {
     mode: 'payment',
     line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: EBOOK_CENTS, tax_behavior: 'exclusive',
@@ -184,9 +187,9 @@ async function checkout(env, req) {
     customer_creation: 'if_required',
     invoice_creation: { enabled: true, invoice_data: {
       description: `${title}, eBook (printable PDF + EPUB)`,
-      footer: `Download any time: ${dl}  or find all your books at ${SITE}/mybooks/`,
+      footer: `Read or download your books any time at ${dl} (type the email you used to buy).`,
       custom_fields: [{ name: 'Download', value: dl.replace('https://', '') }] } },
-    success_url: `${dl}?thanks=1`,
+    success_url: `${dl}?cs={CHECKOUT_SESSION_ID}`,
     cancel_url: back,
   });
   return json({ url: s.url });
@@ -210,11 +213,66 @@ async function library(env, url) {
   if (!who) return json({ error: 'This sign-in link has run out. Ask for a new one.' }, 401);
   try { await syncBuyers(env); } catch (e) {}
   await tokens(env);
-  const slugs = await booksFor(env, who.email);
-  const books = slugs.map((slug) => ({ slug, token: (cache.buyers || {})[slug] })).filter((x) => x.token);
   // Swap a one-day emailed link for a one-year session kept on this device.
   const s = who.kind === 's' ? url.searchParams.get('s') : await sign(env, who.email, 's', 365);
-  return json({ email: who.email, s, books });
+  return json({ email: who.email, s, books: (await booksFor(env, who.email)).map((slug) => ({ slug })) });
+}
+
+async function addBook(env, email, slug) {
+  const key = `buyers/${await sha(email)}.json`;
+  const had = (await (await env.MEDIA.get(key))?.json().catch(() => null)) || { books: [] };
+  if (!had.books.includes(slug)) {
+    had.books.push(slug);
+    await env.MEDIA.put(key, JSON.stringify({ books: had.books }), { httpMetadata: { contentType: 'application/json' } });
+  }
+}
+
+// Right after Stripe Checkout: check the session, record the book, sign this device in for a year.
+async function claim(env, url) {
+  const cs = String(url.searchParams.get('cs') || '');
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(cs)) return json({ error: 'Unknown purchase' }, 400);
+  const ses = await stripe(env, 'GET', `checkout/sessions/${cs}`);
+  const email = cleanEmail(ses.customer_details && ses.customer_details.email);
+  const slug = ses.metadata && ses.metadata.slug;
+  if (ses.status !== 'complete' || ses.payment_status === 'unpaid' || !email || !slug) return json({ error: 'That purchase isn\u2019t finished yet.' }, 402);
+  await addBook(env, email, slug);
+  const s = await sign(env, email, 's', 365);
+  return json({ email, s, bought: slug, books: (await booksFor(env, email)).map((x) => ({ slug: x })) });
+}
+
+// A bought PDF or EPUB, streamed from the private bucket.
+async function ebook(env, req, url, slug, ext) {
+  const who = await verify(env, url.searchParams.get('s'));
+  if (!who) return json({ error: 'Please sign in again at boringassbooks.com/mybooks' }, 401);
+  let owned = await booksFor(env, who.email);
+  if (!owned.includes(slug)) { try { await syncBuyers(env); } catch (e) {} owned = await booksFor(env, who.email); }
+  if (!owned.includes(slug)) return json({ error: 'This email hasn\u2019t bought that book.' }, 403);
+  const obj = await env.MEDIA.get(`ebooks/${slug}.${ext}`);
+  if (!obj) return json({ error: 'File not found. Please try again later.' }, 404);
+  const name = (String(url.searchParams.get('n') || slug).replace(/[^A-Za-z0-9-]/g, '') || slug) + '.' + ext;
+  const h = new Headers(CORS);
+  h.set('content-type', ext === 'pdf' ? 'application/pdf' : 'application/epub+zip');
+  h.set('content-length', String(obj.size));
+  h.set('cache-control', 'private, no-store');
+  h.set('content-disposition', `attachment; filename="${name}"`);
+  return new Response(req.method === 'HEAD' ? null : obj.body, { headers: h });
+}
+
+// Copy one eBook file from the repo (at a given commit) into the private bucket. Only repo files can be copied,
+// so this needs no secret. The "Move eBooks to private storage" workflow calls it, then deletes the repo copy.
+async function importEbook(env, url) {
+  const slug = String(url.searchParams.get('slug') || ''), path = String(url.searchParams.get('path') || ''), sha = String(url.searchParams.get('sha') || '');
+  const m = path.match(/^(?:get\/[0-9a-f]{16}|books\/([a-z0-9-]+))\/[A-Za-z0-9-]+\.(pdf|epub)$/);
+  await tokens(env);
+  if (!m || !/^[0-9a-f]{40}$/.test(sha) || !(cache.buyers || {})[slug] || (m[1] && m[1] !== slug)) return json({ error: 'bad request' }, 400);
+  if (path.startsWith('get/') && path.split('/')[1] !== cache.buyers[slug]) return json({ error: 'path is not this book' }, 400);
+  const r = await fetch(`https://raw.githubusercontent.com/KevinKolb/boring-ass-books/${sha}/${path}`);
+  if (!r.ok) return json({ error: `GitHub answered ${r.status}` }, 502);
+  const buf = await r.arrayBuffer(), head = new Uint8Array(buf.slice(0, 4));
+  const ok = m[2] === 'pdf' ? String.fromCharCode(...head) === '%PDF' : head[0] === 0x50 && head[1] === 0x4b;
+  if (!ok || buf.byteLength < 10000) return json({ error: 'not a real book file' }, 422);
+  await env.MEDIA.put(`ebooks/${slug}.${m[2]}`, buf, { httpMetadata: { contentType: m[2] === 'pdf' ? 'application/pdf' : 'application/epub+zip' } });
+  return json({ ok: true, key: `ebooks/${slug}.${m[2]}`, size: buf.byteLength });
 }
 
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
@@ -268,6 +326,8 @@ export default {
       return json({ ok: true, key });
     }
 
+    if (req.method === 'POST' && path === '/ebooks/import') return importEbook(env, url);
+
     if (req.method === 'POST' && (path === '/checkout' || path === '/signin')) {
       if (!env.STRIPE_KEY) return json({ error: 'The store isn\u2019t switched on yet.' }, 503);
       try { return path === '/checkout' ? await checkout(env, req) : await signin(env, req); }
@@ -279,6 +339,15 @@ export default {
     if (path === '/library') {
       if (!env.STRIPE_KEY) return json({ error: 'The store isn\u2019t switched on yet.' }, 503);
       try { return await library(env, url); } catch (e) { return json({ error: String(e.message || e) }, 502); }
+    }
+    if (path === '/claim') {
+      if (!env.STRIPE_KEY) return json({ error: 'The store isn\u2019t switched on yet.' }, 503);
+      try { return await claim(env, url); } catch (e) { return json({ error: String(e.message || e) }, 502); }
+    }
+    let e = path.match(/^\/ebook\/([a-z0-9-]+)\.(pdf|epub)$/);
+    if (e) {
+      if (!env.STRIPE_KEY) return json({ error: 'The store isn\u2019t switched on yet.' }, 503);
+      return ebook(env, req, url, e[1], e[2]);
     }
 
     if (path === '/unlock') {
