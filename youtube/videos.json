@@ -1435,7 +1435,7 @@
    "the-prince.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-prince.mp4": {
     "title": "The Prince by Niccol\u00f2 Machiavelli | Full Audiobook for Sleep | Fireplace | Black Screen",
@@ -1443,11 +1443,12 @@
     "tags": "The Prince, Niccol\u00f2 Machiavelli, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, philosophy, historical, business"
    }
   },
-  "download": {
-   "the-prince.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prince/the-prince.mp4",
-   "The-Prince.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prince/The-Prince.jpg"
+  "thumbnail": "The-Prince.jpg",
+  "youtube_ids": {
+   "the-prince.mp4": "OTPy2aUvBLg"
   },
-  "thumbnail": "The-Prince.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-railway-children": {
   "computer": "HP_840_G10",
