@@ -1312,7 +1312,7 @@
    "the-life-of-the-spider.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-life-of-the-spider.mp4": {
     "title": "The Life of the Spider by J. Henri Fabre | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -1320,11 +1320,12 @@
     "tags": "The Life of the Spider, J. Henri Fabre, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, nature, science, france"
    }
   },
-  "download": {
-   "the-life-of-the-spider.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-life-of-the-spider/the-life-of-the-spider.mp4",
-   "The-Life-of-the-Spider.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-life-of-the-spider/The-Life-of-the-Spider.jpg"
+  "thumbnail": "The-Life-of-the-Spider.jpg",
+  "youtube_ids": {
+   "the-life-of-the-spider.mp4": "XwWOuiXrxgs"
   },
-  "thumbnail": "The-Life-of-the-Spider.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-mysterious-affair-at-styles": {
   "computer": "HP_840_G10",
