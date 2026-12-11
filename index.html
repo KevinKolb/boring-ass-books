@@ -842,8 +842,8 @@ const pp=L.querySelector('[data-k=pdf]');if(pp)pp.addEventListener("click",e=>{e
 const pe=L.querySelector('[data-k=epub]');if(pe)pe.addEventListener("click",e=>{e.preventDefault();epb()})};
 const epb=()=>{const rel="get/"+t+"/"+encodeURIComponent(nm)+".epub",abs="https://boringassbooks.com/"+rel;
 H.textContent="eReader file";sub.textContent=b.t+" for your eReader.";
-L.innerHTML=o("down","Download it","Opens in Apple Books, Google Play Books or Kobo now, or keeps it on this device for later.",'href="'+rel+'" download')
- +o("tab","Send to my Kindle","Downloads the file and opens Amazon’s Send to Kindle page. Drop the file there and it shows up on your Kindle.",'href="'+rel+'" download data-k="kindle"')
+L.innerHTML=o("tab","Send to my Kindle","Downloads the file and opens Amazon’s Send to Kindle page. Drop the file there and it shows up on your Kindle.",'href="'+rel+'" download data-k="kindle"')
+ +o("down","Download it","Opens in Apple Books, Google Play Books or Kobo now, or keeps it on this device for later.",'href="'+rel+'" download')
  +o("mail","Email it to myself","Opens an email with the link, so you can send it to yourself and download it on any device.",'href="mailto:?subject='+encodeURIComponent(b.t+" for my eReader")+'&body='+encodeURIComponent(b.t+" from Boring Ass Books (EPUB):\n"+abs)+'"')
  +'<button type="button" class="rdback">&larr; Other ways to read</button>';
 L.querySelector('[data-k=kindle]').addEventListener("click",()=>{window.open("https://www.amazon.com/sendtokindle","_blank","noopener")});
