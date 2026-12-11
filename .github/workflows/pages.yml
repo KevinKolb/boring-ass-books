@@ -51,7 +51,15 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # Now and then GitHub stalls while "syncing files" and deploy-pages gives up at its
+      # 10-minute cap ("Timeout reached, aborting!"), even though the same artifact deploys in
+      # seconds before and after (runs #1835, #1885, #1960 on 2026-12-11). Instead of failing the
+      # run, try the same artifact once more.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
