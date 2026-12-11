@@ -125,7 +125,7 @@
    "black-beauty.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "black-beauty.mp4": {
     "title": "Black Beauty by Anna Sewell | Full Audiobook for Sleep | Rain | Black Screen",
@@ -133,11 +133,12 @@
     "tags": "Black Beauty, Anna Sewell, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, children, animals, classic"
    }
   },
-  "download": {
-   "black-beauty.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-black-beauty/black-beauty.mp4",
-   "Black-Beauty.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-black-beauty/Black-Beauty.jpg"
+  "thumbnail": "Black-Beauty.jpg",
+  "youtube_ids": {
+   "black-beauty.mp4": "uEaidnjljfE"
   },
-  "thumbnail": "Black-Beauty.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "carmilla": {
   "computer": "elitebook0001",
