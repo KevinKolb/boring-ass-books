@@ -191,7 +191,7 @@
    "cranford.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "cranford.mp4": {
     "title": "Cranford by Elizabeth Gaskell | Full Audiobook for Sleep | Ocean waves | Black Screen",
@@ -199,11 +199,12 @@
     "tags": "Cranford, Elizabeth Gaskell, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, cozy, victorian, comedy"
    }
   },
-  "download": {
-   "cranford.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cranford/cranford.mp4",
-   "Cranford.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cranford/Cranford.jpg"
+  "thumbnail": "Cranford.jpg",
+  "youtube_ids": {
+   "cranford.mp4": "BKfKrQgESMk"
   },
-  "thumbnail": "Cranford.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "dracula": {
   "computer": "HP_840_G10",
