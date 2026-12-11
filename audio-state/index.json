@@ -3496,12 +3496,17 @@
     "r": "audio/don-quixote/011.mp3",
     "d": 342.227,
     "t": "ANTONIO'S BALLAD"
+   },
+   {
+    "r": "audio/don-quixote/012.mp3",
+    "d": 1200.537,
+    "t": "CHAPTER XII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 154.7,
-  "note": "About 7% of the book is recorded so far (through ANTONIO'S BALLAD). One more chapter is added every 12 hours."
+  "size_mb": 169.2,
+  "note": "About 8% of the book is recorded so far (through CHAPTER XII). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
