@@ -836,7 +836,7 @@
    "the-art-of-public-speaking-part2.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-art-of-public-speaking-part1.mp4": {
     "title": "The Art of Public Speaking (Part 1 of 2) | Audiobook for Sleep | Purring cat",
@@ -849,15 +849,13 @@
     "tags": "The Art of Public Speaking, Dale Carnegie and J. Berg Esenwein, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, business"
    }
   },
-  "download": {
-   "the-art-of-public-speaking-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/the-art-of-public-speaking-part1.mp4",
-   "the-art-of-public-speaking-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/the-art-of-public-speaking-part2.mp4",
-   "The-Art-of-Public-Speaking.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/The-Art-of-Public-Speaking.jpg"
-  },
   "thumbnail": "The-Art-of-Public-Speaking.jpg",
   "youtube_ids": {
-   "the-art-of-public-speaking-part1.mp4": "JfS0_6SXizc"
-  }
+   "the-art-of-public-speaking-part1.mp4": "JfS0_6SXizc",
+   "the-art-of-public-speaking-part2.mp4": "W7IClCljoBk"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-art-of-war": {
   "computer": "elitebook0001",
