@@ -9037,12 +9037,17 @@
     "r": "audio/the-histories/048.mp3",
     "d": 3092.629,
     "t": "Book IX (continued)"
+   },
+   {
+    "r": "audio/the-histories/049.mp3",
+    "d": 2470.355,
+    "t": "Book IX (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1731.3,
-  "note": "About 98% of the book is recorded so far (through Book IX (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1761.0,
+  "note": "Complete recording."
  },
  "travels-with-a-donkey-in-the-cevennes": {
   "parts": [
