@@ -1166,7 +1166,7 @@
    "the-hound-of-the-baskervilles.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-hound-of-the-baskervilles.mp4": {
     "title": "The Hound of the Baskervilles | Audiobook for Sleep | Fan",
@@ -1174,11 +1174,12 @@
     "tags": "The Hound of the Baskervilles, Sir Arthur Conan Doyle, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, mystery, detectives, moors"
    }
   },
-  "download": {
-   "the-hound-of-the-baskervilles.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-hound-of-the-baskervilles/the-hound-of-the-baskervilles.mp4",
-   "The-Hound-of-the-Baskervilles.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-hound-of-the-baskervilles/The-Hound-of-the-Baskervilles.jpg"
+  "thumbnail": "The-Hound-of-the-Baskervilles.jpg",
+  "youtube_ids": {
+   "the-hound-of-the-baskervilles.mp4": "-iiZ7gNE784"
   },
-  "thumbnail": "The-Hound-of-the-Baskervilles.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-invisible-man": {
   "computer": "elitebook0001",
