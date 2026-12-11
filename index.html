@@ -259,10 +259,10 @@ header.nav{display:none}
 #ply .amblist .pc[aria-pressed=true]{background:none;color:#e0c68a;font-weight:700}
 #ply .amblist .pc[aria-pressed=true]::before{border-color:#e0c68a;background:radial-gradient(circle,#e0c68a 0 4px,transparent 5px)}
 #ply .pvol{margin-top:16px}
-#ply .vmeter{display:flex;align-items:flex-end;gap:14px;flex:1}
-#ply .vmeter .pc{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font:500 .78rem Inter,sans-serif;color:#8d93ad}
-#ply .vmeter .pc::before{content:"";display:block;width:38px;border-radius:3px;background:rgba(255,255,255,.18)}
-#ply .vmeter .pc[data-lv="0"]::before{height:8px}#ply .vmeter .pc[data-lv="1"]::before{height:16px}#ply .vmeter .pc[data-lv="2"]::before{height:24px}
+#ply .vmeter{display:flex;align-items:flex-end;gap:8px;flex:1;max-width:300px}
+#ply .vmeter .pc{flex:1;min-width:0;background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font:500 .78rem Inter,sans-serif;color:#8d93ad}
+#ply .vmeter .pc::before{content:"";display:block;width:100%;max-width:38px;border-radius:3px;background:rgba(255,255,255,.18)}
+#ply .vmeter .pc[data-lv="0"]::before{height:4px}#ply .vmeter .pc[data-lv="1"]::before{height:8px}#ply .vmeter .pc[data-lv="2"]::before{height:12px}#ply .vmeter .pc[data-lv="3"]::before{height:18px}#ply .vmeter .pc[data-lv="4"]::before{height:24px}
 #ply .vmeter .pc[aria-pressed=true]{background:none;color:#e0c68a;font-weight:700}
 #ply .vmeter .pc[aria-pressed=true]::before{background:#e0c68a}
 @media(max-width:420px){#ply .amblist{gap:0 12px}#ply .amblist .pc{font-size:.88rem}}
@@ -495,10 +495,11 @@ const EPUB_HINT=isIOS?"Tap Download, then choose Books to read it.":isAndroid?"O
 const dlg=$("#dlg");
 function url(b,k){if(k==="mp3"&&b.parts&&b.parts.length)return b.parts[0].u;return encodeURI("books/"+slug(b.t)+"/"+b.t.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+"."+k)}
 const AMB=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rain_tin_roof","Tin roof"],["thunderstorm","Storm"],["ocean_waves","Ocean"],["creek","Creek"],["wind","Wind"],["fireplace","Fire"],["night_crickets","Crickets"],["night_train","Night train"],["cat_purr","Purring cat"],["fan","Fan"],["brown_noise","Brown noise"],["deep_drone","Deep hum"],["outerspace","Outer Space"]];
-const amb={cur:"none",vol:50,lvl:1,want:false,canVol:false};
-try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl}catch(e){}
-function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol,lvl:amb.lvl}))}catch(e){}}
-const ambLevel=()=>[.12,.32,.65][amb.lvl];
+const amb={cur:"none",vol:50,lvl:3,want:false,canVol:false};
+try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2,3,4].includes(sv.lv))amb.lvl=sv.lv;else if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl+2}catch(e){}
+function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol,lv:amb.lvl}))}catch(e){}}
+/* Five levels, quietest first: Whisper, Hush, Quiet, Medium, Loud. iPhone plays pre-levelled copies (_w,_s,_q,_m) instead. */
+const AMB_LV=["Whisper","Hush","Quiet","Medium","Loud"],ambLevel=()=>[.03,.06,.12,.32,.65][amb.lvl];
 /* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
 const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
 try{ambEl.volume=.5;amb.canVol=ambEl.volume===.5;ambEl.volume=1}catch(e){}
@@ -518,7 +519,7 @@ function ambStop(fade){
 function ambStart(){
   clearInterval(ambFade);
   if(amb.cur==="none"||!amb.want){ambEl.pause();return}
-  const k=amb.cur+(amb.canVol?"":["_q","_m",""][amb.lvl]);
+  const k=amb.cur+(amb.canVol?"":["_w","_s","_q","_m",""][amb.lvl]);
   if(ambEl.dataset.k!==k){ambEl.src="audio/ambience/"+k+".mp3";ambEl.dataset.k=k}
   if(amb.canVol)ambEl.volume=0;
   const p=ambEl.play();if(p&&p.catch)p.catch(()=>{});
@@ -731,7 +732,7 @@ ply.innerHTML=`<div class="pbg" id="pbg"></div><div class="pshade"></div>
 <section class="psec"><h3>Speed <span id="pspst"></span></h3><div class="pseg" role="group" aria-label="Playback speed">${SPEEDS.map(v=>`<button type="button" class="pc" data-spd="${v}" aria-pressed="false">${v}&times;</button>`).join("")}</div></section>
 <section class="psec"><h3>Sleep timer <span id="pslst">fades out and stops</span></h3><div class="pseg" role="group" aria-label="Sleep timer">${[0,15,30,45,60,90].map(m=>`<button type="button" class="pc" data-sl="${m}" aria-pressed="${m===0}"${m?` aria-label="${m} minutes"`:""}>${m?m+"<small>m</small>":"Off"}</button>`).join("")}</div></section>
 <section class="psec"><h3>Background sound <span>plays softly under the story</span></h3><div class="amblist" role="radiogroup" aria-label="Background sound">${AMB.map(([k,n])=>`<button type="button" class="pc" data-amb="${k}" aria-pressed="${k===amb.cur}">${n}</button>`).join("")}</div>
-<div class="pvol" id="pvol"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="vmeter" role="radiogroup" aria-label="Background volume">${["Quiet","Medium","Loud"].map((n,j)=>`<button type="button" class="pc" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></section>
+<div class="pvol" id="pvol"${amb.cur==="none"?" hidden":""}><span class="vl">Volume</span><div class="vmeter" role="radiogroup" aria-label="Background volume">${AMB_LV.map((n,j)=>`<button type="button" class="pc" data-lv="${j}" aria-pressed="${j===amb.lvl}">${n}</button>`).join("")}</div></div></section>
 </div></div>
 <audio id="paud" preload="metadata" playsinline></audio>`;
 document.body.appendChild(ply);
