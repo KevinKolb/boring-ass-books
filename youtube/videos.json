@@ -16,7 +16,10 @@
    }
   },
   "uploaded_on": "2026-12-07",
-  "thumbnail": "A-Christmas-Carol.jpg"
+  "thumbnail": "A-Christmas-Carol.jpg",
+  "youtube_ids": {
+   "a-christmas-carol.mp4": "pqhghlHBoSc"
+  }
  },
  "a-lady-s-life-in-the-rocky-mountains": {
   "computer": "HP_840_G10",
@@ -57,7 +60,10 @@
    }
   },
   "thumbnail": "Alices-Adventures-in-Wonderland.jpg",
-  "uploaded_on": "2026-12-07"
+  "uploaded_on": "2026-12-07",
+  "youtube_ids": {
+   "alice-s-adventures-in-wonderland.mp4": "cUei16DsH4M"
+  }
  },
  "anne-of-green-gables": {
   "computer": "HP_840_G10",
@@ -82,7 +88,11 @@
    }
   },
   "thumbnail": "Anne-of-Green-Gables.jpg",
-  "uploaded_on": "2026-12-10"
+  "uploaded_on": "2026-12-10",
+  "youtube_ids": {
+   "anne-of-green-gables-part1.mp4": "ws4nGdz0CRw",
+   "anne-of-green-gables-part2.mp4": "WPuSN4nkKoY"
+  }
  },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
@@ -101,7 +111,10 @@
    }
   },
   "thumbnail": "Around-the-World-in-80-Days.jpg",
-  "uploaded_on": "2026-12-07"
+  "uploaded_on": "2026-12-07",
+  "youtube_ids": {
+   "around-the-world-in-80-days.mp4": "3U5mFBIA_4Q"
+  }
  },
  "carmilla": {
   "computer": "elitebook0001",
@@ -120,7 +133,10 @@
    }
   },
   "thumbnail": "Carmilla.jpg",
-  "uploaded_on": "2026-12-07"
+  "uploaded_on": "2026-12-07",
+  "youtube_ids": {
+   "carmilla.mp4": "M2-fxsG8KpM"
+  }
  },
  "christmas-stories": {
   "computer": "KevinsSurface",
@@ -214,7 +230,10 @@
    }
   },
   "thumbnail": "Flatland.jpg",
-  "uploaded_on": "2026-12-10"
+  "uploaded_on": "2026-12-10",
+  "youtube_ids": {
+   "flatland.mp4": "qQfozWK9DFI"
+  }
  },
  "frankenstein": {
   "computer": "HP_840_G10",
@@ -233,7 +252,10 @@
    }
   },
   "uploaded_on": "2026-12-06",
-  "thumbnail": "Frankenstein.jpg"
+  "thumbnail": "Frankenstein.jpg",
+  "youtube_ids": {
+   "frankenstein.mp4": "XO-d7HaQAvE"
+  }
  },
  "ghost-stories-of-an-antiquary": {
   "computer": "elitebook0001",
@@ -538,7 +560,10 @@
    }
   },
   "thumbnail": "Peter-Pan.jpg",
-  "uploaded_on": "2026-12-07"
+  "uploaded_on": "2026-12-07",
+  "youtube_ids": {
+   "peter-pan.mp4": "utItvwGL0lk"
+  }
  },
  "pinocchio": {
   "computer": "HP_840_G10",
@@ -557,7 +582,10 @@
    }
   },
   "thumbnail": "Pinocchio.jpg",
-  "uploaded_on": "2026-12-10"
+  "uploaded_on": "2026-12-10",
+  "youtube_ids": {
+   "pinocchio.mp4": "xKurfUKCUDQ"
+  }
  },
  "pride-and-prejudice": {
   "computer": "elitebook0001",
@@ -1348,7 +1376,10 @@
    }
   },
   "thumbnail": "The-Picture-of-Dorian-Gray.jpg",
-  "uploaded_on": "2026-12-10"
+  "uploaded_on": "2026-12-10",
+  "youtube_ids": {
+   "the-picture-of-dorian-gray.mp4": "CIfOmF0s428"
+  }
  },
  "the-pilgrim-s-progress": {
   "computer": "elitebook0001",
@@ -1573,7 +1604,10 @@
    }
   },
   "thumbnail": "The-Time-Machine.jpg",
-  "uploaded_on": "2026-12-10"
+  "uploaded_on": "2026-12-10",
+  "youtube_ids": {
+   "the-time-machine.mp4": "UVOx_bP-1yc"
+  }
  },
  "the-velveteen-rabbit": {
   "computer": "KevinsSurface",
