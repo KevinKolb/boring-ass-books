@@ -7466,12 +7466,17 @@
     "r": "audio/the-arabian-nights/009.mp3",
     "d": 523.619,
     "t": "The Story of the Young King of the Black Isles"
+   },
+   {
+    "r": "audio/the-arabian-nights/010.mp3",
+    "d": 1771.123,
+    "t": "The Story of the Three Calenders, Sons of Kings, and of Five Ladies of Bagdad"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 74.7,
-  "note": "About 16% of the book is recorded so far (through The Story of the Young King of the Black Isles). One more chapter is added every 12 hours."
+  "size_mb": 96.1,
+  "note": "About 19% of the book is recorded so far (through The Story of the Three Calenders, Sons of Kings, and of Five Ladies of Bagdad). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
