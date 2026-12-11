@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Synthesize seamless-looping sleep ambience beds (rain, thunder, waves, fire...) with numpy/scipy.
-Usage: python3 tools/make_ambience.py OUT_DIR [track ...]   (needs ffmpeg for mp3 encoding)
-Every track is LOOP seconds long and loops with no audible seam (the tail is crossfaded into the head)."""
-import sys, os, subprocess
+Usage: python3 tools/make_ambience.py OUT_DIR [track ...] [--loop SECONDS] [--variants]   (needs ffmpeg)
+Every track is LOOP seconds long (default 900 = 15 minutes) and loops with no audible seam: the
+generator makes XF seconds extra and crossfades that tail into the head, so the last sample flows
+straight into the first. Each written file is decoded back and checked for exact length and a clean seam.
+--variants also writes NAME_m.mp3 and NAME_q.mp3, the pre-attenuated Medium/Quiet copies the site
+player uses on iPhone/iPad (where web volume control is ignored).
+Loudness: each file is levelled to the value in tools/ambience_levels.json (measured from the original
+3-minute tracks), so longer loops sound exactly as loud as the ones they replace."""
+import sys, os, json, subprocess, tempfile
 import numpy as np
 from scipy.signal import butter, sosfilt, lfilter
 
 SR = 44100
-LOOP = 180            # seconds per loop
+LOOP = 900            # seconds per loop (15 minutes; the first tracks were 180)
+if '--loop' in sys.argv:
+    i = sys.argv.index('--loop'); LOOP = int(sys.argv[i + 1]); del sys.argv[i:i + 2]
 XF = 6                # crossfade seconds used to make the loop seamless
 N = LOOP * SR
 M = (LOOP + XF) * SR  # generate a little extra, fold the tail onto the head
@@ -81,14 +89,19 @@ def thunderstorm():
     rain = rain_heavy() * 0.9
     out = rain.copy()
     t = np.arange(M) / SR
+    # Thunder about every 25-50 s at irregular times (the 3-minute loop had five fixed claps), each a
+    # different strength so no single clap stands out as "that one again".
+    starts, s = [], rng.uniform(10, 18)
+    while s < LOOP - 6:
+        starts.append(s); s += rng.uniform(25, 50)
     for chan in range(2):
         rumble = np.zeros(M)
-        for start in (14, 47, 83, 121, 158):
+        for start in starts:
             s = start + rng.uniform(-3, 3)
             length = rng.uniform(7, 12)
             idx = (t >= s) & (t < s + length)
             tt = t[idx] - s
-            env = (1 - np.exp(-tt * 2.5)) * np.exp(-tt / rng.uniform(2.2, 3.4))
+            env = (1 - np.exp(-tt * 2.5)) * np.exp(-tt / rng.uniform(2.2, 3.4)) * rng.uniform(0.55, 1.0)
             env *= 0.6 + 0.4 * slow(0.7, 1.0, n=len(tt))
             rumble[idx] += env * lp(noise(len(tt), 'brown'), rng.uniform(90, 160), 3)
         out[:, chan] += rumble / (np.abs(rumble).max() + 1e-9) * 3.5
@@ -130,8 +143,8 @@ def crickets():
         t = np.arange(M) / SR
         for _ in range(7):
             f = rng.uniform(4200, 5400)
-            pulse = rng.uniform(26, 36)                       # chirps per second
-            chirp_every = rng.uniform(0.9, 1.6)
+            pulse = round(rng.uniform(26, 36) * LOOP) / LOOP  # chirps per second (whole cycles per loop)
+            chirp_every = LOOP / round(LOOP / rng.uniform(0.9, 1.6))
             phase = rng.uniform(0, 1)
             gate = (((t / chirp_every + phase) % 1) < rng.uniform(0.35, 0.55)).astype(float)
             gate = lp(gate, 12, 1)
@@ -224,7 +237,7 @@ def night_train():
         rumble = hp(lp(noise(color='brown'), 160, 3), 35, 2) * 1.0 * (0.85 + 0.15 * np.sin(2 * np.pi * (1 / 9) * t + ch))
         body = bp(noise(color='pink'), 120, 600) * 0.25 * slow(6, 0.3)
         clacks = np.zeros(M)
-        period = LOOP / 95                                               # one rail joint every ~1.9 s (divides the loop)
+        period = LOOP / round(LOOP / 1.9)                                # one rail joint every ~1.9 s (divides the loop)
         for k in range(int((LOOP + XF) / period)):
             for off in (0.0, 0.13, 1.05, 1.18):                           # two axles per joint pair
                 at = max(0, int((k * period + off + rng.uniform(-0.01, 0.01)) * SR))
@@ -240,7 +253,7 @@ def cat_purr():
     """A cat purring on the bed: a ~26 Hz buzzy rumble that swells with each slow breath."""
     t = np.arange(M) / SR
     def one(ch):
-        breath_p = 2.6
+        breath_p = LOOP / round(LOOP / 2.6)                  # ~2.6 s, a whole number of breaths per loop
         ph = (t / breath_p) % 1
         breath = np.where(ph < 0.45, np.sin(np.pi * ph / 0.45), 0.55 * np.sin(np.pi * (ph - 0.45) / 0.55)) ** 1.5
         pulses = (np.sin(2 * np.pi * 26 * t) > 0.6).astype(float)
@@ -270,15 +283,78 @@ def finish(x, target_lufs=-28.0, peak_db=-1.5):
         x = x * 10 ** ((target_lufs - lufs(np.tanh(x / peak) * peak)) / 20)
     return np.tanh(x / peak) * peak
 
-def write_mp3(x, path):
+def write_mp3(x, path, kbps=112):
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-',
-                    '-codec:a', 'libmp3lame', '-b:a', '112k', path], input=pcm, check=True)
+                    '-codec:a', 'libmp3lame', '-b:a', '%dk' % kbps, path], input=pcm, check=True)
+
+def file_lufs(path):
+    r = subprocess.run(['ffmpeg', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True)
+    return float(r.stderr.decode().split('Integrated loudness:')[-1].split('I:')[1].split('LUFS')[0])
+
+def decode(path):
+    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-'],
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, '<i2').reshape(-1, 2).astype(float) / 32768
+
+def quiet_start(x):
+    """Rotate the finished loop so the file starts (and ends) where both channels are near silence.
+    Rotating a seamless loop keeps it seamless, and the mp3 encoder can then begin and end the file
+    without the tiny edge click it makes when a file starts on a loud low rumble (outerspace did this)."""
+    lvl = np.abs(x).sum(axis=1) + np.abs(np.diff(x, axis=0, append=x[:1])).sum(axis=1) * 20
+    return np.roll(x, -int(np.argmin(lvl)), axis=0)
+
+def seam_check(path, x):
+    """Decode the mp3 and play its end straight into its start, as a looping player does, and compare the
+    10 ms around that seam with the same 10 ms of the uncompressed loop x (continuous by construction).
+    A click shows as extra sample-to-sample roughness, a gap as lost level. Returns the roughness ratio."""
+    y = decode(path)
+    if abs(len(y) - N) > SR // 100:
+        raise SystemExit('%s: decoded %d samples, expected %d' % (path, len(y), N))
+    w = SR // 200
+    rough = lambda z: np.sqrt((np.diff(z, axis=0) ** 2).mean())
+    rms = lambda z: np.sqrt((z ** 2).mean())
+    k = rms(y) / rms(x)                                            # level difference between x and the mp3
+    ys, xs = np.concatenate([y[-w:], y[:w]]), np.concatenate([x[-w:], x[:w]]) * k
+    typical = np.median([rough(y[i:i + 2 * w]) for i in range(0, len(y) - 2 * w, len(y) // 3000)])
+    if rough(ys) > rough(xs) * 1.5 + typical * 0.5:
+        raise SystemExit('%s: click at the loop point (%.5f, source %.5f)' % (path, rough(ys), rough(xs)))
+    if rms(ys) < rms(xs) * 0.6 - 1e-5:
+        raise SystemExit('%s: gap or dip at the loop point (%.5f, source %.5f)' % (path, rms(ys), rms(xs)))
+    return rough(ys) / max(rough(xs), 1e-9)
+
+LEVELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ambience_levels.json')
+# 15-minute files at the old 112k/96k would add ~400 MB to the site and push GitHub Pages deploys back
+# toward the 10-minute timeout, so: 80k for the main file (desktop/Android player, YouTube videos and
+# Shorts), 56k for the iPhone Medium/Quiet copies, which always play quietly under the narration.
+VARIANTS = (('', 'full', 80), ('_m', 'm', 56), ('_q', 'q', 56))
+
+def write_levelled(x, path, target, kbps):
+    """Encode, measure the mp3 itself, and nudge the gain until it lands within 0.15 LU of target."""
+    g = 1.0
+    for _ in range(4):
+        write_mp3(x * g, path, kbps)
+        got = file_lufs(path)
+        if abs(got - target) <= 0.15: break
+        g *= 10 ** ((target - got) / 20)
+    return got, g
 
 if __name__ == '__main__':
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    names = sys.argv[2:] or list(TRACKS)
+    variants = '--variants' in sys.argv
+    args = [a for a in sys.argv[1:] if a != '--variants']
+    out = args[0]; os.makedirs(out, exist_ok=True)
+    names = args[1:] or list(TRACKS)
+    levels = json.load(open(LEVELS)) if os.path.exists(LEVELS) else {}
     for name in names:
-        x = finish(TRACKS[name]())
-        write_mp3(x, os.path.join(out, name + '.mp3'))
-        print('wrote', name)
+        x = quiet_start(finish(TRACKS[name]()))
+        lv = levels.get(name, {})
+        for suf, key, kbps in (VARIANTS if variants else VARIANTS[:1]):
+            path = os.path.join(out, name + suf + '.mp3')
+            if key in lv:
+                got, g = write_levelled(x, path, lv[key], kbps)
+            elif key == 'full':
+                write_mp3(x, path, kbps); got, g = file_lufs(path), 1.0
+            else:
+                raise SystemExit('no level for %s %s in %s' % (name, key, LEVELS))
+            ratio = seam_check(path, x * g)
+            print('wrote %s (%d s, %.1f LUFS, seam %.2fx as rough as the source)' % (os.path.basename(path), LOOP, got, ratio), flush=True)

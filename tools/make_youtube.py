@@ -293,7 +293,7 @@ def main():
          "-vf", "fade=t=in:st=0:d=3,fade=t=out:st=%d:d=%d" % (HOLD, FADE), "-t", str(INTRO)] + x264 + [intro])
     run(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=%dx%d:r=%d" % (W, H, FPS), "-t", str(BLACK)] + x264 + [black])
 
-    # Background: decode once to WAV so the 3-minute loop repeats with no gap.
+    # Background: decode once to WAV so the background loop repeats with no gap.
     ambwav = os.path.join(tmp, "amb.wav")
     run(["ffmpeg", "-y", "-i", repo_file("audio/ambience/%s.mp3" % amb, cache), "-ac", "2", "-ar", "44100", ambwav])
 
