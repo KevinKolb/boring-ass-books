@@ -1507,7 +1507,7 @@
    "the-scarlet-letter-part2.mp4"
   ],
   "made": "2026-12-07",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-scarlet-letter-part1.mp4": {
     "title": "The Scarlet Letter (Part 1 of 2) by Nathaniel Hawthorne | Audiobook for Sleep | Thunderstorm",
@@ -1520,15 +1520,13 @@
     "tags": "The Scarlet Letter, Nathaniel Hawthorne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, classic, historical, romance"
    }
   },
-  "download": {
-   "the-scarlet-letter-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/the-scarlet-letter-part1.mp4",
-   "the-scarlet-letter-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/the-scarlet-letter-part2.mp4",
-   "The-Scarlet-Letter.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/The-Scarlet-Letter.jpg"
-  },
   "thumbnail": "The-Scarlet-Letter.jpg",
   "youtube_ids": {
-   "the-scarlet-letter-part1.mp4": "wvomZaIoWgE"
-  }
+   "the-scarlet-letter-part1.mp4": "wvomZaIoWgE",
+   "the-scarlet-letter-part2.mp4": "HWFUX6iQSns"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-science-of-getting-rich": {
   "computer": "elitebook0001",
