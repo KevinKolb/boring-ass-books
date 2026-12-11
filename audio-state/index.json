@@ -7916,12 +7916,17 @@
     "r": "audio/the-arabian-nights/024.mp3",
     "d": 1736.531,
     "t": "The Story of the Barber's Fifth Brother"
+   },
+   {
+    "r": "audio/the-arabian-nights/025.mp3",
+    "d": 993.545,
+    "t": "The Story of the Barber's Sixth Brother"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 314.1,
-  "note": "About 43% of the book is recorded so far (through The Story of the Barber's Fifth Brother). One more chapter is added every 12 hours."
+  "size_mb": 326.1,
+  "note": "About 45% of the book is recorded so far (through The Story of the Barber's Sixth Brother). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
