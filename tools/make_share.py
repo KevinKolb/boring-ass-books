@@ -4,19 +4,25 @@
 For each book in BOOKS (index.html) this writes two files into books/<slug>/:
   share.jpg    1200 x 630 social card: the cover on its own art, title, author, year,
                the one-line description, and the site's name, tagline and address.
-  index.html   a tiny share page at https://boringassbooks.com/books/<slug>/ that carries
-               the Open Graph / X card tags for that book, then sends people on to the
-               book popup (/#book/<slug>). Link previews can't read tags from a #hash URL,
-               so this page is the link the Share button hands out.
+  index.html   the book's page at https://boringassbooks.com/books/<slug>/: Open Graph / X card
+               tags for link previews, plus a readable page with a Listen button into the
+               book popup (/#book/<slug>). Link previews and search engines can't read a #hash
+               URL, so this page is the link the Share button hands out and what Google lists.
 
 Safe to run any time: files are only rewritten when they change. A GitHub Action
 (.github/workflows/share-previews.yml) runs it on every push that adds or edits a book,
 so a new book gets its share card without anyone remembering to run this.
   --check   exit 1 if any book's share files are missing or out of date (writes nothing)
   --only <slug> [<slug> ...]   just these books
+  --pages-only   keep each share.jpg as it is and only rewrite the pages
+Published books get a real page (cover, description, chapters, related books, schema.org data)
+so search engines and AI assistants can find them; see tools/seo_common.py and tools/make_seo.py.
 """
 import glob, hashlib, html, io, json, os, random, re, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_common as seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://boringassbooks.com'
@@ -178,29 +184,27 @@ def card(b, sl):
     return out.getvalue()
 
 
-def page(b, sl, img_bytes):
+def page(b, sl, img_bytes, rec=None):
+    """The book's page. Published books get a real page that search engines and AI assistants can read
+    (Kevin, 2026-12-11: help people find the site on Google), with a big Listen button into the player.
+    Books not on the site yet keep the old tiny page: noindex, and straight on to /#book/<slug>."""
+    rec = seo.audio() if rec is None else rec
     e = lambda s: html.escape(s, quote=True)
     url = f'{SITE}/books/{sl}/'
     img = f'{SITE}/books/{sl}/share.jpg?v={hashlib.sha1(img_bytes).hexdigest()[:8]}'
-    title = f'{b["t"]} by {b["a"]} | Boring Ass Books'
+    live = seo.published(b, rec)
+    au = rec.get(sl)
+    title = f'{b["t"]} by {b["a"]}' + (', audiobook to fall asleep to' if live and au else '') + ' | Boring Ass Books'
     desc = b['h']
+    if live:
+        desc = (f'{b["t"]} by {b["a"]}, read aloud slowly in a calm voice so you can fall asleep. ' if au
+                else f'{b["t"]} by {b["a"]}, to read slowly before sleep. ') + b['h']
     alt = f'Cover of {b["t"]} by {b["a"]} ({year(b["y"])}) with the line: {b["h"]} Boring Ass Books: {TAGLINE}'
     cover = '/' + b['cover']
-    return f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Made by tools/make_share.py. Edit that script, not this file. -->
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.ico">
-<meta property="og:type" content="book">
+    og = f'''<meta property="og:type" content="book">
 <meta property="og:site_name" content="Boring Ass Books">
 <meta property="og:title" content="{e(b["t"])} by {e(b["a"])}">
-<meta property="og:description" content="{e(desc)}">
+<meta property="og:description" content="{e(b['h'])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta property="og:image:type" content="image/jpeg">
@@ -211,9 +215,22 @@ def page(b, sl, img_bytes):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@boringassbooks">
 <meta name="twitter:title" content="{e(b["t"])} by {e(b["a"])}">
-<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:description" content="{e(b['h'])}">
 <meta name="twitter:image" content="{img}">
-<meta name="twitter:image:alt" content="{e(alt)}">
+<meta name="twitter:image:alt" content="{e(alt)}">'''
+    if not live:
+        return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Made by tools/make_share.py. Edit that script, not this file. -->
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico">
+{og}
 <meta name="theme-color" content="#070b1d">
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b1d;color:#eceaf7;font:16px/1.5 system-ui,sans-serif;text-align:center}}img{{width:180px;border-radius:6px;box-shadow:0 12px 40px #000}}a{{color:#f2d08c}}</style>
 <script>location.replace("/#book/{sl}")</script>
@@ -224,11 +241,89 @@ def page(b, sl, img_bytes):
 </html>
 '''
 
+    # What's recorded, and the chapter list.
+    facts, chapters, total = [], '', 0
+    if au:
+        parts = au['parts']
+        total = sum(p.get('d') or 0 for p in parts)
+        done = (au.get('note') or '').startswith('Complete')
+        facts.append(f'Full audiobook, {seo.hm(total)}' if done else f'{seo.hm(total)} recorded so far, more added over time')
+        facts.append('Read slowly in a calm, quiet voice, with rain, ocean or a crackling fire in the background if you like')
+        lis = ''.join(f'<li>{e(p.get("t") or f"Part {i + 1}")}<span>{seo.hm(p.get("d") or 0)}</span></li>' for i, p in enumerate(parts))
+        chapters = f'<section><h2>{"Chapters" if done else "Recorded so far"}</h2><ol class="ch">{lis}</ol></section>'
+    facts.append('Read it in your browser, comfortably on your phone')
+    facts.append('Also as an eReader file (EPUB) and a printable PDF')
+    buy = b.get('buy') or {}
+    for k, label in (('paperback', 'Paperback'), ('hardcover', 'Hardcover')):
+        if buy.get(k):
+            facts.append(f'<a href="{e(buy[k])}" rel="sponsored nofollow noopener" target="_blank">{label} on Amazon</a>')
+    fl = ''.join(f'<li>{f if f.startswith("<a ") else e(f)}</li>' for f in facts)
+    shelves = seo.shelves_for(b)
+    shelf = ('<p class="shelf">Shelves: ' + ''.join(f'<a href="/{k}/">{e(lb)}</a>' for k, lb in shelves) + '</p>') if shelves else ''
+
+    # More books from this book's shelves.
+    allb = [x for x in books() if seo.published(x, rec) and x['t'] != b['t']]
+    tags = b.get('tags', [])
+    more = sorted(allb, key=lambda x: (-len(set(tags) & set(x.get('tags', []))), x['t']))[:6]
+    more_html = f'<section><h2>More books to fall asleep to</h2>{seo.grid(more)}</section>' if more else ''
+
+    author = {'@type': 'Person', 'name': b['a']}
+    data = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Book', '@id': url + '#book', 'name': b['t'], 'author': author, 'url': url, 'image': SITE + cover,
+         'description': b['h'], 'inLanguage': 'en', 'genre': tags,
+         'publisher': {'@type': 'Organization', 'name': 'Boring Ass Books', 'url': SITE + '/'},
+         'workExample': ([{'@type': 'Audiobook', 'name': b['t'], 'author': author, 'url': url, 'inLanguage': 'en',
+                           'duration': seo.iso_dur(total), 'bookFormat': 'https://schema.org/AudiobookFormat'}] if au else [])
+         + [{'@type': 'Book', 'name': b['t'], 'author': author, 'bookFormat': 'https://schema.org/EBook', 'inLanguage': 'en'}]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Boring Ass Books', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'All books', 'item': SITE + '/books/'},
+            {'@type': 'ListItem', 'position': 3, 'name': b['t'], 'item': url}]}]}
+
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Made by tools/make_share.py. Edit that script, not this file. -->
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+{seo.HEAD_COMMON}
+{og}
+{seo.ld(data)}
+{seo.CSS}
+</head>
+<body>
+{seo.top()}
+<main class="wrap">
+<article class="book">
+<img class="cov" src="{e(cover)}" alt="Cover of {e(b["t"])} by {e(b["a"])}" width="400" height="600">
+<div>
+<p class="eyebrow">{"Audiobook to fall asleep to" if au else "A book to fall asleep to"}</p>
+<h1>{e(b["t"])}</h1>
+<p class="by">{e(b["a"])} · {year(b["y"])}</p>
+<p class="hook">{e(b["h"])}</p>
+<p class="cta">{f'<a class="btn" href="/#listen/{sl}">Listen now</a><a class="btn2" href="/#read/{sl}">Read it</a>' if au else f'<a class="btn" href="/#read/{sl}">Read it</a>'}<a class="btn2" href="/#book/{sl}">All options</a></p>
+<ul class="facts">{fl}</ul>
+{shelf}
+</div>
+</article>
+{chapters}
+{more_html}
+</main>
+{seo.foot()}
+</body>
+</html>
+'''
+
 
 def main():
     args = sys.argv[1:]
     check = '--check' in args
     only = set(args[args.index('--only') + 1:]) if '--only' in args else None
+    pages_only = '--pages-only' in args  # reuse each share.jpg as it is (quick, and no Pillow work)
+    rec = seo.audio()
     stale = []
     for b in books():
         sl = slug(b['t'])
@@ -238,8 +333,9 @@ def main():
         if not os.path.isfile(os.path.join(ROOT, b['cover'])):
             print(f'skip {sl}: no cover yet ({b["cover"]})')
             continue
-        img = card(b, sl)
-        want = {'share.jpg': img, 'index.html': page(b, sl, img).encode('utf-8')}
+        jp = os.path.join(folder, 'share.jpg')
+        img = open(jp, 'rb').read() if pages_only and os.path.exists(jp) else card(b, sl)
+        want = {'share.jpg': img, 'index.html': page(b, sl, img, rec).encode('utf-8')}
         for name, data in want.items():
             p = os.path.join(folder, name)
             have = open(p, 'rb').read() if os.path.exists(p) else None

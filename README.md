@@ -9,7 +9,7 @@ Now you can fall asleep to them all over again. Free classic books. Modern dark 
 - `assets/`: site icons and logo.
 - `tools/build_books.py`: builds the PDF and EPUB for every title from public domain plain text.
 - `tools/make_next_audio.py`: appends the next ~5 pages of Frankenstein as quiet female narration (Kokoro TTS).
-- `robots.txt` and a `noindex` tag ask search engines not to list the site.
+- `robots.txt` welcomes search engines (except /admin/ and /get/) and points to `sitemap.xml`; `llms.txt` describes the site for AI assistants. Both, and /books/, are written by `tools/make_seo.py`.
 
 ## Titles
 Pride and Prejudice, Frankenstein, Dracula, Moby-Dick, The Strange Case of Dr Jekyll and Mr Hyde, Walden, Wuthering Heights, Peter Pan, Great Expectations, The Picture of Dorian Gray, The Wonderful Wizard of Oz, Carmilla, The Time Machine, Alice’s Adventures in Wonderland, The Wind in the Willows, The Secret Garden, Grimms’ Fairy Tales, The Adventures of Sherlock Holmes, A Christmas Carol, Treasure Island, The Great Gatsby, Winnie-the-Pooh, Tarzan of the Apes, The Adventures of Tom Sawyer, Adventures of Huckleberry Finn, Meditations, Don Quixote, Around the World in 80 Days, The Count of Monte Cristo, Crime and Punishment, War and Peace, Gulliver’s Travels, Les Misérables, The Scarlet Letter, Heidi, Anne of Green Gables, Jane Eyre, Robinson Crusoe, The Jungle Book, The Autobiography of Benjamin Franklin, The Science of Getting Rich, The Art of War, The Prince, The Art of Public Speaking, The Interpretation of Dreams, The Crowd. Audio is AI-generated; only the first part of Frankenstein is recorded so far.

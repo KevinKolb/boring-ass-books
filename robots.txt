@@ -1,20 +1,8 @@
+# Boring Ass Books: search engines, AI assistants and link-preview bots are welcome.
+# Kevin (2026-12-11): help people find the site on Google and in AI answers.
 User-agent: *
-Disallow: /
-
-User-agent: *
-Disallow: /admin/
-
-# Link-preview bots (not search engines) may read pages so shared links show the book's card.
-User-agent: Twitterbot
-User-agent: facebookexternalhit
-User-agent: Facebot
-User-agent: LinkedInBot
-User-agent: Slackbot-LinkExpanding
-User-agent: Discordbot
-User-agent: TelegramBot
-User-agent: WhatsApp
-User-agent: Pinterestbot
-User-agent: redditbot
 Allow: /
 Disallow: /admin/
 Disallow: /get/
+
+Sitemap: https://boringassbooks.com/sitemap.xml

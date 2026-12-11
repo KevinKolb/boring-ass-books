@@ -5,8 +5,8 @@ Each filter pill on the home page (Christmas, Adventure, Full audio, ...) gets i
 at https://boringassbooks.com/<name>/ (e.g. /christmas/, /science-fiction/, /full/):
   <name>/share.jpg    1200 x 630 social card: a fan of covers from that category, its name,
                       a line about it, and the site's name, tagline and address.
-  <name>/index.html   a tiny page with that category's Open Graph / X card tags, which sends
-                      people on to the home page with the filter on (/?f=<name>).
+  <name>/index.html   the shelf's page: Open Graph / X card tags, a readable list of its books
+                      (for search engines too) and a button to the home page with the filter on (/?f=<name>).
 Link previews can't see ?f= (they all show the home page card), so the Share button hands out
 these pages instead. Same look as the book cards (tools/make_share.py).
 
@@ -19,6 +19,7 @@ import hashlib, html, io, json, os, random, re, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_common as seo  # noqa: E402
 from make_share import ROOT, SITE, W, H, NAVY, INK, MUTE, GOLD, TAGLINE, slug, books, fraunces, inter, fit, cover_fill  # noqa: E402
 
 MARK = 'Made by tools/make_category_share.py'
@@ -196,6 +197,8 @@ def card(key, heading, desc, bs):
 
 
 def page(key, heading, title, desc, bs, img_bytes):
+    """The shelf's page: link-preview tags plus a readable list of its books (each linking to its
+    book page) and a button into the home page with the filter on (/?f=<key>)."""
     e = lambda s: html.escape(s, quote=True)
     url = f'{SITE}/{key}/'
     img = f'{SITE}/{key}/share.jpg?v={hashlib.sha1(img_bytes).hexdigest()[:8]}'
@@ -203,6 +206,9 @@ def page(key, heading, title, desc, bs, img_bytes):
     names = ', '.join(b['t'] for b in bs[:4])
     alt = f'{heading} at Boring Ass Books' + (f': covers of {names}' if names else '') + f'. {TAGLINE}'
     full = f'{title} | Boring Ass Books'
+    others = ''.join(f'<li><a href="/{k}/">{e(lb)}</a></li>' for _, k, lb in seo.filters() if k != key)
+    data = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': url, 'description': desc,
+            'isPartOf': {'@type': 'WebSite', 'name': 'Boring Ass Books', 'url': SITE + '/'}, 'mainEntity': seo.item_list(bs)}
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -211,9 +217,8 @@ def page(key, heading, title, desc, bs, img_bytes):
 <!-- {MARK}. Edit that script, not this file. -->
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.ico">
+{seo.HEAD_COMMON}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boring Ass Books">
 <meta property="og:title" content="{e(title)}">
@@ -230,12 +235,22 @@ def page(key, heading, title, desc, bs, img_bytes):
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{img}">
 <meta name="twitter:image:alt" content="{e(alt)}">
-<meta name="theme-color" content="#070b1d">
-<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b1d;color:#eceaf7;font:16px/1.5 system-ui,sans-serif;text-align:center}}a{{color:#f2d08c}}</style>
-<script>location.replace("{go}"+location.hash)</script>
+{seo.ld(data)}
+{seo.CSS}
 </head>
 <body>
-<main><p><a href="{go}">{e(heading)} at Boring Ass Books</a></p></main>
+{seo.top()}
+<main class="wrap">
+<div class="intro">
+<p class="eyebrow">Boring Ass Books</p>
+<h1>{e(title)}</h1>
+<p>{e(desc)}</p>
+<p class="cta"><a class="btn" href="{go}">Open the shelf in the player</a></p>
+</div>
+<section><h2>{len(bs)} book{"" if len(bs) == 1 else "s"}</h2>{seo.grid(bs)}</section>
+<section><h2>Other shelves</h2><ul class="shelves"><li><a href="/books/">All books</a></li>{others}</ul></section>
+</main>
+{seo.foot()}
 </body>
 </html>
 '''
@@ -258,7 +273,8 @@ def main():
         heading, title, desc = WORDS.get(key, (label, f'{label} books to fall asleep to',
                                                f'{label} books read aloud slowly, in a quiet voice, so you can fall asleep.'))
         bs = members(f)
-        img = card(key, heading, desc, bs)
+        jp = os.path.join(folder, 'share.jpg')
+        img = open(jp, 'rb').read() if '--pages-only' in args and os.path.exists(jp) else card(key, heading, desc, bs)
         want = {'share.jpg': img, 'index.html': page(key, heading, title, desc, bs, img).encode('utf-8')}
         for name, data in want.items():
             p = os.path.join(folder, name)
