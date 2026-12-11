@@ -204,4 +204,21 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        if 'quota' not in str(e).lower():
+            raise
+        # The day's YouTube API limit is shared with the uploads; keep the last numbers and try again next run.
+        print("YouTube's daily API limit is used up; insights keep their last numbers until the next run.")
+        out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
+        old = os.path.join(ROOT, 'youtube', 'insights.json')
+        if out and out != old:
+            if os.path.exists(old):
+                import shutil
+                shutil.copyfile(old, out)
+            else:
+                with open(out, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump({'channel': {}, 'videos': [], 'analytics_error':
+                               "YouTube's daily API limit was used up; numbers come with the next run."}, f, indent=1)
+                    f.write('\n')
