@@ -842,7 +842,7 @@
    "the-art-of-war.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-art-of-war.mp4": {
     "title": "The Art of War by Sun Tzu | Full Audiobook for Sleep | Downpour | Black Screen",
@@ -850,11 +850,12 @@
     "tags": "The Art of War, Sun Tzu, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, philosophy, historical, short, business"
    }
   },
-  "download": {
-   "the-art-of-war.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-war/the-art-of-war.mp4",
-   "The-Art-of-War.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-war/The-Art-of-War.jpg"
+  "thumbnail": "The-Art-of-War.jpg",
+  "youtube_ids": {
+   "the-art-of-war.mp4": "ghngRQvRQeM"
   },
-  "thumbnail": "The-Art-of-War.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-autobiography-of-benjamin-franklin": {
   "computer": "HP_840_G10",
