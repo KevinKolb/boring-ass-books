@@ -568,7 +568,10 @@
    "persuasion-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-persuasion/persuasion-part2.mp4",
    "Persuasion.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-persuasion/Persuasion.jpg"
   },
-  "thumbnail": "Persuasion.jpg"
+  "thumbnail": "Persuasion.jpg",
+  "youtube_ids": {
+   "persuasion-part1.mp4": "uf9XmEIAV4w"
+  }
  },
  "peter-pan": {
   "computer": "HP_840_G10",
