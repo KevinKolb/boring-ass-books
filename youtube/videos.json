@@ -312,7 +312,7 @@
    "great-expectations-part3.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "great-expectations-part1.mp4": {
     "title": "Great Expectations (Part 1 of 3) by Charles Dickens | Audiobook for Sleep | Brown noise",
@@ -330,17 +330,14 @@
     "tags": "Great Expectations, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, victorian, long, coming of age"
    }
   },
-  "download": {
-   "great-expectations-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part1.mp4",
-   "great-expectations-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part2.mp4",
-   "great-expectations-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part3.mp4",
-   "Great-Expectations.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/Great-Expectations.jpg"
-  },
   "thumbnail": "Great-Expectations.jpg",
   "youtube_ids": {
    "great-expectations-part1.mp4": "WqDYoXVmMRk",
-   "great-expectations-part2.mp4": "JT8bmi4PJxk"
-  }
+   "great-expectations-part2.mp4": "JT8bmi4PJxk",
+   "great-expectations-part3.mp4": "W9TlfoZxWR8"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
