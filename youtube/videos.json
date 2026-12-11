@@ -790,7 +790,7 @@
    "the-adventures-of-tom-sawyer.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-adventures-of-tom-sawyer.mp4": {
     "title": "The Adventures of Tom Sawyer by Mark Twain | Full Audiobook for Sleep | Fan | Black Screen",
@@ -798,11 +798,12 @@
     "tags": "The Adventures of Tom Sawyer, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, adventure, classic, humor"
    }
   },
-  "download": {
-   "the-adventures-of-tom-sawyer.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-tom-sawyer/the-adventures-of-tom-sawyer.mp4",
-   "The-Adventures-of-Tom-Sawyer.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-adventures-of-tom-sawyer/The-Adventures-of-Tom-Sawyer.jpg"
+  "thumbnail": "The-Adventures-of-Tom-Sawyer.jpg",
+  "youtube_ids": {
+   "the-adventures-of-tom-sawyer.mp4": "8BhjsUTMAA8"
   },
-  "thumbnail": "The-Adventures-of-Tom-Sawyer.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-art-of-public-speaking": {
   "computer": "KevinsSurface",
