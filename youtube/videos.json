@@ -1761,7 +1761,7 @@
    "three-men-in-a-boat.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "three-men-in-a-boat.mp4": {
     "title": "Three Men in a Boat by Jerome K. Jerome | Full Audiobook for Sleep | Rain | Black Screen",
@@ -1769,11 +1769,12 @@
     "tags": "Three Men in a Boat, Jerome K. Jerome, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, comedy, travel, river"
    }
   },
-  "download": {
-   "three-men-in-a-boat.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-three-men-in-a-boat/three-men-in-a-boat.mp4",
-   "Three-Men-in-a-Boat.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-three-men-in-a-boat/Three-Men-in-a-Boat.jpg"
+  "thumbnail": "Three-Men-in-a-Boat.jpg",
+  "youtube_ids": {
+   "three-men-in-a-boat.mp4": "lPTFTBd3TZk"
   },
-  "thumbnail": "Three-Men-in-a-Boat.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "through-the-looking-glass": {
   "computer": "HP_840_G10",
