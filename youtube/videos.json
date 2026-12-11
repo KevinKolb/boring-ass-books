@@ -1384,7 +1384,10 @@
    "the-odyssey-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/the-odyssey-part2.mp4",
    "The-Odyssey.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-odyssey/The-Odyssey.jpg"
   },
-  "thumbnail": "The-Odyssey.jpg"
+  "thumbnail": "The-Odyssey.jpg",
+  "youtube_ids": {
+   "the-odyssey-part1.mp4": "rVUCPZKkfks"
+  }
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
