@@ -1,0 +1,47 @@
+# Every 3 hours, pulls the channel's numbers from the YouTube Data and Analytics APIs into
+# youtube/insights.json (tools/yt_insights.py). The admin page admin/youtube.html shows them.
+# Uses the same secrets as "YouTube upload (private)": YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+# Watch time, traffic sources and search terms also need the "YouTube Analytics API" switched on
+# in the same Google Cloud project; without it the page shows views, likes and comments only.
+name: YouTube insights
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: youtube-insights
+  cancel-in-progress: false
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /youtube/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Pull numbers and commit
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git config user.name "YouTube insights"
+          git config user.email "audio@boringassbooks.com"
+          python3 tools/yt_insights.py --out /tmp/insights.json
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            cp /tmp/insights.json youtube/insights.json
+            git add youtube/insights.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "YouTube: insights update"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "push raced another commit, retrying"; sleep $((i * 7))
+          done
+          exit 1

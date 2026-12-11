@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Pull the channel's YouTube numbers into youtube/insights.json, for the admin page admin/youtube.html.
+
+  python3 tools/yt_insights.py [--out youtube/insights.json]
+
+From the YouTube Data API (scope youtube): every upload on the channel, public or private, with its title,
+privacy, publish date, length, views, likes and comments, plus the channel's subscribers and total views.
+From the YouTube Analytics API (same sign-in; the API must be switched on in the Google Cloud project):
+per video lifetime and last-28-day views and watch time, average view duration and % watched, subscribers
+gained, shares; the channel's day-by-day numbers for 90 days; traffic sources, YouTube search terms,
+countries and devices for the last 28 days. If Analytics can't be reached, the file says why in
+"analytics_error" and the page shows the Data API numbers only.
+
+Each video is matched to its book through youtube/videos.json ("youtube_ids") and youtube/shorts.json
+("youtube_id"). Uses a handful of API quota units per run (uploads cost 1,600 each, so this is nothing).
+Needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Run by the "YouTube insights" workflow.
+"""
+import argparse, datetime, json, os, re, sys, urllib.parse, urllib.request, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import yt_api_upload as up                          # the Google sign-in
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = 'https://www.googleapis.com/youtube/v3/'
+ANALYTICS = 'https://youtubeanalytics.googleapis.com/v2/reports'
+
+
+def get(url, params):
+    req = urllib.request.Request(url + '?' + urllib.parse.urlencode(params),
+                                 headers={'Authorization': 'Bearer ' + up.token()})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        t = e.read().decode()
+        try:
+            msg = json.loads(t)['error']['message']
+        except Exception:
+            msg = t[:300]
+        raise RuntimeError('%s (%s)' % (re.sub(r'<[^>]+>', '', msg)[:400], e.code))
+
+
+def data(path, params):
+    return get(DATA + path, params)
+
+
+def pages(path, params):
+    params = dict(params, maxResults=50)
+    while True:
+        j = data(path, params)
+        yield from j.get('items', [])
+        if not j.get('nextPageToken'):
+            return
+        params['pageToken'] = j['nextPageToken']
+
+
+def seconds(iso):
+    m = re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', iso or '')
+    if not m:
+        return 0
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return ((d * 24 + h) * 60 + mi) * 60 + s
+
+
+def report(start, end, metrics, dimensions=None, sort=None, filters=None, max_results=None):
+    p = {'ids': 'channel==MINE', 'startDate': start, 'endDate': end, 'metrics': metrics}
+    if dimensions: p['dimensions'] = dimensions
+    if sort: p['sort'] = sort
+    if filters: p['filters'] = filters
+    if max_results: p['maxResults'] = max_results
+    j = get(ANALYTICS, p)
+    cols = [c['name'] for c in j.get('columnHeaders', [])]
+    return [dict(zip(cols, r)) for r in j.get('rows', []) or []]
+
+
+def book_map():
+    """YouTube id -> (book slug, 'video'|'short', part number or None)."""
+    m = {}
+    def load(f):
+        p = os.path.join(ROOT, 'youtube', f)
+        return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    for slug, e in load('videos.json').items():
+        files = e.get('files') or []
+        for f, vid in (e.get('youtube_ids') or {}).items():
+            part = None
+            mm = re.search(r'part-?(\d+)', f, re.I)
+            if mm: part = int(mm.group(1))
+            elif len(files) > 1 and f in files: part = files.index(f) + 1
+            m[vid] = (slug, 'video', part)
+    for slug, e in load('shorts.json').items():
+        if e.get('youtube_id'):
+            m[e['youtube_id']] = (slug, 'short', None)
+    return m
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(ROOT, 'youtube', 'insights.json'))
+    a = ap.parse_args()
+    today = datetime.date.today()
+    out = {'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'channel': {}, 'videos': [],
+           'daily': [], 'traffic': [], 'search': [], 'countries': [], 'devices': [], 'analytics_error': None}
+
+    ch = data('channels', {'part': 'snippet,statistics,contentDetails', 'mine': 'true'})['items'][0]
+    st = ch.get('statistics', {})
+    out['channel'] = {'id': ch['id'], 'title': ch['snippet']['title'],
+                      'handle': ch['snippet'].get('customUrl', ''),
+                      'started': ch['snippet'].get('publishedAt', '')[:10],
+                      'subscribers': int(st.get('subscriberCount', 0)), 'views': int(st.get('viewCount', 0)),
+                      'videos': int(st.get('videoCount', 0))}
+    uploads = ch['contentDetails']['relatedPlaylists']['uploads']
+    ids = [it['contentDetails']['videoId'] for it in pages('playlistItems', {'part': 'contentDetails', 'playlistId': uploads})]
+
+    books = book_map()
+    vids = {}
+    for i in range(0, len(ids), 50):
+        j = data('videos', {'part': 'snippet,contentDetails,statistics,status', 'id': ','.join(ids[i:i + 50])})
+        for v in j.get('items', []):
+            s, st = v['snippet'], v.get('statistics', {})
+            secs = seconds(v['contentDetails'].get('duration'))
+            slug, kind, part = books.get(v['id'], (None, None, None))
+            if not kind:
+                kind = 'short' if secs <= 180 and '#shorts' in (s.get('title', '') + s.get('description', '')).lower() else 'video'
+            th = s.get('thumbnails', {})
+            vids[v['id']] = {
+                'id': v['id'], 'title': s.get('title', ''), 'book': slug, 'kind': kind, 'part': part,
+                'privacy': v.get('status', {}).get('privacyStatus', ''),
+                'published': s.get('publishedAt', '')[:10], 'seconds': secs,
+                'thumb': (th.get('medium') or th.get('default') or {}).get('url', ''),
+                'views': int(st.get('viewCount', 0)), 'likes': int(st.get('likeCount', 0)),
+                'comments': int(st.get('commentCount', 0)),
+            }
+
+    # ---- Analytics (optional) ----
+    start = out['channel']['started'] or '2020-01-01'
+    end = today.isoformat()
+    d28 = (today - datetime.timedelta(days=28)).isoformat()
+    d90 = (today - datetime.timedelta(days=90)).isoformat()
+    errs = []
+
+    def tryit(name, fn):
+        try:
+            fn()
+        except Exception as e:
+            errs.append('%s: %s' % (name, e))
+
+    def per_video():
+        keys = list(vids)
+        for i in range(0, len(keys), 200):
+            f = 'video==' + ','.join(keys[i:i + 200])
+            for r in report(start, end, 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,'
+                            'subscribersGained,shares', 'video', '-views', f, 200):
+                v = vids.get(r['video'])
+                if v:
+                    v.update(watch_min=round(r['estimatedMinutesWatched']), avg_sec=round(r['averageViewDuration']),
+                             avg_pct=round(r['averageViewPercentage'], 1), subs=int(r['subscribersGained']),
+                             shares=int(r['shares']))
+            for r in report(d28, end, 'views,estimatedMinutesWatched', 'video', '-views', f, 200):
+                v = vids.get(r['video'])
+                if v:
+                    v.update(views28=int(r['views']), watch28_min=round(r['estimatedMinutesWatched']))
+
+    def daily():
+        out['daily'] = [{'date': r['day'], 'views': int(r['views']), 'watch_min': round(r['estimatedMinutesWatched']),
+                         'subs': int(r['subscribersGained']), 'lost': int(r['subscribersLost'])}
+                        for r in report(d90, end, 'views,estimatedMinutesWatched,subscribersGained,subscribersLost',
+                                        'day', 'day')]
+
+    def traffic():
+        out['traffic'] = [{'source': r['insightTrafficSourceType'], 'views': int(r['views']),
+                           'watch_min': round(r['estimatedMinutesWatched'])}
+                          for r in report(d28, end, 'views,estimatedMinutesWatched', 'insightTrafficSourceType', '-views')]
+
+    def search():
+        out['search'] = [{'term': r['insightTrafficSourceDetail'], 'views': int(r['views']),
+                          'watch_min': round(r['estimatedMinutesWatched'])}
+                         for r in report(d28, end, 'views,estimatedMinutesWatched', 'insightTrafficSourceDetail',
+                                         '-views', 'insightTrafficSourceType==YT_SEARCH', 25)]
+
+    def countries():
+        out['countries'] = [{'country': r['country'], 'views': int(r['views']),
+                             'watch_min': round(r['estimatedMinutesWatched'])}
+                            for r in report(d28, end, 'views,estimatedMinutesWatched', 'country', '-views', None, 50)]
+
+    def devices():
+        out['devices'] = [{'device': r['deviceType'], 'views': int(r['views']),
+                           'watch_min': round(r['estimatedMinutesWatched'])}
+                          for r in report(d28, end, 'views,estimatedMinutesWatched', 'deviceType', '-views')]
+
+    tryit('per video', per_video)
+    if not errs:            # the same failure would repeat for every report
+        for n, fn in (('daily', daily), ('traffic', traffic), ('search', search),
+                      ('countries', countries), ('devices', devices)):
+            tryit(n, fn)
+    if errs:
+        out['analytics_error'] = ' | '.join(errs)[:1200]
+        print('Analytics:', out['analytics_error'])
+
+    out['videos'] = sorted(vids.values(), key=lambda v: v['published'], reverse=True)
+    with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    print('%d videos, channel %s subscribers, %s views' % (len(vids), out['channel']['subscribers'], out['channel']['views']))
+
+
+if __name__ == '__main__':
+    main()
