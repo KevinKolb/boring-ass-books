@@ -838,6 +838,35 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "the-arabian-nights": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-arabian-nights",
+  "ambience": "thunderstorm",
+  "files": [
+   "the-arabian-nights-part1.mp4",
+   "the-arabian-nights-part2.mp4"
+  ],
+  "made": "2026-12-11",
+  "uploaded": false,
+  "paste": {
+   "the-arabian-nights-part1.mp4": {
+    "title": "The Arabian Nights (Part 1 of 2) by Andrew Lang | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-arabian-nights/\nMore sleepy books: https://boringassbooks.com\n\nThe Arabian Nights by Andrew Lang (1898), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nScheherazade stays alive by telling the Sultan a cliffhanger every night. Sindbad, Aladdin, genies and an enchanted horse, gently retold by Andrew Lang. The original bedtime story.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-arabian-nights/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface\n7:08 The Arabian Nights\n18:13 The Story of the Merchant and the Genius\n30:18 The Story of the First Old Man and of the Hind\n39:35 The Story of the Second Old Man, and of the Two Black Dogs\n48:38 The Story of the Fisherman\n58:11 The Story of the Greek King and the Physician Douban\n1:03:42 The Story of the Husband and the Parrot\n1:07:29 The Story of the Vizir Who Was Punished\n1:33:27 The Story of the Young King of the Black Isles\n1:42:11 The Story of the Three Calenders, Sons of Kings, and of Five Ladies of Bagdad\n2:11:42 The Story of the First Calender, Son of a King\n2:28:16 The Story of the Second Calendar, Son of a King\n2:51:27 The Story of the Envious Man and of Him Who Was Envied\n3:27:32 The Story of the Third Calendar, Son of a King\n4:06:31 The Seven Voyages of Sindbad the Sailor\n4:15:01 First Voyage\n4:29:21 Second Voyage\n4:45:39 Third Voyage\n5:06:55 Fourth Voyage\n5:28:26 Fifth Voyage\n5:43:29 Sixth Voyage\n6:03:14 Seventh and Last Voyage\n6:19:57 The Little Hunchback\n6:43:30 The Story of the Barber's Fifth Brother\n7:12:26 The Story of the Barber's Sixth Brother\n7:29:00 The Adventures of Prince Camaralzaman and the Princess Badoura\n9:22:19 Noureddin and the Fair Persian\n10:26:41 Aladdin and the Wonderful Lamp\n11:10:42 The Adventures of Haroun-al-Raschid, Caliph of Bagdad",
+    "tags": "The Arabian Nights, Andrew Lang, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, fairy tales, mythology, adventure"
+   },
+   "the-arabian-nights-part2.mp4": {
+    "title": "The Arabian Nights (Part 2 of 2) by Andrew Lang | Audiobook for Sleep | Thunderstorm",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-arabian-nights/\nMore sleepy books: https://boringassbooks.com\n\nThe Arabian Nights by Andrew Lang (1898), read slowly by a quiet voice with thunderstorm softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nScheherazade stays alive by telling the Sultan a cliffhanger every night. Sindbad, Aladdin, genies and an enchanted horse, gently retold by Andrew Lang. The original bedtime story.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-arabian-nights/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Story of the Blind Baba-Abdalla\n21:06 The Story of Sidi-Nouman\n54:17 The Story of Ali Colia, Merchant of Bagdad\n1:23:22 The Enchanted Horse\n2:30:33 The Story of Two Sisters Who Were Jealous of Their Younger Sister",
+    "tags": "The Arabian Nights, Andrew Lang, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, fairy tales, mythology, adventure"
+   }
+  },
+  "download": {
+   "the-arabian-nights-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/the-arabian-nights-part1.mp4",
+   "the-arabian-nights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/the-arabian-nights-part2.mp4",
+   "The-Arabian-Nights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/The-Arabian-Nights.jpg"
+  },
+  "thumbnail": "The-Arabian-Nights.jpg"
+ },
  "the-art-of-public-speaking": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-art-of-public-speaking",
