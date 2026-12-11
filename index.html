@@ -1107,15 +1107,18 @@ function fmtQS(){const k=fKey(fmt);return k?"?f="+encodeURIComponent(k):""}
 function setFmt(f,noUrl){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render();
   if(!noUrl)try{const q=new URLSearchParams(location.search),k=fKey(f);if(k)q.set("f",k);else q.delete("f");const s=q.toString();history.replaceState(history.state,"",location.pathname+(s?"?"+s:"")+location.hash)}catch(e){}}
 (function(){try{const k=(new URLSearchParams(location.search).get("f")||"").toLowerCase();if(!k)return;const c=[...document.querySelectorAll(".chip")].find(x=>fKey(x.dataset.f)===k);if(c)fmt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===fmt))}catch(e){}})();
-/* With a genre filter on (from the link or a tab click), the hero shows a book from that genre when one of the hero pictures fits (e.g. ?f=christmas shows A Christmas Carol). The first pick is kept to go back to on All. */
-const hero0=window.__hn;
-function heroFor(f,redraw){try{const HS=window.__HS||{},ks=Object.keys(HS);let k=hero0;
-  if(f.startsWith("tag:")){const tg=f.slice(4),ok=ks.filter(h=>BOOKS.some(b=>live(b)&&b.tags.includes(tg)&&HS[h].split("/")[0]===slug(b.t)));if(ok.length)k=ok.includes(window.__hn)?window.__hn:ok[Math.floor(Math.random()*ok.length)]}
-  if(!k||k===window.__hn||!HS[k])return;
+/* The hero follows the filter: opening a ?f= link or clicking a filter pill shows a random hero picture from that category (a different one on each click when there's a choice). ?f=christmas shows A Christmas Carol. Categories with no hero picture keep the current one. */
+function heroFor(f,redraw){try{const HS=window.__HS||{},ks=Object.keys(HS);
+  const fit=b=>f==="all"?true:f==="full"?!!b.audioComplete:f.startsWith("tag:")?b.tags.includes(f.slice(4)):!!b.files[f];
+  let ok=ks.filter(h=>BOOKS.some(b=>live(b)&&fit(b)&&HS[h].split("/")[0]===slug(b.t)));
+  if(redraw&&ok.length>1)ok=ok.filter(h=>h!==window.__hn);
+  if(!ok.length)return;const k=ok[Math.floor(Math.random()*ok.length)];
+  if(k===window.__hn)return;
   window.__hn=k;window.__he=(window.__Hall||{})[k];window.__hp=(window.__HPall||{})[k];
+  try{localStorage.setItem("bab_hero_last",k)}catch(e){}
   document.documentElement.style.setProperty("--hero","url('books/"+HS[k]+"')");
   if(redraw){if(window.__heroFit&&window.__heroSpec)window.__heroFit(window.__heroSpec());if(window.__nowShow)window.__nowShow()}}catch(e){}}
-heroFor(fmt,false);
+if(fmt!=="all")heroFor(fmt,false);
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{setFmt(c.dataset.f);heroFor(c.dataset.f,true)}));
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
   const n=a.dataset.nav;
@@ -1157,7 +1160,7 @@ const first=FREE_LISTEN&&Object.values(m).find(a=>a&&a.parts&&a.parts.length&&a.
 return (first?fetch(MEDIA+"/"+first.parts[0].r,{method:"HEAD"}).then(r=>r.ok,()=>false):Promise.resolve(false)).then(open=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
 if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!full;b.hasFull=full;b.parts=full?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+(tok?"?t="+encodeURIComponent(tok):"")})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
 else b.parts=a.parts;
-b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;if(!ch)render();if(ch){render();
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;if(fmt==="full"&&new URLSearchParams(location.search).get("f")==="full")heroFor("full",true);if(!ch)render();if(ch){render();
 /* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
 if(!ply.hidden&&PA.paused)P.slug="";/* player opened before the list arrived: reload it with the right audio */
 if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
