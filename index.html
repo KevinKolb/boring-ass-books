@@ -1297,6 +1297,10 @@ window.__heroEditing=true;document.title='Hero adjuster';var _ns=document.create
 var LAB={phone:'Phone',tablet:'Tablet',desktop:'Desktop'},TYPES=['phone','tablet','desktop'];
 var keys=Object.keys(window.__HS||{}).sort(),ALL=window.__HPall||{},ed={};
 try{ed=JSON.parse(localStorage.getItem('bab_hero_edits2')||'{}')}catch(e){}
+/* drop saves that are already live on the site */
+function same(a,b){return !!a&&!!b&&a.x==b.x&&a.y==b.y&&(a.z||1)==(b.z||1)}
+function prune(){Object.keys(ed).forEach(function(k){Object.keys(ed[k]).forEach(function(t){if(same(ed[k][t],(ALL[k]||{})[t]))delete ed[k][t]});if(!Object.keys(ed[k]).length)delete ed[k]});try{localStorage.setItem('bab_hero_edits2',JSON.stringify(ed))}catch(e){}}
+prune();
 var cur=window.__hn&&keys.indexOf(window.__hn)>-1?window.__hn:keys[0],s={x:.5,y:.45,z:1},dirty=false;
 function r2(v){return Math.round(v*1000)/1000}
 function base(k){return Object.assign({},ALL[k]||{},ed[k]||{})}
@@ -1305,9 +1309,9 @@ function load(){var t=window.__heroType(),b=base(cur)[t];s=b?{x:b.x==null?.5:b.x
 function paint(){document.documentElement.style.setProperty('--hero',"url('books/"+window.__HS[cur]+"')");window.__heroFit(s);zr.value=Math.round(s.z*100);zv.textContent=Math.round(s.z*100)+'%';status()}
 function status(){var t=window.__heroType(),b=base(cur),n=Object.keys(ed).length;
  ty.textContent='Editing: '+LAB[t]+' ('+innerWidth+'px wide)';
- msg.textContent=TYPES.map(function(x){return LAB[x]+(b[x]?' ✓':' –')}).join('  ')+(dirty?'  · unsaved':'')+'  · '+n+' book'+(n==1?'':'s')+' changed'}
+ msg.textContent=TYPES.map(function(x){return LAB[x]+(b[x]?' ✓':' –')}).join('  ')+(dirty?'  · unsaved':'')+'  · '+n+' book'+(n==1?'':'s')+' not live yet'}
 var bar=document.createElement('div');bar.id='heBar';
-bar.innerHTML='<b>Hero adjuster</b> <span id="heType"></span><span class="heRow"><button id="hePrev">◀</button><select id="heSel"></select><button id="heNext">▶</button></span><label class="heRow">Size <input id="heZoom" type="range" min="100" max="300" step="1"><span id="heZv"></span></label><span class="heRow"><button id="heSave">Save</button><button id="heReset">Reset</button><button id="heCopy">Copy all saved</button></span><span id="heMsg"></span><small id="heHelp">Drag the photo to move it. Each screen type is saved separately: resize the window (or open this page on a phone or tablet) to edit the others.</small>';
+bar.innerHTML='<b>Hero adjuster</b> <span id="heType"></span><span class="heRow"><button id="hePrev">◀</button><select id="heSel"></select><button id="heNext">▶</button></span><label class="heRow">Size <input id="heZoom" type="range" min="100" max="300" step="1"><span id="heZv"></span></label><span class="heRow"><button id="heSave">Save</button><button id="heReset">Reset</button><button id="heCopy">Copy changes</button><button id="heClear">Clear all</button></span><span id="heMsg"></span><small id="heHelp">Drag the photo to move it. Each screen type is saved separately: resize the window (or open this page on a phone or tablet) to edit the others.</small>';
 document.body.appendChild(bar);
 var sel=bar.querySelector('#heSel'),msg=bar.querySelector('#heMsg'),ty=bar.querySelector('#heType'),zr=bar.querySelector('#heZoom'),zv=bar.querySelector('#heZv');
 keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
@@ -1318,7 +1322,8 @@ bar.querySelector('#heNext').onclick=function(){show(keys[(keys.indexOf(cur)+1)%
 zr.oninput=function(){/* zoom around the current center point */s.z=zr.value/100;dirty=true;paint()};
 bar.querySelector('#heSave').onclick=function(){var t=window.__heroType();ed[cur]=ed[cur]||{};ed[cur][t]={x:r2(s.x),y:r2(s.y),z:Math.round(s.z*100)/100};try{localStorage.setItem('bab_hero_edits2',JSON.stringify(ed))}catch(e){}dirty=false;status();msg.textContent='Saved '+LAB[t]+' for '+cur+'  ·  '+msg.textContent};
 bar.querySelector('#heReset').onclick=function(){var t=window.__heroType();if(ed[cur]){delete ed[cur][t];if(!Object.keys(ed[cur]).length)delete ed[cur];try{localStorage.setItem('bab_hero_edits2',JSON.stringify(ed))}catch(e){}}load();if(!(ALL[cur]||{})[t])s={x:.5,y:legacyE(),z:1};paint()};
-bar.querySelector('#heCopy').onclick=function(){var out={};Object.keys(ALL).concat(Object.keys(ed)).forEach(function(k){out[k]=base(k)});var t=JSON.stringify(out);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.textContent='Copied settings for '+Object.keys(out).length+' books. Paste them to Claude to make them live.'},function(){prompt('Copy this:',t)})};
+bar.querySelector('#heCopy').onclick=function(){prune();var n=Object.keys(ed).length;if(!n){msg.textContent='Nothing new to copy: everything saved here is already live.';return}var t=JSON.stringify(ed);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.textContent='Copied changes for '+n+' book'+(n==1?'':'s')+'. Paste them to Claude to make them live.'},function(){prompt('Copy this:',t)})};
+var clr=bar.querySelector('#heClear'),clrT=0;clr.onclick=function(){if(!clrT){clr.textContent='Tap again to clear';clrT=setTimeout(function(){clrT=0;clr.textContent='Clear all'},3000);return}clearTimeout(clrT);clrT=0;clr.textContent='Clear all';ed={};try{localStorage.removeItem('bab_hero_edits2')}catch(e){}load();paint();msg.textContent='Cleared every saved change on this device.  '+msg.textContent};
 var drag=null;h.style.cursor='grab';h.style.touchAction='none';h.style.userSelect='none';h.style.webkitUserSelect='none';
 h.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,select'))return;var g=window.__heroFit(s);drag={x:e.clientX,y:e.clientY,L:g.L,T:g.T};h.setPointerCapture(e.pointerId);h.style.cursor='grabbing'});
 h.addEventListener('pointermove',function(e){if(!drag)return;var g=window.__heroFit(s),L=Math.max(g.W-g.Iw,Math.min(0,drag.L+e.clientX-drag.x)),T=Math.max(g.H-g.Ih,Math.min(0,drag.T+e.clientY-drag.y));s.x=Math.max(0,Math.min(1,(.5*g.W-L)/g.Iw));s.y=Math.max(0,Math.min(1,(.42*g.H-T)/g.Ih));dirty=true;paint()});
