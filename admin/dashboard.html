@@ -97,6 +97,7 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 <div class="err" id="apierr"></div>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
 <div class="tiles" id="tiles"></div>
+<div class="pane" id="p-rel" hidden></div>
 <div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
 <p class="legend">Every book is always listed. Books with only a Short left to post are on top (⬇ Short downloads it), then the rest that need you; finished books stay at the bottom. Pills: Text → Cover → Audio → Live → Video → Short → Posted → Playlist (videos in parts) → Print. Green = done, gold = needs you, outlined = in progress. Tap a pill to open that step.</p>
 <input id="q" class="search" type="search" placeholder="Search books or authors" autocomplete="off">
@@ -171,8 +172,26 @@ function render(){
   $('tiles').querySelectorAll('button.tile').forEach(function(b){b.onclick=function(){filter=filter===b.dataset.f?'all':b.dataset.f;renderBooks(Date.now())}});
   $('upd').innerHTML='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'. Refreshes every 5 minutes.<button id="rf">Refresh</button>';
   $('rf').onclick=loadAll;
+  renderRelated();
   renderBooks(now);
 }
+// Shorts whose "Related video" still needs setting in YouTube Studio (the API can't set it). Kevin, 2026-12-10:
+// every Short links to its book's full video, Part 1 for books in parts. Ticked off on this device.
+var RELDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related')||'{}')}catch(e){}
+function renderRelated(){
+  var rows=Object.keys(SHORTS).sort().filter(function(s){var sh=SHORTS[s],v=VIDS[s];
+    return sh.youtube_id&&!RELDONE[s]&&v&&v.youtube_ids&&v.youtube_ids[(v.files||[])[0]]}),el=$('p-rel');
+  el.hidden=!rows.length;if(!rows.length){el.innerHTML='';return}
+  el.innerHTML='<h2 class="sec">Shorts: set the Related video <span class="small">'+rows.length+' to do</span></h2>'
+    +'<p class="legend">YouTube only lets you set this in Studio. Open the Short, find <b>Related video</b>, pick the video named below, Save, then tap Done.</p>'
+    +rows.map(function(s){var v=VIDS[s],f=v.files[0],vid=v.youtube_ids[f],pt=((v.paste||{})[f]||{}).title||title(s);
+      return'<div class="part"><div class="kfname">'+esc(title(s))+'</div><p class="small">Related video: '+esc(pt)+'</p>'
+        +'<div class="kbtns"><a class="kb" href="https://studio.youtube.com/video/'+esc(SHORTS[s].youtube_id)+'/edit" target="_blank" rel="noopener">Open the Short in Studio</a>'
+        +'<button class="kb relcopy" data-t="'+esc(pt)+'">Copy video title</button><a class="kb" href="https://youtu.be/'+esc(vid)+'" target="_blank" rel="noopener">See the video</a>'
+        +'<button class="kb reldone" data-s="'+esc(s)+'">Done</button></div></div>'}).join('');
+  el.querySelectorAll('.reldone').forEach(function(b){b.onclick=function(){RELDONE[b.dataset.s]=Date.now();
+    try{localStorage.setItem('bab_related',JSON.stringify(RELDONE))}catch(e){}renderRelated()}});
+  el.querySelectorAll('.relcopy').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied ✓';b.classList.add('ok')}})}
 function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
 
 // Row progress: the book's pipeline. Dots are finished steps; the line between two dots is the step in progress.
@@ -331,13 +350,13 @@ function bookBody(s,now,part){var p=pills(s,part),P=pct(s),n=parts(s).length,r=r
           +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(dl[f]?'<a class="kb" href="'+esc(dl[f])+'">⬇ '+(NF>1?'Part '+(i+1):'Video')+'</a>':'<span class="small">Download link appears after '+esc(v.computer||'the farm')+'\'s next chapter.</span>')+(th?'<a class="kb" href="'+esc(th)+'">⬇ Thumbnail</a>':'')+'</div></div></li>'
           +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
           +(pp?'<li><span class="n">3</span><div class="c">'+copies(pp)+'</div></li>':'')
-          +'<li><span class="n">'+(pp?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Set the thumbnail.</p></div></li></ol></div>'})}
+          +'<li><span class="n">'+(pp?4:3)+'</span><div class="c"><p>Audience: not made for kids. AI use: No. Language: English (United States). Set the thumbnail.</p></div></li></ol></div>'})}
     if(doS){var sp=sh.paste||{};
       pb+='<div class="part"><div class="kfname">Short</div>'+(sh.old_on_youtube?'<p class="hint">The old Short is still on YouTube. Delete it after you post this one.</p>':'')
         +'<ol class="tsteps"><li><span class="n">1</span><div class="c"><div class="kbtns">'+(sh.download?'<a class="kb" href="'+esc(sh.download)+'">⬇ Short</a>':'<span class="small">No download link yet.</span>')+'</div></div></li>'
         +'<li><span class="n">2</span><div class="c"><div class="kbtns"><a class="kb" href="'+YTU+'" target="_blank" rel="noopener">Open YouTube upload</a></div></div></li>'
         +(sp.title?'<li><span class="n">3</span><div class="c">'+copies(sp)+'</div></li>':'')
-        +'<li><span class="n">'+(sp.title?4:3)+'</span><div class="c"><p>Audience: not made for kids. Altered content: Yes. Related video: the full '+esc(title(s))+' video.</p></div></li></ol></div>'}
+        +'<li><span class="n">'+(sp.title?4:3)+'</span><div class="c"><p>Audience: not made for kids. AI use: No. Language: English (United States). Related video: the full '+esc(title(s))+' video'+(NF>1?', Part 1':'')+'.</p></div></li></ol></div>'}
     pb+='<div class="tdw"><button class="tdone tpost" data-s="'+esc(s)+'" data-part="'+(part||'')+'" data-v="'+(doV?1:0)+'" data-sh="'+(doS?1:0)+'">Done, '+(doV&&doS?'both are':'it\'s')+' on YouTube</button><p class="small tmsg"></p></div>'}
   else if(p.posted==='done')pb='<p>'+(part?'Part '+part+' is on YouTube':'Full video on YouTube'+(v.uploaded_on?' since '+esc(v.uploaded_on):''))+(part>1?'':sh?'. Short posted'+(sh.uploaded_on?' '+esc(sh.uploaded_on):''):'. No Short yet')+'.</p>';
   else pb='<p class="small">Posted once the full video is made.</p>';
