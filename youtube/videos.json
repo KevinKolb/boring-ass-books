@@ -1554,7 +1554,7 @@
    "the-secret-garden.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-secret-garden.mp4": {
     "title": "The Secret Garden by Frances Hodgson Burnett | Full Audiobook for Sleep | Fan | Black Screen",
@@ -1562,11 +1562,12 @@
     "tags": "The Secret Garden, Frances Hodgson Burnett, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, children, coming of age, gardens"
    }
   },
-  "download": {
-   "the-secret-garden.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-secret-garden/the-secret-garden.mp4",
-   "The-Secret-Garden.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-secret-garden/The-Secret-Garden.jpg"
+  "thumbnail": "The-Secret-Garden.jpg",
+  "youtube_ids": {
+   "the-secret-garden.mp4": "p5Z8mDcIGoo"
   },
-  "thumbnail": "The-Secret-Garden.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-story-of-the-other-wise-man": {
   "computer": "elitebook0001",
