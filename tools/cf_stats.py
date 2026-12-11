@@ -56,9 +56,16 @@ def main():
     else:
         start = (now - datetime.timedelta(days=a.days)).strftime('%Y-%m-%dT%H:%M:%SZ')
         flt = {'datetime_geq': start, 'datetime_leq': out['updated'], 'bot': 0}
+        # The Cloudflare account also holds other sites; count only this one.
+        hosts = os.environ.get('CF_HOSTS', 'boringassbooks.com,www.boringassbooks.com')
+        hosts = [h.strip() for h in hosts.split(',') if h.strip()]
+        if hosts:
+            flt['requestHost_in'] = hosts
         if os.environ.get('CF_SITE_TAG', '').strip():
             flt['siteTag'] = os.environ['CF_SITE_TAG'].strip()
         try:
+            allf = {k: v for k, v in flt.items() if k != 'requestHost_in'}
+            print('hosts on the account:', [(r['requestHost'], r['visits']) for r in rum(token, acct, allf, ['requestHost'], 20)])
             out['daily'] = sorted(rum(token, acct, flt, ['date'], 1000, 'date_ASC'), key=lambda r: r['date'])
             out['pages'] = rum(token, acct, flt, ['requestPath'], 500)
             out['referrers'] = rum(token, acct, flt, ['refererHost'], 50)
