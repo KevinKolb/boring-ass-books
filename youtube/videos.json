@@ -469,7 +469,7 @@
    "kwaidan.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "kwaidan.mp4": {
     "title": "Kwaidan by Lafcadio Hearn | Full Audiobook for Sleep | Thunderstorm | Black Screen",
@@ -477,11 +477,12 @@
     "tags": "Kwaidan, Lafcadio Hearn, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, ghosts, japan, short stories"
    }
   },
-  "download": {
-   "kwaidan.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-kwaidan/kwaidan.mp4",
-   "Kwaidan.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-kwaidan/Kwaidan.jpg"
+  "thumbnail": "Kwaidan.jpg",
+  "youtube_ids": {
+   "kwaidan.mp4": "83Nzyxm9o-I"
   },
-  "thumbnail": "Kwaidan.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "little-women": {
   "computer": "HP_840_G10",
