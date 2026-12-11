@@ -122,6 +122,11 @@ def run(dry):
     for vid, t in on_yt.items():
         by_title.setdefault(norm(t), []).append(vid)
     print('%d videos and Shorts on the channel' % len(on_yt))
+    for t, vs in sorted(by_title.items()):      # report only; Kevin decides what to delete
+        if len(vs) > 1:
+            print('::warning::DUPLICATE on YouTube (%d copies): %s -> %s' % (len(vs), t, ' '.join(vs)))
+    if not any(len(vs) > 1 for vs in by_title.values()):
+        print('No duplicate titles on the channel.')
 
     def find(known, title, book=None, part=None):
         if known:   # recorded by the uploader: trust it, even if the uploads list hasn't caught up yet
