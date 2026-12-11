@@ -1757,7 +1757,7 @@
    "through-the-looking-glass.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "through-the-looking-glass.mp4": {
     "title": "Through the Looking-Glass by Lewis Carroll | Full Audiobook for Sleep | Creek | Black Screen",
@@ -1765,11 +1765,12 @@
     "tags": "Through the Looking-Glass, Lewis Carroll, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, children, fantasy, nonsense"
    }
   },
-  "download": {
-   "through-the-looking-glass.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-through-the-looking-glass/through-the-looking-glass.mp4",
-   "Through-the-Looking-Glass.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-through-the-looking-glass/Through-the-Looking-Glass.jpg"
+  "thumbnail": "Through-the-Looking-Glass.jpg",
+  "youtube_ids": {
+   "through-the-looking-glass.mp4": "L_SbzEcW5QY"
   },
-  "thumbnail": "Through-the-Looking-Glass.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "travels-with-a-donkey-in-the-cevennes": {
   "computer": "elitebook0001",
