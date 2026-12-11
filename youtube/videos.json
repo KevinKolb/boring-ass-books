@@ -1855,7 +1855,7 @@
    "walden-part2.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "walden-part1.mp4": {
     "title": "Walden (Part 1 of 2) by Henry David Thoreau | Audiobook for Sleep | Outer Space",
@@ -1868,15 +1868,13 @@
     "tags": "Walden, Henry David Thoreau, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, nature, philosophy, solitude"
    }
   },
-  "download": {
-   "walden-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part1.mp4",
-   "walden-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/walden-part2.mp4",
-   "Walden.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-walden/Walden.jpg"
-  },
   "thumbnail": "Walden.jpg",
   "youtube_ids": {
-   "walden-part1.mp4": "tvN3LWsaL8k"
-  }
+   "walden-part1.mp4": "tvN3LWsaL8k",
+   "walden-part2.mp4": "fSxyQ-e08js"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
