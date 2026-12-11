@@ -9528,12 +9528,17 @@
     "r": "audio/black-beauty/028.mp3",
     "d": 993.449,
     "t": "Chapter 29"
+   },
+   {
+    "r": "audio/black-beauty/029.mp3",
+    "d": 398.51,
+    "t": "Chapter 30"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 195.0,
-  "note": "About 53% of the book is recorded so far (through Chapter 29). One more chapter is added every 12 hours."
+  "size_mb": 199.9,
+  "note": "About 54% of the book is recorded so far (through Chapter 30). One more chapter is added every 12 hours."
  },
  "kwaidan": {
   "parts": [
