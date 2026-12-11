@@ -336,7 +336,10 @@
    "great-expectations-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/great-expectations-part3.mp4",
    "Great-Expectations.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-great-expectations/Great-Expectations.jpg"
   },
-  "thumbnail": "Great-Expectations.jpg"
+  "thumbnail": "Great-Expectations.jpg",
+  "youtube_ids": {
+   "great-expectations-part1.mp4": "WqDYoXVmMRk"
+  }
  },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
