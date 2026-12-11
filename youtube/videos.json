@@ -1531,7 +1531,7 @@
    "the-science-of-getting-rich.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-science-of-getting-rich.mp4": {
     "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
@@ -1539,11 +1539,12 @@
     "tags": "The Science of Getting Rich, Wallace D. Wattles, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, business, short"
    }
   },
-  "download": {
-   "the-science-of-getting-rich.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-science-of-getting-rich/the-science-of-getting-rich.mp4",
-   "The-Science-of-Getting-Rich.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-science-of-getting-rich/The-Science-of-Getting-Rich.jpg"
+  "thumbnail": "The-Science-of-Getting-Rich.jpg",
+  "youtube_ids": {
+   "the-science-of-getting-rich.mp4": "SWxG73G-7d0"
   },
-  "thumbnail": "The-Science-of-Getting-Rich.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-secret-garden": {
   "computer": "HP_840_G10",
