@@ -300,16 +300,21 @@ header.nav{display:none}
 :is(#ytDlg,#rdDlg) .ytlim li+li{margin-top:4px}
 :is(#ytDlg,#rdDlg) p.ytwhy{margin:0 0 12px;font-size:.88rem;line-height:1.5;color:#a9aec6;text-align:left}
 :is(#ytDlg,#rdDlg) p.ytend{margin:0;font:italic 400 1rem Fraunces,Georgia,serif;color:#fff6e0}
-#rdDlg .rdl{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;text-align:left}
-#rdDlg .rdo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-#rdDlg .rdo[data-soon]{opacity:.55;cursor:default}#rdDlg .rdo[data-soon]:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
-#rdDlg .rdo:not([data-soon]):hover{background:rgba(255,255,255,.08);border-color:#e0c68a}
-#rdDlg .rdo:focus-visible{outline:3px solid #e0c68a;outline-offset:2px}
-#rdDlg .rdi{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-#rdDlg .rdi svg{width:28px;height:28px}
-#rdDlg .rdback{align-self:center;margin-top:2px;padding:6px 10px;border:0;background:none;color:#a9aec6;font:600 .88rem Inter,sans-serif;cursor:pointer;border-radius:8px}#rdDlg .rdback:hover{color:#ece6d6}#rdDlg .rdback:focus-visible{outline:2px solid #e0c68a}
-#rdDlg .rdo b{display:block;font:800 .88rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ece6d6}
-#rdDlg .rdo span.rdd{display:block;margin-top:3px;font-size:.88rem;line-height:1.4;color:#a9aec6}
+:is(#ytDlg,#rdDlg) .rdl{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;text-align:left}
+:is(#ytDlg,#rdDlg) .rdo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+:is(#ytDlg,#rdDlg) .rdo[data-soon]{opacity:.55;cursor:default}:is(#ytDlg,#rdDlg) .rdo[data-soon]:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+:is(#ytDlg,#rdDlg) .rdo:not([data-soon]):hover{background:rgba(255,255,255,.08);border-color:#e0c68a}
+:is(#ytDlg,#rdDlg) .rdo:focus-visible{outline:3px solid #e0c68a;outline-offset:2px}
+:is(#ytDlg,#rdDlg) .rdi{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+:is(#ytDlg,#rdDlg) .rdi svg{width:28px;height:28px}
+:is(#ytDlg,#rdDlg) .rdback{align-self:center;margin-top:2px;padding:6px 10px;border:0;background:none;color:#a9aec6;font:600 .88rem Inter,sans-serif;cursor:pointer;border-radius:8px}:is(#ytDlg,#rdDlg) .rdback:hover{color:#ece6d6}:is(#ytDlg,#rdDlg) .rdback:focus-visible{outline:2px solid #e0c68a}
+:is(#ytDlg,#rdDlg) .rdo b{display:block;font:800 .88rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ece6d6}
+:is(#ytDlg,#rdDlg) .rdo span.rdd{display:block;margin-top:3px;font-size:.88rem;line-height:1.4;color:#a9aec6}
+:is(#ytDlg,#rdDlg) [hidden]{display:none!important}
+#ytDlg .mpch{max-height:240px;overflow:auto;margin:0 0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.08);text-align:left}
+#ytDlg .mpch a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#c9cde0;text-decoration:none;font-size:.9rem;border-top:1px solid rgba(255,255,255,.06)}
+#ytDlg .mpch a:first-child{border-top:0}#ytDlg .mpch a:hover{background:rgba(255,255,255,.06);color:#fff6e0}
+#ytDlg .mpch a span{flex:1}#ytDlg .mpch a i{font-style:normal;color:#7d82a0;font-size:.82rem}#ytDlg .mpch svg{width:18px;height:18px;color:#e0c68a;flex:none}
 #codeDlg::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(5px)}
 #codeDlg .cdx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#c9cde0;font-size:1.4rem;line-height:1;cursor:pointer}
 #codeDlg .cdx:hover{background:rgba(255,255,255,.12)}
@@ -805,18 +810,42 @@ n.hidden=false}
 /* "Other ways to listen": the book's YouTube video, with what YouTube can't do that our player can. */
 const ytd=document.createElement("dialog");ytd.id="ytDlg";ytd.setAttribute("aria-labelledby","yth");
 ytd.innerHTML='<button type="button" class="ytx" aria-label="Close">&times;</button><div class="ytin"><h3 id="yth">Other ways to listen</h3><p class="ytsub"></p>'
+ +'<div class="rdl owl"></div>'
+ +'<div class="ytv">'
  +'<a class="ytbig" target="_blank" rel="noopener" aria-label="Listen on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#e0c68a"/></svg></a><span class="ytgo">Listen on YouTube</span>'
  +'<div class="ytlim"><b>What’s nice about it</b><ul><li>The picture fades to black about a minute in, so the screen won’t light up the room.</li><li>With YouTube Premium, there are no ads, and it keeps playing after your phone locks.</li></ul></div>'
  +'<div class="ytlim"><b>Good to know before you go</b><ul><li>Without Premium, YouTube may play ads, and they can be louder than the reading. We’ve engineered our tracks to match YouTube’s volume, so hopefully that isn’t the case.</li><li>The background sound is mixed in. You can’t change it, turn it off, or set how loud it is.</li><li>There’s no sleep timer.</li></ul></div>'
  +'<p class="ytwhy"><b>So why is it there?</b> Because it helps keep Boring Ass Books going. Once a channel is big enough, YouTube shares part of the money from the ads it shows with the people who made the video. Every hour you spend asleep in front of one of our videos counts toward that, and the money pays for more books to be read aloud.</p>'
+ +'</div>'
+ +'<div class="mpv"><div class="ytlim"><b>What’s nice about it</b><ul><li>Plays in any audio app, even with no internet.</li><li>No ads, and it keeps playing after your phone locks.</li><li>The files are yours to keep.</li></ul></div>'
+ +'<div class="ytlim"><b>Good to know before you go</b><ul><li>It’s just the reading. There’s no background sound.</li><li>There’s no sleep timer, unless your audio app has one. Many do.</li><li>Each chapter is its own file, so you download them one at a time.</li></ul></div>'
+ +'<div class="mpch"></div></div>'
+ +'<button type="button" class="rdback">&larr; Other ways to listen</button>'
  +'<p class="ytend">But you don’t care about any of that. You’re just trying to go to sleep.</p></div>';
 document.body.appendChild(ytd);
 ytd.querySelector(".ytx").addEventListener("click",()=>ytd.close());
 ytd.addEventListener("click",e=>{if(e.target===ytd)ytd.close()});
 ytd.querySelector(".ytbig").addEventListener("click",()=>setTimeout(()=>ytd.close(),300));
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-ytways]");if(!a)return;e.preventDefault();ytWays(null)});
-function ytWays(b){const v=b&&b.yt;ytd.querySelector(".ytbig").href=v||YT_CH;ytd.querySelector(".ytgo").textContent=v?"Listen on YouTube":"Our YouTube channel";
-ytd.querySelector(".ytsub").textContent=v?b.t+" is also on YouTube.":b?b.t+" isn’t on YouTube yet, but other books are.":"Our books are also on YouTube.";if(!ytd.open)ytd.showModal();setTimeout(()=>ytd.querySelector(".ytbig").focus(),30)}
+const YIC={yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>'};
+const mmss=d=>{const m=Math.round((d||0)/60);return m<60?m+" min":Math.floor(m/60)+" hr "+(m%60)+" min"};
+async function ytWays(b){const q=c=>ytd.querySelector(c),H=q("#yth"),sub=q(".ytsub"),OW=q(".owl"),YV=q(".ytv"),MV=q(".mpv"),BK=q(".rdback"),END=q(".ytend");
+const v=b&&b.yt,mp=b&&b.parts?b.parts.filter(p=>p.r):[];
+const show=w=>{OW.hidden=w!=="ow";YV.hidden=w!=="yt";MV.hidden=w!=="mp";BK.hidden=w==="ow"||!b;END.hidden=w==="ow";ytd.querySelector(".ytin").scrollTop=0;ytd.scrollTop=0};
+const yt=()=>{H.textContent=b?"YouTube":"Other ways to listen";q(".ytbig").href=v||YT_CH;q(".ytgo").textContent=v?"Listen on YouTube":"Our YouTube channel";
+ sub.textContent=v?b.t+" is also on YouTube.":b?b.t+" isn’t on YouTube yet, but other books are.":"Our books are also on YouTube.";show("yt");setTimeout(()=>q(".ytbig").focus(),30)};
+const mp3=async()=>{const sl=slug(b.t);try{if(!PDF_TOK)PDF_TOK=await (await fetch("tools/stripe_tokens.json")).json()}catch(e){}const t=PDF_TOK&&PDF_TOK[sl];
+ H.textContent="Download the MP3s";sub.textContent=b.t+", one file per chapter"+(b.files&&b.files.mp3?", about "+b.files.mp3+" in all.":".");
+ q(".mpch").innerHTML=mp.map(p=>'<a href="'+MEDIA+"/"+p.r+"?dl=1"+(t?"&t="+encodeURIComponent(t):"")+'" download>'+YIC.down+'<span>'+esc(p.t||"Part")+'</span><i>'+mmss(p.d)+'</i></a>').join("");
+ show("mp");setTimeout(()=>{const f=q(".mpch a");if(f)f.focus()},30)};
+const ow=()=>{H.textContent="Other ways to listen";sub.textContent="Other ways to listen to "+b.t+".";
+ const o=(ic,h,d,k)=>'<a class="rdo" href="#" role="button" data-k="'+k+'"><span class="rdi" aria-hidden="true">'+YIC[ic]+'</span><span><b>'+h+'</b><span class="rdd">'+d+'</span></span></a>';
+ OW.innerHTML=o("yt","YouTube",v?"Listen on our YouTube channel.":"Not on YouTube yet. Other books are.","yt")+(mp.length?o("down","Download the MP3s","Take the reading with you, for any audio app.","mp"):"");
+ OW.querySelector("[data-k=yt]").addEventListener("click",e=>{e.preventDefault();yt()});const m=OW.querySelector("[data-k=mp]");if(m)m.addEventListener("click",e=>{e.preventDefault();mp3()});
+ show("ow");setTimeout(()=>OW.querySelector(".rdo").focus(),30)};
+BK.onclick=()=>ow();
+if(b)ow();else yt();if(!ytd.open)ytd.showModal()}
 /* "Other ways to read": print the PDF, the EPUB for eReaders, or the printed book. */
 const rdd=document.createElement("dialog");rdd.id="rdDlg";rdd.setAttribute("aria-labelledby","rdh");
 rdd.innerHTML='<button type="button" class="ytx" aria-label="Close">&times;</button><div class="ytin"><h3 id="rdh">Other ways to read</h3><p class="ytsub"></p><div class="rdl"></div><p class="ytend">Whatever gets you to sleep.</p></div>';

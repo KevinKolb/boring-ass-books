@@ -62,6 +62,8 @@ async function bookFor(env, code) {
 
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
 const FREE_STREAMING = true;
+// No code for downloads either, for now (Kevin, 2026-12-11: "remove the bedtime code for now"). Set false to require a code for ?dl=1 again.
+const FREE_DOWNLOADS = true;
 
 async function serve(env, req, key, cache, download) {
   const head = await env.MEDIA.head(key);
@@ -124,7 +126,7 @@ export default {
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
       const dl = url.searchParams.get('dl') === '1';
-      if ((!FREE_STREAMING || dl) && !(await allowed(env, m[1], url.searchParams.get('t')))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
+      if ((dl ? !FREE_DOWNLOADS : !FREE_STREAMING) && !(await allowed(env, m[1], url.searchParams.get('t')))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
       return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', dl);
     }
 
