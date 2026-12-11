@@ -1167,6 +1167,49 @@
   "uploaded_on": "2026-12-10",
   "private": true
  },
+ "the-histories": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-histories",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "the-histories-part1.mp4",
+   "the-histories-part2.mp4",
+   "the-histories-part3.mp4",
+   "the-histories-part4.mp4"
+  ],
+  "made": "2026-12-11",
+  "uploaded": false,
+  "paste": {
+   "the-histories-part1.mp4": {
+    "title": "The Histories (Part 1 of 4) by Herodotus | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-histories/\nMore sleepy books: https://boringassbooks.com\n\nThe Histories by Herodotus (430 BC), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe first history book, in which a man pauses the Persian Wars to tell you about gold-digging ants bigger than foxes. He has heard many things. He believes most of them.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-histories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book I\n6:16:53 Book II",
+    "tags": "The Histories, Herodotus, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, history, ancient greece, long"
+   },
+   "the-histories-part2.mp4": {
+    "title": "The Histories (Part 2 of 4) by Herodotus | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-histories/\nMore sleepy books: https://boringassbooks.com\n\nThe Histories by Herodotus (430 BC), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe first history book, in which a man pauses the Persian Wars to tell you about gold-digging ants bigger than foxes. He has heard many things. He believes most of them.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-histories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book II\n1:32 Book III\n4:40:37 Book IV\n9:27:59 Book V",
+    "tags": "The Histories, Herodotus, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, history, ancient greece, long"
+   },
+   "the-histories-part3.mp4": {
+    "title": "The Histories (Part 3 of 4) by Herodotus | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-histories/\nMore sleepy books: https://boringassbooks.com\n\nThe Histories by Herodotus (430 BC), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe first history book, in which a man pauses the Persian Wars to tell you about gold-digging ants bigger than foxes. He has heard many things. He believes most of them.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-histories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book V\n1:34:28 Book VI\n5:04:30 Book VII",
+    "tags": "The Histories, Herodotus, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, history, ancient greece, long"
+   },
+   "the-histories-part4.mp4": {
+    "title": "The Histories (Part 4 of 4) by Herodotus | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-histories/\nMore sleepy books: https://boringassbooks.com\n\nThe Histories by Herodotus (430 BC), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe first history book, in which a man pauses the Persian Wars to tell you about gold-digging ants bigger than foxes. He has heard many things. He believes most of them.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-histories/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book VIII\n3:32:21 Book IX",
+    "tags": "The Histories, Herodotus, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, history, ancient greece, long"
+   }
+  },
+  "download": {
+   "the-histories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part1.mp4",
+   "the-histories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part2.mp4",
+   "the-histories-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part3.mp4",
+   "the-histories-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part4.mp4",
+   "The-Histories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/The-Histories.jpg"
+  },
+  "thumbnail": "The-Histories.jpg"
+ },
  "the-hound-of-the-baskervilles": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-hound-of-the-baskervilles",
