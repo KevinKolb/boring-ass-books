@@ -514,10 +514,15 @@
     "r": "audio/moby-dick/010.mp3",
     "d": 1847.465,
     "t": "CHAPTER 9. The Sermon"
+   },
+   {
+    "r": "audio/moby-dick/011.mp3",
+    "d": 801.107,
+    "t": "CHAPTER 10. A Bosom Friend"
    }
   ],
-  "size_mb": 140.3,
-  "note": "About 10% of the book is recorded so far (through CHAPTER 9. The Sermon). One more chapter is added every 12 hours.",
+  "size_mb": 150.1,
+  "note": "About 11% of the book is recorded so far (through CHAPTER 10. A Bosom Friend). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
