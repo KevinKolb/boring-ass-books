@@ -108,13 +108,8 @@ def main():
         bg.save(d / f'{name}-gumroad-thumb.jpg', quality=90, optimize=True)
         a = Image.open(d / f'{name}-original-art.png').convert('RGB'); a.thumbnail((300, 450), Image.LANCZOS)
         a.save(d / f'{name}-art-thumb.jpg', 'JPEG', quality=82, optimize=True, progressive=True)
-        # The EPUB carries the cover: rebuild the sold copy in get/<token>/. The sold files live in the
-        # private bucket, so the copy is written even when none is in the repo; the "Move eBooks to
-        # private storage" workflow then copies it into the bucket and removes it from the repo.
-        tok = json.load(open(ROOT / 'tools' / 'stripe_tokens.json')).get(slug)
-        targets = {*(ROOT / 'get').glob(f'*/{name}.epub')} | ({ROOT / 'get' / tok / f'{name}.epub'} if tok else set())
-        for g in targets:
-            g.parent.mkdir(parents=True, exist_ok=True)
+        # The EPUB carries the cover: rebuild the download copy(s) in get/<token>/
+        for g in (ROOT / 'get').glob(f'*/{name}.epub'):
             rd = json.load(open(d / 'read.json', encoding='utf-8'))
             write_epub(g, b['t'], b['a'], rd['items'], rd.get('ctx', []), d / f'{name}-cover-with-words.jpg', SUB.get(b['t']), b['h'])
             set_epub_size(slug, g.stat().st_size)

@@ -13,7 +13,7 @@ button[disabled]{opacity:.6;cursor:default}
 .msg{color:var(--gold);min-height:1.5em}
 .book{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.1)}
 .book img{width:84px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);flex:none}
-.book.new{background:rgba(230,201,138,.07);border-radius:12px;padding:18px 12px}.book h2{font:700 1.2rem Georgia,serif;margin:0 0 2px}.book .a{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.book h2{font:700 1.2rem Georgia,serif;margin:0 0 2px}.book .a{color:var(--mute);font-size:.9rem;margin:0 0 10px}
 .book .btns{display:flex;flex-direction:column;gap:8px}.book a.b{padding:10px 14px;font-size:.92rem}
 .help{margin-top:26px;padding:16px;border-radius:12px;background:#101726;color:var(--mute);font-size:.92rem}.help b{color:var(--ink)}
 .small{font-size:.9rem}.small a,.link{color:var(--gold)}.link{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;display:inline}
@@ -35,11 +35,10 @@ button[disabled]{opacity:.6;cursor:default}
 </section>
 
 <section id="lib" hidden>
-  <h1 id="lh">My books</h1>
-  <p id="thx" hidden>Thank you for your purchase! Your book is ready below. This device stays signed in, and you can come back any time with the email you used.</p>
+  <h1>My books</h1>
   <p class="small">Signed in as <b id="le"></b>. <button class="link" id="out" type="button">Sign out</button></p>
   <div id="list"></div>
-  <div class="help"><b>How do I use these?</b><br><b>Read it here</b>: opens the whole book in our reader, on any device.<br><b>Print it (PDF)</b>: open it and print, or read it on a computer.<br><b>Phone or Kindle (EPUB)</b>: on iPhone or iPad tap it and choose Books. On Android open it with Google Play Books. For a Kindle, upload it at amazon.com/sendtokindle.</div>
+  <div class="help"><b>How do I use these?</b><br><b>Print version (PDF)</b>: open it and print, or read it on a computer.<br><b>eReader version (EPUB)</b>: on iPhone or iPad tap it and choose Books. On Android open it with Google Play Books. For a Kindle, upload it at amazon.com/sendtokindle.</div>
 </section>
 </main>
 <script>
@@ -55,33 +54,19 @@ async function books(){
   try{const h=await (await fetch("/index.html")).text();BOOKS=JSON.parse(h.match(/const BOOKS=(\[.*?\]);\n/s)[1])}catch(e){BOOKS=[]}
   return BOOKS;
 }
-function render(j,bought){
-  try{localStorage.setItem(KEY,j.s);localStorage.setItem("bab_owned",JSON.stringify(j.books.map(x=>x.slug)))}catch(e){}
-  $("m").textContent="";$("le").textContent=j.email;
-  $("thx").hidden=!bought;$("lh").textContent=bought?"Your book is ready":"My books";
-  return books().then(all=>{
-    const by={};for(const b of all)by[slug(b.t)]=b;
-    const list=j.books.slice().sort((a,b)=>(b.slug===bought)-(a.slug===bought));
-    $("list").innerHTML=list.length?list.map(x=>{
-      const b=by[x.slug]||{t:x.slug.replace(/-/g," "),a:""},n=safe(b.t),f=e=>`${API}/ebook/${x.slug}.${e}?s=${encodeURIComponent(j.s)}&n=${encodeURIComponent(n)}`;
-      return `<div class="book${x.slug===bought?" new":""}">${b.cover?`<img src="/${esc(b.cover)}" alt="">`:""}<div><h2>${esc(b.t)}</h2><p class="a">${esc(b.a||"")}</p><div class="btns"><a class="b" href="/#read/${x.slug}">Read it here</a><a class="b" href="${f("pdf")}">Print it (PDF)</a><a class="b" href="${f("epub")}">Phone or Kindle (EPUB)</a></div></div></div>`;
-    }).join(""):`<p>We didn’t find any books bought with this email yet. If you used a different email at checkout, sign out and use that one. Just bought one? Give it a minute and reload.</p>`;
-    show("lib");
-  });
-}
-async function call(u,wait){
-  show("ask");$("m").textContent=wait;
-  try{const r=await fetch(API+u),j=await r.json();return {ok:r.ok,j}}catch(e){$("m").textContent="Couldn’t reach the bookshelf. Check your connection and try again.";return null}
-}
 async function openLib(s){
-  const r=await call("/library?s="+encodeURIComponent(s),"Opening your books…");if(!r)return;
-  if(!r.ok){try{localStorage.removeItem(KEY)}catch(e){}$("m").textContent=r.j.error||"Something went wrong. Ask for a new link.";return}
-  render(r.j,null);
-}
-async function claim(cs){
-  const r=await call("/claim?cs="+encodeURIComponent(cs),"Getting your book ready…");if(!r)return;
-  if(!r.ok){$("m").textContent=(r.j.error||"We couldn’t find that purchase.")+" Type your email below and we’ll send you a link to your books.";return}
-  render(r.j,r.j.bought);
+  show("ask");$("m").textContent="Opening your books…";
+  let r,j;
+  try{r=await fetch(API+"/library?s="+encodeURIComponent(s));j=await r.json()}catch(e){$("m").textContent="Couldn’t reach the bookshelf. Check your connection and try again.";return}
+  if(!r.ok){try{localStorage.removeItem(KEY)}catch(e){}$("m").textContent=j.error||"Something went wrong. Ask for a new link.";return}
+  try{localStorage.setItem(KEY,j.s)}catch(e){}
+  $("m").textContent="";$("le").textContent=j.email;
+  const all=await books(),by={};for(const b of all)by[slug(b.t)]=b;
+  $("list").innerHTML=j.books.length?j.books.map(x=>{
+    const b=by[x.slug]||{t:x.slug.replace(/-/g," "),a:""},g="/get/"+x.token+"/",n=safe(b.t);
+    return `<div class="book">${b.cover?`<img src="/${esc(b.cover)}" alt="">`:""}<div><h2>${esc(b.t)}</h2><p class="a">${esc(b.a||"")}</p><div class="btns"><a class="b" href="${g}${n}.pdf" download>Print version (PDF)</a><a class="b" href="${g}${n}.epub" download>eReader version (EPUB)</a></div></div></div>`;
+  }).join(""):`<p>We didn’t find any books bought with this email yet. If you used a different email at checkout, sign out and use that one. Just bought one? Give it a minute and reload.</p>`;
+  show("lib");
 }
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();const em=e.target.e.value.trim(),bt=e.target.querySelector("button");
@@ -94,9 +79,8 @@ $("f").addEventListener("submit",async e=>{
   bt.disabled=false;
 });
 $("again").onclick=()=>{show("ask");$("f").e.focus()};
-$("out").onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem("bab_owned")}catch(e){}$("list").innerHTML="";show("ask")};
-const k=(location.hash.match(/[#&]k=([^&]+)/)||[])[1],cs=new URLSearchParams(location.search).get("cs");
-if(cs){history.replaceState(null,"",location.pathname);claim(cs)}
-else if(k){history.replaceState(null,"",location.pathname);openLib(decodeURIComponent(k))}
+$("out").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$("list").innerHTML="";show("ask")};
+const k=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];
+if(k){history.replaceState(null,"",location.pathname);openLib(decodeURIComponent(k))}
 else{let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s)openLib(s)}
 </script></body></html>
