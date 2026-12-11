@@ -432,7 +432,10 @@
    "jane-eyre-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/jane-eyre-part3.mp4",
    "Jane-Eyre.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-jane-eyre/Jane-Eyre.jpg"
   },
-  "thumbnail": "Jane-Eyre.jpg"
+  "thumbnail": "Jane-Eyre.jpg",
+  "youtube_ids": {
+   "jane-eyre-part1.mp4": "m4Kibv41KAk"
+  }
  },
  "just-so-stories": {
   "computer": "HP_840_G10",
