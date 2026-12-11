@@ -7981,12 +7981,17 @@
     "r": "audio/the-arabian-nights/031.mp3",
     "d": 2640.846,
     "t": "Aladdin and the Wonderful Lamp"
+   },
+   {
+    "r": "audio/the-arabian-nights/032.mp3",
+    "d": 502.521,
+    "t": "The Adventures of Haroun-al-Raschid, Caliph of Bagdad"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 486.4,
-  "note": "About 74% of the book is recorded so far (through Aladdin and the Wonderful Lamp). One more chapter is added every 12 hours."
+  "size_mb": 492.5,
+  "note": "About 75% of the book is recorded so far (through The Adventures of Haroun-al-Raschid, Caliph of Bagdad). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
