@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:43:05Z",
+ "updated": "2026-12-11T08:19:44Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -90,7 +90,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/1-0UBXO5Dqg/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -104,7 +104,7 @@
    "published": "2026-12-10",
    "seconds": 59,
    "thumb": "https://i.ytimg.com/vi/InAaXgHB1eg/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -118,7 +118,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ctO5iGwiukM/mqdefault.jpg",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -160,7 +160,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UCeZqdHkE1U/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -174,7 +174,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/mwl0bosrQW0/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -258,7 +258,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/vPl6doODeWk/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -342,7 +342,7 @@
    "published": "2026-12-10",
    "seconds": 13652,
    "thumb": "https://i.ytimg.com/vi/ee5RNEiDqyI/mqdefault.jpg",
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -496,7 +496,7 @@
    "published": "2026-12-10",
    "seconds": 41124,
    "thumb": "https://i.ytimg.com/vi/FRYtP3GMvdI/mqdefault.jpg",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -594,7 +594,7 @@
    "published": "2026-12-10",
    "seconds": 59,
    "thumb": "https://i.ytimg.com/vi/FzkKCkfoDDM/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -622,7 +622,7 @@
    "published": "2026-12-10",
    "seconds": 59,
    "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
-   "views": 19,
+   "views": 18,
    "likes": 1,
    "comments": 0
   },
@@ -636,7 +636,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Q300wKCKmaw/mqdefault.jpg",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "comments": 0
   },
@@ -650,7 +650,7 @@
    "published": "2026-12-10",
    "seconds": 18316,
    "thumb": "https://i.ytimg.com/vi/qQfozWK9DFI/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -692,7 +692,7 @@
    "published": "2026-12-10",
    "seconds": 16685,
    "thumb": "https://i.ytimg.com/vi/UVOx_bP-1yc/mqdefault.jpg",
-   "views": 6,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -706,7 +706,7 @@
    "published": "2026-12-09",
    "seconds": 21320,
    "thumb": "https://i.ytimg.com/vi/xKurfUKCUDQ/mqdefault.jpg",
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -857,5 +857,5 @@
  "countries": [],
  "devices": [],
  "analytics_error": "per video: YouTube Analytics API has not been used in project 20554430441 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=20554430441 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry. (403)",
- "data_updated": "2026-12-11T06:43:05Z"
+ "data_updated": "2026-12-11T08:19:44Z"
 }
