@@ -5175,12 +5175,17 @@
     "r": "audio/war-and-peace/009.mp3",
     "d": 905.55,
     "t": "CHAPTER X"
+   },
+   {
+    "r": "audio/war-and-peace/010.mp3",
+    "d": 465.411,
+    "t": "CHAPTER XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 101.2,
-  "note": "About 3% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours."
+  "size_mb": 106.9,
+  "note": "About 3% of the book is recorded so far (through CHAPTER XI). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
