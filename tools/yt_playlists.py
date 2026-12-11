@@ -141,6 +141,7 @@ def run(dry):
 
     want = {}            # playlist title -> (description, [video ids in order])
     retitle = []         # (video id, right title)
+    learned = []         # ids of hand-uploaded videos and Shorts, written back so the admin page can link them
 
     def add(pl, desc, vid, pos=None):
         want.setdefault(pl, (desc, []))[1].append((vid, pos))
@@ -157,6 +158,8 @@ def run(dry):
             vid = find(ids.get(f), p['title'], book_title(p['title']), i + 1 if len(files) > 1 else None)
             if vid:
                 found.append(vid)
+                if not ids.get(f):
+                    learned.append(('video', slug, f, vid))
                 # Fix titles that lost their "(Part N of M)" to an old bug (PR #152); leaves Kevin's own edits alone.
                 bare = re.sub(r' \(Part \d+ of \d+\)', '', p['title'])
                 if len(files) > 1 and bare != p['title'] and on_yt.get(vid) == bare:
@@ -180,6 +183,8 @@ def run(dry):
     for slug, s in sorted(shorts.items()):
         t = (s.get('paste') or {}).get('title')
         vid = find(s.get('youtube_id'), t) if t else None
+        if vid and not s.get('youtube_id'):
+            learned.append(('short', slug, None, vid))
         if vid:
             add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
     for vid, t in list(on_yt.items()):          # Shorts uploaded by hand, not in shorts.json (Kevin, 2026-12-10)
@@ -275,6 +280,19 @@ def run(dry):
                             break
                         time.sleep(10 * (attempt + 1))
             inside.add(vid)
+    if learned and not dry:
+        def write():
+            v, sh = up.load(up.VIDEOS), up.load(up.SHORTS)
+            for kind, slug, f, vid in learned:
+                if kind == 'video' and slug in v:
+                    v[slug].setdefault('youtube_ids', {})[f] = vid
+                elif kind == 'short' and slug in sh:
+                    sh[slug]['youtube_id'] = vid
+            up.save_videos(v)
+            up.save_shorts(sh)
+        write()
+        print('recorded %d YouTube ids of videos uploaded by hand' % len(learned))
+        up.commit('YouTube: record ids of videos uploaded by hand', write)
     print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
 
 
