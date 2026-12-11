@@ -854,7 +854,10 @@
    "the-art-of-public-speaking-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/the-art-of-public-speaking-part2.mp4",
    "The-Art-of-Public-Speaking.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-art-of-public-speaking/The-Art-of-Public-Speaking.jpg"
   },
-  "thumbnail": "The-Art-of-Public-Speaking.jpg"
+  "thumbnail": "The-Art-of-Public-Speaking.jpg",
+  "youtube_ids": {
+   "the-art-of-public-speaking-part1.mp4": "JfS0_6SXizc"
+  }
  },
  "the-art-of-war": {
   "computer": "elitebook0001",
