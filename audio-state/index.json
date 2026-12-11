@@ -7866,12 +7866,17 @@
     "r": "audio/the-arabian-nights/021.mp3",
     "d": 1185.193,
     "t": "Sixth Voyage"
+   },
+   {
+    "r": "audio/the-arabian-nights/022.mp3",
+    "d": 1002.243,
+    "t": "Seventh and Last Voyage"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 263.9,
-  "note": "About 37% of the book is recorded so far (through Sixth Voyage). One more chapter is added every 12 hours."
+  "size_mb": 276.0,
+  "note": "About 39% of the book is recorded so far (through Seventh and Last Voyage). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
