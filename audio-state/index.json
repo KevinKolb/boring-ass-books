@@ -7831,12 +7831,17 @@
     "r": "audio/the-arabian-nights/018.mp3",
     "d": 1275.913,
     "t": "Third Voyage"
+   },
+   {
+    "r": "audio/the-arabian-nights/019.mp3",
+    "d": 1291.283,
+    "t": "Fourth Voyage"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 223.0,
-  "note": "About 34% of the book is recorded so far (through Third Voyage). One more chapter is added every 12 hours."
+  "size_mb": 238.6,
+  "note": "About 35% of the book is recorded so far (through Fourth Voyage). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
