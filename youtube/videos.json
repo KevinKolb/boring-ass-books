@@ -289,7 +289,7 @@
    "ghost-stories-of-an-antiquary.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "ghost-stories-of-an-antiquary.mp4": {
     "title": "Ghost Stories of an Antiquary by M. R. James | Full Audiobook for Sleep | Rain | Black Screen",
@@ -297,11 +297,12 @@
     "tags": "Ghost Stories of an Antiquary, M. R. James, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, ghosts, short stories, victorian"
    }
   },
-  "download": {
-   "ghost-stories-of-an-antiquary.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-ghost-stories-of-an-antiquary/ghost-stories-of-an-antiquary.mp4",
-   "Ghost-Stories-of-an-Antiquary.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-ghost-stories-of-an-antiquary/Ghost-Stories-of-an-Antiquary.jpg"
+  "thumbnail": "Ghost-Stories-of-an-Antiquary.jpg",
+  "youtube_ids": {
+   "ghost-stories-of-an-antiquary.mp4": "s3qTBZJh5rg"
   },
-  "thumbnail": "Ghost-Stories-of-an-Antiquary.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "great-expectations": {
   "computer": "HP_840_G10",
