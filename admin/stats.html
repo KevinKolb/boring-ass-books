@@ -191,7 +191,7 @@ function wshare(rows){var t=rows.reduce(function(a,r){return a+r.visits},0);rows
 var WPT=wsmall($('wpt'),'requestPath','Page',function(r){return'<a href="'+esc(r.requestPath)+'" target="_blank" rel="noopener">'+esc(r.requestPath)+'</a>'}),
     WRT=wsmall($('wrt'),'refererHost','From'),WCT=wsmall($('wct'),'countryName','Country'),
     WDV=wsmall($('wdev'),'deviceType','Device'),WBR=wsmall($('wbr'),'userAgentBrowser','Browser');
-var SETUP='<div class="hint"><b>Website numbers need a one-time Cloudflare setup.</b> The site is served by GitHub Pages, so Cloudflare only sees visitors through its Web Analytics beacon.<br>Claude is waiting on these from you in the chat: the Web Analytics site token and the two GitHub secrets below.</div>';
+var SETUP='<div class="hint"><b>Website numbers need a one-time Cloudflare setup.</b> The site is served by GitHub Pages, so Cloudflare only sees visitors through its Web Analytics beacon.<br>The beacon is on the site. Last step: add the GitHub secret <b>CF_API_TOKEN</b> (a Cloudflare API token with Account Analytics: Read) in <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions" target="_blank" rel="noopener">Settings → Secrets → Actions</a>, then tap Refresh numbers.</div>';
 function renderW(){var e=W.error;
   $('wsub').textContent='From Cloudflare Web Analytics, last '+W.days+' days, updated '+ago(W.updated)+'. Bots left out.';
   $('wnote').innerHTML=e==='setup'?SETUP:e?'<div class="hint"><b>Cloudflare did not answer.</b> <span class="small">'+esc(e)+'</span></div>':'';
