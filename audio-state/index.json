@@ -9668,12 +9668,17 @@
     "r": "audio/black-beauty/044.mp3",
     "d": 905.177,
     "t": "Chapter 45"
+   },
+   {
+    "r": "audio/black-beauty/045.mp3",
+    "d": 568.19,
+    "t": "Part IV, Chapter 46"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 310.2,
-  "note": "About 90% of the book is recorded so far (through Chapter 45). One more chapter is added every 12 hours."
+  "size_mb": 317.1,
+  "note": "About 92% of the book is recorded so far (through Part IV, Chapter 46). One more chapter is added every 12 hours."
  },
  "kwaidan": {
   "parts": [
