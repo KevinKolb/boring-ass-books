@@ -5550,12 +5550,17 @@
     "r": "audio/war-and-peace/070.mp3",
     "d": 868.931,
     "t": "CHAPTER XIX"
+   },
+   {
+    "r": "audio/war-and-peace/071.mp3",
+    "d": 1586.179,
+    "t": "BOOK FOUR: 1806, CHAPTER I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 861.5,
-  "note": "About 26% of the book is recorded so far (through CHAPTER XIX). One more chapter is added every 12 hours."
+  "size_mb": 880.6,
+  "note": "About 27% of the book is recorded so far (through BOOK FOUR: 1806, CHAPTER I). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
