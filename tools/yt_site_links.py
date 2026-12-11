@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put "Also available on YouTube" on a book's page as soon as its video is public.
+"""Turn on the "Other ways to listen" (YouTube) button on a book's page as soon as its video is public.
 
   python3 tools/yt_site_links.py [--dry-run]
 
