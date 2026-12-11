@@ -1204,7 +1204,7 @@
    "the-island-of-doctor-moreau.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-island-of-doctor-moreau.mp4": {
     "title": "The Island of Doctor Moreau by H. G. Wells | Full Audiobook for Sleep | Downpour | Black Screen",
@@ -1212,11 +1212,12 @@
     "tags": "The Island of Doctor Moreau, H. G. Wells, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, science fiction, horror, short"
    }
   },
-  "download": {
-   "the-island-of-doctor-moreau.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/the-island-of-doctor-moreau.mp4",
-   "The-Island-of-Doctor-Moreau.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-island-of-doctor-moreau/The-Island-of-Doctor-Moreau.jpg"
+  "thumbnail": "The-Island-of-Doctor-Moreau.jpg",
+  "youtube_ids": {
+   "the-island-of-doctor-moreau.mp4": "idc4bymPbQY"
   },
-  "thumbnail": "The-Island-of-Doctor-Moreau.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-jungle-book": {
   "computer": "HP_840_G10",
