@@ -498,8 +498,8 @@ const AMB=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rai
 const amb={cur:"none",vol:50,lvl:3,want:false,canVol:false};
 try{const sv=JSON.parse(localStorage.getItem("bab_amb")||"{}");if(AMB.some(a=>a[0]===sv.cur))amb.cur=sv.cur;if(sv.vol>=0&&sv.vol<=100)amb.vol=sv.vol;if([0,1,2,3,4].includes(sv.lv))amb.lvl=sv.lv;else if([0,1,2].includes(sv.lvl))amb.lvl=sv.lvl+2}catch(e){}
 function ambSave(){try{localStorage.setItem("bab_amb",JSON.stringify({cur:amb.cur,vol:amb.vol,lv:amb.lvl}))}catch(e){}}
-/* Five levels, quietest first: Whisper, Hush, Quiet, Medium, Loud. iPhone plays pre-levelled copies (_w,_s,_q,_m) instead. */
-const AMB_LV=["Whisper","Hush","Quiet","Medium","Loud"],ambLevel=()=>[.03,.06,.12,.32,.65][amb.lvl];
+/* Five levels, quietest first: Faint, Soft, Low, Medium, Loud. iPhone plays pre-levelled copies (_w,_s,_q,_m) instead. */
+const AMB_LV=["Faint","Soft","Low","Medium","Loud"],ambLevel=()=>[.03,.06,.12,.32,.65][amb.lvl];
 /* Ambience is a plain looping <audio> element (not Web Audio) so phones keep it playing in the background. iPhone ignores element.volume, so the slider only shows where it works. */
 const ambEl=new Audio();ambEl.loop=true;ambEl.preload="none";ambEl.setAttribute("playsinline","");
 try{ambEl.volume=.5;amb.canVol=ambEl.volume===.5;ambEl.volume=1}catch(e){}
