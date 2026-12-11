@@ -33,11 +33,13 @@ jobs:
       #   books/*/*-kdp.pdf            Amazon KDP print files (~310 MB)
       #   books/*/*-original-art.png   full-size cover art, source for make_covers.py (~190 MB)
       #   books/*/**/*.mp3             narration copies; the site streams audio from media.boringassbooks.com (~265 MB)
+      #   books/*/*-ebook-cover-kdp.jpg  Kindle cover uploads (~70 MB), made room for the 15-minute background sounds
       - name: Leave files the site never serves out of the artifact
         run: |
           find books -name '*-kdp.pdf' -delete
           find books -name '*-original-art.png' -delete
           find books -name '*.mp3' -delete
+          find books -name '*-ebook-cover-kdp.jpg' -delete
           du -sh --exclude=.git . || true
       - uses: actions/jekyll-build-pages@v1
         with:

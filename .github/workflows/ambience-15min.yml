@@ -1,0 +1,78 @@
+# Every day, remakes the next 3 background sounds (rain, creek, fire...) as 15-minute seamless loops,
+# replacing the 3-minute loops so a distinctive moment (one thunder clap, one log pop) comes back every
+# 15 minutes instead of every 3. Kevin asked for this on 2026-12-11: "do two or 3 extensions daily
+# until every one is 15 minutes long".
+# Each sound gets its main file plus the iPhone Medium (_m) and Quiet (_q) copies, levelled to the same
+# loudness as the 3-minute files (tools/ambience_levels.json). make_ambience.py checks every file's
+# end flows into its start with no click or gap and fails the run if not, so nothing broken is committed.
+# Videos already made keep their sound; new videos and Shorts pick up the long loops automatically.
+# Once every sound is 15 minutes long this does nothing (it can then be deleted).
+name: Background sounds to 15 minutes
+on:
+  schedule:
+    - cron: '41 10 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: How many sounds to remake this run
+        default: '3'
+permissions:
+  contents: write
+concurrency:
+  group: ambience-15min
+  cancel-in-progress: false
+jobs:
+  remake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /audio/ambience/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Pick the next sounds still shorter than 15 minutes
+        id: pick
+        run: |
+          # Most noticeable repeats first.
+          ORDER="thunderstorm fireplace creek outerspace night_crickets night_train rain_tin_roof ocean_waves wind rain_heavy rain_gentle cat_purr fan deep_drone brown_noise"
+          n=${COUNT:-3}; todo=""
+          for t in $ORDER; do
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "audio/ambience/$t.mp3" 2>/dev/null || echo 0)
+            if [ "$(echo "$d < 890" | bc)" = 1 ]; then todo="$todo $t"; fi
+          done
+          echo "Still short:$todo"
+          pick=$(echo $todo | tr ' ' '\n' | head -n "$n" | tr '\n' ' ')
+          echo "tracks=$pick" >> "$GITHUB_OUTPUT"
+          echo "left=$(echo $todo | wc -w)" >> "$GITHUB_OUTPUT"
+        env:
+          COUNT: ${{ inputs.count }}
+      - name: Install
+        if: steps.pick.outputs.tracks != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy scipy
+      - name: Make 15-minute loops
+        if: steps.pick.outputs.tracks != ''
+        run: |
+          mkdir -p /tmp/amb
+          python3 tools/make_ambience.py /tmp/amb ${{ steps.pick.outputs.tracks }} --variants --loop 900
+      - name: Commit
+        if: steps.pick.outputs.tracks != ''
+        run: |
+          git config user.name "Background sounds"
+          git config user.email "audio@boringassbooks.com"
+          left=$(( ${{ steps.pick.outputs.left }} - $(echo ${{ steps.pick.outputs.tracks }} | wc -w) ))
+          msg="Background sounds: 15-minute loops for $(echo ${{ steps.pick.outputs.tracks }} | sed 's/ /, /g') ($left left)"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            cp /tmp/amb/*.mp3 audio/ambience/
+            git add audio/ambience
+            git commit -q -m "$msg"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "push raced a farm commit, retrying"; sleep $((i * 7))
+          done
+          exit 1
