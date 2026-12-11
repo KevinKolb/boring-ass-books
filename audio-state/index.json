@@ -1897,10 +1897,15 @@
     "r": "audio/grimms-fairy-tales/010.mp3",
     "d": 440.883,
     "t": "THE WILLOW-WREN AND THE BEAR"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/011.mp3",
+    "d": 541.625,
+    "t": "THE FROG-PRINCE"
    }
   ],
-  "size_mb": 90.4,
-  "note": "About 14% of the book is recorded so far (through THE WILLOW-WREN AND THE BEAR). One more chapter is added every 12 hours.",
+  "size_mb": 97.0,
+  "note": "About 15% of the book is recorded so far (through THE FROG-PRINCE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
