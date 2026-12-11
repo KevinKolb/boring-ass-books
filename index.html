@@ -302,7 +302,8 @@ header.nav{display:none}
 :is(#ytDlg,#rdDlg) p.ytend{margin:0;font:italic 400 1rem Fraunces,Georgia,serif;color:#fff6e0}
 #rdDlg .rdl{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;text-align:left}
 #rdDlg .rdo{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-#rdDlg .rdo:hover{background:rgba(255,255,255,.08);border-color:#e0c68a}
+#rdDlg .rdo[data-soon]{opacity:.55;cursor:default}#rdDlg .rdo[data-soon]:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+#rdDlg .rdo:not([data-soon]):hover{background:rgba(255,255,255,.08);border-color:#e0c68a}
 #rdDlg .rdo:focus-visible{outline:3px solid #e0c68a;outline-offset:2px}
 #rdDlg .rdi{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e0c68a;color:#0a0f26;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 #rdDlg .rdi svg{width:28px;height:28px}
@@ -837,7 +838,7 @@ const focus=()=>setTimeout(()=>{const f=L.querySelector(".rdo");if(f)f.focus()},
 const main=()=>{H.textContent="Other ways to read";sub.textContent=b.t+", however you like to read.";
 L.innerHTML=(b.files.pdf?o("print","Print it","A PDF made for printing. Read on paper, with no screen glowing in your face.",'href="#" role="button" data-k="pdf"'):"")
  +(b.files.epub&&t?o("tab","eReader file","An EPUB file for Kindle, Apple Books, Kobo and most other eReaders.",'href="#" role="button" data-k="epub"'):"")
- +(amz?o("book","Buy the book",kinds+" from Amazon. Looks good on a nightstand.",'href="'+esc(amz)+'" target="_blank" rel="noopener"'):"");
+ +(amz?o("book","Buy the book",kinds+" from Amazon. Looks good on a nightstand.",'href="'+esc(amz)+'" target="_blank" rel="noopener"'):o("book","Buy the book","Paperback and hardcover coming soon.",'aria-disabled="true" data-soon="1" tabindex="-1"'));
 const pp=L.querySelector('[data-k=pdf]');if(pp)pp.addEventListener("click",e=>{e.preventDefault();prt()});
 const pe=L.querySelector('[data-k=epub]');if(pe)pe.addEventListener("click",e=>{e.preventDefault();epb()})};
 const epb=()=>{const rel="get/"+t+"/"+encodeURIComponent(nm)+".epub",abs="https://boringassbooks.com/"+rel;
