@@ -444,7 +444,7 @@
    "just-so-stories.mp4"
   ],
   "made": "2026-12-09",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "just-so-stories.mp4": {
     "title": "Just So Stories by Rudyard Kipling | Full Audiobook for Sleep | Downpour | Black Screen",
@@ -452,11 +452,12 @@
     "tags": "Just So Stories, Rudyard Kipling, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, children, animals, short stories"
    }
   },
-  "download": {
-   "just-so-stories.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-just-so-stories/just-so-stories.mp4",
-   "Just-So-Stories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-just-so-stories/Just-So-Stories.jpg"
+  "thumbnail": "Just-So-Stories.jpg",
+  "youtube_ids": {
+   "just-so-stories.mp4": "0mnMOJZ4ukk"
   },
-  "thumbnail": "Just-So-Stories.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "kwaidan": {
   "computer": "elitebook0001",
