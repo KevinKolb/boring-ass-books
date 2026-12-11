@@ -1,0 +1,149 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "boring books",
+      "intents": [
+        {
+          "name": "PlayBookIntent",
+          "slots": [
+            {
+              "name": "Book",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "play {Book}",
+            "read {Book}",
+            "read me {Book}",
+            "put on {Book}",
+            "start {Book}",
+            "listen to {Book}",
+            "i want to hear {Book}",
+            "i want {Book}",
+            "let me hear {Book}",
+            "play the book {Book}",
+            "read the book {Book}",
+            "play me {Book}",
+            "can you play {Book}",
+            "can you read {Book}",
+            "switch to {Book}",
+            "change to {Book}"
+          ]
+        },
+        {
+          "name": "SurpriseIntent",
+          "slots": [],
+          "samples": [
+            "surprise me",
+            "pick a book",
+            "pick one",
+            "you pick",
+            "you choose",
+            "play something",
+            "play anything",
+            "play a random book",
+            "read me something",
+            "any book",
+            "whatever you like",
+            "something boring"
+          ]
+        },
+        {
+          "name": "ListBooksIntent",
+          "slots": [],
+          "samples": [
+            "what books do you have",
+            "what books are there",
+            "list the books",
+            "which books do you have",
+            "what can i listen to",
+            "what are my choices",
+            "what's on the list",
+            "give me some ideas"
+          ]
+        },
+        {
+          "name": "WhatsPlayingIntent",
+          "slots": [],
+          "samples": [
+            "what is this",
+            "what book is this",
+            "what's playing",
+            "what am i listening to",
+            "what chapter is this",
+            "which chapter is this",
+            "where am i"
+          ]
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": [
+            "continue",
+            "keep going",
+            "continue my book",
+            "pick up where i left off",
+            "where was i",
+            "carry on"
+          ]
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StartOverIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.RepeatIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOffIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}
