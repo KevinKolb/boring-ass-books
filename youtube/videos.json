@@ -710,7 +710,7 @@
    "siddhartha.mp4"
   ],
   "made": "2026-12-08",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "siddhartha.mp4": {
     "title": "Siddhartha by Hermann Hesse | Full Audiobook for Sleep | Creek | Black Screen",
@@ -718,11 +718,12 @@
     "tags": "Siddhartha, Hermann Hesse, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, philosophy, spiritual, short"
    }
   },
-  "download": {
-   "siddhartha.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-siddhartha/siddhartha.mp4",
-   "Siddhartha.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-siddhartha/Siddhartha.jpg"
+  "thumbnail": "Siddhartha.jpg",
+  "youtube_ids": {
+   "siddhartha.mp4": "NI49CzLwhtg"
   },
-  "thumbnail": "Siddhartha.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
