@@ -10,7 +10,7 @@ where visitors came from, countries, devices and browsers.
 
 Needs repo secrets:
   CF_API_TOKEN   a Cloudflare API token with Account > Account Analytics > Read
-  CF_ACCOUNT_ID  the Cloudflare account id (Account home, right side, "Account ID")
+  CF_ACCOUNT_ID  the Cloudflare account id (set in the workflow; a secret of that name overrides it)
 Optional CF_SITE_TAG: only count this Web Analytics site (otherwise every site on the account).
 Without the token it writes a file that says what is missing, so the page can explain.
 """
