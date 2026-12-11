@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -51,15 +52,31 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Now and then GitHub stalls while "syncing files" and deploy-pages gives up at its
       # 10-minute cap ("Timeout reached, aborting!"), even though the same artifact deploys in
-      # seconds before and after (runs #1835, #1885, #1960 on 2026-12-11). Instead of failing the
-      # run, try the same artifact once more.
+      # seconds before and after (runs #1835, #1885, #1960, #2002 on 2026-12-11). Retrying the same
+      # artifact didn't help (#2002 stalled twice, 20 minutes) and held up the next publish.
+      # The farms commit every few minutes, so a newer run is nearly always waiting and will
+      # publish everything this one had. Fail the run only when nothing newer is waiting.
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
-      - id: retry
+      - name: Fail only if no newer publish is waiting
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newer=0
+          for s in queued pending waiting requested in_progress; do
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/pages.yml/runs?status=$s&per_page=100" \
+              --jq '[.workflow_runs[] | select(.id > ${{ github.run_id }})] | length')
+            newer=$((newer + n))
+          done
+          if [ "$newer" -gt 0 ]; then
+            echo "::warning::Deploy timed out on GitHub's side; a newer publish run is waiting and will put the site live."
+          else
+            echo "::error::Deploy failed and no newer publish run is waiting. Re-run this workflow."
+            exit 1
+          fi
