@@ -1227,7 +1227,7 @@
    "the-jungle-book.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-jungle-book.mp4": {
     "title": "The Jungle Book by Rudyard Kipling | Full Audiobook for Sleep | Brown noise | Black Screen",
@@ -1235,11 +1235,12 @@
     "tags": "The Jungle Book, Rudyard Kipling, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, adventure, animals, children"
    }
   },
-  "download": {
-   "the-jungle-book.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-jungle-book/the-jungle-book.mp4",
-   "The-Jungle-Book.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-jungle-book/The-Jungle-Book.jpg"
+  "thumbnail": "The-Jungle-Book.jpg",
+  "youtube_ids": {
+   "the-jungle-book.mp4": "H4rRk0ZqWBk"
   },
-  "thumbnail": "The-Jungle-Book.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-legend-of-sleepy-hollow": {
   "computer": "elitebook0001",
