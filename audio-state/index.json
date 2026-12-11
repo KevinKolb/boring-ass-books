@@ -3712,12 +3712,17 @@
     "r": "audio/the-count-of-monte-cristo/009.mp3",
     "d": 1577.127,
     "t": "Chapter 10. The King\u2019s Closet at the Tuileries"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/010.mp3",
+    "d": 1576.755,
+    "t": "Chapter 11. The Corsican Ogre"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 211.0,
-  "note": "About 7% of the book is recorded so far (through Chapter 10. The King\u2019s Closet at the Tuileries). One more chapter is added every 12 hours."
+  "size_mb": 230.0,
+  "note": "About 8% of the book is recorded so far (through Chapter 11. The Corsican Ogre). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
