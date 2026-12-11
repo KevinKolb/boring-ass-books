@@ -5441,12 +5441,17 @@
     "r": "audio/les-mis-rables/008.mp3",
     "d": 676.926,
     "t": "CHAPTER VII--CRAVATTE"
+   },
+   {
+    "r": "audio/les-mis-rables/009.mp3",
+    "d": 776.313,
+    "t": "CHAPTER VIII--PHILOSOPHY AFTER DRINKING"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 74.3,
-  "note": "About 1% of the book is recorded so far (through CHAPTER VII--CRAVATTE). One more chapter is added every 12 hours."
+  "size_mb": 83.7,
+  "note": "About 2% of the book is recorded so far (through CHAPTER VIII--PHILOSOPHY AFTER DRINKING). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
