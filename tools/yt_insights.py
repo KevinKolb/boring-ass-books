@@ -93,14 +93,7 @@ def book_map():
     return m
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(ROOT, 'youtube', 'insights.json'))
-    a = ap.parse_args()
-    today = datetime.date.today()
-    out = {'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'channel': {}, 'videos': [],
-           'daily': [], 'traffic': [], 'search': [], 'countries': [], 'devices': [], 'analytics_error': None}
-
+def read_data_api(out, vids, books):
     ch = data('channels', {'part': 'snippet,statistics,contentDetails', 'mine': 'true'})['items'][0]
     st = ch.get('statistics', {})
     out['channel'] = {'id': ch['id'], 'title': ch['snippet']['title'],
@@ -111,8 +104,6 @@ def main():
     uploads = ch['contentDetails']['relatedPlaylists']['uploads']
     ids = [it['contentDetails']['videoId'] for it in pages('playlistItems', {'part': 'contentDetails', 'playlistId': uploads})]
 
-    books = book_map()
-    vids = {}
     for i in range(0, len(ids), 50):
         j = data('videos', {'part': 'snippet,contentDetails,statistics,status', 'id': ','.join(ids[i:i + 50])})
         for v in j.get('items', []):
@@ -130,9 +121,60 @@ def main():
                 'views': int(st.get('viewCount', 0)), 'likes': int(st.get('likeCount', 0)),
                 'comments': int(st.get('commentCount', 0)),
             }
+    out['data_updated'] = out['updated']
 
+
+def from_files(books):
+    """No Data API at all yet: list the uploads we know from videos.json / shorts.json."""
+    vids = {}
+    def load(f):
+        p = os.path.join(ROOT, 'youtube', f)
+        return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    v, sh = load('videos.json'), load('shorts.json')
+    for vid, (slug, kind, part) in books.items():
+        if kind == 'short':
+            e = sh.get(slug, {}); t = (e.get('paste') or {}).get('title', slug); when = e.get('uploaded_on') or e.get('made', '')
+        else:
+            e = v.get(slug, {}); f = next((f for f, i in (e.get('youtube_ids') or {}).items() if i == vid), '')
+            t = ((e.get('paste') or {}).get(f) or {}).get('title', slug); when = e.get('uploaded_on') or e.get('made', '')
+        vids[vid] = {'id': vid, 'title': t, 'book': slug, 'kind': kind, 'part': part, 'privacy': '',
+                     'published': str(when)[:10], 'seconds': None, 'thumb': 'https://i.ytimg.com/vi/%s/mqdefault.jpg' % vid,
+                     'views': None, 'likes': None, 'comments': None}
+    return vids
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(ROOT, 'youtube', 'insights.json'))
+    ap.add_argument('--prev', default=os.path.join(ROOT, 'youtube', 'insights.json'), help='last run, kept if the Data API is out')
+    a = ap.parse_args()
+    today = datetime.date.today()
+    out = {'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'channel': {}, 'videos': [],
+           'daily': [], 'traffic': [], 'search': [], 'countries': [], 'devices': [], 'analytics_error': None}
+
+    books = book_map()
+    vids = {}
+    try:
+        read_data_api(out, vids, books)
+    except Exception as e:
+        # Usually the day's Data API quota, used up by the nightly uploads (it resets at midnight Pacific).
+        # Keep the last numbers we had and still refresh Analytics, which has its own quota.
+        prev = {}
+        if os.path.exists(a.prev):
+            prev = json.load(open(a.prev, encoding='utf-8'))
+        if prev.get('videos'):
+            out['channel'] = prev.get('channel', {})
+            vids.update((v['id'], v) for v in prev['videos'])
+            since = prev.get('data_updated') or prev.get('updated')
+        else:
+            vids.update(from_files(books))
+            since = None
+        out['data_updated'] = since
+        out['data_error'] = str(e)[:400]
+        out['data_quota'] = 'quota' in str(e).lower()
+        print('Data API:', e)
     # ---- Analytics (optional) ----
-    start = out['channel']['started'] or '2020-01-01'
+    start = out['channel'].get('started') or '2020-01-01'
     end = today.isoformat()
     d28 = (today - datetime.timedelta(days=28)).isoformat()
     d90 = (today - datetime.timedelta(days=90)).isoformat()
@@ -152,6 +194,8 @@ def main():
                             'subscribersGained,shares', 'video', '-views', f, 200):
                 v = vids.get(r['video'])
                 if v:
+                    if v.get('views') is None:
+                        v['views'] = int(r['views'])
                     v.update(watch_min=round(r['estimatedMinutesWatched']), avg_sec=round(r['averageViewDuration']),
                              avg_pct=round(r['averageViewPercentage'], 1), subs=int(r['subscribersGained']),
                              shares=int(r['shares']))
@@ -196,11 +240,11 @@ def main():
         out['analytics_error'] = ' | '.join(errs)[:1200]
         print('Analytics:', out['analytics_error'])
 
-    out['videos'] = sorted(vids.values(), key=lambda v: v['published'], reverse=True)
+    out['videos'] = sorted(vids.values(), key=lambda v: v.get('published') or '', reverse=True)
     with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
         f.write('\n')
-    print('%d videos, channel %s subscribers, %s views' % (len(vids), out['channel']['subscribers'], out['channel']['views']))
+    print('%d videos, channel %s subscribers, %s views' % (len(vids), out['channel'].get('subscribers'), out['channel'].get('views')))
 
 
 if __name__ == '__main__':
