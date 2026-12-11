@@ -843,12 +843,18 @@ const pe=L.querySelector('[data-k=epub]');if(pe)pe.addEventListener("click",e=>{
 const epb=()=>{const rel="get/"+t+"/"+encodeURIComponent(nm)+".epub",abs="https://boringassbooks.com/"+rel;
 H.textContent="eReader file";sub.textContent=b.t+" for your eReader.";
 L.innerHTML=o("book","Read now","Opens the book in Apple Books, Google Play Books or Kobo on this device.",'href="'+rel+'" target="_blank" rel="noopener"')
- +o("down","Save it to read later","Downloads the .epub to this device.",'href="'+rel+'" download')
- +o("tab","Send to my Kindle","Downloads the file and opens Amazon’s Send to Kindle page. Drop the file there and it shows up on your Kindle.",'href="'+rel+'" download data-k="kindle"')
+ +o("down","Save it to read later","Keep the .epub on this device, or send it to your Kindle.",'href="#" role="button" data-k="save"')
  +o("mail","Email it to read later","Opens an email with the link, so you can send it to yourself and read it later on any phone, tablet or eReader.",'href="mailto:?subject='+encodeURIComponent(b.t+" for my eReader")+'&body='+encodeURIComponent(b.t+" from Boring Ass Books (EPUB):\n"+abs)+'"')
  +'<button type="button" class="rdback">&larr; Other ways to read</button>';
-L.querySelector('[data-k=kindle]').addEventListener("click",()=>{window.open("https://www.amazon.com/sendtokindle","_blank","noopener")});
+L.querySelector('[data-k=save]').addEventListener("click",e=>{e.preventDefault();sav()});
 L.querySelector(".rdback").addEventListener("click",()=>{main();focus()});focus()};
+const sav=()=>{const rel="get/"+t+"/"+encodeURIComponent(nm)+".epub";
+H.textContent="Save it to read later";sub.textContent="Where should "+b.t+" go?";
+L.innerHTML=o("down","On this device","Downloads the .epub to this device.",'href="'+rel+'" download')
+ +o("tab","On my Kindle","Downloads the file and opens Amazon’s Send to Kindle page. Drop the file there and it shows up on your Kindle.",'href="'+rel+'" download data-k="kindle"')
+ +'<button type="button" class="rdback">&larr; eReader file</button>';
+L.querySelector('[data-k=kindle]').addEventListener("click",()=>{window.open("https://www.amazon.com/sendtokindle","_blank","noopener")});
+L.querySelector(".rdback").addEventListener("click",()=>{epb()});focus()};
 const prt=()=>{const rel="get/"+t+"/"+encodeURIComponent(nm)+".pdf",abs="https://boringassbooks.com/"+rel;
 H.textContent="Print it";sub.textContent="Print "+b.t+" now, or save it for later.";
 L.innerHTML=o("print","Print now","Opens the print window, or the PDF on a phone.",'href="#" role="button" data-k="now"')
