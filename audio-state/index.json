@@ -7936,12 +7936,17 @@
     "r": "audio/the-arabian-nights/026.mp3",
     "d": 3072.713,
     "t": "The Adventures of Prince Camaralzaman and the Princess Badoura"
+   },
+   {
+    "r": "audio/the-arabian-nights/027.mp3",
+    "d": 3077.651,
+    "t": "The Adventures of Prince Camaralzaman and the Princess Badoura (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 363.1,
-  "note": "About 52% of the book is recorded so far (through The Adventures of Prince Camaralzaman and the Princess Badoura). One more chapter is added every 12 hours."
+  "size_mb": 400.1,
+  "note": "About 59% of the book is recorded so far (through The Adventures of Prince Camaralzaman and the Princess Badoura (continued)). One more chapter is added every 12 hours."
  },
  "the-hound-of-the-baskervilles": {
   "parts": [
