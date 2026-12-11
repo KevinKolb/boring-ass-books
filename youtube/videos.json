@@ -348,7 +348,7 @@
    "gulliver-s-travels-part2.mp4"
   ],
   "made": "2026-12-09",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "gulliver-s-travels-part1.mp4": {
     "title": "Gulliver's Travels (Part 1 of 2) by Jonathan Swift | Audiobook for Sleep | Night train",
@@ -361,15 +361,13 @@
     "tags": "Gulliver's Travels, Jonathan Swift, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, satire, classic"
    }
   },
-  "download": {
-   "gulliver-s-travels-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/gulliver-s-travels-part1.mp4",
-   "gulliver-s-travels-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/gulliver-s-travels-part2.mp4",
-   "Gulliver-s-Travels.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/Gulliver-s-Travels.jpg"
-  },
   "thumbnail": "Gulliver-s-Travels.jpg",
   "youtube_ids": {
-   "gulliver-s-travels-part1.mp4": "z3FHqlwqI8o"
-  }
+   "gulliver-s-travels-part1.mp4": "z3FHqlwqI8o",
+   "gulliver-s-travels-part2.mp4": "tDGFtwzI3vA"
+  },
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "heidi": {
   "computer": "elitebook0001",
