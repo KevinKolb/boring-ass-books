@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the iPhone Hush (_s) and Whisper (_w) copies of background sounds from the main NAME.mp3 already
+"""Write the iPhone Soft (_s) and Faint (_w) copies of background sounds from the main NAME.mp3 already
 in audio/ambience, without re-synthesizing. Used once (2026-12-11) when those two levels were added; from
 then on make_ambience.py --variants writes them along with the other copies.
 Usage: python3 tools/ambience_quiet_copies.py [track ...]   (needs ffmpeg, numpy, scipy)"""
