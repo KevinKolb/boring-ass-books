@@ -1101,7 +1101,12 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render();$("#q").blur()}
 });
-function setFmt(f){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()}
+/* The chosen filter lives in the address as ?f=<name> (e.g. /?f=christmas, /?f=science-fiction, /?f=full) so a filtered list can be shared. */
+const fKey=f=>f==="all"?"":f.replace(/^tag:/,"").toLowerCase().replace(/\s+/g,"-");
+function fmtQS(){const k=fKey(fmt);return k?"?f="+encodeURIComponent(k):""}
+function setFmt(f,noUrl){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render();
+  if(!noUrl)try{const q=new URLSearchParams(location.search),k=fKey(f);if(k)q.set("f",k);else q.delete("f");const s=q.toString();history.replaceState(history.state,"",location.pathname+(s?"?"+s:"")+location.hash)}catch(e){}}
+(function(){try{const k=(new URLSearchParams(location.search).get("f")||"").toLowerCase();if(!k)return;const c=[...document.querySelectorAll(".chip")].find(x=>fKey(x.dataset.f)===k);if(c)fmt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===fmt))}catch(e){}})();
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>setFmt(c.dataset.f)));
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
   const n=a.dataset.nav;
@@ -1134,7 +1139,7 @@ routeBook();
 /* Audio published by the scheduled task (tools/audio_sync.py) is listed in audio-state/index.json. */
 /* Paid audio: an entry whose parts carry an R2 key (r) is sold. Everyone gets the free 5-minute sample; a buyer's code (kept in this browser, set by a link like /?audio=<book>&t=<code>) unlocks the full chapters through the media gate. Entries whose parts carry a plain path (u) still play as before. */
 const MEDIA="https://media.boringassbooks.com";
-(function(){try{const q=new URLSearchParams(location.search),s=q.get("audio"),t=q.get("t");if(s&&t){localStorage.setItem("bab_ent_"+s,t);history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}})();
+(function(){try{const q=new URLSearchParams(location.search),s=q.get("audio"),t=q.get("t");if(s&&t){localStorage.setItem("bab_ent_"+s,t);q.delete("audio");q.delete("t");const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}}catch(e){}})();
 function entTok(sl){try{return localStorage.getItem("bab_ent_"+sl)||""}catch(e){return""}}
 /* Free listeners get the 5-minute sample. A bedtime code (in every version of the book, typed in the player or at /bedtime) or a buyer's code unlocks every recorded section through the media gate. */
 fetch("audio-state/index.json").then(r=>r.ok?r.json():{}).then(m=>{
@@ -1228,7 +1233,7 @@ function f(){if(window.__heroEditing)return;window.__heroFit(window.__heroSpec()
   };
   dlg.querySelector(".sh-x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-  window.babShare=(u,t,x,name)=>{set(u||U0,t||T0,x||X0,name);dlg.showModal();cp.textContent="Copy link";cp.classList.remove("ok");$("shTitle").focus()};
+  window.babShare=(u,t,x,name)=>{set(u||U0+(typeof fmtQS==="function"?fmtQS():""),t||T0,x||X0,name);dlg.showModal();cp.textContent="Copy link";cp.classList.remove("ok");$("shTitle").focus()};
   b.addEventListener("click",()=>window.babShare());
 })();
 </script>
