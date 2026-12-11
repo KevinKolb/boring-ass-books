@@ -26,7 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
-      - uses: actions/checkout@v4
+      # Alexa is on hold (Kevin, 2026-12-11): with no upload secret yet, stop here quietly instead of every 3 hours of setup.
+      - name: Upload secret set?
+        id: key
+        env:
+          BAB_UPLOAD_SECRET: ${{ secrets.BAB_UPLOAD_SECRET }}
+        run: echo "ok=$([ -n "$BAB_UPLOAD_SECRET" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.key.outputs.ok == 'yes'
+        uses: actions/checkout@v4
         with:
           sparse-checkout: |
             /tools/
@@ -36,8 +43,10 @@ jobs:
             /youtube/shorts.json
           sparse-checkout-cone-mode: false
           fetch-depth: 1
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: steps.key.outputs.ok == 'yes'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Mix and upload
+        if: steps.key.outputs.ok == 'yes'
         env:
           BAB_UPLOAD_SECRET: ${{ secrets.BAB_UPLOAD_SECRET }}
           BOOK: ${{ inputs.book }}
