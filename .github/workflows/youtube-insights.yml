@@ -7,6 +7,7 @@ name: YouTube insights
 on:
   schedule:
     - cron: '23 */3 * * *'
+    - cron: '3 8 * * *'    # right after YouTube's daily API allowance resets, before the 08:17 uploads use it up
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,7 +34,7 @@ jobs:
         run: |
           git config user.name "YouTube insights"
           git config user.email "audio@boringassbooks.com"
-          python3 tools/yt_insights.py --out /tmp/insights.json
+          python3 tools/yt_insights.py --out /tmp/insights.json --prev youtube/insights.json
           for i in 1 2 3 4 5; do
             git fetch -q --depth 1 origin main
             git reset -q --hard origin/main
