@@ -10874,12 +10874,17 @@
     "r": "audio/the-kalevala/013.mp3",
     "d": 937.475,
     "t": "Rune XIII"
+   },
+   {
+    "r": "audio/the-kalevala/014.mp3",
+    "d": 1558.375,
+    "t": "Rune XIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 214.5,
-  "note": "About 24% of the book is recorded so far (through Rune XIII). One more chapter is added every 12 hours."
+  "size_mb": 233.3,
+  "note": "About 26% of the book is recorded so far (through Rune XIV). One more chapter is added every 12 hours."
  },
  "a-lady-s-life-in-the-rocky-mountains": {
   "parts": [
