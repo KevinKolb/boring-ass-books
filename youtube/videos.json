@@ -1807,7 +1807,7 @@
    "travels-with-a-donkey-in-the-cevennes.mp4"
   ],
   "made": "2026-12-10",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "travels-with-a-donkey-in-the-cevennes.mp4": {
     "title": "Travels with a Donkey in the Cevennes | Audiobook for Sleep | Deep hum",
@@ -1815,11 +1815,12 @@
     "tags": "Travels with a Donkey in the Cevennes, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, travel, outdoors, short"
    }
   },
-  "download": {
-   "travels-with-a-donkey-in-the-cevennes.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-travels-with-a-donkey-in-the-cevennes/travels-with-a-donkey-in-the-cevennes.mp4",
-   "Travels-with-a-Donkey-in-the-Cevennes.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-travels-with-a-donkey-in-the-cevennes/Travels-with-a-Donkey-in-the-Cevennes.jpg"
+  "thumbnail": "Travels-with-a-Donkey-in-the-Cevennes.jpg",
+  "youtube_ids": {
+   "travels-with-a-donkey-in-the-cevennes.mp4": "4S3XCukSF8c"
   },
-  "thumbnail": "Travels-with-a-Donkey-in-the-Cevennes.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "treasure-island": {
   "computer": "elitebook0001",
