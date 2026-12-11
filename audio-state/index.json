@@ -9387,12 +9387,17 @@
     "r": "audio/the-natural-history-of-selborne/008.mp3",
     "d": 496.018,
     "t": "Letter VIII"
+   },
+   {
+    "r": "audio/the-natural-history-of-selborne/009.mp3",
+    "d": 391.193,
+    "t": "Letter IX"
    }
   ],
   "sample": true,
   "sd": 270,
-  "size_mb": 58.3,
-  "note": "About 7% of the book is recorded so far (through Letter VIII). One more chapter is added every 12 hours."
+  "size_mb": 63.2,
+  "note": "About 8% of the book is recorded so far (through Letter IX). One more chapter is added every 12 hours."
  },
  "just-so-stories": {
   "parts": [
