@@ -865,7 +865,7 @@
    "the-autobiography-of-benjamin-franklin.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-autobiography-of-benjamin-franklin.mp4": {
     "title": "The Autobiography of Benjamin Franklin | Audiobook for Sleep | Night crickets",
@@ -873,11 +873,12 @@
     "tags": "The Autobiography of Benjamin Franklin, Benjamin Franklin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, biography, historical, business"
    }
   },
-  "download": {
-   "the-autobiography-of-benjamin-franklin.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-autobiography-of-benjamin-franklin/the-autobiography-of-benjamin-franklin.mp4",
-   "The-Autobiography-of-Benjamin-Franklin.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-autobiography-of-benjamin-franklin/The-Autobiography-of-Benjamin-Franklin.jpg"
+  "thumbnail": "The-Autobiography-of-Benjamin-Franklin.jpg",
+  "youtube_ids": {
+   "the-autobiography-of-benjamin-franklin.mp4": "QWnFSfZkbi8"
   },
-  "thumbnail": "The-Autobiography-of-Benjamin-Franklin.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "the-bhagavad-gita": {
   "computer": "elitebook0001",
