@@ -5481,12 +5481,17 @@
     "r": "audio/les-mis-rables/009.mp3",
     "d": 776.313,
     "t": "CHAPTER VIII--PHILOSOPHY AFTER DRINKING"
+   },
+   {
+    "r": "audio/les-mis-rables/010.mp3",
+    "d": 565.571,
+    "t": "CHAPTER IX--THE BROTHER AS DEPICTED BY THE SISTER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 83.7,
-  "note": "About 2% of the book is recorded so far (through CHAPTER VIII--PHILOSOPHY AFTER DRINKING). One more chapter is added every 12 hours."
+  "size_mb": 90.6,
+  "note": "About 2% of the book is recorded so far (through CHAPTER IX--THE BROTHER AS DEPICTED BY THE SISTER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
