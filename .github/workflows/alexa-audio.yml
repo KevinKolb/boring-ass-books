@@ -1,0 +1,48 @@
+# Makes the Alexa copies of the audiobooks: each chapter with the book's YouTube background sound mixed in
+# (Alexa plays one stream at a time, so the sound has to be baked in). See tools/make_alexa_audio.py.
+# Kevin chose this on 2026-12-11. Runs every 3 hours and only does chapters that have no Alexa copy yet,
+# so after the first few runs it just keeps up with new chapters and new books.
+# Needs the repository secret BAB_UPLOAD_SECRET (the same text as upload.key on the farm computers)
+# and the media Worker version that accepts alexa/ uploads.
+name: Alexa audio
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Only this book (slug, e.g. frankenstein). Leave empty for all books.'
+        required: false
+      minutes:
+        description: 'Stop starting new chapters after this many minutes'
+        default: '170'
+permissions:
+  contents: read
+concurrency:
+  group: alexa-audio
+  cancel-in-progress: false
+jobs:
+  mix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /audio-state/index.json
+            /audio/ambience/
+            /youtube/videos.json
+            /youtube/shorts.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Mix and upload
+        env:
+          BAB_UPLOAD_SECRET: ${{ secrets.BAB_UPLOAD_SECRET }}
+          BOOK: ${{ inputs.book }}
+          MINUTES: ${{ inputs.minutes || '170' }}
+        run: |
+          args=(--minutes "$MINUTES" --jobs "$(nproc)")
+          [ -n "$BOOK" ] && args+=(--book "$BOOK")
+          python3 tools/make_alexa_audio.py "${args[@]}"
