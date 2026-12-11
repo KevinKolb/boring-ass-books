@@ -1712,7 +1712,7 @@
    "the-wonderful-wizard-of-oz.mp4"
   ],
   "made": "2026-12-06",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-wonderful-wizard-of-oz.mp4": {
     "title": "The Wonderful Wizard of Oz by L. Frank Baum | Full Audiobook for Sleep | Downpour | Black Screen",
@@ -1720,11 +1720,12 @@
     "tags": "The Wonderful Wizard of Oz, L. Frank Baum, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, children, fantasy, adventure"
    }
   },
-  "download": {
-   "the-wonderful-wizard-of-oz.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/the-wonderful-wizard-of-oz.mp4",
-   "The-Wonderful-Wizard-of-Oz.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-wizard-of-oz/The-Wonderful-Wizard-of-Oz.jpg"
+  "thumbnail": "The-Wonderful-Wizard-of-Oz.jpg",
+  "youtube_ids": {
+   "the-wonderful-wizard-of-oz.mp4": "oLYIi7aiD7A"
   },
-  "thumbnail": "The-Wonderful-Wizard-of-Oz.jpg"
+  "uploaded_on": "2026-12-11",
+  "private": true
  },
  "three-men-in-a-boat": {
   "computer": "HP_840_G10",
