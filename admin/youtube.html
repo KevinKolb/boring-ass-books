@@ -126,7 +126,7 @@ var VT=new Table($('vt'),[
   num('avg_sec','Avg view',function(r){return clock(r.avg_sec)}),
   num('avg_pct','% watched',function(r){return r.avg_pct==null?'':fmt(r.avg_pct,1)+'%'}),
   num('likes','Likes'),num('comments','Comments'),num('subs','Subs gained'),num('shares','Shares'),
-  num('vpd','Views / day',function(r){return fmt(r.vpd,1)})
+  num('vpd','Views / day',function(r){return r.vpd==null?'':fmt(r.vpd,1)})
 ],'published',true,function(rows){var s=function(k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)};
   return'<td></td><td>'+rows.length+' shown</td><td colspan="6"></td><td class="n">'+fmt(s('views'))+'</td><td class="n">'+fmt(s('views28'))+'</td><td class="n">'+hrs(s('watch_min'))+'</td><td class="n">'+hrs(s('watch28_min'))+'</td><td></td><td></td><td class="n">'+fmt(s('likes'))+'</td><td class="n">'+fmt(s('comments'))+'</td><td class="n">'+fmt(s('subs'))+'</td><td class="n">'+fmt(s('shares'))+'</td><td></td>'});
 var VMAX=0,DMAX=0;
@@ -142,7 +142,7 @@ function drawVideos(){if(!D)return;var q=Q.toLowerCase();
 
 function render(){var c=D.channel||{},V=D.videos||[];
   $('sub').innerHTML=(c.handle?'<a href="https://www.youtube.com/'+esc(c.handle)+'" target="_blank" rel="noopener">'+esc(c.handle)+'</a> · ':'')+'Numbers from YouTube, updated '+esc(ago(D.updated))+' (every 3 hours).';
-  var now=Date.now();V.forEach(function(v){var days=Math.max(1,(now-Date.parse(v.published))/864e5);v.vpd=v.views/days});
+  var now=Date.now();V.forEach(function(v){var t=Date.parse(v.published);v.vpd=isNaN(t)||v.views==null?null:v.views/Math.max(1,(now-t)/864e5)});
   VMAX=Math.max.apply(null,V.map(function(v){return v.views}).concat(0));
   var pub=V.filter(function(v){return v.privacy==='public'}).length,sh=V.filter(function(v){return v.kind==='short'}).length;
   var wm=V.reduce(function(a,v){return a+(v.watch_min||0)},0),v28=V.reduce(function(a,v){return a+(v.views28||0)},0);
