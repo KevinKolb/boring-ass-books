@@ -1525,7 +1525,10 @@
    "the-scarlet-letter-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/the-scarlet-letter-part2.mp4",
    "The-Scarlet-Letter.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-scarlet-letter/The-Scarlet-Letter.jpg"
   },
-  "thumbnail": "The-Scarlet-Letter.jpg"
+  "thumbnail": "The-Scarlet-Letter.jpg",
+  "youtube_ids": {
+   "the-scarlet-letter-part1.mp4": "wvomZaIoWgE"
+  }
  },
  "the-science-of-getting-rich": {
   "computer": "elitebook0001",
