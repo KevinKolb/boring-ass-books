@@ -10035,12 +10035,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/010.mp3",
     "d": 577.875,
     "t": "The Rat Charmer"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/011.mp3",
+    "d": 1829.566,
+    "t": "The Great Crane Dance on Kullaberg"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 146.0,
-  "note": "About 13% of the book is recorded so far (through The Rat Charmer). One more chapter is added every 12 hours."
+  "size_mb": 168.1,
+  "note": "About 14% of the book is recorded so far (through The Great Crane Dance on Kullaberg). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
