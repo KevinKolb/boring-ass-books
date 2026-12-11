@@ -83,7 +83,7 @@ def commit(msg, redo):
     """Commit youtube/*.json and push; if a farm pushed first, redo the change on the newest main."""
     git = lambda *a: subprocess.run(['git'] + list(a), cwd=ROOT, check=False, capture_output=True, text=True)
     for _ in range(8):
-        git('add', 'youtube/videos.json', 'youtube/shorts.json')
+        git('add', 'youtube')
         if git('diff', '--cached', '--quiet').returncode == 0:
             return
         git('commit', '-qm', msg)
