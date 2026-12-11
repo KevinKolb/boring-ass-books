@@ -1,9 +1,11 @@
 # Every 3 hours, pulls the channel's numbers from the YouTube Data and Analytics APIs into
-# youtube/insights.json (tools/yt_insights.py). The admin page admin/youtube.html shows them.
+# youtube/insights.json (tools/yt_insights.py), and the website's visitor numbers from Cloudflare
+# Web Analytics into stats/website.json (tools/cf_stats.py; secrets CF_API_TOKEN, CF_ACCOUNT_ID,
+# optional CF_SITE_TAG). The admin page admin/stats.html shows both.
 # Uses the same secrets as "YouTube upload (private)": YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 # Watch time, traffic sources and search terms also need the "YouTube Analytics API" switched on
 # in the same Google Cloud project; without it the page shows views, likes and comments only.
-name: YouTube insights
+name: Stats (YouTube + website)
 on:
   schedule:
     - cron: '23 */3 * * *'
@@ -24,6 +26,7 @@ jobs:
           sparse-checkout: |
             /tools/
             /youtube/
+            /stats/website.json
           sparse-checkout-cone-mode: false
           fetch-depth: 1
       - name: Pull numbers and commit
@@ -31,17 +34,22 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
         run: |
           git config user.name "YouTube insights"
           git config user.email "audio@boringassbooks.com"
           python3 tools/yt_insights.py --out /tmp/insights.json --prev youtube/insights.json
+          python3 tools/cf_stats.py --out /tmp/website.json || true
           for i in 1 2 3 4 5; do
             git fetch -q --depth 1 origin main
             git reset -q --hard origin/main
             cp /tmp/insights.json youtube/insights.json
-            git add youtube/insights.json
+            mkdir -p stats; [ -f /tmp/website.json ] && cp /tmp/website.json stats/website.json
+            git add youtube/insights.json; [ -f stats/website.json ] && git add stats/website.json
             git diff --cached --quiet && exit 0
-            git commit -q -m "YouTube: insights update"
+            git commit -q -m "Stats: YouTube and website update"
             if git push -q origin HEAD:main; then exit 0; fi
             echo "push raced another commit, retrying"; sleep $((i * 7))
           done
