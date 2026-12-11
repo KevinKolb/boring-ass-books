@@ -3737,12 +3737,17 @@
     "r": "audio/the-count-of-monte-cristo/010.mp3",
     "d": 1576.755,
     "t": "Chapter 11. The Corsican Ogre"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/011.mp3",
+    "d": 1321.378,
+    "t": "Chapter 12. Father and Son"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 230.0,
-  "note": "About 8% of the book is recorded so far (through Chapter 11. The Corsican Ogre). One more chapter is added every 12 hours."
+  "size_mb": 246.0,
+  "note": "About 8% of the book is recorded so far (through Chapter 12. Father and Son). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
