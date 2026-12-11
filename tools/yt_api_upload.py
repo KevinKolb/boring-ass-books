@@ -135,7 +135,9 @@ def token():
 
 
 def is_quota(text):
-    return 'quotaExceeded' in text or 'uploadLimitExceeded' in text or 'dailyLimitExceeded' in text
+    # 'Video Uploads per day' comes back as rateLimitExceeded (seen 2026-12-11 after ~90 uploads in a day).
+    return ('quotaExceeded' in text or 'uploadLimitExceeded' in text or 'dailyLimitExceeded' in text
+            or 'Video Uploads per day' in text)
 
 
 def upload(path, title, description, tags):
