@@ -206,6 +206,7 @@ def run(dry):
 
     # Every video and Short: languages English (United States), and the AI-use label No (Kevin, 2026-12-10).
     ids = list(on_yt)
+    aistat = {}
     for i in range(0, len(ids), 50):
         for it in call('GET', 'videos', {'part': 'snippet,status', 'id': ','.join(ids[i:i + 50])}).get('items', []):
             sn = it.get('snippet', {})
@@ -216,6 +217,9 @@ def run(dry):
                     call('PUT', 'videos', {'part': 'snippet'}, {'id': it['id'], 'snippet': dict(
                         keep, defaultLanguage=up.LANG, defaultAudioLanguage=up.LANG)})
             st = it.get('status', {})
+            aistat[str(st.get('containsSyntheticMedia', 'missing'))] = aistat.get(str(st.get('containsSyntheticMedia', 'missing')), 0) + 1
+            if 'containsSyntheticMedia' not in st and os.environ.get('YT_FORCE_AI_NO'):
+                st['containsSyntheticMedia'] = True     # unknown: set No explicitly (one-off, YT_FORCE_AI_NO=1)
             ai, kids = st.get('containsSyntheticMedia'), st.get('selfDeclaredMadeForKids') or st.get('madeForKids')
             if not ai and not kids:
                 continue
@@ -227,6 +231,8 @@ def run(dry):
                     if k in st}
             call('PUT', 'videos', {'part': 'status'}, {'id': it['id'], 'status': dict(
                 keep, containsSyntheticMedia=False, selfDeclaredMadeForKids=False)})
+
+    print('AI-use label as YouTube reports it: %s' % aistat)
 
     # The channel's playlists now.
     have = {}
