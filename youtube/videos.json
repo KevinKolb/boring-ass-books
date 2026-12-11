@@ -366,7 +366,10 @@
    "gulliver-s-travels-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/gulliver-s-travels-part2.mp4",
    "Gulliver-s-Travels.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gulliver-s-travels/Gulliver-s-Travels.jpg"
   },
-  "thumbnail": "Gulliver-s-Travels.jpg"
+  "thumbnail": "Gulliver-s-Travels.jpg",
+  "youtube_ids": {
+   "gulliver-s-travels-part1.mp4": "z3FHqlwqI8o"
+  }
  },
  "heidi": {
   "computer": "elitebook0001",
