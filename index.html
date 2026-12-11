@@ -1101,7 +1101,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render();$("#q").blur()}
 });
-/* The chosen filter lives in the address as ?f=<name> (e.g. /?f=christmas, /?f=science-fiction, /?f=full) so a filtered list can be shared. */
+/* The chosen filter lives in the address as ?f=<name> (e.g. /?f=christmas, /?f=science-fiction, /?f=full) so a filtered list can be shared. Share hands out /<name>/ instead (e.g. /christmas/): that page carries the category's own link preview and opens /?f=<name>. Made by tools/make_category_share.py. */
 const fKey=f=>f==="all"?"":f.replace(/^tag:/,"").toLowerCase().replace(/\s+/g,"-");
 function fmtQS(){const k=fKey(fmt);return k?"?f="+encodeURIComponent(k):""}
 function setFmt(f,noUrl){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render();
@@ -1248,7 +1248,7 @@ function f(){if(window.__heroEditing)return;window.__heroFit(window.__heroSpec()
   };
   dlg.querySelector(".sh-x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-  window.babShare=(u,t,x,name)=>{set(u||U0+(typeof fmtQS==="function"?fmtQS():""),t||T0,x||X0,name);dlg.showModal();cp.textContent="Copy link";cp.classList.remove("ok");$("shTitle").focus()};
+  window.babShare=(u,t,x,name)=>{set(u||U0+(typeof fKey==="function"&&fKey(fmt)?encodeURIComponent(fKey(fmt))+"/":""),t||T0,x||X0,name);dlg.showModal();cp.textContent="Copy link";cp.classList.remove("ok");$("shTitle").focus()};
   b.addEventListener("click",()=>window.babShare());
 })();
 </script>
