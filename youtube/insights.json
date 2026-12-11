@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T12:36:33Z",
+ "updated": "2026-12-11T12:43:09Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -11,6 +11,34 @@
  },
  "videos": [
   {
+   "id": "L3Vcl8gmkV8",
+   "title": "Second Variety and Other Stories (Part 1 of 2) | Audiobook for Sleep | Thunderstorm",
+   "book": null,
+   "kind": "video",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 0,
+   "thumb": "https://i9.ytimg.com/vi/L3Vcl8gmkV8/mqdefault.jpg?sqp=CKDe79gG&rs=AOn4CLAmMpUpowrtYkkfKxLsAQF4nd--sw",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "IBgkgy88bJo",
+   "title": "Can't sleep? The Adventures of Sherlock Holmes by Sir Arthur Conan Doyle, read slowly #shorts",
+   "book": "the-adventures-of-sherlock-holmes",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/IBgkgy88bJo/mqdefault.jpg?sqp=CKDe79gG&rs=AOn4CLCOk1X8FoQIeqizTBhnHHVTbJyzDw",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "uBfbhRGmiaU",
    "title": "Can't sleep? Heidi by Johanna Spyri, read slowly #shorts",
    "book": "heidi",
@@ -20,7 +48,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg",
-   "views": 13,
+   "views": 15,
    "likes": 1,
    "comments": 0
   },
@@ -697,20 +725,6 @@
    "comments": 0
   },
   {
-   "id": "r1hqQ9ZD4Yw",
-   "title": "Can't sleep? Frankenstein by Mary Shelley, read slowly #shorts",
-   "book": "frankenstein",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-10",
-   "seconds": 59,
-   "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
-   "views": 19,
-   "likes": 1,
-   "comments": 0
-  },
-  {
    "id": "qQfozWK9DFI",
    "title": "Flatland by Edwin A. Abbott | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
    "book": "flatland",
@@ -734,7 +748,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/En9Gx2XZY5Q/mqdefault.jpg",
-   "views": 25,
+   "views": 27,
    "likes": 0,
    "comments": 0
   },
@@ -1795,5 +1809,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-11T12:36:33Z"
+ "data_updated": "2026-12-11T12:43:09Z"
 }

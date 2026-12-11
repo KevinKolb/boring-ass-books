@@ -1,467 +1,47 @@
 {
- "updated": "2026-12-11T12:36:37Z",
+ "updated": "2026-12-11T12:43:12Z",
  "days": 30,
  "error": null,
  "daily": [
   {
-   "date": "2026-11-11",
-   "views": 130,
-   "visits": 80
-  },
-  {
-   "date": "2026-11-12",
-   "views": 100,
-   "visits": 50
-  },
-  {
-   "date": "2026-11-13",
-   "views": 160,
-   "visits": 110
-  },
-  {
-   "date": "2026-11-14",
-   "views": 590,
-   "visits": 280
-  },
-  {
-   "date": "2026-11-15",
-   "views": 450,
-   "visits": 150
-  },
-  {
-   "date": "2026-11-16",
-   "views": 540,
-   "visits": 110
-  },
-  {
-   "date": "2026-11-17",
-   "views": 430,
-   "visits": 90
-  },
-  {
-   "date": "2026-11-18",
-   "views": 190,
-   "visits": 110
-  },
-  {
-   "date": "2026-11-19",
-   "views": 90,
-   "visits": 60
-  },
-  {
-   "date": "2026-11-20",
-   "views": 30,
-   "visits": 30
-  },
-  {
-   "date": "2026-11-21",
-   "views": 70,
-   "visits": 70
-  },
-  {
-   "date": "2026-11-22",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-11-23",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-11-24",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-11-25",
-   "views": 60,
-   "visits": 60
-  },
-  {
-   "date": "2026-11-26",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "date": "2026-11-27",
-   "views": 70,
-   "visits": 50
-  },
-  {
-   "date": "2026-11-29",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-11-30",
-   "views": 50,
-   "visits": 50
-  },
-  {
-   "date": "2026-12-01",
-   "views": 50,
-   "visits": 50
-  },
-  {
-   "date": "2026-12-02",
-   "views": 30,
-   "visits": 20
-  },
-  {
-   "date": "2026-12-03",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "date": "2026-12-04",
-   "views": 50,
-   "visits": 50
-  },
-  {
-   "date": "2026-12-05",
-   "views": 50,
-   "visits": 40
-  },
-  {
-   "date": "2026-12-06",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-12-07",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "date": "2026-12-08",
-   "views": 60,
-   "visits": 60
-  },
-  {
-   "date": "2026-12-09",
-   "views": 80,
-   "visits": 70
-  },
-  {
-   "date": "2026-12-10",
-   "views": 30,
-   "visits": 30
-  },
-  {
    "date": "2026-12-11",
-   "views": 10,
-   "visits": 10
+   "views": 30,
+   "visits": 0
   }
  ],
  "pages": [
   {
-   "requestPath": "/subscribe-popup/",
-   "views": 640,
-   "visits": 630
-  },
-  {
    "requestPath": "/",
-   "views": 870,
-   "visits": 540
-  },
-  {
-   "requestPath": "/backstage/",
-   "views": 410,
-   "visits": 250
-  },
-  {
-   "requestPath": "/sell/shop",
-   "views": 140,
-   "visits": 120
-  },
-  {
-   "requestPath": "/sell/",
-   "views": 650,
-   "visits": 50
-  },
-  {
-   "requestPath": "/stats/",
    "views": 30,
-   "visits": 30
-  },
-  {
-   "requestPath": "/friday-november-13th-games-toolbox-archive/",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "requestPath": "/tuesday-november-10th-games-toolbox-archive/",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "requestPath": "/wednesday-december-9th-games-toolbox-archive/",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "requestPath": "/friday-december-4th-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/sell-original/",
-   "views": 20,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/14c552a3-866a-4602-bd7c-0d5ce5a74f09/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/da6382f1-13c4-4169-a95e-6e826d54514b/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/tuesday-november-17th-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/shows",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/props/",
-   "views": 20,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/85769275-5e67-4487-8a41-ff843511a8e4/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/54ca077b-eb7c-45eb-b0d3-3a787e53955c/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/saturday-november-21st-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/sunday-november-22nd-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/wednesday-november-11th-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/shop/",
-   "views": 330,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/c9241ff0-3c80-4343-b012-2d8da81665dd/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/76c57331-17be-4551-8952-1c0bf1b3dea2/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/show/",
-   "views": 200,
-   "visits": 10
-  },
-  {
-   "requestPath": "/tuesday-december-8th-games-toolbox-archive/",
-   "views": 20,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/6d97695a-02eb-48e9-a503-1c5f8e034d13/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/friday-november-20th-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/thursday-november-12th-games-toolbox-archive/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/email/d89e3d94-7e1e-4ac5-9341-967a5f4e8f56/",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "requestPath": "/best-props/",
-   "views": 10,
-   "visits": 0
-  },
-  {
-   "requestPath": "/page/2/",
-   "views": 10,
-   "visits": 0
-  },
-  {
-   "requestPath": "/sell/show",
-   "views": 10,
    "visits": 0
   }
  ],
  "referrers": [
   {
-   "refererHost": "",
-   "views": 1070,
-   "visits": 1070
-  },
-  {
-   "refererHost": "bee-box.github.io",
-   "views": 630,
-   "visits": 630
-  },
-  {
-   "refererHost": "m.facebook.com",
-   "views": 50,
-   "visits": 50
-  },
-  {
-   "refererHost": "facebook.com",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "refererHost": "www.ebay.com",
+   "refererHost": "boringassbooks.com",
    "views": 30,
-   "visits": 30
-  },
-  {
-   "refererHost": "accounts.google.com",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "refererHost": "mail.google.com",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "refererHost": "www.facebook.com",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "refererHost": "127.0.0.1",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "refererHost": "www.soldoutcomedy.com",
-   "views": 1640,
-   "visits": 0
-  },
-  {
-   "refererHost": "thecompletelyunauthorizedgamestoolbox.com",
-   "views": 50,
    "visits": 0
   }
  ],
  "countries": [
   {
    "countryName": "US",
-   "views": 3490,
-   "visits": 1800
-  },
-  {
-   "countryName": "CA",
-   "views": 70,
-   "visits": 70
-  },
-  {
-   "countryName": "MU",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "countryName": "TR",
-   "views": 10,
-   "visits": 10
+   "views": 30,
+   "visits": 0
   }
  ],
  "devices": [
   {
-   "deviceType": "desktop",
-   "views": 2240,
-   "visits": 1170
-  },
-  {
    "deviceType": "mobile",
-   "views": 1220,
-   "visits": 610
-  },
-  {
-   "deviceType": "tablet",
-   "views": 120,
-   "visits": 110
+   "views": 30,
+   "visits": 0
   }
  ],
  "browsers": [
   {
-   "userAgentBrowser": "Chrome",
-   "views": 2090,
-   "visits": 1030
-  },
-  {
    "userAgentBrowser": "ChromeMobile",
-   "views": 1010,
-   "visits": 470
-  },
-  {
-   "userAgentBrowser": "MobileSafari",
-   "views": 140,
-   "visits": 120
-  },
-  {
-   "userAgentBrowser": "Safari",
-   "views": 80,
-   "visits": 80
-  },
-  {
-   "userAgentBrowser": "Unknown",
-   "views": 120,
-   "visits": 80
-  },
-  {
-   "userAgentBrowser": "ChromeMobileWebview",
-   "views": 70,
-   "visits": 50
-  },
-  {
-   "userAgentBrowser": "Firefox",
-   "views": 40,
-   "visits": 30
-  },
-  {
-   "userAgentBrowser": "Edge",
-   "views": 20,
-   "visits": 20
-  },
-  {
-   "userAgentBrowser": "ChromeDerivative",
-   "views": 10,
-   "visits": 10
+   "views": 30,
+   "visits": 0
   }
  ]
 }
