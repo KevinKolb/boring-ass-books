@@ -8958,12 +8958,17 @@
     "r": "audio/the-voyage-of-the-beagle/033.mp3",
     "d": 3319.139,
     "t": "Chapter XVI: Northern Chile and Peru (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/034.mp3",
+    "d": 916.91,
+    "t": "Chapter XVI: Northern Chile and Peru (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 940.2,
-  "note": "About 71% of the book is recorded so far (through Chapter XVI: Northern Chile and Peru (continued)). One more chapter is added every 12 hours."
+  "size_mb": 951.3,
+  "note": "About 72% of the book is recorded so far (through Chapter XVI: Northern Chile and Peru (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
