@@ -12925,12 +12925,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/016.mp3",
     "d": 999.502,
     "t": "Karlskrona (continued)"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/017.mp3",
+    "d": 720.637,
+    "t": "The Big Butterfly"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 258.9,
-  "note": "About 22% of the book is recorded so far (through Karlskrona (continued)). One more chapter is added every 12 hours."
+  "size_mb": 267.6,
+  "note": "About 22% of the book is recorded so far (through The Big Butterfly). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
