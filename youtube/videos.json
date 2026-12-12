@@ -44,6 +44,35 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "adventures-of-huckleberry-finn": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\adventures-of-huckleberry-finn",
+  "ambience": "night_train",
+  "files": [
+   "adventures-of-huckleberry-finn-part1.mp4",
+   "adventures-of-huckleberry-finn-part2.mp4"
+  ],
+  "made": "2026-12-11",
+  "uploaded": false,
+  "paste": {
+   "adventures-of-huckleberry-finn-part1.mp4": {
+    "title": "Adventures of Huckleberry Finn (Part 1 of 2) by Mark Twain | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/adventures-of-huckleberry-finn/\nMore sleepy books: https://boringassbooks.com\n\nAdventures of Huckleberry Finn by Mark Twain (1884), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA runaway boy and an escaping slave drift down the Mississippi on a raft. Twain's great and funny American novel.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/adventures-of-huckleberry-finn/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 EXPLANATORY\n1:13 CHAPTER I\n11:54 CHAPTER II\n30:13 CHAPTER III\n43:15 CHAPTER IV\n53:47 CHAPTER V\n1:06:11 CHAPTER VI\n1:28:08 CHAPTER VII\n1:48:01 CHAPTER VIII\n2:22:44 CHAPTER IX\n2:35:13 CHAPTER X\n2:45:48 CHAPTER XI\n3:07:44 CHAPTER XII\n3:30:10 CHAPTER XIII\n3:46:02 CHAPTER XIV\n3:58:28 CHAPTER XV\n4:17:10 CHAPTER XVI\n4:43:19 CHAPTER XVII\n5:04:27 ODE TO STEPHEN DOWLING BOTS, DEC'D\n5:09:43 CHAPTER XVIII\n5:46:58 CHAPTER XIX\n6:13:35 CHAPTER XX\n6:41:37 CHAPTER XXI\n7:11:32 CHAPTER XXII\n7:27:15 CHAPTER XXIII\n7:45:06 CHAPTER XXIV\n8:03:35 CHAPTER XXV\n8:26:40 CHAPTER XXVI\n8:49:17 CHAPTER XXVII\n9:10:02 CHAPTER XXVIII\n9:37:45 CHAPTER XXIX\n10:07:02 CHAPTER XXX\n10:16:39 CHAPTER XXXI\n10:44:41 CHAPTER XXXII\n11:02:43 CHAPTER XXXIII",
+    "tags": "Adventures of Huckleberry Finn, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, classic, river"
+   },
+   "adventures-of-huckleberry-finn-part2.mp4": {
+    "title": "Adventures of Huckleberry Finn (Part 2 of 2) by Mark Twain | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/adventures-of-huckleberry-finn/\nMore sleepy books: https://boringassbooks.com\n\nAdventures of Huckleberry Finn by Mark Twain (1884), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA runaway boy and an escaping slave drift down the Mississippi on a raft. Twain's great and funny American novel.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/adventures-of-huckleberry-finn/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER XXXIV\n17:17 CHAPTER XXXV\n37:51 CHAPTER XXXVI\n54:23 CHAPTER XXXVII\n1:14:13 CHAPTER XXXVIII\n1:33:55 CHAPTER XXXIX\n1:50:09 CHAPTER XL\n2:07:48 CHAPTER XLI\n2:28:37 CHAPTER XLII\n2:52:46 CHAPTER THE LAST",
+    "tags": "Adventures of Huckleberry Finn, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, classic, river"
+   }
+  },
+  "download": {
+   "adventures-of-huckleberry-finn-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/adventures-of-huckleberry-finn-part1.mp4",
+   "adventures-of-huckleberry-finn-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/adventures-of-huckleberry-finn-part2.mp4",
+   "Adventures-of-Huckleberry-Finn.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/Adventures-of-Huckleberry-Finn.jpg"
+  },
+  "thumbnail": "Adventures-of-Huckleberry-Finn.jpg"
+ },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
