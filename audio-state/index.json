@@ -11164,12 +11164,17 @@
     "r": "audio/the-kalevala/024.mp3",
     "d": 1580.093,
     "t": "Rune XXIV"
+   },
+   {
+    "r": "audio/the-kalevala/025.mp3",
+    "d": 13.625,
+    "t": "THE KALEVALA, THE, EPIC POEM OF FINLAND, INTO ENGLISH"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 457.9,
-  "note": "About 51% of the book is recorded so far (through Rune XXIV). One more chapter is added every 12 hours."
+  "size_mb": 458.2,
+  "note": "About 51% of the book is recorded so far (through THE KALEVALA, THE, EPIC POEM OF FINLAND, INTO ENGLISH). One more chapter is added every 12 hours."
  },
  "a-lady-s-life-in-the-rocky-mountains": {
   "parts": [
