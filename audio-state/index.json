@@ -2097,10 +2097,15 @@
     "r": "audio/grimms-fairy-tales/049.mp3",
     "d": 1110.265,
     "t": "THE RAVEN"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/050.mp3",
+    "d": 733.982,
+    "t": "THE GOLDEN GOOSE"
    }
   ],
-  "size_mb": 420.8,
-  "note": "About 79% of the book is recorded so far (through THE RAVEN). One more chapter is added every 12 hours.",
+  "size_mb": 429.8,
+  "note": "About 81% of the book is recorded so far (through THE GOLDEN GOOSE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
