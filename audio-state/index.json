@@ -8688,12 +8688,17 @@
     "r": "audio/the-voyage-of-the-beagle/014.mp3",
     "d": 635.785,
     "t": "Chapter VII: Buenos Ayres and St. Fe (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/015.mp3",
+    "d": 3220.253,
+    "t": "Chapter VIII: Banda Oriental and Patagonia"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 355.8,
-  "note": "About 26% of the book is recorded so far (through Chapter VII: Buenos Ayres and St. Fe (continued)). One more chapter is added every 12 hours."
+  "size_mb": 394.6,
+  "note": "About 29% of the book is recorded so far (through Chapter VIII: Banda Oriental and Patagonia). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
