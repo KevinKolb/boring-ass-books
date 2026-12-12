@@ -2750,12 +2750,17 @@
     "r": "audio/adventures-of-huckleberry-finn/017.mp3",
     "d": 1267.43,
     "t": "CHAPTER XVII"
+   },
+   {
+    "r": "audio/adventures-of-huckleberry-finn/018.mp3",
+    "d": 316.345,
+    "t": "ODE TO STEPHEN DOWLING BOTS, DEC'D"
    }
   ],
   "sample": true,
   "sd": 73,
-  "size_mb": 221.0,
-  "note": "About 33% of the book is recorded so far (through CHAPTER XVII). One more chapter is added every 12 hours."
+  "size_mb": 224.9,
+  "note": "About 33% of the book is recorded so far (through ODE TO STEPHEN DOWLING BOTS, DEC'D). One more chapter is added every 12 hours."
  },
  "meditations": {
   "parts": [
