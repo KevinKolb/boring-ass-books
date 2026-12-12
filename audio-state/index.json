@@ -2745,12 +2745,17 @@
     "r": "audio/adventures-of-huckleberry-finn/016.mp3",
     "d": 1569.15,
     "t": "CHAPTER XVI"
+   },
+   {
+    "r": "audio/adventures-of-huckleberry-finn/017.mp3",
+    "d": 1267.43,
+    "t": "CHAPTER XVII"
    }
   ],
   "sample": true,
   "sd": 73,
-  "size_mb": 205.7,
-  "note": "About 30% of the book is recorded so far (through CHAPTER XVI). One more chapter is added every 12 hours."
+  "size_mb": 221.0,
+  "note": "About 33% of the book is recorded so far (through CHAPTER XVII). One more chapter is added every 12 hours."
  },
  "meditations": {
   "parts": [
