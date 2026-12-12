@@ -744,10 +744,15 @@
     "r": "audio/moby-dick/056.mp3",
     "d": 941.785,
     "t": "CHAPTER 54. The Town-Ho's Story (continued)"
+   },
+   {
+    "r": "audio/moby-dick/057.mp3",
+    "d": 2286.717,
+    "t": "CHAPTER 55. Of the Monstrous Pictures of Whales"
    }
   ],
-  "size_mb": 659.2,
-  "note": "About 46% of the book is recorded so far (through CHAPTER 54. The Town-Ho's Story (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 686.8,
+  "note": "About 47% of the book is recorded so far (through CHAPTER 55. Of the Monstrous Pictures of Whales). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
