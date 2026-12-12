@@ -7175,12 +7175,17 @@
     "r": "audio/war-and-peace/284.mp3",
     "d": 194.825,
     "t": "NAPOLEON, MOSCOW, OCTOBER 30, 1812"
+   },
+   {
+    "r": "audio/war-and-peace/285.mp3",
+    "d": 605.351,
+    "t": "CHAPTER III"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2979.6,
-  "note": "About 83% of the book is recorded so far (through NAPOLEON, MOSCOW, OCTOBER 30, 1812). One more chapter is added every 12 hours."
+  "size_mb": 2986.9,
+  "note": "About 83% of the book is recorded so far (through CHAPTER III). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
