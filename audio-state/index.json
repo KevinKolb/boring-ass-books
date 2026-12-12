@@ -12935,12 +12935,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/017.mp3",
     "d": 720.637,
     "t": "The Big Butterfly"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/018.mp3",
+    "d": 492.078,
+    "t": "Little Karl's Island, The Storm"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 267.6,
-  "note": "About 22% of the book is recorded so far (through The Big Butterfly). One more chapter is added every 12 hours."
+  "size_mb": 273.6,
+  "note": "About 23% of the book is recorded so far (through Little Karl's Island, The Storm). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
