@@ -9043,12 +9043,17 @@
     "r": "audio/the-voyage-of-the-beagle/038.mp3",
     "d": 3049.369,
     "t": "Chapter XVIII: Tahiti and New Zealand (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/039.mp3",
+    "d": 3359.714,
+    "t": "Chapter XIX: Australia"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1102.9,
-  "note": "About 84% of the book is recorded so far (through Chapter XVIII: Tahiti and New Zealand (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1143.4,
+  "note": "About 87% of the book is recorded so far (through Chapter XIX: Australia). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
