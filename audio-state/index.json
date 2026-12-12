@@ -1987,10 +1987,15 @@
     "r": "audio/grimms-fairy-tales/027.mp3",
     "d": 119.945,
     "t": "THE OLD MAN AND HIS GRANDSON"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/028.mp3",
+    "d": 948.35,
+    "t": "THE LITTLE PEASANT"
    }
   ],
-  "size_mb": 230.0,
-  "note": "About 42% of the book is recorded so far (through THE OLD MAN AND HIS GRANDSON). One more chapter is added every 12 hours.",
+  "size_mb": 241.5,
+  "note": "About 43% of the book is recorded so far (through THE LITTLE PEASANT). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
