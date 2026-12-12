@@ -1922,10 +1922,15 @@
     "r": "audio/grimms-fairy-tales/014.mp3",
     "d": 407.209,
     "t": "THE ADVENTURES OF CHANTICLEER AND PARTLET, 1. HOW THEY WENT TO THE MOUNTAINS TO EAT NUTS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/015.mp3",
+    "d": 477.623,
+    "t": "2. HOW CHANTICLEER AND PARTLET WENT TO VISIT MR KORBES"
    }
   ],
-  "size_mb": 120.2,
-  "note": "About 20% of the book is recorded so far (through THE ADVENTURES OF CHANTICLEER AND PARTLET, 1. HOW THEY WENT TO THE MOUNTAINS TO EAT NUTS). One more chapter is added every 12 hours.",
+  "size_mb": 126.1,
+  "note": "About 22% of the book is recorded so far (through 2. HOW CHANTICLEER AND PARTLET WENT TO VISIT MR KORBES). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
