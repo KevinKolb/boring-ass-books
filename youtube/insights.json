@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T08:18:33Z",
+ "updated": "2026-12-12T09:29:21Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -2770,5 +2770,7 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-12T08:18:33Z"
+ "data_updated": "2026-12-12T08:18:33Z",
+ "data_error": "The request cannot be completed because you have exceeded your quota. (403)",
+ "data_quota": true
 }
