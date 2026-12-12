@@ -584,10 +584,15 @@
     "r": "audio/moby-dick/024.mp3",
     "d": 205.07,
     "t": "CHAPTER 23. The Lee Shore"
+   },
+   {
+    "r": "audio/moby-dick/025.mp3",
+    "d": 931.822,
+    "t": "CHAPTER 24. The Advocate"
    }
   ],
-  "size_mb": 276.1,
-  "note": "About 22% of the book is recorded so far (through CHAPTER 23. The Lee Shore). One more chapter is added every 12 hours.",
+  "size_mb": 287.4,
+  "note": "About 23% of the book is recorded so far (through CHAPTER 24. The Advocate). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
