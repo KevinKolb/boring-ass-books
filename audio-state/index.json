@@ -13350,12 +13350,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/058.mp3",
     "d": 507.091,
     "t": "Westbottom and Lapland, The Five Scouts"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/059.mp3",
+    "d": 1156.286,
+    "t": "The Moving Landscape"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 753.0,
-  "note": "About 78% of the book is recorded so far (through Westbottom and Lapland, The Five Scouts). One more chapter is added every 12 hours."
+  "size_mb": 767.0,
+  "note": "About 80% of the book is recorded so far (through The Moving Landscape). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
