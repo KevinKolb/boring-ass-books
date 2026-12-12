@@ -1967,10 +1967,15 @@
     "r": "audio/grimms-fairy-tales/023.mp3",
     "d": 691.475,
     "t": "THE ROBBER BRIDEGROOM"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/024.mp3",
+    "d": 1140.558,
+    "t": "TOM THUMB"
    }
   ],
-  "size_mb": 202.7,
-  "note": "About 37% of the book is recorded so far (through THE ROBBER BRIDEGROOM). One more chapter is added every 12 hours.",
+  "size_mb": 216.5,
+  "note": "About 39% of the book is recorded so far (through TOM THUMB). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
