@@ -2012,10 +2012,15 @@
     "r": "audio/grimms-fairy-tales/032.mp3",
     "d": 809.139,
     "t": "THE PINK"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/033.mp3",
+    "d": 601.443,
+    "t": "CLEVER ELSIE"
    }
   ],
-  "size_mb": 283.3,
-  "note": "About 49% of the book is recorded so far (through THE PINK). One more chapter is added every 12 hours.",
+  "size_mb": 290.7,
+  "note": "About 50% of the book is recorded so far (through CLEVER ELSIE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
