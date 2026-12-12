@@ -729,10 +729,15 @@
     "r": "audio/moby-dick/053.mp3",
     "d": 383.017,
     "t": "CHAPTER 52. The Albatross"
+   },
+   {
+    "r": "audio/moby-dick/054.mp3",
+    "d": 867.006,
+    "t": "CHAPTER 53. The Gam"
    }
   ],
-  "size_mb": 597.8,
-  "note": "About 41% of the book is recorded so far (through CHAPTER 52. The Albatross). One more chapter is added every 12 hours.",
+  "size_mb": 608.4,
+  "note": "About 42% of the book is recorded so far (through CHAPTER 53. The Gam). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
