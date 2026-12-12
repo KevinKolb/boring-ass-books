@@ -679,10 +679,15 @@
     "r": "audio/moby-dick/043.mp3",
     "d": 2016.643,
     "t": "CHAPTER 42. The Whiteness of The Whale"
+   },
+   {
+    "r": "audio/moby-dick/044.mp3",
+    "d": 168.915,
+    "t": "CHAPTER 43. Hark!"
    }
   ],
-  "size_mb": 492.6,
-  "note": "About 35% of the book is recorded so far (through CHAPTER 42. The Whiteness of The Whale). One more chapter is added every 12 hours.",
+  "size_mb": 494.8,
+  "note": "About 35% of the book is recorded so far (through CHAPTER 43. Hark!). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
