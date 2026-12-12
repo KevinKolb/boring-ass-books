@@ -12965,12 +12965,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/020.mp3",
     "d": 695.433,
     "t": "Hell's Hole"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/021.mp3",
+    "d": 1390.094,
+    "t": "Two Cities, The City at the Bottom of the Sea"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 293.9,
-  "note": "About 24% of the book is recorded so far (through Hell's Hole). One more chapter is added every 12 hours."
+  "size_mb": 310.7,
+  "note": "About 26% of the book is recorded so far (through Two Cities, The City at the Bottom of the Sea). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
