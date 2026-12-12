@@ -13315,12 +13315,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/054.mp3",
     "d": 1784.131,
     "t": "The Animals' New Year's Eve"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/055.mp3",
+    "d": 951.913,
+    "t": "In Medelpad"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 719.9,
-  "note": "About 74% of the book is recorded so far (through The Animals' New Year's Eve). One more chapter is added every 12 hours."
+  "size_mb": 731.4,
+  "note": "About 76% of the book is recorded so far (through In Medelpad). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
