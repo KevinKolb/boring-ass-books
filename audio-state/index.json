@@ -2082,10 +2082,15 @@
     "r": "audio/grimms-fairy-tales/046.mp3",
     "d": 1066.142,
     "t": "LILY AND THE LION"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/047.mp3",
+    "d": 229.566,
+    "t": "THE FOX AND THE HORSE"
    }
   ],
-  "size_mb": 394.7,
-  "note": "About 75% of the book is recorded so far (through LILY AND THE LION). One more chapter is added every 12 hours.",
+  "size_mb": 397.6,
+  "note": "About 76% of the book is recorded so far (through THE FOX AND THE HORSE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
