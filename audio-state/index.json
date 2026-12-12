@@ -2152,10 +2152,15 @@
     "r": "audio/grimms-fairy-tales/060.mp3",
     "d": 1454.489,
     "t": "IRON HANS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/061.mp3",
+    "d": 934.057,
+    "t": "CAT-SKIN"
    }
   ],
-  "size_mb": 537.9,
-  "note": "About 96% of the book is recorded so far (through IRON HANS). One more chapter is added every 12 hours.",
+  "size_mb": 549.3,
+  "note": "About 97% of the book is recorded so far (through CAT-SKIN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
