@@ -619,10 +619,15 @@
     "r": "audio/moby-dick/031.mp3",
     "d": 156.899,
     "t": "CHAPTER 30. The Pipe"
+   },
+   {
+    "r": "audio/moby-dick/032.mp3",
+    "d": 408.846,
+    "t": "CHAPTER 31. Queen Mab"
    }
   ],
-  "size_mb": 327.4,
-  "note": "About 25% of the book is recorded so far (through CHAPTER 30. The Pipe). One more chapter is added every 12 hours.",
+  "size_mb": 332.5,
+  "note": "About 25% of the book is recorded so far (through CHAPTER 31. Queen Mab). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
