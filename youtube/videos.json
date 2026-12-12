@@ -1365,7 +1365,10 @@
    "the-interpretation-of-dreams-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/the-interpretation-of-dreams-part3.mp4",
    "The-Interpretation-of-Dreams.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/The-Interpretation-of-Dreams.jpg"
   },
-  "thumbnail": "The-Interpretation-of-Dreams.jpg"
+  "thumbnail": "The-Interpretation-of-Dreams.jpg",
+  "youtube_ids": {
+   "the-interpretation-of-dreams-part1.mp4": "-xgL5TPAH18"
+  }
  },
  "the-invisible-man": {
   "computer": "elitebook0001",
