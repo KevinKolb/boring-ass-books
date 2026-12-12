@@ -674,10 +674,15 @@
     "r": "audio/moby-dick/042.mp3",
     "d": 2100.318,
     "t": "CHAPTER 41. Moby Dick"
+   },
+   {
+    "r": "audio/moby-dick/043.mp3",
+    "d": 2016.643,
+    "t": "CHAPTER 42. The Whiteness of The Whale"
    }
   ],
-  "size_mb": 468.2,
-  "note": "About 34% of the book is recorded so far (through CHAPTER 41. Moby Dick). One more chapter is added every 12 hours.",
+  "size_mb": 492.6,
+  "note": "About 35% of the book is recorded so far (through CHAPTER 42. The Whiteness of The Whale). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
