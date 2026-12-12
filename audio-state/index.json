@@ -1992,10 +1992,15 @@
     "r": "audio/grimms-fairy-tales/028.mp3",
     "d": 948.35,
     "t": "THE LITTLE PEASANT"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/029.mp3",
+    "d": 838.915,
+    "t": "FREDERICK AND CATHERINE"
    }
   ],
-  "size_mb": 241.5,
-  "note": "About 43% of the book is recorded so far (through THE LITTLE PEASANT). One more chapter is added every 12 hours.",
+  "size_mb": 251.7,
+  "note": "About 44% of the book is recorded so far (through FREDERICK AND CATHERINE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
