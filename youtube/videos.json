@@ -71,7 +71,10 @@
    "adventures-of-huckleberry-finn-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/adventures-of-huckleberry-finn-part2.mp4",
    "Adventures-of-Huckleberry-Finn.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/Adventures-of-Huckleberry-Finn.jpg"
   },
-  "thumbnail": "Adventures-of-Huckleberry-Finn.jpg"
+  "thumbnail": "Adventures-of-Huckleberry-Finn.jpg",
+  "youtube_ids": {
+   "adventures-of-huckleberry-finn-part1.mp4": "1RAwULkGN6A"
+  }
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
