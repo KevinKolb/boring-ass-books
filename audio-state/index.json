@@ -629,10 +629,15 @@
     "r": "audio/moby-dick/033.mp3",
     "d": 2900.441,
     "t": "CHAPTER 32. Cetology"
+   },
+   {
+    "r": "audio/moby-dick/034.mp3",
+    "d": 557.678,
+    "t": "CHAPTER 33. The Specksnyder"
    }
   ],
-  "size_mb": 367.5,
-  "note": "About 27% of the book is recorded so far (through CHAPTER 32. Cetology). One more chapter is added every 12 hours.",
+  "size_mb": 374.4,
+  "note": "About 27% of the book is recorded so far (through CHAPTER 33. The Specksnyder). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
