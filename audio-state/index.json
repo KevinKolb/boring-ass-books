@@ -8928,12 +8928,17 @@
     "r": "audio/the-voyage-of-the-beagle/031.mp3",
     "d": 1813.737,
     "t": "Chapter XV: Passage of the Cordillera (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/032.mp3",
+    "d": 3538.133,
+    "t": "Chapter XVI: Northern Chile and Peru"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 857.6,
-  "note": "About 65% of the book is recorded so far (through Chapter XV: Passage of the Cordillera (continued)). One more chapter is added every 12 hours."
+  "size_mb": 900.2,
+  "note": "About 68% of the book is recorded so far (through Chapter XVI: Northern Chile and Peru). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
