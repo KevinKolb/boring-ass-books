@@ -2062,10 +2062,15 @@
     "r": "audio/grimms-fairy-tales/042.mp3",
     "d": 430.387,
     "t": "CLEVER HANS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/043.mp3",
+    "d": 435.054,
+    "t": "THE THREE LANGUAGES"
    }
   ],
-  "size_mb": 365.4,
-  "note": "About 71% of the book is recorded so far (through CLEVER HANS). One more chapter is added every 12 hours.",
+  "size_mb": 370.8,
+  "note": "About 72% of the book is recorded so far (through THE THREE LANGUAGES). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
