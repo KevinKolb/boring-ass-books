@@ -8993,12 +8993,17 @@
     "r": "audio/the-voyage-of-the-beagle/035.mp3",
     "d": 3400.973,
     "t": "Chapter XVII: Galapagos Archipelago"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/036.mp3",
+    "d": 2886.294,
+    "t": "Chapter XVII: Galapagos Archipelago (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 992.3,
-  "note": "About 75% of the book is recorded so far (through Chapter XVII: Galapagos Archipelago). One more chapter is added every 12 hours."
+  "size_mb": 1027.1,
+  "note": "About 78% of the book is recorded so far (through Chapter XVII: Galapagos Archipelago (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
