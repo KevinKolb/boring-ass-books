@@ -1927,10 +1927,15 @@
     "r": "audio/grimms-fairy-tales/015.mp3",
     "d": 477.623,
     "t": "2. HOW CHANTICLEER AND PARTLET WENT TO VISIT MR KORBES"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/016.mp3",
+    "d": 664.334,
+    "t": "RAPUNZEL"
    }
   ],
-  "size_mb": 126.1,
-  "note": "About 22% of the book is recorded so far (through 2. HOW CHANTICLEER AND PARTLET WENT TO VISIT MR KORBES). One more chapter is added every 12 hours.",
+  "size_mb": 134.2,
+  "note": "About 23% of the book is recorded so far (through RAPUNZEL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
