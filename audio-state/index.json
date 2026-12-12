@@ -7235,12 +7235,17 @@
     "r": "audio/war-and-peace/292.mp3",
     "d": 247.379,
     "t": "INHABITANTS OF MOSCOW!"
+   },
+   {
+    "r": "audio/war-and-peace/293.mp3",
+    "d": 375.545,
+    "t": "PROCLAMATION"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3020.0,
-  "note": "About 83% of the book is recorded so far (through INHABITANTS OF MOSCOW!). One more chapter is added every 12 hours."
+  "size_mb": 3024.6,
+  "note": "About 83% of the book is recorded so far (through PROCLAMATION). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
