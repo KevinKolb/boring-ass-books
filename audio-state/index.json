@@ -739,10 +739,15 @@
     "r": "audio/moby-dick/055.mp3",
     "d": 3262.099,
     "t": "CHAPTER 54. The Town-Ho's Story"
+   },
+   {
+    "r": "audio/moby-dick/056.mp3",
+    "d": 941.785,
+    "t": "CHAPTER 54. The Town-Ho's Story (continued)"
    }
   ],
-  "size_mb": 647.7,
-  "note": "About 44% of the book is recorded so far (through CHAPTER 54. The Town-Ho's Story). One more chapter is added every 12 hours.",
+  "size_mb": 659.2,
+  "note": "About 46% of the book is recorded so far (through CHAPTER 54. The Town-Ho's Story (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
