@@ -13050,12 +13050,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/027.mp3",
     "d": 1910.318,
     "t": "The Old Peasant Woman"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/028.mp3",
+    "d": 711.166,
+    "t": "From Taberg to Huskvarna"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 394.5,
-  "note": "About 32% of the book is recorded so far (through The Old Peasant Woman). One more chapter is added every 12 hours."
+  "size_mb": 403.1,
+  "note": "About 33% of the book is recorded so far (through From Taberg to Huskvarna). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
