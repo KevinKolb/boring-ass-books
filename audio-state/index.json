@@ -9128,12 +9128,17 @@
     "r": "audio/the-voyage-of-the-beagle/043.mp3",
     "d": 3315.555,
     "t": "Chapter XXI: Mauritius to England"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/044.mp3",
+    "d": 1674.414,
+    "t": "Chapter XXI: Mauritius to England (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1272.2,
-  "note": "About 98% of the book is recorded so far (through Chapter XXI: Mauritius to England). One more chapter is added every 12 hours."
+  "size_mb": 1292.4,
+  "note": "Complete recording."
  },
  "the-arabian-nights": {
   "parts": [
