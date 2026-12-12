@@ -53,7 +53,7 @@
    "adventures-of-huckleberry-finn-part2.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "adventures-of-huckleberry-finn-part1.mp4": {
     "title": "Adventures of Huckleberry Finn (Part 1 of 2) by Mark Twain | Audiobook for Sleep | Night train",
@@ -66,15 +66,13 @@
     "tags": "Adventures of Huckleberry Finn, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, adventure, classic, river"
    }
   },
-  "download": {
-   "adventures-of-huckleberry-finn-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/adventures-of-huckleberry-finn-part1.mp4",
-   "adventures-of-huckleberry-finn-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/adventures-of-huckleberry-finn-part2.mp4",
-   "Adventures-of-Huckleberry-Finn.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-adventures-of-huckleberry-finn/Adventures-of-Huckleberry-Finn.jpg"
-  },
   "thumbnail": "Adventures-of-Huckleberry-Finn.jpg",
   "youtube_ids": {
-   "adventures-of-huckleberry-finn-part1.mp4": "1RAwULkGN6A"
-  }
+   "adventures-of-huckleberry-finn-part1.mp4": "1RAwULkGN6A",
+   "adventures-of-huckleberry-finn-part2.mp4": "5p7IRVmTqeQ"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
