@@ -1932,10 +1932,15 @@
     "r": "audio/grimms-fairy-tales/016.mp3",
     "d": 664.334,
     "t": "RAPUNZEL"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/017.mp3",
+    "d": 435.902,
+    "t": "FUNDEVOGEL"
    }
   ],
-  "size_mb": 134.2,
-  "note": "About 23% of the book is recorded so far (through RAPUNZEL). One more chapter is added every 12 hours.",
+  "size_mb": 139.6,
+  "note": "About 24% of the book is recorded so far (through FUNDEVOGEL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
