@@ -659,10 +659,15 @@
     "r": "audio/moby-dick/039.mp3",
     "d": 203.731,
     "t": "CHAPTER 38. Dusk"
+   },
+   {
+    "r": "audio/moby-dick/040.mp3",
+    "d": 147.118,
+    "t": "CHAPTER 39. First Night Watch"
    }
   ],
-  "size_mb": 430.0,
-  "note": "About 31% of the book is recorded so far (through CHAPTER 38. Dusk). One more chapter is added every 12 hours.",
+  "size_mb": 431.9,
+  "note": "About 31% of the book is recorded so far (through CHAPTER 39. First Night Watch). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
