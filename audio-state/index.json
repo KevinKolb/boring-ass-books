@@ -699,10 +699,15 @@
     "r": "audio/moby-dick/047.mp3",
     "d": 578.126,
     "t": "CHAPTER 46. Surmises"
+   },
+   {
+    "r": "audio/moby-dick/048.mp3",
+    "d": 524.734,
+    "t": "CHAPTER 47. The Mat-Maker"
    }
   ],
-  "size_mb": 538.7,
-  "note": "About 37% of the book is recorded so far (through CHAPTER 46. Surmises). One more chapter is added every 12 hours.",
+  "size_mb": 545.2,
+  "note": "About 38% of the book is recorded so far (through CHAPTER 47. The Mat-Maker). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
