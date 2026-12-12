@@ -7570,12 +7570,17 @@
     "r": "audio/war-and-peace/358.mp3",
     "d": 1004.158,
     "t": "CHAPTER XVI"
+   },
+   {
+    "r": "audio/war-and-peace/359.mp3",
+    "d": 1019.737,
+    "t": "SECOND EPILOGUE, CHAPTER I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3554.9,
-  "note": "About 98% of the book is recorded so far (through CHAPTER XVI). One more chapter is added every 12 hours."
+  "size_mb": 3567.2,
+  "note": "About 98% of the book is recorded so far (through SECOND EPILOGUE, CHAPTER I). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
