@@ -2132,10 +2132,15 @@
     "r": "audio/grimms-fairy-tales/056.mp3",
     "d": 207.465,
     "t": "THE WEDDING OF MRS FOX, FIRST STORY"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/057.mp3",
+    "d": 188.062,
+    "t": "SECOND STORY"
    }
   ],
-  "size_mb": 477.5,
-  "note": "About 89% of the book is recorded so far (through THE WEDDING OF MRS FOX, FIRST STORY). One more chapter is added every 12 hours.",
+  "size_mb": 479.9,
+  "note": "About 90% of the book is recorded so far (through SECOND STORY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
