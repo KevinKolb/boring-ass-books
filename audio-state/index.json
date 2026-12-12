@@ -13060,12 +13060,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/028.mp3",
     "d": 711.166,
     "t": "From Taberg to Huskvarna"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/029.mp3",
+    "d": 1201.513,
+    "t": "The Big Bird Lake, Jarro, the Wild Duck"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 403.1,
-  "note": "About 33% of the book is recorded so far (through From Taberg to Huskvarna). One more chapter is added every 12 hours."
+  "size_mb": 417.6,
+  "note": "About 34% of the book is recorded so far (through The Big Bird Lake, Jarro, the Wild Duck). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
