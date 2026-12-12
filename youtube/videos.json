@@ -1305,7 +1305,10 @@
    "the-histories-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part4.mp4",
    "The-Histories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/The-Histories.jpg"
   },
-  "thumbnail": "The-Histories.jpg"
+  "thumbnail": "The-Histories.jpg",
+  "youtube_ids": {
+   "the-histories-part1.mp4": "yseeb6Ll4sU"
+  }
  },
  "the-hound-of-the-baskervilles": {
   "computer": "HP_840_G10",
