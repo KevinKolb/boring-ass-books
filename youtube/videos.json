@@ -914,7 +914,7 @@
    "the-arabian-nights-part2.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-arabian-nights-part1.mp4": {
     "title": "The Arabian Nights (Part 1 of 2) by Andrew Lang | Audiobook for Sleep | Thunderstorm",
@@ -927,15 +927,13 @@
     "tags": "The Arabian Nights, Andrew Lang, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, fairy tales, mythology, adventure"
    }
   },
-  "download": {
-   "the-arabian-nights-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/the-arabian-nights-part1.mp4",
-   "the-arabian-nights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/the-arabian-nights-part2.mp4",
-   "The-Arabian-Nights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/The-Arabian-Nights.jpg"
-  },
   "thumbnail": "The-Arabian-Nights.jpg",
   "youtube_ids": {
-   "the-arabian-nights-part1.mp4": "sdz3F6D-PO8"
-  }
+   "the-arabian-nights-part1.mp4": "sdz3F6D-PO8",
+   "the-arabian-nights-part2.mp4": "JGZ1kpnCh0s"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "the-art-of-public-speaking": {
   "computer": "KevinsSurface",
