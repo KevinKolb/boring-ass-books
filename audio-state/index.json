@@ -709,10 +709,15 @@
     "r": "audio/moby-dick/049.mp3",
     "d": 2111.737,
     "t": "CHAPTER 48. The First Lowering"
+   },
+   {
+    "r": "audio/moby-dick/050.mp3",
+    "d": 448.686,
+    "t": "CHAPTER 49. The Hyena"
    }
   ],
-  "size_mb": 570.7,
-  "note": "About 40% of the book is recorded so far (through CHAPTER 48. The First Lowering). One more chapter is added every 12 hours.",
+  "size_mb": 576.3,
+  "note": "About 40% of the book is recorded so far (through CHAPTER 49. The Hyena). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
