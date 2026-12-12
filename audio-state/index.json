@@ -12915,12 +12915,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/015.mp3",
     "d": 2970.366,
     "t": "Karlskrona"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/016.mp3",
+    "d": 999.502,
+    "t": "Karlskrona (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 246.8,
-  "note": "About 21% of the book is recorded so far (through Karlskrona). One more chapter is added every 12 hours."
+  "size_mb": 258.9,
+  "note": "About 22% of the book is recorded so far (through Karlskrona (continued)). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
