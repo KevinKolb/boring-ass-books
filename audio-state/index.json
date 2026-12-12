@@ -1912,10 +1912,15 @@
     "r": "audio/grimms-fairy-tales/012.mp3",
     "d": 451.475,
     "t": "CAT AND MOUSE IN PARTNERSHIP"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/013.mp3",
+    "d": 1033.705,
+    "t": "THE GOOSE-GIRL"
    }
   ],
-  "size_mb": 102.6,
-  "note": "About 16% of the book is recorded so far (through CAT AND MOUSE IN PARTNERSHIP). One more chapter is added every 12 hours.",
+  "size_mb": 115.2,
+  "note": "About 20% of the book is recorded so far (through THE GOOSE-GIRL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
