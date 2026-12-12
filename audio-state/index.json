@@ -734,10 +734,15 @@
     "r": "audio/moby-dick/054.mp3",
     "d": 867.006,
     "t": "CHAPTER 53. The Gam"
+   },
+   {
+    "r": "audio/moby-dick/055.mp3",
+    "d": 3262.099,
+    "t": "CHAPTER 54. The Town-Ho's Story"
    }
   ],
-  "size_mb": 608.4,
-  "note": "About 42% of the book is recorded so far (through CHAPTER 53. The Gam). One more chapter is added every 12 hours.",
+  "size_mb": 647.7,
+  "note": "About 44% of the book is recorded so far (through CHAPTER 54. The Town-Ho's Story). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
