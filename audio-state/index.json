@@ -12975,12 +12975,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/021.mp3",
     "d": 1390.094,
     "t": "Two Cities, The City at the Bottom of the Sea"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/022.mp3",
+    "d": 792.318,
+    "t": "The Living City"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 310.7,
-  "note": "About 26% of the book is recorded so far (through Two Cities, The City at the Bottom of the Sea). One more chapter is added every 12 hours."
+  "size_mb": 320.3,
+  "note": "About 27% of the book is recorded so far (through The Living City). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
