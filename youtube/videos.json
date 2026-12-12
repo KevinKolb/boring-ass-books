@@ -272,7 +272,10 @@
    "crime-and-punishment-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part3.mp4",
    "Crime-and-Punishment.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/Crime-and-Punishment.jpg"
   },
-  "thumbnail": "Crime-and-Punishment.jpg"
+  "thumbnail": "Crime-and-Punishment.jpg",
+  "youtube_ids": {
+   "crime-and-punishment-part1.mp4": "ki3MKA3nX38"
+  }
  },
  "dracula": {
   "computer": "HP_840_G10",
