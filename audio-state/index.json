@@ -2157,10 +2157,15 @@
     "r": "audio/grimms-fairy-tales/061.mp3",
     "d": 934.057,
     "t": "CAT-SKIN"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/062.mp3",
+    "d": 1277.102,
+    "t": "SNOW-WHITE AND ROSE-RED"
    }
   ],
-  "size_mb": 549.3,
-  "note": "About 97% of the book is recorded so far (through CAT-SKIN). One more chapter is added every 12 hours.",
+  "size_mb": 564.8,
+  "note": "Complete recording.",
   "sample": true,
   "sd": 300
  },
