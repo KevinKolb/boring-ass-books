@@ -2002,10 +2002,15 @@
     "r": "audio/grimms-fairy-tales/030.mp3",
     "d": 686.131,
     "t": "SWEETHEART ROLAND"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/031.mp3",
+    "d": 1097.038,
+    "t": "SNOWDROP"
    }
   ],
-  "size_mb": 260.1,
-  "note": "About 45% of the book is recorded so far (through SWEETHEART ROLAND). One more chapter is added every 12 hours.",
+  "size_mb": 273.4,
+  "note": "About 49% of the book is recorded so far (through SNOWDROP). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
