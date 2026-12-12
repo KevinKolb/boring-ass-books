@@ -13355,12 +13355,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/059.mp3",
     "d": 1156.286,
     "t": "The Moving Landscape"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/060.mp3",
+    "d": 14.649,
+    "t": "He Had Arrived!"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 767.0,
-  "note": "About 80% of the book is recorded so far (through The Moving Landscape). One more chapter is added every 12 hours."
+  "size_mb": 767.3,
+  "note": "About 80% of the book is recorded so far (through He Had Arrived!). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
