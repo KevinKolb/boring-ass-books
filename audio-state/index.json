@@ -13415,12 +13415,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/066.mp3",
     "d": 157.63,
     "t": "Vermland and Dalsland"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/067.mp3",
+    "d": 1779.667,
+    "t": "A Little Homestead"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 836.4,
-  "note": "About 91% of the book is recorded so far (through Vermland and Dalsland). One more chapter is added every 12 hours."
+  "size_mb": 857.9,
+  "note": "About 93% of the book is recorded so far (through A Little Homestead). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
