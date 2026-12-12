@@ -2107,10 +2107,15 @@
     "r": "audio/grimms-fairy-tales/051.mp3",
     "d": 1259.959,
     "t": "THE WATER OF LIFE"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/052.mp3",
+    "d": 504.745,
+    "t": "THE TWELVE HUNTSMEN"
    }
   ],
-  "size_mb": 445.1,
-  "note": "About 83% of the book is recorded so far (through THE WATER OF LIFE). One more chapter is added every 12 hours.",
+  "size_mb": 451.3,
+  "note": "About 84% of the book is recorded so far (through THE TWELVE HUNTSMEN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
