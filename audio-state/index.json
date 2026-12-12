@@ -13435,12 +13435,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/068.mp3",
     "d": 432.259,
     "t": "The Treasure on the Island, On Their Way to the Sea"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/069.mp3",
+    "d": 1202.153,
+    "t": "The Gift of the Wild Geese"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 863.2,
-  "note": "About 93% of the book is recorded so far (through The Treasure on the Island, On Their Way to the Sea). One more chapter is added every 12 hours."
+  "size_mb": 877.7,
+  "note": "About 95% of the book is recorded so far (through The Gift of the Wild Geese). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
