@@ -11764,12 +11764,17 @@
     "r": "audio/the-kalevala/052.mp3",
     "d": 1411.113,
     "t": "Rune XLIX"
+   },
+   {
+    "r": "audio/the-kalevala/053.mp3",
+    "d": 1867.197,
+    "t": "Rune L"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 835.3,
-  "note": "About 97% of the book is recorded so far (through Rune XLIX). One more chapter is added every 12 hours."
+  "size_mb": 857.8,
+  "note": "Complete recording."
  },
  "a-lady-s-life-in-the-rocky-mountains": {
   "parts": [
