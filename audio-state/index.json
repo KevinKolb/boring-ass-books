@@ -1977,10 +1977,15 @@
     "r": "audio/grimms-fairy-tales/025.mp3",
     "d": 526.019,
     "t": "RUMPELSTILTSKIN"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/026.mp3",
+    "d": 435.411,
+    "t": "CLEVER GRETEL"
    }
   ],
-  "size_mb": 223.0,
-  "note": "About 41% of the book is recorded so far (through RUMPELSTILTSKIN). One more chapter is added every 12 hours.",
+  "size_mb": 228.4,
+  "note": "About 41% of the book is recorded so far (through CLEVER GRETEL). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
