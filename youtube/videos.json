@@ -1893,6 +1893,42 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "the-voyage-of-the-beagle": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-voyage-of-the-beagle",
+  "ambience": "wind",
+  "files": [
+   "the-voyage-of-the-beagle-part1.mp4",
+   "the-voyage-of-the-beagle-part2.mp4",
+   "the-voyage-of-the-beagle-part3.mp4"
+  ],
+  "made": "2026-12-12",
+  "uploaded": false,
+  "paste": {
+   "the-voyage-of-the-beagle-part1.mp4": {
+    "title": "The Voyage of the Beagle (Part 1 of 3) by Charles Darwin | Audiobook for Sleep | Wind",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-voyage-of-the-beagle/\nMore sleepy books: https://boringassbooks.com\n\nThe Voyage of the Beagle by Charles Darwin (1839), read slowly by a quiet voice with wind softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA young Charles Darwin sails around the world for five years, mostly looking at rocks, beetles and finches. Long days on horseback, very calm prose, and evolution still pending.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-voyage-of-the-beagle/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface\n6:05 Chapter I: St. Jago, Cape de Verd Islands\n1:05:59 Chapter II: Rio de Janeiro\n2:15:28 Chapter III: Maldonado\n3:39:24 Chapter IV: Rio Negro to Bahia Blanca\n4:42:53 Chapter V: Bahia Blanca\n6:07:10 Chapter VI: Bahia Blanca to Buenos Ayres\n7:03:56 Chapter VII: Buenos Ayres and St. Fe\n8:11:21 Chapter VIII: Banda Oriental and Patagonia\n10:17:30 Chapter IX: Santa Cruz, Patagonia, and the Falkland Islands",
+    "tags": "The Voyage of the Beagle, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, science, travel, nature"
+   },
+   "the-voyage-of-the-beagle-part2.mp4": {
+    "title": "The Voyage of the Beagle (Part 2 of 3) by Charles Darwin | Audiobook for Sleep | Wind",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-voyage-of-the-beagle/\nMore sleepy books: https://boringassbooks.com\n\nThe Voyage of the Beagle by Charles Darwin (1839), read slowly by a quiet voice with wind softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA young Charles Darwin sails around the world for five years, mostly looking at rocks, beetles and finches. Long days on horseback, very calm prose, and evolution still pending.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-voyage-of-the-beagle/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter IX: Santa Cruz, Patagonia, and the Falkland Islands\n39:31 Chapter X: Tierra Del Fuego\n2:14:43 Chapter XI: Strait of Magellan, Climate of the Southern Coasts\n3:27:21 Chapter XII: Central Chile\n4:40:42 Chapter XIII: Chiloe and Chonos Islands\n5:46:07 Chapter XIV: Chiloe and Concepcion: Great Earthquake\n7:06:35 Chapter XV: Passage of the Cordillera\n8:32:19 Chapter XVI: Northern Chile and Peru",
+    "tags": "The Voyage of the Beagle, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, science, travel, nature"
+   },
+   "the-voyage-of-the-beagle-part3.mp4": {
+    "title": "The Voyage of the Beagle (Part 3 of 3) by Charles Darwin | Audiobook for Sleep | Wind",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-voyage-of-the-beagle/\nMore sleepy books: https://boringassbooks.com\n\nThe Voyage of the Beagle by Charles Darwin (1839), read slowly by a quiet voice with wind softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA young Charles Darwin sails around the world for five years, mostly looking at rocks, beetles and finches. Long days on horseback, very calm prose, and evolution still pending.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-voyage-of-the-beagle/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XVII: Galapagos Archipelago\n1:44:47 Chapter XVIII: Tahiti and New Zealand\n3:29:46 Chapter XIX: Australia\n4:43:31 Chapter XX: Keeling Island, Coral Formations\n6:28:40 Chapter XXI: Mauritius to England",
+    "tags": "The Voyage of the Beagle, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, science, travel, nature"
+   }
+  },
+  "download": {
+   "the-voyage-of-the-beagle-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part1.mp4",
+   "the-voyage-of-the-beagle-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part2.mp4",
+   "the-voyage-of-the-beagle-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part3.mp4",
+   "The-Voyage-of-the-Beagle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/The-Voyage-of-the-Beagle.jpg"
+  },
+  "thumbnail": "The-Voyage-of-the-Beagle.jpg"
+ },
  "the-war-of-the-worlds": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-war-of-the-worlds",
