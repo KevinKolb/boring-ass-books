@@ -13155,12 +13155,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/038.mp3",
     "d": 920.323,
     "t": "The Big War of the Moths"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/039.mp3",
+    "d": 1114.99,
+    "t": "Retribution"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 505.5,
-  "note": "About 46% of the book is recorded so far (through The Big War of the Moths). One more chapter is added every 12 hours."
+  "size_mb": 519.0,
+  "note": "About 48% of the book is recorded so far (through Retribution). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
