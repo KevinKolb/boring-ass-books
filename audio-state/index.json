@@ -564,10 +564,15 @@
     "r": "audio/moby-dick/020.mp3",
     "d": 610.537,
     "t": "CHAPTER 19. The Prophet"
+   },
+   {
+    "r": "audio/moby-dick/021.mp3",
+    "d": 482.686,
+    "t": "CHAPTER 20. All Astir"
    }
   ],
-  "size_mb": 249.6,
-  "note": "About 19% of the book is recorded so far (through CHAPTER 19. The Prophet). One more chapter is added every 12 hours.",
+  "size_mb": 255.6,
+  "note": "About 20% of the book is recorded so far (through CHAPTER 20. All Astir). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
