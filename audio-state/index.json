@@ -8863,12 +8863,17 @@
     "r": "audio/the-voyage-of-the-beagle/027.mp3",
     "d": 593.177,
     "t": "Chapter XIII: Chiloe and Chonos Islands (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/028.mp3",
+    "d": 3242.359,
+    "t": "Chapter XIV: Chiloe and Concepcion: Great Earthquake"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 737.4,
-  "note": "About 56% of the book is recorded so far (through Chapter XIII: Chiloe and Chonos Islands (continued)). One more chapter is added every 12 hours."
+  "size_mb": 776.4,
+  "note": "About 59% of the book is recorded so far (through Chapter XIV: Chiloe and Concepcion: Great Earthquake). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
