@@ -9113,12 +9113,17 @@
     "r": "audio/the-voyage-of-the-beagle/042.mp3",
     "d": 2717.913,
     "t": "Chapter XX: Keeling Island, Coral Formations (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/043.mp3",
+    "d": 3315.555,
+    "t": "Chapter XXI: Mauritius to England"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1232.3,
-  "note": "About 94% of the book is recorded so far (through Chapter XX: Keeling Island, Coral Formations (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1272.2,
+  "note": "About 98% of the book is recorded so far (through Chapter XXI: Mauritius to England). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
