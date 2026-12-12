@@ -7495,12 +7495,17 @@
     "r": "audio/war-and-peace/343.mp3",
     "d": 651.341,
     "t": "FIRST EPILOGUE: 1813 - 20, CHAPTER I"
+   },
+   {
+    "r": "audio/war-and-peace/344.mp3",
+    "d": 383.858,
+    "t": "CHAPTER II"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3405.8,
-  "note": "About 94% of the book is recorded so far (through FIRST EPILOGUE: 1813 - 20, CHAPTER I). One more chapter is added every 12 hours."
+  "size_mb": 3410.5,
+  "note": "About 94% of the book is recorded so far (through CHAPTER II). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
