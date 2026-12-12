@@ -2047,10 +2047,15 @@
     "r": "audio/grimms-fairy-tales/039.mp3",
     "d": 345.673,
     "t": "THE ELVES AND THE SHOEMAKER"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/040.mp3",
+    "d": 1455.198,
+    "t": "THE JUNIPER-TREE"
    }
   ],
-  "size_mb": 335.9,
-  "note": "About 59% of the book is recorded so far (through THE ELVES AND THE SHOEMAKER). One more chapter is added every 12 hours.",
+  "size_mb": 353.5,
+  "note": "About 69% of the book is recorded so far (through THE JUNIPER-TREE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
