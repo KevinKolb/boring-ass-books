@@ -8648,12 +8648,17 @@
     "r": "audio/the-voyage-of-the-beagle/011.mp3",
     "d": 3201.742,
     "t": "Chapter VI: Bahia Blanca to Buenos Ayres"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/012.mp3",
+    "d": 205.086,
+    "t": "Chapter VI: Bahia Blanca to Buenos Ayres (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 304.4,
-  "note": "About 22% of the book is recorded so far (through Chapter VI: Bahia Blanca to Buenos Ayres). One more chapter is added every 12 hours."
+  "size_mb": 307.0,
+  "note": "About 23% of the book is recorded so far (through Chapter VI: Bahia Blanca to Buenos Ayres (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
