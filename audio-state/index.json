@@ -719,10 +719,15 @@
     "r": "audio/moby-dick/051.mp3",
     "d": 545.014,
     "t": "CHAPTER 50. Ahab's Boat and Crew. Fedallah"
+   },
+   {
+    "r": "audio/moby-dick/052.mp3",
+    "d": 821.721,
+    "t": "CHAPTER 51. The Spirit-Spout"
    }
   ],
-  "size_mb": 583.0,
-  "note": "About 40% of the book is recorded so far (through CHAPTER 50. Ahab's Boat and Crew. Fedallah). One more chapter is added every 12 hours.",
+  "size_mb": 593.0,
+  "note": "About 41% of the book is recorded so far (through CHAPTER 51. The Spirit-Spout). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
