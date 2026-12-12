@@ -1464,7 +1464,10 @@
    "the-kalevala-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/the-kalevala-part2.mp4",
    "The-Kalevala.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/The-Kalevala.jpg"
   },
-  "thumbnail": "The-Kalevala.jpg"
+  "thumbnail": "The-Kalevala.jpg",
+  "youtube_ids": {
+   "the-kalevala-part1.mp4": "vmitj-FN5cQ"
+  }
  },
  "the-legend-of-sleepy-hollow": {
   "computer": "elitebook0001",
