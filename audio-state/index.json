@@ -2860,12 +2860,17 @@
     "r": "audio/adventures-of-huckleberry-finn/039.mp3",
     "d": 1182.062,
     "t": "CHAPTER XXXVIII"
+   },
+   {
+    "r": "audio/adventures-of-huckleberry-finn/040.mp3",
+    "d": 974.531,
+    "t": "CHAPTER XXXIX"
    }
   ],
   "sample": true,
   "sd": 73,
-  "size_mb": 563.8,
-  "note": "About 90% of the book is recorded so far (through CHAPTER XXXVIII). One more chapter is added every 12 hours."
+  "size_mb": 575.6,
+  "note": "About 92% of the book is recorded so far (through CHAPTER XXXIX). One more chapter is added every 12 hours."
  },
  "meditations": {
   "parts": [
