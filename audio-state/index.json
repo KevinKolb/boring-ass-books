@@ -12885,12 +12885,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/013.mp3",
     "d": 713.918,
     "t": "The Stairway with the Three Steps"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/014.mp3",
+    "d": 1744.585,
+    "t": "By Ronneby River"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 190.1,
-  "note": "About 16% of the book is recorded so far (through The Stairway with the Three Steps). One more chapter is added every 12 hours."
+  "size_mb": 211.1,
+  "note": "About 17% of the book is recorded so far (through By Ronneby River). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
