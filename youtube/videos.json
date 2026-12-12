@@ -248,7 +248,7 @@
    "crime-and-punishment-part3.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "crime-and-punishment-part1.mp4": {
     "title": "Crime and Punishment (Part 1 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
@@ -266,17 +266,14 @@
     "tags": "Crime and Punishment, Fyodor Dostoevsky, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, psychological, russian, classic"
    }
   },
-  "download": {
-   "crime-and-punishment-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part1.mp4",
-   "crime-and-punishment-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part2.mp4",
-   "crime-and-punishment-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part3.mp4",
-   "Crime-and-Punishment.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/Crime-and-Punishment.jpg"
-  },
   "thumbnail": "Crime-and-Punishment.jpg",
   "youtube_ids": {
    "crime-and-punishment-part1.mp4": "ki3MKA3nX38",
-   "crime-and-punishment-part2.mp4": "h4WoGf5_AU8"
-  }
+   "crime-and-punishment-part2.mp4": "h4WoGf5_AU8",
+   "crime-and-punishment-part3.mp4": "qc5Xfzd6o3s"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "dracula": {
   "computer": "HP_840_G10",
