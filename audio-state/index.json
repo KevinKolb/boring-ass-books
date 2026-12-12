@@ -594,10 +594,15 @@
     "r": "audio/moby-dick/026.mp3",
     "d": 160.974,
     "t": "CHAPTER 25. Postscript"
+   },
+   {
+    "r": "audio/moby-dick/027.mp3",
+    "d": 670.798,
+    "t": "CHAPTER 26. Knights and Squires"
    }
   ],
-  "size_mb": 289.5,
-  "note": "About 23% of the book is recorded so far (through CHAPTER 25. Postscript). One more chapter is added every 12 hours.",
+  "size_mb": 297.7,
+  "note": "About 24% of the book is recorded so far (through CHAPTER 26. Knights and Squires). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
