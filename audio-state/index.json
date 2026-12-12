@@ -6060,12 +6060,17 @@
     "r": "audio/war-and-peace/133.mp3",
     "d": 724.238,
     "t": "CHAPTER XXV"
+   },
+   {
+    "r": "audio/war-and-peace/134.mp3",
+    "d": 691.155,
+    "t": "MARY, CHAPTER XXVI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1441.6,
-  "note": "About 42% of the book is recorded so far (through CHAPTER XXV). One more chapter is added every 12 hours."
+  "size_mb": 1450.0,
+  "note": "About 42% of the book is recorded so far (through MARY, CHAPTER XXVI). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
