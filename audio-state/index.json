@@ -8828,12 +8828,17 @@
     "r": "audio/the-voyage-of-the-beagle/024.mp3",
     "d": 3270.926,
     "t": "Chapter XII: Central Chile"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/025.mp3",
+    "d": 1130.601,
+    "t": "Chapter XII: Central Chile (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 676.3,
-  "note": "About 51% of the book is recorded so far (through Chapter XII: Central Chile). One more chapter is added every 12 hours."
+  "size_mb": 690.0,
+  "note": "About 52% of the book is recorded so far (through Chapter XII: Central Chile (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
