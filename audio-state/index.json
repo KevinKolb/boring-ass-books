@@ -2122,10 +2122,15 @@
     "r": "audio/grimms-fairy-tales/054.mp3",
     "d": 361.758,
     "t": "DOCTOR KNOWALL"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/055.mp3",
+    "d": 452.563,
+    "t": "THE SEVEN RAVENS"
    }
   ],
-  "size_mb": 469.3,
-  "note": "About 86% of the book is recorded so far (through DOCTOR KNOWALL). One more chapter is added every 12 hours.",
+  "size_mb": 474.9,
+  "note": "About 87% of the book is recorded so far (through THE SEVEN RAVENS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
