@@ -12860,12 +12860,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/011.mp3",
     "d": 1829.566,
     "t": "The Great Crane Dance on Kullaberg"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/012.mp3",
+    "d": 1099.699,
+    "t": "In Rainy Weather"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 168.1,
-  "note": "About 14% of the book is recorded so far (through The Great Crane Dance on Kullaberg). One more chapter is added every 12 hours."
+  "size_mb": 181.4,
+  "note": "About 15% of the book is recorded so far (through In Rainy Weather). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
