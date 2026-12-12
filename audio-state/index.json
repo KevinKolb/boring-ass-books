@@ -2092,10 +2092,15 @@
     "r": "audio/grimms-fairy-tales/048.mp3",
     "d": 797.817,
     "t": "THE BLUE LIGHT"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/049.mp3",
+    "d": 1110.265,
+    "t": "THE RAVEN"
    }
   ],
-  "size_mb": 407.3,
-  "note": "About 76% of the book is recorded so far (through THE BLUE LIGHT). One more chapter is added every 12 hours.",
+  "size_mb": 420.8,
+  "note": "About 79% of the book is recorded so far (through THE RAVEN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
