@@ -13220,12 +13220,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/044.mp3",
     "d": 1088.633,
     "t": "The Flood, The Swans"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/045.mp3",
+    "d": 546.169,
+    "t": "The New Watch-dog"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 599.8,
-  "note": "About 60% of the book is recorded so far (through The Flood, The Swans). One more chapter is added every 12 hours."
+  "size_mb": 606.5,
+  "note": "About 61% of the book is recorded so far (through The New Watch-dog). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
