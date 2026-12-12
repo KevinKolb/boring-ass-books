@@ -13200,12 +13200,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/042.mp3",
     "d": 701.513,
     "t": "The Breaking Up of the Ice"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/043.mp3",
+    "d": 2412.819,
+    "t": "Thumbietot and the Bears, The Ironworks"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 557.5,
-  "note": "About 53% of the book is recorded so far (through The Breaking Up of the Ice). One more chapter is added every 12 hours."
+  "size_mb": 586.6,
+  "note": "About 57% of the book is recorded so far (through Thumbietot and the Bears, The Ironworks). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
