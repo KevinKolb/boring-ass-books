@@ -579,10 +579,15 @@
     "r": "audio/moby-dick/023.mp3",
     "d": 865.842,
     "t": "CHAPTER 22. Merry Christmas"
+   },
+   {
+    "r": "audio/moby-dick/024.mp3",
+    "d": 205.07,
+    "t": "CHAPTER 23. The Lee Shore"
    }
   ],
-  "size_mb": 273.5,
-  "note": "About 22% of the book is recorded so far (through CHAPTER 22. Merry Christmas). One more chapter is added every 12 hours.",
+  "size_mb": 276.1,
+  "note": "About 22% of the book is recorded so far (through CHAPTER 23. The Lee Shore). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
