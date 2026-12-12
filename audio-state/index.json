@@ -589,10 +589,15 @@
     "r": "audio/moby-dick/025.mp3",
     "d": 931.822,
     "t": "CHAPTER 24. The Advocate"
+   },
+   {
+    "r": "audio/moby-dick/026.mp3",
+    "d": 160.974,
+    "t": "CHAPTER 25. Postscript"
    }
   ],
-  "size_mb": 287.4,
-  "note": "About 23% of the book is recorded so far (through CHAPTER 24. The Advocate). One more chapter is added every 12 hours.",
+  "size_mb": 289.5,
+  "note": "About 23% of the book is recorded so far (through CHAPTER 25. Postscript). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
