@@ -12870,12 +12870,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/012.mp3",
     "d": 1099.699,
     "t": "In Rainy Weather"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/013.mp3",
+    "d": 713.918,
+    "t": "The Stairway with the Three Steps"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 181.4,
-  "note": "About 15% of the book is recorded so far (through In Rainy Weather). One more chapter is added every 12 hours."
+  "size_mb": 190.1,
+  "note": "About 16% of the book is recorded so far (through The Stairway with the Three Steps). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
