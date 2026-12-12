@@ -664,10 +664,15 @@
     "r": "audio/moby-dick/040.mp3",
     "d": 147.118,
     "t": "CHAPTER 39. First Night Watch"
+   },
+   {
+    "r": "audio/moby-dick/041.mp3",
+    "d": 891.865,
+    "t": "CHAPTER 40. Midnight, Forecastle, HARPOONEERS AND SAILORS"
    }
   ],
-  "size_mb": 431.9,
-  "note": "About 31% of the book is recorded so far (through CHAPTER 39. First Night Watch). One more chapter is added every 12 hours.",
+  "size_mb": 442.8,
+  "note": "About 33% of the book is recorded so far (through CHAPTER 40. Midnight, Forecastle, HARPOONEERS AND SAILORS). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
