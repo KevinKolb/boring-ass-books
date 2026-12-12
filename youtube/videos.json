@@ -1275,7 +1275,7 @@
    "the-histories-part4.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-histories-part1.mp4": {
     "title": "The Histories (Part 1 of 4) by Herodotus | Audiobook for Sleep | Rain on a tin roof",
@@ -1298,19 +1298,15 @@
     "tags": "The Histories, Herodotus, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, history, ancient greece, long"
    }
   },
-  "download": {
-   "the-histories-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part1.mp4",
-   "the-histories-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part2.mp4",
-   "the-histories-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part3.mp4",
-   "the-histories-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/the-histories-part4.mp4",
-   "The-Histories.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-histories/The-Histories.jpg"
-  },
   "thumbnail": "The-Histories.jpg",
   "youtube_ids": {
    "the-histories-part1.mp4": "yseeb6Ll4sU",
    "the-histories-part2.mp4": "FXxN6oz9BlY",
-   "the-histories-part3.mp4": "FQZKdLJW9QY"
-  }
+   "the-histories-part3.mp4": "FQZKdLJW9QY",
+   "the-histories-part4.mp4": "txAA2bukZHI"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "the-hound-of-the-baskervilles": {
   "computer": "HP_840_G10",
