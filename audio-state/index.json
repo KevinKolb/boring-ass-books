@@ -2112,10 +2112,15 @@
     "r": "audio/grimms-fairy-tales/052.mp3",
     "d": 504.745,
     "t": "THE TWELVE HUNTSMEN"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/053.mp3",
+    "d": 1109.481,
+    "t": "THE KING OF THE GOLDEN MOUNTAIN"
    }
   ],
-  "size_mb": 451.3,
-  "note": "About 84% of the book is recorded so far (through THE TWELVE HUNTSMEN). One more chapter is added every 12 hours.",
+  "size_mb": 464.8,
+  "note": "About 86% of the book is recorded so far (through THE KING OF THE GOLDEN MOUNTAIN). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
