@@ -208,6 +208,42 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "crime-and-punishment": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\crime-and-punishment",
+  "ambience": "ocean_waves",
+  "files": [
+   "crime-and-punishment-part1.mp4",
+   "crime-and-punishment-part2.mp4",
+   "crime-and-punishment-part3.mp4"
+  ],
+  "made": "2026-12-11",
+  "uploaded": false,
+  "paste": {
+   "crime-and-punishment-part1.mp4": {
+    "title": "Crime and Punishment (Part 1 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/crime-and-punishment/\nMore sleepy books: https://boringassbooks.com\n\nCrime and Punishment by Fyodor Dostoevsky (1866), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA broke student commits a crime, then spends the rest of the book feeling terrible about it. Russian, intense, oddly gripping.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/crime-and-punishment/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 PART I, CHAPTER I\n28:20 CHAPTER II\n1:29:37 CHAPTER III\n2:15:19 CHAPTER IV\n2:57:21 CHAPTER V\n3:32:58 CHAPTER VI\n4:15:16 CHAPTER VII\n4:55:36 PART II, CHAPTER I\n5:53:44 CHAPTER II\n6:28:50 CHAPTER III\n7:14:03 CHAPTER IV\n7:48:13 CHAPTER V\n8:25:48 CHAPTER VI\n9:30:45 CHAPTER VII\n10:31:24 PART III, CHAPTER I",
+    "tags": "Crime and Punishment, Fyodor Dostoevsky, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, psychological, russian, classic"
+   },
+   "crime-and-punishment-part2.mp4": {
+    "title": "Crime and Punishment (Part 2 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/crime-and-punishment/\nMore sleepy books: https://boringassbooks.com\n\nCrime and Punishment by Fyodor Dostoevsky (1866), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA broke student commits a crime, then spends the rest of the book feeling terrible about it. Russian, intense, oddly gripping.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/crime-and-punishment/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER II\n39:06 CHAPTER III\n1:24:00 CHAPTER IV\n2:01:24 CHAPTER V\n3:04:26 CHAPTER VI\n3:41:14 PART IV, CHAPTER I\n4:23:24 CHAPTER II\n5:04:38 CHAPTER III\n5:30:47 CHAPTER IV\n6:23:56 CHAPTER V\n7:24:51 CHAPTER VI\n7:49:13 PART V, CHAPTER I\n8:44:36 CHAPTER II\n9:29:00 CHAPTER III\n10:18:02 CHAPTER IV",
+    "tags": "Crime and Punishment, Fyodor Dostoevsky, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, psychological, russian, classic"
+   },
+   "crime-and-punishment-part3.mp4": {
+    "title": "Crime and Punishment (Part 3 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/crime-and-punishment/\nMore sleepy books: https://boringassbooks.com\n\nCrime and Punishment by Fyodor Dostoevsky (1866), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA broke student commits a crime, then spends the rest of the book feeling terrible about it. Russian, intense, oddly gripping.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/crime-and-punishment/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 CHAPTER V\n44:29 PART VI, CHAPTER I\n1:17:13 CHAPTER II\n2:03:04 CHAPTER III\n2:35:25 CHAPTER IV\n3:12:53 CHAPTER V\n3:59:23 CHAPTER VI\n4:45:46 CHAPTER VII\n5:15:19 CHAPTER VIII\n5:48:36 EPILOGUE",
+    "tags": "Crime and Punishment, Fyodor Dostoevsky, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, psychological, russian, classic"
+   }
+  },
+  "download": {
+   "crime-and-punishment-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part1.mp4",
+   "crime-and-punishment-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part2.mp4",
+   "crime-and-punishment-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/crime-and-punishment-part3.mp4",
+   "Crime-and-Punishment.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-crime-and-punishment/Crime-and-Punishment.jpg"
+  },
+  "thumbnail": "Crime-and-Punishment.jpg"
+ },
  "dracula": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\dracula",
