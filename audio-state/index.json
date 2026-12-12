@@ -2042,10 +2042,15 @@
     "r": "audio/grimms-fairy-tales/038.mp3",
     "d": 381.977,
     "t": "THE QUEEN BEE"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/039.mp3",
+    "d": 345.673,
+    "t": "THE ELVES AND THE SHOEMAKER"
    }
   ],
-  "size_mb": 331.6,
-  "note": "About 57% of the book is recorded so far (through THE QUEEN BEE). One more chapter is added every 12 hours.",
+  "size_mb": 335.9,
+  "note": "About 59% of the book is recorded so far (through THE ELVES AND THE SHOEMAKER). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
