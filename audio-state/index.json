@@ -8713,12 +8713,17 @@
     "r": "audio/the-voyage-of-the-beagle/016.mp3",
     "d": 3248.734,
     "t": "Chapter VIII: Banda Oriental and Patagonia (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/017.mp3",
+    "d": 1100.493,
+    "t": "Chapter VIII: Banda Oriental and Patagonia (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 433.7,
-  "note": "About 32% of the book is recorded so far (through Chapter VIII: Banda Oriental and Patagonia (continued)). One more chapter is added every 12 hours."
+  "size_mb": 447.0,
+  "note": "About 33% of the book is recorded so far (through Chapter VIII: Banda Oriental and Patagonia (continued)). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
