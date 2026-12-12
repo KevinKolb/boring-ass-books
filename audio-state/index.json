@@ -724,10 +724,15 @@
     "r": "audio/moby-dick/052.mp3",
     "d": 821.721,
     "t": "CHAPTER 51. The Spirit-Spout"
+   },
+   {
+    "r": "audio/moby-dick/053.mp3",
+    "d": 383.017,
+    "t": "CHAPTER 52. The Albatross"
    }
   ],
-  "size_mb": 593.0,
-  "note": "About 41% of the book is recorded so far (through CHAPTER 51. The Spirit-Spout). One more chapter is added every 12 hours.",
+  "size_mb": 597.8,
+  "note": "About 41% of the book is recorded so far (through CHAPTER 52. The Albatross). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
