@@ -2087,10 +2087,15 @@
     "r": "audio/grimms-fairy-tales/047.mp3",
     "d": 229.566,
     "t": "THE FOX AND THE HORSE"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/048.mp3",
+    "d": 797.817,
+    "t": "THE BLUE LIGHT"
    }
   ],
-  "size_mb": 397.6,
-  "note": "About 76% of the book is recorded so far (through THE FOX AND THE HORSE). One more chapter is added every 12 hours.",
+  "size_mb": 407.3,
+  "note": "About 76% of the book is recorded so far (through THE BLUE LIGHT). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
