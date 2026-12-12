@@ -1341,7 +1341,7 @@
    "the-interpretation-of-dreams-part3.mp4"
   ],
   "made": "2026-12-11",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-interpretation-of-dreams-part1.mp4": {
     "title": "The Interpretation of Dreams (Part 1 of 3) by Sigmund Freud | Audiobook for Sleep | Outer Space",
@@ -1359,17 +1359,14 @@
     "tags": "The Interpretation of Dreams, Sigmund Freud, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, psychology, historical"
    }
   },
-  "download": {
-   "the-interpretation-of-dreams-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/the-interpretation-of-dreams-part1.mp4",
-   "the-interpretation-of-dreams-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/the-interpretation-of-dreams-part2.mp4",
-   "the-interpretation-of-dreams-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/the-interpretation-of-dreams-part3.mp4",
-   "The-Interpretation-of-Dreams.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-interpretation-of-dreams/The-Interpretation-of-Dreams.jpg"
-  },
   "thumbnail": "The-Interpretation-of-Dreams.jpg",
   "youtube_ids": {
    "the-interpretation-of-dreams-part1.mp4": "-xgL5TPAH18",
-   "the-interpretation-of-dreams-part2.mp4": "fllw-5m3e8o"
-  }
+   "the-interpretation-of-dreams-part2.mp4": "fllw-5m3e8o",
+   "the-interpretation-of-dreams-part3.mp4": "yNxyzs21h-w"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "the-invisible-man": {
   "computer": "elitebook0001",
