@@ -13090,12 +13090,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/031.mp3",
     "d": 993.006,
     "t": "The Lowering of the Lake"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/032.mp3",
+    "d": 944.729,
+    "t": "Ulvasa-lady, The Prophecy"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 437.5,
-  "note": "About 36% of the book is recorded so far (through The Lowering of the Lake). One more chapter is added every 12 hours."
+  "size_mb": 448.9,
+  "note": "About 37% of the book is recorded so far (through Ulvasa-lady, The Prophecy). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
