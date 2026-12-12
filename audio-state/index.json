@@ -2127,10 +2127,15 @@
     "r": "audio/grimms-fairy-tales/055.mp3",
     "d": 452.563,
     "t": "THE SEVEN RAVENS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/056.mp3",
+    "d": 207.465,
+    "t": "THE WEDDING OF MRS FOX, FIRST STORY"
    }
   ],
-  "size_mb": 474.9,
-  "note": "About 87% of the book is recorded so far (through THE SEVEN RAVENS). One more chapter is added every 12 hours.",
+  "size_mb": 477.5,
+  "note": "About 89% of the book is recorded so far (through THE WEDDING OF MRS FOX, FIRST STORY). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
