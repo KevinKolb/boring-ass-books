@@ -669,10 +669,15 @@
     "r": "audio/moby-dick/041.mp3",
     "d": 891.865,
     "t": "CHAPTER 40. Midnight, Forecastle, HARPOONEERS AND SAILORS"
+   },
+   {
+    "r": "audio/moby-dick/042.mp3",
+    "d": 2100.318,
+    "t": "CHAPTER 41. Moby Dick"
    }
   ],
-  "size_mb": 442.8,
-  "note": "About 33% of the book is recorded so far (through CHAPTER 40. Midnight, Forecastle, HARPOONEERS AND SAILORS). One more chapter is added every 12 hours.",
+  "size_mb": 468.2,
+  "note": "About 34% of the book is recorded so far (through CHAPTER 41. Moby Dick). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
