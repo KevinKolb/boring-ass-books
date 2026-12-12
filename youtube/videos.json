@@ -1446,7 +1446,7 @@
    "the-kalevala-part2.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-kalevala-part1.mp4": {
     "title": "The Kalevala (Part 1 of 2) by Elias L\u00f6nnrot | Audiobook for Sleep | Fireplace",
@@ -1459,15 +1459,13 @@
     "tags": "The Kalevala, Elias L\u00f6nnrot, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, epic, myth, finland"
    }
   },
-  "download": {
-   "the-kalevala-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/the-kalevala-part1.mp4",
-   "the-kalevala-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/the-kalevala-part2.mp4",
-   "The-Kalevala.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/The-Kalevala.jpg"
-  },
   "thumbnail": "The-Kalevala.jpg",
   "youtube_ids": {
-   "the-kalevala-part1.mp4": "vmitj-FN5cQ"
-  }
+   "the-kalevala-part1.mp4": "vmitj-FN5cQ",
+   "the-kalevala-part2.mp4": "AfFRMYbScnM"
+  },
+  "uploaded_on": "2026-12-12",
+  "private": true
  },
  "the-legend-of-sleepy-hollow": {
   "computer": "elitebook0001",
