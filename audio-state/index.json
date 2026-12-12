@@ -9008,12 +9008,17 @@
     "r": "audio/the-voyage-of-the-beagle/036.mp3",
     "d": 2886.294,
     "t": "Chapter XVII: Galapagos Archipelago (continued)"
+   },
+   {
+    "r": "audio/the-voyage-of-the-beagle/037.mp3",
+    "d": 3249.918,
+    "t": "Chapter XVIII: Tahiti and New Zealand"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1027.1,
-  "note": "About 78% of the book is recorded so far (through Chapter XVII: Galapagos Archipelago (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1066.2,
+  "note": "About 81% of the book is recorded so far (through Chapter XVIII: Tahiti and New Zealand). One more chapter is added every 12 hours."
  },
  "the-arabian-nights": {
   "parts": [
