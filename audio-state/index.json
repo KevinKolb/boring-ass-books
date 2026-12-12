@@ -2027,10 +2027,15 @@
     "r": "audio/grimms-fairy-tales/035.mp3",
     "d": 1164.761,
     "t": "ASHPUTTEL"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/036.mp3",
+    "d": 748.398,
+    "t": "THE WHITE SNAKE"
    }
   ],
-  "size_mb": 311.5,
-  "note": "About 54% of the book is recorded so far (through ASHPUTTEL). One more chapter is added every 12 hours.",
+  "size_mb": 320.6,
+  "note": "About 55% of the book is recorded so far (through THE WHITE SNAKE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
