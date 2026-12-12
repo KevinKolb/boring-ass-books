@@ -7240,12 +7240,17 @@
     "r": "audio/war-and-peace/293.mp3",
     "d": 375.545,
     "t": "PROCLAMATION"
+   },
+   {
+    "r": "audio/war-and-peace/294.mp3",
+    "d": 726.275,
+    "t": "CHAPTER X"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3024.6,
-  "note": "About 83% of the book is recorded so far (through PROCLAMATION). One more chapter is added every 12 hours."
+  "size_mb": 3033.4,
+  "note": "About 84% of the book is recorded so far (through CHAPTER X). One more chapter is added every 12 hours."
  },
  "gulliver-s-travels": {
   "parts": [
