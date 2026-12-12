@@ -569,10 +569,15 @@
     "r": "audio/moby-dick/021.mp3",
     "d": 482.686,
     "t": "CHAPTER 20. All Astir"
+   },
+   {
+    "r": "audio/moby-dick/022.mp3",
+    "d": 592.297,
+    "t": "CHAPTER 21. Going Aboard"
    }
   ],
-  "size_mb": 255.6,
-  "note": "About 20% of the book is recorded so far (through CHAPTER 20. All Astir). One more chapter is added every 12 hours.",
+  "size_mb": 262.9,
+  "note": "About 21% of the book is recorded so far (through CHAPTER 21. Going Aboard). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
