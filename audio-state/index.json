@@ -754,10 +754,15 @@
     "r": "audio/moby-dick/058.mp3",
     "d": 554.627,
     "t": "CHAPTER 58. Brit"
+   },
+   {
+    "r": "audio/moby-dick/059.mp3",
+    "d": 522.137,
+    "t": "CHAPTER 59. Squid"
    }
   ],
-  "size_mb": 693.6,
-  "note": "About 48% of the book is recorded so far (through CHAPTER 58. Brit). One more chapter is added every 12 hours.",
+  "size_mb": 700.0,
+  "note": "About 48% of the book is recorded so far (through CHAPTER 59. Squid). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
