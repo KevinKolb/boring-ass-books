@@ -779,10 +779,15 @@
     "r": "audio/moby-dick/063.mp3",
     "d": 275.79,
     "t": "CHAPTER 63. The Crotch"
+   },
+   {
+    "r": "audio/moby-dick/064.mp3",
+    "d": 1558.729,
+    "t": "CHAPTER 64. Stubb's Supper"
    }
   ],
-  "size_mb": 729.5,
-  "note": "About 50% of the book is recorded so far (through CHAPTER 63. The Crotch). One more chapter is added every 12 hours.",
+  "size_mb": 748.4,
+  "note": "About 52% of the book is recorded so far (through CHAPTER 64. Stubb's Supper). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
