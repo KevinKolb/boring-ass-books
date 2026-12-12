@@ -932,7 +932,10 @@
    "the-arabian-nights-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/the-arabian-nights-part2.mp4",
    "The-Arabian-Nights.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-arabian-nights/The-Arabian-Nights.jpg"
   },
-  "thumbnail": "The-Arabian-Nights.jpg"
+  "thumbnail": "The-Arabian-Nights.jpg",
+  "youtube_ids": {
+   "the-arabian-nights-part1.mp4": "sdz3F6D-PO8"
+  }
  },
  "the-art-of-public-speaking": {
   "computer": "KevinsSurface",
