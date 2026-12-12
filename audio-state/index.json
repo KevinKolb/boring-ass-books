@@ -2067,10 +2067,15 @@
     "r": "audio/grimms-fairy-tales/043.mp3",
     "d": 435.054,
     "t": "THE THREE LANGUAGES"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/044.mp3",
+    "d": 136.046,
+    "t": "THE FOX AND THE CAT"
    }
   ],
-  "size_mb": 370.8,
-  "note": "About 72% of the book is recorded so far (through THE THREE LANGUAGES). One more chapter is added every 12 hours.",
+  "size_mb": 372.6,
+  "note": "About 72% of the book is recorded so far (through THE FOX AND THE CAT). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
