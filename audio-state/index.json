@@ -13025,12 +13025,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/025.mp3",
     "d": 1752.313,
     "t": "Kidnapped by Crows"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/026.mp3",
+    "d": 712.553,
+    "t": "The Cabin"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 362.8,
-  "note": "About 30% of the book is recorded so far (through Kidnapped by Crows). One more chapter is added every 12 hours."
+  "size_mb": 371.5,
+  "note": "About 31% of the book is recorded so far (through The Cabin). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
