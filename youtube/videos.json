@@ -409,6 +409,35 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "grimms-fairy-tales": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\grimms-fairy-tales",
+  "ambience": "night_train",
+  "files": [
+   "grimms-fairy-tales-part1.mp4",
+   "grimms-fairy-tales-part2.mp4"
+  ],
+  "made": "2026-12-12",
+  "uploaded": false,
+  "paste": {
+   "grimms-fairy-tales-part1.mp4": {
+    "title": "Grimms\u2019 Fairy Tales (Part 1 of 2) by The Brothers Grimm | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/grimms-fairy-tales/\nMore sleepy books: https://boringassbooks.com\n\nGrimms\u2019 Fairy Tales by The Brothers Grimm (1812), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nDozens of old tales: witches, wolves, wicked stepmothers and talking foxes. The originals are a lot less tidy than the cartoons.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/grimms-fairy-tales/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 THE GOLDEN BIRD\n45:11 THE TRAVELLING MUSICIANS\n1:02:01 THE STRAW, THE COAL, AND THE BEAN\n1:17:42 THE DOG AND THE SPARROW\n1:27:43 THE TWELVE DANCING PRINCESSES\n1:40:00 THE FISHERMAN AND HIS WIFE\n1:55:57 THE WILLOW-WREN AND THE BEAR\n2:03:18 THE FROG-PRINCE\n2:12:19 CAT AND MOUSE IN PARTNERSHIP\n2:19:51 THE GOOSE-GIRL\n2:37:04 THE ADVENTURES OF CHANTICLEER AND PARTLET, 1. HOW THEY WENT TO THE MOUNTAINS TO EAT NUTS\n2:43:52 2. HOW CHANTICLEER AND PARTLET WENT TO VISIT MR KORBES\n3:10:09 THE VALIANT LITTLE TAILOR\n3:58:40 THE MOUSE, THE BIRD, AND THE SAUSAGE\n4:14:05 LITTLE RED-CAP [LITTLE RED RIDING HOOD]\n4:25:11 THE ROBBER BRIDEGROOM\n5:11:45 THE OLD MAN AND HIS GRANDSON\n5:13:45 THE LITTLE PEASANT\n6:13:15 THE PINK\n6:36:46 THE MISER IN THE BUSH\n7:05:14 THE WHITE SNAKE\n7:17:42 THE WOLF AND THE SEVEN LITTLE KIDS\n7:26:13 THE QUEEN BEE\n7:32:35 THE ELVES AND THE SHOEMAKER\n7:38:21 THE JUNIPER-TREE\n8:02:36 THE TURNIP\n8:18:41 THE THREE LANGUAGES\n8:25:56 THE FOX AND THE CAT\n8:28:12 THE FOUR CLEVER BROTHERS\n8:40:45 LILY AND THE LION\n8:58:31 THE FOX AND THE HORSE\n9:02:21 THE BLUE LIGHT\n9:15:38 THE RAVEN\n9:34:09 THE GOLDEN GOOSE\n9:46:23 THE WATER OF LIFE\n10:07:23 THE TWELVE HUNTSMEN\n10:15:47 THE KING OF THE GOLDEN MOUNTAIN\n10:40:19 THE SEVEN RAVENS\n10:47:51 THE WEDDING OF MRS FOX, FIRST STORY",
+    "tags": "Grimms\u2019 Fairy Tales, The Brothers Grimm, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, children, fairy tales, dark"
+   },
+   "grimms-fairy-tales-part2.mp4": {
+    "title": "Grimms\u2019 Fairy Tales (Part 2 of 2) by The Brothers Grimm | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/grimms-fairy-tales/\nMore sleepy books: https://boringassbooks.com\n\nGrimms\u2019 Fairy Tales by The Brothers Grimm (1812), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nDozens of old tales: witches, wolves, wicked stepmothers and talking foxes. The originals are a lot less tidy than the cartoons.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/grimms-fairy-tales/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 THE SALAD",
+    "tags": "Grimms\u2019 Fairy Tales, The Brothers Grimm, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, children, fairy tales, dark"
+   }
+  },
+  "download": {
+   "grimms-fairy-tales-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/grimms-fairy-tales-part1.mp4",
+   "grimms-fairy-tales-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/grimms-fairy-tales-part2.mp4",
+   "Grimms-Fairy-Tales.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/Grimms-Fairy-Tales.jpg"
+  },
+  "thumbnail": "Grimms-Fairy-Tales.jpg"
+ },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\gulliver-s-travels",
