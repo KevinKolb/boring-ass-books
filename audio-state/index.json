@@ -13230,12 +13230,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/045.mp3",
     "d": 546.169,
     "t": "The New Watch-dog"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/046.mp3",
+    "d": 681.529,
+    "t": "Dunfin, The City that Floats on the Water"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 606.5,
-  "note": "About 61% of the book is recorded so far (through The New Watch-dog). One more chapter is added every 12 hours."
+  "size_mb": 614.8,
+  "note": "About 62% of the book is recorded so far (through Dunfin, The City that Floats on the Water). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
