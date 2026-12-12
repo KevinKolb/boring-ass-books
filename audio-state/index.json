@@ -704,10 +704,15 @@
     "r": "audio/moby-dick/048.mp3",
     "d": 524.734,
     "t": "CHAPTER 47. The Mat-Maker"
+   },
+   {
+    "r": "audio/moby-dick/049.mp3",
+    "d": 2111.737,
+    "t": "CHAPTER 48. The First Lowering"
    }
   ],
-  "size_mb": 545.2,
-  "note": "About 38% of the book is recorded so far (through CHAPTER 47. The Mat-Maker). One more chapter is added every 12 hours.",
+  "size_mb": 570.7,
+  "note": "About 40% of the book is recorded so far (through CHAPTER 48. The First Lowering). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
