@@ -769,10 +769,15 @@
     "r": "audio/moby-dick/061.mp3",
     "d": 1059.806,
     "t": "CHAPTER 61. Stubb Kills a Whale"
+   },
+   {
+    "r": "audio/moby-dick/062.mp3",
+    "d": 294.739,
+    "t": "CHAPTER 62. The Dart"
    }
   ],
-  "size_mb": 722.3,
-  "note": "About 50% of the book is recorded so far (through CHAPTER 61. Stubb Kills a Whale). One more chapter is added every 12 hours.",
+  "size_mb": 726.0,
+  "note": "About 50% of the book is recorded so far (through CHAPTER 62. The Dart). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
