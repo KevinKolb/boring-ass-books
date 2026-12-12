@@ -609,10 +609,15 @@
     "r": "audio/moby-dick/029.mp3",
     "d": 763.267,
     "t": "CHAPTER 28. Ahab"
+   },
+   {
+    "r": "audio/moby-dick/030.mp3",
+    "d": 606.761,
+    "t": "CHAPTER 29. Enter Ahab; to Him, Stubb"
    }
   ],
-  "size_mb": 317.9,
-  "note": "About 24% of the book is recorded so far (through CHAPTER 28. Ahab). One more chapter is added every 12 hours.",
+  "size_mb": 325.3,
+  "note": "About 25% of the book is recorded so far (through CHAPTER 29. Enter Ahab; to Him, Stubb). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
