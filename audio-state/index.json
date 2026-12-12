@@ -1947,10 +1947,15 @@
     "r": "audio/grimms-fairy-tales/019.mp3",
     "d": 1365.838,
     "t": "HANSEL AND GRETEL"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/020.mp3",
+    "d": 337.897,
+    "t": "THE MOUSE, THE BIRD, AND THE SAUSAGE"
    }
   ],
-  "size_mb": 174.8,
-  "note": "About 27% of the book is recorded so far (through HANSEL AND GRETEL). One more chapter is added every 12 hours.",
+  "size_mb": 179.0,
+  "note": "About 28% of the book is recorded so far (through THE MOUSE, THE BIRD, AND THE SAUSAGE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
