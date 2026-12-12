@@ -2037,10 +2037,15 @@
     "r": "audio/grimms-fairy-tales/037.mp3",
     "d": 511.005,
     "t": "THE WOLF AND THE SEVEN LITTLE KIDS"
+   },
+   {
+    "r": "audio/grimms-fairy-tales/038.mp3",
+    "d": 381.977,
+    "t": "THE QUEEN BEE"
    }
   ],
-  "size_mb": 326.9,
-  "note": "About 56% of the book is recorded so far (through THE WOLF AND THE SEVEN LITTLE KIDS). One more chapter is added every 12 hours.",
+  "size_mb": 331.6,
+  "note": "About 57% of the book is recorded so far (through THE QUEEN BEE). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300
  },
