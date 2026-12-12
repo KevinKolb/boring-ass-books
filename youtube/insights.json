@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:26:36Z",
+ "updated": "2026-12-12T00:51:00Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,9 +7,163 @@
   "started": "2022-12-08",
   "subscribers": 5,
   "views": 471,
-  "videos": 140
+  "videos": 151
  },
  "videos": [
+  {
+   "id": "eRwmfamqnMc",
+   "title": "Can't sleep? Jane Eyre by Charlotte Brontë, read slowly #shorts",
+   "book": "jane-eyre",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/eRwmfamqnMc/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "vKdbakFxw9Y",
+   "title": "Can't sleep? The Great Gatsby by F. Scott Fitzgerald, read slowly #shorts",
+   "book": "the-great-gatsby",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/vKdbakFxw9Y/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "69qIhpTo3_k",
+   "title": "Can't sleep? The Island of Doctor Moreau by H. G. Wells, read slowly #shorts",
+   "book": "the-island-of-doctor-moreau",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/69qIhpTo3_k/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "99HkLc6FnaY",
+   "title": "Can't sleep? The Odyssey by Homer, read slowly #shorts",
+   "book": "the-odyssey",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/99HkLc6FnaY/mqdefault.jpg",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "njLlfm2zJtI",
+   "title": "Can't sleep? Great Expectations by Charles Dickens, read slowly #shorts",
+   "book": "great-expectations",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/njLlfm2zJtI/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "UWr6N9wbeUw",
+   "title": "Can't sleep? Gulliver's Travels by Jonathan Swift, read slowly #shorts",
+   "book": "gulliver-s-travels",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/UWr6N9wbeUw/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "kD7oeXtTUI4",
+   "title": "Can't sleep? The Art of Public Speaking by Dale Carnegie and J. Berg Esenwein, read slowly #shorts",
+   "book": "the-art-of-public-speaking",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/kD7oeXtTUI4/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "JR_mvtzPKMY",
+   "title": "Can't sleep? The Invisible Man by H. G. Wells, read slowly #shorts",
+   "book": "the-invisible-man",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/JR_mvtzPKMY/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "KKxbrRFKXac",
+   "title": "Can't sleep? The Wind in the Willows by Kenneth Grahame, read slowly #shorts",
+   "book": "the-wind-in-the-willows",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 59,
+   "thumb": "https://i.ytimg.com/vi/KKxbrRFKXac/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "LTwDJhwXJH8",
+   "title": "Can't sleep? Wuthering Heights by Emily Brontë, read slowly #shorts",
+   "book": "wuthering-heights",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/LTwDJhwXJH8/mqdefault.jpg",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "gY6KanhkbCI",
+   "title": "Can't sleep? Cranford by Elizabeth Gaskell, read slowly #shorts",
+   "book": "cranford",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/gY6KanhkbCI/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "sq2s2Z08E6o",
    "title": "Can't sleep? The Prince by Niccolò Machiavelli, read slowly #shorts",
@@ -20,7 +174,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/sq2s2Z08E6o/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +202,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/DADSLY4N4fw/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -62,7 +216,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/gQwEHUznqtA/mqdefault.jpg",
-   "views": 1,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -202,7 +356,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/tDvXywsDavQ/mqdefault.jpg",
-   "views": 1,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -258,7 +412,7 @@
    "published": "2026-12-11",
    "seconds": 25138,
    "thumb": "https://i.ytimg.com/vi/H4rRk0ZqWBk/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -328,7 +482,7 @@
    "published": "2026-12-11",
    "seconds": 33536,
    "thumb": "https://i.ytimg.com/vi/hHaehe9CAlE/mqdefault.jpg",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -538,7 +692,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/vuGKyHaC_DE/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -557,34 +711,6 @@
    "comments": 0
   },
   {
-   "id": "4S3XCukSF8c",
-   "title": "Travels with a Donkey in the Cevennes | Audiobook for Sleep | Deep hum",
-   "book": "travels-with-a-donkey-in-the-cevennes",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 17704,
-   "thumb": "https://i.ytimg.com/vi/4S3XCukSF8c/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "uEaidnjljfE",
-   "title": "Black Beauty by Anna Sewell | Full Audiobook for Sleep | Rain | Black Screen",
-   "book": "black-beauty",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 27767,
-   "thumb": "https://i.ytimg.com/vi/uEaidnjljfE/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "Hvh71qHGqQQ",
    "title": "Can't sleep? The Crowd by Gustave Le Bon, read slowly #shorts",
    "book": "the-crowd",
@@ -594,7 +720,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Hvh71qHGqQQ/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -683,34 +809,6 @@
    "comments": 0
   },
   {
-   "id": "_cMvSjkD7Eg",
-   "title": "Twenty Thousand Leagues Under the Sea (Part 2 of 2) by Jules Verne | Audiobook for Sleep | Creek",
-   "book": "twenty-thousand-leagues-under-the-sea",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 15480,
-   "thumb": "https://i.ytimg.com/vi/_cMvSjkD7Eg/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "JRK73IhnWxs",
-   "title": "Wuthering Heights (Part 2 of 2) by Emily Brontë | Audiobook for Sleep | Deep hum",
-   "book": "wuthering-heights",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 17618,
-   "thumb": "https://i.ytimg.com/vi/JRK73IhnWxs/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "SWxG73G-7d0",
    "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
    "book": "the-science-of-getting-rich",
@@ -790,7 +888,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Gv4YlXvcipU/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -804,7 +902,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/80I8v0BB-JY/mqdefault.jpg",
-   "views": 4,
+   "views": 9,
    "likes": 0,
    "comments": 0
   },
@@ -818,7 +916,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/5HQHEvjaCUc/mqdefault.jpg",
-   "views": 8,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -902,7 +1000,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/IBgkgy88bJo/mqdefault.jpg",
-   "views": 2,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -916,7 +1014,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg",
-   "views": 23,
+   "views": 25,
    "likes": 1,
    "comments": 0
   },
@@ -930,7 +1028,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/2stfR3KE3DA/mqdefault.jpg",
-   "views": 15,
+   "views": 17,
    "likes": 1,
    "comments": 0
   },
@@ -958,7 +1056,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/I8bliAyPiV0/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -972,7 +1070,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ujxHa9q_-fE/mqdefault.jpg",
-   "views": 19,
+   "views": 20,
    "likes": 0,
    "comments": 0
   },
@@ -986,7 +1084,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/SragRsLbyEY/mqdefault.jpg",
-   "views": 2,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -1070,7 +1168,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/1-0UBXO5Dqg/mqdefault.jpg",
-   "views": 9,
+   "views": 11,
    "likes": 0,
    "comments": 0
   },
@@ -1322,7 +1420,7 @@
    "published": "2026-12-10",
    "seconds": 3837,
    "thumb": "https://i.ytimg.com/vi/IgEzQZ5vZRI/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -1516,7 +1614,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Q300wKCKmaw/mqdefault.jpg",
-   "views": 20,
+   "views": 19,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1856,13 +1954,6 @@
   }
  ],
  "daily": [
-  {
-   "date": "2026-09-12",
-   "views": 0,
-   "watch_min": 0,
-   "subs": 0,
-   "lost": 0
-  },
   {
    "date": "2026-09-13",
    "views": 0,
@@ -2483,7 +2574,7 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 116,
+   "views": 115,
    "watch_min": 283
   },
   {
@@ -2659,7 +2750,7 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 224,
+   "views": 223,
    "watch_min": 190
   },
   {
@@ -2679,5 +2770,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-11T21:26:36Z"
+ "data_updated": "2026-12-12T00:51:00Z"
 }
