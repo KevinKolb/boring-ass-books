@@ -644,10 +644,15 @@
     "r": "audio/moby-dick/036.mp3",
     "d": 1382.862,
     "t": "CHAPTER 35. The Mast-Head"
+   },
+   {
+    "r": "audio/moby-dick/037.mp3",
+    "d": 1510.931,
+    "t": "CHAPTER 36. The Quarter-Deck"
    }
   ],
-  "size_mb": 405.7,
-  "note": "About 28% of the book is recorded so far (through CHAPTER 35. The Mast-Head). One more chapter is added every 12 hours.",
+  "size_mb": 424.0,
+  "note": "About 30% of the book is recorded so far (through CHAPTER 36. The Quarter-Deck). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
