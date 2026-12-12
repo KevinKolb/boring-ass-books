@@ -1432,6 +1432,35 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "the-kalevala": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-kalevala",
+  "ambience": "fireplace",
+  "files": [
+   "the-kalevala-part1.mp4",
+   "the-kalevala-part2.mp4"
+  ],
+  "made": "2026-12-12",
+  "uploaded": false,
+  "paste": {
+   "the-kalevala-part1.mp4": {
+    "title": "The Kalevala (Part 1 of 2) by Elias L\u00f6nnrot | Audiobook for Sleep | Fireplace",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-kalevala/\nMore sleepy books: https://boringassbooks.com\n\nThe Kalevala by Elias L\u00f6nnrot (1849), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn ancient wizard sings so well the bears, the fish and the moon stop to listen. Fifty songs of Finnish forest magic, mostly chanted.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-kalevala/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Proem\n6:21 Rune I\n20:05 Rune II\n41:55 Rune III\n1:16:42 Rune IV\n1:47:47 Rune V\n2:01:30 Rune VI\n2:14:42 Rune VII\n2:35:27 Rune VIII\n2:50:10 Rune IX\n3:21:00 Rune X\n3:49:45 Rune XI\n4:12:56 Rune XII\n4:40:22 Rune XIII\n4:55:59 Rune XIV\n5:21:58 Rune XV\n5:59:19 Rune XVI\n6:23:13 Rune XVII\n6:53:52 Rune XVIII\n7:31:44 Rune XIX\n7:59:51 Rune XX\n8:32:44 Rune XXI\n8:54:54 Rune XXII\n9:21:37 Rune XXIII\n10:05:52 Rune XXIV\n10:32:12 THE KALEVALA, THE, EPIC POEM OF FINLAND, INTO ENGLISH\n10:32:35 BOOK II, CONTENTS\n10:34:38 EPILOGUE, THE KALEVALA, Rune XXV",
+    "tags": "The Kalevala, Elias L\u00f6nnrot, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, epic, myth, finland"
+   },
+   "the-kalevala-part2.mp4": {
+    "title": "The Kalevala (Part 2 of 2) by Elias L\u00f6nnrot | Audiobook for Sleep | Fireplace",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-kalevala/\nMore sleepy books: https://boringassbooks.com\n\nThe Kalevala by Elias L\u00f6nnrot (1849), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn ancient wizard sings so well the bears, the fish and the moon stop to listen. Fifty songs of Finnish forest magic, mostly chanted.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-kalevala/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Rune XXVI\n39:23 Rune XXVII\n1:00:37 Rune XXVIII\n1:15:58 Rune XXIX\n1:47:15 Rune XXX\n2:12:47 Rune XXXI\n2:32:00 Rune XXXII\n2:56:01 Rune XXXIII\n3:10:27 Rune XXXIV\n3:22:46 Rune XXXV\n3:41:30 Rune XXXVI\n3:59:00 Rune XXXVII\n4:11:12 Rune XXXVIII\n4:26:11 Rune XXXIX\n4:47:03 Rune XL\n5:04:02 Rune XLI\n5:16:51 Rune XLII\n5:43:10 Rune XLIII\n6:02:58 Rune XLIV\n6:18:42 Rune XLV\n6:33:47 Rune XLVI\n7:03:08 Rune XLVII\n7:21:54 Rune XLVIII\n7:39:13 Rune XLIX\n8:02:44 Rune L",
+    "tags": "The Kalevala, Elias L\u00f6nnrot, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, epic, myth, finland"
+   }
+  },
+  "download": {
+   "the-kalevala-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/the-kalevala-part1.mp4",
+   "the-kalevala-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/the-kalevala-part2.mp4",
+   "The-Kalevala.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-kalevala/The-Kalevala.jpg"
+  },
+  "thumbnail": "The-Kalevala.jpg"
+ },
  "the-legend-of-sleepy-hollow": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-legend-of-sleepy-hollow",
