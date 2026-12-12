@@ -13335,12 +13335,17 @@
     "r": "audio/the-wonderful-adventures-of-nils/056.mp3",
     "d": 509.593,
     "t": "A Morning in Angermanland, The Bread"
+   },
+   {
+    "r": "audio/the-wonderful-adventures-of-nils/057.mp3",
+    "d": 755.401,
+    "t": "The Forest Fire"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 737.6,
-  "note": "About 77% of the book is recorded so far (through A Morning in Angermanland, The Bread). One more chapter is added every 12 hours."
+  "size_mb": 746.8,
+  "note": "About 77% of the book is recorded so far (through The Forest Fire). One more chapter is added every 12 hours."
  },
  "the-chimes": {
   "parts": [
