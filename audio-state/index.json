@@ -849,10 +849,15 @@
     "r": "audio/moby-dick/077.mp3",
     "d": 867.486,
     "t": "CHAPTER 78. Cistern and Buckets"
+   },
+   {
+    "r": "audio/moby-dick/078.mp3",
+    "d": 513.027,
+    "t": "CHAPTER 79. The Prairie"
    }
   ],
-  "size_mb": 858.7,
-  "note": "About 60% of the book is recorded so far (through CHAPTER 78. Cistern and Buckets). One more chapter is added every 12 hours.",
+  "size_mb": 865.0,
+  "note": "About 60% of the book is recorded so far (through CHAPTER 79. The Prairie). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
