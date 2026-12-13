@@ -2033,7 +2033,10 @@
    "the-wonderful-adventures-of-nils-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-adventures-of-nils/the-wonderful-adventures-of-nils-part2.mp4",
    "The-Wonderful-Adventures-of-Nils.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-adventures-of-nils/The-Wonderful-Adventures-of-Nils.jpg"
   },
-  "thumbnail": "The-Wonderful-Adventures-of-Nils.jpg"
+  "thumbnail": "The-Wonderful-Adventures-of-Nils.jpg",
+  "youtube_ids": {
+   "the-wonderful-adventures-of-nils-part1.mp4": "gDoGQuF-Xe8"
+  }
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
