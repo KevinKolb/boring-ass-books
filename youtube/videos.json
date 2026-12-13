@@ -1729,7 +1729,10 @@
    "the-natural-history-of-selborne-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-natural-history-of-selborne/the-natural-history-of-selborne-part2.mp4",
    "The-Natural-History-of-Selborne.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-natural-history-of-selborne/The-Natural-History-of-Selborne.jpg"
   },
-  "thumbnail": "The-Natural-History-of-Selborne.jpg"
+  "thumbnail": "The-Natural-History-of-Selborne.jpg",
+  "youtube_ids": {
+   "the-natural-history-of-selborne-part1.mp4": "SXOsK5orC3M"
+  }
  },
  "the-night-before-christmas-and-other-popular-stories-for-children": {
   "computer": "elitebook0001",
