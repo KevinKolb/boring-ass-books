@@ -989,10 +989,15 @@
     "r": "audio/moby-dick/105.mp3",
     "d": 519.913,
     "t": "CHAPTER 106. Ahab's Leg"
+   },
+   {
+    "r": "audio/moby-dick/106.mp3",
+    "d": 596.547,
+    "t": "CHAPTER 107. The Carpenter"
    }
   ],
-  "size_mb": 1151.6,
-  "note": "About 77% of the book is recorded so far (through CHAPTER 106. Ahab's Leg). One more chapter is added every 12 hours.",
+  "size_mb": 1158.9,
+  "note": "About 77% of the book is recorded so far (through CHAPTER 107. The Carpenter). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
