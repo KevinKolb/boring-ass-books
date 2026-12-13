@@ -894,10 +894,15 @@
     "r": "audio/moby-dick/086.mp3",
     "d": 2592.585,
     "t": "CHAPTER 87. The Grand Armada"
+   },
+   {
+    "r": "audio/moby-dick/087.mp3",
+    "d": 679.678,
+    "t": "CHAPTER 88. Schools and Schoolmasters"
    }
   ],
-  "size_mb": 973.7,
-  "note": "About 65% of the book is recorded so far (through CHAPTER 87. The Grand Armada). One more chapter is added every 12 hours.",
+  "size_mb": 982.0,
+  "note": "About 66% of the book is recorded so far (through CHAPTER 88. Schools and Schoolmasters). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
