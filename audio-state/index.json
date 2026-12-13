@@ -5342,12 +5342,17 @@
     "r": "audio/the-count-of-monte-cristo/099.mp3",
     "d": 1861.614,
     "t": "Chapter 85. The Journey"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/100.mp3",
+    "d": 2464.589,
+    "t": "Chapter 86. The Trial"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2321.3,
-  "note": "About 77% of the book is recorded so far (through Chapter 85. The Journey). One more chapter is added every 12 hours."
+  "size_mb": 2351.0,
+  "note": "About 78% of the book is recorded so far (through Chapter 86. The Trial). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
