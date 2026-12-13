@@ -1004,10 +1004,15 @@
     "r": "audio/moby-dick/108.mp3",
     "d": 482.201,
     "t": "AHAB (ADVANCING)"
+   },
+   {
+    "r": "audio/moby-dick/109.mp3",
+    "d": 172.089,
+    "t": "CARPENTER (RESUMING HIS WORK)"
    }
   ],
-  "size_mb": 1167.2,
-  "note": "About 79% of the book is recorded so far (through AHAB (ADVANCING)). One more chapter is added every 12 hours.",
+  "size_mb": 1169.4,
+  "note": "About 79% of the book is recorded so far (through CARPENTER (RESUMING HIS WORK)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
