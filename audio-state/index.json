@@ -5467,12 +5467,17 @@
     "r": "audio/the-count-of-monte-cristo/116.mp3",
     "d": 1068.281,
     "t": "Chapter 101. Locusta"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/117.mp3",
+    "d": 1110.75,
+    "t": "Chapter 102. Valentine"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2649.9,
-  "note": "About 88% of the book is recorded so far (through Chapter 101. Locusta). One more chapter is added every 12 hours."
+  "size_mb": 2663.3,
+  "note": "About 88% of the book is recorded so far (through Chapter 102. Valentine). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
