@@ -4807,12 +4807,17 @@
     "r": "audio/the-count-of-monte-cristo/014.mp3",
     "d": 2805.641,
     "t": "Chapter 15. Number 34 and Number 27"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/015.mp3",
+    "d": 2219.817,
+    "t": "Chapter 16. A Learned Italian"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 316.7,
-  "note": "About 11% of the book is recorded so far (through Chapter 15. Number 34 and Number 27). One more chapter is added every 12 hours."
+  "size_mb": 343.4,
+  "note": "About 11% of the book is recorded so far (through Chapter 16. A Learned Italian). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
