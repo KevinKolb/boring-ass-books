@@ -13754,12 +13754,17 @@
     "r": "audio/the-moonstone/029.mp3",
     "d": 2410.542,
     "t": "Chapter XXIII"
+   },
+   {
+    "r": "audio/the-moonstone/030.mp3",
+    "d": 20.014,
+    "t": "Second Period"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 490.5,
-  "note": "About 36% of the book is recorded so far (through Chapter XXIII). One more chapter is added every 12 hours."
+  "size_mb": 490.9,
+  "note": "About 36% of the book is recorded so far (through Second Period). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
