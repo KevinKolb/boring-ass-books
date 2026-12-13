@@ -5037,12 +5037,17 @@
     "r": "audio/the-count-of-monte-cristo/060.mp3",
     "d": 3276.855,
     "t": "Chapter 52. Toxicology"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/061.mp3",
+    "d": 180.878,
+    "t": "Chapter 52. Toxicology (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1474.9,
-  "note": "About 43% of the book is recorded so far (through Chapter 52. Toxicology). One more chapter is added every 12 hours."
+  "size_mb": 1477.2,
+  "note": "About 43% of the book is recorded so far (through Chapter 52. Toxicology (continued)). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
