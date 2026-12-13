@@ -1933,7 +1933,7 @@
    "the-voyage-of-the-beagle-part3.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-voyage-of-the-beagle-part1.mp4": {
     "title": "The Voyage of the Beagle (Part 1 of 3) by Charles Darwin | Audiobook for Sleep | Wind",
@@ -1951,17 +1951,14 @@
     "tags": "The Voyage of the Beagle, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, science, travel, nature"
    }
   },
-  "download": {
-   "the-voyage-of-the-beagle-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part1.mp4",
-   "the-voyage-of-the-beagle-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part2.mp4",
-   "the-voyage-of-the-beagle-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part3.mp4",
-   "The-Voyage-of-the-Beagle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/The-Voyage-of-the-Beagle.jpg"
-  },
   "thumbnail": "The-Voyage-of-the-Beagle.jpg",
   "youtube_ids": {
    "the-voyage-of-the-beagle-part1.mp4": "8VSI-2tXmcQ",
-   "the-voyage-of-the-beagle-part2.mp4": "KQfzhjZkU9k"
-  }
+   "the-voyage-of-the-beagle-part2.mp4": "KQfzhjZkU9k",
+   "the-voyage-of-the-beagle-part3.mp4": "LaeunEzsLXQ"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "the-war-of-the-worlds": {
   "computer": "HP_840_G10",
