@@ -4982,12 +4982,17 @@
     "r": "audio/the-count-of-monte-cristo/049.mp3",
     "d": 1282.963,
     "t": "Chapter 43. The House at Auteuil"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/050.mp3",
+    "d": 3141.127,
+    "t": "Chapter 44. The Vendetta"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1185.9,
-  "note": "About 36% of the book is recorded so far (through Chapter 43. The House at Auteuil). One more chapter is added every 12 hours."
+  "size_mb": 1223.7,
+  "note": "About 37% of the book is recorded so far (through Chapter 44. The Vendetta). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
