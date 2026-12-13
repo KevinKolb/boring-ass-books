@@ -5297,12 +5297,17 @@
     "r": "audio/the-count-of-monte-cristo/093.mp3",
     "d": 2248.233,
     "t": "Chapter 79. The Lemonade"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/094.mp3",
+    "d": 1109.07,
+    "t": "Chapter 80. The Accusation"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2191.1,
-  "note": "About 71% of the book is recorded so far (through Chapter 79. The Lemonade). One more chapter is added every 12 hours."
+  "size_mb": 2204.5,
+  "note": "About 72% of the book is recorded so far (through Chapter 80. The Accusation). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
