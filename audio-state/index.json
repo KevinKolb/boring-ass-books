@@ -1049,10 +1049,15 @@
     "r": "audio/moby-dick/117.mp3",
     "d": 296.35,
     "t": "CHAPTER 116. The Dying Whale"
+   },
+   {
+    "r": "audio/moby-dick/118.mp3",
+    "d": 245.305,
+    "t": "CHAPTER 117. The Whale Watch"
    }
   ],
-  "size_mb": 1221.8,
-  "note": "About 83% of the book is recorded so far (through CHAPTER 116. The Dying Whale). One more chapter is added every 12 hours.",
+  "size_mb": 1224.9,
+  "note": "About 84% of the book is recorded so far (through CHAPTER 117. The Whale Watch). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
