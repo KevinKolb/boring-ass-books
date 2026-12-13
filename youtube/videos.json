@@ -1306,7 +1306,7 @@
    "the-count-of-monte-cristo-part7.mp4"
   ],
   "made": "2026-12-13",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-count-of-monte-cristo-part1.mp4": {
     "title": "The Count of Monte Cristo (Part 1 of 7) by Alexandre Dumas | Audiobook for Sleep | Wind",
@@ -1344,16 +1344,6 @@
     "tags": "The Count of Monte Cristo, Alexandre Dumas, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, adventure, revenge, classic"
    }
   },
-  "download": {
-   "the-count-of-monte-cristo-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part1.mp4",
-   "the-count-of-monte-cristo-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part2.mp4",
-   "the-count-of-monte-cristo-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part3.mp4",
-   "the-count-of-monte-cristo-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part4.mp4",
-   "the-count-of-monte-cristo-part5.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part5.mp4",
-   "the-count-of-monte-cristo-part6.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part6.mp4",
-   "the-count-of-monte-cristo-part7.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part7.mp4",
-   "The-Count-of-Monte-Cristo.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/The-Count-of-Monte-Cristo.jpg"
-  },
   "thumbnail": "The-Count-of-Monte-Cristo.jpg",
   "youtube_ids": {
    "the-count-of-monte-cristo-part1.mp4": "VuOBPOkfomY",
@@ -1361,8 +1351,11 @@
    "the-count-of-monte-cristo-part3.mp4": "WB6ypr_s2yA",
    "the-count-of-monte-cristo-part4.mp4": "vyFzh11dKjo",
    "the-count-of-monte-cristo-part5.mp4": "2bjkhCeS0AY",
-   "the-count-of-monte-cristo-part6.mp4": "kpGhQAG9fBc"
-  }
+   "the-count-of-monte-cristo-part6.mp4": "kpGhQAG9fBc",
+   "the-count-of-monte-cristo-part7.mp4": "G5wbDaJoRoE"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "the-cricket-on-the-hearth": {
   "computer": "HP_840_G10",
