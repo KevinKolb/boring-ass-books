@@ -436,7 +436,10 @@
    "grimms-fairy-tales-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/grimms-fairy-tales-part2.mp4",
    "Grimms-Fairy-Tales.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/Grimms-Fairy-Tales.jpg"
   },
-  "thumbnail": "Grimms-Fairy-Tales.jpg"
+  "thumbnail": "Grimms-Fairy-Tales.jpg",
+  "youtube_ids": {
+   "grimms-fairy-tales-part1.mp4": "SaSPnlzYorg"
+  }
  },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
