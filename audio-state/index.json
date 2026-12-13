@@ -4917,12 +4917,17 @@
     "r": "audio/the-count-of-monte-cristo/036.mp3",
     "d": 2582.771,
     "t": "Chapter 33. Roman Bandits (continued)"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/037.mp3",
+    "d": 3345.713,
+    "t": "Chapter 34. The Colosseum"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 850.5,
-  "note": "About 25% of the book is recorded so far (through Chapter 33. Roman Bandits (continued)). One more chapter is added every 12 hours."
+  "size_mb": 890.8,
+  "note": "About 26% of the book is recorded so far (through Chapter 34. The Colosseum). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
