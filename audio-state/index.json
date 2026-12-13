@@ -4842,12 +4842,17 @@
     "r": "audio/the-count-of-monte-cristo/021.mp3",
     "d": 1886.979,
     "t": "Chapter 21. The Island of Tiboulen"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/022.mp3",
+    "d": 1544.077,
+    "t": "Chapter 22. The Smugglers"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 482.6,
-  "note": "About 15% of the book is recorded so far (through Chapter 21. The Island of Tiboulen). One more chapter is added every 12 hours."
+  "size_mb": 501.2,
+  "note": "About 15% of the book is recorded so far (through Chapter 22. The Smugglers). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
