@@ -5352,12 +5352,17 @@
     "r": "audio/the-count-of-monte-cristo/101.mp3",
     "d": 1185.145,
     "t": "Chapter 87. The Challenge"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/102.mp3",
+    "d": 1752.99,
+    "t": "Chapter 88. The Insult"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2365.3,
-  "note": "About 78% of the book is recorded so far (through Chapter 87. The Challenge). One more chapter is added every 12 hours."
+  "size_mb": 2386.4,
+  "note": "About 79% of the book is recorded so far (through Chapter 88. The Insult). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
