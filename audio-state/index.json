@@ -12971,12 +12971,17 @@
     "r": "audio/far-from-the-madding-crowd/054.mp3",
     "d": 7.23,
     "t": "Chapter LII"
+   },
+   {
+    "r": "audio/far-from-the-madding-crowd/055.mp3",
+    "d": 182.414,
+    "t": "I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 780.5,
-  "note": "About 88% of the book is recorded so far (through Chapter LII). One more chapter is added every 12 hours."
+  "size_mb": 782.8,
+  "note": "About 88% of the book is recorded so far (through I). One more chapter is added every 12 hours."
  },
  "the-moonstone": {
   "parts": [
