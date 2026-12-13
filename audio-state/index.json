@@ -1119,10 +1119,15 @@
     "r": "audio/moby-dick/131.mp3",
     "d": 913.443,
     "t": "CHAPTER 130. The Hat"
+   },
+   {
+    "r": "audio/moby-dick/132.mp3",
+    "d": 237.987,
+    "t": "CHAPTER 131. The Pequod Meets The Delight"
    }
   ],
-  "size_mb": 1314.0,
-  "note": "About 92% of the book is recorded so far (through CHAPTER 130. The Hat). One more chapter is added every 12 hours.",
+  "size_mb": 1317.0,
+  "note": "About 93% of the book is recorded so far (through CHAPTER 131. The Pequod Meets The Delight). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
