@@ -4666,12 +4666,17 @@
     "r": "audio/don-quixote/039.mp3",
     "d": 785.625,
     "t": "CHAPTER XXXIV"
+   },
+   {
+    "r": "audio/don-quixote/040.mp3",
+    "d": 150.014,
+    "t": "SONNET"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 729.5,
-  "note": "About 30% of the book is recorded so far (through CHAPTER XXXIV). One more chapter is added every 12 hours."
+  "size_mb": 731.4,
+  "note": "About 30% of the book is recorded so far (through SONNET). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
