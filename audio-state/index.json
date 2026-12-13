@@ -5277,12 +5277,17 @@
     "r": "audio/the-count-of-monte-cristo/090.mp3",
     "d": 1040.574,
     "t": "Chapter 77. Hayd\u00e9e (continued)"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/091.mp3",
+    "d": 3236.241,
+    "t": "Chapter 78. We hear From Yanina"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2117.4,
-  "note": "About 68% of the book is recorded so far (through Chapter 77. Hayd\u00e9e (continued)). One more chapter is added every 12 hours."
+  "size_mb": 2156.3,
+  "note": "About 70% of the book is recorded so far (through Chapter 78. We hear From Yanina). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
