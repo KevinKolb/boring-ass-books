@@ -889,10 +889,15 @@
     "r": "audio/moby-dick/085.mp3",
     "d": 990.814,
     "t": "CHAPTER 86. The Tail"
+   },
+   {
+    "r": "audio/moby-dick/086.mp3",
+    "d": 2592.585,
+    "t": "CHAPTER 87. The Grand Armada"
    }
   ],
-  "size_mb": 942.4,
-  "note": "About 64% of the book is recorded so far (through CHAPTER 86. The Tail). One more chapter is added every 12 hours.",
+  "size_mb": 973.7,
+  "note": "About 65% of the book is recorded so far (through CHAPTER 87. The Grand Armada). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
