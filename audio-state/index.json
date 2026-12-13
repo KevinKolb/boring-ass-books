@@ -799,10 +799,15 @@
     "r": "audio/moby-dick/067.mp3",
     "d": 397.923,
     "t": "CHAPTER 67. Cutting In"
+   },
+   {
+    "r": "audio/moby-dick/068.mp3",
+    "d": 649.422,
+    "t": "CHAPTER 68. The Blanket"
    }
   ],
-  "size_mb": 763.9,
-  "note": "About 53% of the book is recorded so far (through CHAPTER 67. Cutting In). One more chapter is added every 12 hours.",
+  "size_mb": 771.9,
+  "note": "About 53% of the book is recorded so far (through CHAPTER 68. The Blanket). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
