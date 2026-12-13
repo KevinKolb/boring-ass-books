@@ -899,10 +899,15 @@
     "r": "audio/moby-dick/087.mp3",
     "d": 679.678,
     "t": "CHAPTER 88. Schools and Schoolmasters"
+   },
+   {
+    "r": "audio/moby-dick/088.mp3",
+    "d": 787.438,
+    "t": "CHAPTER 89. Fast-Fish and Loose-Fish"
    }
   ],
-  "size_mb": 982.0,
-  "note": "About 66% of the book is recorded so far (through CHAPTER 88. Schools and Schoolmasters). One more chapter is added every 12 hours.",
+  "size_mb": 991.6,
+  "note": "About 67% of the book is recorded so far (through CHAPTER 89. Fast-Fish and Loose-Fish). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
