@@ -5002,12 +5002,17 @@
     "r": "audio/the-count-of-monte-cristo/053.mp3",
     "d": 2745.819,
     "t": "Chapter 46. Unlimited Credit"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/054.mp3",
+    "d": 2814.359,
+    "t": "Chapter 47. The Dappled Grays"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1306.0,
-  "note": "About 39% of the book is recorded so far (through Chapter 46. Unlimited Credit). One more chapter is added every 12 hours."
+  "size_mb": 1339.9,
+  "note": "About 40% of the book is recorded so far (through Chapter 47. The Dappled Grays). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
