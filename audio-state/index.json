@@ -4822,12 +4822,17 @@
     "r": "audio/the-count-of-monte-cristo/017.mp3",
     "d": 891.603,
     "t": "Chapter 17. The Abb\u00e9\u2019s Chamber (continued)"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/018.mp3",
+    "d": 2453.499,
+    "t": "Chapter 18. The Treasure"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 393.7,
-  "note": "About 13% of the book is recorded so far (through Chapter 17. The Abb\u00e9\u2019s Chamber (continued)). One more chapter is added every 12 hours."
+  "size_mb": 423.2,
+  "note": "About 14% of the book is recorded so far (through Chapter 18. The Treasure). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
