@@ -13759,12 +13759,17 @@
     "r": "audio/the-moonstone/030.mp3",
     "d": 20.014,
     "t": "Second Period"
+   },
+   {
+    "r": "audio/the-moonstone/031.mp3",
+    "d": 10.531,
+    "t": "First Narrative"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 490.9,
-  "note": "About 36% of the book is recorded so far (through Second Period). One more chapter is added every 12 hours."
+  "size_mb": 491.2,
+  "note": "About 36% of the book is recorded so far (through First Narrative). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
