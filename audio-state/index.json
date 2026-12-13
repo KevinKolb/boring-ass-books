@@ -999,10 +999,15 @@
     "r": "audio/moby-dick/107.mp3",
     "d": 174.617,
     "t": "CHAPTER 108. Ahab and the Carpenter"
+   },
+   {
+    "r": "audio/moby-dick/108.mp3",
+    "d": 482.201,
+    "t": "AHAB (ADVANCING)"
    }
   ],
-  "size_mb": 1161.2,
-  "note": "About 78% of the book is recorded so far (through CHAPTER 108. Ahab and the Carpenter). One more chapter is added every 12 hours.",
+  "size_mb": 1167.2,
+  "note": "About 79% of the book is recorded so far (through AHAB (ADVANCING)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
