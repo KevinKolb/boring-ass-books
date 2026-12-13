@@ -1094,10 +1094,15 @@
     "r": "audio/moby-dick/126.mp3",
     "d": 610.137,
     "t": "CHAPTER 125. The Log and Line"
+   },
+   {
+    "r": "audio/moby-dick/127.mp3",
+    "d": 706.265,
+    "t": "CHAPTER 126. The Life-Buoy"
    }
   ],
-  "size_mb": 1276.6,
-  "note": "About 89% of the book is recorded so far (through CHAPTER 125. The Log and Line). One more chapter is added every 12 hours.",
+  "size_mb": 1285.2,
+  "note": "About 90% of the book is recorded so far (through CHAPTER 126. The Life-Buoy). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
