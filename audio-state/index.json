@@ -814,10 +814,15 @@
     "r": "audio/moby-dick/070.mp3",
     "d": 474.974,
     "t": "CHAPTER 70. The Sphynx"
+   },
+   {
+    "r": "audio/moby-dick/071.mp3",
+    "d": 1244.227,
+    "t": "CHAPTER 71. The Jeroboam's Story"
    }
   ],
-  "size_mb": 780.9,
-  "note": "About 54% of the book is recorded so far (through CHAPTER 70. The Sphynx). One more chapter is added every 12 hours.",
+  "size_mb": 796.0,
+  "note": "About 55% of the book is recorded so far (through CHAPTER 71. The Jeroboam's Story). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
