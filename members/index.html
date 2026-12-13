@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070b1d">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<title>Membership · Boring Ass Books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Membership page. Built 2026-12-12 and kept off the site on purpose: nothing links here yet.
+     Talks to the media Worker's /members/ calls (tools/media-worker/worker.js). -->
+<style>
+:root{--bg:#070b1d;--ink:#eceaf7;--mute:#9a9cc0;--gold:#ead3a2;--line:#ffffff20;--card:#0d1430}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a2350,var(--bg));color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--gold)}
+.home{font-family:Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;font-size:18px;opacity:.85}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.08;margin:36px 0 12px}
+.lede{color:var(--mute);font-size:18px;line-height:1.55;margin:0 0 28px;max-width:600px}
+ul.get{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:10px}
+ul.get li{padding-left:28px;position:relative;line-height:1.5}
+ul.get li:before{content:"☾";position:absolute;left:0;color:var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.plan.best{border-color:var(--gold)}
+.plan .name{font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:uppercase;font-size:13px}
+.plan .price{font-family:Fraunces,Georgia,serif;font-size:38px}
+.plan .price small{font-family:Inter,sans-serif;font-size:15px;color:var(--mute)}
+.plan .note{color:var(--mute);font-size:14px;min-height:20px}
+button,.btn{appearance:none;border:0;border-radius:12px;padding:13px 18px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--gold);color:#0a0f26;margin-top:10px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:wait}
+.small{color:var(--mute);font-size:14px;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:30px}
+.box h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0 0 8px;font-size:24px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+input[type=email]{flex:1 1 240px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0006;color:var(--ink);font:16px Inter,sans-serif}
+form button{margin-top:0}
+.msg{margin-top:12px;min-height:20px;color:var(--gold)}
+.err{color:#ff9d9d}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">Boring Ass Books</a>
+
+  <section id="pitch">
+    <h1>Every book in the library, yours to keep.</h1>
+    <p class="lede">Listening and reading on the site stay open to everyone. A membership adds the downloads, for every book we have and every book we add.</p>
+    <ul class="get">
+      <li>MP3 downloads of every recording, for nights without wifi</li>
+      <li>EPUB for your phone or Kindle, and a printable PDF, for every book</li>
+      <li>New books as they arrive, at no extra cost</li>
+      <li>Cancel any time from your billing page</li>
+    </ul>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">Monthly</div>
+        <div class="price">$4.99 <small>a month</small></div>
+        <div class="note">&nbsp;</div>
+        <button data-plan="month">Join monthly</button>
+      </div>
+      <div class="plan best">
+        <div class="name">Yearly</div>
+        <div class="price">$34.99 <small>a year</small></div>
+        <div class="note">About $2.92 a month, 41% less than monthly</div>
+        <button data-plan="year">Join yearly</button>
+      </div>
+    </div>
+    <p class="small">Checkout is handled by Stripe. Sales tax is added where it applies.</p>
+    <div class="msg" id="joinMsg"></div>
+  </section>
+
+  <section class="box" id="you" hidden>
+    <h2 id="youTitle"></h2>
+    <p class="small" id="youText"></p>
+    <button id="billing" hidden>Manage billing or cancel</button>
+    <button class="ghost" id="signout">Sign out</button>
+    <div class="msg" id="youMsg"></div>
+  </section>
+
+  <section class="box" id="signin">
+    <h2>Already a member?</h2>
+    <p class="small">Type the email you joined with and we'll send you a sign-in link. No password needed.</p>
+    <form id="signinForm">
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit">Send my link</button>
+    </form>
+    <div class="msg" id="signinMsg"></div>
+  </section>
+</main>
+<script>
+const API = "https://media.boringassbooks.com/members/";
+const KEY = "bab_member_s";
+const $ = (id) => document.getElementById(id);
+const say = (el, text, bad) => { el.textContent = text || ""; el.classList.toggle("err", !!bad); };
+async function call(path, opts = {}) {
+  const r = await fetch(API + path, opts);
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error(j.error || "Something went wrong. Please try again."), { status: r.status });
+  return j;
+}
+const authed = (s) => ({ headers: { authorization: "Bearer " + s } });
+const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+
+function show(st) {
+  localStorage.setItem(KEY, st.s);
+  $("you").hidden = false; $("signin").hidden = true;
+  if (st.member) {
+    $("pitch").hidden = true;
+    $("youTitle").textContent = "You're a member.";
+    $("youText").textContent = `Signed in as ${st.email}. ` + (st.renews ? `Your ${st.plan === "year" ? "yearly" : "monthly"} membership renews on ${fmt(st.renews)}.` : st.ends ? `Your membership ends on ${fmt(st.ends)}.` : "");
+    $("billing").hidden = false;
+  } else {
+    $("pitch").hidden = false;
+    $("youTitle").textContent = "Signed in";
+    $("youText").textContent = `Signed in as ${st.email}. This email doesn't have a membership right now.`;
+    $("billing").hidden = true;
+  }
+}
+
+async function start() {
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  try {
+    if (q.get("cs")) {                       // just paid
+      const st = await call("welcome?cs=" + encodeURIComponent(q.get("cs")));
+      history.replaceState(null, "", location.pathname);
+      show(st); say($("youMsg"), "Welcome in. Thank you for joining.");
+      return;
+    }
+    if (h.get("k")) {                        // sign-in link from the email
+      const st = await call("me", authed(h.get("k")));
+      history.replaceState(null, "", location.pathname);
+      show(st); return;
+    }
+    const s = localStorage.getItem(KEY);
+    if (s) show(await call("me", authed(s)));
+  } catch (e) {
+    if (e.status === 401) localStorage.removeItem(KEY);
+    say($("signinMsg"), e.message, true);
+  }
+}
+
+document.querySelectorAll("[data-plan]").forEach((b) => b.addEventListener("click", async () => {
+  b.disabled = true; say($("joinMsg"), "Opening checkout…");
+  try {
+    const s = localStorage.getItem(KEY);
+    let email;
+    if (s) { try { email = (await call("me", authed(s))).email; } catch (e) {} }
+    const j = await call("join", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: b.dataset.plan, email }) });
+    location.href = j.url;
+  } catch (e) { say($("joinMsg"), e.message, true); b.disabled = false; }
+}));
+
+$("signinForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const btn = ev.target.querySelector("button"); btn.disabled = true;
+  try {
+    await call("signin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: $("email").value }) });
+    say($("signinMsg"), "Check your email for the sign-in link. It works for 24 hours.");
+  } catch (e) { say($("signinMsg"), e.message, true); }
+  btn.disabled = false;
+});
+
+$("billing").addEventListener("click", async () => {
+  $("billing").disabled = true;
+  try { location.href = (await call("billing", { method: "POST", ...authed(localStorage.getItem(KEY)) })).url; }
+  catch (e) { say($("youMsg"), e.message, true); $("billing").disabled = false; }
+});
+
+$("signout").addEventListener("click", () => { localStorage.removeItem(KEY); location.reload(); });
+start();
+</script>
+</body>
+</html>
