@@ -1089,10 +1089,15 @@
     "r": "audio/moby-dick/125.mp3",
     "d": 660.115,
     "t": "CHAPTER 124. The Needle"
+   },
+   {
+    "r": "audio/moby-dick/126.mp3",
+    "d": 610.137,
+    "t": "CHAPTER 125. The Log and Line"
    }
   ],
-  "size_mb": 1269.1,
-  "note": "About 88% of the book is recorded so far (through CHAPTER 124. The Needle). One more chapter is added every 12 hours.",
+  "size_mb": 1276.6,
+  "note": "About 89% of the book is recorded so far (through CHAPTER 125. The Log and Line). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
