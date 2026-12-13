@@ -4837,12 +4837,17 @@
     "r": "audio/the-count-of-monte-cristo/020.mp3",
     "d": 997.063,
     "t": "Chapter 20. The Cemetery of the Ch\u00e2teau d\u2019If"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/021.mp3",
+    "d": 1886.979,
+    "t": "Chapter 21. The Island of Tiboulen"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 459.9,
-  "note": "About 14% of the book is recorded so far (through Chapter 20. The Cemetery of the Ch\u00e2teau d\u2019If). One more chapter is added every 12 hours."
+  "size_mb": 482.6,
+  "note": "About 15% of the book is recorded so far (through Chapter 21. The Island of Tiboulen). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
