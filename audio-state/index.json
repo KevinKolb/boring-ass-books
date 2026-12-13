@@ -13812,12 +13812,17 @@
     "r": "audio/the-natural-history-of-selborne/031.mp3",
     "d": 253.065,
     "t": "Letter XXXI"
+   },
+   {
+    "r": "audio/the-natural-history-of-selborne/032.mp3",
+    "d": 211.363,
+    "t": "Letter XXXII T Thomas Pennant, Esquire"
    }
   ],
   "sample": true,
   "sd": 270,
-  "size_mb": 175.3,
-  "note": "About 26% of the book is recorded so far (through Letter XXXI). One more chapter is added every 12 hours."
+  "size_mb": 178.0,
+  "note": "About 27% of the book is recorded so far (through Letter XXXII T Thomas Pennant, Esquire). One more chapter is added every 12 hours."
  },
  "just-so-stories": {
   "parts": [
