@@ -305,6 +305,35 @@
   "uploaded_on": "2026-12-10",
   "private": true
  },
+ "far-from-the-madding-crowd": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\far-from-the-madding-crowd",
+  "ambience": "rain_tin_roof",
+  "files": [
+   "far-from-the-madding-crowd-part1.mp4",
+   "far-from-the-madding-crowd-part2.mp4"
+  ],
+  "made": "2026-12-13",
+  "uploaded": false,
+  "paste": {
+   "far-from-the-madding-crowd-part1.mp4": {
+    "title": "Far from the Madding Crowd (Part 1 of 2) by Thomas Hardy | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/far-from-the-madding-crowd/\nMore sleepy books: https://boringassbooks.com\n\nFar from the Madding Crowd by Thomas Hardy (1874), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nSheep, stars, and a farmer whose smile reaches his ears. Long, rural, and slow in the best way.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/far-from-the-madding-crowd/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n17:48 Chapter II\n43:38 Chapter III\n1:08:20 Chapter IV\n1:36:23 Chapter V\n1:52:12 Chapter VI\n2:23:03 Chapter VII\n2:33:23 Chapter VIII\n3:30:31 Chapter IX\n3:48:02 Chapter X\n4:06:17 Chapter XI\n4:20:46 Chapter XII\n4:35:37 Chapter XIII\n4:47:28 Chapter XIV\n4:59:54 Chapter XV\n5:31:55 Chapter XVI\n5:40:08 Chapter XVII\n5:47:41 Chapter XVIII\n6:02:27 Chapter XIX\n6:20:06 Chapter XX\n6:38:21 Chapter XXI\n6:57:51 Chapter XXII\n7:31:25 Chapter XXIII\n7:51:03 Chapter XXIV\n8:10:55 Chapter XXV\n8:21:48 Chapter XXVI\n8:48:38 Chapter XXVII\n8:58:08 Chapter XXVIII\n9:14:23 Chapter XXIX\n9:36:33 Chapter XXX\n9:50:32 Chapter XXXI\n10:17:26 Chapter XXXII\n10:42:34 Chapter XXXIII",
+    "tags": "Far from the Madding Crowd, Thomas Hardy, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, victorian, countryside"
+   },
+   "far-from-the-madding-crowd-part2.mp4": {
+    "title": "Far from the Madding Crowd (Part 2 of 2) by Thomas Hardy | Audiobook for Sleep | Rain on a tin roof",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/far-from-the-madding-crowd/\nMore sleepy books: https://boringassbooks.com\n\nFar from the Madding Crowd by Thomas Hardy (1874), read slowly by a quiet voice with rain on a tin roof softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nSheep, stars, and a farmer whose smile reaches his ears. Long, rural, and slow in the best way.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/far-from-the-madding-crowd/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXXIV\n29:08 Chapter XXXV\n40:51 Chapter XXXVI\n1:07:27 Chapter XXXVII\n1:28:22 Chapter XXXVIII\n1:39:10 Chapter XXXIX\n1:51:36 Chapter XL\n2:12:48 Chapter XLI\n2:44:05 Chapter XLII\n3:19:23 Chapter XLIII\n3:51:14 Chapter XLIV\n4:12:55 Chapter XLV\n4:27:06 Chapter XLVI\n4:50:23 ERECTED BY FRANCIS TROY IN BELOVED MEMORY OF FANNY ROBIN\n4:52:31 Chapter XLVII\n5:01:47 Chapter XLVIII\n5:17:37 Chapter XLIX\n5:34:30 Chapter L\n6:20:49 Chapter LI\n6:45:35 Chapter LII\n6:45:43 I\n6:48:45 II\n6:51:21 III\n6:58:05 IV\n7:04:04 V\n7:06:23 VI\n7:11:39 VII\n7:16:45 Chapter LIII\n7:49:49 Chapter LIV\n8:02:51 Chapter LV\n8:16:43 Chapter LVI\n8:43:46 Chapter LVII",
+    "tags": "Far from the Madding Crowd, Thomas Hardy, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, victorian, countryside"
+   }
+  },
+  "download": {
+   "far-from-the-madding-crowd-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/far-from-the-madding-crowd-part1.mp4",
+   "far-from-the-madding-crowd-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/far-from-the-madding-crowd-part2.mp4",
+   "Far-from-the-Madding-Crowd.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/Far-from-the-Madding-Crowd.jpg"
+  },
+  "thumbnail": "Far-from-the-Madding-Crowd.jpg"
+ },
  "flatland": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\flatland",
