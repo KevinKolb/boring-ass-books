@@ -5272,12 +5272,17 @@
     "r": "audio/the-count-of-monte-cristo/089.mp3",
     "d": 3230.706,
     "t": "Chapter 77. Hayd\u00e9e"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/090.mp3",
+    "d": 1040.574,
+    "t": "Chapter 77. Hayd\u00e9e (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2104.8,
-  "note": "About 68% of the book is recorded so far (through Chapter 77. Hayd\u00e9e). One more chapter is added every 12 hours."
+  "size_mb": 2117.4,
+  "note": "About 68% of the book is recorded so far (through Chapter 77. Hayd\u00e9e (continued)). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
