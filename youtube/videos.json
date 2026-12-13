@@ -1711,7 +1711,7 @@
    "the-natural-history-of-selborne-part2.mp4"
   ],
   "made": "2026-12-13",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-natural-history-of-selborne-part1.mp4": {
     "title": "The Natural History of Selborne (Part 1 of 2) by Gilbert White | Audiobook for Sleep | Deep hum",
@@ -1724,15 +1724,13 @@
     "tags": "The Natural History of Selborne, Gilbert White, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, nature, letters, calm"
    }
   },
-  "download": {
-   "the-natural-history-of-selborne-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-natural-history-of-selborne/the-natural-history-of-selborne-part1.mp4",
-   "the-natural-history-of-selborne-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-natural-history-of-selborne/the-natural-history-of-selborne-part2.mp4",
-   "The-Natural-History-of-Selborne.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-natural-history-of-selborne/The-Natural-History-of-Selborne.jpg"
-  },
   "thumbnail": "The-Natural-History-of-Selborne.jpg",
   "youtube_ids": {
-   "the-natural-history-of-selborne-part1.mp4": "SXOsK5orC3M"
-  }
+   "the-natural-history-of-selborne-part1.mp4": "SXOsK5orC3M",
+   "the-natural-history-of-selborne-part2.mp4": "GFrfa3zsrCY"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "the-night-before-christmas-and-other-popular-stories-for-children": {
   "computer": "elitebook0001",
