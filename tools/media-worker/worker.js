@@ -9,6 +9,7 @@
 //   POST /alexa                          Alexa    the "Boring Books" Alexa skill's endpoint (see the Alexa section at the end of this file)
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
+//   POST /newsletter  {email}            public   newsletter sign-up; see the Newsletter section below
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
@@ -273,6 +274,39 @@ async function membersRoute(env, req, url, path) {
   return json({ error: 'not found' }, 404);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Newsletter (2026-12-13): the sign-up box at the bottom of the home page posts {email} here.
+// Every sign-up is kept in R2 under newsletter/<hash>.json (so none are lost), and, when RESEND_KEY is set,
+// added to Resend's Contacts, where the newsletter itself is written and sent as a Broadcast
+// (Resend handles the unsubscribe link and keeps unsubscribed people off later sends).
+// A short welcome email goes out on the first sign-up only.
+async function newsletter(env, req) {
+  const b = await readJson(req);
+  if (b.website) return json({ ok: true });            // hidden field only bots fill in
+  const email = cleanEmail(b.email);
+  if (!email) return json({ error: 'That email doesn’t look right.' }, 400);
+  const key = 'newsletter/' + (await sha('nl|' + email)) + '.json';
+  const seen = await env.MEDIA.head(key);
+  if (!seen) await env.MEDIA.put(key, JSON.stringify({ email, at: new Date().toISOString(), from: String(b.from || '').slice(0, 60) }),
+    { httpMetadata: { contentType: 'application/json' } });
+  if (env.RESEND_KEY) {
+    const r = await fetch('https://api.resend.com/contacts', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ email, unsubscribed: false }),
+    });
+    if (!r.ok && r.status !== 409) console.log('newsletter contact failed', r.status, (await r.text()).slice(0, 200));
+    if (!seen) {
+      try {
+        await sendMail(env, email, 'You’re on the list',
+          'Thanks for signing up for the Boring Ass Books newsletter.\n\nAbout once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.\n\nhttps://boringassbooks.com\n\nSleep well.',
+          '<p>Thanks for signing up for the Boring Ass Books newsletter.</p><p>About once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.</p><p><a href="https://boringassbooks.com">boringassbooks.com</a></p><p>Sleep well.</p>');
+      } catch (e) { console.log('welcome mail failed', String(e.message || e)); }
+    }
+  }
+  return json({ ok: true });
+}
+
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
 const FREE_STREAMING = true;
 // No code for downloads either, for now (Kevin, 2026-12-11: "remove the bedtime code for now"). Set false to require a code for ?dl=1 again.
@@ -329,6 +363,11 @@ export default {
     if (req.method === 'POST' && path === '/alexa') return alexa(req, env);
 
     if (path.startsWith('/members/')) return membersRoute(env, req, url, path);
+
+    if (req.method === 'GET' && path === '/newsletter') return json({ ok: true });   // lets the site show the sign-up box only once this Worker is live
+    if (req.method === 'POST' && path === '/newsletter') {
+      try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
+    }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'method not allowed' }, 405);
 
