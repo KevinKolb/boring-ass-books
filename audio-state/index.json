@@ -5212,12 +5212,17 @@
     "r": "audio/the-count-of-monte-cristo/082.mp3",
     "d": 2271.373,
     "t": "Chapter 72. Madame de Saint-M\u00e9ran"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/083.mp3",
+    "d": 3215.689,
+    "t": "Chapter 73. The Promise"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1936.0,
-  "note": "About 62% of the book is recorded so far (through Chapter 72. Madame de Saint-M\u00e9ran). One more chapter is added every 12 hours."
+  "size_mb": 1974.7,
+  "note": "About 63% of the book is recorded so far (through Chapter 73. The Promise). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
