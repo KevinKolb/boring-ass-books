@@ -819,10 +819,15 @@
     "r": "audio/moby-dick/071.mp3",
     "d": 1244.227,
     "t": "CHAPTER 71. The Jeroboam's Story"
+   },
+   {
+    "r": "audio/moby-dick/072.mp3",
+    "d": 1932.809,
+    "t": "CHAPTER 72. The Monkey-Rope"
    }
   ],
-  "size_mb": 796.0,
-  "note": "About 55% of the book is recorded so far (through CHAPTER 71. The Jeroboam's Story). One more chapter is added every 12 hours.",
+  "size_mb": 819.4,
+  "note": "About 57% of the book is recorded so far (through CHAPTER 72. The Monkey-Rope). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
