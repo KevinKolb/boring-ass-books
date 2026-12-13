@@ -1024,10 +1024,15 @@
     "r": "audio/moby-dick/112.mp3",
     "d": 247.811,
     "t": "CHAPTER 111. The Pacific"
+   },
+   {
+    "r": "audio/moby-dick/113.mp3",
+    "d": 531.022,
+    "t": "CHAPTER 112. The Blacksmith"
    }
   ],
-  "size_mb": 1193.0,
-  "note": "About 81% of the book is recorded so far (through CHAPTER 111. The Pacific). One more chapter is added every 12 hours.",
+  "size_mb": 1199.5,
+  "note": "About 81% of the book is recorded so far (through CHAPTER 112. The Blacksmith). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
