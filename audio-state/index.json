@@ -1074,10 +1074,15 @@
     "r": "audio/moby-dick/122.mp3",
     "d": 318.265,
     "t": "CHAPTER 121. Midnight.--The Forecastle Bulwarks"
+   },
+   {
+    "r": "audio/moby-dick/123.mp3",
+    "d": 34.643,
+    "t": "CHAPTER 122. Midnight Aloft.--Thunder and Lightning"
    }
   ],
-  "size_mb": 1252.6,
-  "note": "About 86% of the book is recorded so far (through CHAPTER 121. Midnight.--The Forecastle Bulwarks). One more chapter is added every 12 hours.",
+  "size_mb": 1253.2,
+  "note": "About 87% of the book is recorded so far (through CHAPTER 122. Midnight Aloft.--Thunder and Lightning). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
