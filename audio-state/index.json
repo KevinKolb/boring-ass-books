@@ -5177,12 +5177,17 @@
     "r": "audio/the-count-of-monte-cristo/078.mp3",
     "d": 1236.201,
     "t": "Chapter 68. A Summer Ball"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/079.mp3",
+    "d": 1694.501,
+    "t": "Chapter 69. The Inquiry"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1858.6,
-  "note": "About 59% of the book is recorded so far (through Chapter 68. A Summer Ball). One more chapter is added every 12 hours."
+  "size_mb": 1879.0,
+  "note": "About 60% of the book is recorded so far (through Chapter 69. The Inquiry). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
