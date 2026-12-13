@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T03:34:51Z",
+ "updated": "2026-12-13T06:39:34Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -3210,17 +3210,17 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 196,
+   "views": 195,
    "watch_min": 700
   },
   {
    "source": "SUBSCRIBER",
-   "views": 134,
-   "watch_min": 66
+   "views": 133,
+   "watch_min": 65
   },
   {
    "source": "SHORTS",
-   "views": 85,
+   "views": 83,
    "watch_min": 9
   },
   {
@@ -3267,7 +3267,7 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 55,
+   "views": 54,
    "watch_min": 1
   },
   {
@@ -3307,6 +3307,11 @@
   },
   {
    "term": "audiobook black screen",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "audiobooks dark screen",
    "views": 2,
    "watch_min": 0
   },
@@ -3384,11 +3389,6 @@
    "term": "around the world in 80 days",
    "views": 1,
    "watch_min": 0
-  },
-  {
-   "term": "around the world in 80 days audiobook",
-   "views": 1,
-   "watch_min": 0
   }
  ],
  "countries": [
@@ -3401,8 +3401,8 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 326,
-   "watch_min": 327
+   "views": 322,
+   "watch_min": 326
   },
   {
    "device": "DESKTOP",
