@@ -979,10 +979,15 @@
     "r": "audio/moby-dick/103.mp3",
     "d": 808.553,
     "t": "CHAPTER 104. The Fossil Whale"
+   },
+   {
+    "r": "audio/moby-dick/104.mp3",
+    "d": 871.497,
+    "t": "CHAPTER 105. Does the Whale's Magnitude Diminish?--Will He Perish?"
    }
   ],
-  "size_mb": 1134.6,
-  "note": "About 76% of the book is recorded so far (through CHAPTER 104. The Fossil Whale). One more chapter is added every 12 hours.",
+  "size_mb": 1145.2,
+  "note": "About 77% of the book is recorded so far (through CHAPTER 105. Does the Whale's Magnitude Diminish?--Will He Perish?). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
