@@ -14414,12 +14414,17 @@
     "r": "audio/the-consolation-of-philosophy/052.mp3",
     "d": 672.126,
     "t": "Prose XI"
+   },
+   {
+    "r": "audio/the-consolation-of-philosophy/053.mp3",
+    "d": 65.235,
+    "t": "Song XI"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 146.9,
-  "note": "About 53% of the book is recorded so far (through Prose XI). One more chapter is added every 12 hours."
+  "size_mb": 147.8,
+  "note": "About 54% of the book is recorded so far (through Song XI). One more chapter is added every 12 hours."
  },
  "the-natural-history-of-selborne": {
   "parts": [
