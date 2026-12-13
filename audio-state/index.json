@@ -944,10 +944,15 @@
     "r": "audio/moby-dick/096.mp3",
     "d": 129.955,
     "t": "CHAPTER 97. The Lamp"
+   },
+   {
+    "r": "audio/moby-dick/097.mp3",
+    "d": 548.611,
+    "t": "CHAPTER 98. Stowing Down and Clearing Up"
    }
   ],
-  "size_mb": 1057.1,
-  "note": "About 72% of the book is recorded so far (through CHAPTER 97. The Lamp). One more chapter is added every 12 hours.",
+  "size_mb": 1063.9,
+  "note": "About 72% of the book is recorded so far (through CHAPTER 98. Stowing Down and Clearing Up). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
