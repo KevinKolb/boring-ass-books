@@ -929,10 +929,15 @@
     "r": "audio/moby-dick/093.mp3",
     "d": 687.63,
     "t": "CHAPTER 94. A Squeeze of the Hand"
+   },
+   {
+    "r": "audio/moby-dick/094.mp3",
+    "d": 271.193,
+    "t": "CHAPTER 95. The Cassock"
    }
   ],
-  "size_mb": 1040.2,
-  "note": "About 71% of the book is recorded so far (through CHAPTER 94. A Squeeze of the Hand). One more chapter is added every 12 hours.",
+  "size_mb": 1043.6,
+  "note": "About 71% of the book is recorded so far (through CHAPTER 95. The Cassock). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
