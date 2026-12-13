@@ -1124,10 +1124,15 @@
     "r": "audio/moby-dick/132.mp3",
     "d": 237.987,
     "t": "CHAPTER 131. The Pequod Meets The Delight"
+   },
+   {
+    "r": "audio/moby-dick/133.mp3",
+    "d": 850.595,
+    "t": "CHAPTER 132. The Symphony"
    }
   ],
-  "size_mb": 1317.0,
-  "note": "About 93% of the book is recorded so far (through CHAPTER 131. The Pequod Meets The Delight). One more chapter is added every 12 hours.",
+  "size_mb": 1327.4,
+  "note": "About 94% of the book is recorded so far (through CHAPTER 132. The Symphony). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
