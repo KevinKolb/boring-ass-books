@@ -839,10 +839,15 @@
     "r": "audio/moby-dick/075.mp3",
     "d": 477.129,
     "t": "CHAPTER 76. The Battering-Ram"
+   },
+   {
+    "r": "audio/moby-dick/076.mp3",
+    "d": 375.982,
+    "t": "CHAPTER 77. The Great Heidelburgh Tun"
    }
   ],
-  "size_mb": 843.4,
-  "note": "About 59% of the book is recorded so far (through CHAPTER 76. The Battering-Ram). One more chapter is added every 12 hours.",
+  "size_mb": 848.1,
+  "note": "About 59% of the book is recorded so far (through CHAPTER 77. The Great Heidelburgh Tun). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
