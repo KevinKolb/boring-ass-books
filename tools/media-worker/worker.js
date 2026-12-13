@@ -8,17 +8,22 @@
 //                                                 made by tools/make_alexa_audio.py; Alexa plays one stream at a time, so the sound is baked in)
 //   POST /alexa                          Alexa    the "Boring Books" Alexa skill's endpoint (see the Alexa section at the end of this file)
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
+//   /members/...                         membership (join, sign in, status, billing); see the Membership section below
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
 //   Secret   UPLOAD_SECRET  long random text; the farm computers use it to upload
 //   Secret   TOKENS         optional, JSON like {"dracula":["EXTRACODE"]}: extra codes on top of the ones read from the repo (see below)
 //   Variable ALEXA_SKILL_ID optional, the skill's ID (amzn1.ask.skill....): when set, requests from any other skill are refused
+//   Secret   STRIPE_KEY     Stripe restricted key (rk_live_...) for memberships: Checkout Sessions write, Customers read,
+//                           Subscriptions read, Customer portal write. Without it the /members/ calls answer 503 and nothing else changes.
+//   Secret   RESEND_KEY     Resend API key (re_...), sends the sign-in email. Variable MAIL_FROM overrides the sender.
+//   Secret   SIGN_SECRET    long random text that signs sign-in links (STRIPE_KEY is used if missing)
 // Uploads over 100 MB are refused by Cloudflare's free plan; one chapter is at most about 40 minutes (30 MB).
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET, HEAD, PUT, OPTIONS',
+  'access-control-allow-methods': 'GET, HEAD, PUT, POST, OPTIONS',
   'access-control-allow-headers': 'authorization, content-type, range',
   'access-control-expose-headers': 'content-length, content-range, accept-ranges',
 };
@@ -62,6 +67,210 @@ async function bookFor(env, code) {
   if (!norm(code)) return null;
   for (const [slug, set] of Object.entries(await tokens(env))) if (set.has(norm(code))) return slug;
   return null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Shared helpers: Stripe calls, signed email sign-in tokens, email sending.
+
+function form(obj, prefix = '', out = []) {
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null) continue;
+    const key = prefix ? `${prefix}[${k}]` : k;
+    if (typeof v === 'object') form(v, key, out); else out.push([key, String(v)]);
+  }
+  return out;
+}
+
+async function stripe(env, method, path, params) {
+  const q = params ? new URLSearchParams(form(params)).toString() : '';
+  const r = await fetch(`https://api.stripe.com/v1/${path}${method === 'GET' && q ? '?' + q : ''}`, {
+    method,
+    headers: { authorization: `Bearer ${env.STRIPE_KEY}`, 'content-type': 'application/x-www-form-urlencoded' },
+    body: method === 'GET' ? undefined : q,
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message) || 'Stripe error');
+  return j;
+}
+
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+async function hmac(env, text) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.SIGN_SECRET || env.STRIPE_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text)));
+}
+// A signed "email|expires|kind" string. kind l = the emailed link (1 day), s = a device session (1 year).
+async function sign(env, email, kind, days) {
+  const body = btoa(unescape(encodeURIComponent(`${email}|${Date.now() + days * 864e5}|${kind}`))).replace(/=+$/, '');
+  return `${body}.${await hmac(env, body)}`;
+}
+async function verify(env, tok) {
+  const [body, sig] = String(tok || '').split('.');
+  if (!body || !sig || sig !== (await hmac(env, body))) return null;
+  const [email, exp, kind] = unb64u(body).split('|');
+  return Date.now() < +exp ? { email, kind } : null;
+}
+
+const cleanEmail = (e) => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length < 200 ? e : null; };
+async function sha(text) { return b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).slice(0, 32); }
+
+async function sendMail(env, to, subject, text, html) {
+  const from = env.MAIL_FROM || 'Boring Ass Books <books@boringassbooks.com>';
+  if (env.EMAIL && env.EMAIL.send) { await env.EMAIL.send({ to, from, subject, text, html }); return; }
+  if (!env.RESEND_KEY) throw new Error('No email sender set up on the Worker (RESEND_KEY).');
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from, to: [to], subject, text, html }),
+  });
+  if (!r.ok) throw new Error('Email failed: ' + (await r.text()).slice(0, 200));
+}
+
+async function readJson(req) { try { return await req.json(); } catch (e) { return {}; } }
+
+
+// ---------------------------------------------------------------------------------------------
+// Membership: one subscription for the whole library (built 2026-12-12, not on the site yet).
+// Members sign in with their email (no password): a signed session token comes back, and every member
+// call takes it as ?s=TOKEN or as "Authorization: Bearer TOKEN", so a phone app can use the same calls later.
+// Membership is looked up in Stripe (the customer's subscriptions) and remembered in R2 under members/
+// for a few hours, so there is no database. Stripe product prod_VncROQb3rbp4QR, prices below.
+//
+//   POST /members/join     {plan:"month"|"year", email?}  starts Stripe Checkout for a membership, answers {"url"}
+//   GET  /members/welcome?cs=<checkout session id>         right after paying: answers like /members/me and signs this device in
+//   POST /members/signin   {email}                        emails a sign-in link to boringassbooks.com/members/ (answers ok either way)
+//   GET  /members/me       (token)                         {"email","s","member":true|false,"plan","renews","ends"}
+//   POST /members/billing  (token)                         Stripe's own billing page (change card, switch plan, cancel), answers {"url"}
+const PRICES = { month: 'price_1Um1CsBFJf3v75ByF0XQIJW1', year: 'price_1Um1CtBFJf3v75Byh7FY9Ivv' };
+const MEMBER_PAGE = 'https://boringassbooks.com/members/';
+const LIVE = ['active', 'trialing', 'past_due'];
+// When true, MP3 downloads (?dl=1) also open for members (with their token as &s=). Only matters once FREE_DOWNLOADS is false.
+const MEMBERS_DOWNLOAD = true;
+
+const memberKey = async (email) => `members/${await sha(email)}.json`;
+async function memberRecord(env, email) {
+  const r = await env.MEDIA.get(await memberKey(email));
+  return r ? (await r.json().catch(() => null)) : null;
+}
+async function saveMember(env, email, rec) {
+  await env.MEDIA.put(await memberKey(email), JSON.stringify({ ...rec, checked: Date.now() }), { httpMetadata: { contentType: 'application/json' } });
+}
+function fromSub(sub) {
+  if (!sub) return { member: false };
+  const item = sub.items && sub.items.data && sub.items.data[0];
+  const interval = item && item.price && item.price.recurring && item.price.recurring.interval;
+  const end = (item && item.current_period_end) || sub.current_period_end;
+  return { member: LIVE.includes(sub.status), status: sub.status, sub: sub.id, plan: interval || null,
+    until: end ? end * 1000 : null, cancels: !!sub.cancel_at_period_end };
+}
+// Ask Stripe about this email's membership. Customers are found by the id saved at checkout, or by email.
+async function refreshMember(env, email, rec) {
+  let customers = rec && rec.customer ? [rec.customer] : [];
+  if (!customers.length) {
+    const found = await stripe(env, 'GET', 'customers', { email, limit: 10 });
+    customers = found.data.map((c) => c.id);
+  }
+  let best = null;
+  for (const customer of customers) {
+    const subs = await stripe(env, 'GET', 'subscriptions', { customer, status: 'all', limit: 20 });
+    for (const s of subs.data) {
+      if (!s.items.data.some((i) => i.price && Object.values(PRICES).includes(i.price.id))) continue;
+      if (!best || (LIVE.includes(s.status) && !LIVE.includes(best.s.status)) || (LIVE.includes(s.status) === LIVE.includes(best.s.status) && s.created > best.s.created)) best = { s, customer };
+    }
+  }
+  const out = { customer: best ? best.customer : customers[0] || null, ...fromSub(best && best.s) };
+  await saveMember(env, email, out);
+  return out;
+}
+// Cached for 6 hours while a member, 10 minutes while not (so a new member shows up quickly).
+async function memberStatus(env, email, fresh) {
+  const rec = await memberRecord(env, email);
+  const age = rec ? Date.now() - (rec.checked || 0) : Infinity;
+  const stillGood = rec && rec.member && (!rec.until || rec.until > Date.now());
+  if (!fresh && rec && age < (stillGood ? 6 * 36e5 : 6e5)) return rec;
+  try { return await refreshMember(env, email, rec); } catch (e) { return rec || { member: false }; }
+}
+function sessionToken(req, url) {
+  const a = req.headers.get('authorization') || '';
+  return a.startsWith('Bearer ') ? a.slice(7) : url.searchParams.get('s');
+}
+async function isMember(env, req, url) {
+  const who = await verify(env, sessionToken(req, url));
+  return !!who && who.kind !== 'l' && (await memberStatus(env, who.email)).member;
+}
+const publicStatus = (email, s, st) => ({ email, s, member: !!st.member, plan: st.plan || null,
+  renews: st.member && !st.cancels && st.until ? new Date(st.until).toISOString() : null,
+  ends: st.member && st.cancels && st.until ? new Date(st.until).toISOString() : null });
+
+async function join(env, req) {
+  const b = await readJson(req);
+  const price = PRICES[b.plan];
+  if (!price) return json({ error: 'Pick monthly or yearly.' }, 400);
+  const email = b.email ? cleanEmail(b.email) : null;
+  if (email && (await memberStatus(env, email, true)).member) return json({ error: 'That email is already a member. Sign in instead.', member: true }, 409);
+  const rec = email ? await memberRecord(env, email) : null;
+  const s = await stripe(env, 'POST', 'checkout/sessions', {
+    mode: 'subscription',
+    line_items: [{ price, quantity: 1 }],
+    customer: rec && rec.customer ? rec.customer : undefined,
+    customer_email: rec && rec.customer ? undefined : email || undefined,
+    automatic_tax: { enabled: true },
+    allow_promotion_codes: true,
+    metadata: { kind: 'membership', plan: b.plan },
+    subscription_data: { metadata: { kind: 'membership' } },
+    success_url: `${MEMBER_PAGE}?cs={CHECKOUT_SESSION_ID}`,
+    cancel_url: MEMBER_PAGE,
+  });
+  return json({ url: s.url });
+}
+async function welcome(env, url) {
+  const cs = String(url.searchParams.get('cs') || '');
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(cs)) return json({ error: 'Unknown checkout' }, 400);
+  const ses = await stripe(env, 'GET', `checkout/sessions/${cs}`, { expand: ['subscription'] });
+  const email = cleanEmail(ses.customer_details && ses.customer_details.email);
+  if (ses.mode !== 'subscription' || ses.status !== 'complete' || !email) return json({ error: 'That checkout isn’t finished yet.' }, 402);
+  const st = { customer: ses.customer, ...fromSub(ses.subscription) };
+  await saveMember(env, email, st);
+  return json(publicStatus(email, await sign(env, email, 's', 365), st));
+}
+async function memberSignin(env, req) {
+  const b = await readJson(req);
+  const email = cleanEmail(b.email);
+  if (!email) return json({ error: 'That email address doesn’t look right.' }, 400);
+  const link = `${MEMBER_PAGE}#k=${await sign(env, email, 'l', 1)}`;
+  const text = `Here is your link to sign in to Boring Ass Books:\n\n${link}\n\nIt works for 24 hours. If you didn't ask for this, you can ignore this email.`;
+  const html = `<div style="font:16px/1.5 Georgia,serif;color:#222;max-width:480px"><p>Here is your link to sign in to Boring Ass Books.</p>
+<p><a href="${link}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#e6c98a;color:#0a0f26;font-weight:bold;text-decoration:none">Sign me in</a></p>
+<p style="color:#777;font-size:13px">The button works for 24 hours. If you didn't ask for this, you can ignore this email.</p></div>`;
+  await sendMail(env, email, 'Sign in to Boring Ass Books', text, html);
+  return json({ ok: true });
+}
+async function me(env, req, url) {
+  const tok = sessionToken(req, url);
+  const who = await verify(env, tok);
+  if (!who) return json({ error: 'This sign-in has run out. Ask for a new link.' }, 401);
+  // Swap a one-day emailed link for a one-year session kept on this device (or in the app).
+  const s = who.kind === 's' ? tok : await sign(env, who.email, 's', 365);
+  return json(publicStatus(who.email, s, await memberStatus(env, who.email, who.kind === 'l' || url.searchParams.get('fresh') === '1')));
+}
+async function billing(env, req, url) {
+  const who = await verify(env, sessionToken(req, url));
+  if (!who || who.kind === 'l') return json({ error: 'Please sign in again.' }, 401);
+  const st = await memberStatus(env, who.email, true);
+  if (!st.customer) return json({ error: 'No membership found for this email.' }, 404);
+  const p = await stripe(env, 'POST', 'billing_portal/sessions', { customer: st.customer, return_url: MEMBER_PAGE });
+  return json({ url: p.url });
+}
+async function membersRoute(env, req, url, path) {
+  if (!env.STRIPE_KEY) return json({ error: 'Memberships aren’t switched on yet.' }, 503);
+  try {
+    if (req.method === 'POST' && path === '/members/join') return await join(env, req);
+    if (req.method === 'POST' && path === '/members/signin') return await memberSignin(env, req);
+    if (req.method === 'POST' && path === '/members/billing') return await billing(env, req, url);
+    if (req.method === 'GET' && path === '/members/welcome') return await welcome(env, url);
+    if (req.method === 'GET' && path === '/members/me') return await me(env, req, url);
+  } catch (e) { return json({ error: String(e.message || e) }, 502); }
+  return json({ error: 'not found' }, 404);
 }
 
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
@@ -119,6 +328,8 @@ export default {
 
     if (req.method === 'POST' && path === '/alexa') return alexa(req, env);
 
+    if (path.startsWith('/members/')) return membersRoute(env, req, url, path);
+
     if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'method not allowed' }, 405);
 
     if (path === '/unlock') {
@@ -132,7 +343,7 @@ export default {
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
       const dl = url.searchParams.get('dl') === '1';
-      if ((dl ? !FREE_DOWNLOADS : !FREE_STREAMING) && !(await allowed(env, m[1], url.searchParams.get('t')))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
+      if ((dl ? !FREE_DOWNLOADS : !FREE_STREAMING) && !(await allowed(env, m[1], url.searchParams.get('t'))) && !(MEMBERS_DOWNLOAD && env.STRIPE_KEY && (await isMember(env, req, url)))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
       return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', dl);
     }
 
