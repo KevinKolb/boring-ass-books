@@ -914,10 +914,15 @@
     "r": "audio/moby-dick/090.mp3",
     "d": 1310.654,
     "t": "CHAPTER 91. The Pequod Meets The Rose-Bud"
+   },
+   {
+    "r": "audio/moby-dick/091.mp3",
+    "d": 534.787,
+    "t": "CHAPTER 92. Ambergris"
    }
   ],
-  "size_mb": 1014.5,
-  "note": "About 69% of the book is recorded so far (through CHAPTER 91. The Pequod Meets The Rose-Bud). One more chapter is added every 12 hours.",
+  "size_mb": 1021.1,
+  "note": "About 70% of the book is recorded so far (through CHAPTER 92. Ambergris). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
