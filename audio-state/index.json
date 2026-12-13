@@ -4797,12 +4797,17 @@
     "r": "audio/the-count-of-monte-cristo/012.mp3",
     "d": 1376.845,
     "t": "Chapter 13. The Hundred Days"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/013.mp3",
+    "d": 1687.337,
+    "t": "Chapter 14. The Two Prisoners"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 262.6,
-  "note": "About 9% of the book is recorded so far (through Chapter 13. The Hundred Days). One more chapter is added every 12 hours."
+  "size_mb": 282.9,
+  "note": "About 10% of the book is recorded so far (through Chapter 14. The Two Prisoners). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
