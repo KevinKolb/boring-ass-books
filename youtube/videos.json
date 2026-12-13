@@ -314,7 +314,7 @@
    "far-from-the-madding-crowd-part2.mp4"
   ],
   "made": "2026-12-13",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "far-from-the-madding-crowd-part1.mp4": {
     "title": "Far from the Madding Crowd (Part 1 of 2) by Thomas Hardy | Audiobook for Sleep | Rain on a tin roof",
@@ -327,15 +327,13 @@
     "tags": "Far from the Madding Crowd, Thomas Hardy, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, romance, victorian, countryside"
    }
   },
-  "download": {
-   "far-from-the-madding-crowd-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/far-from-the-madding-crowd-part1.mp4",
-   "far-from-the-madding-crowd-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/far-from-the-madding-crowd-part2.mp4",
-   "Far-from-the-Madding-Crowd.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-far-from-the-madding-crowd/Far-from-the-Madding-Crowd.jpg"
-  },
   "thumbnail": "Far-from-the-Madding-Crowd.jpg",
   "youtube_ids": {
-   "far-from-the-madding-crowd-part1.mp4": "kRwpVK6g3qQ"
-  }
+   "far-from-the-madding-crowd-part1.mp4": "kRwpVK6g3qQ",
+   "far-from-the-madding-crowd-part2.mp4": "lqgvnddWgIE"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "flatland": {
   "computer": "HP_840_G10",
