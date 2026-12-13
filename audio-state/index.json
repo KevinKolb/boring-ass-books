@@ -844,10 +844,15 @@
     "r": "audio/moby-dick/076.mp3",
     "d": 375.982,
     "t": "CHAPTER 77. The Great Heidelburgh Tun"
+   },
+   {
+    "r": "audio/moby-dick/077.mp3",
+    "d": 867.486,
+    "t": "CHAPTER 78. Cistern and Buckets"
    }
   ],
-  "size_mb": 848.1,
-  "note": "About 59% of the book is recorded so far (through CHAPTER 77. The Great Heidelburgh Tun). One more chapter is added every 12 hours.",
+  "size_mb": 858.7,
+  "note": "About 60% of the book is recorded so far (through CHAPTER 78. Cistern and Buckets). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
