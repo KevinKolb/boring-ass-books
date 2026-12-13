@@ -2339,7 +2339,10 @@
    "war-and-peace-part8.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part8.mp4",
    "War-and-Peace.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/War-and-Peace.jpg"
   },
-  "thumbnail": "War-and-Peace.jpg"
+  "thumbnail": "War-and-Peace.jpg",
+  "youtube_ids": {
+   "war-and-peace-part1.mp4": "tAz9bcmy5IE"
+  }
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
