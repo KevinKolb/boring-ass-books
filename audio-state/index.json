@@ -1034,10 +1034,15 @@
     "r": "audio/moby-dick/114.mp3",
     "d": 664.91,
     "t": "CHAPTER 113. The Forge"
+   },
+   {
+    "r": "audio/moby-dick/115.mp3",
+    "d": 362.563,
+    "t": "CHAPTER 114. The Gilder"
    }
   ],
-  "size_mb": 1207.6,
-  "note": "About 82% of the book is recorded so far (through CHAPTER 113. The Forge). One more chapter is added every 12 hours.",
+  "size_mb": 1212.1,
+  "note": "About 83% of the book is recorded so far (through CHAPTER 114. The Gilder). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
