@@ -4887,12 +4887,17 @@
     "r": "audio/the-count-of-monte-cristo/030.mp3",
     "d": 2287.913,
     "t": "Chapter 29. The House of Morrel & Son"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/031.mp3",
+    "d": 3015.502,
+    "t": "Chapter 30. The Fifth of September"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 673.5,
-  "note": "About 20% of the book is recorded so far (through Chapter 29. The House of Morrel & Son). One more chapter is added every 12 hours."
+  "size_mb": 709.8,
+  "note": "About 21% of the book is recorded so far (through Chapter 30. The Fifth of September). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
