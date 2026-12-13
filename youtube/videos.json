@@ -675,7 +675,7 @@
    "moby-dick-part3.mp4"
   ],
   "made": "2026-12-13",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "moby-dick-part1.mp4": {
     "title": "Moby-Dick (Part 1 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
@@ -693,17 +693,14 @@
     "tags": "Moby-Dick, Herman Melville, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, adventure, sea, whale"
    }
   },
-  "download": {
-   "moby-dick-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-moby-dick/moby-dick-part1.mp4",
-   "moby-dick-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-moby-dick/moby-dick-part2.mp4",
-   "moby-dick-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-moby-dick/moby-dick-part3.mp4",
-   "Moby-Dick.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-moby-dick/Moby-Dick.jpg"
-  },
   "thumbnail": "Moby-Dick.jpg",
   "youtube_ids": {
    "moby-dick-part1.mp4": "cmqviXSA9c4",
-   "moby-dick-part2.mp4": "iCM9J_dL1Po"
-  }
+   "moby-dick-part2.mp4": "iCM9J_dL1Po",
+   "moby-dick-part3.mp4": "mBNQjxrhetI"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "persuasion": {
   "computer": "elitebook0001",
