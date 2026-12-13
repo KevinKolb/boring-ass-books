@@ -809,10 +809,15 @@
     "r": "audio/moby-dick/069.mp3",
     "d": 243.241,
     "t": "CHAPTER 69. The Funeral"
+   },
+   {
+    "r": "audio/moby-dick/070.mp3",
+    "d": 474.974,
+    "t": "CHAPTER 70. The Sphynx"
    }
   ],
-  "size_mb": 775.0,
-  "note": "About 54% of the book is recorded so far (through CHAPTER 69. The Funeral). One more chapter is added every 12 hours.",
+  "size_mb": 780.9,
+  "note": "About 54% of the book is recorded so far (through CHAPTER 70. The Sphynx). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
