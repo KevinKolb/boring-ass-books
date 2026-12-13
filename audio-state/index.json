@@ -5032,12 +5032,17 @@
     "r": "audio/the-count-of-monte-cristo/059.mp3",
     "d": 2590.549,
     "t": "Chapter 51. Pyramus and Thisbe"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/060.mp3",
+    "d": 3276.855,
+    "t": "Chapter 52. Toxicology"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1435.5,
-  "note": "About 42% of the book is recorded so far (through Chapter 51. Pyramus and Thisbe). One more chapter is added every 12 hours."
+  "size_mb": 1474.9,
+  "note": "About 43% of the book is recorded so far (through Chapter 52. Toxicology). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
