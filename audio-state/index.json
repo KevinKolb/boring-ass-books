@@ -1054,10 +1054,15 @@
     "r": "audio/moby-dick/118.mp3",
     "d": 245.305,
     "t": "CHAPTER 117. The Whale Watch"
+   },
+   {
+    "r": "audio/moby-dick/119.mp3",
+    "d": 486.014,
+    "t": "CHAPTER 118. The Quadrant"
    }
   ],
-  "size_mb": 1224.9,
-  "note": "About 84% of the book is recorded so far (through CHAPTER 117. The Whale Watch). One more chapter is added every 12 hours.",
+  "size_mb": 1230.9,
+  "note": "About 84% of the book is recorded so far (through CHAPTER 118. The Quadrant). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
