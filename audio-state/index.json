@@ -874,10 +874,15 @@
     "r": "audio/moby-dick/082.mp3",
     "d": 430.051,
     "t": "CHAPTER 83. Jonah Historically Regarded"
+   },
+   {
+    "r": "audio/moby-dick/083.mp3",
+    "d": 445.822,
+    "t": "CHAPTER 84. Pitchpoling"
    }
   ],
-  "size_mb": 911.6,
-  "note": "About 63% of the book is recorded so far (through CHAPTER 83. Jonah Historically Regarded). One more chapter is added every 12 hours.",
+  "size_mb": 917.1,
+  "note": "About 63% of the book is recorded so far (through CHAPTER 84. Pitchpoling). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
