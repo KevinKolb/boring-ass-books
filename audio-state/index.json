@@ -4937,12 +4937,17 @@
     "r": "audio/the-count-of-monte-cristo/040.mp3",
     "d": 3333.897,
     "t": "Chapter 36. The Carnival at Rome"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/041.mp3",
+    "d": 159.977,
+    "t": "Chapter 36. The Carnival at Rome (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 995.3,
-  "note": "About 29% of the book is recorded so far (through Chapter 36. The Carnival at Rome). One more chapter is added every 12 hours."
+  "size_mb": 997.3,
+  "note": "About 29% of the book is recorded so far (through Chapter 36. The Carnival at Rome (continued)). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
