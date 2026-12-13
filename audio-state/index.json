@@ -974,10 +974,15 @@
     "r": "audio/moby-dick/102.mp3",
     "d": 496.286,
     "t": "CHAPTER 103. Measurement of The Whale's Skeleton"
+   },
+   {
+    "r": "audio/moby-dick/103.mp3",
+    "d": 808.553,
+    "t": "CHAPTER 104. The Fossil Whale"
    }
   ],
-  "size_mb": 1124.7,
-  "note": "About 76% of the book is recorded so far (through CHAPTER 103. Measurement of The Whale's Skeleton). One more chapter is added every 12 hours.",
+  "size_mb": 1134.6,
+  "note": "About 76% of the book is recorded so far (through CHAPTER 104. The Fossil Whale). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
