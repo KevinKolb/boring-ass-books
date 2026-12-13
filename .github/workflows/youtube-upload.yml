@@ -49,6 +49,7 @@ jobs:
           MAX: ${{ inputs.max || '6' }}
         run: |
           git config user.name "YouTube uploads"; git config user.email "audio@boringassbooks.com"
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow
           python3 tools/yt_api_upload.py --kind "$KIND" --book "$BOOK" --max "$MAX"
       - name: Playlists
         if: always()
