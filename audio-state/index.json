@@ -829,10 +829,15 @@
     "r": "audio/moby-dick/073.mp3",
     "d": 848.19,
     "t": "CHAPTER 74. The Sperm Whale's Head--Contrasted View"
+   },
+   {
+    "r": "audio/moby-dick/074.mp3",
+    "d": 635.491,
+    "t": "CHAPTER 75. The Right Whale's Head--Contrasted View"
    }
   ],
-  "size_mb": 829.7,
-  "note": "About 58% of the book is recorded so far (through CHAPTER 74. The Sperm Whale's Head--Contrasted View). One more chapter is added every 12 hours.",
+  "size_mb": 837.5,
+  "note": "About 59% of the book is recorded so far (through CHAPTER 75. The Right Whale's Head--Contrasted View). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
