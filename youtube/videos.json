@@ -2015,7 +2015,7 @@
    "the-wonderful-adventures-of-nils-part2.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-wonderful-adventures-of-nils-part1.mp4": {
     "title": "The Wonderful Adventures of Nils (Part 1 of 2) by Selma Lagerl\u00f6f | Audiobook for Sleep | Downpour",
@@ -2028,15 +2028,13 @@
     "tags": "The Wonderful Adventures of Nils, Selma Lagerl\u00f6f, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, children, animals, sweden"
    }
   },
-  "download": {
-   "the-wonderful-adventures-of-nils-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-adventures-of-nils/the-wonderful-adventures-of-nils-part1.mp4",
-   "the-wonderful-adventures-of-nils-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-adventures-of-nils/the-wonderful-adventures-of-nils-part2.mp4",
-   "The-Wonderful-Adventures-of-Nils.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-wonderful-adventures-of-nils/The-Wonderful-Adventures-of-Nils.jpg"
-  },
   "thumbnail": "The-Wonderful-Adventures-of-Nils.jpg",
   "youtube_ids": {
-   "the-wonderful-adventures-of-nils-part1.mp4": "gDoGQuF-Xe8"
-  }
+   "the-wonderful-adventures-of-nils-part1.mp4": "gDoGQuF-Xe8",
+   "the-wonderful-adventures-of-nils-part2.mp4": "nYyvMkxdflE"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
