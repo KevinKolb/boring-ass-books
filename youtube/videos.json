@@ -1957,7 +1957,10 @@
    "the-voyage-of-the-beagle-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/the-voyage-of-the-beagle-part3.mp4",
    "The-Voyage-of-the-Beagle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-voyage-of-the-beagle/The-Voyage-of-the-Beagle.jpg"
   },
-  "thumbnail": "The-Voyage-of-the-Beagle.jpg"
+  "thumbnail": "The-Voyage-of-the-Beagle.jpg",
+  "youtube_ids": {
+   "the-voyage-of-the-beagle-part1.mp4": "8VSI-2tXmcQ"
+  }
  },
  "the-war-of-the-worlds": {
   "computer": "HP_840_G10",
