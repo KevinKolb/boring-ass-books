@@ -5537,12 +5537,17 @@
     "r": "audio/the-count-of-monte-cristo/124.mp3",
     "d": 1110.686,
     "t": "Chapter 109. The Assizes"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/125.mp3",
+    "d": 1440.414,
+    "t": "Chapter 110. The Indictment"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2824.6,
-  "note": "About 94% of the book is recorded so far (through Chapter 109. The Assizes). One more chapter is added every 12 hours."
+  "size_mb": 2842.0,
+  "note": "About 95% of the book is recorded so far (through Chapter 110. The Indictment). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
