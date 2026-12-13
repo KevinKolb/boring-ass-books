@@ -5507,12 +5507,17 @@
     "r": "audio/the-count-of-monte-cristo/121.mp3",
     "d": 2896.286,
     "t": "Chapter 106. Dividing the Proceeds"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/122.mp3",
+    "d": 1438.05,
+    "t": "Chapter 107. The Lions\u2019 Den"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2771.3,
-  "note": "About 92% of the book is recorded so far (through Chapter 106. Dividing the Proceeds). One more chapter is added every 12 hours."
+  "size_mb": 2788.7,
+  "note": "About 93% of the book is recorded so far (through Chapter 107. The Lions\u2019 Den). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
