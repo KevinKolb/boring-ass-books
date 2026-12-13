@@ -4812,12 +4812,17 @@
     "r": "audio/the-count-of-monte-cristo/015.mp3",
     "d": 2219.817,
     "t": "Chapter 16. A Learned Italian"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/016.mp3",
+    "d": 3279.385,
+    "t": "Chapter 17. The Abb\u00e9\u2019s Chamber"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 343.4,
-  "note": "About 11% of the book is recorded so far (through Chapter 16. A Learned Italian). One more chapter is added every 12 hours."
+  "size_mb": 382.9,
+  "note": "About 13% of the book is recorded so far (through Chapter 17. The Abb\u00e9\u2019s Chamber). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
