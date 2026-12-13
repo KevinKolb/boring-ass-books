@@ -4967,12 +4967,17 @@
     "r": "audio/the-count-of-monte-cristo/046.mp3",
     "d": 1229.769,
     "t": "Chapter 40. The Breakfast (continued)"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/047.mp3",
+    "d": 2698.626,
+    "t": "Chapter 41. The Presentation"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1127.3,
-  "note": "About 34% of the book is recorded so far (through Chapter 40. The Breakfast (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1159.8,
+  "note": "About 35% of the book is recorded so far (through Chapter 41. The Presentation). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
