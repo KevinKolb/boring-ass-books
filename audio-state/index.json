@@ -1039,10 +1039,15 @@
     "r": "audio/moby-dick/115.mp3",
     "d": 362.563,
     "t": "CHAPTER 114. The Gilder"
+   },
+   {
+    "r": "audio/moby-dick/116.mp3",
+    "d": 486.313,
+    "t": "CHAPTER 115. The Pequod Meets The Bachelor"
    }
   ],
-  "size_mb": 1212.1,
-  "note": "About 83% of the book is recorded so far (through CHAPTER 114. The Gilder). One more chapter is added every 12 hours.",
+  "size_mb": 1218.1,
+  "note": "About 83% of the book is recorded so far (through CHAPTER 115. The Pequod Meets The Bachelor). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
