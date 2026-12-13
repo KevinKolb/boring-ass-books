@@ -11551,12 +11551,17 @@
     "r": "audio/gitanjali/016.mp3",
     "d": 37.294,
     "t": "16"
+   },
+   {
+    "r": "audio/gitanjali/017.mp3",
+    "d": 57.502,
+    "t": "17"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 26.9,
-  "note": "About 17% of the book is recorded so far (through 16). One more chapter is added every 12 hours."
+  "size_mb": 27.7,
+  "note": "About 18% of the book is recorded so far (through 17). One more chapter is added every 12 hours."
  },
  "the-compleat-angler": {
   "parts": [
