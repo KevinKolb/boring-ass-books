@@ -879,10 +879,15 @@
     "r": "audio/moby-dick/083.mp3",
     "d": 445.822,
     "t": "CHAPTER 84. Pitchpoling"
+   },
+   {
+    "r": "audio/moby-dick/084.mp3",
+    "d": 1083.331,
+    "t": "CHAPTER 85. The Fountain"
    }
   ],
-  "size_mb": 917.1,
-  "note": "About 63% of the book is recorded so far (through CHAPTER 84. Pitchpoling). One more chapter is added every 12 hours.",
+  "size_mb": 930.3,
+  "note": "About 63% of the book is recorded so far (through CHAPTER 85. The Fountain). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
