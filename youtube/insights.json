@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:29:20Z",
+ "updated": "2026-12-13T12:35:01Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,9 +7,65 @@
   "started": "2022-12-08",
   "subscribers": 5,
   "views": 960,
-  "videos": 187
+  "videos": 191
  },
  "videos": [
+  {
+   "id": "V6gyhIkWPCM",
+   "title": "War and Peace (Part 2 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
+   "book": "war-and-peace",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 41115,
+   "thumb": "https://i.ytimg.com/vi/V6gyhIkWPCM/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "jSpoDGMWuA0",
+   "title": "War and Peace (Part 8 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
+   "book": "war-and-peace",
+   "kind": "video",
+   "part": 8,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 17473,
+   "thumb": "https://i.ytimg.com/vi/jSpoDGMWuA0/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "8gP3dzDYJto",
+   "title": "Gitanjali by Rabindranath Tagore | Full Audiobook for Sleep | Night crickets | Black Screen",
+   "book": "gitanjali",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 7618,
+   "thumb": "https://i.ytimg.com/vi/8gP3dzDYJto/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "cmqviXSA9c4",
+   "title": "Moby-Dick (Part 1 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
+   "book": "moby-dick",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 40591,
+   "thumb": "https://i.ytimg.com/vi/cmqviXSA9c4/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "mBNQjxrhetI",
    "title": "Moby-Dick (Part 3 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
@@ -19,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 33017,
-   "thumb": "https://i9.ytimg.com/vi/mBNQjxrhetI/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLApQVLYih76fQ4ael_yzUyrbCjrNQ",
+   "thumb": "https://i9.ytimg.com/vi/mBNQjxrhetI/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLC5MQmBJo8CJ1mb_h8ge1kCTJJmHg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -33,35 +89,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 41337,
-   "thumb": "https://i9.ytimg.com/vi/iCM9J_dL1Po/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBXTtFJG1VhKzCbH-A8Z5vyE9dWiA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "cmqviXSA9c4",
-   "title": "Moby-Dick (Part 1 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
-   "book": "moby-dick",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-13",
-   "seconds": 40591,
-   "thumb": "https://i9.ytimg.com/vi/cmqviXSA9c4/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBybAc8SShY6eJxdqhRCHggRE3GKA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "jSpoDGMWuA0",
-   "title": "War and Peace (Part 8 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
-   "book": "war-and-peace",
-   "kind": "video",
-   "part": 8,
-   "privacy": "private",
-   "published": "2026-12-13",
-   "seconds": 17473,
-   "thumb": "https://i9.ytimg.com/vi/jSpoDGMWuA0/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLAq4h-OZ26tnfffkTr7PadNjZacEA",
+   "thumb": "https://i9.ytimg.com/vi/iCM9J_dL1Po/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLARiopqOI6U7OkFF1h3TVJ1O35NwA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -75,7 +103,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 41099,
-   "thumb": "https://i9.ytimg.com/vi/p7WLEZLIh0I/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBJFJBu_kWAi7hJp0iSfa20JsnNiQ",
+   "thumb": "https://i9.ytimg.com/vi/p7WLEZLIh0I/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBRfj8vnv2suQC4KKzJR-PQPFdFvQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -89,7 +117,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 40881,
-   "thumb": "https://i9.ytimg.com/vi/JQC_4T84Dhk/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBnBV_3d-V9uzfyvzzZNqdf44umRw",
+   "thumb": "https://i9.ytimg.com/vi/JQC_4T84Dhk/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCiT52wHekiosRuWKkQBQxPO2Lv2A",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -103,7 +131,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 41343,
-   "thumb": "https://i9.ytimg.com/vi/WkJPYQvMr3A/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLA9FiP25a0KXj6hw6iz_qUQsJBMYw",
+   "thumb": "https://i9.ytimg.com/vi/WkJPYQvMr3A/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLD7R3p4FtdV6hL7Y2hDxXzqH0qsow",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -117,7 +145,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 41147,
-   "thumb": "https://i9.ytimg.com/vi/fmmebK6X5FA/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCOtHXcaTEXEfPEunwHOjZa4upJ6A",
+   "thumb": "https://i9.ytimg.com/vi/fmmebK6X5FA/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLA5oMuzYRi3yFieOD9TZQEGkFZyfA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -131,21 +159,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 40370,
-   "thumb": "https://i9.ytimg.com/vi/xYvU9sEyN9c/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBiCzfECXUpS5w3zd6GR-2vfzt4qA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "V6gyhIkWPCM",
-   "title": "War and Peace (Part 2 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
-   "book": "war-and-peace",
-   "kind": "video",
-   "part": 2,
-   "privacy": "private",
-   "published": "2026-12-13",
-   "seconds": 41115,
-   "thumb": "https://i9.ytimg.com/vi/V6gyhIkWPCM/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCldN7u_RAC99YmsqwRayLN4j0sAQ",
+   "thumb": "https://i9.ytimg.com/vi/xYvU9sEyN9c/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLDpuaECQsx2_OqzZyW1Ok5zAxvLyw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -159,21 +173,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 40317,
-   "thumb": "https://i9.ytimg.com/vi/tAz9bcmy5IE/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCerkBfGoCvC0idVNpJcV9SPG4b1g",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "8gP3dzDYJto",
-   "title": "Gitanjali by Rabindranath Tagore | Full Audiobook for Sleep | Night crickets | Black Screen",
-   "book": "gitanjali",
-   "kind": "video",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-13",
-   "seconds": 7618,
-   "thumb": "https://i9.ytimg.com/vi/8gP3dzDYJto/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLC_GdBQJ34ArNEX2gK_kV3ifB2jQg",
+   "thumb": "https://i9.ytimg.com/vi/tAz9bcmy5IE/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLC4bgN_yXXdckKtVxg6h0iBwvmT-Q",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -187,7 +187,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/UfqZ0SwtZk8/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLDcFYB2agkONIAhV-2ZYKMYny77lg",
+   "thumb": "https://i9.ytimg.com/vi/UfqZ0SwtZk8/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLA7iZ4ujM_peL5XR5LVbGwTQooiyg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -201,7 +201,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/McozNfZ02YM/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLATRiEt-PFoqxbwJ3jLvbKVkJ8q4w",
+   "thumb": "https://i9.ytimg.com/vi/McozNfZ02YM/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBiGoO20f8qgoMESn8MMUeSVzmFfw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -215,7 +215,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/-AOyHEgFQVw/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCWIHHWdU2Qg9eO0ZWpLJbiWn-3lw",
+   "thumb": "https://i9.ytimg.com/vi/-AOyHEgFQVw/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBDBFjbNPIMAeP-yPkIQbLOo85nSw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -272,7 +272,7 @@
    "published": "2026-12-13",
    "seconds": 39268,
    "thumb": "https://i.ytimg.com/vi/SaSPnlzYorg/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -355,7 +355,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/5motNFbT9Qw/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBXZG6e07sJ3Szh77zTP51cB4rA4w",
+   "thumb": "https://i9.ytimg.com/vi/5motNFbT9Qw/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLDNdglKHXY9abQ-uYTHr2TtL37-XA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -369,7 +369,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/XT-9B1bFFYs/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLAhr3LqrTiM5vscAd4-mPsq_LzGGw",
+   "thumb": "https://i9.ytimg.com/vi/XT-9B1bFFYs/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBUuklTVcYhH2tXEAuchZd1qiRU9A",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -383,7 +383,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/O6zgMN3ekwI/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLASwJ1IQTdqgPY-YzOojURwXLtc_w",
+   "thumb": "https://i9.ytimg.com/vi/O6zgMN3ekwI/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCbsQM7vm87SAO-0Oa2bavdjiPw2Q",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -397,7 +397,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/l7wHR-dthF4/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLD35M8zNCmOIHPe5VVxvJIMSaH9kQ",
+   "thumb": "https://i9.ytimg.com/vi/l7wHR-dthF4/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBPuRCY1GpHzTOzUtY9WzoUco-2pA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -411,7 +411,7 @@
    "privacy": "private",
    "published": "2026-12-13",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/oFX32mTKpBY/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCg_O3DqZ9c7Pj_BDBTYQoYlkWOXA",
+   "thumb": "https://i9.ytimg.com/vi/oFX32mTKpBY/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLArHT14MwKlH3a2-pcTELcIUTGs7g",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -692,7 +692,7 @@
    "published": "2026-12-12",
    "seconds": 40588,
    "thumb": "https://i.ytimg.com/vi/ki3MKA3nX38/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -719,7 +719,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/YdU0kADl-Ck/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBAQGbSJbg9biGV90Q3VMiOcHfZRw",
+   "thumb": "https://i9.ytimg.com/vi/YdU0kADl-Ck/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLDOnO2vuH2o-xzBgywjxFkMCrkPwA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -733,7 +733,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/wPI5-9KIjpw/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBci4AJt6QjORpXeC9d8eTAvDDTJw",
+   "thumb": "https://i9.ytimg.com/vi/wPI5-9KIjpw/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLASrWcHULrEwEItEdoNQRrYTpO1Dg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -747,7 +747,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/csCMq8eetv8/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLB5ixcULKU4PZ7JhAPBObFbn1fkuQ",
+   "thumb": "https://i9.ytimg.com/vi/csCMq8eetv8/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLDLsgdwxYyKtCZ8rh8jI-KMq2QebA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -761,7 +761,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/qbhazVME3sI/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLAobxUM2E2t9oz73UEgJsut4Wh_tQ",
+   "thumb": "https://i9.ytimg.com/vi/qbhazVME3sI/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLC2xg0NJ477ETpc9U3j3Tsvf9-TRQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -775,7 +775,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/FxSka1Sw2j0/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLDfm1PbLm-4U5lUFwNA0yjcMFmzww",
+   "thumb": "https://i9.ytimg.com/vi/FxSka1Sw2j0/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCTjOqEjXqarfqf-4DCDQ5C2xbbOg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -789,7 +789,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/78goFT-fljo/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLDYMBf_jhhG15dDWiqnXk6y3ItuzQ",
+   "thumb": "https://i9.ytimg.com/vi/78goFT-fljo/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLB2rqcqbnbQwIhrJWzYvnIeVBOZRg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -803,7 +803,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/nJ5HeLYBHlI/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLDzAlu9_efAI2Kyw2saDAVyDmjQOA",
+   "thumb": "https://i9.ytimg.com/vi/nJ5HeLYBHlI/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLBn1e0vmDhGKbGmtpyrx7SrX7rA5g",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -817,7 +817,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/PyBf8ZAYIWU/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLDvkEv-tWUA3nGP4utoUm-iv8yaDw",
+   "thumb": "https://i9.ytimg.com/vi/PyBf8ZAYIWU/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCxwGBRTRV_s5fHe0TmZeywp4i5-A",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -831,7 +831,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/2BTt45dpOt4/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBHMe7CdQvstmka0-2L3NWwAKVwxA",
+   "thumb": "https://i9.ytimg.com/vi/2BTt45dpOt4/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCk3T92aji-vHMdpwuJQbYUFPc4lQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -845,7 +845,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/sJ_S_ec8uAY/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLAkw11N0XvUgtsisoBRcQhHYZDscg",
+   "thumb": "https://i9.ytimg.com/vi/sJ_S_ec8uAY/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCx2l7YT0eYuyk6yVRw7-Co14rZaA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -859,7 +859,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/NesRFAvlObQ/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCIO_XcUisCcpg_rHK7c4Ni38XRiA",
+   "thumb": "https://i9.ytimg.com/vi/NesRFAvlObQ/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLADejy0Jm1gyTw01zyyXybmdXqgiw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -873,7 +873,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/utWLR2O3CU4/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLBmJdKEVreUxpzXSu4wd5NY79PDUA",
+   "thumb": "https://i9.ytimg.com/vi/utWLR2O3CU4/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCLGJEgLaPKpZy4dRws5MN4_UD-MA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -915,7 +915,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/4JPG0s7E2bw/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLC5s_scV6JMcA_C0BM27JwTfkFUyg",
+   "thumb": "https://i9.ytimg.com/vi/4JPG0s7E2bw/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCGRU08ehitC-3DrFlmwoChFLvGnQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -929,7 +929,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/O-h3rOlo65I/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLB5VZ1FVrPfcqPiFb3JxRI9CqWqHg",
+   "thumb": "https://i9.ytimg.com/vi/O-h3rOlo65I/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLCYF4BARMrctrm241ja00BnnwuLbQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -943,7 +943,7 @@
    "privacy": "private",
    "published": "2026-12-12",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg?sqp=COzI-dgG&rs=AOn4CLCKHczcgXR6y1ySGX-QEdnN_V-7tw",
+   "thumb": "https://i9.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg?sqp=CPSh-tgG&rs=AOn4CLC7raSHPtfoLE14ad-iwIhwK5vBcQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -958,7 +958,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/eRwmfamqnMc/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -1000,7 +1000,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/99HkLc6FnaY/mqdefault.jpg",
-   "views": 17,
+   "views": 19,
    "likes": 0,
    "comments": 0
   },
@@ -1028,7 +1028,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UWr6N9wbeUw/mqdefault.jpg",
-   "views": 13,
+   "views": 20,
    "likes": 0,
    "comments": 0
   },
@@ -1266,7 +1266,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/G-l2N1F2PoU/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -1350,7 +1350,7 @@
    "published": "2026-12-11",
    "seconds": 25138,
    "thumb": "https://i.ytimg.com/vi/H4rRk0ZqWBk/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -1560,7 +1560,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Hvh71qHGqQQ/mqdefault.jpg",
-   "views": 7,
+   "views": 9,
    "likes": 1,
    "comments": 0
   },
@@ -1574,7 +1574,7 @@
    "published": "2026-12-11",
    "seconds": 12840,
    "thumb": "https://i.ytimg.com/vi/EaAtC-wxRTc/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -1854,7 +1854,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/80I8v0BB-JY/mqdefault.jpg",
-   "views": 23,
+   "views": 25,
    "likes": 0,
    "comments": 0
   },
@@ -1966,7 +1966,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/2stfR3KE3DA/mqdefault.jpg",
-   "views": 23,
+   "views": 26,
    "likes": 1,
    "comments": 0
   },
@@ -1980,7 +1980,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/B7FhLgRdsHM/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -2244,7 +2244,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/mwl0bosrQW0/mqdefault.jpg",
-   "views": 11,
+   "views": 12,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2431,7 +2431,7 @@
    "published": "2026-12-10",
    "seconds": 22688,
    "thumb": "https://i.ytimg.com/vi/NnGb58rQTaQ/mqdefault.jpg",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "comments": 0
   },
@@ -2640,7 +2640,7 @@
    "published": "2026-12-10",
    "seconds": 41124,
    "thumb": "https://i.ytimg.com/vi/FRYtP3GMvdI/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3074,7 +3074,7 @@
    "published": "2026-12-07",
    "seconds": 34955,
    "thumb": "https://i.ytimg.com/vi/3U5mFBIA_4Q/mqdefault.jpg",
-   "views": 78,
+   "views": 80,
    "likes": 1,
    "comments": 0,
    "watch_min": 598,
@@ -3981,5 +3981,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-13T09:29:20Z"
+ "data_updated": "2026-12-13T12:35:01Z"
 }
