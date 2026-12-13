@@ -5072,12 +5072,17 @@
     "r": "audio/the-count-of-monte-cristo/064.mp3",
     "d": 2175.406,
     "t": "Chapter 54. A Flurry in Stocks"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/065.mp3",
+    "d": 1976.867,
+    "t": "Chapter 55. Major Cavalcanti"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1544.1,
-  "note": "About 46% of the book is recorded so far (through Chapter 54. A Flurry in Stocks). One more chapter is added every 12 hours."
+  "size_mb": 1567.9,
+  "note": "About 47% of the book is recorded so far (through Chapter 55. Major Cavalcanti). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
