@@ -5112,12 +5112,17 @@
     "r": "audio/the-count-of-monte-cristo/069.mp3",
     "d": 1708.915,
     "t": "Chapter 59. The Will"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/070.mp3",
+    "d": 3302.386,
+    "t": "Chapter 60. The Telegraph"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1666.2,
-  "note": "About 51% of the book is recorded so far (through Chapter 59. The Will). One more chapter is added every 12 hours."
+  "size_mb": 1705.9,
+  "note": "About 52% of the book is recorded so far (through Chapter 60. The Telegraph). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
