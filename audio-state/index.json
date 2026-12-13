@@ -864,10 +864,15 @@
     "r": "audio/moby-dick/080.mp3",
     "d": 2301.79,
     "t": "CHAPTER 81. The Pequod Meets The Virgin"
+   },
+   {
+    "r": "audio/moby-dick/081.mp3",
+    "d": 609.913,
+    "t": "CHAPTER 82. The Honour and Glory of Whaling"
    }
   ],
-  "size_mb": 898.8,
-  "note": "About 62% of the book is recorded so far (through CHAPTER 81. The Pequod Meets The Virgin). One more chapter is added every 12 hours.",
+  "size_mb": 906.3,
+  "note": "About 62% of the book is recorded so far (through CHAPTER 82. The Honour and Glory of Whaling). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
