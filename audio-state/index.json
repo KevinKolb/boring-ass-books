@@ -14242,12 +14242,17 @@
     "r": "audio/the-natural-history-of-selborne/054.mp3",
     "d": 400.974,
     "t": "MILTON"
+   },
+   {
+    "r": "audio/the-natural-history-of-selborne/055.mp3",
+    "d": 402.974,
+    "t": "Letter X"
    }
   ],
   "sample": true,
   "sd": 270,
-  "size_mb": 283.4,
-  "note": "About 55% of the book is recorded so far (through MILTON). One more chapter is added every 12 hours."
+  "size_mb": 288.4,
+  "note": "About 56% of the book is recorded so far (through Letter X). One more chapter is added every 12 hours."
  },
  "just-so-stories": {
   "parts": [
