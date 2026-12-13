@@ -789,10 +789,15 @@
     "r": "audio/moby-dick/065.mp3",
     "d": 515.086,
     "t": "CHAPTER 65. The Whale as a Dish"
+   },
+   {
+    "r": "audio/moby-dick/066.mp3",
+    "d": 342.046,
+    "t": "CHAPTER 66. The Shark Massacre"
    }
   ],
-  "size_mb": 754.7,
-  "note": "About 53% of the book is recorded so far (through CHAPTER 65. The Whale as a Dish). One more chapter is added every 12 hours.",
+  "size_mb": 759.0,
+  "note": "About 53% of the book is recorded so far (through CHAPTER 66. The Shark Massacre). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
