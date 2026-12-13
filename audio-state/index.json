@@ -13544,12 +13544,17 @@
     "r": "audio/the-moonstone/017.mp3",
     "d": 994.723,
     "t": "Chapter XI (continued)"
+   },
+   {
+    "r": "audio/the-moonstone/018.mp3",
+    "d": 2306.387,
+    "t": "Chapter XII"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 244.8,
-  "note": "About 15% of the book is recorded so far (through Chapter XI (continued)). One more chapter is added every 12 hours."
+  "size_mb": 272.6,
+  "note": "About 18% of the book is recorded so far (through Chapter XII). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
