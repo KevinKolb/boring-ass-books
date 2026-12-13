@@ -964,10 +964,15 @@
     "r": "audio/moby-dick/100.mp3",
     "d": 974.818,
     "t": "CHAPTER 101. The Decanter"
+   },
+   {
+    "r": "audio/moby-dick/101.mp3",
+    "d": 851.683,
+    "t": "CHAPTER 102. A Bower in the Arsacides"
    }
   ],
-  "size_mb": 1108.2,
-  "note": "About 75% of the book is recorded so far (through CHAPTER 101. The Decanter). One more chapter is added every 12 hours.",
+  "size_mb": 1118.6,
+  "note": "About 75% of the book is recorded so far (through CHAPTER 102. A Bower in the Arsacides). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
