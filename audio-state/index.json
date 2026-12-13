@@ -824,10 +824,15 @@
     "r": "audio/moby-dick/072.mp3",
     "d": 1932.809,
     "t": "CHAPTER 72. The Monkey-Rope"
+   },
+   {
+    "r": "audio/moby-dick/073.mp3",
+    "d": 848.19,
+    "t": "CHAPTER 74. The Sperm Whale's Head--Contrasted View"
    }
   ],
-  "size_mb": 819.4,
-  "note": "About 57% of the book is recorded so far (through CHAPTER 72. The Monkey-Rope). One more chapter is added every 12 hours.",
+  "size_mb": 829.7,
+  "note": "About 58% of the book is recorded so far (through CHAPTER 74. The Sperm Whale's Head--Contrasted View). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
