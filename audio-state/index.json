@@ -5172,12 +5172,17 @@
     "r": "audio/the-count-of-monte-cristo/077.mp3",
     "d": 2218.179,
     "t": "Chapter 67. The Office of the King\u2019s Attorney"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/078.mp3",
+    "d": 1236.201,
+    "t": "Chapter 68. A Summer Ball"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1843.7,
-  "note": "About 58% of the book is recorded so far (through Chapter 67. The Office of the King\u2019s Attorney). One more chapter is added every 12 hours."
+  "size_mb": 1858.6,
+  "note": "About 59% of the book is recorded so far (through Chapter 68. A Summer Ball). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
