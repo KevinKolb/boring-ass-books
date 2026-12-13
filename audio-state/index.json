@@ -1134,10 +1134,15 @@
     "r": "audio/moby-dick/134.mp3",
     "d": 1945.15,
     "t": "CHAPTER 133. The Chase--First Day"
+   },
+   {
+    "r": "audio/moby-dick/135.mp3",
+    "d": 1750.611,
+    "t": "CHAPTER 134. The Chase--Second Day"
    }
   ],
-  "size_mb": 1350.9,
-  "note": "About 96% of the book is recorded so far (through CHAPTER 133. The Chase--First Day). One more chapter is added every 12 hours.",
+  "size_mb": 1372.1,
+  "note": "About 97% of the book is recorded so far (through CHAPTER 134. The Chase--Second Day). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
