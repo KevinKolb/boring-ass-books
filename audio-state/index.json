@@ -5232,12 +5232,17 @@
     "r": "audio/the-count-of-monte-cristo/085.mp3",
     "d": 14.089,
     "t": "VOLUME FOUR"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/086.mp3",
+    "d": 1780.969,
+    "t": "Chapter 74. The Villefort Family Vault"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1997.0,
-  "note": "About 64% of the book is recorded so far (through VOLUME FOUR). One more chapter is added every 12 hours."
+  "size_mb": 2018.5,
+  "note": "About 65% of the book is recorded so far (through Chapter 74. The Villefort Family Vault). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
