@@ -198,7 +198,8 @@ def card(key, heading, desc, bs):
 
 def page(key, heading, title, desc, bs, img_bytes):
     """The shelf's page: link-preview tags plus a readable list of its books (each linking to its
-    book page) and a button into the home page with the filter on (/?f=<key>)."""
+    book page). People who open it go straight to the home page with the filter on (/?f=<key>,
+    Kevin 2026-12-13); link previews and anything without JavaScript read the page itself."""
     e = lambda s: html.escape(s, quote=True)
     url = f'{SITE}/{key}/'
     img = f'{SITE}/{key}/share.jpg?v={hashlib.sha1(img_bytes).hexdigest()[:8]}'
@@ -213,6 +214,7 @@ def page(key, heading, title, desc, bs, img_bytes):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>location.replace("{go}"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- {MARK}. Edit that script, not this file. -->
 <title>{e(full)}</title>
