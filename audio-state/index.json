@@ -1104,10 +1104,15 @@
     "r": "audio/moby-dick/128.mp3",
     "d": 391.321,
     "t": "CHAPTER 127. The Deck"
+   },
+   {
+    "r": "audio/moby-dick/129.mp3",
+    "d": 736.686,
+    "t": "CHAPTER 128. The Pequod Meets The Rachel"
    }
   ],
-  "size_mb": 1290.1,
-  "note": "About 91% of the book is recorded so far (through CHAPTER 127. The Deck). One more chapter is added every 12 hours.",
+  "size_mb": 1299.1,
+  "note": "About 91% of the book is recorded so far (through CHAPTER 128. The Pequod Meets The Rachel). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
