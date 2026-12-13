@@ -1354,7 +1354,10 @@
    "the-count-of-monte-cristo-part7.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/the-count-of-monte-cristo-part7.mp4",
    "The-Count-of-Monte-Cristo.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-count-of-monte-cristo/The-Count-of-Monte-Cristo.jpg"
   },
-  "thumbnail": "The-Count-of-Monte-Cristo.jpg"
+  "thumbnail": "The-Count-of-Monte-Cristo.jpg",
+  "youtube_ids": {
+   "the-count-of-monte-cristo-part1.mp4": "VuOBPOkfomY"
+  }
  },
  "the-cricket-on-the-hearth": {
   "computer": "HP_840_G10",
