@@ -4802,12 +4802,17 @@
     "r": "audio/the-count-of-monte-cristo/013.mp3",
     "d": 1687.337,
     "t": "Chapter 14. The Two Prisoners"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/014.mp3",
+    "d": 2805.641,
+    "t": "Chapter 15. Number 34 and Number 27"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 282.9,
-  "note": "About 10% of the book is recorded so far (through Chapter 14. The Two Prisoners). One more chapter is added every 12 hours."
+  "size_mb": 316.7,
+  "note": "About 11% of the book is recorded so far (through Chapter 15. Number 34 and Number 27). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
