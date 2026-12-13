@@ -969,10 +969,15 @@
     "r": "audio/moby-dick/101.mp3",
     "d": 851.683,
     "t": "CHAPTER 102. A Bower in the Arsacides"
+   },
+   {
+    "r": "audio/moby-dick/102.mp3",
+    "d": 496.286,
+    "t": "CHAPTER 103. Measurement of The Whale's Skeleton"
    }
   ],
-  "size_mb": 1118.6,
-  "note": "About 75% of the book is recorded so far (through CHAPTER 102. A Bower in the Arsacides). One more chapter is added every 12 hours.",
+  "size_mb": 1124.7,
+  "note": "About 76% of the book is recorded so far (through CHAPTER 103. Measurement of The Whale's Skeleton). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
