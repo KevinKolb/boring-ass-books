@@ -1009,10 +1009,15 @@
     "r": "audio/moby-dick/109.mp3",
     "d": 172.089,
     "t": "CARPENTER (RESUMING HIS WORK)"
+   },
+   {
+    "r": "audio/moby-dick/110.mp3",
+    "d": 491.95,
+    "t": "CHAPTER 109. Ahab and Starbuck in the Cabin"
    }
   ],
-  "size_mb": 1169.4,
-  "note": "About 79% of the book is recorded so far (through CARPENTER (RESUMING HIS WORK)). One more chapter is added every 12 hours.",
+  "size_mb": 1175.5,
+  "note": "About 80% of the book is recorded so far (through CHAPTER 109. Ahab and Starbuck in the Cabin). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
