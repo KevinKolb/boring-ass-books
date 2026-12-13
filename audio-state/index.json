@@ -5017,12 +5017,17 @@
     "r": "audio/the-count-of-monte-cristo/056.mp3",
     "d": 2446.03,
     "t": "Chapter 48. Ideology"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/057.mp3",
+    "d": 1025.689,
+    "t": "Chapter 49. Hayd\u00e9e"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1369.6,
-  "note": "About 40% of the book is recorded so far (through Chapter 48. Ideology). One more chapter is added every 12 hours."
+  "size_mb": 1382.0,
+  "note": "About 41% of the book is recorded so far (through Chapter 49. Hayd\u00e9e). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
