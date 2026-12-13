@@ -5307,12 +5307,17 @@
     "r": "audio/the-count-of-monte-cristo/094.mp3",
     "d": 1109.07,
     "t": "Chapter 80. The Accusation"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/095.mp3",
+    "d": 3086.846,
+    "t": "Chapter 81. The Room of the Retired Baker"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2204.5,
-  "note": "About 72% of the book is recorded so far (through Chapter 80. The Accusation). One more chapter is added every 12 hours."
+  "size_mb": 2241.6,
+  "note": "About 74% of the book is recorded so far (through Chapter 81. The Room of the Retired Baker). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
