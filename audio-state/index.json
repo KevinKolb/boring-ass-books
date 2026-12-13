@@ -5502,12 +5502,17 @@
     "r": "audio/the-count-of-monte-cristo/120.mp3",
     "d": 2454.066,
     "t": "Chapter 105. The Cemetery of P\u00e8re-Lachaise"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/121.mp3",
+    "d": 2896.286,
+    "t": "Chapter 106. Dividing the Proceeds"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2736.4,
-  "note": "About 91% of the book is recorded so far (through Chapter 105. The Cemetery of P\u00e8re-Lachaise). One more chapter is added every 12 hours."
+  "size_mb": 2771.3,
+  "note": "About 92% of the book is recorded so far (through Chapter 106. Dividing the Proceeds). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
