@@ -1014,10 +1014,15 @@
     "r": "audio/moby-dick/110.mp3",
     "d": 491.95,
     "t": "CHAPTER 109. Ahab and Starbuck in the Cabin"
+   },
+   {
+    "r": "audio/moby-dick/111.mp3",
+    "d": 1185.582,
+    "t": "CHAPTER 110. Queequeg in His Coffin"
    }
   ],
-  "size_mb": 1175.5,
-  "note": "About 80% of the book is recorded so far (through CHAPTER 109. Ahab and Starbuck in the Cabin). One more chapter is added every 12 hours.",
+  "size_mb": 1189.9,
+  "note": "About 80% of the book is recorded so far (through CHAPTER 110. Queequeg in His Coffin). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
