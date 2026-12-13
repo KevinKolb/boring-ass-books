@@ -226,8 +226,48 @@ def set_thumbnail(vid, jpg):
     try:
         urllib.request.urlopen(req, timeout=120).read()
         print('  thumbnail set')
+        return True
     except urllib.error.HTTPError as e:   # e.g. the channel can't use custom thumbnails yet: not worth stopping for
         print('::warning::thumbnail not set for %s (%s): %s' % (vid, e.code, e.read().decode()[:300]))
+        return False
+
+
+def mark_thumb(slug, vid, pending):
+    """Remember (or forget) a video whose custom thumbnail still has to be set, in videos.json "thumb_pending"."""
+    d = load(VIDEOS)
+    if slug not in d:
+        return
+    lst = [x for x in d[slug].get('thumb_pending', []) if x != vid] + ([vid] if pending else [])
+    if lst:
+        d[slug]['thumb_pending'] = lst
+    else:
+        d[slug].pop('thumb_pending', None)
+    save_videos(d)
+
+
+def retry_thumbnails(tmp):
+    """Set thumbnails that failed before (usually because the day's API limit ran out right after the upload).
+    The release with the original .jpg is gone by then, so it is made again from the book's cover,
+    exactly as tools/make_youtube.py makes it."""
+    pending = [(slug, vid) for slug, e in load(VIDEOS).items() for vid in e.get('thumb_pending', [])]
+    if not pending:
+        return
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import make_youtube as my
+    print('%d thumbnail(s) left over from earlier runs' % len(pending))
+    for slug, vid in pending:
+        try:
+            b = my.book_info(slug)
+            jpg = os.path.join(tmp, my.thumb_name(b['t']))
+            my.frame(my.repo_file(b['cover'], tmp), (1280, 720)).save(jpg, quality=92)
+        except BaseException as e:   # book_info exits when the book is gone
+            print('::warning::could not make the thumbnail for %s: %s' % (slug, e))
+            continue
+        print('%s: thumbnail for https://youtu.be/%s' % (slug, vid))
+        if set_thumbnail(vid, jpg):
+            args = (slug, vid, False)
+            mark_thumb(*args)
+            commit('YouTube thumbnail: %s' % slug, lambda a=args: mark_thumb(*a))
 
 
 # ---------- the work ----------
@@ -316,14 +356,17 @@ def do_video(slug, tmp):
         vid = upload(path, p['title'], p.get('description', ''), tags_of(p))
         os.remove(path)
         print('%s: on YouTube (private) https://youtu.be/%s' % (slug, vid), flush=True)
-        if thumb:
-            set_thumbnail(vid, thumb)
+        thumb_ok = set_thumbnail(vid, thumb) if thumb else True
         ids[name] = vid
         done = all(f in ids for f in files)
         args = ('video', slug, name, vid, done)
-        record(*args)
-        commit('YouTube upload (private): %s%s' % (slug, '' if len(files) == 1 else ' part %d' % (i + 1)),
-               lambda a=args: record(*a))
+
+        def redo(a=args, ok=thumb_ok):
+            record(*a)
+            if not ok:
+                mark_thumb(a[1], a[3], True)
+        redo()
+        commit('YouTube upload (private): %s%s' % (slug, '' if len(files) == 1 else ' part %d' % (i + 1)), redo)
     if thumb and os.path.exists(thumb):
         os.remove(thumb)
 
@@ -355,6 +398,11 @@ def main():
         if not os.environ.get(k):
             print('::warning::%s secret is not set yet, so nothing was uploaded.' % k)
             return
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            retry_thumbnails(tmp)
+        except Exception as e:
+            print('::warning::thumbnail retry: %s' % e)
     jobs = todo(a.kind, a.book.strip())
     if not jobs:
         print('Nothing waiting to upload.')
