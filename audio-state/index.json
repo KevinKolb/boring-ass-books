@@ -5462,12 +5462,17 @@
     "r": "audio/the-count-of-monte-cristo/115.mp3",
     "d": 1347.593,
     "t": "Chapter 100. The Apparition"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/116.mp3",
+    "d": 1068.281,
+    "t": "Chapter 101. Locusta"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2637.0,
-  "note": "About 87% of the book is recorded so far (through Chapter 100. The Apparition). One more chapter is added every 12 hours."
+  "size_mb": 2649.9,
+  "note": "About 88% of the book is recorded so far (through Chapter 101. Locusta). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
