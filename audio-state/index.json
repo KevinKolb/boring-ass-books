@@ -1109,10 +1109,15 @@
     "r": "audio/moby-dick/129.mp3",
     "d": 736.686,
     "t": "CHAPTER 128. The Pequod Meets The Rachel"
+   },
+   {
+    "r": "audio/moby-dick/130.mp3",
+    "d": 298.59,
+    "t": "CHAPTER 129. The Cabin"
    }
   ],
-  "size_mb": 1299.1,
-  "note": "About 91% of the book is recorded so far (through CHAPTER 128. The Pequod Meets The Rachel). One more chapter is added every 12 hours.",
+  "size_mb": 1302.9,
+  "note": "About 92% of the book is recorded so far (through CHAPTER 129. The Cabin). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
