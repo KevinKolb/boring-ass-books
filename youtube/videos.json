@@ -2285,7 +2285,7 @@
    "war-and-peace-part8.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "war-and-peace-part1.mp4": {
     "title": "War and Peace (Part 1 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
@@ -2328,17 +2328,6 @@
     "tags": "War and Peace, Leo Tolstoy, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, russian, historical, epic"
    }
   },
-  "download": {
-   "war-and-peace-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part1.mp4",
-   "war-and-peace-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part2.mp4",
-   "war-and-peace-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part3.mp4",
-   "war-and-peace-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part4.mp4",
-   "war-and-peace-part5.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part5.mp4",
-   "war-and-peace-part6.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part6.mp4",
-   "war-and-peace-part7.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part7.mp4",
-   "war-and-peace-part8.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/war-and-peace-part8.mp4",
-   "War-and-Peace.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-war-and-peace/War-and-Peace.jpg"
-  },
   "thumbnail": "War-and-Peace.jpg",
   "youtube_ids": {
    "war-and-peace-part1.mp4": "tAz9bcmy5IE",
@@ -2347,8 +2336,11 @@
    "war-and-peace-part4.mp4": "fmmebK6X5FA",
    "war-and-peace-part5.mp4": "WkJPYQvMr3A",
    "war-and-peace-part6.mp4": "JQC_4T84Dhk",
-   "war-and-peace-part7.mp4": "p7WLEZLIh0I"
-  }
+   "war-and-peace-part7.mp4": "p7WLEZLIh0I",
+   "war-and-peace-part8.mp4": "jSpoDGMWuA0"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
