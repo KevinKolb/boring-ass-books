@@ -5572,12 +5572,17 @@
     "r": "audio/the-count-of-monte-cristo/130.mp3",
     "d": 1219.923,
     "t": "Chapter 115. Luigi Vampa\u2019s Bill of Fare"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/131.mp3",
+    "d": 921.982,
+    "t": "Chapter 116. The Pardon"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2961.6,
-  "note": "About 98% of the book is recorded so far (through Chapter 115. Luigi Vampa\u2019s Bill of Fare). One more chapter is added every 12 hours."
+  "size_mb": 2972.8,
+  "note": "About 99% of the book is recorded so far (through Chapter 116. The Pardon). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
