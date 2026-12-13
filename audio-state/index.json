@@ -859,10 +859,15 @@
     "r": "audio/moby-dick/079.mp3",
     "d": 484.201,
     "t": "CHAPTER 80. The Nut"
+   },
+   {
+    "r": "audio/moby-dick/080.mp3",
+    "d": 2301.79,
+    "t": "CHAPTER 81. The Pequod Meets The Virgin"
    }
   ],
-  "size_mb": 871.0,
-  "note": "About 60% of the book is recorded so far (through CHAPTER 80. The Nut). One more chapter is added every 12 hours.",
+  "size_mb": 898.8,
+  "note": "About 62% of the book is recorded so far (through CHAPTER 81. The Pequod Meets The Virgin). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
