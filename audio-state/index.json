@@ -949,10 +949,15 @@
     "r": "audio/moby-dick/097.mp3",
     "d": 548.611,
     "t": "CHAPTER 98. Stowing Down and Clearing Up"
+   },
+   {
+    "r": "audio/moby-dick/098.mp3",
+    "d": 1275.513,
+    "t": "CHAPTER 99. The Doubloon"
    }
   ],
-  "size_mb": 1063.9,
-  "note": "About 72% of the book is recorded so far (through CHAPTER 98. Stowing Down and Clearing Up). One more chapter is added every 12 hours.",
+  "size_mb": 1079.4,
+  "note": "About 73% of the book is recorded so far (through CHAPTER 99. The Doubloon). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
