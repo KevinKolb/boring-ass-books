@@ -804,10 +804,15 @@
     "r": "audio/moby-dick/068.mp3",
     "d": 649.422,
     "t": "CHAPTER 68. The Blanket"
+   },
+   {
+    "r": "audio/moby-dick/069.mp3",
+    "d": 243.241,
+    "t": "CHAPTER 69. The Funeral"
    }
   ],
-  "size_mb": 771.9,
-  "note": "About 53% of the book is recorded so far (through CHAPTER 68. The Blanket). One more chapter is added every 12 hours.",
+  "size_mb": 775.0,
+  "note": "About 54% of the book is recorded so far (through CHAPTER 69. The Funeral). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
