@@ -418,7 +418,7 @@
    "grimms-fairy-tales-part2.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "grimms-fairy-tales-part1.mp4": {
     "title": "Grimms\u2019 Fairy Tales (Part 1 of 2) by The Brothers Grimm | Audiobook for Sleep | Night train",
@@ -431,15 +431,13 @@
     "tags": "Grimms\u2019 Fairy Tales, The Brothers Grimm, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, children, fairy tales, dark"
    }
   },
-  "download": {
-   "grimms-fairy-tales-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/grimms-fairy-tales-part1.mp4",
-   "grimms-fairy-tales-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/grimms-fairy-tales-part2.mp4",
-   "Grimms-Fairy-Tales.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-grimms-fairy-tales/Grimms-Fairy-Tales.jpg"
-  },
   "thumbnail": "Grimms-Fairy-Tales.jpg",
   "youtube_ids": {
-   "grimms-fairy-tales-part1.mp4": "SaSPnlzYorg"
-  }
+   "grimms-fairy-tales-part1.mp4": "SaSPnlzYorg",
+   "grimms-fairy-tales-part2.mp4": "-d6tGG2UVNM"
+  },
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
