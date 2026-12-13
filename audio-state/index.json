@@ -934,10 +934,15 @@
     "r": "audio/moby-dick/094.mp3",
     "d": 271.193,
     "t": "CHAPTER 95. The Cassock"
+   },
+   {
+    "r": "audio/moby-dick/095.mp3",
+    "d": 969.027,
+    "t": "CHAPTER 96. The Try-Works"
    }
   ],
-  "size_mb": 1043.6,
-  "note": "About 71% of the book is recorded so far (through CHAPTER 95. The Cassock). One more chapter is added every 12 hours.",
+  "size_mb": 1055.4,
+  "note": "About 71% of the book is recorded so far (through CHAPTER 96. The Try-Works). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
