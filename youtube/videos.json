@@ -380,7 +380,7 @@
    "gitanjali.mp4"
   ],
   "made": "2026-12-12",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "gitanjali.mp4": {
     "title": "Gitanjali by Rabindranath Tagore | Full Audiobook for Sleep | Night crickets | Black Screen",
@@ -388,11 +388,12 @@
     "tags": "Gitanjali, Rabindranath Tagore, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, poetry, spiritual, short"
    }
   },
-  "download": {
-   "gitanjali.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gitanjali/gitanjali.mp4",
-   "Gitanjali.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-gitanjali/Gitanjali.jpg"
+  "thumbnail": "Gitanjali.jpg",
+  "youtube_ids": {
+   "gitanjali.mp4": "8gP3dzDYJto"
   },
-  "thumbnail": "Gitanjali.jpg"
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "great-expectations": {
   "computer": "HP_840_G10",
