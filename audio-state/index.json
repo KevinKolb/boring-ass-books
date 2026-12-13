@@ -1084,10 +1084,15 @@
     "r": "audio/moby-dick/124.mp3",
     "d": 640.105,
     "t": "CHAPTER 123. The Musket"
+   },
+   {
+    "r": "audio/moby-dick/125.mp3",
+    "d": 660.115,
+    "t": "CHAPTER 124. The Needle"
    }
   ],
-  "size_mb": 1261.0,
-  "note": "About 87% of the book is recorded so far (through CHAPTER 123. The Musket). One more chapter is added every 12 hours.",
+  "size_mb": 1269.1,
+  "note": "About 88% of the book is recorded so far (through CHAPTER 124. The Needle). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 295
  },
