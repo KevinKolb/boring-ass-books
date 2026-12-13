@@ -4877,12 +4877,17 @@
     "r": "audio/the-count-of-monte-cristo/028.mp3",
     "d": 15.795,
     "t": "VOLUME TWO"
+   },
+   {
+    "r": "audio/the-count-of-monte-cristo/029.mp3",
+    "d": 1300.675,
+    "t": "Chapter 28. The Prison Register"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 630.2,
-  "note": "About 18% of the book is recorded so far (through VOLUME TWO). One more chapter is added every 12 hours."
+  "size_mb": 645.9,
+  "note": "About 19% of the book is recorded so far (through Chapter 28. The Prison Register). One more chapter is added every 12 hours."
  },
  "crime-and-punishment": {
   "parts": [
