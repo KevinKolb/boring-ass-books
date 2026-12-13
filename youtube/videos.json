@@ -1277,7 +1277,7 @@
    "the-consolation-of-philosophy.mp4"
   ],
   "made": "2026-12-13",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-consolation-of-philosophy.mp4": {
     "title": "The Consolation of Philosophy by Boethius | Full Audiobook for Sleep | Wind | Black Screen",
@@ -1285,11 +1285,12 @@
     "tags": "The Consolation of Philosophy, Boethius, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, philosophy, ancient, calm"
    }
   },
-  "download": {
-   "the-consolation-of-philosophy.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-consolation-of-philosophy/the-consolation-of-philosophy.mp4",
-   "The-Consolation-of-Philosophy.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-consolation-of-philosophy/The-Consolation-of-Philosophy.jpg"
+  "thumbnail": "The-Consolation-of-Philosophy.jpg",
+  "youtube_ids": {
+   "the-consolation-of-philosophy.mp4": "zPJ83350ems"
   },
-  "thumbnail": "The-Consolation-of-Philosophy.jpg"
+  "uploaded_on": "2026-12-13",
+  "private": true
  },
  "the-cricket-on-the-hearth": {
   "computer": "HP_840_G10",
