@@ -401,6 +401,7 @@ header.nav{display:none}
 .dlhero .dlfulltx{color:var(--ink);font-size:.95rem;max-width:320px}.dlhero .dlamb2{font-size:.86rem;color:var(--gold)}
 .dlbig.dlbook svg{margin-left:0;width:44px;height:44px}
 .dlnow{font:800 1.15rem Inter,sans-serif;letter-spacing:.16em;color:var(--ink)}.dlamb{font-size:.88rem;line-height:1.35;color:var(--mute);max-width:280px}.dlmore{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 -16px;padding:10px 16px 12px;border-top:1px solid rgba(255,255,255,.1)}.dlmore:empty{display:none}.dlsm{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;font:600 .85rem Inter,sans-serif;color:var(--mute);text-decoration:none;cursor:pointer}.dlsm svg{width:18px;height:18px}.dlsm b{font-weight:800;color:var(--ink)}.dlsm:hover{color:var(--ink)}.dlsm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.dlsm.dlx{opacity:.55}
+.dadapt{margin:4px 0 0;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:14px 16px 12px}.dadapt h3{margin:0 0 2px;font-size:1.05rem}.dadapt .dasub{margin:0 0 10px;color:var(--mute);font-size:.85rem}.dagrp{margin:10px 0 0}.dagrp h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}.dalist{display:flex;flex-wrap:wrap;gap:8px}.dalist a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:.88rem;line-height:1.25}.dalist a:hover{background:rgba(255,255,255,.1);border-color:rgba(242,208,140,.5)}.dalist a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dalist a svg{flex:none;opacity:.7}.dadisc{margin:12px 0 0;color:var(--mute);font-size:.75rem}
 .dlrows{display:flex;flex-direction:column;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:0 16px;overflow:hidden}
 .dlr{display:flex;align-items:center;gap:14px;margin:0 -16px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);text-decoration:none;color:inherit;cursor:pointer}.dlr:hover{background:rgba(255,255,255,.06)}.dlr:hover .dli{filter:brightness(1.15)}.dlr:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.dlh{display:flex;align-items:center;gap:12px;padding:14px 0 10px;color:var(--ink)}.dlh h3{margin:0;font:700 1.75rem Fraunces,Georgia,serif}.dlcard{cursor:pointer;transition:background .15s,border-color .15s}.dlcard:hover{background:rgba(255,255,255,.07);border-color:var(--gold)}.dlcard:hover .dlbig{filter:brightness(1.08)}
 .dlr:has(.dplus){gap:8px}.dlr:has(.dplus) .dli{width:44px;height:44px}.dlr:has(.dplus) .dli svg{width:20px;height:20px}.dlr:has(.dplus) .dlt{margin-left:6px}.dplus{flex:none;margin:0;font:700 1.25rem Inter,sans-serif;color:var(--gold)}.dli{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#0a0f26;background:var(--gold);border:0}
@@ -1034,6 +1035,17 @@ document.addEventListener("keydown",e=>{if(ply.hidden)return;if(e.key==="Escape"
 window.addEventListener("pagehide",pSave);
 
 const bookHash=i=>"#book/"+slug(BOOKS[i].t);
+const AMZ_TAG="thegamebureau-20";let ADAPT=null;
+async function adaptFor(b){try{if(!ADAPT)ADAPT=await (await fetch("assets/adaptations.json")).json()}catch(e){ADAPT={}}return ADAPT[b.t]||[]}
+async function showAdapt(i,b){const rows=await adaptFor(b);if(!rows.length||dlg.dataset.i!=String(i))return;
+  const K={F:"Movies",T:"TV",M:"Music & stage",G:"Graphic novels & comics",A:"Special editions",K:"For kids",X:"Related reads, games & gifts"},ord="FTMGAKX",grp={};
+  rows.forEach(r=>{const [k,l,q]=r.split("|");(grp[k]=grp[k]||[]).push([l,q||l])});
+  const ar='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const u=q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag="+AMZ_TAG;
+  const h=`<section class="dadapt" aria-labelledby="dadaptH"><h3 id="dadaptH">Other adaptations and related media</h3><p class="dasub">Films, shows, comics and more inspired by <i>${esc(b.t)}</i>, on Amazon.</p>`
+    +[...ord].filter(k=>grp[k]).map(k=>`<div class="dagrp"><h4>${K[k]}</h4><div class="dalist">${grp[k].map(([l,q])=>`<a href="${esc(u(q))}" target="_blank" rel="sponsored noopener">${esc(l)}${ar}</a>`).join("")}</div></div>`).join("")
+    +`<p class="dadisc">As an Amazon Associate, Boring Ass Books earns from qualifying purchases.</p></section>`;
+  const box=$("#dbody .dopt");if(box&&!box.querySelector(".dadapt"))box.insertAdjacentHTML("beforeend",h)}
 function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
@@ -1092,7 +1104,7 @@ function openBook(i,fmt,noPush){
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)} by ${esc(b.a)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${yl(b.y)}</p><p class="hook">${esc(b.h)}</p><button type="button" class="bshare" aria-label="Share ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div></header>
     ${dopt}`;
-  dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();
+  dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();showAdapt(i,b);
   {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,b.h||"",b.t)}
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
