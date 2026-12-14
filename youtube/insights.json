@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:22:41Z",
+ "updated": "2026-12-14T09:35:18Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -10,6 +10,20 @@
   "videos": 238
  },
  "videos": [
+  {
+   "id": "PW3HdsXRn9U",
+   "title": "Can't sleep? The Count of Monte Cristo by Alexandre Dumas, read slowly #shorts",
+   "book": "the-count-of-monte-cristo",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-14",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/PW3HdsXRn9U/mqdefault.jpg?sqp=CMTw_tgG&rs=AOn4CLBJ4BM20-ws5BsGTDOdlw9q5QiePA",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "2bjkhCeS0AY",
    "title": "The Count of Monte Cristo (Part 5 of 7) by Alexandre Dumas | Audiobook for Sleep | Wind",
@@ -118,7 +132,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg",
-   "views": 2,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -202,7 +216,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/wPI5-9KIjpw/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -314,7 +328,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/XT-9B1bFFYs/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -342,7 +356,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/FxSka1Sw2j0/mqdefault.jpg",
-   "views": 1,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -697,20 +711,6 @@
    "comments": 0
   },
   {
-   "id": "V6gyhIkWPCM",
-   "title": "War and Peace (Part 2 of 8) by Leo Tolstoy | Audiobook for Sleep | Night train",
-   "book": "war-and-peace",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-13",
-   "seconds": 41115,
-   "thumb": "https://i.ytimg.com/vi/V6gyhIkWPCM/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "g1aNAk7zXIU",
    "title": "Can't sleep? Persuasion by Jane Austen, read slowly #shorts",
    "book": "persuasion",
@@ -958,6 +958,20 @@
    "published": "2026-12-12",
    "seconds": 39915,
    "thumb": "https://i.ytimg.com/vi/-xgL5TPAH18/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "fllw-5m3e8o",
+   "title": "The Interpretation of Dreams (Part 2 of 3) by Sigmund Freud | Audiobook for Sleep | Outer Space",
+   "book": "the-interpretation-of-dreams",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-12",
+   "seconds": 40505,
+   "thumb": "https://i.ytimg.com/vi/fllw-5m3e8o/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -1251,27 +1265,6 @@
    "shares": 0,
    "views28": 3,
    "watch28_min": 0
-  },
-  {
-   "id": "gY6KanhkbCI",
-   "title": "Can't sleep? Cranford by Elizabeth Gaskell, read slowly #shorts",
-   "book": "cranford",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 60,
-   "thumb": "https://i.ytimg.com/vi/gY6KanhkbCI/mqdefault.jpg",
-   "views": 8,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 2,
-   "avg_sec": 32,
-   "avg_pct": 54.6,
-   "subs": 0,
-   "shares": 0,
-   "views28": 5,
-   "watch28_min": 2
   },
   {
    "id": "6gGsib0RutU",
@@ -1932,27 +1925,6 @@
    "comments": 0
   },
   {
-   "id": "JRK73IhnWxs",
-   "title": "Wuthering Heights (Part 2 of 2) by Emily Brontë | Audiobook for Sleep | Deep hum",
-   "book": "wuthering-heights",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 17618,
-   "thumb": "https://i.ytimg.com/vi/JRK73IhnWxs/mqdefault.jpg",
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
-   "subs": 0,
-   "shares": 0,
-   "views28": 1,
-   "watch28_min": 0
-  },
-  {
    "id": "SWxG73G-7d0",
    "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
    "book": "the-science-of-getting-rich",
@@ -1976,7 +1948,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Z5aihPvROzM/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2186,7 +2158,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/2stfR3KE3DA/mqdefault.jpg",
-   "views": 28,
+   "views": 29,
    "likes": 1,
    "comments": 0,
    "watch_min": 2,
@@ -2347,7 +2319,7 @@
    "published": "2026-12-11",
    "seconds": 27276,
    "thumb": "https://i.ytimg.com/vi/I7ZSD4SnRHc/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -4140,16 +4112,6 @@
    "watch_min": 0
   },
   {
-   "term": "alice in wonderland pool of tears",
-   "views": 2,
-   "watch_min": 0
-  },
-  {
-   "term": "anne of green gables audiobook",
-   "views": 2,
-   "watch_min": 0
-  },
-  {
    "term": "audiobooks dark screen",
    "views": 2,
    "watch_min": 0
@@ -4166,6 +4128,16 @@
   },
   {
    "term": "carmilla audiobook",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "dark screen audiobooks",
+   "views": 2,
+   "watch_min": 0
+  },
+  {
+   "term": "dorian gray",
    "views": 2,
    "watch_min": 0
   }
@@ -4205,5 +4177,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-14T08:22:41Z"
+ "data_updated": "2026-12-14T09:35:18Z"
 }
