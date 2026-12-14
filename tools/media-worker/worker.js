@@ -10,6 +10,7 @@
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
 //   POST /newsletter  {email}            public   newsletter sign-up; see the Newsletter section below
+//   GET  /newsletter/list                admin    subscribers for admin/newsletter.html; needs  Authorization: Bearer <Kevin's GitHub key>
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
@@ -314,6 +315,40 @@ async function nlError(env, msg) {
   await env.MEDIA.put('newsletter-status/last-error.json', JSON.stringify({ at: new Date().toISOString(), error: msg }),
     { httpMetadata: { contentType: 'application/json' } });
 }
+// Admin list: the caller proves who they are with the same GitHub key the admin pages already keep (localStorage bab_gh).
+// GitHub is asked whose key it is; only logins in ADMIN_LOGINS (default KevinKolb) get the list. Answers are cached 10 minutes.
+const adminCache = new Map();
+async function isAdmin(env, req) {
+  const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!tok) return false;
+  const h = await sha('adm|' + tok), c = adminCache.get(h);
+  if (c && Date.now() - c.at < 600000) return c.ok;
+  let ok = false;
+  try {
+    const r = await fetch('https://api.github.com/user', { headers: { authorization: 'Bearer ' + tok, 'user-agent': 'bab-media-gate', accept: 'application/vnd.github+json' } });
+    if (r.ok) { const u = await r.json(); ok = (env.ADMIN_LOGINS || 'KevinKolb').split(',').map((x) => x.trim().toLowerCase()).includes(String(u.login || '').toLowerCase()); }
+  } catch (e) {}
+  adminCache.set(h, { at: Date.now(), ok });
+  return ok;
+}
+async function nlList(env, req) {
+  if (!(await isAdmin(env, req))) return json({ error: 'That GitHub key isn’t allowed to see subscribers.' }, 403);
+  const keys = [];
+  let cursor;
+  do {
+    const l = await env.MEDIA.list({ prefix: 'newsletter/', cursor, limit: 1000 });
+    for (const o of l.objects) keys.push(o.key);
+    cursor = l.truncated ? l.cursor : null;
+  } while (cursor && keys.length < 5000);
+  const subs = [];
+  for (let i = 0; i < keys.length; i += 50) {
+    const part = await Promise.all(keys.slice(i, i + 50).map(async (k) => { const o = await env.MEDIA.get(k); return o ? o.json().catch(() => null) : null; }));
+    for (const r of part) if (r && r.email) subs.push({ email: r.email, at: r.at || '', from: r.from || '', welcomed: r.welcomed || '' });
+  }
+  subs.sort((a, b) => (b.at > a.at ? 1 : -1));
+  const st = await env.MEDIA.get('newsletter-status/last-error.json');
+  return json({ ok: true, resend: !!env.RESEND_KEY, lastError: st ? await st.json().catch(() => null) : null, subscribers: subs });
+}
 async function nlStatus(env) {
   const o = await env.MEDIA.get('newsletter-status/last-error.json');
   return json({ ok: true, resend: !!env.RESEND_KEY, cfEmailBinding: !!(env.EMAIL && env.EMAIL.send),
@@ -377,7 +412,8 @@ export default {
 
     if (path.startsWith('/members/')) return membersRoute(env, req, url, path);
 
-    if (req.method === 'GET' && path === '/newsletter') return nlStatus(env);   // lets the site show the sign-up box only once this Worker is live
+    if (req.method === 'GET' && path === '/newsletter') return nlStatus(env);
+    if (req.method === 'GET' && path === '/newsletter/list') { try { return await nlList(env, req); } catch (e) { return json({ error: String(e.message || e) }, 502); } }   // lets the site show the sign-up box only once this Worker is live
     if (req.method === 'POST' && path === '/newsletter') {
       try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
     }
