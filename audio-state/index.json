@@ -14829,12 +14829,17 @@
     "r": "audio/the-moonstone/068.mp3",
     "d": 412.926,
     "t": "Seventh Narrative"
+   },
+   {
+    "r": "audio/the-moonstone/069.mp3",
+    "d": 408.067,
+    "t": "Eighth Narrative"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 1175.2,
-  "note": "About 98% of the book is recorded so far (through Seventh Narrative). One more chapter is added every 12 hours."
+  "size_mb": 1180.2,
+  "note": "About 99% of the book is recorded so far (through Eighth Narrative). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
