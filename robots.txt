@@ -1,8 +1,12 @@
 # Boring Ass Books: search engines, AI assistants and link-preview bots are welcome.
 # Kevin (2026-12-11): help people find the site on Google and in AI answers.
+# The admin pages and the download pages under /get/ carry a noindex tag, so Google may
+# crawl them only to learn to leave them out of search (a robots.txt block would hide that
+# tag and leave them listed as "Indexed, though blocked by robots.txt"). The downloadable
+# files themselves can't carry a tag, so they stay blocked.
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /get/
+Disallow: /get/*.pdf$
+Disallow: /get/*.epub$
 
 Sitemap: https://boringassbooks.com/sitemap.xml
