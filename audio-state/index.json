@@ -12565,12 +12565,17 @@
     "r": "audio/the-diary-of-samuel-pepys/138.mp3",
     "d": 1705.227,
     "t": "December 1665 (continued)"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/139.mp3",
+    "d": 2961.075,
+    "t": "January 1665-1666"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3778.9,
-  "note": "About 65% of the book is recorded so far (through December 1665 (continued)). One more chapter is added every 12 hours."
+  "size_mb": 3814.6,
+  "note": "About 65% of the book is recorded so far (through January 1665-1666). One more chapter is added every 12 hours."
  },
  "little-women": {
   "parts": [
