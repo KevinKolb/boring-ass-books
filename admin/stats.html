@@ -46,11 +46,24 @@ tfoot td{color:var(--mute);background:#0c1320;font-weight:500}
 .grid2 h2{margin-top:22px}
 .small{color:var(--mute);font-size:13px}
 @media(max-width:600px){td img{width:72px}td.t{min-width:200px}h1{font-size:26px}}
+td img.cv{width:34px;aspect-ratio:2/3}
+.ok{color:var(--good)}.no{color:var(--mute)}
 </style></head><body><main>
 <div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
 <h1>Stats</h1>
-<p class="sub">The website and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
+<p class="sub">Books, the website and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
 <div id="keybox" class="hint" hidden><b>One-time setup on this device.</b> The Refresh button starts a job on GitHub, so it needs a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a> (repository boring-ass-books only, permission Actions: Read and write) and paste it here. <input type="password" placeholder="github_pat_..." autocomplete="off"> <button class="btn">Save key</button></div>
+
+<h2 class="big">Books</h2>
+<p class="sub" id="bsub">Loading…</p>
+<div class="tiles" id="btiles"></div>
+<h2>Every book</h2>
+<p class="small">Live means it's playable on the site (it has audio and your cover). YouTube views add up every video and Short made from the book. Site visits count visits to the book's own page (boringassbooks.com/books/…) in the last 30 days, blank until Cloudflare has seen any.</p>
+<div class="filters">
+  <input id="bq" type="search" placeholder="Search title or author">
+  <button data-bf="all" aria-pressed="true">All</button><button data-bf="live">Live</button><button data-bf="wait">Not live yet</button><button data-bf="rec">Audio recording</button><button data-bf="noyt">No video yet</button><button data-bf="sale">eBook for sale</button>
+</div>
+<div class="tw" id="bt"></div>
 
 <h2 class="big">Website</h2>
 <p class="sub" id="wsub">Loading…</p>
@@ -205,6 +218,50 @@ function renderW(){var e=W.error;
 function loadW(){return fetch(RAW+'stats/website.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()})
   .then(function(j){W=j;renderW()},function(){W={error:'setup',days:30,updated:new Date().toISOString()};renderW();$('wsub').textContent='No website numbers yet.'})}
 
+// ---------- Books (site book list + recordings + YouTube + site visits) ----------
+var BK=[],BF='all',BQ='';
+function bkPct(e){if(!e||!(e.parts||[]).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var m=/About (\d+)%/.exec(e.note||'');return m?+m[1]:0}
+function yes(b,t){return b?'<span class="ok">'+(t||'Yes')+'</span>':'<span class="no">–</span>'}
+var BT=new Table($('bt'),[
+  {k:'cover',label:'',val:function(r){return r.n},fmt:function(r){return'<img class="cv" loading="lazy" src="/'+esc(r.cover)+'" alt="">'}},
+  {k:'t',label:'Book',cls:'t',fmt:function(r){return'<a href="/books/'+esc(r.slug)+'/">'+esc(r.t)+'</a><br><span class="small">'+esc(r.a)+(r.y?', '+r.y:'')+'</span>'}},
+  {k:'cat',label:'Shelf'},
+  {k:'live',label:'Live',val:function(r){return r.live?1:0},fmt:function(r){return r.live?'<span class="ok">Live</span>':'<span class="no">'+(r.needsCover?'Needs cover':'Needs audio')+'</span>'}},
+  num('pct','Audio',function(r){return r.pct?r.pct+'%':'<span class="no">–</span>'}),
+  num('hours','Audio hours',function(r){return r.hours?fmt(r.hours,1):''}),
+  num('vids','Videos',function(r){return r.vids?fmt(r.vids):'<span class="no">–</span>'}),
+  num('shorts','Shorts',function(r){return r.shorts?fmt(r.shorts):'<span class="no">–</span>'}),
+  barCol('ytv','YouTube views',function(){return BMAX}),
+  num('visits','Site visits',function(r){return r.visits==null?'':fmt(r.visits)}),
+  {k:'ebook',label:'eBook',val:function(r){return r.ebook?1:0},fmt:function(r){return yes(r.ebook,'For sale')}},
+  {k:'print',label:'Print',val:function(r){return r.print?1:0},fmt:function(r){return yes(r.print,'Listed')}}
+],'n',false,function(rows){var s=function(k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)},c=function(k){return rows.filter(function(r){return r[k]}).length};
+  return'<td></td><td>'+rows.length+' shown</td><td></td><td>'+c('live')+' live</td><td></td><td class="n">'+fmt(s('hours'),1)+'</td><td class="n">'+fmt(s('vids'))+'</td><td class="n">'+fmt(s('shorts'))+'</td><td class="n">'+fmt(s('ytv'))+'</td><td class="n">'+(rows.some(function(r){return r.visits!=null})?fmt(s('visits')):'')+'</td><td>'+c('ebook')+'</td><td>'+c('print')+'</td>'});
+var BMAX=0;
+function drawBooks(){var q=BQ.toLowerCase();
+  BT.set(BK.filter(function(r){return(BF==='all'||(BF==='live'&&r.live)||(BF==='wait'&&!r.live)||(BF==='rec'&&r.pct>0&&r.pct<100)||(BF==='noyt'&&!r.vids)||(BF==='sale'&&r.ebook))&&(!q||(r.t+' '+r.a).toLowerCase().indexOf(q)>=0)}))}
+function renderB(books,ix,yt,web){
+  var V=(yt&&yt.videos)||[],pages={};((web&&web.pages)||[]).forEach(function(p){var m=/^\/books\/([^/]+)/.exec(p.requestPath||'');if(m)pages[m[1]]=(pages[m[1]]||0)+(p.visits||0)});
+  var hasPages=Object.keys(pages).length>0;   // the site is one page, so book pages only show up once visitors open /books/<slug>/ links
+  BK=books.map(function(b,i){var mm=/books\/([^/]+)\//.exec(b.cover||''),slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),e=ix[slug],bu=b.buy||{};
+    var mine=V.filter(function(v){return v.book===slug});
+    return{n:i+1,slug:slug,t:b.t,a:b.a||'',y:b.y,cover:b.cover,cat:(b.tags||[])[0]||'',needsCover:!!b.needsCover,
+      live:!b.needsCover&&(!!(e&&(e.parts||[]).length)||!b.needsAudio),pct:bkPct(e),hours:e?(e.parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600:0,
+      vids:mine.filter(function(v){return v.kind==='video'}).length,shorts:mine.filter(function(v){return v.kind==='short'}).length,
+      ytv:mine.reduce(function(a,v){return a+(v.views||0)},0),visits:hasPages?(pages[slug]||0):null,
+      ebook:!!(bu.pdf||bu.epub),print:!!(bu.paperback||bu.hardcover||bu.amazon)}});
+  BMAX=Math.max.apply(null,BK.map(function(r){return r.ytv}).concat(0));
+  var c=function(f){return BK.filter(f).length},hrsT=BK.reduce(function(a,r){return a+r.hours},0);
+  $('btiles').innerHTML=[[fmt(BK.length),'Books'],[fmt(c(function(r){return r.live})),'Live on the site'],[fmt(c(function(r){return r.pct===100})),'Audio complete'],[fmt(hrsT,0),'Hours of audio'],[fmt(c(function(r){return r.vids})),'With a full video'],[fmt(c(function(r){return r.shorts})),'With a Short'],[fmt(c(function(r){return r.ebook})),'eBook for sale'],[fmt(c(function(r){return r.print})),'In print']]
+    .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+  $('bsub').textContent='From the site’s book list, the recordings and YouTube. Live as of this page load.';
+  drawBooks()}
+function getJ(u){return fetch(RAW+u+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return u.slice(-5)==='.json'?r.json():r.text()})}
+function loadB(){return Promise.all([getJ('index.html'),getJ('audio-state/index.json').catch(function(){return{}}),getJ('youtube/insights.json').catch(function(){return null}),getJ('stats/website.json').catch(function(){return null})])
+  .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);renderB(m?JSON.parse(m[1]):[],r[1],r[2],r[3])},function(){$('bsub').textContent='Could not load the book list. Try reloading.'})}
+$('bq').oninput=function(){BQ=this.value;drawBooks()};
+document.querySelectorAll('[data-bf]').forEach(function(b){b.onclick=function(){BF=b.dataset.bf;document.querySelectorAll('[data-bf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawBooks()}});
+
 $('q').oninput=function(){Q=this.value;drawVideos()};
 document.querySelectorAll('[data-k]').forEach(function(b){if(b.tagName!=='BUTTON')return;b.onclick=function(){KIND=b.dataset.k;document.querySelectorAll('button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawVideos()}});
 document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){PRIV=b.dataset.p;document.querySelectorAll('[data-p]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawVideos()}});
@@ -215,10 +272,10 @@ function refresh(){var b=$('refresh'),m=$('rmsg');b.disabled=true;m.textContent=
   fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/youtube-insights.yml/dispatches',{method:'POST',
     headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main'})})
   .then(function(r){if(!r.ok){var e=new Error(r.status);e.status=r.status;throw e}
-    m.textContent='Fetching fresh numbers, about a minute…';var n=0,t=setInterval(function(){n++;load().then(loadW).then(function(){if(D&&D.updated!==was){clearInterval(t);m.textContent='Updated ✓';b.disabled=false}else if(n>12){clearInterval(t);m.textContent='Still working. Reload the page in a minute.';b.disabled=false}})},15000)},
+    m.textContent='Fetching fresh numbers, about a minute…';var n=0,t=setInterval(function(){n++;load().then(loadW).then(loadB).then(function(){if(D&&D.updated!==was){clearInterval(t);m.textContent='Updated ✓';b.disabled=false}else if(n>12){clearInterval(t);m.textContent='Still working. Reload the page in a minute.';b.disabled=false}})},15000)},
    function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}m.textContent='That GitHub key did not work. Paste a new one.';$('keybox').hidden=false}else m.textContent='Could not reach GitHub. Try again in a moment.'})}
 $('refresh').onclick=function(){if(ghTok())refresh();else{$('keybox').hidden=false;$('keybox').querySelector('input').focus()}};
 $('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;refresh()};
-load();loadW();
+load();loadW();loadB();
 </script>
 </body></html>
