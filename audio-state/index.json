@@ -14784,12 +14784,17 @@
     "r": "audio/the-moonstone/061.mp3",
     "d": 570.025,
     "t": "Chapter I (continued)"
+   },
+   {
+    "r": "audio/the-moonstone/062.mp3",
+    "d": 8.041,
+    "t": "Sixth Narrative"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 1141.2,
-  "note": "About 96% of the book is recorded so far (through Chapter I (continued)). One more chapter is added every 12 hours."
+  "size_mb": 1141.4,
+  "note": "About 96% of the book is recorded so far (through Sixth Narrative). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
