@@ -14844,12 +14844,17 @@
     "r": "audio/the-moonstone/070.mp3",
     "d": 7.315,
     "t": "Epilogue"
+   },
+   {
+    "r": "audio/the-moonstone/071.mp3",
+    "d": 189.646,
+    "t": "I"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 1180.4,
-  "note": "About 99% of the book is recorded so far (through Epilogue). One more chapter is added every 12 hours."
+  "size_mb": 1182.8,
+  "note": "About 99% of the book is recorded so far (through I). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
