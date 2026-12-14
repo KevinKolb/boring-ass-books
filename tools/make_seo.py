@@ -11,7 +11,7 @@ as the site). The "Book share previews" GitHub Action runs this after the share 
 day, so a book shows up here on its own once its first audio lands.
   --check   exit 1 if any of these files is missing or out of date (writes nothing)
 """
-import os, re, sys
+import html, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_common as seo  # noqa: E402
@@ -112,11 +112,20 @@ def llms(bs, rec):
     return '\n'.join(L) + '\n'
 
 
+def home_footer():
+    """index.html with its footer "Browse" links set to every home page filter, so a new category shows up there too."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    links = ' · '.join(['<a href="/books/">All books</a>'] +
+                       [f'<a href="/{k}/">{html.escape(label)}</a>' for _, k, label in seo.filters()])
+    return re.sub(r'(<nav class="footlinks" aria-label="Browse">).*?(</nav>)', lambda m: m.group(1) + links + m.group(2), s, count=1, flags=re.S)
+
+
 def main():
     check = '--check' in sys.argv[1:]
     rec = seo.audio()
     bs = sorted((b for b in seo.books() if seo.published(b, rec)), key=lambda b: tkey(b['t']))
-    want = {'books/index.html': all_books_page(bs), 'sitemap.xml': sitemap(bs), 'llms.txt': llms(bs, rec)}
+    want = {'books/index.html': all_books_page(bs), 'sitemap.xml': sitemap(bs), 'llms.txt': llms(bs, rec),
+            'index.html': home_footer()}
     stale = []
     for name, text in want.items():
         p = os.path.join(ROOT, name)
@@ -130,7 +139,7 @@ def main():
     if check and stale:
         print('Out of date (run python3 tools/make_seo.py):', *stale, sep='\n  ')
         sys.exit(1)
-    print(f'{"would update" if check else "updated"}: {", ".join(stale)}' if stale else 'ok: sitemap, llms.txt and /books/ are up to date')
+    print(f'{"would update" if check else "updated"}: {", ".join(stale)}' if stale else 'ok: sitemap, llms.txt, /books/ and the home footer are up to date')
 
 
 if __name__ == '__main__':

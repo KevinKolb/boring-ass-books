@@ -37,7 +37,7 @@ jobs:
       - run: python3 tools/make_seo.py
       - name: Commit new or changed share previews
         run: |
-          git add books/*/share.jpg books/*/index.html books/index.html sitemap.xml llms.txt
+          git add books/*/share.jpg books/*/index.html books/index.html sitemap.xml llms.txt index.html
           for d in $(python3 tools/make_category_share.py --dirs); do [ -d "$d" ] && git add "$d/share.jpg" "$d/index.html" || true; done
           if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
           git config user.name "github-actions[bot]"
