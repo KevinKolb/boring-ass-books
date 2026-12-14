@@ -33,6 +33,12 @@ jobs:
             /audio/ambience/
           sparse-checkout-cone-mode: false
           fetch-depth: 1
+      # ffmpeg must be installed before the pick step: without ffprobe every sound measured 0 s,
+      # so each run remade thunderstorm, fireplace and creek again and failed with "nothing to commit".
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy scipy
       - name: Pick the next sounds still shorter than 15 minutes
         id: pick
         run: |
@@ -49,11 +55,6 @@ jobs:
           echo "left=$(echo $todo | wc -w)" >> "$GITHUB_OUTPUT"
         env:
           COUNT: ${{ inputs.count }}
-      - name: Install
-        if: steps.pick.outputs.tracks != ''
-        run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q numpy scipy
       - name: Make 15-minute loops
         if: steps.pick.outputs.tracks != ''
         run: |
@@ -71,6 +72,7 @@ jobs:
             git reset -q --hard origin/main
             cp /tmp/amb/*.mp3 audio/ambience/
             git add audio/ambience
+            if git diff --cached --quiet; then echo "Nothing changed; these sounds were already 15 minutes."; exit 0; fi
             git commit -q -m "$msg"
             if git push -q origin HEAD:main; then exit 0; fi
             echo "push raced a farm commit, retrying"; sleep $((i * 7))
