@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:37:46Z",
+ "updated": "2026-12-14T15:30:26Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -34,20 +34,25 @@
  "referrers": [
   {
    "refererHost": "",
-   "views": 140,
-   "visits": 140
+   "views": 130,
+   "visits": 130
+  },
+  {
+   "refererHost": "facebook.com",
+   "views": 10,
+   "visits": 10
   },
   {
    "refererHost": "boringassbooks.com",
-   "views": 300,
+   "views": 270,
    "visits": 0
   }
  ],
  "countries": [
   {
    "countryName": "US",
-   "views": 440,
-   "visits": 140
+   "views": 1000,
+   "visits": 0
   }
  ],
  "devices": [
