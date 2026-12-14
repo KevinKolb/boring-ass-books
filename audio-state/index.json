@@ -4806,12 +4806,17 @@
     "r": "audio/don-quixote/067.mp3",
     "d": 228.489,
     "t": "END OF PART I, PART II, DEDICATION OF PART II, TO THE COUNT OF LEMOS:"
+   },
+   {
+    "r": "audio/don-quixote/068.mp3",
+    "d": 735.678,
+    "t": "MIGUEL DE CERVANTES SAAVEDRA, VOLUME II, THE AUTHOR'S PREFACE"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1164.9,
-  "note": "About 44% of the book is recorded so far (through END OF PART I, PART II, DEDICATION OF PART II, TO THE COUNT OF LEMOS:). One more chapter is added every 12 hours."
+  "size_mb": 1173.9,
+  "note": "About 44% of the book is recorded so far (through MIGUEL DE CERVANTES SAAVEDRA, VOLUME II, THE AUTHOR'S PREFACE). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
