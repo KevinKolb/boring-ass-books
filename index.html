@@ -1258,7 +1258,22 @@ const QUOTES=[
 ["\u201cFrom a child I was fond of reading, and all the little money that came into my hands was ever laid out in books.\u201d", "Benjamin Franklin", "The Autobiography of Benjamin Franklin"],
 ["\u201cAs for being poisoned by a book, there is no such thing as that.\u201d", "Lord Henry", "The Picture of Dorian Gray"],
 ["\u201cI read in a book once that a rose by any other name would smell as sweet, but I\u2019ve never been able to believe it.\u201d", "Anne", "Anne of Green Gables"],
-["\u201cThe dream is the guardian of sleep, not the disturber of it.\u201d", "Sigmund Freud", "The Interpretation of Dreams"]
+["\u201cThe dream is the guardian of sleep, not the disturber of it.\u201d", "Sigmund Freud", "The Interpretation of Dreams"],
+["“Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one…”", "Jane Austen, on Sir Walter", "Persuasion"],
+["“I have swam through libraries and sailed through oceans; I have had to do with whales with these visible hands; I am in earnest; and I will try.”", "Ishmael", "Moby-Dick"],
+["“Study to be quiet.”", "Izaak Walton", "The Compleat Angler"],
+["“I like work: it fascinates me. I can sit and look at it for hours.”", "J.", "Three Men in a Boat"],
+["“…here she loved to retire with half a dozen russets and a nice book, to enjoy the quiet and the society of a pet rat who lived near by and didn’t mind her a particle.”", "Louisa May Alcott, on Jo", "Little Women"],
+["“Give me,” said Joe, “a good book, or a good newspaper, and sit me down afore a good fire, and I ask no better.”", "Joe Gargery", "Great Expectations"],
+["“He snatched the book from me and replaced it hastily on its shelf, muttering that if one brick was removed the whole library was liable to collapse.”", "Nick Carraway, on Owl Eyes", "The Great Gatsby"],
+["“…as though he cherished some secret hope that he should arrive at the end of his days before reaching the end of his books.”", "Victor Hugo, on M. Mabeuf", "Les Mis\u00e9rables"],
+["“…good luck betide him that invented sleep, the cloak that covers over all a man’s thoughts…”", "Sancho Panza", "Don Quixote"],
+["“Sleep is beneficial on account of its soporific qualities.”", "A reasoning exercise in ", "The Art of Public Speaking"],
+["“…after that to make an end of this week’s notes in this book, and so to bed.”", "Samuel Pepys", "The Diary of Samuel Pepys"],
+["“Then for an hour it was deadly dull, and I was fidgety.”", "Huck", "Adventures of Huckleberry Finn"],
+["“…to whom sleep is a blessing that comes nightly, and brings nothing but sweet dreams.”", "Lucy", "Dracula"],
+["“As I am a greedy reader, I could not make this supply hold out until night; it was exhausted by tea-time.”", "Charles Dickens", "Christmas Stories"],
+["“…considered herself literary, and looked upon any conversation about books as a challenge to her.”", "Elizabeth Gaskell, on Miss Jenkyns", "Cranford"]
 ];
 /* Shuffle without repeats: every quote shows once (in random order) before any repeats. Seen quotes are kept in localStorage, so the cycle carries across visits and new quotes join the current cycle. */
 function pickQuote(){const K="bab_quotes_seen",key=q=>q[0].slice(0,80);let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}if(!Array.isArray(seen))seen=[];
