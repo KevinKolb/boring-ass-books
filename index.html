@@ -453,7 +453,6 @@ var HP={"monte":{"phone":{"x":0.5,"y":0.391,"z":1},"desktop":{"x":0.5,"y":0.63,"
   </label>
   <div class="filters" role="group" aria-label="Filter">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" data-f="full" aria-pressed="false">Full audio</button>
     <button class="chip" data-f="tag:Christmas" aria-pressed="false">Christmas</button>
     <button class="chip" data-f="tag:Adventure" aria-pressed="false">Adventure</button>
     <button class="chip" data-f="tag:Children" aria-pressed="false">Children</button>
@@ -496,7 +495,7 @@ var HP={"monte":{"phone":{"x":0.5,"y":0.391,"z":1},"desktop":{"x":0.5,"y":0.63,"
 </div></div></section>
 </main>
 
-<footer><div class="wrap footrow"><img class="possum" src="assets/opossum.webp" width="96" height="96" alt="A sleeping opossum curled up on an old book under the moon" loading="lazy" decoding="async"><div class="foottext"><div class="social"><a href="https://x.com/boringassbooks" target="_blank" rel="noopener" aria-label="Boring Ass Books on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.youtube.com/@boringbooks" data-ytways="1" aria-label="Other ways to listen: Boring Ass Books on YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></div><nav class="footlinks" aria-label="Browse"><a href="/books/">All books</a> · <a href="/full/">Full audiobooks</a> · <a href="/christmas/">Christmas</a> · <a href="/children/">Children</a> · <a href="/classic/">Classics</a> · <a href="/gothic/">Gothic</a> · <a href="/mystery/">Mystery</a> · <a href="/philosophy/">Philosophy</a></nav>© Boring Ass Books. All titles are public domain in the United States. The audio is AI-generated.</div></div></footer>
+<footer><div class="wrap footrow"><img class="possum" src="assets/opossum.webp" width="96" height="96" alt="A sleeping opossum curled up on an old book under the moon" loading="lazy" decoding="async"><div class="foottext"><div class="social"><a href="https://x.com/boringassbooks" target="_blank" rel="noopener" aria-label="Boring Ass Books on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.youtube.com/@boringbooks" data-ytways="1" aria-label="Other ways to listen: Boring Ass Books on YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></div><nav class="footlinks" aria-label="Browse"><a href="/books/">All books</a> · <a href="/christmas/">Christmas</a> · <a href="/children/">Children</a> · <a href="/classic/">Classics</a> · <a href="/gothic/">Gothic</a> · <a href="/mystery/">Mystery</a> · <a href="/philosophy/">Philosophy</a></nav>© Boring Ass Books. All titles are public domain in the United States. The audio is AI-generated.</div></div></footer>
 
 <dialog id="dlg" aria-labelledby="dtitle"><button class="dx" type="button" aria-label="Close">&times;</button><div id="dbody"></div></dialog>
 
@@ -1129,7 +1128,6 @@ function render(){
   const hits=BOOKS.filter(b=>{
     if(!live(b))return false;
     if(fmt.startsWith("tag:")){if(!b.tags.includes(fmt.slice(4)))return false}
-    else if(fmt==="full"){if(!b.audioComplete)return false}
     else if(fmt!=="all"&&!b.files[fmt])return false;
     const hay=norm([b.t,b.a,b.h,b.y,b.tags.join(" ")].join(" "));
     return words.every(w=>hay.includes(w));
@@ -1150,7 +1148,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}
   if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";render();$("#q").blur()}
 });
-/* The chosen filter lives in the address as ?f=<name> (e.g. /?f=christmas, /?f=science-fiction, /?f=full) so a filtered list can be shared. Share hands out /<name>/ instead (e.g. /christmas/): that page carries the category's own link preview and opens /?f=<name>. Made by tools/make_category_share.py. */
+/* The chosen filter lives in the address as ?f=<name> (e.g. /?f=christmas, /?f=science-fiction) so a filtered list can be shared. Share hands out /<name>/ instead (e.g. /christmas/): that page carries the category's own link preview and opens /?f=<name>. Made by tools/make_category_share.py. */
 const fKey=f=>f==="all"?"":f.replace(/^tag:/,"").toLowerCase().replace(/\s+/g,"-");
 function fmtQS(){const k=fKey(fmt);return k?"?f="+encodeURIComponent(k):""}
 function setFmt(f,noUrl){fmt=f;lim=50;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render();
@@ -1158,7 +1156,7 @@ function setFmt(f,noUrl){fmt=f;lim=50;document.querySelectorAll(".chip").forEach
 (function(){try{const k=(new URLSearchParams(location.search).get("f")||"").toLowerCase();if(!k)return;const c=[...document.querySelectorAll(".chip")].find(x=>fKey(x.dataset.f)===k);if(c)fmt=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===fmt))}catch(e){}})();
 /* The hero follows the filter: opening a ?f= link or clicking a filter pill shows a random hero picture from that category (a different one on each click when there's a choice). ?f=christmas shows A Christmas Carol. Categories with no hero picture keep the current one. */
 function heroFor(f,redraw,early){try{const HS=window.__HS||{},ks=Object.keys(HS);
-  const fit=b=>f==="all"?true:f==="full"?!!b.audioComplete:f.startsWith("tag:")?b.tags.includes(f.slice(4)):!!b.files[f];
+  const fit=b=>f==="all"?true:f.startsWith("tag:")?b.tags.includes(f.slice(4)):!!b.files[f];
   let ok=ks.filter(h=>BOOKS.some(b=>(early?!b.needsCover:live(b))&&fit(b)&&HS[h].split("/")[0]===slug(b.t)));
   if(redraw&&ok.length>1)ok=ok.filter(h=>h!==window.__hn);
   if(!ok.length)return;const k=ok[Math.floor(Math.random()*ok.length)];
@@ -1168,9 +1166,9 @@ function heroFor(f,redraw,early){try{const HS=window.__HS||{},ks=Object.keys(HS)
   document.documentElement.style.setProperty("--hero","url('books/"+HS[k]+"')");
   if(redraw){if(window.__heroFit&&window.__heroSpec)window.__heroFit(window.__heroSpec());if(window.__nowShow)window.__nowShow()}}catch(e){}}
 /* Before the audio list arrives, books waiting on audio can't be told apart yet, so a ?f= link picks from all of them and re-picks once the list is in if that book turned out to be hidden. */
-const fromLink=fmt!=="all";if(fromLink)heroFor(fmt,false,fmt!=="full");
+const fromLink=fmt!=="all";if(fromLink)heroFor(fmt,false,true);
 function heroCheck(){if(!fromLink||fmt==="all")return;const HS=window.__HS||{},h=HS[window.__hn],sl=h&&h.split("/")[0],b=BOOKS.find(x=>slug(x.t)===sl);
-  const fits=b&&live(b)&&(fmt==="full"?b.audioComplete:fmt.startsWith("tag:")?b.tags.includes(fmt.slice(4)):true);if(!fits)heroFor(fmt,true)}
+  const fits=b&&live(b)&&(fmt.startsWith("tag:")?b.tags.includes(fmt.slice(4)):true);if(!fits)heroFor(fmt,true)}
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{setFmt(c.dataset.f);heroFor(c.dataset.f,true)}));
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
   const n=a.dataset.nav;

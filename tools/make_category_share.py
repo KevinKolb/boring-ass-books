@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Share previews for every home page filter:  python3 tools/make_category_share.py   (run from the repo root)
 
-Each filter pill on the home page (Christmas, Adventure, Full audio, ...) gets its own page
-at https://boringassbooks.com/<name>/ (e.g. /christmas/, /science-fiction/, /full/):
+Each filter pill on the home page (Christmas, Adventure, Children, ...) gets its own page
+at https://boringassbooks.com/<name>/ (e.g. /christmas/, /science-fiction/):
   <name>/share.jpg    1200 x 630 social card: a fan of covers from that category, its name,
                       a line about it, and the site's name, tagline and address.
   <name>/index.html   the shelf's page: Open Graph / X card tags, a readable list of its books
@@ -27,8 +27,6 @@ MARK = 'Made by tools/make_category_share.py'
 # Words for each filter: (heading on the card, title for link previews, description).
 # A filter missing here still gets a page, with plain wording. No "free" anywhere (Kevin, 2026-12-07).
 WORDS = {
-    'full': ('Full audiobooks', 'Full audiobooks to fall asleep to',
-             'Whole books, read start to finish in a slow, quiet voice. Press play and go to sleep.'),
     'christmas': ('Christmas', 'Christmas books to fall asleep to',
                   'Maybe you\u2019ll get visions of sugar-plums dancing in your head.'),
     'adventure': ('Adventure', 'Adventure books to fall asleep to',
@@ -96,9 +94,7 @@ def members(f):
             continue
         if b.get('needsAudio') and sl not in rec:  # not on the site yet
             continue
-        if f == 'full':
-            ok = sl in rec and not b.get('needsAudio')
-        elif f.startswith('tag:'):
+        if f.startswith('tag:'):
             ok = f[4:] in b.get('tags', [])
         else:
             ok = bool(b.get('files', {}).get(f))
