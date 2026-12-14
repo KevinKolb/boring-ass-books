@@ -286,25 +286,38 @@ async function newsletter(env, req) {
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email doesn’t look right.' }, 400);
   const key = 'newsletter/' + (await sha('nl|' + email)) + '.json';
-  const seen = await env.MEDIA.head(key);
-  if (!seen) await env.MEDIA.put(key, JSON.stringify({ email, at: new Date().toISOString(), from: String(b.from || '').slice(0, 60) }),
-    { httpMetadata: { contentType: 'application/json' } });
+  const old = await env.MEDIA.get(key);
+  const rec = old ? await old.json().catch(() => ({})) : { email, at: new Date().toISOString(), from: String(b.from || '').slice(0, 60) };
+  const out = { ok: true };
   if (env.RESEND_KEY) {
     const r = await fetch('https://api.resend.com/contacts', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ email, unsubscribed: false }),
     });
-    if (!r.ok && r.status !== 409) console.log('newsletter contact failed', r.status, (await r.text()).slice(0, 200));
-    if (!seen) {
+    if (!r.ok && r.status !== 409) await nlError(env, 'contact ' + r.status + ': ' + (await r.text()).slice(0, 300));
+    if (!rec.welcomed) {                               // welcome once; retried on a later sign-up if it failed
       try {
         await sendMail(env, email, 'You’re on the list',
           'Thanks for signing up for the Boring Ass Books newsletter.\n\nAbout once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.\n\nhttps://boringassbooks.com\n\nSleep well.',
           '<p>Thanks for signing up for the Boring Ass Books newsletter.</p><p>About once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.</p><p><a href="https://boringassbooks.com">boringassbooks.com</a></p><p>Sleep well.</p>');
-      } catch (e) { console.log('welcome mail failed', String(e.message || e)); }
+        rec.welcomed = new Date().toISOString();
+      } catch (e) { await nlError(env, 'welcome: ' + String(e.message || e).slice(0, 300)); }
     }
   }
-  return json({ ok: true });
+  await env.MEDIA.put(key, JSON.stringify(rec), { httpMetadata: { contentType: 'application/json' } });
+  return json(out);
+}
+// The last newsletter email problem, readable at GET /newsletter (no addresses or keys in it), so a failure is visible.
+async function nlError(env, msg) {
+  console.log('newsletter', msg);
+  await env.MEDIA.put('newsletter-status/last-error.json', JSON.stringify({ at: new Date().toISOString(), error: msg }),
+    { httpMetadata: { contentType: 'application/json' } });
+}
+async function nlStatus(env) {
+  const o = await env.MEDIA.get('newsletter-status/last-error.json');
+  return json({ ok: true, resend: !!env.RESEND_KEY, cfEmailBinding: !!(env.EMAIL && env.EMAIL.send),
+    from: env.MAIL_FROM || 'Boring Ass Books <books@boringassbooks.com>', lastError: o ? await o.json().catch(() => null) : null });
 }
 
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
@@ -364,7 +377,7 @@ export default {
 
     if (path.startsWith('/members/')) return membersRoute(env, req, url, path);
 
-    if (req.method === 'GET' && path === '/newsletter') return json({ ok: true });   // lets the site show the sign-up box only once this Worker is live
+    if (req.method === 'GET' && path === '/newsletter') return nlStatus(env);   // lets the site show the sign-up box only once this Worker is live
     if (req.method === 'POST' && path === '/newsletter') {
       try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
     }
