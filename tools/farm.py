@@ -153,9 +153,18 @@ def release(slug):
 
 # ---- choosing and recording ---------------------------------------------------------------------
 
+def priority():
+    """Slugs listed in tools/farm_priority.txt (one per line, # comments): these get recorded before anything else."""
+    f = os.path.join(REPO, 'tools', 'farm_priority.txt')
+    if not os.path.exists(f):
+        return []
+    return [l.split('#')[0].strip() for l in open(f, encoding='utf-8') if l.split('#')[0].strip()]
+
+
 def pick(skip):
-    """Next book to record: fewest sections first, ties in site order; skips finished books, claimed books and `skip`."""
-    ix, live = index(), claims()
+    """Next book to record: books in farm_priority.txt first, then fewest sections, ties in site order;
+    skips finished books, claimed books and `skip`."""
+    ix, live, pri = index(), claims(), priority()
     rows = []
     for order, (slug, title) in enumerate(books()):
         if slug in skip:
@@ -169,9 +178,9 @@ def pick(skip):
             continue                                      # its audio lives in the bucket: needs this computer's upload key
         if slug in live and live[slug][1] < CLAIM_HOURS:
             continue
-        rows.append((len(e.get('parts', [])), order, slug, title, slug in live))
+        rows.append((slug not in pri, len(e.get('parts', [])), order, slug, title, slug in live))
     rows.sort()
-    return rows
+    return [r[1:] for r in rows]
 
 
 def record(slug, title):
@@ -513,8 +522,9 @@ def pct_done(e):
 
 def auto_choice():
     """The book an idle book.bat takes: the unfinished book nearest to complete that no other farm is
-    recording (ties go to the book listed first). None when there is nothing to take."""
-    ix, live, key = index(), claims(), A.upload_key()
+    recording (ties go to the book listed first). Books in farm_priority.txt come before all others.
+    None when there is nothing to take."""
+    ix, live, key, pri = index(), claims(), A.upload_key(), priority()
     best = None
     for order, (slug, title) in enumerate(books()):
         e = ix.get(slug, {})
@@ -527,7 +537,7 @@ def auto_choice():
             continue
         if not key and any('r' in x for x in parts):
             continue
-        rank = (-pct_done(e), order)
+        rank = (slug not in pri, -pct_done(e), order)
         if best is None or rank < best[0]:
             best = (rank, slug, title)
     return best and (best[1], best[2])
