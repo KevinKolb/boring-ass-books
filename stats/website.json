@@ -1,21 +1,26 @@
 {
- "updated": "2026-12-14T00:55:13Z",
+ "updated": "2026-12-14T02:52:24Z",
  "days": 30,
  "error": null,
  "daily": [
   {
    "date": "2026-12-11",
-   "views": 350,
+   "views": 340,
    "visits": 80
   },
   {
    "date": "2026-12-12",
-   "views": 40,
-   "visits": 20
+   "views": 10,
+   "visits": 0
   },
   {
    "date": "2026-12-13",
-   "views": 20,
+   "views": 40,
+   "visits": 40
+  },
+  {
+   "date": "2026-12-14",
+   "views": 10,
    "visits": 10
   }
  ],
@@ -48,13 +53,13 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 290,
-   "visits": 80
+   "views": 340,
+   "visits": 90
   },
   {
    "deviceType": "mobile",
-   "views": 120,
-   "visits": 30
+   "views": 60,
+   "visits": 40
   }
  ],
  "browsers": [
