@@ -14769,12 +14769,17 @@
     "r": "audio/the-moonstone/059.mp3",
     "d": 8.467,
     "t": "Fifth Narrative"
+   },
+   {
+    "r": "audio/the-moonstone/060.mp3",
+    "d": 3048.318,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 1097.5,
-  "note": "About 91% of the book is recorded so far (through Fifth Narrative). One more chapter is added every 12 hours."
+  "size_mb": 1134.2,
+  "note": "About 95% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
