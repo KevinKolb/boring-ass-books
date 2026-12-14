@@ -557,12 +557,29 @@ function ambRamp(to,ms,done){
   ambFade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{ambEl.volume=Math.max(0,Math.min(1,from+(to-from)*k))}catch(e){}
     if(k>=1){clearInterval(ambFade);if(done)done()}},50);
 }
+/* iPhone ignores element volume, so when the sleep timer ends there the story stops and the background sound
+   steps down through its quieter copies (Loud, Medium, Low, Soft, Faint) about every 12 seconds, then stops. */
+let ambTail=false,ambTailT=null;
+function ambStepDown(){
+  clearTimeout(ambTailT);let lv=amb.lvl;
+  const step=()=>{
+    if(amb.want||ambEl.paused)return;
+    if(--lv<0){ambEl.pause();ambEl.dataset.k="";return}
+    const k=amb.cur+["_w","_s","_q","_m",""][lv],t=ambEl.currentTime;
+    ambEl.src="audio/ambience/"+k+".mp3";ambEl.dataset.k=k;
+    ambEl.addEventListener("loadedmetadata",()=>{try{ambEl.currentTime=t%(ambEl.duration||1e9)}catch(e){}},{once:true});
+    const p=ambEl.play();if(p&&p.catch)p.catch(()=>{});
+    ambTailT=setTimeout(step,12000);
+  };
+  ambTailT=setTimeout(step,12000);
+}
 function ambStop(fade){
-  clearInterval(ambFade);if(ambEl.paused)return;
+  clearInterval(ambFade);clearTimeout(ambTailT);if(ambEl.paused)return;
+  if(ambTail){ambTail=false;ambStepDown();return}
   if(fade&&amb.canVol)ambRamp(0,1500,()=>ambEl.pause());else ambEl.pause();
 }
 function ambStart(){
-  clearInterval(ambFade);
+  clearInterval(ambFade);clearTimeout(ambTailT);ambTail=false;
   if(amb.cur==="none"||!amb.want){ambEl.pause();return}
   const k=amb.cur+(amb.canVol?"":["_w","_s","_q","_m",""][amb.lvl]);
   if(ambEl.dataset.k!==k){ambEl.src="audio/ambience/"+k+".mp3";ambEl.dataset.k=k}
@@ -601,7 +618,7 @@ function slpArm(au){
   slp.end=Date.now()+slp.mins*60000;
   const tick=()=>{
     const left=(slp.end-Date.now())/1000;
-    if(left<=0){slpClear();slp.mins=0;au.pause();try{au.volume=1}catch(e){}
+    if(left<=0){slpClear();slp.mins=0;ambTail=!amb.canVol&&!ambEl.paused;au.pause();try{au.volume=1}catch(e){}
       document.querySelectorAll("#ply [data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));slpLabel("(timer finished, goodnight)");return}
     const m=Math.ceil(left/60);slpLabel(left>60?`(${m} min left)`:`(fading out, ${Math.ceil(left)}s)`);
     if(left<FADE){const f=left/FADE;try{au.volume=f}catch(e){}
