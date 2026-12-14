@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Newsletter</title>
+<style>
+:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--warn:#e89a9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
+main{max-width:1000px;margin:0 auto}
+.top{font-size:14px;margin:0 0 14px}.top a{color:var(--gold);text-decoration:none}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
+h2{font:400 22px/1.2 Georgia,serif;margin:34px 0 4px}
+a{color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.btn{background:none;border:1px solid #e8c98a88;color:var(--gold);border-radius:999px;padding:4px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#e8c98a18}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tile b{display:block;font:400 26px/1.2 Georgia,serif}.tile span{color:var(--mute);font-size:13px}
+.tile.good b{color:var(--good)}.tile.bad b{color:var(--warn)}
+.hint{background:#2a1d10;border:1px solid #e8c98a55;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;color:#f3dcb0}
+.hint input{min-width:220px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}
+.err{background:#2a1214;border:1px solid #e89a9a66;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#0c1320;color:var(--mute);font-weight:500}
+.ok{color:var(--good)}.no{color:var(--warn)}
+ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+</style></head><body><main>
+<div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
+<h1>Newsletter</h1>
+<p class="sub">The Nightcap: sign-ups from the box at the bottom of the home page.</p>
+
+<div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> The subscriber list is private, so this page needs the same GitHub key as the other admin pages: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a> (Only select repositories: boring-ass-books; Permissions: Actions, Read and write), then paste it here.</p><div class="row"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
+<div id="err" class="err" hidden></div>
+
+<div class="tiles">
+<div class="tile"><b id="tTotal">…</b><span>Subscribers</span></div>
+<div class="tile"><b id="tWeek">…</b><span>New in the last 7 days</span></div>
+<div class="tile"><b id="tToday">…</b><span>New today</span></div>
+<div class="tile" id="tMailBox"><b id="tMail">…</b><span>Welcome email</span></div>
+</div>
+<p class="sub" id="lastErr" hidden></p>
+
+<h2>Subscribers</h2>
+<div class="row"><button class="btn" id="copy">Copy all emails</button><span class="sub" id="copied" style="margin:0"></span></div>
+<div class="tw"><table><thead><tr><th>Email</th><th>Signed up</th><th>Welcome sent</th><th>From page</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="sub">Loading…</td></tr></tbody></table></div>
+
+<h2>Sending an issue</h2>
+<p class="sub">Every Saturday around noon Claude drafts the week's issue in a new project thread, with 3 subject lines and a version to paste. You read it, then send it Sunday evening.</p>
+<ul class="links">
+<li><a href="https://resend.com/broadcasts" target="_blank" rel="noopener">Resend Broadcasts</a>: Create broadcast, paste the HTML, send to your audience. Resend adds the unsubscribe link.</li>
+<li><a href="https://resend.com/audience" target="_blank" rel="noopener">Resend Audience</a>: everyone signed up, and who unsubscribed.</li>
+<li><a href="https://resend.com/emails" target="_blank" rel="noopener">Resend Emails</a>: every welcome email that went out.</li>
+<li><a href="https://claude.ai/artifact/4GceUYoWcwxK32KStCUqxN" target="_blank" rel="noopener">Newsletter plan</a>: what goes in each issue.</li>
+</ul>
+</main>
+<script>
+const API='https://media.boringassbooks.com';
+const $=id=>document.getElementById(id);
+const key=()=>{try{return localStorage.getItem('bab_gh')||''}catch(e){return''}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=t=>{if(!t)return'';const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString([], {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
+let emails=[];
+$('keysave').onclick=()=>{const v=$('keyin').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(e){}$('keybox').hidden=true;load()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(emails.join('\n'));$('copied').textContent=emails.length+' copied'}catch(e){$('copied').textContent='Copy failed'}};
+async function load(){
+  $('err').hidden=true;
+  if(!key()){$('keybox').hidden=false;$('rows').innerHTML='<tr><td colspan="4" class="sub">Paste your GitHub key above to see subscribers.</td></tr>';return}
+  let r,j;
+  try{r=await fetch(API+'/newsletter/list',{headers:{authorization:'Bearer '+key()}});j=await r.json().catch(()=>({}))}
+  catch(e){$('err').hidden=false;$('err').textContent='Could not reach the media Worker.';return}
+  if(r.status===403){try{localStorage.removeItem('bab_gh')}catch(e){}$('keybox').hidden=false;$('err').hidden=false;$('err').textContent='That GitHub key did not work. Paste a new one above.';return}
+  if(!r.ok){$('err').hidden=false;$('err').textContent=r.status===404||r.status===405?'The media Worker needs a redeploy for this page (copy tools/media-worker/worker.js into bab-media-gate).':(j.error||'Error '+r.status);return}
+  const s=j.subscribers||[],now=Date.now(),day=864e5;
+  emails=s.map(x=>x.email);
+  $('tTotal').textContent=s.length;
+  $('tWeek').textContent=s.filter(x=>now-new Date(x.at)<7*day).length;
+  $('tToday').textContent=s.filter(x=>new Date(x.at).toDateString()===new Date().toDateString()).length;
+  const bad=j.lastError&&j.lastError.at&&(now-new Date(j.lastError.at)<2*day);
+  $('tMail').textContent=!j.resend?'Off':bad?'Problem':'Working';
+  $('tMailBox').className='tile '+(j.resend&&!bad?'good':'bad');
+  if(j.lastError){$('lastErr').hidden=false;$('lastErr').textContent='Last email problem ('+when(j.lastError.at)+'): '+j.lastError.error}
+  $('rows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.email)}</td><td>${when(x.at)}</td><td>${x.welcomed?'<span class="ok">Yes</span>':'<span class="no">Not yet</span>'}</td><td>${esc(x.from||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="sub">No sign-ups yet.</td></tr>';
+}
+load();
+</script>
+</body></html>
