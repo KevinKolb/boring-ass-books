@@ -14534,12 +14534,17 @@
     "r": "audio/the-moonstone/039.mp3",
     "d": 2962.665,
     "t": "Chapter VIII"
+   },
+   {
+    "r": "audio/the-moonstone/040.mp3",
+    "d": 11.155,
+    "t": "Second Narrative"
    }
   ],
   "sample": true,
   "sd": 20,
-  "size_mb": 680.9,
-  "note": "About 51% of the book is recorded so far (through Chapter VIII). One more chapter is added every 12 hours."
+  "size_mb": 681.2,
+  "note": "About 51% of the book is recorded so far (through Second Narrative). One more chapter is added every 12 hours."
  },
  "the-histories": {
   "parts": [
