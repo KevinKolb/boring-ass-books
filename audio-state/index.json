@@ -18305,11 +18305,16 @@
     "r": "audio/a-little-princess/000.mp3",
     "d": 1697.105,
     "t": "Chapter 1"
+   },
+   {
+    "r": "audio/a-little-princess/001.mp3",
+    "d": 944.114,
+    "t": "Chapter 2"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 20.5,
-  "note": "About 4% of the book is recorded so far (through Chapter 1). One more chapter is added every 12 hours."
+  "size_mb": 32.0,
+  "note": "About 7% of the book is recorded so far (through Chapter 2). One more chapter is added every 12 hours."
  }
 }
