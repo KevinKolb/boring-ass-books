@@ -12430,12 +12430,17 @@
     "r": "audio/the-diary-of-samuel-pepys/111.mp3",
     "d": 208.654,
     "t": "November 1664 (continued)"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/112.mp3",
+    "d": 3052.757,
+    "t": "December 1664"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 3053.5,
-  "note": "About 53% of the book is recorded so far (through November 1664 (continued)). One more chapter is added every 12 hours."
+  "size_mb": 3090.3,
+  "note": "About 54% of the book is recorded so far (through December 1664). One more chapter is added every 12 hours."
  },
  "little-women": {
   "parts": [
