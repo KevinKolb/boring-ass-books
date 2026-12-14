@@ -1,0 +1,7 @@
+# Books listed here are recorded before any other unfinished book (one folder name per line).
+# A farm picks from here when it starts a new book. Remove a line once that book is done, or leave it: finished books are skipped.
+old-christmas
+a-little-princess
+the-prophet
+the-innocence-of-father-brown
+cape-cod
