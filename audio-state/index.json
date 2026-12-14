@@ -18252,11 +18252,16 @@
     "r": "audio/old-christmas/003.mp3",
     "d": 2513.715,
     "t": "Christmas Day"
+   },
+   {
+    "r": "audio/old-christmas/004.mp3",
+    "d": 2434.281,
+    "t": "The Christmas Dinner"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 83.1,
-  "note": "About 76% of the book is recorded so far (through Christmas Day). One more chapter is added every 12 hours."
+  "size_mb": 112.4,
+  "note": "Complete recording."
  }
 }
