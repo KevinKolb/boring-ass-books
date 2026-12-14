@@ -4766,12 +4766,17 @@
     "r": "audio/don-quixote/059.mp3",
     "d": 1407.297,
     "t": "CHAPTER XLIX"
+   },
+   {
+    "r": "audio/don-quixote/060.mp3",
+    "d": 1289.745,
+    "t": "CHAPTER L"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1106.6,
-  "note": "About 42% of the book is recorded so far (through CHAPTER XLIX). One more chapter is added every 12 hours."
+  "size_mb": 1122.2,
+  "note": "About 42% of the book is recorded so far (through CHAPTER L). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
