@@ -1,15 +1,43 @@
 {
- "updated": "2026-12-14T15:30:21Z",
+ "updated": "2026-12-14T18:32:12Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 6,
-  "views": 1207,
+  "views": 1318,
   "videos": 241
  },
  "videos": [
+  {
+   "id": "sYEVo8y9_xI",
+   "title": "Winnie-the-Pooh by A. A. Milne | Full Audiobook for Sleep | Rain | Black Screen",
+   "book": "winnie-the-pooh",
+   "kind": "video",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-14",
+   "seconds": 11738,
+   "thumb": "https://i9.ytimg.com/vi/sYEVo8y9_xI/mqdefault.jpg?sqp=CKjrgNkG&rs=AOn4CLA1YPfYLUIaPeYxylhoy0g9eTt4ag",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "jcPxA7ePqcA",
+   "title": "Can't sleep? Winnie-the-Pooh by A. A. Milne, read slowly #shorts",
+   "book": "winnie-the-pooh",
+   "kind": "short",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-14",
+   "seconds": 60,
+   "thumb": "https://i9.ytimg.com/vi/jcPxA7ePqcA/mqdefault.jpg?sqp=CKjrgNkG&rs=AOn4CLA2cLF2O6HM9KXAcCR_eFzi2Yxtkw",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "PW3HdsXRn9U",
    "title": "Can't sleep? The Count of Monte Cristo by Alexandre Dumas, read slowly #shorts",
@@ -20,7 +48,7 @@
    "published": "2026-12-14",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/PW3HdsXRn9U/mqdefault.jpg",
-   "views": 1,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -132,7 +160,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -146,7 +174,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/l7wHR-dthF4/mqdefault.jpg",
-   "views": 2,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -188,7 +216,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/sJ_S_ec8uAY/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -314,7 +342,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UfqZ0SwtZk8/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -384,7 +412,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/qbhazVME3sI/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -412,7 +440,7 @@
    "published": "2026-12-13",
    "seconds": 41272,
    "thumb": "https://i.ytimg.com/vi/SXOsK5orC3M/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -426,7 +454,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/4JPG0s7E2bw/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -552,7 +580,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/csCMq8eetv8/mqdefault.jpg",
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -683,34 +711,6 @@
    "comments": 0
   },
   {
-   "id": "iCM9J_dL1Po",
-   "title": "Moby-Dick (Part 2 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
-   "book": "moby-dick",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-13",
-   "seconds": 41337,
-   "thumb": "https://i.ytimg.com/vi/iCM9J_dL1Po/mqdefault.jpg",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "mBNQjxrhetI",
-   "title": "Moby-Dick (Part 3 of 3) by Herman Melville | Audiobook for Sleep | Rain on a tin roof",
-   "book": "moby-dick",
-   "kind": "video",
-   "part": 3,
-   "privacy": "public",
-   "published": "2026-12-13",
-   "seconds": 33017,
-   "thumb": "https://i.ytimg.com/vi/mBNQjxrhetI/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "g1aNAk7zXIU",
    "title": "Can't sleep? Persuasion by Jane Austen, read slowly #shorts",
    "book": "persuasion",
@@ -720,7 +720,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/g1aNAk7zXIU/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -734,7 +734,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/2XsG6uVhvRY/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -790,7 +790,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/sBTzAdcBwSg/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -804,7 +804,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8AOddRzV530/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -977,6 +977,20 @@
    "comments": 0
   },
   {
+   "id": "vmitj-FN5cQ",
+   "title": "The Kalevala (Part 1 of 2) by Elias Lönnrot | Audiobook for Sleep | Fireplace",
+   "book": "the-kalevala",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-12",
+   "seconds": 40153,
+   "thumb": "https://i.ytimg.com/vi/vmitj-FN5cQ/mqdefault.jpg",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "ki3MKA3nX38",
    "title": "Crime and Punishment (Part 1 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
    "book": "crime-and-punishment",
@@ -1033,6 +1047,20 @@
    "comments": 0
   },
   {
+   "id": "yNxyzs21h-w",
+   "title": "The Interpretation of Dreams (Part 3 of 3) by Sigmund Freud | Audiobook for Sleep | Outer Space",
+   "book": "the-interpretation-of-dreams",
+   "kind": "video",
+   "part": 3,
+   "privacy": "public",
+   "published": "2026-12-12",
+   "seconds": 22760,
+   "thumb": "https://i.ytimg.com/vi/yNxyzs21h-w/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "4LaRbrxGICY",
    "title": "Can't sleep? Twenty Thousand Leagues Under the Sea by Jules Verne, read slowly #shorts",
    "book": "twenty-thousand-leagues-under-the-sea",
@@ -1070,7 +1098,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/eRwmfamqnMc/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1133,7 +1161,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/99HkLc6FnaY/mqdefault.jpg",
-   "views": 22,
+   "views": 24,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1154,7 +1182,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/njLlfm2zJtI/mqdefault.jpg",
-   "views": 23,
+   "views": 22,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1213,7 +1241,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/JR_mvtzPKMY/mqdefault.jpg",
-   "views": 11,
+   "views": 12,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1222,48 +1250,6 @@
    "subs": 0,
    "shares": 0,
    "views28": 2,
-   "watch28_min": 0
-  },
-  {
-   "id": "KKxbrRFKXac",
-   "title": "Can't sleep? The Wind in the Willows by Kenneth Grahame, read slowly #shorts",
-   "book": "the-wind-in-the-willows",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 59,
-   "thumb": "https://i.ytimg.com/vi/KKxbrRFKXac/mqdefault.jpg",
-   "views": 8,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 5,
-   "avg_pct": 10,
-   "subs": 0,
-   "shares": 0,
-   "views28": 2,
-   "watch28_min": 0
-  },
-  {
-   "id": "LTwDJhwXJH8",
-   "title": "Can't sleep? Wuthering Heights by Emily Brontë, read slowly #shorts",
-   "book": "wuthering-heights",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 60,
-   "thumb": "https://i.ytimg.com/vi/LTwDJhwXJH8/mqdefault.jpg",
-   "views": 6,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
-   "subs": 0,
-   "shares": 0,
-   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -1398,6 +1384,27 @@
    "views": 0,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "id": "G-l2N1F2PoU",
+   "title": "Can't sleep? The Jungle Book by Rudyard Kipling, read slowly #shorts",
+   "book": "the-jungle-book",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/G-l2N1F2PoU/mqdefault.jpg",
+   "views": 7,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 30,
+   "avg_pct": 50.2,
+   "subs": 0,
+   "shares": 0,
+   "views28": 5,
+   "watch28_min": 0
   },
   {
    "id": "OQ1QDSGQ_Pk",
@@ -1897,34 +1904,6 @@
    "comments": 0
   },
   {
-   "id": "DLQZPvXTr7M",
-   "title": "The Odyssey (Part 2 of 2) by Homer | Audiobook for Sleep | Wind",
-   "book": "the-odyssey",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 15170,
-   "thumb": "https://i.ytimg.com/vi/DLQZPvXTr7M/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "_cMvSjkD7Eg",
-   "title": "Twenty Thousand Leagues Under the Sea (Part 2 of 2) by Jules Verne | Audiobook for Sleep | Creek",
-   "book": "twenty-thousand-leagues-under-the-sea",
-   "kind": "video",
-   "part": 2,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 15480,
-   "thumb": "https://i.ytimg.com/vi/_cMvSjkD7Eg/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "SWxG73G-7d0",
    "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
    "book": "the-science-of-getting-rich",
@@ -2011,7 +1990,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/5HQHEvjaCUc/mqdefault.jpg",
-   "views": 22,
+   "views": 23,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -2137,7 +2116,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/uBfbhRGmiaU/mqdefault.jpg",
-   "views": 28,
+   "views": 29,
    "likes": 1,
    "comments": 0,
    "watch_min": 0,
@@ -3139,7 +3118,7 @@
    "published": "2026-12-09",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/cSrRCHcLBpM/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4177,5 +4156,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-14T15:30:21Z"
+ "data_updated": "2026-12-14T18:32:12Z"
 }
