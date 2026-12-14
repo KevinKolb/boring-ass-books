@@ -4786,12 +4786,17 @@
     "r": "audio/don-quixote/063.mp3",
     "d": 69.411,
     "t": "ON THE TOMB OF DON QUIXOTE EPITAPH"
+   },
+   {
+    "r": "audio/don-quixote/064.mp3",
+    "d": 73.769,
+    "t": "SONNET"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1157.7,
-  "note": "About 43% of the book is recorded so far (through ON THE TOMB OF DON QUIXOTE EPITAPH). One more chapter is added every 12 hours."
+  "size_mb": 1158.7,
+  "note": "About 43% of the book is recorded so far (through SONNET). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
