@@ -732,6 +732,28 @@
   "uploaded_on": "2026-12-13",
   "private": true
  },
+ "old-christmas": {
+  "computer": "elitebook0001",
+  "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\old-christmas",
+  "ambience": "ocean_waves",
+  "files": [
+   "old-christmas.mp4"
+  ],
+  "made": "2026-12-14",
+  "uploaded": false,
+  "paste": {
+   "old-christmas.mp4": {
+    "title": "Old Christmas by Washington Irving | Full Audiobook for Sleep | Ocean waves | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/old-christmas/\nMore sleepy books: https://boringassbooks.com\n\nOld Christmas by Washington Irving (1820), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA traveller spends Christmas at an English country house where the old Squire insists on doing everything the medieval way. Yule log, boar's head, the lot.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/old-christmas/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Christmas\n17:51 The Stage-coach\n38:34 Christmas Eve\n1:12:38 Christmas Day\n1:54:32 The Christmas Dinner",
+    "tags": "Old Christmas, Washington Irving, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, christmas, cozy, short"
+   }
+  },
+  "download": {
+   "old-christmas.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-old-christmas/old-christmas.mp4",
+   "Old-Christmas.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-old-christmas/Old-Christmas.jpg"
+  },
+  "thumbnail": "Old-Christmas.jpg"
+ },
  "persuasion": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\persuasion",
