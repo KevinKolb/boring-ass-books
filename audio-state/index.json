@@ -18951,11 +18951,16 @@
     "r": "audio/the-innocence-of-father-brown/002.mp3",
     "d": 3175.294,
     "t": "The Secret Garden"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/003.mp3",
+    "d": 767.342,
+    "t": "The Secret Garden (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 84.8,
-  "note": "About 17% of the book is recorded so far (through The Secret Garden). One more chapter is added every 12 hours."
+  "size_mb": 94.1,
+  "note": "About 20% of the book is recorded so far (through The Secret Garden (continued)). One more chapter is added every 12 hours."
  }
 }
