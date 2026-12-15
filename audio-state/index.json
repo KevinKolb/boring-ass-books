@@ -19136,11 +19136,16 @@
     "r": "audio/the-innocence-of-father-brown/015.mp3",
     "d": 180.851,
     "t": "The Hammer of God (continued)"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/016.mp3",
+    "d": 3104.835,
+    "t": "The Eye of Apollo"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 378.0,
-  "note": "About 77% of the book is recorded so far (through The Hammer of God (continued)). One more chapter is added every 12 hours."
+  "size_mb": 415.4,
+  "note": "About 84% of the book is recorded so far (through The Eye of Apollo). One more chapter is added every 12 hours."
  }
 }
