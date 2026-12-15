@@ -9851,12 +9851,17 @@
     "r": "audio/les-mis-rables/079.mp3",
     "d": 583.955,
     "t": "CHAPTER VI--FOUR O'CLOCK IN THE AFTERNOON"
+   },
+   {
+    "r": "audio/les-mis-rables/080.mp3",
+    "d": 1166.938,
+    "t": "CHAPTER VII--NAPOLEON IN A GOOD HUMOR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 822.5,
-  "note": "About 21% of the book is recorded so far (through CHAPTER VI--FOUR O'CLOCK IN THE AFTERNOON). One more chapter is added every 12 hours."
+  "size_mb": 836.6,
+  "note": "About 21% of the book is recorded so far (through CHAPTER VII--NAPOLEON IN A GOOD HUMOR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
