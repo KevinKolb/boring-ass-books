@@ -18768,11 +18768,16 @@
     "r": "audio/the-prophet/005.mp3",
     "d": 143.262,
     "t": "On Eating and Drinking"
+   },
+   {
+    "r": "audio/the-prophet/006.mp3",
+    "d": 297.294,
+    "t": "On Work"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 17.9,
-  "note": "About 23% of the book is recorded so far (through On Eating and Drinking). One more chapter is added every 12 hours."
+  "size_mb": 21.5,
+  "note": "About 27% of the book is recorded so far (through On Work). One more chapter is added every 12 hours."
  }
 }
