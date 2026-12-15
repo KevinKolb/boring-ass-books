@@ -172,6 +172,28 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "cape-cod": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\cape-cod",
+  "ambience": "deep_drone",
+  "files": [
+   "cape-cod.mp4"
+  ],
+  "made": "2026-12-15",
+  "uploaded": false,
+  "paste": {
+   "cape-cod.mp4": {
+    "title": "Cape Cod by Henry David Thoreau | Full Audiobook for Sleep | Deep hum | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/cape-cod/\nMore sleepy books: https://boringassbooks.com\n\nCape Cod by Henry David Thoreau (1865), read slowly by a quiet voice with deep hum softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThoreau walks the whole length of Cape Cod on the beach, in the wind, chatting with oystermen and counting shells. The ocean does most of the talking.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/cape-cod/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n35:32 Chapter II\n1:03:31 Chapter III\n2:05:45 Chapter IV\n2:58:07 Chapter V\n3:50:54 Chapter VI\n4:57:35 Chapter VII\n5:49:31 Chapter VIII\n6:53:40 Chapter IX\n8:19:48 Chapter X",
+    "tags": "Cape Cod, Henry David Thoreau, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, travel, nature, sea"
+   }
+  },
+  "download": {
+   "cape-cod.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cape-cod/cape-cod.mp4",
+   "Cape-Cod.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cape-cod/Cape-Cod.jpg"
+  },
+  "thumbnail": "Cape-Cod.jpg"
+ },
  "carmilla": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\carmilla",
