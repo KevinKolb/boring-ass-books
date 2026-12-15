@@ -9636,12 +9636,17 @@
     "r": "audio/les-mis-rables/048.mp3",
     "d": 247.155,
     "t": "CHAPTER VII--FAUCHELEVENT BECOMES A GARDENER IN PARIS"
+   },
+   {
+    "r": "audio/les-mis-rables/049.mp3",
+    "d": 558.558,
+    "t": "CHAPTER VIII--MADAME VICTURNIEN EXPENDS THIRTY FRANCS ON MORALITY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 465.1,
-  "note": "About 10% of the book is recorded so far (through CHAPTER VII--FAUCHELEVENT BECOMES A GARDENER IN PARIS). One more chapter is added every 12 hours."
+  "size_mb": 471.9,
+  "note": "About 11% of the book is recorded so far (through CHAPTER VIII--MADAME VICTURNIEN EXPENDS THIRTY FRANCS ON MORALITY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
