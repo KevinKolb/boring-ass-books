@@ -72,7 +72,8 @@
    "adventures-of-huckleberry-finn-part2.mp4": "5p7IRVmTqeQ"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
@@ -123,7 +124,8 @@
   "youtube_ids": {
    "anne-of-green-gables-part1.mp4": "ws4nGdz0CRw",
    "anne-of-green-gables-part2.mp4": "WPuSN4nkKoY"
-  }
+  },
+  "playlist": true
  },
  "around-the-world-in-80-days": {
   "computer": "HP_840_G10",
@@ -273,7 +275,8 @@
    "crime-and-punishment-part3.mp4": "qc5Xfzd6o3s"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "dracula": {
   "computer": "HP_840_G10",
@@ -303,7 +306,8 @@
    "dracula-part2.mp4": "8V_mHq40J3k"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "far-from-the-madding-crowd": {
   "computer": "KevinsSurface",
@@ -333,7 +337,8 @@
    "far-from-the-madding-crowd-part2.mp4": "lqgvnddWgIE"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "flatland": {
   "computer": "HP_840_G10",
@@ -460,7 +465,8 @@
    "great-expectations-part3.mp4": "W9TlfoZxWR8"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "grimms-fairy-tales": {
   "computer": "HP_840_G10",
@@ -490,7 +496,8 @@
    "grimms-fairy-tales-part2.mp4": "-d6tGG2UVNM"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "gulliver-s-travels": {
   "computer": "HP_840_G10",
@@ -520,7 +527,8 @@
    "gulliver-s-travels-part2.mp4": "tDGFtwzI3vA"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "heidi": {
   "computer": "elitebook0001",
@@ -550,7 +558,8 @@
    "heidi-part2.mp4": "IgEzQZ5vZRI"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "jane-eyre": {
   "computer": "KevinsSurface",
@@ -587,7 +596,8 @@
    "jane-eyre-part3.mp4": "LbSe3_8mD-A"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "just-so-stories": {
   "computer": "HP_840_G10",
@@ -670,7 +680,8 @@
    "little-women-part3.mp4": "0JU9gIw-_CE"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "meditations": {
   "computer": "elitebook0001",
@@ -730,7 +741,8 @@
    "moby-dick-part3.mp4": "mBNQjxrhetI"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "old-christmas": {
   "computer": "elitebook0001",
@@ -783,7 +795,8 @@
    "persuasion-part2.mp4": "SqKvlxk4yQQ"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "peter-pan": {
   "computer": "HP_840_G10",
@@ -857,7 +870,8 @@
    "pride-and-prejudice-part2.mp4": "O3ypgVmI5Mo"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "robinson-crusoe": {
   "computer": "HP_840_G10",
@@ -887,7 +901,8 @@
    "robinson-crusoe-part2.mp4": "xmTgpX4dz34"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "second-variety-and-other-stories": {
   "computer": "elitebook0001",
@@ -917,7 +932,8 @@
    "second-variety-and-other-stories-part1.mp4": "L3Vcl8gmkV8"
   },
   "private": true,
-  "uploaded_on": "2026-12-11"
+  "uploaded_on": "2026-12-11",
+  "playlist": true
  },
  "siddhartha": {
   "computer": "HP_840_G10",
@@ -993,7 +1009,8 @@
    "tarzan-of-the-apes-part2.mp4": "5giyNNgVJIQ"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-adventures-of-sherlock-holmes": {
   "computer": "HP_840_G10",
@@ -1023,7 +1040,8 @@
    "the-adventures-of-sherlock-holmes-part2.mp4": "ee5RNEiDqyI"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-adventures-of-tom-sawyer": {
   "computer": "elitebook0001",
@@ -1076,7 +1094,8 @@
    "the-arabian-nights-part2.mp4": "JGZ1kpnCh0s"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-art-of-public-speaking": {
   "computer": "KevinsSurface",
@@ -1106,7 +1125,8 @@
    "the-art-of-public-speaking-part2.mp4": "W7IClCljoBk"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-art-of-war": {
   "computer": "elitebook0001",
@@ -1378,7 +1398,8 @@
    "the-count-of-monte-cristo-part7.mp4": "G5wbDaJoRoE"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-cricket-on-the-hearth": {
   "computer": "HP_840_G10",
@@ -1537,7 +1558,8 @@
    "the-histories-part4.mp4": "txAA2bukZHI"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-hound-of-the-baskervilles": {
   "computer": "HP_840_G10",
@@ -1597,7 +1619,8 @@
    "the-interpretation-of-dreams-part3.mp4": "yNxyzs21h-w"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-invisible-man": {
   "computer": "elitebook0001",
@@ -1696,7 +1719,8 @@
    "the-kalevala-part2.mp4": "AfFRMYbScnM"
   },
   "uploaded_on": "2026-12-12",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-legend-of-sleepy-hollow": {
   "computer": "elitebook0001",
@@ -1802,7 +1826,8 @@
    "the-moonstone-part3.mp4": "3YNLVdNMUHM"
   },
   "uploaded_on": "2026-12-15",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-mysterious-affair-at-styles": {
   "computer": "HP_840_G10",
@@ -1855,7 +1880,8 @@
    "the-natural-history-of-selborne-part2.mp4": "GFrfa3zsrCY"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-night-before-christmas-and-other-popular-stories-for-children": {
   "computer": "elitebook0001",
@@ -1908,7 +1934,8 @@
    "the-odyssey-part2.mp4": "DLQZPvXTr7M"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
@@ -2075,7 +2102,8 @@
    "the-scarlet-letter-part2.mp4": "HWFUX6iQSns"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-science-of-getting-rich": {
   "computer": "elitebook0001",
@@ -2249,7 +2277,8 @@
    "the-voyage-of-the-beagle-part3.mp4": "LaeunEzsLXQ"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-war-of-the-worlds": {
   "computer": "HP_840_G10",
@@ -2325,7 +2354,8 @@
    "the-wonderful-adventures-of-nils-part2.mp4": "nYyvMkxdflE"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-wonderful-wizard-of-oz": {
   "computer": "HP_840_G10",
@@ -2470,7 +2500,8 @@
    "twenty-thousand-leagues-under-the-sea-part2.mp4": "_cMvSjkD7Eg"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "walden": {
   "computer": "elitebook0001",
@@ -2500,7 +2531,8 @@
    "walden-part2.mp4": "fSxyQ-e08js"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "war-and-peace": {
   "computer": "elitebook0001",
@@ -2572,7 +2604,8 @@
    "war-and-peace-part8.mp4": "jSpoDGMWuA0"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "winnie-the-pooh": {
   "computer": "HP_840_G10",
@@ -2625,6 +2658,7 @@
    "wuthering-heights-part2.mp4": "JRK73IhnWxs"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  }
 }
