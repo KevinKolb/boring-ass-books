@@ -9756,12 +9756,17 @@
     "r": "audio/les-mis-rables/070.mp3",
     "d": 727.182,
     "t": "CHAPTER II--FANTINE HAPPY"
+   },
+   {
+    "r": "audio/les-mis-rables/071.mp3",
+    "d": 769.635,
+    "t": "CHAPTER III--JAVERT SATISFIED"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 743.0,
-  "note": "About 19% of the book is recorded so far (through CHAPTER II--FANTINE HAPPY). One more chapter is added every 12 hours."
+  "size_mb": 752.3,
+  "note": "About 19% of the book is recorded so far (through CHAPTER III--JAVERT SATISFIED). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
