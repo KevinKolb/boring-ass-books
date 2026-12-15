@@ -9801,12 +9801,17 @@
     "r": "audio/les-mis-rables/074.mp3",
     "d": 362.569,
     "t": "VOLUME II.--COSETTE, BOOK FIRST.--WATERLOO, CHAPTER I--WHAT IS MET WITH ON THE WAY FROM NIVELLES"
+   },
+   {
+    "r": "audio/les-mis-rables/075.mp3",
+    "d": 1426.759,
+    "t": "CHAPTER II--HOUGOMONT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 779.2,
-  "note": "About 20% of the book is recorded so far (through VOLUME II.--COSETTE, BOOK FIRST.--WATERLOO, CHAPTER I--WHAT IS MET WITH ON THE WAY FROM NIVELLES). One more chapter is added every 12 hours."
+  "size_mb": 796.4,
+  "note": "About 21% of the book is recorded so far (through CHAPTER II--HOUGOMONT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
