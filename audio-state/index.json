@@ -18828,11 +18828,16 @@
     "r": "audio/the-prophet/015.mp3",
     "d": 96.233,
     "t": "On Pain"
+   },
+   {
+    "r": "audio/the-prophet/016.mp3",
+    "d": 106.366,
+    "t": "On Self-Knowledge"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 42.5,
-  "note": "About 52% of the book is recorded so far (through On Pain). One more chapter is added every 12 hours."
+  "size_mb": 43.9,
+  "note": "About 54% of the book is recorded so far (through On Self-Knowledge). One more chapter is added every 12 hours."
  }
 }
