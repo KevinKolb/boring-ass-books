@@ -19036,11 +19036,16 @@
     "r": "audio/the-innocence-of-father-brown/009.mp3",
     "d": 2914.665,
     "t": "The Honour of Israel Gow"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/010.mp3",
+    "d": 3057.779,
+    "t": "The Wrong Shape"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 249.4,
-  "note": "About 49% of the book is recorded so far (through The Honour of Israel Gow). One more chapter is added every 12 hours."
+  "size_mb": 286.2,
+  "note": "About 59% of the book is recorded so far (through The Wrong Shape). One more chapter is added every 12 hours."
  }
 }
