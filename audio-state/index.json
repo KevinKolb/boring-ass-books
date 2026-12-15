@@ -9891,12 +9891,17 @@
     "r": "audio/les-mis-rables/083.mp3",
     "d": 1017.539,
     "t": "CHAPTER X--THE PLATEAU OF MONT-SAINT-JEAN"
+   },
+   {
+    "r": "audio/les-mis-rables/084.mp3",
+    "d": 296.862,
+    "t": "CHAPTER XI--A BAD GUIDE TO NAPOLEON; A GOOD GUIDE TO BULOW"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 864.7,
-  "note": "About 22% of the book is recorded so far (through CHAPTER X--THE PLATEAU OF MONT-SAINT-JEAN). One more chapter is added every 12 hours."
+  "size_mb": 868.4,
+  "note": "About 22% of the book is recorded so far (through CHAPTER XI--A BAD GUIDE TO NAPOLEON; A GOOD GUIDE TO BULOW). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
