@@ -11,6 +11,8 @@
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
 //   POST /newsletter  {email}            public   newsletter sign-up; see the Newsletter section below
 //   GET  /newsletter/list                admin    subscribers for admin/newsletter.html; needs  Authorization: Bearer <Kevin's GitHub key>
+//   POST /play?b=<slug>&e=start|10m|30m  site     counts a listen (the site player sends it); see the Play counter section below
+//   GET  /plays?days=30                  public   play counts per day and per book, for admin/stats.html
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
@@ -375,6 +377,52 @@ async function nlStatus(env) {
     from: env.MAIL_FROM || 'Boring Ass Books <books@boringassbooks.com>', lastError: o ? await o.json().catch(() => null) : null });
 }
 
+// ---------------------------------------------------------------------------------------------
+// Play counter (2026-12-15, Kevin: "anybody using the website audio player?").
+// The site player sends POST /play?b=<slug>&e=<event> once per book per page load for each event:
+//   start = the book started playing, 10m / 30m = that many minutes actually listened.
+// Each one is an empty R2 object  plays/<YYYY-MM-DD>/<slug>/<event>/<country>-<time>-<random>  (no cookies, no IPs kept),
+// so there is no database. GET /plays adds them up; the answer is cached for 5 minutes.
+const PLAY_EVENTS = ['start', '10m', '30m'];
+const PLAY_ORIGINS = /^https:\/\/(www\.)?boringassbooks\.com$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+async function playPing(env, req, url) {
+  const slug = url.searchParams.get('b') || '', ev = url.searchParams.get('e') || 'start';
+  const origin = req.headers.get('origin') || '';
+  if (!PLAY_ORIGINS.test(origin)) return json({ error: 'forbidden' }, 403);
+  if (!/^[a-z0-9-]{1,100}$/.test(slug) || !PLAY_EVENTS.includes(ev)) return json({ error: 'bad play' }, 400);
+  const cc = String((req.cf && req.cf.country) || 'XX').replace(/[^A-Z]/gi, '').slice(0, 2).toUpperCase() || 'XX';
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `plays/${day}/${slug}/${ev}/${cc}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  await env.MEDIA.put(key, '');
+  return json({ ok: true });
+}
+async function plays(env, url) {
+  const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get('days') || '30', 10) || 30));
+  const cacheKey = new Request(`https://plays.cache/${days}`);
+  const hit = await caches.default.match(cacheKey);
+  if (hit) return new Response(hit.body, { headers: { ...CORS, 'content-type': 'application/json' } });
+  const dates = [];
+  for (let i = days - 1; i >= 0; i--) dates.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+  const rows = {}, countries = {};
+  await Promise.all(dates.map(async (d) => {
+    let cursor, n = 0;
+    do {
+      const l = await env.MEDIA.list({ prefix: `plays/${d}/`, cursor, limit: 1000 });
+      for (const o of l.objects) {
+        const [, , slug, ev, rest] = o.key.split('/');
+        if (!PLAY_EVENTS.includes(ev)) continue;
+        const r = rows[d + '|' + slug] = rows[d + '|' + slug] || { date: d, book: slug, start: 0, '10m': 0, '30m': 0 };
+        r[ev]++;
+        if (ev === 'start') { const cc = (rest || 'XX').slice(0, 2); countries[cc] = (countries[cc] || 0) + 1; }
+      }
+      cursor = l.truncated ? l.cursor : null;
+    } while (cursor && ++n < 50);
+  }));
+  const body = JSON.stringify({ updated: new Date().toISOString(), days, rows: Object.values(rows), countries });
+  await caches.default.put(cacheKey, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=300' } }));
+  return new Response(body, { headers: { ...CORS, 'content-type': 'application/json' } });
+}
+
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
 const FREE_STREAMING = true;
 // No code for downloads either, for now (Kevin, 2026-12-11: "remove the bedtime code for now"). Set false to require a code for ?dl=1 again.
@@ -437,6 +485,9 @@ export default {
     if (req.method === 'POST' && path === '/newsletter') {
       try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
     }
+
+    if (req.method === 'POST' && path === '/play') { try { return await playPing(env, req, url); } catch (e) { return json({ error: 'not counted' }, 502); } }
+    if (req.method === 'GET' && path === '/plays') { try { return await plays(env, url); } catch (e) { return json({ error: String(e.message || e) }, 502); } }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'method not allowed' }, 405);
 
