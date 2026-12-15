@@ -18966,11 +18966,16 @@
     "r": "audio/the-innocence-of-father-brown/003.mp3",
     "d": 767.342,
     "t": "The Secret Garden (continued)"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/004.mp3",
+    "d": 3068.425,
+    "t": "The Queer Feet"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 94.1,
-  "note": "About 20% of the book is recorded so far (through The Secret Garden (continued)). One more chapter is added every 12 hours."
+  "size_mb": 131.0,
+  "note": "About 25% of the book is recorded so far (through The Queer Feet). One more chapter is added every 12 hours."
  }
 }
