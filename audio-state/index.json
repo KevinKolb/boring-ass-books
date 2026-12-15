@@ -9736,12 +9736,17 @@
     "r": "audio/les-mis-rables/068.mp3",
     "d": 857.715,
     "t": "CHAPTER XI--CHAMPMATHIEU MORE AND MORE ASTONISHED"
+   },
+   {
+    "r": "audio/les-mis-rables/069.mp3",
+    "d": 487.614,
+    "t": "BOOK EIGHTH.--A COUNTER-BLOW, CHAPTER I--IN WHAT MIRROR M. MADELEINE CONTEMPLATES HIS HAIR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 728.3,
-  "note": "About 19% of the book is recorded so far (through CHAPTER XI--CHAMPMATHIEU MORE AND MORE ASTONISHED). One more chapter is added every 12 hours."
+  "size_mb": 734.2,
+  "note": "About 19% of the book is recorded so far (through BOOK EIGHTH.--A COUNTER-BLOW, CHAPTER I--IN WHAT MIRROR M. MADELEINE CONTEMPLATES HIS HAIR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
