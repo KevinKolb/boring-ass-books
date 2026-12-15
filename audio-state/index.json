@@ -9901,12 +9901,17 @@
     "r": "audio/les-mis-rables/084.mp3",
     "d": 296.862,
     "t": "CHAPTER XI--A BAD GUIDE TO NAPOLEON; A GOOD GUIDE TO BULOW"
+   },
+   {
+    "r": "audio/les-mis-rables/085.mp3",
+    "d": 320.937,
+    "t": "CHAPTER XII--THE GUARD"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 868.4,
-  "note": "About 22% of the book is recorded so far (through CHAPTER XI--A BAD GUIDE TO NAPOLEON; A GOOD GUIDE TO BULOW). One more chapter is added every 12 hours."
+  "size_mb": 872.3,
+  "note": "About 22% of the book is recorded so far (through CHAPTER XII--THE GUARD). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
