@@ -9656,12 +9656,17 @@
     "r": "audio/les-mis-rables/052.mp3",
     "d": 176.579,
     "t": "CHAPTER XI--CHRISTUS NOS LIBERAVIT"
+   },
+   {
+    "r": "audio/les-mis-rables/053.mp3",
+    "d": 527.101,
+    "t": "CHAPTER XII--M. BAMATABOIS'S INACTIVITY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 491.8,
-  "note": "About 11% of the book is recorded so far (through CHAPTER XI--CHRISTUS NOS LIBERAVIT). One more chapter is added every 12 hours."
+  "size_mb": 498.2,
+  "note": "About 11% of the book is recorded so far (through CHAPTER XII--M. BAMATABOIS'S INACTIVITY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
