@@ -740,7 +740,7 @@
    "old-christmas.mp4"
   ],
   "made": "2026-12-14",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "old-christmas.mp4": {
     "title": "Old Christmas by Washington Irving | Full Audiobook for Sleep | Ocean waves | Black Screen",
@@ -748,11 +748,12 @@
     "tags": "Old Christmas, Washington Irving, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, christmas, cozy, short"
    }
   },
-  "download": {
-   "old-christmas.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-old-christmas/old-christmas.mp4",
-   "Old-Christmas.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-old-christmas/Old-Christmas.jpg"
+  "thumbnail": "Old-Christmas.jpg",
+  "youtube_ids": {
+   "old-christmas.mp4": "JGr5hjm-3gw"
   },
-  "thumbnail": "Old-Christmas.jpg"
+  "uploaded_on": "2026-12-15",
+  "private": true
  },
  "persuasion": {
   "computer": "elitebook0001",
