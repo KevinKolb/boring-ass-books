@@ -9951,12 +9951,17 @@
     "r": "audio/les-mis-rables/089.mp3",
     "d": 1056.873,
     "t": "CHAPTER XVI--QUOT LIBRAS IN DUCE?"
+   },
+   {
+    "r": "audio/les-mis-rables/090.mp3",
+    "d": 384.809,
+    "t": "CHAPTER XVII--IS WATERLOO TO BE CONSIDERED GOOD?"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 900.3,
-  "note": "About 22% of the book is recorded so far (through CHAPTER XVI--QUOT LIBRAS IN DUCE?). One more chapter is added every 12 hours."
+  "size_mb": 905.0,
+  "note": "About 22% of the book is recorded so far (through CHAPTER XVII--IS WATERLOO TO BE CONSIDERED GOOD?). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
