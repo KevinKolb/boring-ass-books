@@ -18986,11 +18986,16 @@
     "r": "audio/the-innocence-of-father-brown/005.mp3",
     "d": 812.014,
     "t": "The Queer Feet (continued)"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/006.mp3",
+    "d": 2779.838,
+    "t": "The Flying Stars"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 140.8,
-  "note": "About 26% of the book is recorded so far (through The Queer Feet (continued)). One more chapter is added every 12 hours."
+  "size_mb": 174.3,
+  "note": "About 32% of the book is recorded so far (through The Flying Stars). One more chapter is added every 12 hours."
  }
 }
