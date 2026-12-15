@@ -18863,11 +18863,16 @@
     "r": "audio/the-prophet/021.mp3",
     "d": 216.777,
     "t": "On Good and Evil"
+   },
+   {
+    "r": "audio/the-prophet/022.mp3",
+    "d": 180.803,
+    "t": "On Prayer"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 52.6,
-  "note": "About 65% of the book is recorded so far (through On Good and Evil). One more chapter is added every 12 hours."
+  "size_mb": 54.8,
+  "note": "About 68% of the book is recorded so far (through On Prayer). One more chapter is added every 12 hours."
  }
 }
