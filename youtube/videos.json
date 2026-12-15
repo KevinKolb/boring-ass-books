@@ -1592,7 +1592,7 @@
    "the-innocence-of-father-brown.mp4"
   ],
   "made": "2026-12-15",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-innocence-of-father-brown.mp4": {
     "title": "The Innocence of Father Brown | Audiobook for Sleep | Thunderstorm",
@@ -1600,11 +1600,12 @@
     "tags": "The Innocence of Father Brown, G. K. Chesterton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, thunderstorm, public domain, boring books for sleep, mystery, detectives, short stories"
    }
   },
-  "download": {
-   "the-innocence-of-father-brown.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-innocence-of-father-brown/the-innocence-of-father-brown.mp4",
-   "The-Innocence-of-Father-Brown.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-innocence-of-father-brown/The-Innocence-of-Father-Brown.jpg"
+  "thumbnail": "The-Innocence-of-Father-Brown.jpg",
+  "youtube_ids": {
+   "the-innocence-of-father-brown.mp4": "CQYYPtl4Ny8"
   },
-  "thumbnail": "The-Innocence-of-Father-Brown.jpg"
+  "uploaded_on": "2026-12-15",
+  "private": true
  },
  "the-interpretation-of-dreams": {
   "computer": "HP_840_G10",
