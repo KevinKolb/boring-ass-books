@@ -9601,12 +9601,17 @@
     "r": "audio/les-mis-rables/041.mp3",
     "d": 546.467,
     "t": "CHAPTER III--THE LARK"
+   },
+   {
+    "r": "audio/les-mis-rables/042.mp3",
+    "d": 311.961,
+    "t": "BOOK FIFTH.--THE DESCENT, CHAPTER I--THE HISTORY OF A PROGRESS IN BLACK GLASS TRINKETS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 415.8,
-  "note": "About 9% of the book is recorded so far (through CHAPTER III--THE LARK). One more chapter is added every 12 hours."
+  "size_mb": 419.6,
+  "note": "About 10% of the book is recorded so far (through BOOK FIFTH.--THE DESCENT, CHAPTER I--THE HISTORY OF A PROGRESS IN BLACK GLASS TRINKETS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
