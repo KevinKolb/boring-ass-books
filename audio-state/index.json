@@ -9546,12 +9546,17 @@
     "r": "audio/les-mis-rables/030.mp3",
     "d": 1321.811,
     "t": "BOOK THIRD.--IN THE YEAR 1817, CHAPTER I--THE YEAR 1817"
+   },
+   {
+    "r": "audio/les-mis-rables/031.mp3",
+    "d": 851.721,
+    "t": "CHAPTER II--A DOUBLE QUARTETTE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 320.6,
-  "note": "About 7% of the book is recorded so far (through BOOK THIRD.--IN THE YEAR 1817, CHAPTER I--THE YEAR 1817). One more chapter is added every 12 hours."
+  "size_mb": 330.9,
+  "note": "About 7% of the book is recorded so far (through CHAPTER II--A DOUBLE QUARTETTE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
