@@ -1,0 +1,66 @@
+/* Shared look for every BAB Admin page. Each page loads this first, then adds only its own pieces. */
+:root{--bg:#080d17;--card:#101826;--deep:#0c1320;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--red:#e89a9a;--warn:#e89a9a;--w:1000px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 64px}
+main{max-width:var(--w);margin:0 auto}
+main.wide{--w:1400px}
+a{color:var(--gold)}
+code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
+
+/* Header: the same two links on every page (Kevin's rule), then the page name and one line on what it's for */
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.crumbs a{color:var(--gold);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs span{color:var(--mute)}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+h2{font:400 22px/1.2 Georgia,serif;margin:34px 0 6px}
+h2.big{font-size:27px;margin-top:46px;padding-top:18px;border-top:1px solid #e8c98a44}
+h2.sec,.label{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px}
+.sub.status{font-size:13px;margin:-12px 0 18px}
+.sub.status:empty{display:none}
+.small{color:var(--mute);font-size:13px}
+.dim{color:var(--mute)}
+
+/* Buttons */
+.btn,.sub button{display:inline-block;background:none;border:1px solid #e8c98a88;color:var(--gold);border-radius:999px;padding:5px 15px;font:inherit;font-size:14px;line-height:1.4;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover,.sub button:hover{background:#e8c98a18}.btn:disabled{opacity:.5;cursor:default}
+.btn.ok{color:var(--good);border-color:var(--good)}
+.sub button{margin-left:6px}
+
+/* Number tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.tile b{display:block;font:400 27px/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+.tile b small{font-size:15px;color:var(--mute)}
+.tile span{color:var(--mute);font-size:13px}
+.tile.good b{color:var(--good)}.tile.bad b{color:var(--warn)}
+
+/* Cards, notes and errors */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.hint{background:#2a1d10;border:1px solid #e8c98a55;border-radius:12px;padding:10px 14px;margin:10px 0 16px;font-size:14px;color:#f3dcb0}
+.hint input,#keybox input{min-width:220px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:inherit;font:inherit}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.keyrow input{flex:1}
+.err{background:#2a1214;border:1px solid #e89a9a66;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.err:empty{display:none}
+
+/* Search box and filter pills */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.filters input,.search{flex:1 1 220px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit}
+.search{display:block;width:100%;margin:0 0 10px}
+.filters input:focus,.search:focus{outline:none;border-color:var(--gold)}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+
+/* Tables */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:75vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{position:sticky;top:0;background:var(--deep);color:var(--mute);font-weight:500;z-index:1}
+tbody tr:hover{background:#ffffff08}
+.ok{color:var(--good)}.no{color:var(--warn)}
+
+/* Page footer line (data sources) */
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+
+@media(max-width:600px){body{padding:16px 12px 64px}h1{font-size:26px}}

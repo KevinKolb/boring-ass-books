@@ -1,24 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Book covers</title>
+<meta name="robots" content="noindex,nofollow"><title>Book covers · BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
 <style>
-:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
-main{max-width:980px;margin:0 auto}
-.top{font-size:14px;margin:0 0 14px}.top a{color:var(--gold);text-decoration:none}
-h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
-a{color:var(--gold)}
-.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
 .feed{background:var(--card);border:1px solid #e8c98a66;border-radius:12px;padding:14px 16px;margin:0 0 22px}
 .feed b{font:400 19px Georgia,serif;display:block;margin-bottom:4px}
 .feed p{margin:6px 0;color:var(--mute);font-size:14px}.feed code{color:var(--ink);word-break:break-all}
-.btn{background:none;border:1px solid #e8c98a88;color:var(--gold);border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#e8c98a18}.btn.ok{color:var(--good);border-color:var(--good)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
-.filters input{flex:1 1 200px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit}
-.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
-.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .ph{width:130px;aspect-ratio:2/3;border:1px dashed #e89a9a77;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#e89a9a;font-size:13px;text-align:center}.pics{display:flex;gap:10px;align-self:start}.pics a{display:block;text-decoration:none;color:var(--mute);font-size:12px;text-align:center}.pics a:hover img{outline:2px solid var(--gold)}.pics span{display:block;margin-top:3px}
 .bk{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
 .bk img{width:130px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:#1d2840}
@@ -31,9 +18,10 @@ a{color:var(--gold)}
 .none{color:var(--mute);font-style:italic}
 @media(max-width:600px){.bk{display:block}.ph{width:96px}.pics{margin-bottom:12px}.pics a{flex:1}.bk img{width:100%}.bk .hd{flex-direction:column}.pr{font-size:13px;padding:8px 10px}}
 </style></head><body><main>
-<div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Book covers</h1>
-<p class="sub" id="sub">Loading…</p>
+<p class="sub">Every book's cover with the ChatGPT prompt behind it. Books still waiting for a cover are on top.</p>
+<p class="sub status" id="sub">Loading…</p>
 
 <div class="feed">
   <b>For ChatGPT</b>

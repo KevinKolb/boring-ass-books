@@ -1,25 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>BAB Dashboard</title>
+<link rel="stylesheet" href="/admin/admin.css">
 <style>
-:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--red:#e89a9a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
-main{max-width:900px;margin:0 auto}
-h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
-a{color:var(--gold)}
-.small{color:var(--mute);font-size:12.5px}
-.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
-.sub button{background:none;border:1px solid #e8c98a55;color:var(--gold);border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;margin-left:8px}
 .tiles{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}.tgrp{min-width:0}.tgrp.farm{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}.tgl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}.tgt{display:flex;flex-wrap:wrap;gap:8px}.tgt .tile{flex:1 1 118px;min-width:0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tile b{display:block;font:400 28px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
-.tile b small{font-size:15px;color:var(--mute)}
-.tile span{color:var(--mute);font-size:13px}
 button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.tile:hover{border-color:#e8c98a77}button.tile[aria-pressed=true]{border-color:var(--gold)}button.tile[aria-pressed=true] span{color:var(--gold)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.filters button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
-.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .book{border-top:1px solid var(--line)}.book:first-child{border-top:0}
 .book:nth-child(even) .head{background:#162036}
@@ -34,7 +19,6 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .chip.rec{color:var(--good);border-color:#7fc8a088;background:#7fc8a014}
 .chip.made{color:var(--red);border-color:#e89a9a77}.chip.up{color:var(--good);border-color:#7fc8a055}.chip.making{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.remaking{color:var(--red);border-color:#e89a9a55;border-style:dashed}.chip.wait{color:var(--mute);border-color:#9aa4b844}
 .head{display:flex;align-items:center}.head .row{flex:1;min-width:0}
-.hint{font-size:14px;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
 .chev{color:var(--mute);font-size:30px;line-height:1;text-align:center;transition:transform .15s}.row:hover .chev{color:var(--gold)}.open .chev{transform:rotate(90deg)}
 .det .tk{max-width:none;margin:12px 0 4px}.row .t em.tch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-style:normal}.row .t em.tch i{font-style:normal;font-size:12px;font-weight:600;line-height:20px;padding:0 9px;min-height:0}.chip.todo{color:#080d17;background:var(--gold);border-color:var(--gold)}
 .det{display:none;padding:4px 14px 16px;background:#0c1320;border-top:1px solid var(--line)}.open .det{display:block}
@@ -43,13 +27,11 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.til
 .bar{height:8px;background:#1a2438;border-radius:4px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}.bar.done i{background:var(--good)}
 .big{width:100%;height:110px;display:block;margin:6px 0 2px}
 .big text{fill:var(--mute);font-size:10.5px}
-.err{color:#e7a07a;font-size:13px;margin:-14px 0 16px}
 h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 8px;font-weight:600}h2.sec:first-of-type{margin-top:6px}
 .todos{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.todo{padding:12px 14px;border-top:1px solid var(--line)}.todo:first-child{border-top:0}
 .todo b{font-weight:600}.todo .why{color:var(--mute);font-size:13px;margin:2px 0 0}.todo .kbtns{margin:8px 0 0}.todo .kb{padding:7px 12px;min-height:36px;font-size:14px}.todo.done{color:var(--mute)}
 .todo.more{display:none}.tdg{margin:0 0 14px}.tdh{font-weight:600;margin:0 0 6px}.tdh span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
 .tmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font:inherit;font-size:14px;text-align:left;cursor:pointer}
-.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:10px 14px;margin:0 0 10px}.search:focus{outline:none;border-color:var(--gold)}
 .pane{display:block;margin:0 0 34px;scroll-margin-top:12px}#net{margin-top:0}
 .tk{max-width:560px}.tkhd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.tkhd b{font:400 22px/1.2 Georgia,serif}.tkbar{height:6px;background:#1a2438;border-radius:3px;overflow:hidden;margin:0 0 14px}.tkbar i{display:block;height:100%;background:var(--gold)}
 .tcard{background:var(--card);border:1px solid #e8c98a88;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}.tkind{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}.tname{font:400 26px/1.2 Georgia,serif}
@@ -66,7 +48,6 @@ h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--
 .ktext,.ksteps{margin:6px 0;font-size:14px}.ktext summary,.ksteps summary{cursor:pointer;color:var(--mute);padding:4px 0}
 .ktext pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;background:#101826;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:240px;overflow:auto}
 .steps{margin:4px 0;padding-left:20px}.steps li{margin:3px 0}
-code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 @media (max-width:560px){.chev{font-size:26px}.row .t b{white-space:normal}.act{margin-right:8px;padding:6px 10px;font-size:12.5px}.row{padding:10px 8px 10px 12px}.dots{width:96px}.row{grid-template-columns:1fr 96px 22px;gap:8px}.row .chips{grid-column:1/2;grid-row:2;flex-direction:row;flex-wrap:wrap;margin-top:-4px}.kb{flex:1 1 auto;text-align:center}}
 #net{margin:30px 0 0}#net h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}#net p.s{color:var(--mute);font-size:14px;margin:0 0 10px}
 #netmap{width:100%;display:block;background:#0c1320;border:1px solid #1d2840;border-radius:12px}
@@ -91,11 +72,12 @@ code{background:#1a2438;padding:1px 6px;border-radius:4px;font-size:13px}
 #keybox input{flex:1;min-width:200px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}
 @media (max-width:560px){.head{flex-wrap:wrap;padding:0 10px 10px}.head .row{flex-basis:100%;padding-bottom:4px}.pills{flex-wrap:wrap}.pl{font-size:11.5px;padding:0 7px}}
 </style></head><body><main>
-<p class="small"><a href="/">Boring Ass Books</a> &nbsp;·&nbsp; <a href="/admin/">← BAB Admin</a></p>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>BAB Dashboard</h1>
-<p class="sub" id="upd">Loading…</p>
+<p class="sub">Every book, step by step from text to print. Gold means it needs you; tap a pill to open that step.</p>
+<p class="sub status" id="upd">Loading…</p>
 <div class="err" id="apierr"></div>
-<div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>. Name it anything. Repository access: Only select repositories, boring-ass-books. Permissions: Actions, Read and write. Generate it, copy it, paste it here.</p><div class="kbtns"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="kb">Save key</button></div></div>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 <div class="tiles" id="tiles"></div>
 <div class="pane" id="p-rel" hidden></div>
 <div class="pane" id="p-books"><h2 class="sec">Books <span id="tcount" class="small"></span></h2>
