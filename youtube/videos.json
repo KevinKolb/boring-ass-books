@@ -2217,7 +2217,10 @@
    "the-story-of-the-other-wise-man.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/the-story-of-the-other-wise-man.mp4",
    "The-Story-of-the-Other-Wise-Man.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-the-other-wise-man/The-Story-of-the-Other-Wise-Man.jpg"
   },
-  "thumbnail": "The-Story-of-the-Other-Wise-Man.jpg"
+  "thumbnail": "The-Story-of-the-Other-Wise-Man.jpg",
+  "youtube_ids": {
+   "the-story-of-the-other-wise-man.mp4": "wyWkvRqdAQM"
+  }
  },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "computer": "elitebook0001",
