@@ -18893,11 +18893,16 @@
     "r": "audio/the-prophet/026.mp3",
     "d": 134.99,
     "t": "On Death"
+   },
+   {
+    "r": "audio/the-prophet/027.mp3",
+    "d": 1107.523,
+    "t": "The Farewell"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 64.6,
-  "note": "About 82% of the book is recorded so far (through On Death). One more chapter is added every 12 hours."
+  "size_mb": 78.0,
+  "note": "Complete recording."
  }
 }
