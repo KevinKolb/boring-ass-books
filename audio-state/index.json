@@ -18926,11 +18926,16 @@
     "r": "audio/the-innocence-of-father-brown/000.mp3",
     "d": 3152.391,
     "t": "The Blue Cross"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/001.mp3",
+    "d": 718.483,
+    "t": "The Blue Cross (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 37.9,
-  "note": "About 6% of the book is recorded so far (through The Blue Cross). One more chapter is added every 12 hours."
+  "size_mb": 46.6,
+  "note": "About 9% of the book is recorded so far (through The Blue Cross (continued)). One more chapter is added every 12 hours."
  }
 }
