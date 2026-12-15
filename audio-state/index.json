@@ -9531,12 +9531,17 @@
     "r": "audio/les-mis-rables/027.mp3",
     "d": 758.857,
     "t": "CHAPTER XI--WHAT HE DOES"
+   },
+   {
+    "r": "audio/les-mis-rables/028.mp3",
+    "d": 606.233,
+    "t": "CHAPTER XII--THE BISHOP WORKS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 276.1,
-  "note": "About 6% of the book is recorded so far (through CHAPTER XI--WHAT HE DOES). One more chapter is added every 12 hours."
+  "size_mb": 283.5,
+  "note": "About 6% of the book is recorded so far (through CHAPTER XII--THE BISHOP WORKS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
