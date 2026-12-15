@@ -1,38 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Newsletter</title>
+<meta name="robots" content="noindex,nofollow"><title>Newsletter · BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
 <style>
-:root{--bg:#080d17;--card:#101826;--line:#1d2840;--ink:#f1e9d6;--mute:#9aa4b8;--gold:#e8c98a;--good:#7fc8a0;--warn:#e89a9a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 14px 60px}
-main{max-width:1000px;margin:0 auto}
-.top{font-size:14px;margin:0 0 14px}.top a{color:var(--gold);text-decoration:none}
-h1{font:400 30px/1.2 Georgia,serif;margin:0 0 4px}
-h2{font:400 22px/1.2 Georgia,serif;margin:34px 0 4px}
-a{color:var(--gold)}
-.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
-.btn{background:none;border:1px solid #e8c98a88;color:var(--gold);border-radius:999px;padding:4px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#e8c98a18}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.tile b{display:block;font:400 26px/1.2 Georgia,serif}.tile span{color:var(--mute);font-size:13px}
-.tile.good b{color:var(--good)}.tile.bad b{color:var(--warn)}
-.hint{background:#2a1d10;border:1px solid #e8c98a55;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px;color:#f3dcb0}
-.hint input{min-width:220px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1320;color:inherit;font:inherit}
-.err{background:#2a1214;border:1px solid #e89a9a66;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:70vh}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{position:sticky;top:0;background:#0c1320;color:var(--mute);font-weight:500}
-.ok{color:var(--good)}.no{color:var(--warn)}
 ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 </style></head><body><main>
-<div class="top"><a href="/">Boring Ass Books</a> · <a href="/admin/">← BAB Admin</a></div>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Newsletter</h1>
-<p class="sub">The Nightcap: sign-ups from the box at the bottom of the home page.</p>
+<p class="sub">The Nightcap: who signed up from the box at the bottom of the home page, and how to send an issue.</p>
 
-<div id="keybox" class="hint" hidden><p style="margin:0 0 6px"><b>One-time setup on this device.</b> The subscriber list is private, so this page needs the same GitHub key as the other admin pages: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a> (Only select repositories: boring-ass-books; Permissions: Actions, Read and write), then paste it here.</p><div class="row"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The subscriber list is private, so this page needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
 <div id="err" class="err" hidden></div>
 
 <div class="tiles">

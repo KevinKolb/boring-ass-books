@@ -1,25 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
 <style>
-body{margin:0;background:#080d17;color:#f1e9d6;font:17px/1.5 Georgia,serif;padding:28px 18px 60px}
-main{max-width:720px;margin:0 auto}h1{font-size:28px;margin:0 0 18px}a{color:#e8c98a}
-a.pg{display:block;margin:0 0 10px;padding:16px 18px;background:#101826;border:1px solid #e8c98a88;border-radius:12px;text-decoration:none}a.pg b{font-size:20px;font-weight:400}
-a.pg small{display:block;color:#9aa4b8;font-family:system-ui,sans-serif;font-size:13.5px;margin-top:4px}
-h2{font-size:22px;font-weight:400;margin:34px 0 4px}p.sub{margin:0 0 12px;color:#9aa4b8;font:14px/1.5 system-ui,sans-serif}
-ol.how{list-style:none;margin:0;padding:0;font:15px/1.5 system-ui,sans-serif;color:#d9d2c2}ol.how li{padding:10px 0;border-top:1px solid #e8c98a33}
-ol.how b{color:#f1e9d6;font:400 17px Georgia,serif}.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+a.pg{display:block;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+a.pg:hover{border-color:var(--gold)}
+a.pg b{display:block;font:400 20px/1.25 Georgia,serif;color:var(--gold)}
+a.pg small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+ol.how{list-style:none;margin:0;padding:0;color:#d9d2c2}ol.how li{padding:10px 0;border-top:1px solid var(--line)}
+ol.how b{color:var(--ink);font:400 17px Georgia,serif}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:2px}
 .auto{background:#1f3a2c;color:#9fdcb4}.you{background:#4a3418;color:#f3c27a}
 </style></head><body><main>
-<h1><a href="/" style="color:inherit;text-decoration:none">BAB Admin</a></h1>
-<a class="pg" href="/admin/dashboard.html"><b>BAB Dashboard →</b><small>Every book, step by step: text, cover, audio, video, Short, YouTube, print</small></a>
-<a class="pg" href="/admin/covers.html"><b>Book covers →</b><small>Every cover with the prompt behind it, Redo copies the prompt, and the ChatGPT link</small></a>
-<a class="pg" href="/admin/stats.html"><b>Stats →</b><small>Website visitors from Cloudflare, plus every YouTube video and Short with its numbers. Sort any column</small></a>
-<a class="pg" href="/admin/newsletter.html"><b>Newsletter →</b><small>The Nightcap: subscribers, new sign-ups, welcome email status, and how to send an issue</small></a>
-<a class="pg" href="/admin/farms.html"><b>Farms →</b><small>What each farm computer is doing, the farm network map</small></a>
-<a class="pg" href="/admin/todo.html"><b>To-do →</b><small>Things only a human can do, with checkmarks, plus handy links</small></a>
-<a class="pg" href="/?heroedit"><b>Hero adjuster →</b><small>Pick and tune the hero book on the home page</small></a>
-<h2>How everything gets made</h2>
+<nav class="crumbs"><a href="/">Boring Ass Books</a></nav>
+<h1>BAB Admin</h1>
+<p class="sub">Start with the Dashboard: it shows every book and anything that needs you. The rest is for checking numbers and making things.</p>
+
+<h2 class="sec">Every day</h2>
+<div class="grid">
+<a class="pg" href="/admin/dashboard.html"><b>BAB Dashboard →</b><small>Every book, step by step from text to print. Gold means it needs you (post a video, a Short, a cover).</small></a>
+<a class="pg" href="/admin/farms.html"><b>Farms →</b><small>What each farm computer is recording right now, and when the audio queue should finish.</small></a>
+</div>
+
+<h2 class="sec">Numbers</h2>
+<div class="grid">
+<a class="pg" href="/admin/stats.html"><b>Stats →</b><small>Books, website visitors and every YouTube video and Short with its numbers. Sort any column.</small></a>
+<a class="pg" href="/admin/newsletter.html"><b>Newsletter →</b><small>The Nightcap: subscribers, new sign-ups, the welcome email, and how to send an issue.</small></a>
+</div>
+
+<h2 class="sec">Making things</h2>
+<div class="grid">
+<a class="pg" href="/admin/covers.html"><b>Book covers →</b><small>Every cover with the ChatGPT prompt behind it. Books waiting for a cover are on top.</small></a>
+<a class="pg" href="/?heroedit"><b>Hero adjuster →</b><small>Pick and position the big book picture at the top of the home page.</small></a>
+<a class="pg" href="/admin/todo.html"><b>To-do →</b><small>Things only you can do, ideas for later, and handy links.</small></a>
+</div>
+
+<h2 class="sec" id="how">How everything gets made</h2>
 <p class="sub">Times are US Central. <span class="tag auto">Auto</span> runs by itself. <span class="tag you">You</span> is the only part that needs you.</p>
 <ol class="how">
 <li><b>1. Book text</b><span class="tag auto">Auto</span><br>Every night at 1:30 AM Claude picks 5 public-domain books, pulls the text from Project Gutenberg and builds the read-along text, ebook, PDF and print files. New books stay hidden until they have your cover and some audio.</li>
