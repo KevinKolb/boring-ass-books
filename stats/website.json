@@ -1,92 +1,87 @@
 {
- "updated": "2026-12-15T03:34:04Z",
+ "updated": "2026-12-15T06:43:32Z",
  "days": 30,
  "error": null,
  "daily": [
   {
    "date": "2026-12-11",
-   "views": 340,
+   "views": 350,
    "visits": 80
   },
   {
    "date": "2026-12-12",
-   "views": 10,
-   "visits": 0
+   "views": 40,
+   "visits": 20
   },
   {
    "date": "2026-12-13",
+   "views": 20,
+   "visits": 10
+  },
+  {
+   "date": "2026-12-14",
    "views": 40,
    "visits": 40
   },
   {
-   "date": "2026-12-14",
-   "views": 50,
-   "visits": 50
-  },
-  {
    "date": "2026-12-15",
-   "views": 10,
-   "visits": 0
+   "views": 50,
+   "visits": 20
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 470,
-   "visits": 150
+   "views": 500,
+   "visits": 170
   }
  ],
  "referrers": [
   {
    "refererHost": "",
-   "views": 160,
-   "visits": 160
-  },
-  {
-   "refererHost": "facebook.com",
-   "views": 10,
-   "visits": 10
+   "views": 170,
+   "visits": 170
   },
   {
    "refererHost": "boringassbooks.com",
-   "views": 280,
+   "views": 330,
    "visits": 0
   }
  ],
  "countries": [
   {
    "countryName": "US",
-   "views": 450,
+   "views": 500,
    "visits": 170
   }
  ],
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 370,
+   "views": 340,
    "visits": 120
   },
   {
    "deviceType": "mobile",
-   "views": 80,
+   "views": 160,
    "visits": 50
   }
  ],
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 290,
+   "views": 300,
    "visits": 110
   },
   {
    "userAgentBrowser": "ChromeMobile",
-   "views": 150,
-   "visits": 40
+   "views": 160,
+   "visits": 50
   },
   {
    "userAgentBrowser": "Unknown",
-   "views": 10,
-   "visits": 0
+   "views": 20,
+   "visits": 10
   },
   {
    "userAgentBrowser": "ChromeDerivative",
