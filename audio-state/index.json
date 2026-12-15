@@ -9516,12 +9516,17 @@
     "r": "audio/les-mis-rables/024.mp3",
     "d": 422.457,
     "t": "CHAPTER VIII--BILLOWS AND SHADOWS"
+   },
+   {
+    "r": "audio/les-mis-rables/025.mp3",
+    "d": 240.526,
+    "t": "CHAPTER IX--NEW TROUBLES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 256.7,
-  "note": "About 6% of the book is recorded so far (through CHAPTER VIII--BILLOWS AND SHADOWS). One more chapter is added every 12 hours."
+  "size_mb": 259.7,
+  "note": "About 6% of the book is recorded so far (through CHAPTER IX--NEW TROUBLES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
