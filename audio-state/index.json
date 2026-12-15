@@ -10046,12 +10046,17 @@
     "r": "audio/les-mis-rables/098.mp3",
     "d": 428.707,
     "t": "CHAPTER III--MEN MUST HAVE WINE, AND HORSES MUST HAVE WATER"
+   },
+   {
+    "r": "audio/les-mis-rables/099.mp3",
+    "d": 279.587,
+    "t": "CHAPTER IV--ENTRANCE ON THE SCENE OF A DOLL"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 993.5,
-  "note": "About 24% of the book is recorded so far (through CHAPTER III--MEN MUST HAVE WINE, AND HORSES MUST HAVE WATER). One more chapter is added every 12 hours."
+  "size_mb": 997.0,
+  "note": "About 24% of the book is recorded so far (through CHAPTER IV--ENTRANCE ON THE SCENE OF A DOLL). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
