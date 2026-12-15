@@ -9586,12 +9586,17 @@
     "r": "audio/les-mis-rables/038.mp3",
     "d": 499.982,
     "t": "CHAPTER IX--A MERRY END TO MIRTH"
+   },
+   {
+    "r": "audio/les-mis-rables/039.mp3",
+    "d": 1766.633,
+    "t": "BOOK FOURTH.--TO CONFIDE IS SOMETIMES TO DELIVER INTO A PERSON'S POWER, CHAPTER I--ONE MOTHER MEETS ANOTHER MOTHER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 382.6,
-  "note": "About 9% of the book is recorded so far (through CHAPTER IX--A MERRY END TO MIRTH). One more chapter is added every 12 hours."
+  "size_mb": 403.9,
+  "note": "About 9% of the book is recorded so far (through BOOK FOURTH.--TO CONFIDE IS SOMETIMES TO DELIVER INTO A PERSON'S POWER, CHAPTER I--ONE MOTHER MEETS ANOTHER MOTHER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
