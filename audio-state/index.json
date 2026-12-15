@@ -9556,12 +9556,17 @@
     "r": "audio/les-mis-rables/032.mp3",
     "d": 816.777,
     "t": "CHAPTER III--FOUR AND FOUR"
+   },
+   {
+    "r": "audio/les-mis-rables/033.mp3",
+    "d": 493.177,
+    "t": "CHAPTER IV--THOLOMY\u00c8S IS SO MERRY THAT HE SINGS A SPANISH DITTY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 340.8,
-  "note": "About 7% of the book is recorded so far (through CHAPTER III--FOUR AND FOUR). One more chapter is added every 12 hours."
+  "size_mb": 346.8,
+  "note": "About 7% of the book is recorded so far (through CHAPTER IV--THOLOMY\u00c8S IS SO MERRY THAT HE SINGS A SPANISH DITTY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
