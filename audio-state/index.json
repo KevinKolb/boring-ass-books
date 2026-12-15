@@ -9631,12 +9631,17 @@
     "r": "audio/les-mis-rables/047.mp3",
     "d": 545.262,
     "t": "CHAPTER VI--FATHER FAUCHELEVENT"
+   },
+   {
+    "r": "audio/les-mis-rables/048.mp3",
+    "d": 247.155,
+    "t": "CHAPTER VII--FAUCHELEVENT BECOMES A GARDENER IN PARIS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 462.0,
-  "note": "About 10% of the book is recorded so far (through CHAPTER VI--FATHER FAUCHELEVENT). One more chapter is added every 12 hours."
+  "size_mb": 465.1,
+  "note": "About 10% of the book is recorded so far (through CHAPTER VII--FAUCHELEVENT BECOMES A GARDENER IN PARIS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
