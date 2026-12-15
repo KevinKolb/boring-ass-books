@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BAB Admin 2</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 34px}
+.badge{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.badge b{display:block;font:500 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.badge span{color:var(--mute);font-size:12.5px}
+.stage{margin:0 0 26px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;cursor:pointer;list-style:none}
+.sh::-webkit-details-marker{display:none}
+.sh h2{margin:0;font-size:22px}
+.sh .n{font:600 13px var(--sans);color:#1a1405;background:var(--gold);border-radius:999px;padding:1px 9px}
+.sh{flex-wrap:wrap}.sh .why{color:var(--mute);font-size:13.5px;flex-basis:100%;order:3}
+.sh::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .15s}details:not([open])>.sh::after{transform:rotate(-90deg)}
+.you .sh h2{color:var(--gold)}
+.books{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.bk{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line)}
+.bk:first-child{border-top:0}
+.bk img{width:32px;height:48px;object-fit:cover;border-radius:4px;background:var(--deep);flex:none}
+.bk .t{flex:1;min-width:0}.bk .t b{display:block;font:500 16px/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk .t span{color:var(--mute);font-size:12.5px}
+.bk .d{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap}
+.bar{width:90px;height:6px;border-radius:3px;background:var(--deep);overflow:hidden;margin:4px 0 0 auto}.bar i{display:block;height:100%;background:var(--gold)}
+.empty{color:var(--mute);font-size:13.5px;padding:10px 12px}
+@media(max-width:600px){.badges{grid-template-columns:repeat(3,1fr);gap:8px}.badge{padding:10px}.badge b{font-size:22px}.badge span{font-size:11.5px}.bk .d{font-size:12px}}
+</style></head><body><main>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
+<h1>BAB Admin 2</h1>
+<p class="sub">Mockup. Every number on top, then every book under the stage it's in right now.</p>
+<p class="sub status" id="upd">Loading…</p>
+<div class="badges" id="badges"></div>
+<div id="stages"></div>
+</main>
+<script>
+var REPO='KevinKolb/boring-ass-books',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',
+    IMG=/boringassbooks\.com$/.test(location.hostname)?'/':RAW;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function get(u,txt){return fetch(u+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return txt?r.text():r.json()})}
+function opt(p){return p.catch(function(){return{}})}
+
+// The stages, in order. A book sits in the first one it hasn't finished.
+var STAGES=[
+ ['cover','Needs your cover','Make the art in ChatGPT and drop it in covers/inbox.',1],
+ ['wait','Waiting to record','Text is in. A farm picks it up next.'],
+ ['rec','Recording audio','Farms are reading it aloud.'],
+ ['vid','Making the video','Audio is done. A farm makes the sleep video.'],
+ ['post','Ready to post','Video or Short is up as private. Make it public in YouTube Studio.',1],
+ ['done','On YouTube','Everything is out.']];
+
+Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(RAW+'youtube/videos.json')),opt(get(RAW+'youtube/shorts.json')),
+  opt(get(RAW+'stats/audio-snapshots.json')),opt(get(RAW+'stats/website.json')),opt(get(RAW+'youtube/insights.json'))])
+.then(function(r){
+  var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{};
+  Object.keys(SH).forEach(function(k){if(SH[k].remake)delete SH[k]});
+  function parts(s){return(IX[s]||{}).parts||[]}
+  function pct(s){var e=IX[s];if(!e||!parts(s).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var mm=/About (\d+)%/.exec(e.note||'');return mm?+mm[1]:0}
+  function hours(s){return parts(s).reduce(function(a,p){return a+(p.d||0)},0)/3600}
+  var last=SN[SN.length-1]||{},rec={},farms={};(last.f||[]).forEach(function(f){farms[f[0]]=1;if(!/^yt-/.test(f[1]))rec[f[1]]=f[0]});
+
+  var G={},hrs=0,live=0,ebook=0,print=0;STAGES.forEach(function(st){G[st[0]]=[]});
+  BOOKS.forEach(function(b){
+    var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',P=pct(s),n=parts(s).length,v=V[s],sh=SH[s],st,d='';
+    hrs+=hours(s);if(!b.needsCover&&n)live++;if((b.buy||{}).pdf)ebook++;if((b.buy||{}).paperback||(b.buy||{}).hardcover)print++;
+    if(b.needsCover){st='cover';d=n?P+'% recorded':''}
+    else if(!n&&P<100){st='wait'}
+    else if(P<100){st='rec';d=P+'%'+(rec[s]?' · '+esc(rec[s]):'')+'<div class="bar"><i style="width:'+P+'%"></i></div>'}
+    else if(!v||(v.remake&&!v.uploaded)){st='vid';d=fmt(hours(s),1)+' h of audio'}
+    else if(!v.uploaded||(sh&&!sh.uploaded)||!sh){st=(!v.uploaded||(sh&&!sh.uploaded))?'post':'done';d=[!v.uploaded?'Video':'',sh&&!sh.uploaded?'Short':''].filter(Boolean).join(' + ');d=d?d+' to post':''}
+    else{st='done'}
+    G[st].push({b:b,d:d,P:P});
+  });
+  var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
+      visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{};
+  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[Object.keys(farms).length,'Farms working'],
+    [vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
+    [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print']];
+  $('badges').innerHTML=B.map(function(x){return'<div class="badge"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
+    if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
+    return'<details class="stage'+(st[3]?' you':'')+'"'+(st[0]==='done'?'':' open')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
+      +'<div class="books">'+(L.length?L.map(function(x){return'<div class="bk"><img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt=""><div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="d">'+x.d+'</div></div>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
+  $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
+}).catch(function(e){$('upd').textContent='Could not load: '+e.message});
+</script>
+</body></html>
