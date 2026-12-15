@@ -18788,11 +18788,16 @@
     "r": "audio/the-prophet/009.mp3",
     "d": 95.774,
     "t": "On Clothes"
+   },
+   {
+    "r": "audio/the-prophet/010.mp3",
+    "d": 139.369,
+    "t": "On Buying and Selling"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 27.5,
-  "note": "About 35% of the book is recorded so far (through On Clothes). One more chapter is added every 12 hours."
+  "size_mb": 29.2,
+  "note": "About 37% of the book is recorded so far (through On Buying and Selling). One more chapter is added every 12 hours."
  }
 }
