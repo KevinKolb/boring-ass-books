@@ -10051,12 +10051,17 @@
     "r": "audio/les-mis-rables/099.mp3",
     "d": 279.587,
     "t": "CHAPTER IV--ENTRANCE ON THE SCENE OF A DOLL"
+   },
+   {
+    "r": "audio/les-mis-rables/100.mp3",
+    "d": 1088.483,
+    "t": "CHAPTER V--THE LITTLE ONE ALL ALONE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 997.0,
-  "note": "About 24% of the book is recorded so far (through CHAPTER IV--ENTRANCE ON THE SCENE OF A DOLL). One more chapter is added every 12 hours."
+  "size_mb": 1010.2,
+  "note": "About 24% of the book is recorded so far (through CHAPTER V--THE LITTLE ONE ALL ALONE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
