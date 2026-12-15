@@ -1976,6 +1976,28 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "the-prophet": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-prophet",
+  "ambience": "cat_purr",
+  "files": [
+   "the-prophet.mp4"
+  ],
+  "made": "2026-12-14",
+  "uploaded": false,
+  "paste": {
+   "the-prophet.mp4": {
+    "title": "The Prophet by Kahlil Gibran | Full Audiobook for Sleep | Purring cat | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-prophet/\nMore sleepy books: https://boringassbooks.com\n\nThe Prophet by Kahlil Gibran (1923), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA wise man is about to sail home, and the whole town turns up at the dock with one more question each. He answers every one of them, gently.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-prophet/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Coming of the Ship\n9:54 On Love\n13:57 On Marriage\n15:42 On Children\n17:22 On Giving\n21:55 On Eating and Drinking\n24:18 On Work\n29:15 On Joy and Sorrow\n31:20 On Houses\n35:40 On Clothes\n37:15 On Buying and Selling\n39:35 On Crime and Punishment\n46:11 On Laws\n49:20 On Freedom\n53:04 On Reason and Passion\n55:59 On Pain\n57:35 On Self-Knowledge\n59:22 On Teaching\n1:01:07 On Friendship\n1:03:27 On Talking\n1:05:24 On Time\n1:07:16 On Good and Evil\n1:10:52 On Prayer\n1:13:53 On Pleasure\n1:18:29 On Beauty\n1:21:52 On Religion\n1:24:52 On Death\n1:27:07 The Farewell",
+    "tags": "The Prophet, Kahlil Gibran, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, philosophy, poetry, spiritual"
+   }
+  },
+  "download": {
+   "the-prophet.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prophet/the-prophet.mp4",
+   "The-Prophet.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prophet/The-Prophet.jpg"
+  },
+  "thumbnail": "The-Prophet.jpg"
+ },
  "the-railway-children": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-railway-children",
