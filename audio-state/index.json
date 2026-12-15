@@ -18858,11 +18858,16 @@
     "r": "audio/the-prophet/020.mp3",
     "d": 111.561,
     "t": "On Time"
+   },
+   {
+    "r": "audio/the-prophet/021.mp3",
+    "d": 216.777,
+    "t": "On Good and Evil"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 49.9,
-  "note": "About 62% of the book is recorded so far (through On Time). One more chapter is added every 12 hours."
+  "size_mb": 52.6,
+  "note": "About 65% of the book is recorded so far (through On Good and Evil). One more chapter is added every 12 hours."
  }
 }
