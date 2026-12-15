@@ -19259,11 +19259,16 @@
     "r": "audio/cape-cod/002.mp3",
     "d": 3159.921,
     "t": "Chapter III"
+   },
+   {
+    "r": "audio/cape-cod/003.mp3",
+    "d": 573.918,
+    "t": "Chapter III (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 83.9,
-  "note": "About 17% of the book is recorded so far (through Chapter III). One more chapter is added every 12 hours."
+  "size_mb": 90.9,
+  "note": "About 20% of the book is recorded so far (through Chapter III (continued)). One more chapter is added every 12 hours."
  }
 }
