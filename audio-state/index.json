@@ -9971,12 +9971,17 @@
     "r": "audio/les-mis-rables/091.mp3",
     "d": 562.201,
     "t": "CHAPTER XVIII--A RECRUDESCENCE OF DIVINE RIGHT"
+   },
+   {
+    "r": "audio/les-mis-rables/092.mp3",
+    "d": 1267.491,
+    "t": "CHAPTER XIX--THE BATTLE-FIELD AT NIGHT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 911.8,
-  "note": "About 22% of the book is recorded so far (through CHAPTER XVIII--A RECRUDESCENCE OF DIVINE RIGHT). One more chapter is added every 12 hours."
+  "size_mb": 927.1,
+  "note": "About 23% of the book is recorded so far (through CHAPTER XIX--THE BATTLE-FIELD AT NIGHT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
