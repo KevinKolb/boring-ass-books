@@ -1986,7 +1986,7 @@
    "the-prophet.mp4"
   ],
   "made": "2026-12-14",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-prophet.mp4": {
     "title": "The Prophet by Kahlil Gibran | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -1994,11 +1994,12 @@
     "tags": "The Prophet, Kahlil Gibran, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, philosophy, poetry, spiritual"
    }
   },
-  "download": {
-   "the-prophet.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prophet/the-prophet.mp4",
-   "The-Prophet.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-prophet/The-Prophet.jpg"
+  "thumbnail": "The-Prophet.jpg",
+  "youtube_ids": {
+   "the-prophet.mp4": "-7cdkVhvq_g"
   },
-  "thumbnail": "The-Prophet.jpg"
+  "uploaded_on": "2026-12-15",
+  "private": true
  },
  "the-railway-children": {
   "computer": "HP_840_G10",
