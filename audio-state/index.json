@@ -18833,11 +18833,16 @@
     "r": "audio/the-prophet/016.mp3",
     "d": 106.366,
     "t": "On Self-Knowledge"
+   },
+   {
+    "r": "audio/the-prophet/017.mp3",
+    "d": 105.379,
+    "t": "On Teaching"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 43.9,
-  "note": "About 54% of the book is recorded so far (through On Self-Knowledge). One more chapter is added every 12 hours."
+  "size_mb": 45.2,
+  "note": "About 55% of the book is recorded so far (through On Teaching). One more chapter is added every 12 hours."
  }
 }
