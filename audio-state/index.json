@@ -19399,11 +19399,16 @@
     "r": "audio/cape-cod/013.mp3",
     "d": 720.217,
     "t": "Chapter VIII (continued)"
+   },
+   {
+    "r": "audio/cape-cod/014.mp3",
+    "d": 3130.862,
+    "t": "Chapter IX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 299.0,
-  "note": "About 68% of the book is recorded so far (through Chapter VIII (continued)). One more chapter is added every 12 hours."
+  "size_mb": 336.7,
+  "note": "About 76% of the book is recorded so far (through Chapter IX). One more chapter is added every 12 hours."
  }
 }
