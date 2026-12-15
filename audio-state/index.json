@@ -9841,12 +9841,17 @@
     "r": "audio/les-mis-rables/078.mp3",
     "d": 626.013,
     "t": "CHAPTER V--THE QUID OBSCURUM OF BATTLES"
+   },
+   {
+    "r": "audio/les-mis-rables/079.mp3",
+    "d": 583.955,
+    "t": "CHAPTER VI--FOUR O'CLOCK IN THE AFTERNOON"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 815.4,
-  "note": "About 21% of the book is recorded so far (through CHAPTER V--THE QUID OBSCURUM OF BATTLES). One more chapter is added every 12 hours."
+  "size_mb": 822.5,
+  "note": "About 21% of the book is recorded so far (through CHAPTER VI--FOUR O'CLOCK IN THE AFTERNOON). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
