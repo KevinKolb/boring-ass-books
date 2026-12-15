@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:37:29Z",
+ "updated": "2026-12-15T15:29:51Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,19 +7,47 @@
   "started": "2022-12-08",
   "subscribers": 6,
   "views": 1402,
-  "videos": 249
+  "videos": 250
  },
  "videos": [
+  {
+   "id": "ddESjFBsZiM",
+   "title": "Can't sleep? The Moonstone by Wilkie Collins, read slowly #shorts",
+   "book": "the-moonstone",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-15",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/ddESjFBsZiM/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Vi9L5S_zWJg",
+   "title": "The Moonstone (Part 1 of 3) by Wilkie Collins | Audiobook for Sleep | Ocean waves",
+   "book": "the-moonstone",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-15",
+   "seconds": 40562,
+   "thumb": "https://i.ytimg.com/vi/Vi9L5S_zWJg/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "CQYYPtl4Ny8",
    "title": "The Innocence of Father Brown | Audiobook for Sleep | Thunderstorm",
    "book": "the-innocence-of-father-brown",
    "kind": "video",
    "part": null,
-   "privacy": "private",
+   "privacy": "public",
    "published": "2026-12-15",
    "seconds": 40667,
-   "thumb": "https://i9.ytimg.com/vi/CQYYPtl4Ny8/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLDxnliI0YYVW4ZftFeBQa-o-aqqEw",
+   "thumb": "https://i.ytimg.com/vi/CQYYPtl4Ny8/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -47,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/yZ66xUpRZX0/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLDh3fX_yyFXrD5vAgqgORNwne1Afw",
+   "thumb": "https://i9.ytimg.com/vi/yZ66xUpRZX0/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLB1eXBO9XC7Fsv9-YaQBSTgrye0cw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -61,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLAcvfuNEM18PMjPCPhWYqLli23QTw",
+   "thumb": "https://i9.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLBIW7pv8BL1kjmRc5CLXBb_mDlfZQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -75,7 +103,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/y29qiK_JI4U/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLDMpJxg5CrTVbVb0wjoWIK2LFgKQA",
+   "thumb": "https://i9.ytimg.com/vi/y29qiK_JI4U/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLAtUtGCnTwBNj3MqBWCeLP9f-rPhQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -89,7 +117,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/3zOeu5k88FU/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLDQBETbBsyv-js7U9ImyyRMvbSIeA",
+   "thumb": "https://i9.ytimg.com/vi/3zOeu5k88FU/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLCaasqWOPtcQWuuql1c50msS169Hg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -103,7 +131,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLClQTB9nWvo3KGW9pOMF7c46DssCw",
+   "thumb": "https://i9.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLAx7JvPpCKwlZpvJAnb7jkRLjRGkw",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -160,7 +188,7 @@
    "published": "2026-12-15",
    "seconds": 9307,
    "thumb": "https://i.ytimg.com/vi/JGr5hjm-3gw/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -179,34 +207,6 @@
    "comments": 0
   },
   {
-   "id": "ddESjFBsZiM",
-   "title": "Can't sleep? The Moonstone by Wilkie Collins, read slowly #shorts",
-   "book": "the-moonstone",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-15",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/ddESjFBsZiM/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLDd7hxacn0pIWF0YBLVM9UvLP7sRg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "Vi9L5S_zWJg",
-   "title": "The Moonstone (Part 1 of 3) by Wilkie Collins | Audiobook for Sleep | Ocean waves",
-   "book": "the-moonstone",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-15",
-   "seconds": 40562,
-   "thumb": "https://i9.ytimg.com/vi/Vi9L5S_zWJg/mqdefault.jpg?sqp=CPTnhNkG&rs=AOn4CLATqg2y6DmBVy7WYNdI7Lmb-hR1xA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "jcPxA7ePqcA",
    "title": "Can't sleep? Winnie-the-Pooh by A. A. Milne, read slowly #shorts",
    "book": "winnie-the-pooh",
@@ -216,7 +216,7 @@
    "published": "2026-12-14",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/jcPxA7ePqcA/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -594,7 +594,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/N1ToeSQtEwI/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -650,7 +650,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/4JPG0s7E2bw/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -734,7 +734,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/csCMq8eetv8/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -944,7 +944,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/jImhAQv02vE/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1007,7 +1007,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/a-h4O1eiISQ/mqdefault.jpg",
-   "views": 12,
+   "views": 13,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1462,7 +1462,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/gY6KanhkbCI/mqdefault.jpg",
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -3007,13 +3007,13 @@
   {
    "id": "wyWkvRqdAQM",
    "title": "The Story of the Other Wise Man | Audiobook for Sleep | Deep hum",
-   "book": "the-story-of-the-other-wise-man",
+   "book": null,
    "kind": "video",
    "part": null,
-   "privacy": "public",
+   "privacy": "private",
    "published": "2026-12-10",
    "seconds": 4517,
-   "thumb": "https://i.ytimg.com/vi/wyWkvRqdAQM/mqdefault.jpg",
+   "thumb": "https://i9.ytimg.com/vi/wyWkvRqdAQM/mqdefault.jpg?sqp=CMy3hdkG&rs=AOn4CLAzs07XCISUge5dm29oiacmnJywWQ",
    "views": 2,
    "likes": 0,
    "comments": 0,
@@ -3084,7 +3084,7 @@
    "published": "2026-12-10",
    "seconds": 39534,
    "thumb": "https://i.ytimg.com/vi/4Z4U4K76XT4/mqdefault.jpg",
-   "views": 4,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3178,7 +3178,7 @@
    "published": "2026-12-10",
    "seconds": 39561,
    "thumb": "https://i.ytimg.com/vi/Hfokfy_pdmQ/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -4482,5 +4482,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-15T12:37:29Z"
+ "data_updated": "2026-12-15T15:29:51Z"
 }

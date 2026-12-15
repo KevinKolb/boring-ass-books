@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:37:35Z",
+ "updated": "2026-12-15T15:29:58Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -70,22 +70,7 @@
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 300,
-   "visits": 110
-  },
-  {
-   "userAgentBrowser": "ChromeMobile",
-   "views": 160,
-   "visits": 50
-  },
-  {
-   "userAgentBrowser": "Unknown",
-   "views": 20,
-   "visits": 10
-  },
-  {
-   "userAgentBrowser": "ChromeDerivative",
-   "views": 20,
+   "views": 1000,
    "visits": 0
   }
  ]
