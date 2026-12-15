@@ -9681,12 +9681,17 @@
     "r": "audio/les-mis-rables/057.mp3",
     "d": 594.174,
     "t": "BOOK SEVENTH.--THE CHAMPMATHIEU AFFAIR, CHAPTER I--SISTER SIMPLICE"
+   },
+   {
+    "r": "audio/les-mis-rables/058.mp3",
+    "d": 867.385,
+    "t": "CHAPTER II--THE PERSPICACITY OF MASTER SCAUFFLAIRE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 557.8,
-  "note": "About 13% of the book is recorded so far (through BOOK SEVENTH.--THE CHAMPMATHIEU AFFAIR, CHAPTER I--SISTER SIMPLICE). One more chapter is added every 12 hours."
+  "size_mb": 568.3,
+  "note": "About 14% of the book is recorded so far (through CHAPTER II--THE PERSPICACITY OF MASTER SCAUFFLAIRE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
