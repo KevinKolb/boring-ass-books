@@ -18838,11 +18838,16 @@
     "r": "audio/the-prophet/017.mp3",
     "d": 105.379,
     "t": "On Teaching"
+   },
+   {
+    "r": "audio/the-prophet/018.mp3",
+    "d": 140.137,
+    "t": "On Friendship"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 45.2,
-  "note": "About 55% of the book is recorded so far (through On Teaching). One more chapter is added every 12 hours."
+  "size_mb": 47.0,
+  "note": "About 58% of the book is recorded so far (through On Friendship). One more chapter is added every 12 hours."
  }
 }
