@@ -4871,12 +4871,17 @@
     "r": "audio/don-quixote/080.mp3",
     "d": 802.381,
     "t": "CHAPTER XII"
+   },
+   {
+    "r": "audio/don-quixote/081.mp3",
+    "d": 447.486,
+    "t": "SONNET"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1361.8,
-  "note": "About 54% of the book is recorded so far (through CHAPTER XII). One more chapter is added every 12 hours."
+  "size_mb": 1367.3,
+  "note": "About 54% of the book is recorded so far (through SONNET). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
