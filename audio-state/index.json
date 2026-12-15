@@ -19349,11 +19349,16 @@
     "r": "audio/cape-cod/010.mp3",
     "d": 3105.217,
     "t": "Chapter VII"
+   },
+   {
+    "r": "audio/cape-cod/011.mp3",
+    "d": 10.899,
+    "t": "Chapter VII (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 252.5,
-  "note": "About 59% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
+  "size_mb": 252.7,
+  "note": "About 59% of the book is recorded so far (through Chapter VII (continued)). One more chapter is added every 12 hours."
  }
 }
