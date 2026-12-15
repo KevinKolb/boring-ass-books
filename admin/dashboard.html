@@ -176,11 +176,12 @@ function render(){
   renderBooks(now);
 }
 // Shorts whose "Related video" still needs setting in YouTube Studio (the API can't set it). Kevin, 2026-12-10:
-// every Short links to its book's full video, Part 1 for books in parts. Ticked off on this device.
+// every Short links to its book's full video, Part 1 for books in parts. Done = shorts.json "related": true
+// (every device), or ticked off on this device.
 var RELDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related')||'{}')}catch(e){}
 function renderRelated(){
   var rows=Object.keys(SHORTS).sort().filter(function(s){var sh=SHORTS[s],v=VIDS[s];
-    return sh.youtube_id&&!RELDONE[s]&&v&&v.youtube_ids&&v.youtube_ids[(v.files||[])[0]]}),el=$('p-rel');
+    return sh.youtube_id&&!sh.related&&!RELDONE[s]&&v&&v.youtube_ids&&v.youtube_ids[(v.files||[])[0]]}),el=$('p-rel');
   el.hidden=!rows.length;if(!rows.length){el.innerHTML='';return}
   el.innerHTML='<h2 class="sec">Shorts: set the Related video <span class="small">'+rows.length+' to do</span></h2>'
     +'<p class="legend">YouTube only lets you set this in Studio. Open the Short, find <b>Related video</b>, pick the video named below, Save, then tap Done.</p>'

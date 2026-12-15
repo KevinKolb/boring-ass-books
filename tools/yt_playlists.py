@@ -147,6 +147,8 @@ def run(dry):
     want = {}            # playlist title -> (description, [video ids in order])
     retitle = []         # (video id, right title)
     learned = []         # ids of hand-uploaded videos and Shorts, written back so the admin page can link them
+    book_pl = {}         # book playlist title -> (slug, parts, parts found on YouTube)
+    pl_done = []         # books whose playlist holds every part: videos.json "playlist": true (dashboard)
 
     def add(pl, desc, vid, pos=None):
         want.setdefault(pl, (desc, []))[1].append((vid, pos))
@@ -182,6 +184,7 @@ def run(dry):
             bdesc = ('%s, read slowly for sleep in %d parts, with %s softly in the background. Play the parts in order. '
                      'Listen, read, or get the book: https://boringassbooks.com/books/%s/'
                      % (bt, len(files), amb_prose(v['ambience']), slug))
+            book_pl[bt] = (slug, len(files), len(found))
             for i, vid in enumerate(found):
                 add(bt, bdesc, vid, i)     # parts in order, even when a later part went up first
 
@@ -263,11 +266,18 @@ def run(dry):
                             break
                         time.sleep(10 * (attempt + 1))
             inside.add(vid)
+        bp = book_pl.get(title)
+        if bp and bp[1] == bp[2] and pid and all(vid in inside for vid, _ in vids) \
+                and not videos.get(bp[0], {}).get('playlist'):
+            pl_done.append(bp[0])
     print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
 
-    if learned and not dry:
+    if (learned or pl_done) and not dry:
         def write():
             v, sh = up.load(up.VIDEOS), up.load(up.SHORTS)
+            for slug in pl_done:      # every part is in the book's playlist: the dashboard's Playlist step is done
+                if slug in v:
+                    v[slug]['playlist'] = True
             for kind, slug, f, vid in learned:
                 if kind == 'video' and slug in v:
                     v[slug].setdefault('youtube_ids', {})[f] = vid
@@ -276,8 +286,12 @@ def run(dry):
             up.save_videos(v)
             up.save_shorts(sh)
         write()
-        print('recorded %d YouTube ids of videos uploaded by hand' % len(learned))
-        up.commit('YouTube: record ids of videos uploaded by hand', write)
+        if learned:
+            print('recorded %d YouTube ids of videos uploaded by hand' % len(learned))
+        if pl_done:
+            print('book playlists complete: %s' % ', '.join(pl_done))
+        up.commit('YouTube: record ids of videos uploaded by hand' if learned else
+                  'YouTube: book playlists complete (%d)' % len(pl_done), write)
 
     # Every video and Short: languages English (United States), and the AI-use label No (Kevin, 2026-12-10).
     ids = list(on_yt)
