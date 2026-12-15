@@ -13015,11 +13015,16 @@
     "r": "audio/the-diary-of-samuel-pepys/228.mp3",
     "d": 2852.287,
     "t": "November 1668 (continued)"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/229.mp3",
+    "d": 221.449,
+    "t": "November 1668 (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 6436.9,
+  "size_mb": 6439.7,
   "note": "About 95% of the book is recorded so far (through November 1668 (continued)). One more chapter is added every 12 hours."
  },
  "little-women": {
