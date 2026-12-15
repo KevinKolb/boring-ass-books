@@ -9706,12 +9706,17 @@
     "r": "audio/les-mis-rables/062.mp3",
     "d": 2118.521,
     "t": "CHAPTER V--HINDRANCES"
+   },
+   {
+    "r": "audio/les-mis-rables/063.mp3",
+    "d": 1279.006,
+    "t": "CHAPTER VI--SISTER SIMPLICE PUT TO THE PROOF"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 649.3,
-  "note": "About 16% of the book is recorded so far (through CHAPTER V--HINDRANCES). One more chapter is added every 12 hours."
+  "size_mb": 664.7,
+  "note": "About 17% of the book is recorded so far (through CHAPTER VI--SISTER SIMPLICE PUT TO THE PROOF). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
