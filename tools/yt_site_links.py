@@ -73,7 +73,8 @@ def edit_entry(slug, fn):
 def apply(found):
     for slug, vid in found:
         if not any(b.get('cover', '').startswith('books/%s/' % slug) and b.get('yt') for b in books()):
-            edit_entry(slug, lambda e, vid=vid: e[:-1] + ',"yt":"https://youtu.be/%s"}' % vid)
+            # A relaunched book waits off the site for its new video ("holdForVideo"): it comes back now.
+            edit_entry(slug, lambda e, vid=vid: re.sub(r',\s*"holdForVideo":\s*true|"holdForVideo":\s*true,\s*', '', e)[:-1] + ',"yt":"https://youtu.be/%s"}' % vid)
 
 
 def main():

@@ -36,7 +36,7 @@ def audio():
 def published(b, rec=None):
     """Same rule as live() in index.html: Kevin's cover in, and audio once needsAudio is set."""
     rec = audio() if rec is None else rec
-    if b.get('needsCover') or not os.path.isfile(os.path.join(ROOT, b['cover'])):
+    if b.get('needsCover') or b.get('holdForVideo') or not os.path.isfile(os.path.join(ROOT, b['cover'])):
         return False
     return not b.get('needsAudio') or slug(b['t']) in rec
 
