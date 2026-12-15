@@ -9591,12 +9591,17 @@
     "r": "audio/les-mis-rables/039.mp3",
     "d": 1766.633,
     "t": "BOOK FOURTH.--TO CONFIDE IS SOMETIMES TO DELIVER INTO A PERSON'S POWER, CHAPTER I--ONE MOTHER MEETS ANOTHER MOTHER"
+   },
+   {
+    "r": "audio/les-mis-rables/040.mp3",
+    "d": 429.454,
+    "t": "CHAPTER II--FIRST SKETCH OF TWO UNPREPOSSESSING FIGURES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 403.9,
-  "note": "About 9% of the book is recorded so far (through BOOK FOURTH.--TO CONFIDE IS SOMETIMES TO DELIVER INTO A PERSON'S POWER, CHAPTER I--ONE MOTHER MEETS ANOTHER MOTHER). One more chapter is added every 12 hours."
+  "size_mb": 409.1,
+  "note": "About 9% of the book is recorded so far (through CHAPTER II--FIRST SKETCH OF TWO UNPREPOSSESSING FIGURES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
