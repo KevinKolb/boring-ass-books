@@ -9466,12 +9466,17 @@
     "r": "audio/les-mis-rables/014.mp3",
     "d": 619.571,
     "t": "CHAPTER XII--THE SOLITUDE OF MONSEIGNEUR WELCOME"
+   },
+   {
+    "r": "audio/les-mis-rables/015.mp3",
+    "d": 842.579,
+    "t": "CHAPTER XIII--WHAT HE BELIEVED"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 140.7,
-  "note": "About 3% of the book is recorded so far (through CHAPTER XII--THE SOLITUDE OF MONSEIGNEUR WELCOME). One more chapter is added every 12 hours."
+  "size_mb": 150.9,
+  "note": "About 3% of the book is recorded so far (through CHAPTER XIII--WHAT HE BELIEVED). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
