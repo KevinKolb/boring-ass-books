@@ -9476,12 +9476,17 @@
     "r": "audio/les-mis-rables/016.mp3",
     "d": 529.894,
     "t": "CHAPTER XIV--WHAT HE THOUGHT"
+   },
+   {
+    "r": "audio/les-mis-rables/017.mp3",
+    "d": 2294.334,
+    "t": "BOOK SECOND--THE FALL, CHAPTER I--THE EVENING OF A DAY OF WALKING"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 157.4,
-  "note": "About 3% of the book is recorded so far (through CHAPTER XIV--WHAT HE THOUGHT). One more chapter is added every 12 hours."
+  "size_mb": 185.0,
+  "note": "About 4% of the book is recorded so far (through BOOK SECOND--THE FALL, CHAPTER I--THE EVENING OF A DAY OF WALKING). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
