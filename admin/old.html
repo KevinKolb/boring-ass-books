@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BAB Admin old</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+a.pg{display:flex;align-items:flex-start;gap:14px;padding:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+a.pg:hover{border-color:#f2d08c88;transform:translateY(-2px)}
+a.pg .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#f2d08c14;border:1px solid #f2d08c33;color:var(--gold)}
+a.pg span{flex:1;min-width:0}
+a.pg b{display:block;font:500 20px/1.25 var(--serif)}
+a.pg small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+a.pg em{font-style:normal;color:var(--mute);font-size:18px;transition:transform .15s,color .15s}a.pg:hover em{color:var(--gold);transform:translateX(3px)}
+a.pg.hero{padding:24px;background:radial-gradient(500px 200px at 0 0,#f2d08c1c,transparent 70%),linear-gradient(180deg,var(--card2),var(--card));border-color:#f2d08c55;margin-bottom:12px}
+a.pg.hero .ic{width:56px;height:56px;border-radius:16px;background:var(--gold);color:#1a1405;border:0}
+a.pg.hero b{font-size:26px}a.pg.hero small{font-size:15px}
+ol.how{list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
+ol.how li{position:relative;padding:4px 0 18px 46px;color:#d8d6ea}
+ol.how li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);background:var(--card2);border:1px solid var(--line2);color:var(--mute)}
+ol.how li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:1px;background:var(--line)}
+ol.how li:last-child::after{display:none}
+ol.how li.y::before{background:var(--gold);border-color:var(--gold);color:#1a1405}
+ol.how b{color:var(--ink);font:500 18px var(--serif)}
+.tag{display:inline-block;font:600 11px/1.6 var(--sans);letter-spacing:.04em;padding:1px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.auto{background:#7fd6a81a;color:var(--good);border:1px solid #7fd6a844}.you{background:#f2d08c1f;color:var(--gold);border:1px solid #f2d08c55}
+.howbox{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 8px;box-shadow:var(--shadow)}
+</style></head><body><main>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
+<h1>BAB Admin old</h1>
+<p class="sub">Everything behind boringassbooks.com. Start with the Dashboard: it shows every book and anything waiting on you.</p>
+
+<h2 class="sec">Start here</h2>
+<a class="pg hero" href="/admin/dashboard.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg></i><span><b>BAB Dashboard</b><small>Every book, step by step from text to print. Gold means it needs you: post a video or Short, add a cover.</small></span><em>→</em></a>
+<div class="grid">
+<a class="pg" href="/admin/farms.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10h2l1.5-3 3 6L15 10h2"/></svg></i><span><b>Farms</b><small>What each farm computer is recording now, and when the audio queue should finish.</small></span><em>→</em></a>
+<a class="pg" href="/admin/todo.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></i><span><b>To-do</b><small>Things only you can do, ideas for later, and handy links.</small></span><em>→</em></a>
+</div>
+<h2 class="sec">Numbers</h2>
+<div class="grid">
+<a class="pg" href="/admin/stats.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span><b>Stats</b><small>Books, website visitors, and every YouTube video and Short. Sort any column.</small></span><em>→</em></a>
+<a class="pg" href="/admin/newsletter.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><b>Newsletter</b><small>The Nightcap: subscribers, new sign-ups, the welcome email, and how to send an issue.</small></span><em>→</em></a>
+</div>
+<h2 class="sec">Images</h2>
+<div class="grid">
+<a class="pg" href="/admin/covers.html"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></i><span><b>Book covers</b><small>Every cover with the ChatGPT prompt behind it. Books waiting for a cover are on top.</small></span><em>→</em></a>
+<a class="pg" href="/?heroedit"><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></i><span><b>Hero adjuster</b><small>Pick and position the big book picture at the top of the home page.</small></span><em>→</em></a>
+</div>
+
+<h2 class="sec" id="how">How everything gets made</h2>
+<p class="sub">Times are US Central. <span class="tag auto">Auto</span> runs by itself. <span class="tag you">You</span> is the only part that needs you.</p>
+<div class="howbox"><ol class="how">
+<li><b>Book text</b><span class="tag auto">Auto</span><br>Every night at 1:30 AM Claude picks 5 public-domain books, pulls the text from Project Gutenberg and builds the read-along text, ebook, PDF and print files. New books stay hidden until they have your cover and some audio.</li>
+<li class="y"><b>Cover</b><span class="tag you">You: make the art</span><br>At 1:45 AM Claude writes each cover prompt (<a href="/admin/covers.html">Book covers</a>). You make the picture in ChatGPT, no words, and <a href="https://github.com/KevinKolb/boring-ass-books/upload/main/covers/inbox">upload it to covers/inbox</a> named after the book (e.g. <code>peter-pan.png</code>). A workflow adds the title, thumbnails, ebook cover and share card.</li>
+<li><b>Audio</b><span class="tag auto">Auto</span><br>The farm computers read books aloud with an AI voice, one chapter at a time, and upload each chapter. A book goes live on the site by itself after its first chapter. Just keep the farms on (<a href="/admin/farms.html">Farms</a>).</li>
+<li><b>Sleep video</b><span class="tag auto">Auto</span><br>When a book's audio is finished, a farm makes the YouTube video: cover, fade to black, a random background sound, plus title, description, chapters and thumbnail.</li>
+<li><b>Short</b><span class="tag auto">Auto</span><br>At 12:47 AM a 1-minute vertical Short is made for every live book that doesn't have one.</li>
+<li class="y"><b>YouTube upload</b><span class="tag you">You: make public</span><br>At 2:17 AM new Shorts and videos go up to YouTube as private, the playlists get filled, and the temporary copies are deleted. You switch them to public in YouTube Studio.</li>
+<li><b>YouTube link on the site</b><span class="tag auto">Auto</span><br>The night after you make a video public, its book page gets the "Other ways to listen" button, which opens a YouTube popup.</li>
+<li class="y"><b>Print books</b><span class="tag you">You: upload to Amazon</span><br>Paperback and hardcover files are made with the book. You upload them to Amazon KDP and send Claude the Amazon link for the book page.</li>
+<li><b>Website and stats</b><span class="tag auto">Auto</span><br>Every change publishes in a few minutes. Farm stats update hourly. Something wrong? Use Redo on the <a href="/admin/dashboard.html">Dashboard</a> for audio, video or Short; for text or a cover, ask Claude.</li>
+<li class="y"><b>Newsletter</b><span class="tag you">You: press send</span><br>Visitors sign up at the bottom of the home page and get a welcome email. Every Saturday around noon Claude drafts The Nightcap in a project thread; you paste it into a Resend Broadcast and send it Sunday evening (<a href="/admin/newsletter.html">Newsletter</a>).</li>
+</ol></div>
+</main></body></html>
