@@ -19222,5 +19222,18 @@
   "sd": 300,
   "size_mb": 490.1,
   "note": "Complete recording."
+ },
+ "cape-cod": {
+  "parts": [
+   {
+    "r": "audio/cape-cod/000.mp3",
+    "d": 2132.585,
+    "t": "Chapter I"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 25.7,
+  "note": "About 7% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
