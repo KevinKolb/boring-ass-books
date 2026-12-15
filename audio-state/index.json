@@ -9551,12 +9551,17 @@
     "r": "audio/les-mis-rables/031.mp3",
     "d": 851.721,
     "t": "CHAPTER II--A DOUBLE QUARTETTE"
+   },
+   {
+    "r": "audio/les-mis-rables/032.mp3",
+    "d": 816.777,
+    "t": "CHAPTER III--FOUR AND FOUR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 330.9,
-  "note": "About 7% of the book is recorded so far (through CHAPTER II--A DOUBLE QUARTETTE). One more chapter is added every 12 hours."
+  "size_mb": 340.8,
+  "note": "About 7% of the book is recorded so far (through CHAPTER III--FOUR AND FOUR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
