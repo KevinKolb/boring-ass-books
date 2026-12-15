@@ -18860,12 +18860,17 @@
     "r": "audio/a-little-princess/007.mp3",
     "d": 123.171,
     "t": "Chapter 7 (continued)"
+   },
+   {
+    "r": "audio/a-little-princess/008.mp3",
+    "d": 1673.758,
+    "t": "Chapter 8"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 143.3,
-  "note": "About 36% of the book is recorded so far (through Chapter 7 (continued)). One more chapter is added every 12 hours."
+  "size_mb": 163.5,
+  "note": "About 40% of the book is recorded so far (through Chapter 8). One more chapter is added every 12 hours."
  },
  "the-prophet": {
   "parts": [
