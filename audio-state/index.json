@@ -9691,12 +9691,17 @@
     "r": "audio/les-mis-rables/059.mp3",
     "d": 3114.229,
     "t": "CHAPTER III--A TEMPEST IN A SKULL"
+   },
+   {
+    "r": "audio/les-mis-rables/060.mp3",
+    "d": 877.939,
+    "t": "CHAPTER III--A TEMPEST IN A SKULL (continued)"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 605.8,
-  "note": "About 14% of the book is recorded so far (through CHAPTER III--A TEMPEST IN A SKULL). One more chapter is added every 12 hours."
+  "size_mb": 616.4,
+  "note": "About 15% of the book is recorded so far (through CHAPTER III--A TEMPEST IN A SKULL (continued)). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
