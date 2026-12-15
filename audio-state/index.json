@@ -10031,12 +10031,17 @@
     "r": "audio/les-mis-rables/096.mp3",
     "d": 716.915,
     "t": "BOOK THIRD.--ACCOMPLISHMENT OF THE PROMISE MADE TO THE DEAD WOMAN, CHAPTER I--THE WATER QUESTION AT MONTFERMEIL"
+   },
+   {
+    "r": "audio/les-mis-rables/097.mp3",
+    "d": 1081.789,
+    "t": "CHAPTER II--TWO COMPLETE PORTRAITS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 975.2,
-  "note": "About 23% of the book is recorded so far (through BOOK THIRD.--ACCOMPLISHMENT OF THE PROMISE MADE TO THE DEAD WOMAN, CHAPTER I--THE WATER QUESTION AT MONTFERMEIL). One more chapter is added every 12 hours."
+  "size_mb": 988.3,
+  "note": "About 23% of the book is recorded so far (through CHAPTER II--TWO COMPLETE PORTRAITS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
