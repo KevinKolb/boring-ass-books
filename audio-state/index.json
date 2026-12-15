@@ -9596,12 +9596,17 @@
     "r": "audio/les-mis-rables/040.mp3",
     "d": 429.454,
     "t": "CHAPTER II--FIRST SKETCH OF TWO UNPREPOSSESSING FIGURES"
+   },
+   {
+    "r": "audio/les-mis-rables/041.mp3",
+    "d": 546.467,
+    "t": "CHAPTER III--THE LARK"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 409.1,
-  "note": "About 9% of the book is recorded so far (through CHAPTER II--FIRST SKETCH OF TWO UNPREPOSSESSING FIGURES). One more chapter is added every 12 hours."
+  "size_mb": 415.8,
+  "note": "About 9% of the book is recorded so far (through CHAPTER III--THE LARK). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
