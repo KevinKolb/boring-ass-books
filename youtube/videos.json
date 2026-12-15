@@ -1801,7 +1801,10 @@
    "the-moonstone-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-moonstone/the-moonstone-part3.mp4",
    "The-Moonstone.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-moonstone/The-Moonstone.jpg"
   },
-  "thumbnail": "The-Moonstone.jpg"
+  "thumbnail": "The-Moonstone.jpg",
+  "youtube_ids": {
+   "the-moonstone-part1.mp4": "Vi9L5S_zWJg"
+  }
  },
  "the-mysterious-affair-at-styles": {
   "computer": "HP_840_G10",
