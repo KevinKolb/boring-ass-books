@@ -136,14 +136,25 @@ async function readJson(req) { try { return await req.json(); } catch (e) { retu
 // Members sign in with their email (no password): a signed session token comes back, and every member
 // call takes it as ?s=TOKEN or as "Authorization: Bearer TOKEN", so a phone app can use the same calls later.
 // Membership is looked up in Stripe (the customer's subscriptions) and remembered in R2 under members/
-// for a few hours, so there is no database. Stripe product prod_VncROQb3rbp4QR, prices below.
+// for a few hours, so there is no database. Prices are found by their lookup keys, so the same code works in any Stripe account (sandbox or live).
 //
 //   POST /members/join     {plan:"month"|"year", email?}  starts Stripe Checkout for a membership, answers {"url"}
 //   GET  /members/welcome?cs=<checkout session id>         right after paying: answers like /members/me and signs this device in
 //   POST /members/signin   {email}                        emails a sign-in link to boringassbooks.com/members/ (answers ok either way)
 //   GET  /members/me       (token)                         {"email","s","member":true|false,"plan","renews","ends"}
 //   POST /members/billing  (token)                         Stripe's own billing page (change card, switch plan, cancel), answers {"url"}
-const PRICES = { month: 'price_1Um1CsBFJf3v75ByF0XQIJW1', year: 'price_1Um1CtBFJf3v75Byh7FY9Ivv' };
+const LOOKUP = { month: 'bab_member_month', year: 'bab_member_year' };
+let priceCache = { at: 0, ids: null };
+// {month: price id, year: price id} for whichever Stripe account STRIPE_KEY belongs to; kept for an hour.
+async function prices(env) {
+  if (priceCache.ids && Date.now() - priceCache.at < 36e5) return priceCache.ids;
+  const list = await stripe(env, 'GET', 'prices', { lookup_keys: Object.values(LOOKUP), active: true, limit: 10 });
+  const ids = {};
+  for (const [plan, key] of Object.entries(LOOKUP)) { const p = list.data.find((x) => x.lookup_key === key); if (p) ids[plan] = p.id; }
+  if (!ids.month || !ids.year) throw new Error('Membership prices are missing in Stripe (lookup keys bab_member_month, bab_member_year).');
+  priceCache = { at: Date.now(), ids };
+  return ids;
+}
 const MEMBER_PAGE = 'https://boringassbooks.com/members/';
 const LIVE = ['active', 'trialing', 'past_due'];
 // When true, MP3 downloads (?dl=1) also open for members (with their token as &s=). Only matters once FREE_DOWNLOADS is false.
@@ -172,11 +183,12 @@ async function refreshMember(env, email, rec) {
     const found = await stripe(env, 'GET', 'customers', { email, limit: 10 });
     customers = found.data.map((c) => c.id);
   }
+  const ours = Object.values(await prices(env));
   let best = null;
   for (const customer of customers) {
     const subs = await stripe(env, 'GET', 'subscriptions', { customer, status: 'all', limit: 20 });
     for (const s of subs.data) {
-      if (!s.items.data.some((i) => i.price && Object.values(PRICES).includes(i.price.id))) continue;
+      if (!s.items.data.some((i) => i.price && ours.includes(i.price.id))) continue;
       if (!best || (LIVE.includes(s.status) && !LIVE.includes(best.s.status)) || (LIVE.includes(s.status) === LIVE.includes(best.s.status) && s.created > best.s.created)) best = { s, customer };
     }
   }
@@ -206,12 +218,12 @@ const publicStatus = (email, s, st) => ({ email, s, member: !!st.member, plan: s
 
 async function join(env, req) {
   const b = await readJson(req);
-  const price = PRICES[b.plan];
-  if (!price) return json({ error: 'Pick monthly or yearly.' }, 400);
+  if (!LOOKUP[b.plan]) return json({ error: 'Pick monthly or yearly.' }, 400);
   const email = b.email ? cleanEmail(b.email) : null;
   if (email && (await memberStatus(env, email, true)).member) return json({ error: 'That email is already a member. Sign in instead.', member: true }, 409);
+  const price = (await prices(env))[b.plan];
   const rec = email ? await memberRecord(env, email) : null;
-  const s = await stripe(env, 'POST', 'checkout/sessions', {
+  const params = {
     mode: 'subscription',
     line_items: [{ price, quantity: 1 }],
     customer: rec && rec.customer ? rec.customer : undefined,
@@ -219,10 +231,18 @@ async function join(env, req) {
     automatic_tax: { enabled: true },
     allow_promotion_codes: true,
     metadata: { kind: 'membership', plan: b.plan },
-    subscription_data: { metadata: { kind: 'membership' } },
+    subscription_data: { metadata: { kind: 'membership' }, billing_mode: { type: 'flexible' } },
     success_url: `${MEMBER_PAGE}?cs={CHECKOUT_SESSION_ID}`,
     cancel_url: MEMBER_PAGE,
-  });
+  };
+  let s;
+  try { s = await stripe(env, 'POST', 'checkout/sessions', params); }
+  catch (e) {
+    // Stripe Tax not set up on this account (e.g. a fresh sandbox): take the payment without automatic tax.
+    if (!/tax/i.test(e.message)) throw e;
+    delete params.automatic_tax;
+    s = await stripe(env, 'POST', 'checkout/sessions', params);
+  }
   return json({ url: s.url });
 }
 async function welcome(env, url) {
