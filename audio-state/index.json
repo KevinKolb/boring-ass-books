@@ -9651,12 +9651,17 @@
     "r": "audio/les-mis-rables/051.mp3",
     "d": 964.131,
     "t": "CHAPTER X--RESULT OF THE SUCCESS"
+   },
+   {
+    "r": "audio/les-mis-rables/052.mp3",
+    "d": 176.579,
+    "t": "CHAPTER XI--CHRISTUS NOS LIBERAVIT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 489.6,
-  "note": "About 11% of the book is recorded so far (through CHAPTER X--RESULT OF THE SUCCESS). One more chapter is added every 12 hours."
+  "size_mb": 491.8,
+  "note": "About 11% of the book is recorded so far (through CHAPTER XI--CHRISTUS NOS LIBERAVIT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
