@@ -18731,5 +18731,18 @@
   "sd": 300,
   "size_mb": 104.8,
   "note": "About 24% of the book is recorded so far (through Chapter 6). One more chapter is added every 12 hours."
+ },
+ "the-prophet": {
+  "parts": [
+   {
+    "r": "audio/the-prophet/000.mp3",
+    "d": 594.534,
+    "t": "The Coming of the Ship"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 7.2,
+  "note": "About 8% of the book is recorded so far (through The Coming of the Ship). One more chapter is added every 12 hours."
  }
 }
