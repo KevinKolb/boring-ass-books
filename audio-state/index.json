@@ -9716,12 +9716,17 @@
     "r": "audio/les-mis-rables/064.mp3",
     "d": 865.438,
     "t": "CHAPTER VII--THE TRAVELLER ON HIS ARRIVAL TAKES PRECAUTIONS FOR DEPARTURE"
+   },
+   {
+    "r": "audio/les-mis-rables/065.mp3",
+    "d": 654.521,
+    "t": "CHAPTER VIII--AN ENTRANCE BY FAVOR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 675.2,
-  "note": "About 18% of the book is recorded so far (through CHAPTER VII--THE TRAVELLER ON HIS ARRIVAL TAKES PRECAUTIONS FOR DEPARTURE). One more chapter is added every 12 hours."
+  "size_mb": 683.1,
+  "note": "About 18% of the book is recorded so far (through CHAPTER VIII--AN ENTRANCE BY FAVOR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
