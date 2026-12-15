@@ -18753,11 +18753,16 @@
     "r": "audio/the-prophet/003.mp3",
     "d": 100.505,
     "t": "On Children"
+   },
+   {
+    "r": "audio/the-prophet/004.mp3",
+    "d": 272.041,
+    "t": "On Giving"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 12.8,
-  "note": "About 17% of the book is recorded so far (through On Children). One more chapter is added every 12 hours."
+  "size_mb": 16.1,
+  "note": "About 21% of the book is recorded so far (through On Giving). One more chapter is added every 12 hours."
  }
 }
