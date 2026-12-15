@@ -10006,12 +10006,17 @@
     "r": "audio/les-mis-rables/094.mp3",
     "d": 953.326,
     "t": "CHAPTER II--IN WHICH THE READER WILL PERUSE TWO VERSES, WHICH ARE OF THE DEVIL'S COMPOSITION, POSSIBLY"
+   },
+   {
+    "r": "audio/les-mis-rables/095.mp3",
+    "d": 1681.421,
+    "t": "CHAPTER III--THE ANKLE-CHAIN MUST HAVE UNDERGONE A CERTAIN PREPARATORY MANIPULATION TO BE THUS BROKEN WITH A BLOW FROM A HAMMER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 946.2,
-  "note": "About 23% of the book is recorded so far (through CHAPTER II--IN WHICH THE READER WILL PERUSE TWO VERSES, WHICH ARE OF THE DEVIL'S COMPOSITION, POSSIBLY). One more chapter is added every 12 hours."
+  "size_mb": 966.5,
+  "note": "About 23% of the book is recorded so far (through CHAPTER III--THE ANKLE-CHAIN MUST HAVE UNDERGONE A CERTAIN PREPARATORY MANIPULATION TO BE THUS BROKEN WITH A BLOW FROM A HAMMER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
