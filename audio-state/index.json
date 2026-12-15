@@ -10036,12 +10036,17 @@
     "r": "audio/les-mis-rables/097.mp3",
     "d": 1081.789,
     "t": "CHAPTER II--TWO COMPLETE PORTRAITS"
+   },
+   {
+    "r": "audio/les-mis-rables/098.mp3",
+    "d": 428.707,
+    "t": "CHAPTER III--MEN MUST HAVE WINE, AND HORSES MUST HAVE WATER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 988.3,
-  "note": "About 23% of the book is recorded so far (through CHAPTER II--TWO COMPLETE PORTRAITS). One more chapter is added every 12 hours."
+  "size_mb": 993.5,
+  "note": "About 24% of the book is recorded so far (through CHAPTER III--MEN MUST HAVE WINE, AND HORSES MUST HAVE WATER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
