@@ -18818,11 +18818,16 @@
     "r": "audio/the-prophet/014.mp3",
     "d": 175.257,
     "t": "On Reason and Passion"
+   },
+   {
+    "r": "audio/the-prophet/015.mp3",
+    "d": 96.233,
+    "t": "On Pain"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 41.3,
-  "note": "About 51% of the book is recorded so far (through On Reason and Passion). One more chapter is added every 12 hours."
+  "size_mb": 42.5,
+  "note": "About 52% of the book is recorded so far (through On Pain). One more chapter is added every 12 hours."
  }
 }
