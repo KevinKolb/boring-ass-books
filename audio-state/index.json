@@ -19001,11 +19001,16 @@
     "r": "audio/the-innocence-of-father-brown/006.mp3",
     "d": 2779.838,
     "t": "The Flying Stars"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/007.mp3",
+    "d": 3118.137,
+    "t": "The Invisible Man"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 174.3,
-  "note": "About 32% of the book is recorded so far (through The Flying Stars). One more chapter is added every 12 hours."
+  "size_mb": 211.8,
+  "note": "About 40% of the book is recorded so far (through The Invisible Man). One more chapter is added every 12 hours."
  }
 }
