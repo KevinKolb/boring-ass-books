@@ -12980,12 +12980,17 @@
     "r": "audio/the-diary-of-samuel-pepys/221.mp3",
     "d": 2919.996,
     "t": "August 1668"
+   },
+   {
+    "r": "audio/the-diary-of-samuel-pepys/222.mp3",
+    "d": 908.475,
+    "t": "August 1668 (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 6270.9,
-  "note": "About 93% of the book is recorded so far (through August 1668). One more chapter is added every 12 hours."
+  "size_mb": 6281.9,
+  "note": "About 93% of the book is recorded so far (through August 1668 (continued)). One more chapter is added every 12 hours."
  },
  "little-women": {
   "parts": [
