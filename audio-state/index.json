@@ -19021,11 +19021,16 @@
     "r": "audio/the-innocence-of-father-brown/008.mp3",
     "d": 197.337,
     "t": "The Invisible Man (continued)"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/009.mp3",
+    "d": 2914.665,
+    "t": "The Honour of Israel Gow"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 214.3,
-  "note": "About 41% of the book is recorded so far (through The Invisible Man (continued)). One more chapter is added every 12 hours."
+  "size_mb": 249.4,
+  "note": "About 49% of the book is recorded so far (through The Honour of Israel Gow). One more chapter is added every 12 hours."
  }
 }
