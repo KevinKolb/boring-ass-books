@@ -19076,11 +19076,16 @@
     "r": "audio/the-innocence-of-father-brown/011.mp3",
     "d": 472.668,
     "t": "The Wrong Shape (continued)"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/012.mp3",
+    "d": 3168.595,
+    "t": "The Sins of Prince Saradine"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 292.0,
-  "note": "About 60% of the book is recorded so far (through The Wrong Shape (continued)). One more chapter is added every 12 hours."
+  "size_mb": 330.1,
+  "note": "About 66% of the book is recorded so far (through The Sins of Prince Saradine). One more chapter is added every 12 hours."
  }
 }
