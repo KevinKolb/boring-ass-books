@@ -828,6 +828,12 @@ function pSync(){
 }
 function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerHTML=pl?IC.pause:IC.play;b.setAttribute("aria-label",pl?"Pause":"Play")}
 function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)))}catch(e){}}}
+/* Play counter: tells the media Worker (POST /play) once per book per page load when a book starts playing, and again after 10 and 30 minutes actually listened. No cookies. Devices with the admin GitHub key saved (Kevin's) aren't counted; localStorage bab_noplay=1 also turns it off. Numbers show on admin/stats.html. */
+const PC={sent:{},sec:{},last:{}};
+function pcSend(sl,e){const k=sl+"|"+e;if(!sl||PC.sent[k])return;PC.sent[k]=1;try{if(localStorage.getItem("bab_gh")||localStorage.getItem("bab_noplay"))return}catch(x){}try{navigator.sendBeacon(MEDIA+"/play?b="+encodeURIComponent(sl)+"&e="+e)}catch(x){}}
+function pcPlay(sl,a){if(!sl)return;PC.last[sl]=a.currentTime;pcSend(sl,"start")}
+function pcTick(sl,a){if(!sl||a.paused)return;const t=a.currentTime,l=PC.last[sl];PC.last[sl]=t;const d=l==null?0:t-l;if(d>0&&d<1.5){PC.sec[sl]=(PC.sec[sl]||0)+d;if(PC.sec[sl]>=600)pcSend(sl,"10m");if(PC.sec[sl]>=1800)pcSend(sl,"30m")}}
+PA.addEventListener("play",()=>pcPlay(P.slug,PA));PA.addEventListener("timeupdate",()=>pcTick(P.slug,PA));
 PA.addEventListener("play",()=>{pBtn();amb.want=true;ambStart();if(P.i>=0)msSet(BOOKS[P.i],PA);if(slp.mins&&!slp.end)slpArm(PA)});
 PA.addEventListener("pause",()=>{pBtn();pSave();amb.want=false;ambStop(true)});
 PA.addEventListener("ended",()=>{const pp=PT();if(pp&&P.pi<pp.length-1){pGo(P.off+pp[P.pi].d,true);return}pBtn();amb.want=false;ambStop(true);try{localStorage.removeItem("bab_apos_"+P.slug)}catch(e){}});
@@ -1123,6 +1129,7 @@ function openBook(i,fmt,noPush){
   slpClear();slp.mins=0;
   if(au){
     au.addEventListener("play",()=>{amb.want=true;ambStart();msSet(b,au);if(slp.mins&&!slp.end)slpArm(au)});
+    au.addEventListener("play",()=>pcPlay(slug(b.t),au));au.addEventListener("timeupdate",()=>pcTick(slug(b.t),au));
     au.addEventListener("pause",()=>{amb.want=false;ambStop(true)});
     au.addEventListener("timeupdate",()=>msPos(au));
     au.addEventListener("ended",()=>{amb.want=false;ambStop(true)});

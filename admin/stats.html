@@ -29,7 +29,7 @@ td img.cv{width:34px;aspect-ratio:2/3}
 </style></head><body><main class="wide">
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Stats</h1>
-<p class="sub">Books, the website and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
+<p class="sub">Books, the website, plays in the site’s player and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Refresh button starts a job on GitHub, so it needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 
 <h2 class="big">Books</h2>
@@ -54,6 +54,17 @@ td img.cv{width:34px;aspect-ratio:2/3}
   <div><h2>Where visitors come from</h2><div class="tw" id="wrt" style="max-height:60vh"></div></div>
   <div><h2>Countries</h2><div class="tw" id="wct" style="max-height:60vh"></div></div>
   <div><h2>Devices and browsers</h2><div class="tw short" id="wdev"></div><div class="tw short" id="wbr" style="margin-top:12px"></div></div>
+</div>
+
+<h2 class="big">Website player</h2>
+<p class="sub" id="psub">Loading…</p>
+<div id="pnote"></div>
+<div class="tiles" id="ptiles"></div>
+<p class="small">A play is counted once per book each time someone opens the site and presses play. “Listened 10 min” and “30 min” count the same plays once that much was actually heard (paused time and skipping don’t count). Devices with your admin key saved aren’t counted, so your own listening is left out.</p>
+<div class="grid2">
+  <div><h2>Day by day</h2><div class="tw" id="pdt" style="max-height:60vh"></div></div>
+  <div><h2>Books played</h2><div class="tw" id="pbt" style="max-height:60vh"></div></div>
+  <div><h2>Countries</h2><div class="tw short" id="pct"></div></div>
 </div>
 
 <h2 class="big">YouTube</h2>
@@ -211,10 +222,11 @@ var BT=new Table($('bt'),[
   num('shorts','Shorts',function(r){return r.shorts?fmt(r.shorts):'<span class="no">–</span>'}),
   barCol('ytv','YouTube views',function(){return BMAX}),
   num('visits','Site visits',function(r){return r.visits==null?'':fmt(r.visits)}),
+  num('plays','Plays 30d',function(r){return r.plays==null?'':fmt(r.plays)}),
   {k:'ebook',label:'eBook',val:function(r){return r.ebook?1:0},fmt:function(r){return yes(r.ebook,'For sale')}},
   {k:'print',label:'Print',val:function(r){return r.print?1:0},fmt:function(r){return yes(r.print,'Listed')}}
 ],'n',false,function(rows){var s=function(k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)},c=function(k){return rows.filter(function(r){return r[k]}).length};
-  return'<td></td><td>'+rows.length+' shown</td><td></td><td>'+c('live')+' live</td><td></td><td class="n">'+fmt(s('hours'),1)+'</td><td class="n">'+fmt(s('vids'))+'</td><td class="n">'+fmt(s('shorts'))+'</td><td class="n">'+fmt(s('ytv'))+'</td><td class="n">'+(rows.some(function(r){return r.visits!=null})?fmt(s('visits')):'')+'</td><td>'+c('ebook')+'</td><td>'+c('print')+'</td>'});
+  return'<td></td><td>'+rows.length+' shown</td><td></td><td>'+c('live')+' live</td><td></td><td class="n">'+fmt(s('hours'),1)+'</td><td class="n">'+fmt(s('vids'))+'</td><td class="n">'+fmt(s('shorts'))+'</td><td class="n">'+fmt(s('ytv'))+'</td><td class="n">'+(rows.some(function(r){return r.visits!=null})?fmt(s('visits')):'')+'</td><td class="n">'+(rows.some(function(r){return r.plays!=null})?fmt(s('plays')):'')+'</td><td>'+c('ebook')+'</td><td>'+c('print')+'</td>'});
 var BMAX=0;
 function drawBooks(){var q=BQ.toLowerCase();
   BT.set(BK.filter(function(r){return(BF==='all'||(BF==='live'&&r.live)||(BF==='wait'&&!r.live)||(BF==='rec'&&r.pct>0&&r.pct<100)||(BF==='noyt'&&!r.vids)||(BF==='sale'&&r.ebook))&&(!q||(r.t+' '+r.a).toLowerCase().indexOf(q)>=0)}))}
@@ -226,7 +238,7 @@ function renderB(books,ix,yt,web){
     return{n:i+1,slug:slug,t:b.t,a:b.a||'',y:b.y,cover:b.cover,cat:(b.tags||[])[0]||'',needsCover:!!b.needsCover,
       live:!b.needsCover&&!b.holdForVideo&&(!!(e&&(e.parts||[]).length)||!b.needsAudio),pct:bkPct(e),hours:e?(e.parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600:0,
       vids:mine.filter(function(v){return v.kind==='video'}).length,shorts:mine.filter(function(v){return v.kind==='short'}).length,
-      ytv:mine.reduce(function(a,v){return a+(v.views||0)},0),visits:hasPages?(pages[slug]||0):null,
+      ytv:mine.reduce(function(a,v){return a+(v.views||0)},0),visits:hasPages?(pages[slug]||0):null,plays:PB?(PB[slug]||0):null,
       ebook:!!(bu.pdf||bu.epub),print:!!(bu.paperback||bu.hardcover||bu.amazon)}});
   BMAX=Math.max.apply(null,BK.map(function(r){return r.ytv}).concat(0));
   var c=function(f){return BK.filter(f).length},hrsT=BK.reduce(function(a,r){return a+r.hours},0);
@@ -254,6 +266,27 @@ function refresh(){var b=$('refresh'),m=$('rmsg');b.disabled=true;m.textContent=
    function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}m.textContent='That GitHub key did not work. Paste a new one.';$('keybox').hidden=false}else m.textContent='Could not reach GitHub. Try again in a moment.'})}
 $('refresh').onclick=function(){if(ghTok())refresh();else{$('keybox').hidden=false;$('keybox').querySelector('input').focus()}};
 $('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;refresh()};
-load();loadW();loadB();
+// ---------- Website player (play counter in the media Worker: POST /play from the site, GET /plays here) ----------
+var MEDIA='https://media.boringassbooks.com',PB=null,PMAX=0;
+var PDT=new Table($('pdt'),[{k:'date',label:'Day'},barCol('start','Plays',function(){return PMAX}),num('m10','Listened 10 min'),num('m30','Listened 30 min')],'date',true,
+  function(rows){var s=function(k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)};return'<td>Total</td><td class="n">'+fmt(s('start'))+'</td><td class="n">'+fmt(s('m10'))+'</td><td class="n">'+fmt(s('m30'))+'</td>'});
+var PBT=new Table($('pbt'),[{k:'book',label:'Book',cls:'t',val:function(r){return bookName(r.book)},fmt:function(r){return'<a href="/books/'+esc(r.book)+'/">'+esc(bookName(r.book))+'</a>'}},num('start','Plays'),num('m10','10 min'),num('m30','30 min')],'start',true);
+var PCT=new Table($('pct'),[{k:'cc',label:'Country',cls:'t',val:function(r){return r.name},fmt:function(r){return esc(r.name)}},num('n','Plays')],'n',true);
+function renderP(j){var R=j.rows||[],byD={},byB={};
+  R.forEach(function(r){var d=byD[r.date]=byD[r.date]||{date:r.date,start:0,m10:0,m30:0},b=byB[r.book]=byB[r.book]||{book:r.book,start:0,m10:0,m30:0};
+    [d,b].forEach(function(x){x.start+=r.start||0;x.m10+=r['10m']||0;x.m30+=r['30m']||0})});
+  var days=Object.keys(byD).map(function(k){return byD[k]}),books=Object.keys(byB).map(function(k){return byB[k]});
+  PMAX=Math.max.apply(null,days.map(function(r){return r.start}).concat(0));
+  var t=function(rows,k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)},since=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+  var top=books.slice().sort(function(a,b){return b.start-a.start})[0];
+  $('ptiles').innerHTML=[[fmt(t(days,'start')),'Plays, '+j.days+' days'],[fmt(t(days.filter(function(r){return r.date>=since}),'start')),'Plays, last 7 days'],[fmt(t(days,'m10')),'Listened 10+ min'],[fmt(t(days,'m30')),'Listened 30+ min'],[fmt(books.length),'Different books'],[top?esc(bookName(top.book)):'–','Most played']]
+    .map(function(x){return'<div class="tile"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  $('psub').textContent='Counted by the site’s player, last '+j.days+' days, updated '+ago(j.updated)+'.'+(R.length?'':' No plays yet.');
+  PDT.set(days);PBT.set(books);
+  PCT.set(Object.keys(j.countries||{}).map(function(c){var n='';try{n=CN&&c!=='XX'?CN.of(c):''}catch(e){}return{cc:c,name:n||(c==='XX'?'Unknown':c),n:j.countries[c]}}));
+  PB={};books.forEach(function(b){PB[b.book]=b.start});BK.forEach(function(r){r.plays=PB[r.slug]||0});if(BK.length)drawBooks()}
+function loadP(){return fetch(MEDIA+'/plays?days=30',{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){$('pnote').innerHTML='';renderP(j)},
+  function(){$('psub').textContent='No player numbers yet.';$('pnote').innerHTML='<div class="hint"><b>The play counter starts once the media Worker is redeployed.</b> In Cloudflare: Workers &amp; Pages → bab-media-gate → Edit code, paste in <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/media-worker/worker.js" target="_blank" rel="noopener">tools/media-worker/worker.js</a>, then Deploy. Nothing else to set up.</div>'})}
+load();loadW();loadB();loadP();
 </script>
 </body></html>
