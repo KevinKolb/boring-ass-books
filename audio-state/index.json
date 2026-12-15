@@ -9916,12 +9916,17 @@
     "r": "audio/les-mis-rables/085.mp3",
     "d": 320.937,
     "t": "CHAPTER XII--THE GUARD"
+   },
+   {
+    "r": "audio/les-mis-rables/086.mp3",
+    "d": 520.67,
+    "t": "CHAPTER XIII--THE CATASTROPHE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 872.3,
-  "note": "About 22% of the book is recorded so far (through CHAPTER XII--THE GUARD). One more chapter is added every 12 hours."
+  "size_mb": 878.6,
+  "note": "About 22% of the book is recorded so far (through CHAPTER XIII--THE CATASTROPHE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
