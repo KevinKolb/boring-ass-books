@@ -180,7 +180,7 @@
    "cape-cod.mp4"
   ],
   "made": "2026-12-15",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "cape-cod.mp4": {
     "title": "Cape Cod by Henry David Thoreau | Full Audiobook for Sleep | Deep hum | Black Screen",
@@ -188,11 +188,12 @@
     "tags": "Cape Cod, Henry David Thoreau, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, deep hum, public domain, boring books for sleep, travel, nature, sea"
    }
   },
-  "download": {
-   "cape-cod.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cape-cod/cape-cod.mp4",
-   "Cape-Cod.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-cape-cod/Cape-Cod.jpg"
+  "thumbnail": "Cape-Cod.jpg",
+  "youtube_ids": {
+   "cape-cod.mp4": "HyX-TVGKQIQ"
   },
-  "thumbnail": "Cape-Cod.jpg"
+  "uploaded_on": "2026-12-15",
+  "private": true
  },
  "carmilla": {
   "computer": "elitebook0001",
