@@ -18773,11 +18773,16 @@
     "r": "audio/the-prophet/006.mp3",
     "d": 297.294,
     "t": "On Work"
+   },
+   {
+    "r": "audio/the-prophet/007.mp3",
+    "d": 124.537,
+    "t": "On Joy and Sorrow"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 21.5,
-  "note": "About 27% of the book is recorded so far (through On Work). One more chapter is added every 12 hours."
+  "size_mb": 23.1,
+  "note": "About 30% of the book is recorded so far (through On Joy and Sorrow). One more chapter is added every 12 hours."
  }
 }
