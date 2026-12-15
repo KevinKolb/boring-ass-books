@@ -224,7 +224,7 @@ function renderB(books,ix,yt,web){
   BK=books.map(function(b,i){var mm=/books\/([^/]+)\//.exec(b.cover||''),slug=mm?mm[1]:b.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),e=ix[slug],bu=b.buy||{};
     var mine=V.filter(function(v){return v.book===slug});
     return{n:i+1,slug:slug,t:b.t,a:b.a||'',y:b.y,cover:b.cover,cat:(b.tags||[])[0]||'',needsCover:!!b.needsCover,
-      live:!b.needsCover&&(!!(e&&(e.parts||[]).length)||!b.needsAudio),pct:bkPct(e),hours:e?(e.parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600:0,
+      live:!b.needsCover&&!b.holdForVideo&&(!!(e&&(e.parts||[]).length)||!b.needsAudio),pct:bkPct(e),hours:e?(e.parts||[]).reduce(function(a,p){return a+(p.d||0)},0)/3600:0,
       vids:mine.filter(function(v){return v.kind==='video'}).length,shorts:mine.filter(function(v){return v.kind==='short'}).length,
       ytv:mine.reduce(function(a,v){return a+(v.views||0)},0),visits:hasPages?(pages[slug]||0):null,
       ebook:!!(bu.pdf||bu.epub),print:!!(bu.paperback||bu.hardcover||bu.amazon)}});

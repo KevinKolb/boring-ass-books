@@ -259,7 +259,7 @@ function pills(s,part){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=I
   st.text='done';
   st.cover=b.needsCover?'you':'done';
   st.audio=e.redo?'doing':P===100?'done':(n||recBy(s))?'doing':'wait';
-  st.live=!b.needsCover&&n?'done':'wait';
+  st.live=!b.needsCover&&!b.holdForVideo&&n?'done':'wait';
   st.video=v&&!v.remake?'done':(vidBy(s)||(v&&v.remake))?'doing':'wait';
   st.short=sh?'done':'wait';
   st.posted=delOld(s)?'you':!v||v.remake?'wait':vidUp(s,part)&&(part>1||shortUp(s))?'done':'you';
@@ -325,7 +325,7 @@ function bookBody(s,now,part){var p=pills(s,part),P=pct(s),n=parts(s).length,r=r
   h+=sec(s,'audio',p.audio,p.audio==='doing'?(e.redo?'Redoing':P+'%'):LBL[p.audio],a);
   // Live
   h+=sec(s,'live',p.live,LBL[p.live],p.live==='done'?'<p>Live: <a href="/books/'+esc(s)+'/">book page</a>.</p>'
-    :'<p class="small">Goes live on its own once it has '+(b.needsCover&&!n?'your cover and its first recorded chapter':b.needsCover?'your cover':'its first recorded chapter')+'.</p>');
+    :b.holdForVideo&&!b.needsCover?'<p class="small">Held off the site while it is relaunched. Comes back on its own once its new YouTube video is public.</p>':'<p class="small">Goes live on its own once it has '+(b.needsCover&&!n?'your cover and its first recorded chapter':b.needsCover?'your cover':'its first recorded chapter')+'.</p>');
   // Video
   var files=(v&&v.files)||[],NF=files.length,vb;
   if(v&&v.remake)vb='<p>Being made again'+(mk?' on '+esc(mk.who)+', started '+ago(now-mk.t):P<100?', after the audio is finished':', waiting for a farm')+'.</p>';
