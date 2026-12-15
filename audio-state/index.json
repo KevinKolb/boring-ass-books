@@ -19161,11 +19161,16 @@
     "r": "audio/the-innocence-of-father-brown/018.mp3",
     "d": 3074.222,
     "t": "The Sign of the Broken Sword"
+   },
+   {
+    "r": "audio/the-innocence-of-father-brown/019.mp3",
+    "d": 452.11,
+    "t": "The Sign of the Broken Sword (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 453.5,
-  "note": "About 91% of the book is recorded so far (through The Sign of the Broken Sword). One more chapter is added every 12 hours."
+  "size_mb": 459.0,
+  "note": "About 92% of the book is recorded so far (through The Sign of the Broken Sword (continued)). One more chapter is added every 12 hours."
  }
 }
