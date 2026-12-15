@@ -1,0 +1,43 @@
+# Every 6 hours, pulls Stripe sales and member counts into stats/money.json (tools/money_stats.py)
+# for the badges on /admin/. Needs the secret STRIPE_STATS_KEY: a Stripe restricted key with
+# Read access on Charges and Subscriptions. Without it the badges show a dash.
+name: Money stats
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: money-stats
+  cancel-in-progress: false
+jobs:
+  money:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/money_stats.py
+            /stats/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Pull numbers and commit
+        env:
+          STRIPE_STATS_KEY: ${{ secrets.STRIPE_STATS_KEY }}
+        run: |
+          git config user.name "Money stats"
+          git config user.email "audio@boringassbooks.com"
+          python3 tools/money_stats.py --out /tmp/money.json --prev stats/money.json
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            mkdir -p stats; cp /tmp/money.json stats/money.json
+            git add stats/money.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Stats: money update"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "push raced another commit, retrying"; sleep $((i * 7))
+          done
+          exit 1

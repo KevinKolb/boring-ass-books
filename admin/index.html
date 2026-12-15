@@ -24,6 +24,12 @@
 .bk .d{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap}
 .bar{width:90px;height:6px;border-radius:3px;background:var(--deep);overflow:hidden;margin:4px 0 0 auto}.bar i{display:block;height:100%;background:var(--gold)}
 .empty{color:var(--mute);font-size:13.5px;padding:10px 12px}
+a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
+.badge.bad{background:linear-gradient(180deg,#3a1a20,#2a1418);border-color:#f0a0a0aa}.badge.bad b{color:#ff8a8a}.badge.bad span{color:#f6c4c4}
+.need{display:inline-block;background:#e5484d;color:#fff;font:600 11px/1 var(--sans);letter-spacing:.03em;border-radius:999px;padding:5px 10px;margin:0 0 2px}
+.bk .d .need+br{display:none}
+.why2{display:block;font-style:normal;color:#ff9b9b;font-size:12.5px;margin-top:2px}
+.noimg{width:32px;height:48px;border-radius:4px;background:var(--deep);border:1px dashed var(--line2);flex:none}
 @media(max-width:600px){.badges{grid-template-columns:repeat(3,1fr);gap:8px}.badge{padding:10px}.badge b{font-size:22px}.badge span{font-size:11.5px}.bk .d{font-size:12px}}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/old.html">Admin old →</a></nav>
@@ -44,45 +50,78 @@ function opt(p){return p.catch(function(){return{}})}
 
 // The stages, in order. A book sits in the first one it hasn't finished.
 var STAGES=[
+ ['sug','Suggested books','Picked by the nightly run. Waiting for your cover art (Book covers page has the prompt).',1],
  ['cover','Needs your cover','Make the art in ChatGPT and drop it in covers/inbox.',1],
  ['wait','Waiting to record','Text is in. A farm picks it up next.'],
  ['rec','Recording audio','Farms are reading it aloud.'],
  ['vid','Making the video','Audio is done. A farm makes the sleep video.'],
- ['post','Ready to post','Video or Short is up as private. Make it public in YouTube Studio.',1],
+ ['post','Ready to post','Video is up as private. Make it public in YouTube Studio.',1],
+ ['shorts','Shorts','Shorts not public yet, or missing their Related video.',1],
  ['done','On YouTube','Everything is out.']];
+var QUIET=90,RELDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related')||'{}')}catch(e){}
 
 Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(RAW+'youtube/videos.json')),opt(get(RAW+'youtube/shorts.json')),
-  opt(get(RAW+'stats/audio-snapshots.json')),opt(get(RAW+'stats/website.json')),opt(get(RAW+'youtube/insights.json'))])
+  opt(get(RAW+'stats/audio-snapshots.json')),opt(get(RAW+'stats/website.json')),opt(get(RAW+'youtube/insights.json')),
+  opt(get(RAW+'covers/pending.json')),opt(get(RAW+'stats/money.json')),
+  fetch('https://api.github.com/repos/'+REPO+'/commits?sha=main&per_page=100').then(function(r){return r.ok?r.json():null}).catch(function(){return null})])
 .then(function(r){
-  var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{};
+  var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{},
+      PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},COM=r[9];
   Object.keys(SH).forEach(function(k){if(SH[k].remake)delete SH[k]});
   function parts(s){return(IX[s]||{}).parts||[]}
   function pct(s){var e=IX[s];if(!e||!parts(s).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var mm=/About (\d+)%/.exec(e.note||'');return mm?+mm[1]:0}
   function hours(s){return parts(s).reduce(function(a,p){return a+(p.d||0)},0)/3600}
-  var last=SN[SN.length-1]||{},rec={},farms={};(last.f||[]).forEach(function(f){farms[f[0]]=1;if(!/^yt-/.test(f[1]))rec[f[1]]=f[0]});
+  var now=Date.now(),last=SN[SN.length-1]||{},rec={},farms={},seen={},vid={};
+  (last.f||[]).forEach(function(f){farms[f[0]]=1;if(!/^yt-/.test(f[1]))rec[f[1]]=f[0];else if(f[2]<24)vid[f[0]]=1;seen[f[0]]=Math.max(seen[f[0]]||0,+new Date(last.t)-f[2]*36e5)});
+  // Farm health, like the Farms page: a farm with a job that hasn't committed for 90 minutes has gone quiet.
+  var quiet=[];if(COM){COM.forEach(function(c){var mm=/, on (.+)$/.exec(c.commit.message.split('\n')[0]);if(mm&&farms[mm[1]])seen[mm[1]]=Math.max(seen[mm[1]],+new Date(c.commit.committer.date))});
+    quiet=Object.keys(farms).filter(function(w){return!vid[w]&&(now-seen[w])/6e4>QUIET})}   // a farm rendering a video (under 24 h) commits nothing until it's done
+
+  // What a book needs from Kevin (red "Needs you" pill).
+  function needs(s){var v=V[s],sh=SH[s],n=[];
+    if(v&&!v.remake&&!v.uploaded)n.push('Make the video public');
+    if(v&&v.remake&&v.old_on_youtube&&v.uploaded)n.push('Delete the old video');
+    if(sh&&!sh.uploaded)n.push('Make the Short public');
+    if(sh&&sh.youtube_id&&!sh.related&&!RELDONE[s]&&v&&v.youtube_ids&&v.youtube_ids[(v.files||[])[0]])n.push('Set the Short’s Related video');
+    if(sh&&sh.old_on_youtube)n.push('Delete the old Short');
+    return n}
 
   var G={},hrs=0,live=0,ebook=0,print=0;STAGES.forEach(function(st){G[st[0]]=[]});
+  PEND.forEach(function(b){G.sug.push({b:{t:b.t,a:b.a},d:b.date?'Suggested '+esc(b.date):'',u:'/admin/covers.html',n:['Make the cover art']})});
   BOOKS.forEach(function(b){
-    var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',P=pct(s),n=parts(s).length,v=V[s],sh=SH[s],st,d='';
+    var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',P=pct(s),n=parts(s).length,v=V[s],sh=SH[s],st,d='',nd=needs(s);
     hrs+=hours(s);if(!b.needsCover&&n)live++;if((b.buy||{}).pdf)ebook++;if((b.buy||{}).paperback||(b.buy||{}).hardcover)print++;
-    if(b.needsCover){st='cover';d=n?P+'% recorded':''}
+    if(b.needsCover){st='cover';d=n?P+'% recorded':'';nd=['Make the cover art'].concat(nd)}
     else if(!n&&P<100){st='wait'}
     else if(P<100){st='rec';d=P+'%'+(rec[s]?' · '+esc(rec[s]):'')+'<div class="bar"><i style="width:'+P+'%"></i></div>'}
     else if(!v||(v.remake&&!v.uploaded)){st='vid';d=fmt(hours(s),1)+' h of audio'}
-    else if(!v.uploaded||(sh&&!sh.uploaded)||!sh){st=(!v.uploaded||(sh&&!sh.uploaded))?'post':'done';d=[!v.uploaded?'Video':'',sh&&!sh.uploaded?'Short':''].filter(Boolean).join(' + ');d=d?d+' to post':''}
+    else if(!v.uploaded){st='post'}
     else{st='done'}
-    G[st].push({b:b,d:d,P:P,u:(st==='rec'||st==='vid')?'/admin/farms.html':st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/'});
+    var u=(st==='rec'||st==='vid')?'/admin/farms.html':st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/';
+    G[st].push({b:b,d:d,P:P,u:u,n:nd});
+    var sn=nd.filter(function(x){return/Short/.test(x)});
+    if(sn.length)G.shorts.push({b:b,d:'',u:sh.youtube_id?'https://studio.youtube.com/video/'+sh.youtube_id+'/edit':u,n:sn});
   });
+  function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
-      visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{};
-  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[Object.keys(farms).length,'Farms working'],
-    [vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
-    [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print']];
-  $('badges').innerHTML=B.map(function(x){return'<div class="badge"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+      visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length;
+  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[nf-quiet.length,'Farms working','/admin/farms.html']]
+    .concat(quiet.length?[[quiet.length,(quiet.length>1?'Farms quiet: ':'Farm quiet: ')+quiet.join(', '),'/admin/farms.html','bad']]:[])
+    .concat([[vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
+    [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print'],
+    [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
+    [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
+    [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']]);
+  $('badges').innerHTML=B.map(function(x){var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}).join('');
   $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
+    L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});
     return'<details class="stage'+(st[3]?' you':'')+'"'+(L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
-      +'<div class="books">'+(L.length?L.map(function(x){return'<a class="bk" href="'+esc(x.u)+'"'+(x.u.charAt(0)==='/'?' title="Open the Farms page"':' target="_blank" rel="noopener" title="'+(/youtu/.test(x.u)?'Open on YouTube':'Open on the website')+'"')+'><img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt=""><div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="d">'+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
+      +'<div class="books">'+(L.length?L.map(function(x){var ext=x.u.charAt(0)!=='/';
+        return'<a class="bk" href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube/.test(x.u)?'Open the Short in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('covers')>0?'Open Book covers':'Open the Farms page')+'">'
+        +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
+        +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
+        +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 </script>
