@@ -9686,12 +9686,17 @@
     "r": "audio/les-mis-rables/058.mp3",
     "d": 867.385,
     "t": "CHAPTER II--THE PERSPICACITY OF MASTER SCAUFFLAIRE"
+   },
+   {
+    "r": "audio/les-mis-rables/059.mp3",
+    "d": 3114.229,
+    "t": "CHAPTER III--A TEMPEST IN A SKULL"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 568.3,
-  "note": "About 14% of the book is recorded so far (through CHAPTER II--THE PERSPICACITY OF MASTER SCAUFFLAIRE). One more chapter is added every 12 hours."
+  "size_mb": 605.8,
+  "note": "About 14% of the book is recorded so far (through CHAPTER III--A TEMPEST IN A SKULL). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
