@@ -9461,12 +9461,17 @@
     "r": "audio/les-mis-rables/013.mp3",
     "d": 922.514,
     "t": "CHAPTER XI--A RESTRICTION"
+   },
+   {
+    "r": "audio/les-mis-rables/014.mp3",
+    "d": 619.571,
+    "t": "CHAPTER XII--THE SOLITUDE OF MONSEIGNEUR WELCOME"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 133.2,
-  "note": "About 3% of the book is recorded so far (through CHAPTER XI--A RESTRICTION). One more chapter is added every 12 hours."
+  "size_mb": 140.7,
+  "note": "About 3% of the book is recorded so far (through CHAPTER XII--THE SOLITUDE OF MONSEIGNEUR WELCOME). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
