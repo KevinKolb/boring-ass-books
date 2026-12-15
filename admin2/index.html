@@ -71,7 +71,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     else if(!v||(v.remake&&!v.uploaded)){st='vid';d=fmt(hours(s),1)+' h of audio'}
     else if(!v.uploaded||(sh&&!sh.uploaded)||!sh){st=(!v.uploaded||(sh&&!sh.uploaded))?'post':'done';d=[!v.uploaded?'Video':'',sh&&!sh.uploaded?'Short':''].filter(Boolean).join(' + ');d=d?d+' to post':''}
     else{st='done'}
-    G[st].push({b:b,d:d,P:P,u:st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/'});
+    G[st].push({b:b,d:d,P:P,u:st==='rec'?'/admin/farms.html':st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/'});
   });
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{};
@@ -82,7 +82,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
     return'<details class="stage'+(st[3]?' you':'')+'"'+(L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
-      +'<div class="books">'+(L.length?L.map(function(x){return'<a class="bk" href="'+esc(x.u)+'" target="_blank" rel="noopener" title="'+(/youtu/.test(x.u)?'Open on YouTube':'Open on the website')+'"><img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt=""><div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="d">'+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
+      +'<div class="books">'+(L.length?L.map(function(x){return'<a class="bk" href="'+esc(x.u)+'"'+(x.u.charAt(0)==='/'?' title="Open the Farms page"':' target="_blank" rel="noopener" title="'+(/youtu/.test(x.u)?'Open on YouTube':'Open on the website')+'"')+'><img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt=""><div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="d">'+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 </script>
