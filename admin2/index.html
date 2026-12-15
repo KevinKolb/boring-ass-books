@@ -81,7 +81,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   $('badges').innerHTML=B.map(function(x){return'<div class="badge"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
   $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
-    return'<details class="stage'+(st[3]?' you':'')+'"'+(st[0]==='done'?'':' open')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
+    return'<details class="stage'+(st[3]?' you':'')+'"'+(L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
       +'<div class="books">'+(L.length?L.map(function(x){return'<div class="bk"><img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt=""><div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="d">'+x.d+'</div></div>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
