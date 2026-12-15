@@ -18848,11 +18848,16 @@
     "r": "audio/the-prophet/019.mp3",
     "d": 116.702,
     "t": "On Talking"
+   },
+   {
+    "r": "audio/the-prophet/020.mp3",
+    "d": 111.561,
+    "t": "On Time"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 48.5,
-  "note": "About 60% of the book is recorded so far (through On Talking). One more chapter is added every 12 hours."
+  "size_mb": 49.9,
+  "note": "About 62% of the book is recorded so far (through On Time). One more chapter is added every 12 hours."
  }
 }
