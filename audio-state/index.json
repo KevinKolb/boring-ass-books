@@ -9986,12 +9986,17 @@
     "r": "audio/les-mis-rables/093.mp3",
     "d": 627.937,
     "t": "BOOK SECOND.--THE SHIP ORION, CHAPTER I--NUMBER 24,601 BECOMES NUMBER 9,430"
+   },
+   {
+    "r": "audio/les-mis-rables/094.mp3",
+    "d": 953.326,
+    "t": "CHAPTER II--IN WHICH THE READER WILL PERUSE TWO VERSES, WHICH ARE OF THE DEVIL'S COMPOSITION, POSSIBLY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 934.7,
-  "note": "About 23% of the book is recorded so far (through BOOK SECOND.--THE SHIP ORION, CHAPTER I--NUMBER 24,601 BECOMES NUMBER 9,430). One more chapter is added every 12 hours."
+  "size_mb": 946.2,
+  "note": "About 23% of the book is recorded so far (through CHAPTER II--IN WHICH THE READER WILL PERUSE TWO VERSES, WHICH ARE OF THE DEVIL'S COMPOSITION, POSSIBLY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
