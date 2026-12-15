@@ -9866,12 +9866,17 @@
     "r": "audio/les-mis-rables/080.mp3",
     "d": 1166.938,
     "t": "CHAPTER VII--NAPOLEON IN A GOOD HUMOR"
+   },
+   {
+    "r": "audio/les-mis-rables/081.mp3",
+    "d": 535.246,
+    "t": "CHAPTER VIII--THE EMPEROR PUTS A QUESTION TO THE GUIDE LACOSTE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 836.6,
-  "note": "About 21% of the book is recorded so far (through CHAPTER VII--NAPOLEON IN A GOOD HUMOR). One more chapter is added every 12 hours."
+  "size_mb": 843.1,
+  "note": "About 21% of the book is recorded so far (through CHAPTER VIII--THE EMPEROR PUTS A QUESTION TO THE GUIDE LACOSTE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
