@@ -9496,12 +9496,17 @@
     "r": "audio/les-mis-rables/020.mp3",
     "d": 689.532,
     "t": "CHAPTER IV--DETAILS CONCERNING THE CHEESE-DAIRIES OF PONTARLIER"
+   },
+   {
+    "r": "audio/les-mis-rables/021.mp3",
+    "d": 275.603,
+    "t": "CHAPTER V--TRANQUILLITY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 215.4,
-  "note": "About 5% of the book is recorded so far (through CHAPTER IV--DETAILS CONCERNING THE CHEESE-DAIRIES OF PONTARLIER). One more chapter is added every 12 hours."
+  "size_mb": 218.8,
+  "note": "About 5% of the book is recorded so far (through CHAPTER V--TRANQUILLITY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
