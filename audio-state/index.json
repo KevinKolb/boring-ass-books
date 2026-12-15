@@ -9776,12 +9776,17 @@
     "r": "audio/les-mis-rables/072.mp3",
     "d": 772.339,
     "t": "CHAPTER IV--AUTHORITY REASSERTS ITS RIGHTS"
+   },
+   {
+    "r": "audio/les-mis-rables/073.mp3",
+    "d": 1080.265,
+    "t": "CHAPTER V--A SUITABLE TOMB"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 761.7,
-  "note": "About 20% of the book is recorded so far (through CHAPTER IV--AUTHORITY REASSERTS ITS RIGHTS). One more chapter is added every 12 hours."
+  "size_mb": 774.8,
+  "note": "About 20% of the book is recorded so far (through CHAPTER V--A SUITABLE TOMB). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
