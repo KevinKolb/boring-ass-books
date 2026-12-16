@@ -63,10 +63,14 @@ var QUIET=90,RELDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related
 Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(RAW+'youtube/videos.json')),opt(get(RAW+'youtube/shorts.json')),
   opt(get(RAW+'stats/audio-snapshots.json')),opt(get(RAW+'stats/website.json')),opt(get(RAW+'youtube/insights.json')),
   opt(get(RAW+'covers/pending.json')),opt(get(RAW+'stats/money.json')),
-  fetch('https://api.github.com/repos/'+REPO+'/commits?sha=main&per_page=100').then(function(r){return r.ok?r.json():null}).catch(function(){return null})])
+  fetch('https://api.github.com/repos/'+REPO+'/commits?sha=main&per_page=100').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+  // Idle farms push alive/<name> every 10 minutes (farm.py heartbeat); its commit time = last check-in.
+  fetch('https://api.github.com/repos/'+REPO+'/git/matching-refs/heads/alive/').then(function(r){return r.ok?r.json():[]}).then(function(refs){
+    return Promise.all(refs.map(function(x){return fetch('https://api.github.com/repos/'+REPO+'/commits/'+x.object.sha).then(function(r){return r.ok?r.json():null}).then(function(c){
+      return c&&{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}}).catch(function(){return null})}))}).then(function(a){return a.filter(Boolean)}).catch(function(){return[]})])
 .then(function(r){
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{},
-      PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},COM=r[9];
+      PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},COM=r[9],ALIVE=r[10]||[];
   Object.keys(SH).forEach(function(k){if(SH[k].remake)delete SH[k]});
   function parts(s){return(IX[s]||{}).parts||[]}
   function pct(s){var e=IX[s];if(!e||!parts(s).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var mm=/About (\d+)%/.exec(e.note||'');return mm?+mm[1]:0}
@@ -75,7 +79,11 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   (last.f||[]).forEach(function(f){farms[f[0]]=1;if(!/^yt-/.test(f[1]))rec[f[1]]=f[0];else if(f[2]<24)vid[f[0]]=1;seen[f[0]]=Math.max(seen[f[0]]||0,+new Date(last.t)-f[2]*36e5)});
   // Farm health, like the Farms page: a farm with a job that hasn't committed for 90 minutes has gone quiet.
   var quiet=[];if(COM){COM.forEach(function(c){var mm=/, on (.+)$/.exec(c.commit.message.split('\n')[0]);if(mm&&farms[mm[1]])seen[mm[1]]=Math.max(seen[mm[1]],+new Date(c.commit.committer.date))});
-    quiet=Object.keys(farms).filter(function(w){return!vid[w]&&(now-seen[w])/6e4>QUIET})}   // a farm rendering a video (under 24 h) commits nothing until it's done
+    quiet=Object.keys(farms).filter(function(w){return!vid[w]&&(now-seen[w])/6e4>QUIET})}
+  // Idle farms: checked in within 30 minutes. One that stopped checking in (within the last week) has gone quiet.
+  var idle=[];ALIVE.forEach(function(a){if(farms[a.who])return;var m=(now-a.t)/6e4;
+    var lastCommit=0;(COM||[]).forEach(function(c){if(/, on (.+)$/.exec(c.commit.message.split('\n')[0])&&RegExp.$1===a.who)lastCommit=Math.max(lastCommit,+new Date(c.commit.committer.date))});
+    if(m<=30||(now-lastCommit)/6e4<QUIET)idle.push(a.who);else if(m<7*1440&&quiet.indexOf(a.who)<0)quiet.push(a.who)});   // a farm rendering a video (under 24 h) commits nothing until it's done
 
   // What a book needs from Kevin (red "Needs you" pill).
   function needs(s){var v=V[s],sh=SH[s],n=[];
@@ -105,7 +113,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length;
-  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[nf-quiet.length,'Farms working','/admin/farms.html']]
+  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[nf-quiet.length+idle.length,'Farms running'+(idle.length?' ('+(nf-quiet.length)+' busy, '+idle.length+' idle: '+idle.join(', ')+')':''),'/admin/farms.html']]
     .concat(quiet.length?[[quiet.length,(quiet.length>1?'Farms quiet: ':'Farm quiet: ')+quiet.join(', '),'/admin/farms.html','bad']]:[])
     .concat([[vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
     [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print'],

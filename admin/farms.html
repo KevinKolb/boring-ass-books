@@ -90,10 +90,11 @@ function get(u){return fetch(u+(u.indexOf(RAW)===0?'?v='+Math.floor(Date.now()/6
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<120)return m+' min ago';var h=m/60;return h<48?h.toFixed(1)+' h ago':(h/24).toFixed(1)+' days ago'}
 function nice(s){return s.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}
 function cut(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
-var F={},ORDER=[],SNAP=null,COMMITS=null,CLAIMS=null,VIDS={},TITLE={};
+var F={},ORDER=[],SNAP=null,COMMITS=null,CLAIMS=null,VIDS={},TITLE={},ALIVE=[];
 function farm(w){if(!F[w]){F[w]={who:w,jobs:[],seen:0,ch:0,vid:0,vtot:0,last:''};ORDER.push(w)}return F[w]}
 function title(s){return TITLE[s]||nice(s)}
 Promise.all([
+  get(API+'git/matching-refs/heads/alive/').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){return{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}})}))}).then(function(a){ALIVE=a}).catch(function(){}),   // idle farms' heartbeat (farm.py)
   get(RAW+'stats/audio-snapshots.json').then(function(d){SNAP=d.snapshots||[]}).catch(function(){SNAP=[]}),
   get(RAW+'youtube/videos.json').then(function(d){VIDS=d||{}}).catch(function(){}),
   fetch(RAW+'index.html?v='+Math.floor(Date.now()/60000)).then(function(r){return r.text()}).then(function(t){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(t);(m?JSON.parse(m[1]):[]).forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');if(mm)TITLE[mm[1]]=b.t})}).catch(function(){}),
@@ -108,6 +109,7 @@ function build(){
   var claims=CLAIMS;
   if(!claims){var last=SNAP[SNAP.length-1];claims=last?(last.f||[]).map(function(f){return{who:f[0],slug:f[1].replace(/^yt-/,''),video:/^yt-/.test(f[1]),t:+new Date(last.t)-f[2]*36e5}}):[]}
   claims.forEach(function(c){if((now-c.t)/36e5<CLAIM_HOURS){var x=farm(c.who);x.jobs.push(c);x.seen=Math.max(x.seen,c.t)}});
+  ALIVE.forEach(function(a){if((now-a.t)/864e5<7){var x=farm(a.who);x.seen=Math.max(x.seen,a.t)}});
   (COMMITS||[]).forEach(function(c){var msg=c.commit.message.split('\n')[0],t=+new Date(c.commit.committer.date),m=/, on (.+)$/.exec(msg);oldest=Math.min(oldest,t);if(!m)return;
     var x=farm(m[1]);if(t>x.seen){x.seen=t}if(/^Audio: /.test(msg)){x.ch++;if(!x.lastT||t>x.lastT){x.lastT=t;var a=/^Audio: (\S+) section (\d+)/.exec(msg);x.last=a?title(a[1])+', section '+a[2]:''}}var v=/^YouTube video: (\S+)/.exec(msg);if(v){x.vs=x.vs||{};if(!x.vs[v[1]]){x.vs[v[1]]=1;x.vid++}}});
   ORDER.forEach(function(w){var x=F[w],q=(now-x.seen)/60000;x.state=x.jobs.length?(q<QUIET?'on':'warn'):(q<QUIET?'on':'off')});
