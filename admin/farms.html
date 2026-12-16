@@ -94,7 +94,7 @@ var F={},ORDER=[],SNAP=null,COMMITS=null,CLAIMS=null,VIDS={},TITLE={},ALIVE=[];
 function farm(w){if(!F[w]){F[w]={who:w,jobs:[],seen:0,ch:0,vid:0,vtot:0,last:''};ORDER.push(w)}return F[w]}
 function title(s){return TITLE[s]||nice(s)}
 Promise.all([
-  get(API+'git/matching-refs/heads/alive').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){return{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}})}))}).then(function(a){ALIVE=a}).catch(function(){}),   // idle farms' heartbeat (farm.py)
+  get(API+'git/matching-refs/heads/alive').then(function(refs){return Promise.all(refs.filter(function(x){return x.ref.indexOf('refs/heads/alive/')===0}).map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){return{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}})}))}).then(function(a){ALIVE=a}).catch(function(){}),   // idle farms' heartbeat (farm.py)
   get(RAW+'stats/audio-snapshots.json').then(function(d){SNAP=d.snapshots||[]}).catch(function(){SNAP=[]}),
   get(RAW+'youtube/videos.json').then(function(d){VIDS=d||{}}).catch(function(){}),
   fetch(RAW+'index.html?v='+Math.floor(Date.now()/60000)).then(function(r){return r.text()}).then(function(t){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(t);(m?JSON.parse(m[1]):[]).forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');if(mm)TITLE[mm[1]]=b.t})}).catch(function(){}),
