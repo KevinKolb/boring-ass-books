@@ -10836,12 +10836,17 @@
     "r": "audio/les-mis-rables/206.mp3",
     "d": 363.502,
     "t": "CHAPTER II--TREASURE TROVE"
+   },
+   {
+    "r": "audio/les-mis-rables/207.mp3",
+    "d": 830.147,
+    "t": "CHAPTER III--QUADRIFRONS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1855.9,
-  "note": "About 47% of the book is recorded so far (through CHAPTER II--TREASURE TROVE). One more chapter is added every 12 hours."
+  "size_mb": 1866.0,
+  "note": "About 47% of the book is recorded so far (through CHAPTER III--QUADRIFRONS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
