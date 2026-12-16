@@ -99,7 +99,7 @@ Promise.all([
   get(RAW+'youtube/videos.json').then(function(d){VIDS=d||{}}).catch(function(){}),
   fetch(RAW+'index.html?v='+Math.floor(Date.now()/60000)).then(function(r){return r.text()}).then(function(t){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(t);(m?JSON.parse(m[1]):[]).forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');if(mm)TITLE[mm[1]]=b.t})}).catch(function(){}),
   get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs}).catch(function(){}),
-  get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','');
+  get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.map(function(r){return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','').replace(/--s\d+$/,'');
     return{who:c.commit.message.split(' is recording')[0],slug:slug.replace(/^yt-/,''),video:slug.indexOf('yt-')===0,t:+new Date(c.commit.committer.date)}})}))}).then(function(c){CLAIMS=c}).catch(function(){})
 ]).then(build,build);
 function build(){

@@ -42,6 +42,7 @@ def audio(slug):
         sys.exit(f'{slug} has no audio yet.')
     ix[slug]['note'] = 'Being recorded again from the start. One more chapter is added every 12 hours.'
     ix[slug]['redo'] = True
+    ix[slug].pop('ahead', None)                  # sections recorded ahead belong to the old recording
     save('audio-state/index.json', ix)
     pf = f'books/{slug}/audio/progress.json'
     save(pf, {'next_para': 0, 'chunks': 0}, indent=None)

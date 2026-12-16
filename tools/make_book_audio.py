@@ -112,7 +112,20 @@ def pick_chapter(paras, i, first_chunk, title, author):
         texts.insert(0, f'{title}, by {author}.')
     return texts, i, label
 
+def plan():
+    """--plan: print every section still to record, as JSON [[n, first_para, next_para, label], ...], starting from state.json.
+    Sections are fixed by where chapters start, so different farms can record different sections at the same time."""
+    title, author, paras = book()
+    st = json.load(open('state.json')) if os.path.exists('state.json') else {'next_para': 0, 'chunks': 0}
+    i, n, out = st['next_para'], st['chunks'], []
+    while i < len(paras):
+        _, j, label = pick_chapter(paras, i, n == 0, title, author)
+        if j <= i: break
+        out.append([n, i, j, label]); i, n = j, n + 1
+    print(json.dumps({'total': len(paras), 'sections': out}))
+
 def main():
+    if '--plan' in sys.argv: return plan()
     import numpy as np, soundfile as sf
     fetch(REL + 'kokoro-v1.0.int8.onnx', f'{WORK}/kokoro.onnx')
     fetch(REL + 'voices-v1.0.bin', f'{WORK}/voices.bin')

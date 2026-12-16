@@ -16,6 +16,11 @@ Run it on as many computers as you like, all at once. Each machine:
      15-minute seamless loop with all its volume copies (tools/make_ambience.py) and publishes it, claim amb-<sound>.
      The daily "Background sounds to 15 minutes" workflow does the same; whichever gets there first does it.
 
+A long book can be recorded by several machines at once: a farm with nothing else to do (or a book.bat farm whose
+book another farm holds) records a LATER section of it, claim claim/<book>--sNNN. Sections are fixed by where
+chapters start (make_book_audio.py --plan), and one recorded ahead waits in index.json "ahead" until the
+sections before it are in (audio_sync.push_section), so the site always plays the book in order.
+
 A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
 never both get the same book. A claim older than CLAIM_HOURS is treated as abandoned (machine died).
 
@@ -200,38 +205,107 @@ def pick(skip):
     return [r[1:] for r in rows]
 
 
-def record(slug, title):
-    """Record one chapter of the claimed book and publish it. Returns True on success."""
+def sec_claim(slug, n):
+    """Claim name for one section: several farms can record one book at once, each holding a different section."""
+    return f'{slug}--s{n:03d}'
+
+
+def book_of(name):
+    """The book a claim is for (claims on single sections end in --sNNN)."""
+    return re.sub(r'--s\d+$', '', name)
+
+
+def section_plan(slug, st):
+    """Every section still to record: [(n, first_para, next_para, label)], fixed by where chapters start."""
+    d = os.path.join(SCRATCH, '_plan')
+    os.makedirs(os.path.join(d, slug), exist_ok=True)
+    A.wjson(os.path.join(d, slug, 'state.json'), st)
+    env = dict(os.environ, BAB_WORK=d, BAB_RAW=RAW, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'make_book_audio.py'), slug, 'cover.jpg', '--plan'],
+                       env=env, capture_output=True, text=True, encoding='utf-8', check=True)
+    return [tuple(x) for x in json.loads(r.stdout.strip().splitlines()[-1])['sections']]
+
+
+def record(slug, title, helper=False):
+    """Record one section of the book and publish it. Returns True on success, 'done' when the book is
+    finished, 'busy' when every section that is left is already taken.
+    The farm holding the book's claim takes the first unrecorded section; helpers (farms with nothing else to do,
+    helper=True) take later ones, so a long book is recorded by several computers at once. Each section is
+    claimed on its own (claim/<book>--sNNN); a section recorded ahead waits in index.json until the ones
+    before it are in (audio_sync.push_section)."""
     refresh()                                             # state may have moved on while we were claiming
     st = progress(slug)
     total = total_paras(slug)
     if st['next_para'] >= total:
         log(f'{title} is already complete'); return 'done'
-    work = os.path.join(SCRATCH, slug)
-    marker = os.path.join(work, '.chunk')
-    if os.path.isdir(work) and (not os.path.exists(marker) or open(marker).read().strip() != str(st['chunks'])):
-        A.rmtree(work)                                    # leftovers from a different section: start clean
-    os.makedirs(work, exist_ok=True)
-    open(marker, 'w').write(str(st['chunks']))
-    A.wjson(os.path.join(work, 'state.json'), st)
-    env = dict(os.environ, BAB_WORK=SCRATCH, BAB_WORKERS=str(WORKERS), BAB_RAW=RAW, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
-    log(f'recording {title}: section {st["chunks"] + 1}, {WORKERS} voice processes')
-    t0 = time.time()
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'make_book_audio.py'), slug, 'cover.jpg'], env=env)
-    if r.returncode != 0:
-        log('recording failed (finished sentences are kept, it will resume next time)'); return False
-    new = json.load(open(os.path.join(work, 'state.json'), encoding='utf-8'))
-    if new['chunks'] != st['chunks'] + 1:
-        log('nothing was recorded'); return False
-    section = os.path.join(work, f'{slug}-section-{st["chunks"]:03d}.mp3')
-    log(f'recorded in {(time.time() - t0) / 60:.0f} min, publishing')
-    os.environ['BAB_STRICT'] = '1'
+    plan = section_plan(slug, st)
+    ahead = index().get(slug, {}).get('ahead', {})
+    live = claims()
+    got = None
+    for n, first, nxt, label in plan[1 if helper else 0:]:
+        x = ahead.get(str(n))
+        if x and x.get('s') == first:
+            continue                                      # another farm already recorded it
+        c = live.get(sec_claim(slug, n))
+        if c and c[1] < CLAIM_HOURS:
+            continue                                      # another farm is recording it now
+        if c:
+            release(sec_claim(slug, n))                   # abandoned
+        if claim(sec_claim(slug, n)):
+            got = (n, first, nxt, label); break
+    if not got:
+        return 'busy'
+    n, first, nxt, label = got
     try:
-        A.push(slug, work, section, new['next_para'], total)
-    except SystemExit as e:
-        log(str(e)); A.rmtree(work); return False
-    A.rmtree(work)
-    return True
+        work = os.path.join(SCRATCH, slug)
+        marker = os.path.join(work, '.chunk')
+        tag = f'{n}:{first}'
+        if os.path.isdir(work) and (not os.path.exists(marker) or open(marker).read().strip() not in (tag, str(n) if n == st['chunks'] else tag)):
+            A.rmtree(work)                                # leftovers from a different section: start clean
+        os.makedirs(work, exist_ok=True)
+        open(marker, 'w').write(tag)
+        A.wjson(os.path.join(work, 'state.json'), {'next_para': first, 'chunks': n})
+        env = dict(os.environ, BAB_WORK=SCRATCH, BAB_WORKERS=str(WORKERS), BAB_RAW=RAW, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+        log(f'recording {title}: section {n + 1} ({label})' + (', helping out' if helper else '') + f', {WORKERS} voice processes')
+        t0 = time.time()
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'make_book_audio.py'), slug, 'cover.jpg'], env=env)
+        if r.returncode != 0:
+            log('recording failed (finished sentences are kept, it will resume next time)'); return False
+        new = json.load(open(os.path.join(work, 'state.json'), encoding='utf-8'))
+        if new['chunks'] != n + 1 or new['next_para'] != nxt:
+            log('nothing was recorded'); return False
+        section = os.path.join(work, f'{slug}-section-{n:03d}.mp3')
+        log(f'recorded in {(time.time() - t0) / 60:.0f} min, publishing')
+        os.environ['BAB_STRICT'] = '1'
+        try:
+            A.push_section(slug, work, section, n, first, nxt, total)
+        except SystemExit as e:
+            log(str(e)); A.rmtree(work); return False
+        A.rmtree(work)
+        return True
+    finally:
+        release(sec_claim(slug, n))
+
+
+def help_out(skip=()):
+    """Nothing of our own to record: help with a book another farm holds by recording a later section of it.
+    The book nearest to finished goes first. Returns record()'s answer, or None when there is nothing to help with."""
+    ix, live, key = index(), claims(), A.upload_key()
+    rows = []
+    for order, (slug, title) in enumerate(books()):
+        e = ix.get(slug, {})
+        if slug in skip or e.get('note', '').startswith('Complete') or not e.get('parts'):
+            continue
+        if not (slug in live and live[slug][1] < CLAIM_HOURS):
+            continue                                      # nobody has it: the normal pick takes it instead
+        if key and any('r' not in x for x in e['parts']) or not key and any('r' in x for x in e['parts']):
+            continue
+        rows.append((-pct_done(e), order, slug, title))
+    for _, _, slug, title in sorted(rows):
+        res = record(slug, title, helper=True)
+        if res != 'busy':
+            return res
+    return None
 
 
 # ---- YouTube videos ------------------------------------------------------------------------------
@@ -590,6 +664,9 @@ def status(watch=False):
             if slug in live:
                 who = live[slug][0].split(' is recording')[0]
                 c = f'{who} for {ago(live[slug][1])}' + ('  (STALE, will be taken over)' if live[slug][1] >= CLAIM_HOURS else '')
+            secs = [v[0].split(' is recording')[0] for k, v in working.items() if k != slug and book_of(k) == slug]
+            if secs:
+                c = (c + ', ' if c else '') + f'{len(secs)} section(s) by ' + ', '.join(sorted(set(secs)))
             if 'yt-' + slug in live and live['yt-' + slug][1] < CLAIM_HOURS:
                 c = live['yt-' + slug][0].split(' is recording')[0] + ' is making the video'
             done = ' (complete)' if e.get('note', '').startswith('Complete') else ''
@@ -640,13 +717,12 @@ def auto_choice():
         parts = e.get('parts', [])
         if e.get('note', '').startswith('Complete'):
             continue
-        if slug in live and live[slug][1] < CLAIM_HOURS:
-            continue
         if key and any('r' not in x for x in parts):
             continue
         if not key and any('r' in x for x in parts):
             continue
-        rank = (slug not in pri, -pct_done(e), order)
+        busy = slug in live and live[slug][1] < CLAIM_HOURS   # another farm has it: this one can still help with later sections
+        rank = (busy, slug not in pri, -pct_done(e), order)
         if best is None or rank < best[0]:
             best = (rank, slug, title)
     return best and (best[1], best[2])
@@ -684,12 +760,13 @@ def choose(out_file, seconds=15):
     book_menu()
     auto = auto_choice()
     if auto:
-        print(f'If nothing is typed in {seconds} seconds, this computer records "{auto[1]}" to the end.')
+        print(f'If nothing is typed in {seconds} seconds, this computer records "{auto[1]}" to the end'
+              + (' (helping the computer already on it).' if auto[0] in claims() else '.'))
     ans = timed_input('Type the number of the book this computer should work on, then press Enter: ', seconds)
     if not ans:
         auto = auto_choice()                          # fresh look, in case another farm just took it
         if not auto:
-            print('Every book is finished or being recorded. Close this window.'); return 1
+            print('Every book is finished. Close this window.'); return 1
         print(f'Nothing typed: recording "{auto[1]}".')
         ans = auto[0]
     open(out_file, 'w', encoding='utf-8').write(ans)
@@ -783,9 +860,19 @@ def pinned(slug, once=False):
                 if not held:
                     live = claims().get(slug)
                     if live and live[1] < CLAIM_HOURS:
-                        log(f'{title} is being recorded by another machine ({live[0]}); checking again in 10 minutes')
+                        res = record(slug, title, helper=True)   # help: record a later section while the other machine does the next one
+                        if res == 'done':
+                            log(f'{title} is complete.'); return 'complete'
+                        if res == 'busy':
+                            log(f'{title} is being recorded by another machine ({live[0]}) and every section left is taken; checking again in 10 minutes')
+                            if once: return
+                            time.sleep(600); continue
+                        fails = 0 if res else fails + 1
                         if once: return
-                        time.sleep(600); continue
+                        if fails:
+                            wait = min(1800, 120 * fails)
+                            log(f'waiting {wait // 60} min before trying again'); time.sleep(wait)
+                        continue
                     if live:
                         release(slug)                     # abandoned claim
                     if not claim(slug):
@@ -801,6 +888,10 @@ def pinned(slug, once=False):
                 res = record(slug, title)
                 if res == 'done':
                     log(f'{title} is complete.'); return 'complete'
+                if res == 'busy':
+                    log('every section left is being recorded by other farms; checking again in 10 minutes')
+                    if once: return
+                    time.sleep(600); res = True
                 fails = 0 if res else fails + 1
                 if held and not refresh_claim(slug):
                     log('lost the claim; re-checking'); held = False
@@ -868,6 +959,14 @@ def main():
                 if claim(slug):
                     got = (slug, title); break
             if not got:
+                res = help_out(skip)
+                if res is not None:
+                    fails = 0 if res else fails + 1
+                    if once: return
+                    if fails:
+                        wait = min(1800, 120 * fails)
+                        log(f'waiting {wait // 60} min before trying again'); time.sleep(wait)
+                    continue
                 if once: log('nothing available right now'); return
                 log('every book is finished or being recorded by another machine; checking again in 10 minutes')
                 heartbeat()
@@ -878,6 +977,8 @@ def main():
                 release(got[0])
             if res == 'done':
                 skip.add(got[0])
+            if res == 'busy':
+                res = True                                # helpers have every section left; plenty to do elsewhere next time
             fails = 0 if res else fails + 1
             if once: return
             if fails:

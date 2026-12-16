@@ -133,7 +133,7 @@ buildHist()});
   var api=Promise.all([
     get(API+'commits?sha=main&per_page=100').then(function(cs){COMMITS=cs.map(parseCommit).filter(Boolean)}),
     get(API+'git/matching-refs/heads/claim').then(function(refs){return Promise.all(refs.filter(function(r){return r.ref.indexOf('refs/heads/claim/')===0}).map(function(r){
-      return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/',''),vid=slug.indexOf('yt-')===0;
+      return get(API+'commits/'+r.object.sha).then(function(c){var slug=r.ref.replace('refs/heads/claim/','').replace(/--s\d+$/,''),vid=slug.indexOf('yt-')===0;
         return{who:c.commit.message.split(' is recording')[0],slug:vid?slug.slice(3):slug,video:vid,t:new Date(c.commit.committer.date)}})}))})
       .then(function(f){FARMS=f})
   ]).then(function(){$('apierr').textContent=''},function(){FARMS=null;$('apierr').textContent='GitHub is not answering right now (it allows about 60 checks an hour), so "recording now" comes from the last hourly snapshot.'});
