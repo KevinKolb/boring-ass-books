@@ -1588,7 +1588,10 @@
    "the-diary-of-samuel-pepys-part15.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part15.mp4",
    "The-Diary-of-Samuel-Pepys.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/The-Diary-of-Samuel-Pepys.jpg"
   },
-  "thumbnail": "The-Diary-of-Samuel-Pepys.jpg"
+  "thumbnail": "The-Diary-of-Samuel-Pepys.jpg",
+  "youtube_ids": {
+   "the-diary-of-samuel-pepys-part1.mp4": "a6-lZ4qM3cI"
+  }
  },
  "the-gift-of-the-magi-and-other-stories": {
   "computer": "elitebook0001",
