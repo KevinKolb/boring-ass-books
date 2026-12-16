@@ -10706,12 +10706,17 @@
     "r": "audio/les-mis-rables/180.mp3",
     "d": 2961.761,
     "t": "BOOK FOURTH.--THE FRIENDS OF THE A B C, CHAPTER I--A GROUP WHICH BARELY MISSED BECOMING HISTORIC"
+   },
+   {
+    "r": "audio/les-mis-rables/181.mp3",
+    "d": 690.99,
+    "t": "CHAPTER II--BLONDEAU'S FUNERAL ORATION BY BOSSUET"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1675.6,
-  "note": "About 43% of the book is recorded so far (through BOOK FOURTH.--THE FRIENDS OF THE A B C, CHAPTER I--A GROUP WHICH BARELY MISSED BECOMING HISTORIC). One more chapter is added every 12 hours."
+  "size_mb": 1684.0,
+  "note": "About 43% of the book is recorded so far (through CHAPTER II--BLONDEAU'S FUNERAL ORATION BY BOSSUET). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
