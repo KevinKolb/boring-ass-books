@@ -10841,12 +10841,17 @@
     "r": "audio/les-mis-rables/207.mp3",
     "d": 830.147,
     "t": "CHAPTER III--QUADRIFRONS"
+   },
+   {
+    "r": "audio/les-mis-rables/208.mp3",
+    "d": 1324.051,
+    "t": "CHAPTER IV--A ROSE IN MISERY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1866.0,
-  "note": "About 47% of the book is recorded so far (through CHAPTER III--QUADRIFRONS). One more chapter is added every 12 hours."
+  "size_mb": 1882.0,
+  "note": "About 48% of the book is recorded so far (through CHAPTER IV--A ROSE IN MISERY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
