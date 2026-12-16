@@ -10071,12 +10071,17 @@
     "r": "audio/les-mis-rables/101.mp3",
     "d": 999.79,
     "t": "CHAPTER VI--WHICH POSSIBLY PROVES BOULATRUELLE'S INTELLIGENCE"
+   },
+   {
+    "r": "audio/les-mis-rables/102.mp3",
+    "d": 465.491,
+    "t": "CHAPTER VII--COSETTE SIDE BY SIDE WITH THE STRANGER IN THE DARK"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1022.3,
-  "note": "About 24% of the book is recorded so far (through CHAPTER VI--WHICH POSSIBLY PROVES BOULATRUELLE'S INTELLIGENCE). One more chapter is added every 12 hours."
+  "size_mb": 1028.0,
+  "note": "About 25% of the book is recorded so far (through CHAPTER VII--COSETTE SIDE BY SIDE WITH THE STRANGER IN THE DARK). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
