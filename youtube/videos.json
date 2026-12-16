@@ -44,6 +44,28 @@
   "uploaded_on": "2026-12-11",
   "private": true
  },
+ "a-little-princess": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\a-little-princess",
+  "ambience": "ocean_waves",
+  "files": [
+   "a-little-princess.mp4"
+  ],
+  "made": "2026-12-16",
+  "uploaded": false,
+  "paste": {
+   "a-little-princess.mp4": {
+    "title": "A Little Princess by Frances Hodgson Burnett | Full Audiobook for Sleep | Ocean waves | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/a-little-princess/\nMore sleepy books: https://boringassbooks.com\n\nA Little Princess by Frances Hodgson Burnett (1905), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA rich little girl at a London boarding school loses everything overnight and is sent up to the attic. She decides to go on being a princess anyway.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/a-little-princess/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 1\n28:17 Chapter 2\n44:01 Chapter 3\n1:04:15 Chapter 4\n1:28:11 Chapter 5\n1:55:52 Chapter 6\n2:24:26 Chapter 7\n3:17:32 Chapter 8\n3:45:25 Chapter 9\n4:15:58 Chapter 10\n4:49:34 Chapter 11\n5:14:55 Chapter 12\n5:36:53 Chapter 13\n6:04:04 Chapter 14\n6:17:51 Chapter 15\n7:21:44 Chapter 16\n8:03:41 Chapter 17\n8:22:15 Chapter 18\n8:52:58 Chapter 19",
+    "tags": "A Little Princess, Frances Hodgson Burnett, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, children, cozy, london"
+   }
+  },
+  "download": {
+   "a-little-princess.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-little-princess/a-little-princess.mp4",
+   "A-Little-Princess.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-little-princess/A-Little-Princess.jpg"
+  },
+  "thumbnail": "A-Little-Princess.jpg"
+ },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\adventures-of-huckleberry-finn",
