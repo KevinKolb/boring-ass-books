@@ -66,7 +66,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   fetch('https://api.github.com/repos/'+REPO+'/commits?sha=main&per_page=100').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
   // Idle farms push alive/<name> every 10 minutes (farm.py heartbeat); its commit time = last check-in.
   fetch('https://api.github.com/repos/'+REPO+'/git/matching-refs/heads/alive').then(function(r){return r.ok?r.json():[]}).then(function(refs){
-    return Promise.all(refs.map(function(x){return fetch('https://api.github.com/repos/'+REPO+'/commits/'+x.object.sha).then(function(r){return r.ok?r.json():null}).then(function(c){
+    return Promise.all(refs.filter(function(x){return x.ref.indexOf('refs/heads/alive/')===0}).map(function(x){return fetch('https://api.github.com/repos/'+REPO+'/commits/'+x.object.sha).then(function(r){return r.ok?r.json():null}).then(function(c){
       return c&&{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}}).catch(function(){return null})}))}).then(function(a){return a.filter(Boolean)}).catch(function(){return[]})])
 .then(function(r){
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{},
