@@ -10886,12 +10886,17 @@
     "r": "audio/les-mis-rables/216.mp3",
     "d": 496.371,
     "t": "CHAPTER XI--OFFERS OF SERVICE FROM MISERY TO WRETCHEDNESS"
+   },
+   {
+    "r": "audio/les-mis-rables/217.mp3",
+    "d": 905.726,
+    "t": "CHAPTER XII--THE USE MADE OF M. LEBLANC'S FIVE-FRANC PIECE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1934.5,
-  "note": "About 50% of the book is recorded so far (through CHAPTER XI--OFFERS OF SERVICE FROM MISERY TO WRETCHEDNESS). One more chapter is added every 12 hours."
+  "size_mb": 1945.5,
+  "note": "About 50% of the book is recorded so far (through CHAPTER XII--THE USE MADE OF M. LEBLANC'S FIVE-FRANC PIECE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
