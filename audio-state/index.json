@@ -10441,12 +10441,17 @@
     "r": "audio/les-mis-rables/135.mp3",
     "d": 606.979,
     "t": "CHAPTER II--THE CONVENT AS AN HISTORICAL FACT"
+   },
+   {
+    "r": "audio/les-mis-rables/136.mp3",
+    "d": 490.509,
+    "t": "CHAPTER III--ON WHAT CONDITIONS ONE CAN RESPECT THE PAST"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1315.4,
-  "note": "About 32% of the book is recorded so far (through CHAPTER II--THE CONVENT AS AN HISTORICAL FACT). One more chapter is added every 12 hours."
+  "size_mb": 1321.4,
+  "note": "About 33% of the book is recorded so far (through CHAPTER III--ON WHAT CONDITIONS ONE CAN RESPECT THE PAST). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
