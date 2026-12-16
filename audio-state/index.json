@@ -5116,11 +5116,16 @@
     "r": "audio/don-quixote/129.mp3",
     "d": 381.609,
     "t": "TERESA PANZA"
+   },
+   {
+    "r": "audio/don-quixote/130.mp3",
+    "d": 77.075,
+    "t": "TERESA PANZA"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2072.5,
+  "size_mb": 2073.6,
   "note": "About 85% of the book is recorded so far (through TERESA PANZA). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
