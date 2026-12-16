@@ -10516,12 +10516,17 @@
     "r": "audio/les-mis-rables/142.mp3",
     "d": 1540.051,
     "t": "BOOK EIGHTH.--CEMETERIES TAKE THAT WHICH IS COMMITTED THEM, CHAPTER I--WHICH TREATS OF THE MANNER OF ENTERING A CONVENT"
+   },
+   {
+    "r": "audio/les-mis-rables/143.mp3",
+    "d": 444.361,
+    "t": "CHAPTER II--FAUCHELEVENT IN THE PRESENCE OF A DIFFICULTY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1358.9,
-  "note": "About 34% of the book is recorded so far (through BOOK EIGHTH.--CEMETERIES TAKE THAT WHICH IS COMMITTED THEM, CHAPTER I--WHICH TREATS OF THE MANNER OF ENTERING A CONVENT). One more chapter is added every 12 hours."
+  "size_mb": 1364.3,
+  "note": "About 34% of the book is recorded so far (through CHAPTER II--FAUCHELEVENT IN THE PRESENCE OF A DIFFICULTY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
