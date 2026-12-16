@@ -156,6 +156,18 @@ def release(slug):
     subprocess.run(G + ['push', '-q', 'origin', '--delete', f'claim/{slug}'], capture_output=True)
 
 
+def heartbeat():
+    """An idle farm has no claim and makes no commits, so it would look switched off on /admin/.
+    Every idle check force-pushes a tiny branch alive/<name> whose commit time says 'still running'."""
+    try:
+        ref = re.sub(r'[^A-Za-z0-9._-]+', '-', NAME).strip('-.') or 'farm'
+        git('commit', '-q', '--allow-empty', '-m', f'{NAME} is idle ({time.strftime("%Y-%m-%d %H:%M:%S")})')
+        subprocess.run(G + ['push', '-q', '-f', 'origin', f'HEAD:refs/heads/alive/{ref}'], capture_output=True, text=True, encoding='utf-8')
+        git('reset', '-q', '--hard', 'origin/main')
+    except Exception:
+        pass                                              # a missed heartbeat only makes the admin page less sure
+
+
 # ---- choosing and recording ---------------------------------------------------------------------
 
 def priority():
@@ -858,6 +870,7 @@ def main():
             if not got:
                 if once: log('nothing available right now'); return
                 log('every book is finished or being recorded by another machine; checking again in 10 minutes')
+                heartbeat()
                 time.sleep(600); continue
             try:
                 res = record(*got)
