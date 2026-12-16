@@ -10816,12 +10816,17 @@
     "r": "audio/les-mis-rables/202.mp3",
     "d": 343.107,
     "t": "CHAPTER II--THE LOWEST DEPTHS"
+   },
+   {
+    "r": "audio/les-mis-rables/203.mp3",
+    "d": 510.51,
+    "t": "CHAPTER III--BABET, GUEULEMER, CLAQUESOUS, AND MONTPARNASSE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1833.8,
-  "note": "About 46% of the book is recorded so far (through CHAPTER II--THE LOWEST DEPTHS). One more chapter is added every 12 hours."
+  "size_mb": 1840.0,
+  "note": "About 46% of the book is recorded so far (through CHAPTER III--BABET, GUEULEMER, CLAQUESOUS, AND MONTPARNASSE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
