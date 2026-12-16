@@ -5011,12 +5011,17 @@
     "r": "audio/don-quixote/108.mp3",
     "d": 234.313,
     "t": "SANCHO PANZA'S LETTER TO HIS WIFE, TERESA PANZA"
+   },
+   {
+    "r": "audio/don-quixote/109.mp3",
+    "d": 645.843,
+    "t": "SANCHO PANZA"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1802.4,
-  "note": "About 72% of the book is recorded so far (through SANCHO PANZA'S LETTER TO HIS WIFE, TERESA PANZA). One more chapter is added every 12 hours."
+  "size_mb": 1810.3,
+  "note": "About 72% of the book is recorded so far (through SANCHO PANZA). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
