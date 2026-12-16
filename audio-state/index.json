@@ -10876,12 +10876,17 @@
     "r": "audio/les-mis-rables/214.mp3",
     "d": 736.787,
     "t": "CHAPTER IX--JONDRETTE COMES NEAR WEEPING"
+   },
+   {
+    "r": "audio/les-mis-rables/215.mp3",
+    "d": 668.659,
+    "t": "CHAPTER X--TARIFF OF LICENSED CABS: TWO FRANCS AN HOUR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1920.3,
-  "note": "About 49% of the book is recorded so far (through CHAPTER IX--JONDRETTE COMES NEAR WEEPING). One more chapter is added every 12 hours."
+  "size_mb": 1928.4,
+  "note": "About 49% of the book is recorded so far (through CHAPTER X--TARIFF OF LICENSED CABS: TWO FRANCS AN HOUR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
