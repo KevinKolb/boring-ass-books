@@ -10571,12 +10571,17 @@
     "r": "audio/les-mis-rables/153.mp3",
     "d": 236.471,
     "t": "CHAPTER III--HE IS AGREEABLE"
+   },
+   {
+    "r": "audio/les-mis-rables/154.mp3",
+    "d": 146.686,
+    "t": "CHAPTER IV--HE MAY BE OF USE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1468.1,
-  "note": "About 39% of the book is recorded so far (through CHAPTER III--HE IS AGREEABLE). One more chapter is added every 12 hours."
+  "size_mb": 1470.0,
+  "note": "About 39% of the book is recorded so far (through CHAPTER IV--HE MAY BE OF USE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
