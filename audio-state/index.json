@@ -10671,12 +10671,17 @@
     "r": "audio/les-mis-rables/173.mp3",
     "d": 1391.234,
     "t": "CHAPTER II--ONE OF THE RED SPECTRES OF THAT EPOCH"
+   },
+   {
+    "r": "audio/les-mis-rables/174.mp3",
+    "d": 1712.474,
+    "t": "CHAPTER III--REQUIESCANT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1566.8,
-  "note": "About 40% of the book is recorded so far (through CHAPTER II--ONE OF THE RED SPECTRES OF THAT EPOCH). One more chapter is added every 12 hours."
+  "size_mb": 1587.4,
+  "note": "About 40% of the book is recorded so far (through CHAPTER III--REQUIESCANT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
