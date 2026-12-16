@@ -10696,12 +10696,17 @@
     "r": "audio/les-mis-rables/178.mp3",
     "d": 922.025,
     "t": "CHAPTER VII--SOME PETTICOAT"
+   },
+   {
+    "r": "audio/les-mis-rables/179.mp3",
+    "d": 1042.493,
+    "t": "CHAPTER VIII--MARBLE AGAINST GRANITE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1627.4,
-  "note": "About 42% of the book is recorded so far (through CHAPTER VII--SOME PETTICOAT). One more chapter is added every 12 hours."
+  "size_mb": 1640.0,
+  "note": "About 42% of the book is recorded so far (through CHAPTER VIII--MARBLE AGAINST GRANITE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
