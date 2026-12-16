@@ -10541,12 +10541,17 @@
     "r": "audio/les-mis-rables/147.mp3",
     "d": 319.545,
     "t": "CHAPTER VI--BETWEEN FOUR PLANKS"
+   },
+   {
+    "r": "audio/les-mis-rables/148.mp3",
+    "d": 1401.678,
+    "t": "CHAPTER VII--IN WHICH WILL BE FOUND THE ORIGIN OF THE SAYING: DON'T LOSE THE CARD"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1417.8,
-  "note": "About 37% of the book is recorded so far (through CHAPTER VI--BETWEEN FOUR PLANKS). One more chapter is added every 12 hours."
+  "size_mb": 1434.7,
+  "note": "About 38% of the book is recorded so far (through CHAPTER VII--IN WHICH WILL BE FOUND THE ORIGIN OF THE SAYING: DON'T LOSE THE CARD). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
