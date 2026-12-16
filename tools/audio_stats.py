@@ -119,7 +119,7 @@ def claims():
         o = subprocess.run(g + ['log', '-1', '--format=%ct|%s', f'refs/remotes/claims/{slug}'],
                            capture_output=True, text=True).stdout.strip()
         ts, _, msg = o.partition('|')
-        out.append([msg.split(' is recording')[0], slug, round((time.time() - int(ts)) / 3600, 2)])
+        out.append([msg.split(' is recording')[0], slug.split('--s')[0], round((time.time() - int(ts)) / 3600, 2)])
     return sorted(out)
 
 
