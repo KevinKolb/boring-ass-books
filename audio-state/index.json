@@ -10636,12 +10636,17 @@
     "r": "audio/les-mis-rables/166.mp3",
     "d": 193.097,
     "t": "CHAPTER III--LUC-ESPRIT"
+   },
+   {
+    "r": "audio/les-mis-rables/167.mp3",
+    "d": 180.403,
+    "t": "CHAPTER IV--A CENTENARIAN ASPIRANT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1523.3,
-  "note": "About 40% of the book is recorded so far (through CHAPTER III--LUC-ESPRIT). One more chapter is added every 12 hours."
+  "size_mb": 1525.6,
+  "note": "About 40% of the book is recorded so far (through CHAPTER IV--A CENTENARIAN ASPIRANT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
