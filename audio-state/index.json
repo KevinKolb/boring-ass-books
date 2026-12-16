@@ -10701,12 +10701,17 @@
     "r": "audio/les-mis-rables/179.mp3",
     "d": 1042.493,
     "t": "CHAPTER VIII--MARBLE AGAINST GRANITE"
+   },
+   {
+    "r": "audio/les-mis-rables/180.mp3",
+    "d": 2961.761,
+    "t": "BOOK FOURTH.--THE FRIENDS OF THE A B C, CHAPTER I--A GROUP WHICH BARELY MISSED BECOMING HISTORIC"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1640.0,
-  "note": "About 42% of the book is recorded so far (through CHAPTER VIII--MARBLE AGAINST GRANITE). One more chapter is added every 12 hours."
+  "size_mb": 1675.6,
+  "note": "About 43% of the book is recorded so far (through BOOK FOURTH.--THE FRIENDS OF THE A B C, CHAPTER I--A GROUP WHICH BARELY MISSED BECOMING HISTORIC). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
