@@ -10881,12 +10881,17 @@
     "r": "audio/les-mis-rables/215.mp3",
     "d": 668.659,
     "t": "CHAPTER X--TARIFF OF LICENSED CABS: TWO FRANCS AN HOUR"
+   },
+   {
+    "r": "audio/les-mis-rables/216.mp3",
+    "d": 496.371,
+    "t": "CHAPTER XI--OFFERS OF SERVICE FROM MISERY TO WRETCHEDNESS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1928.4,
-  "note": "About 49% of the book is recorded so far (through CHAPTER X--TARIFF OF LICENSED CABS: TWO FRANCS AN HOUR). One more chapter is added every 12 hours."
+  "size_mb": 1934.5,
+  "note": "About 50% of the book is recorded so far (through CHAPTER XI--OFFERS OF SERVICE FROM MISERY TO WRETCHEDNESS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
