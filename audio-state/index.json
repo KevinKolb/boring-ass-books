@@ -10911,12 +10911,17 @@
     "r": "audio/les-mis-rables/221.mp3",
     "d": 681.673,
     "t": "CHAPTER XVI--IN WHICH WILL BE FOUND THE WORDS TO AN ENGLISH AIR WHICH WAS IN FASHION IN 1832"
+   },
+   {
+    "r": "audio/les-mis-rables/222.mp3",
+    "d": 785.054,
+    "t": "CHAPTER XVII--THE USE MADE OF MARIUS' FIVE-FRANC PIECE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1974.0,
-  "note": "About 52% of the book is recorded so far (through CHAPTER XVI--IN WHICH WILL BE FOUND THE WORDS TO AN ENGLISH AIR WHICH WAS IN FASHION IN 1832). One more chapter is added every 12 hours."
+  "size_mb": 1983.5,
+  "note": "About 52% of the book is recorded so far (through CHAPTER XVII--THE USE MADE OF MARIUS' FIVE-FRANC PIECE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
