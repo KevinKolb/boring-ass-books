@@ -10861,12 +10861,17 @@
     "r": "audio/les-mis-rables/211.mp3",
     "d": 552.563,
     "t": "MARINGO AUSTERLITS IENA WAGRAMME ELOT"
+   },
+   {
+    "r": "audio/les-mis-rables/212.mp3",
+    "d": 650.131,
+    "t": "CHAPTER VII--STRATEGY AND TACTICS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1898.4,
-  "note": "About 48% of the book is recorded so far (through MARINGO AUSTERLITS IENA WAGRAMME ELOT). One more chapter is added every 12 hours."
+  "size_mb": 1906.3,
+  "note": "About 48% of the book is recorded so far (through CHAPTER VII--STRATEGY AND TACTICS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
