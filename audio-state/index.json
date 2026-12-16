@@ -10151,12 +10151,17 @@
     "r": "audio/les-mis-rables/106.mp3",
     "d": 947.225,
     "t": "CHAPTER X--HE WHO SEEKS TO BETTER HIMSELF MAY RENDER HIS SITUATION WORSE"
+   },
+   {
+    "r": "audio/les-mis-rables/107.mp3",
+    "d": 282.499,
+    "t": "CHAPTER XI--NUMBER 9,430 REAPPEARS, AND COSETTE WINS IT IN THE LOTTERY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1098.1,
-  "note": "About 28% of the book is recorded so far (through CHAPTER X--HE WHO SEEKS TO BETTER HIMSELF MAY RENDER HIS SITUATION WORSE). One more chapter is added every 12 hours."
+  "size_mb": 1101.6,
+  "note": "About 28% of the book is recorded so far (through CHAPTER XI--NUMBER 9,430 REAPPEARS, AND COSETTE WINS IT IN THE LOTTERY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
