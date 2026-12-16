@@ -12,6 +12,9 @@ Run it on as many computers as you like, all at once. Each machine:
      folder (videos, one folder per book) and listed in youtube/videos.json, so no two farms make the same one.
      A copy also goes to a temporary GitHub release (yt-<book>) so it can be downloaded anywhere, even on a phone;
      the "YouTube video uploaded" workflow deletes that copy once the video is on YouTube.
+  0b. then, if a background sound (rain, creek, fire...) is still a short loop, it remakes one sound as a
+     15-minute seamless loop with all its volume copies (tools/make_ambience.py) and publishes it, claim amb-<sound>.
+     The daily "Background sounds to 15 minutes" workflow does the same; whichever gets there first does it.
 
 A claim is a tiny branch named claim/<book> on GitHub. Creating it is atomic, so two machines can
 never both get the same book. A claim older than CLAIM_HOURS is treated as abandoned (machine died).
@@ -35,6 +38,7 @@ Settings (environment variables, all optional):
   BAB_REMOTE    repo URL (default: https://github.com/KevinKolb/boring-ass-books)
   BAB_CLAIM_HOURS   hours before a claim counts as abandoned (default 12)
   BAB_VIDEOS    set to 0 to stop this computer making YouTube videos
+  BAB_AMBIENCE  set to 0 to stop this computer lengthening background sounds
   BAB_GH_TOKEN  GitHub token for the temporary video downloads (default: gh.token in the farm folder, else Git's sign-in)
 """
 import json, os, re, socket, subprocess, sys, time, hashlib, urllib.request, urllib.error
@@ -59,6 +63,7 @@ WORKERS = int(os.environ.get('BAB_WORKERS') or max(1, min(8, (os.cpu_count() or 
 BOOK_DONE = 3                                            # --book: the book is finished (book.bat moves on)
 VIDEOS = os.environ.get('BAB_VIDEOS', '1') != '0'
 VIDEO_DIR = os.path.join(WORK, 'videos')
+AMBIENCE = os.environ.get('BAB_AMBIENCE', '1') != '0'
 RESTART_CODE = 42                                        # run.bat starts the script again on this code (self-update)
 G = ['git', '-C', REPO, '-c', 'core.autocrlf=false', '-c', 'core.longpaths=true',
      '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
@@ -455,6 +460,98 @@ def make_video(skip):
         release('yt-' + slug)
 
 
+# ---- background sounds --------------------------------------------------------------------------
+# A 15-minute main file (80k) is ~9 MB; the old 3-minute ones (112k) are ~2.5 MB. The farm's repo copy
+# has no audio files, so the sizes come from the GitHub API instead of measuring the files.
+AMB_LONG_BYTES = 6_000_000
+_amb = {'next': 0, 'done': False}
+
+
+def short_sounds():
+    """Background sounds whose main file is still a short loop (checked at most once an hour)."""
+    if _amb['done'] or time.time() < _amb['next']:
+        return []
+    _amb['next'] = time.time() + 3600
+    token = gh_token()
+    try:
+        if token:
+            ls = gh('GET', GH_API + '/contents/audio/ambience?ref=main', token)
+        else:
+            with urllib.request.urlopen(urllib.request.Request(GH_API + '/contents/audio/ambience?ref=main',
+                                        headers={'User-Agent': 'bab-farm/1.0'}), timeout=60) as r:
+                ls = json.loads(r.read())
+    except Exception as e:
+        log(f'could not list the background sounds: {e}'); return []
+    names = [f['name'][:-4] for f in ls if f['name'].endswith('.mp3') and not re.search(r'_[a-z]\.mp3$', f['name'])]
+    short = [n for n in names for f in ls if f['name'] == n + '.mp3' and f['size'] < AMB_LONG_BYTES]
+    if not short:
+        _amb['done'] = True
+    return short
+
+
+def lengthen_sound(skip):
+    """Remake one short background sound as a 15-minute seamless loop and publish it. True if one was made."""
+    import shutil, tempfile, random
+    if not AMBIENCE or not shutil.which('ffmpeg'):
+        return False
+    todo = [n for n in short_sounds() if n not in skip]
+    if not todo:
+        return False
+    live = claims()
+    got = None
+    for name in todo:
+        c = live.get('amb-' + name)
+        if c and c[1] < CLAIM_HOURS:
+            continue
+        if c:
+            release('amb-' + name)
+        if claim('amb-' + name):
+            got = name; break
+    if not got:
+        return False
+    _amb['next'] = 0                                    # look again straight after, for the next one
+    try:
+        try:
+            import scipy  # noqa: F401
+        except ImportError:
+            log('installing scipy (needed to make background sounds)')
+            if subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'scipy']).returncode != 0:
+                log('could not install scipy; this computer will not lengthen background sounds'); skip.update(todo); return False
+        log(f'making a 15-minute loop of the background sound {got}')
+        t0 = time.time()
+        out = tempfile.mkdtemp(prefix='bab-amb-')
+        try:
+            r = subprocess.run([sys.executable, os.path.join(HERE, 'make_ambience.py'), out, got, '--variants'],
+                               env=dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8'))
+            if r.returncode != 0:                       # includes the click/gap check failing: nothing is published
+                log(f'{got} failed; this computer will not try it again until restarted')
+                skip.add(got); return False
+            files = sorted(f for f in os.listdir(out) if f.endswith('.mp3'))
+            log(f'{got} made in {(time.time() - t0) / 60:.0f} min; publishing {len(files)} files')
+            for attempt in range(6):
+                tmp = tempfile.mkdtemp(prefix='bab-ambrepo-')
+                try:
+                    A.clone(tmp)
+                    d = os.path.join(tmp, 'audio', 'ambience'); os.makedirs(d, exist_ok=True)
+                    for f in files:
+                        shutil.copyfile(os.path.join(out, f), os.path.join(d, f))
+                    g = ['git', '-C', tmp, '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
+                    subprocess.run(g + ['add', '--sparse'] + ['audio/ambience/' + f for f in files], check=True)
+                    if subprocess.run(g + ['diff', '--cached', '--quiet']).returncode == 0:
+                        log(f'{got} was already 15 minutes long'); return True
+                    subprocess.run(g + ['commit', '-q', '-m', f'Background sounds: 15-minute loop for {got}, on {NAME}'], check=True)
+                    if subprocess.run(g + ['push', '-q', 'origin', 'HEAD:main']).returncode == 0:
+                        log(f'{got} is now a 15-minute loop on the site'); return True
+                finally:
+                    A.rmtree(tmp)
+                time.sleep(random.uniform(2, 8))
+            log(f'could not publish {got}; will try again later'); skip.add(got); return False
+        finally:
+            A.rmtree(out)
+    finally:
+        release('amb-' + got)
+
+
 def ago(hours):
     m = int(hours * 60)
     return f'{m} min' if m < 120 else f'{hours:.1f} h'
@@ -662,7 +759,7 @@ def pinned(slug, once=False):
         sys.exit(f'{title}: its audio lives in the bucket, so this computer needs its upload key (upload.key).')
     log(f'pinned farm on {NAME}: working only on {title}')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    held, fails, vskip, vtried, vrenamed = False, 0, set(), set(), set()
+    held, fails, vskip, vtried, vrenamed, askip = False, 0, set(), set(), set(), set()
     try:
         while True:
             try:
@@ -685,7 +782,7 @@ def pinned(slug, once=False):
                     log(f'{title} is now marked as occupied for the other farms')
                 if not once:
                     rename_thumbs(vrenamed)
-                if not once and (upload_pending(vtried) or make_video(vskip)):   # videos for finished books come first here too
+                if not once and (upload_pending(vtried) or make_video(vskip) or lengthen_sound(askip)):   # videos and sounds come first here too
                     if held and not refresh_claim(slug):
                         log('lost the claim; re-checking'); held = False
                     continue
@@ -735,7 +832,7 @@ def main():
     if not A.upload_key():
         log('No upload key found: books whose audio is in the bucket will be skipped. Put the upload secret in a file named upload.key in the farm folder (setup.bat asks for it).')
     start_hash = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
-    skip, vskip, vtried, vrenamed, fails = set(), set(), set(), set(), 0
+    skip, vskip, vtried, vrenamed, askip, fails = set(), set(), set(), set(), set(), 0
     log(f'book farm starting on {NAME}; work folder {WORK}')
     while True:
         try:
@@ -748,6 +845,8 @@ def main():
             if not once and upload_pending(vtried):
                 continue
             if not once and make_video(vskip):               # videos for finished books come before more chapters
+                continue
+            if not once and lengthen_sound(askip):           # then short background sounds, one at a time
                 continue
             rows = pick(skip)
             got = None
