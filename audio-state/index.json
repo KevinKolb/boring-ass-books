@@ -10766,12 +10766,17 @@
     "r": "audio/les-mis-rables/192.mp3",
     "d": 647.934,
     "t": "BOOK SIXTH.--THE CONJUNCTION OF TWO STARS, CHAPTER I--THE SOBRIQUET: MODE OF FORMATION OF FAMILY NAMES"
+   },
+   {
+    "r": "audio/les-mis-rables/193.mp3",
+    "d": 461.449,
+    "t": "CHAPTER II--LUX FACTA EST"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1784.7,
-  "note": "About 45% of the book is recorded so far (through BOOK SIXTH.--THE CONJUNCTION OF TWO STARS, CHAPTER I--THE SOBRIQUET: MODE OF FORMATION OF FAMILY NAMES). One more chapter is added every 12 hours."
+  "size_mb": 1790.3,
+  "note": "About 45% of the book is recorded so far (through CHAPTER II--LUX FACTA EST). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
