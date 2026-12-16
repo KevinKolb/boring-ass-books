@@ -10116,12 +10116,17 @@
     "r": "audio/les-mis-rables/103.mp3",
     "d": 3245.091,
     "t": "CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN"
+   },
+   {
+    "r": "audio/les-mis-rables/104.mp3",
+    "d": 105.187,
+    "t": "CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN (continued)"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1067.0,
-  "note": "About 27% of the book is recorded so far (through CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN). One more chapter is added every 12 hours."
+  "size_mb": 1068.4,
+  "note": "About 27% of the book is recorded so far (through CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN (continued)). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
