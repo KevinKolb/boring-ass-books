@@ -10246,12 +10246,17 @@
     "r": "audio/les-mis-rables/116.mp3",
     "d": 506.057,
     "t": "CHAPTER IV--THE GROPINGS OF FLIGHT"
+   },
+   {
+    "r": "audio/les-mis-rables/117.mp3",
+    "d": 726.866,
+    "t": "CHAPTER V--WHICH WOULD BE IMPOSSIBLE WITH GAS LANTERNS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1171.4,
-  "note": "About 29% of the book is recorded so far (through CHAPTER IV--THE GROPINGS OF FLIGHT). One more chapter is added every 12 hours."
+  "size_mb": 1180.2,
+  "note": "About 30% of the book is recorded so far (through CHAPTER V--WHICH WOULD BE IMPOSSIBLE WITH GAS LANTERNS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
