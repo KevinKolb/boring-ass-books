@@ -10716,12 +10716,17 @@
     "r": "audio/les-mis-rables/182.mp3",
     "d": 407.715,
     "t": "CHAPTER III--MARIUS' ASTONISHMENTS"
+   },
+   {
+    "r": "audio/les-mis-rables/183.mp3",
+    "d": 1552.761,
+    "t": "CHAPTER IV--THE BACK ROOM OF THE CAF\u00c9 MUSAIN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1689.0,
-  "note": "About 43% of the book is recorded so far (through CHAPTER III--MARIUS' ASTONISHMENTS). One more chapter is added every 12 hours."
+  "size_mb": 1707.7,
+  "note": "About 44% of the book is recorded so far (through CHAPTER IV--THE BACK ROOM OF THE CAF\u00c9 MUSAIN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
