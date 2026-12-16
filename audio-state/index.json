@@ -10236,12 +10236,17 @@
     "r": "audio/les-mis-rables/115.mp3",
     "d": 651.859,
     "t": "CHAPTER III--TO WIT, THE PLAN OF PARIS IN 1727"
+   },
+   {
+    "r": "audio/les-mis-rables/116.mp3",
+    "d": 506.057,
+    "t": "CHAPTER IV--THE GROPINGS OF FLIGHT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1165.2,
-  "note": "About 29% of the book is recorded so far (through CHAPTER III--TO WIT, THE PLAN OF PARIS IN 1727). One more chapter is added every 12 hours."
+  "size_mb": 1171.4,
+  "note": "About 29% of the book is recorded so far (through CHAPTER IV--THE GROPINGS OF FLIGHT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
