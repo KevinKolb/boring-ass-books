@@ -10926,12 +10926,17 @@
     "r": "audio/les-mis-rables/224.mp3",
     "d": 842.265,
     "t": "CHAPTER XIX--OCCUPYING ONE'S SELF WITH OBSCURE DEPTHS"
+   },
+   {
+    "r": "audio/les-mis-rables/225.mp3",
+    "d": 3142.321,
+    "t": "CHAPTER XX--THE TRAP"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1997.3,
-  "note": "About 53% of the book is recorded so far (through CHAPTER XIX--OCCUPYING ONE'S SELF WITH OBSCURE DEPTHS). One more chapter is added every 12 hours."
+  "size_mb": 2035.1,
+  "note": "About 54% of the book is recorded so far (through CHAPTER XX--THE TRAP). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
