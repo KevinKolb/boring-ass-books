@@ -10196,12 +10196,17 @@
     "r": "audio/les-mis-rables/110.mp3",
     "d": 816.675,
     "t": "CHAPTER III--TWO MISFORTUNES MAKE ONE PIECE OF GOOD FORTUNE"
+   },
+   {
+    "r": "audio/les-mis-rables/111.mp3",
+    "d": 420.409,
+    "t": "CHAPTER IV--THE REMARKS OF THE PRINCIPAL TENANT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1131.2,
-  "note": "About 29% of the book is recorded so far (through CHAPTER III--TWO MISFORTUNES MAKE ONE PIECE OF GOOD FORTUNE). One more chapter is added every 12 hours."
+  "size_mb": 1136.3,
+  "note": "About 29% of the book is recorded so far (through CHAPTER IV--THE REMARKS OF THE PRINCIPAL TENANT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
