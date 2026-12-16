@@ -10791,12 +10791,17 @@
     "r": "audio/les-mis-rables/197.mp3",
     "d": 513.374,
     "t": "CHAPTER VI--TAKEN PRISONER"
+   },
+   {
+    "r": "audio/les-mis-rables/198.mp3",
+    "d": 384.803,
+    "t": "CHAPTER VII--ADVENTURES OF THE LETTER U DELIVERED OVER TO CONJECTURES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1809.3,
-  "note": "About 46% of the book is recorded so far (through CHAPTER VI--TAKEN PRISONER). One more chapter is added every 12 hours."
+  "size_mb": 1814.0,
+  "note": "About 46% of the book is recorded so far (through CHAPTER VII--ADVENTURES OF THE LETTER U DELIVERED OVER TO CONJECTURES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
