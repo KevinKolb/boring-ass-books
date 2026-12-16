@@ -10871,12 +10871,17 @@
     "r": "audio/les-mis-rables/213.mp3",
     "d": 417.678,
     "t": "CHAPTER VIII--THE RAY OF LIGHT IN THE HOVEL"
+   },
+   {
+    "r": "audio/les-mis-rables/214.mp3",
+    "d": 736.787,
+    "t": "CHAPTER IX--JONDRETTE COMES NEAR WEEPING"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1911.4,
-  "note": "About 49% of the book is recorded so far (through CHAPTER VIII--THE RAY OF LIGHT IN THE HOVEL). One more chapter is added every 12 hours."
+  "size_mb": 1920.3,
+  "note": "About 49% of the book is recorded so far (through CHAPTER IX--JONDRETTE COMES NEAR WEEPING). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
