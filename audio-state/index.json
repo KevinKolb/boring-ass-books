@@ -10931,12 +10931,17 @@
     "r": "audio/les-mis-rables/225.mp3",
     "d": 3142.321,
     "t": "CHAPTER XX--THE TRAP"
+   },
+   {
+    "r": "audio/les-mis-rables/226.mp3",
+    "d": 1733.358,
+    "t": "CHAPTER XX--THE TRAP (continued)"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2035.1,
-  "note": "About 54% of the book is recorded so far (through CHAPTER XX--THE TRAP). One more chapter is added every 12 hours."
+  "size_mb": 2056.0,
+  "note": "About 55% of the book is recorded so far (through CHAPTER XX--THE TRAP (continued)). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
