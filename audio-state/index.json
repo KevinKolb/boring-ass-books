@@ -10736,12 +10736,17 @@
     "r": "audio/les-mis-rables/186.mp3",
     "d": 462.15,
     "t": "BOOK FIFTH.--THE EXCELLENCE OF MISFORTUNE, CHAPTER I--MARIUS INDIGENT"
+   },
+   {
+    "r": "audio/les-mis-rables/187.mp3",
+    "d": 654.254,
+    "t": "CHAPTER II--MARIUS POOR"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1728.8,
-  "note": "About 44% of the book is recorded so far (through BOOK FIFTH.--THE EXCELLENCE OF MISFORTUNE, CHAPTER I--MARIUS INDIGENT). One more chapter is added every 12 hours."
+  "size_mb": 1736.7,
+  "note": "About 44% of the book is recorded so far (through CHAPTER II--MARIUS POOR). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
