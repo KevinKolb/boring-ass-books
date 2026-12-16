@@ -10796,12 +10796,17 @@
     "r": "audio/les-mis-rables/198.mp3",
     "d": 384.803,
     "t": "CHAPTER VII--ADVENTURES OF THE LETTER U DELIVERED OVER TO CONJECTURES"
+   },
+   {
+    "r": "audio/les-mis-rables/199.mp3",
+    "d": 345.982,
+    "t": "CHAPTER VIII--THE VETERANS THEMSELVES CAN BE HAPPY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1814.0,
-  "note": "About 46% of the book is recorded so far (through CHAPTER VII--ADVENTURES OF THE LETTER U DELIVERED OVER TO CONJECTURES). One more chapter is added every 12 hours."
+  "size_mb": 1818.2,
+  "note": "About 46% of the book is recorded so far (through CHAPTER VIII--THE VETERANS THEMSELVES CAN BE HAPPY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
