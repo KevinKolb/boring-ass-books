@@ -10651,12 +10651,17 @@
     "r": "audio/les-mis-rables/169.mp3",
     "d": 397.817,
     "t": "CHAPTER VI--IN WHICH MAGNON AND HER TWO CHILDREN ARE SEEN"
+   },
+   {
+    "r": "audio/les-mis-rables/170.mp3",
+    "d": 125.299,
+    "t": "CHAPTER VII--RULE: RECEIVE NO ONE EXCEPT IN THE EVENING"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1533.7,
-  "note": "About 40% of the book is recorded so far (through CHAPTER VI--IN WHICH MAGNON AND HER TWO CHILDREN ARE SEEN). One more chapter is added every 12 hours."
+  "size_mb": 1535.3,
+  "note": "About 40% of the book is recorded so far (through CHAPTER VII--RULE: RECEIVE NO ONE EXCEPT IN THE EVENING). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
