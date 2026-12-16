@@ -10376,12 +10376,17 @@
     "r": "audio/les-mis-rables/127.mp3",
     "d": 1088.451,
     "t": "CHAPTER V--DISTRACTIONS"
+   },
+   {
+    "r": "audio/les-mis-rables/128.mp3",
+    "d": 529.566,
+    "t": "CHAPTER VI--THE LITTLE CONVENT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1276.6,
-  "note": "About 32% of the book is recorded so far (through CHAPTER V--DISTRACTIONS). One more chapter is added every 12 hours."
+  "size_mb": 1283.0,
+  "note": "About 32% of the book is recorded so far (through CHAPTER VI--THE LITTLE CONVENT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
