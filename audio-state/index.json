@@ -10801,12 +10801,17 @@
     "r": "audio/les-mis-rables/199.mp3",
     "d": 345.982,
     "t": "CHAPTER VIII--THE VETERANS THEMSELVES CAN BE HAPPY"
+   },
+   {
+    "r": "audio/les-mis-rables/200.mp3",
+    "d": 422.665,
+    "t": "CHAPTER IX--ECLIPSE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1818.2,
-  "note": "About 46% of the book is recorded so far (through CHAPTER VIII--THE VETERANS THEMSELVES CAN BE HAPPY). One more chapter is added every 12 hours."
+  "size_mb": 1823.4,
+  "note": "About 46% of the book is recorded so far (through CHAPTER IX--ECLIPSE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
