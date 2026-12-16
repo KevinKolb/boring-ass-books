@@ -10231,12 +10231,17 @@
     "r": "audio/les-mis-rables/114.mp3",
     "d": 328.121,
     "t": "CHAPTER II--IT IS LUCKY THAT THE PONT D'AUSTERLITZ BEARS CARRIAGES"
+   },
+   {
+    "r": "audio/les-mis-rables/115.mp3",
+    "d": 651.859,
+    "t": "CHAPTER III--TO WIT, THE PLAN OF PARIS IN 1727"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1157.3,
-  "note": "About 29% of the book is recorded so far (through CHAPTER II--IT IS LUCKY THAT THE PONT D'AUSTERLITZ BEARS CARRIAGES). One more chapter is added every 12 hours."
+  "size_mb": 1165.2,
+  "note": "About 29% of the book is recorded so far (through CHAPTER III--TO WIT, THE PLAN OF PARIS IN 1727). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
