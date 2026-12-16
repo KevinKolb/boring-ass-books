@@ -10461,12 +10461,17 @@
     "r": "audio/les-mis-rables/137.mp3",
     "d": 281.251,
     "t": "CHAPTER IV--THE CONVENT FROM THE POINT OF VIEW OF PRINCIPLES"
+   },
+   {
+    "r": "audio/les-mis-rables/138.mp3",
+    "d": 241.774,
+    "t": "CHAPTER V--PRAYER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1324.9,
-  "note": "About 33% of the book is recorded so far (through CHAPTER IV--THE CONVENT FROM THE POINT OF VIEW OF PRINCIPLES). One more chapter is added every 12 hours."
+  "size_mb": 1327.9,
+  "note": "About 33% of the book is recorded so far (through CHAPTER V--PRAYER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
