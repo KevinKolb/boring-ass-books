@@ -5071,12 +5071,17 @@
     "r": "audio/don-quixote/120.mp3",
     "d": 748.025,
     "t": "CHAPTER XLVII"
+   },
+   {
+    "r": "audio/don-quixote/121.mp3",
+    "d": 898.329,
+    "t": "THE DUKE"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1958.4,
-  "note": "About 80% of the book is recorded so far (through CHAPTER XLVII). One more chapter is added every 12 hours."
+  "size_mb": 1969.3,
+  "note": "About 81% of the book is recorded so far (through THE DUKE). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
