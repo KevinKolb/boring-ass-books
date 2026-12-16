@@ -5101,12 +5101,17 @@
     "r": "audio/don-quixote/126.mp3",
     "d": 158.489,
     "t": "SANCHO PANZA THE GOVERNOR"
+   },
+   {
+    "r": "audio/don-quixote/127.mp3",
+    "d": 697.783,
+    "t": "CHAPTER LII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 2056.3,
-  "note": "About 85% of the book is recorded so far (through SANCHO PANZA THE GOVERNOR). One more chapter is added every 12 hours."
+  "size_mb": 2064.8,
+  "note": "About 85% of the book is recorded so far (through CHAPTER LII). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
