@@ -10216,12 +10216,17 @@
     "r": "audio/les-mis-rables/112.mp3",
     "d": 672.953,
     "t": "CHAPTER V--A FIVE-FRANC PIECE FALLS ON THE GROUND AND PRODUCES A TUMULT"
+   },
+   {
+    "r": "audio/les-mis-rables/113.mp3",
+    "d": 723.779,
+    "t": "BOOK FIFTH.--FOR A BLACK HUNT, A MUTE PACK, CHAPTER I--THE ZIGZAGS OF STRATEGY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1144.5,
-  "note": "About 29% of the book is recorded so far (through CHAPTER V--A FIVE-FRANC PIECE FALLS ON THE GROUND AND PRODUCES A TUMULT). One more chapter is added every 12 hours."
+  "size_mb": 1153.3,
+  "note": "About 29% of the book is recorded so far (through BOOK FIFTH.--FOR A BLACK HUNT, A MUTE PACK, CHAPTER I--THE ZIGZAGS OF STRATEGY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
