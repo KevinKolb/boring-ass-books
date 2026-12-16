@@ -1492,7 +1492,7 @@
    "the-diary-of-samuel-pepys-part15.mp4"
   ],
   "made": "2026-12-15",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-diary-of-samuel-pepys-part1.mp4": {
     "title": "The Diary of Samuel Pepys (Part 1 of 15) by Samuel Pepys | Audiobook for Sleep | Rain on a tin roof",
@@ -1570,24 +1570,6 @@
     "tags": "The Diary of Samuel Pepys, Samuel Pepys, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain on a tin roof, public domain, boring books for sleep, diary, historical, long"
    }
   },
-  "download": {
-   "the-diary-of-samuel-pepys-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part1.mp4",
-   "the-diary-of-samuel-pepys-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part2.mp4",
-   "the-diary-of-samuel-pepys-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part3.mp4",
-   "the-diary-of-samuel-pepys-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part4.mp4",
-   "the-diary-of-samuel-pepys-part5.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part5.mp4",
-   "the-diary-of-samuel-pepys-part6.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part6.mp4",
-   "the-diary-of-samuel-pepys-part7.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part7.mp4",
-   "the-diary-of-samuel-pepys-part8.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part8.mp4",
-   "the-diary-of-samuel-pepys-part9.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part9.mp4",
-   "the-diary-of-samuel-pepys-part10.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part10.mp4",
-   "the-diary-of-samuel-pepys-part11.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part11.mp4",
-   "the-diary-of-samuel-pepys-part12.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part12.mp4",
-   "the-diary-of-samuel-pepys-part13.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part13.mp4",
-   "the-diary-of-samuel-pepys-part14.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part14.mp4",
-   "the-diary-of-samuel-pepys-part15.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/the-diary-of-samuel-pepys-part15.mp4",
-   "The-Diary-of-Samuel-Pepys.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-samuel-pepys/The-Diary-of-Samuel-Pepys.jpg"
-  },
   "thumbnail": "The-Diary-of-Samuel-Pepys.jpg",
   "youtube_ids": {
    "the-diary-of-samuel-pepys-part1.mp4": "a6-lZ4qM3cI",
@@ -1603,8 +1585,11 @@
    "the-diary-of-samuel-pepys-part11.mp4": "lheVtykcG_8",
    "the-diary-of-samuel-pepys-part12.mp4": "3hBAa2aU8yo",
    "the-diary-of-samuel-pepys-part13.mp4": "ICg60Cg0Jys",
-   "the-diary-of-samuel-pepys-part14.mp4": "29dGS88UkqE"
-  }
+   "the-diary-of-samuel-pepys-part14.mp4": "29dGS88UkqE",
+   "the-diary-of-samuel-pepys-part15.mp4": "RXYJXcihf_k"
+  },
+  "uploaded_on": "2026-12-16",
+  "private": true
  },
  "the-gift-of-the-magi-and-other-stories": {
   "computer": "elitebook0001",
