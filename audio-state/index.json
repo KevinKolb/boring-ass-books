@@ -10776,12 +10776,17 @@
     "r": "audio/les-mis-rables/194.mp3",
     "d": 225.187,
     "t": "CHAPTER III--EFFECT OF THE SPRING"
+   },
+   {
+    "r": "audio/les-mis-rables/195.mp3",
+    "d": 568.969,
+    "t": "CHAPTER IV--BEGINNING OF A GREAT MALADY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1793.1,
-  "note": "About 45% of the book is recorded so far (through CHAPTER III--EFFECT OF THE SPRING). One more chapter is added every 12 hours."
+  "size_mb": 1800.0,
+  "note": "About 45% of the book is recorded so far (through CHAPTER IV--BEGINNING OF A GREAT MALADY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
