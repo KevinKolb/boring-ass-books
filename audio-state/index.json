@@ -10111,12 +10111,17 @@
     "r": "audio/les-mis-rables/102.mp3",
     "d": 465.491,
     "t": "CHAPTER VII--COSETTE SIDE BY SIDE WITH THE STRANGER IN THE DARK"
+   },
+   {
+    "r": "audio/les-mis-rables/103.mp3",
+    "d": 3245.091,
+    "t": "CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1028.0,
-  "note": "About 25% of the book is recorded so far (through CHAPTER VII--COSETTE SIDE BY SIDE WITH THE STRANGER IN THE DARK). One more chapter is added every 12 hours."
+  "size_mb": 1067.0,
+  "note": "About 27% of the book is recorded so far (through CHAPTER VIII--THE UNPLEASANTNESS OF RECEIVING INTO ONE'S HOUSE A POOR MAN WHO MAY BE A RICH MAN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
