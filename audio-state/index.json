@@ -10906,12 +10906,17 @@
     "r": "audio/les-mis-rables/220.mp3",
     "d": 469.902,
     "t": "CHAPTER XV--JONDRETTE MAKES HIS PURCHASES"
+   },
+   {
+    "r": "audio/les-mis-rables/221.mp3",
+    "d": 681.673,
+    "t": "CHAPTER XVI--IN WHICH WILL BE FOUND THE WORDS TO AN ENGLISH AIR WHICH WAS IN FASHION IN 1832"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1965.7,
-  "note": "About 51% of the book is recorded so far (through CHAPTER XV--JONDRETTE MAKES HIS PURCHASES). One more chapter is added every 12 hours."
+  "size_mb": 1974.0,
+  "note": "About 52% of the book is recorded so far (through CHAPTER XVI--IN WHICH WILL BE FOUND THE WORDS TO AN ENGLISH AIR WHICH WAS IN FASHION IN 1832). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
