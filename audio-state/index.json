@@ -10721,12 +10721,17 @@
     "r": "audio/les-mis-rables/183.mp3",
     "d": 1552.761,
     "t": "CHAPTER IV--THE BACK ROOM OF THE CAF\u00c9 MUSAIN"
+   },
+   {
+    "r": "audio/les-mis-rables/184.mp3",
+    "d": 794.491,
+    "t": "CHAPTER V--ENLARGEMENT OF HORIZON"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1707.7,
-  "note": "About 44% of the book is recorded so far (through CHAPTER IV--THE BACK ROOM OF THE CAF\u00c9 MUSAIN). One more chapter is added every 12 hours."
+  "size_mb": 1717.3,
+  "note": "About 44% of the book is recorded so far (through CHAPTER V--ENLARGEMENT OF HORIZON). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
