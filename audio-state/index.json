@@ -5016,12 +5016,17 @@
     "r": "audio/don-quixote/109.mp3",
     "d": 645.843,
     "t": "SANCHO PANZA"
+   },
+   {
+    "r": "audio/don-quixote/110.mp3",
+    "d": 396.617,
+    "t": "CHAPTER XXXVII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 1810.3,
-  "note": "About 72% of the book is recorded so far (through SANCHO PANZA). One more chapter is added every 12 hours."
+  "size_mb": 1815.2,
+  "note": "About 73% of the book is recorded so far (through CHAPTER XXXVII). One more chapter is added every 12 hours."
  },
  "around-the-world-in-80-days": {
   "parts": [
