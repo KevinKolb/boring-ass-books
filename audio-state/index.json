@@ -10431,12 +10431,17 @@
     "r": "audio/les-mis-rables/134.mp3",
     "d": 110.926,
     "t": "BOOK SEVENTH.--PARENTHESIS, CHAPTER I--THE CONVENT AS AN ABSTRACT IDEA"
+   },
+   {
+    "r": "audio/les-mis-rables/135.mp3",
+    "d": 606.979,
+    "t": "CHAPTER II--THE CONVENT AS AN HISTORICAL FACT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1308.0,
-  "note": "About 32% of the book is recorded so far (through BOOK SEVENTH.--PARENTHESIS, CHAPTER I--THE CONVENT AS AN ABSTRACT IDEA). One more chapter is added every 12 hours."
+  "size_mb": 1315.4,
+  "note": "About 32% of the book is recorded so far (through CHAPTER II--THE CONVENT AS AN HISTORICAL FACT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
