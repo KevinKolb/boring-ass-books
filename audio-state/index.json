@@ -10586,12 +10586,17 @@
     "r": "audio/les-mis-rables/156.mp3",
     "d": 399.001,
     "t": "CHAPTER VI--A BIT OF HISTORY"
+   },
+   {
+    "r": "audio/les-mis-rables/157.mp3",
+    "d": 389.822,
+    "t": "CHAPTER VII--THE GAMIN SHOULD HAVE HIS PLACE IN THE CLASSIFICATIONS OF INDIA"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1480.6,
-  "note": "About 39% of the book is recorded so far (through CHAPTER VI--A BIT OF HISTORY). One more chapter is added every 12 hours."
+  "size_mb": 1485.4,
+  "note": "About 39% of the book is recorded so far (through CHAPTER VII--THE GAMIN SHOULD HAVE HIS PLACE IN THE CLASSIFICATIONS OF INDIA). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
