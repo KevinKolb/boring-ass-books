@@ -313,7 +313,7 @@
    "don-quixote-part5.mp4"
   ],
   "made": "2026-12-16",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "don-quixote-part1.mp4": {
     "title": "Don Quixote (Part 1 of 5) by Miguel de Cervantes | Audiobook for Sleep | Downpour",
@@ -341,21 +341,16 @@
     "tags": "Don Quixote, Miguel de Cervantes, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, comedy, adventure, satire"
    }
   },
-  "download": {
-   "don-quixote-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/don-quixote-part1.mp4",
-   "don-quixote-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/don-quixote-part2.mp4",
-   "don-quixote-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/don-quixote-part3.mp4",
-   "don-quixote-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/don-quixote-part4.mp4",
-   "don-quixote-part5.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/don-quixote-part5.mp4",
-   "Don-Quixote.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-don-quixote/Don-Quixote.jpg"
-  },
   "thumbnail": "Don-Quixote.jpg",
   "youtube_ids": {
    "don-quixote-part1.mp4": "USoHeNYboXs",
    "don-quixote-part2.mp4": "J9wJ7bMF2II",
    "don-quixote-part3.mp4": "hZ3rk5QX-2w",
-   "don-quixote-part4.mp4": "3IFzQ7tQXN4"
-  }
+   "don-quixote-part4.mp4": "3IFzQ7tQXN4",
+   "don-quixote-part5.mp4": "h4Mq77xY4EA"
+  },
+  "uploaded_on": "2026-12-16",
+  "private": true
  },
  "dracula": {
   "computer": "HP_840_G10",
