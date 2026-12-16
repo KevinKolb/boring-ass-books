@@ -10566,12 +10566,17 @@
     "r": "audio/les-mis-rables/152.mp3",
     "d": 273.966,
     "t": "CHAPTER II--SOME OF HIS PARTICULAR CHARACTERISTICS"
+   },
+   {
+    "r": "audio/les-mis-rables/153.mp3",
+    "d": 236.471,
+    "t": "CHAPTER III--HE IS AGREEABLE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 1465.2,
-  "note": "About 39% of the book is recorded so far (through CHAPTER II--SOME OF HIS PARTICULAR CHARACTERISTICS). One more chapter is added every 12 hours."
+  "size_mb": 1468.1,
+  "note": "About 39% of the book is recorded so far (through CHAPTER III--HE IS AGREEABLE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
