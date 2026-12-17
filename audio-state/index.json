@@ -11145,8 +11145,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2558.0,
-  "note": "About 69% of the book is recorded so far (through CHAPTER III--THE BEGINNING OF SHADOW). One more chapter is added every 12 hours."
+  "size_mb": 2559.9,
+  "note": "About 69% of the book is recorded so far (through CHAPTER III--THE BEGINNING OF SHADOW). One more chapter is added every 12 hours.",
+  "ahead": {
+   "269": {
+    "r": "audio/les-mis-rables/269.mp3",
+    "d": 147.785,
+    "t": "CHAPTER V--THINGS OF THE NIGHT",
+    "s": 9313,
+    "e": 9315
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
