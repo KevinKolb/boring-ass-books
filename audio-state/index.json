@@ -11396,12 +11396,17 @@
     "r": "audio/les-mis-rables/318.mp3",
     "d": 564.158,
     "t": "CHAPTER VIII--THE ARTILLERY-MEN COMPEL PEOPLE TO TAKE THEM SERIOUSLY"
+   },
+   {
+    "r": "audio/les-mis-rables/319.mp3",
+    "d": 332.627,
+    "t": "CHAPTER IX--EMPLOYMENT OF THE OLD TALENTS OF A POACHER AND THAT INFALLIBLE MARKSMANSHIP WHICH INFLUENCED THE CONDEMNATION OF 1796"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3012.8,
-  "note": "About 82% of the book is recorded so far (through CHAPTER VIII--THE ARTILLERY-MEN COMPEL PEOPLE TO TAKE THEM SERIOUSLY). One more chapter is added every 12 hours."
+  "size_mb": 3016.9,
+  "note": "About 82% of the book is recorded so far (through CHAPTER IX--EMPLOYMENT OF THE OLD TALENTS OF A POACHER AND THAT INFALLIBLE MARKSMANSHIP WHICH INFLUENCED THE CONDEMNATION OF 1796). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
