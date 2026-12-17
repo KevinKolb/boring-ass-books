@@ -11326,12 +11326,17 @@
     "r": "audio/les-mis-rables/304.mp3",
     "d": 771.166,
     "t": "CHAPTER VI--THE AGONY OF DEATH AFTER THE AGONY OF LIFE"
+   },
+   {
+    "r": "audio/les-mis-rables/305.mp3",
+    "d": 706.259,
+    "t": "CHAPTER VII--GAVROCHE AS A PROFOUND CALCULATOR OF DISTANCES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2877.3,
-  "note": "About 79% of the book is recorded so far (through CHAPTER VI--THE AGONY OF DEATH AFTER THE AGONY OF LIFE). One more chapter is added every 12 hours."
+  "size_mb": 2885.9,
+  "note": "About 79% of the book is recorded so far (through CHAPTER VII--GAVROCHE AS A PROFOUND CALCULATOR OF DISTANCES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
