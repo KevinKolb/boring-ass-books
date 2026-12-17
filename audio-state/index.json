@@ -11216,21 +11216,22 @@
     "r": "audio/les-mis-rables/282.mp3",
     "d": 320.003,
     "t": "CHAPTER III--JUST INDIGNATION OF A HAIR-DRESSER"
+   },
+   {
+    "r": "audio/les-mis-rables/283.mp3",
+    "d": 339.859,
+    "t": "CHAPTER IV--THE CHILD IS AMAZED AT THE OLD MAN"
+   },
+   {
+    "r": "audio/les-mis-rables/284.mp3",
+    "d": 297.55,
+    "t": "CHAPTER V--THE OLD MAN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2720.1,
-  "note": "About 73% of the book is recorded so far (through CHAPTER III--JUST INDIGNATION OF A HAIR-DRESSER). One more chapter is added every 12 hours.",
-  "ahead": {
-   "284": {
-    "r": "audio/les-mis-rables/284.mp3",
-    "d": 297.55,
-    "t": "CHAPTER V--THE OLD MAN",
-    "s": 9850,
-    "e": 9875
-   }
-  }
+  "size_mb": 2724.3,
+  "note": "About 74% of the book is recorded so far (through CHAPTER V--THE OLD MAN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
