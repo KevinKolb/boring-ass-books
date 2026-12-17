@@ -11276,21 +11276,22 @@
     "r": "audio/les-mis-rables/294.mp3",
     "d": 700.131,
     "t": "CHAPTER VII--THE MAN RECRUITED IN THE RUE DES BILLETTES"
+   },
+   {
+    "r": "audio/les-mis-rables/295.mp3",
+    "d": 884.835,
+    "t": "CHAPTER VIII--MANY INTERROGATION POINTS WITH REGARD TO A CERTAIN LE CABUC WHOSE NAME MAY NOT HAVE BEEN LE CABUC"
+   },
+   {
+    "r": "audio/les-mis-rables/296.mp3",
+    "d": 591.395,
+    "t": "BOOK THIRTEENTH.--MARIUS ENTERS THE SHADOW, CHAPTER I--FROM THE RUE PLUMET TO THE QUARTIER SAINT-DENIS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2808.4,
-  "note": "About 76% of the book is recorded so far (through CHAPTER VII--THE MAN RECRUITED IN THE RUE DES BILLETTES). One more chapter is added every 12 hours.",
-  "ahead": {
-   "296": {
-    "r": "audio/les-mis-rables/296.mp3",
-    "d": 591.395,
-    "t": "BOOK THIRTEENTH.--MARIUS ENTERS THE SHADOW, CHAPTER I--FROM THE RUE PLUMET TO THE QUARTIER SAINT-DENIS",
-    "s": 10248,
-    "e": 10268
-   }
-  }
+  "size_mb": 2819.1,
+  "note": "About 77% of the book is recorded so far (through BOOK THIRTEENTH.--MARIUS ENTERS THE SHADOW, CHAPTER I--FROM THE RUE PLUMET TO THE QUARTIER SAINT-DENIS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
