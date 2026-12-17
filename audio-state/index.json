@@ -11321,12 +11321,17 @@
     "r": "audio/les-mis-rables/303.mp3",
     "d": 360.382,
     "t": "CHAPTER V--END OF THE VERSES OF JEAN PROUVAIRE"
+   },
+   {
+    "r": "audio/les-mis-rables/304.mp3",
+    "d": 771.166,
+    "t": "CHAPTER VI--THE AGONY OF DEATH AFTER THE AGONY OF LIFE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2868.0,
-  "note": "About 78% of the book is recorded so far (through CHAPTER V--END OF THE VERSES OF JEAN PROUVAIRE). One more chapter is added every 12 hours."
+  "size_mb": 2877.3,
+  "note": "About 79% of the book is recorded so far (through CHAPTER VI--THE AGONY OF DEATH AFTER THE AGONY OF LIFE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
