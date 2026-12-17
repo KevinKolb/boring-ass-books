@@ -6,6 +6,8 @@
 //   GET  /unlock?c=CODE                  public   which book a code opens: {"slug":"frankenstein"} or 404
 //   GET  /alexa/<slug>/<NNN>.mp3         public   the chapter with the book's background sound mixed in, for Alexa (R2 key alexa/<slug>/<NNN>.mp3,
 //                                                 made by tools/make_alexa_audio.py; Alexa plays one stream at a time, so the sound is baked in)
+//   GET  /podcast/<slug>/<NNN>.mp3       public   a podcast episode: the host's intro + the chapter + the host's outro, joined on the fly
+//                                                 (clips from the repo's podcast/host/, see tools/podcast_host.py; feed: tools/make_podcast.py)
 //   POST /alexa                          Alexa    the "Boring Books" Alexa skill's endpoint (see the Alexa section at the end of this file)
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
@@ -506,12 +508,119 @@ export default {
       return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', dl);
     }
 
+    m = path.match(/^\/podcast\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
+    if (m) return podcastEpisode(env, req, m[1], parseInt(m[2], 10));
+
     m = path.match(/^\/alexa\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) return serve(env, req, `alexa/${m[1]}/${m[2]}.mp3`, 'public, max-age=86400', false);
 
     return json({ error: 'not found' }, 404);
   },
 };
+
+// ───────────────────────────── Podcast ─────────────────────────────
+// Kevin (2026-12-17): a podcast with a TCM-style host who gets ready for bed, introduces the book and climbs in.
+// An episode is   host intro + chapter + host outro   in one MP3. Nothing is re-encoded: the host clips (podcast/host/ in
+// the repo, made by tools/podcast_host.py in exactly the narration's format, 24 kHz mono 96 kbps) are put in front of
+// and behind the chapter's MP3 frames (its ID3 tag and cover picture skipped). Range requests work across the join,
+// which podcast apps need for seeking. If a chapter is in some other format, or a clip can't be fetched, the episode is
+// served with whatever pieces fit, so it always plays.
+const POD_RAW = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/podcast/host/';
+
+async function podClip(name) {
+  const r = await fetch(POD_RAW + name, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+}
+
+// Same rule as pick() in tools/podcast_host.py.
+const podPick = (slug, n, size, salt = 0) => ([...slug].reduce((a, c) => a + c.charCodeAt(0), 0) + n * 7 + salt) % size;
+
+// Same as pieces() in tools/make_podcast.py.
+function podPieces(slug, n, pools) {
+  const before = n === 0 ? [`book/${slug}-first.mp3`]
+    : [`open-${podPick(slug, n, pools.open)}.mp3`, `book/${slug}-more.mp3`, `settle-${podPick(slug, n, pools.settle, 3)}.mp3`];
+  return [before, [`outro-${podPick(slug, n, pools.outro, 5)}.mp3`]];
+}
+
+async function r2bytes(env, key, offset, length) {
+  const o = await env.MEDIA.get(key, { range: { offset, length } });
+  return o ? new Uint8Array(await o.arrayBuffer()) : new Uint8Array(0);
+}
+
+async function podcastEpisode(env, req, slug, n) {
+  const key = `audio/${slug}/${String(n).padStart(3, '0')}.mp3`;
+  const head = await env.MEDIA.head(key);
+  if (!head) return json({ error: 'not found' }, 404);
+
+  // Skip the chapter's ID3 tag (it holds the cover picture), then check its first frame is MPEG-2 layer III, 96 kbps,
+  // 24 kHz, mono: the host clips' format. Anything else is served without the host, rather than as a broken join.
+  let skip = 0;
+  const id3 = await r2bytes(env, key, 0, 10);
+  if (id3.length === 10 && id3[0] === 0x49 && id3[1] === 0x44 && id3[2] === 0x33) {
+    skip = 10 + ((id3[6] & 127) << 21 | (id3[7] & 127) << 14 | (id3[8] & 127) << 7 | (id3[9] & 127)) + (id3[5] & 0x10 ? 10 : 0);
+  }
+  const fh = await r2bytes(env, key, skip, 4);
+  const sameFormat = fh.length === 4 && fh[0] === 0xff && (fh[1] & 0xfe) === 0xf2 && (fh[2] >> 4) === 10 && ((fh[2] >> 2) & 3) === 1 && (fh[3] >> 6) === 3;
+
+  let before = [], after = [];
+  if (sameFormat) {
+    let pools = { open: 8, settle: 4, outro: 4 };
+    try {
+      const r = await fetch(POD_RAW + 'manifest.json', { cf: { cacheTtl: 300, cacheEverything: true } });
+      if (r.ok) pools = (await r.json()).pools || pools;
+    } catch (e) { /* keep the defaults */ }
+    const [b, a] = podPieces(slug, n, pools);
+    const got = await Promise.all([...b, ...a].map(podClip));
+    before = got.slice(0, b.length).filter(Boolean);
+    after = got.slice(b.length).filter(Boolean);
+  }
+
+  const parts = [...before.map((u) => ({ mem: u, size: u.length })), { off: skip, size: head.size - skip },
+    ...after.map((u) => ({ mem: u, size: u.length }))];
+  const total = parts.reduce((a, p) => a + p.size, 0);
+
+  const h = new Headers(CORS);
+  h.set('content-type', 'audio/mpeg');
+  h.set('accept-ranges', 'bytes');
+  h.set('cache-control', 'public, max-age=3600');
+  h.set('etag', `"${head.etag}-${total}"`);
+  let start = 0, end = total - 1, status = 200;
+  const m = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (m && (m[1] !== '' || m[2] !== '')) {
+    if (m[1] === '') { start = Math.max(0, total - parseInt(m[2], 10)); }
+    else { start = parseInt(m[1], 10); if (m[2] !== '') end = Math.min(parseInt(m[2], 10), total - 1); }
+    if (start >= total || start > end) {
+      h.set('content-range', `bytes */${total}`);
+      return new Response(null, { status: 416, headers: h });
+    }
+    h.set('content-range', `bytes ${start}-${end}/${total}`);
+    status = 206;
+  }
+  h.set('content-length', String(end - start + 1));
+  if (req.method === 'HEAD') return new Response(null, { status, headers: h });
+
+  const { readable, writable } = new FixedLengthStream(end - start + 1);
+  (async () => {
+    const w = writable.getWriter();
+    try {
+      let pos = 0;
+      for (const p of parts) {
+        const a = Math.max(start, pos), b = Math.min(end + 1, pos + p.size);   // the bit of this piece that is wanted
+        if (a < b) {
+          if (p.mem) await w.write(p.mem.subarray(a - pos, b - pos));
+          else {
+            const o = await env.MEDIA.get(key, { range: { offset: p.off + (a - pos), length: b - a } });
+            const rd = o.body.getReader();
+            for (;;) { const { done, value } = await rd.read(); if (done) break; await w.write(value); }
+          }
+        }
+        pos += p.size;
+      }
+      await w.close();
+    } catch (e) { await w.abort(e); }
+  })();
+  return new Response(readable, { status, headers: h });
+}
 
 // ───────────────────────────── Alexa skill "Boring Books" ─────────────────────────────
 // Endpoint for the custom skill (Alexa developer console > Endpoint > HTTPS: https://media.boringassbooks.com/alexa,

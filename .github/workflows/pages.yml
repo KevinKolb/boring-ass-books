@@ -35,12 +35,17 @@ jobs:
       #   books/*/*-original-art.png   full-size cover art, source for make_covers.py (~190 MB)
       #   books/*/**/*.mp3             narration copies; the site streams audio from media.boringassbooks.com (~265 MB)
       #   books/*/*-ebook-cover-kdp.jpg  Kindle cover uploads (~70 MB), made room for the 15-minute background sounds
+      # The podcast feed (https://boringassbooks.com/podcast.xml) is built fresh on every publish from the recorded
+      # chapters, podcast/dates.json and podcast/host/manifest.json. See tools/make_podcast.py.
+      - name: Podcast feed
+        run: python3 tools/make_podcast.py || echo "::warning::podcast.xml not rebuilt"
       - name: Leave files the site never serves out of the artifact
         run: |
           find books -name '*-kdp.pdf' -delete
           find books -name '*-original-art.png' -delete
           find books -name '*.mp3' -delete
           find books -name '*-ebook-cover-kdp.jpg' -delete
+          find podcast -name '*.mp3' -delete   # podcast host clips: the media Worker reads them from the repo
           du -sh --exclude=.git . || true
       - uses: actions/jekyll-build-pages@v1
         with:
