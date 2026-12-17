@@ -11676,12 +11676,17 @@
     "r": "audio/les-mis-rables/374.mp3",
     "d": 321.865,
     "t": "CHAPTER II--LAST FLICKERINGS OF A LAMP WITHOUT OIL"
+   },
+   {
+    "r": "audio/les-mis-rables/375.mp3",
+    "d": 551.605,
+    "t": "CHAPTER III--A PEN IS HEAVY TO THE MAN WHO LIFTED THE FAUCHELEVENT'S CART"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3594.6,
-  "note": "About 97% of the book is recorded so far (through CHAPTER II--LAST FLICKERINGS OF A LAMP WITHOUT OIL). One more chapter is added every 12 hours."
+  "size_mb": 3601.3,
+  "note": "About 97% of the book is recorded so far (through CHAPTER III--A PEN IS HEAVY TO THE MAN WHO LIFTED THE FAUCHELEVENT'S CART). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
