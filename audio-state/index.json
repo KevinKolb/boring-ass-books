@@ -11381,12 +11381,17 @@
     "r": "audio/les-mis-rables/315.mp3",
     "d": 834.263,
     "t": "CHAPTER V--THE HORIZON WHICH ONE BEHOLDS FROM THE SUMMIT OF A BARRICADE"
+   },
+   {
+    "r": "audio/les-mis-rables/316.mp3",
+    "d": 375.459,
+    "t": "CHAPTER VI--MARIUS HAGGARD, JAVERT LACONIC"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2991.3,
-  "note": "About 82% of the book is recorded so far (through CHAPTER V--THE HORIZON WHICH ONE BEHOLDS FROM THE SUMMIT OF A BARRICADE). One more chapter is added every 12 hours."
+  "size_mb": 2995.9,
+  "note": "About 82% of the book is recorded so far (through CHAPTER VI--MARIUS HAGGARD, JAVERT LACONIC). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
