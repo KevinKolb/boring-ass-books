@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:25:42Z",
+ "updated": "2026-12-17T20:10:10Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,89 +7,19 @@
   "started": "2022-12-08",
   "subscribers": 7,
   "views": 1756,
-  "videos": 280
+  "videos": 289
  },
  "videos": [
   {
-   "id": "od2WrIOH028",
-   "title": "Les Misérables (Part 8 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "id": "KQntFf01OY4",
+   "title": "Can't sleep? Les Misérables by Victor Hugo, read slowly #shorts",
    "book": "les-mis-rables",
-   "kind": "video",
-   "part": 8,
-   "privacy": "private",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
    "published": "2026-12-17",
-   "seconds": 16764,
-   "thumb": "https://i9.ytimg.com/vi/od2WrIOH028/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLD8WIOP1Kau85u-hJ4-1bL1owpw2g",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "LTQG03KfdI8",
-   "title": "Les Misérables (Part 7 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
-   "book": "les-mis-rables",
-   "kind": "video",
-   "part": 7,
-   "privacy": "private",
-   "published": "2026-12-17",
-   "seconds": 41054,
-   "thumb": "https://i9.ytimg.com/vi/LTQG03KfdI8/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLA9mjVkmEX4HYMteQYiUmOIba_QzQ",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "j5UKdbLwUqo",
-   "title": "Les Misérables (Part 6 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
-   "book": "les-mis-rables",
-   "kind": "video",
-   "part": 6,
-   "privacy": "private",
-   "published": "2026-12-17",
-   "seconds": 40702,
-   "thumb": "https://i9.ytimg.com/vi/j5UKdbLwUqo/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLC90tIyTZekbSWgdHz6D0DkhnwZgQ",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "e3qUJkqNhEo",
-   "title": "Les Misérables (Part 5 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
-   "book": "les-mis-rables",
-   "kind": "video",
-   "part": 5,
-   "privacy": "private",
-   "published": "2026-12-17",
-   "seconds": 40590,
-   "thumb": "https://i9.ytimg.com/vi/e3qUJkqNhEo/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLDMC0m5IEud86ry1YsyXqBuk0nS-A",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "DFHmCuw5jPg",
-   "title": "Les Misérables (Part 4 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
-   "book": "les-mis-rables",
-   "kind": "video",
-   "part": 4,
-   "privacy": "private",
-   "published": "2026-12-17",
-   "seconds": 41014,
-   "thumb": "https://i9.ytimg.com/vi/DFHmCuw5jPg/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLBjrGrqWu5vaREFkVzuM0nwf-xvaw",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "iJG2TRZUMUQ",
-   "title": "Les Misérables (Part 3 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
-   "book": "les-mis-rables",
-   "kind": "video",
-   "part": 3,
-   "privacy": "private",
-   "published": "2026-12-17",
-   "seconds": 41343,
-   "thumb": "https://i9.ytimg.com/vi/iJG2TRZUMUQ/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLDiPicGDlxbyUA2KH2ctkok4hWkoA",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -100,10 +30,52 @@
    "book": "les-mis-rables",
    "kind": "video",
    "part": 2,
-   "privacy": "private",
+   "privacy": "public",
    "published": "2026-12-17",
    "seconds": 41227,
-   "thumb": "https://i9.ytimg.com/vi/puOrEJln59k/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLB3Ig_fIm4F6G-NJMNQtG71KtJpxw",
+   "thumb": "https://i.ytimg.com/vi/puOrEJln59k/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "DFHmCuw5jPg",
+   "title": "Les Misérables (Part 4 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 4,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 41014,
+   "thumb": "https://i.ytimg.com/vi/DFHmCuw5jPg/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "e3qUJkqNhEo",
+   "title": "Les Misérables (Part 5 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 5,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 40590,
+   "thumb": "https://i.ytimg.com/vi/e3qUJkqNhEo/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "LTQG03KfdI8",
+   "title": "Les Misérables (Part 7 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 7,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 41054,
+   "thumb": "https://i.ytimg.com/vi/LTQG03KfdI8/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -114,10 +86,52 @@
    "book": "les-mis-rables",
    "kind": "video",
    "part": 1,
-   "privacy": "private",
+   "privacy": "public",
    "published": "2026-12-17",
    "seconds": 41077,
-   "thumb": "https://i9.ytimg.com/vi/Fq5prpZ5ysA/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLA_cnPCm6SdaI9z4bpEk7Dm5GrJcQ",
+   "thumb": "https://i.ytimg.com/vi/Fq5prpZ5ysA/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "iJG2TRZUMUQ",
+   "title": "Les Misérables (Part 3 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 3,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 41343,
+   "thumb": "https://i.ytimg.com/vi/iJG2TRZUMUQ/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "j5UKdbLwUqo",
+   "title": "Les Misérables (Part 6 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 6,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 40702,
+   "thumb": "https://i.ytimg.com/vi/j5UKdbLwUqo/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "od2WrIOH028",
+   "title": "Les Misérables (Part 8 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
+   "book": "les-mis-rables",
+   "kind": "video",
+   "part": 8,
+   "privacy": "public",
+   "published": "2026-12-17",
+   "seconds": 16764,
+   "thumb": "https://i.ytimg.com/vi/od2WrIOH028/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -146,7 +160,7 @@
    "published": "2026-12-17",
    "seconds": 33086,
    "thumb": "https://i.ytimg.com/vi/_Tw5vJGp0ic/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -328,7 +342,7 @@
    "published": "2026-12-17",
    "seconds": 39235,
    "thumb": "https://i.ytimg.com/vi/ICg60Cg0Jys/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -426,7 +440,7 @@
    "published": "2026-12-16",
    "seconds": 4517,
    "thumb": "https://i.ytimg.com/vi/YPAOBMcyd4o/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -526,7 +540,14 @@
    "thumb": "https://i.ytimg.com/vi/3zOeu5k88FU/mqdefault.jpg",
    "views": 11,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "ddESjFBsZiM",
@@ -540,7 +561,14 @@
    "thumb": "https://i.ytimg.com/vi/ddESjFBsZiM/mqdefault.jpg",
    "views": 5,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 34,
+   "avg_pct": 57.3,
+   "subs": 0,
+   "shares": 0,
+   "views28": 3,
+   "watch28_min": 0
   },
   {
    "id": "Vi9L5S_zWJg",
@@ -568,7 +596,14 @@
    "thumb": "https://i.ytimg.com/vi/CQYYPtl4Ny8/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 11,
+   "avg_pct": 0.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "CQCRjO61Smo",
@@ -580,20 +615,6 @@
    "published": "2026-12-15",
    "seconds": 39821,
    "thumb": "https://i.ytimg.com/vi/CQCRjO61Smo/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "KQntFf01OY4",
-   "title": "Can't sleep? Les Misérables by Victor Hugo, read slowly #shorts",
-   "book": "les-mis-rables",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-15",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg?sqp=CPzRkNkG&rs=AOn4CLBqNL1SAQZc04GmYspqly6XfjlMxg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -611,13 +632,13 @@
    "views": 24,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 14,
-   "avg_pct": 23.3,
+   "watch_min": 1,
+   "avg_sec": 19,
+   "avg_pct": 32.1,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
-   "watch28_min": 0
+   "views28": 12,
+   "watch28_min": 1
   },
   {
    "id": "J9YPdQV5Xyg",
@@ -631,7 +652,14 @@
    "thumb": "https://i.ytimg.com/vi/J9YPdQV5Xyg/mqdefault.jpg",
    "views": 4,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 14,
+   "avg_pct": 24.3,
+   "subs": 0,
+   "shares": 0,
+   "views28": 4,
+   "watch28_min": 0
   },
   {
    "id": "3YNLVdNMUHM",
@@ -665,7 +693,7 @@
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 2,
    "watch28_min": 0
   },
   {
@@ -737,13 +765,13 @@
    "views": 14,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 2,
-   "avg_pct": 4.4,
+   "watch_min": 1,
+   "avg_sec": 8,
+   "avg_pct": 13.6,
    "subs": 0,
    "shares": 0,
-   "views28": 8,
-   "watch28_min": 0
+   "views28": 13,
+   "watch28_min": 1
   },
   {
    "id": "2bjkhCeS0AY",
@@ -785,7 +813,14 @@
    "thumb": "https://i.ytimg.com/vi/VuOBPOkfomY/mqdefault.jpg",
    "views": 3,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 40,
+   "avg_pct": 0.1,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "WB6ypr_s2yA",
@@ -860,7 +895,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg",
-   "views": 20,
+   "views": 21,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -868,7 +903,7 @@
    "avg_pct": 15.5,
    "subs": 0,
    "shares": 0,
-   "views28": 19,
+   "views28": 20,
    "watch28_min": 1
   },
   {
@@ -889,7 +924,7 @@
    "avg_pct": 26.1,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
+   "views28": 8,
    "watch28_min": 0
   },
   {
@@ -931,7 +966,7 @@
    "avg_pct": 17.4,
    "subs": 0,
    "shares": 0,
-   "views28": 7,
+   "views28": 10,
    "watch28_min": 0
   },
   {
@@ -952,7 +987,7 @@
    "avg_pct": 25.4,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -1036,7 +1071,7 @@
    "avg_pct": 11.5,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 4,
    "watch28_min": 0
   },
   {
@@ -1099,7 +1134,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -1189,7 +1224,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/FxSka1Sw2j0/mqdefault.jpg",
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1197,7 +1232,7 @@
    "avg_pct": 18.3,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 4,
    "watch28_min": 0
   },
   {
@@ -1218,7 +1253,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -1260,7 +1295,7 @@
    "avg_pct": 18.2,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 0
   },
   {
@@ -1302,7 +1337,7 @@
    "avg_pct": 36.1,
    "subs": 0,
    "shares": 0,
-   "views28": 6,
+   "views28": 9,
    "watch28_min": 1
   },
   {
@@ -1323,7 +1358,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -1336,15 +1371,15 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/-AOyHEgFQVw/mqdefault.jpg",
-   "views": 9,
+   "views": 11,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
    "avg_sec": 2,
-   "avg_pct": 3.9,
+   "avg_pct": 4.5,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
+   "views28": 8,
    "watch28_min": 0
   },
   {
@@ -1386,7 +1421,7 @@
    "avg_pct": 34.9,
    "subs": 0,
    "shares": 0,
-   "views28": 6,
+   "views28": 10,
    "watch28_min": 0
   },
   {
@@ -1428,7 +1463,7 @@
    "avg_pct": 15,
    "subs": 0,
    "shares": 0,
-   "views28": 8,
+   "views28": 9,
    "watch28_min": 0
   },
   {
@@ -1480,11 +1515,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
+   "avg_sec": 52,
+   "avg_pct": 87.0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -1497,7 +1532,7 @@
    "published": "2026-12-13",
    "seconds": 39966,
    "thumb": "https://i.ytimg.com/vi/kRwpVK6g3qQ/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -1546,7 +1581,7 @@
    "published": "2026-12-13",
    "seconds": 40317,
    "thumb": "https://i.ytimg.com/vi/tAz9bcmy5IE/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -1576,7 +1611,14 @@
    "thumb": "https://i.ytimg.com/vi/WkJPYQvMr3A/mqdefault.jpg",
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "JQC_4T84Dhk",
@@ -1697,11 +1739,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 9,
-   "avg_pct": 16.0,
+   "avg_sec": 8,
+   "avg_pct": 14.1,
    "subs": 0,
    "shares": 0,
-   "views28": 12,
+   "views28": 14,
    "watch28_min": 0
   },
   {
@@ -1714,7 +1756,7 @@
    "published": "2026-12-13",
    "seconds": 7618,
    "thumb": "https://i.ytimg.com/vi/8gP3dzDYJto/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1879,11 +1921,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
-   "avg_sec": 35,
-   "avg_pct": 58.9,
+   "avg_sec": 29,
+   "avg_pct": 48.5,
    "subs": 0,
    "shares": 0,
-   "views28": 6,
+   "views28": 8,
    "watch28_min": 1
   },
   {
@@ -1904,7 +1946,7 @@
    "avg_pct": 11.8,
    "subs": 0,
    "shares": 0,
-   "views28": 9,
+   "views28": 10,
    "watch28_min": 0
   },
   {
@@ -1967,7 +2009,7 @@
    "avg_pct": 9.2,
    "subs": 0,
    "shares": 0,
-   "views28": 7,
+   "views28": 11,
    "watch28_min": 0
   },
   {
@@ -2030,7 +2072,7 @@
    "avg_pct": 3.2,
    "subs": 0,
    "shares": 0,
-   "views28": 13,
+   "views28": 14,
    "watch28_min": 0
   },
   {
@@ -2289,7 +2331,7 @@
    "avg_pct": 15.7,
    "subs": 0,
    "shares": 0,
-   "views28": 12,
+   "views28": 13,
    "watch28_min": 0
   },
   {
@@ -2408,7 +2450,7 @@
    "avg_pct": 7.4,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -2429,7 +2471,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -2471,7 +2513,7 @@
    "avg_pct": 11.5,
    "subs": 0,
    "shares": 0,
-   "views28": 25,
+   "views28": 26,
    "watch28_min": 0
   },
   {
@@ -2487,13 +2529,13 @@
    "views": 29,
    "likes": 0,
    "comments": 0,
-   "watch_min": 1,
-   "avg_sec": 20,
-   "avg_pct": 34.2,
+   "watch_min": 4,
+   "avg_sec": 72,
+   "avg_pct": 120.6,
    "subs": 0,
    "shares": 0,
-   "views28": 24,
-   "watch28_min": 1
+   "views28": 28,
+   "watch28_min": 4
   },
   {
    "id": "kD7oeXtTUI4",
@@ -2555,7 +2597,7 @@
    "avg_pct": 14.5,
    "subs": 0,
    "shares": 0,
-   "views28": 9,
+   "views28": 13,
    "watch28_min": 0
   },
   {
@@ -2593,11 +2635,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
-   "avg_sec": 32,
-   "avg_pct": 54.6,
+   "avg_sec": 26,
+   "avg_pct": 44.7,
    "subs": 0,
    "shares": 0,
-   "views28": 9,
+   "views28": 10,
    "watch28_min": 2
   },
   {
@@ -2610,7 +2652,7 @@
    "published": "2026-12-11",
    "seconds": 29914,
    "thumb": "https://i.ytimg.com/vi/6gGsib0RutU/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -2787,7 +2829,14 @@
    "thumb": "https://i.ytimg.com/vi/idc4bymPbQY/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 49,
+   "avg_pct": 0.2,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "H4rRk0ZqWBk",
@@ -2870,7 +2919,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -2887,11 +2936,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
-   "avg_sec": 37,
+   "avg_sec": 28,
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 5,
    "watch28_min": 1
   },
   {
@@ -2985,11 +3034,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 5,
+   "avg_sec": 9,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 2,
    "watch28_min": 0
   },
   {
@@ -3068,13 +3117,13 @@
    "views": 16,
    "likes": 1,
    "comments": 0,
-   "watch_min": 2,
-   "avg_sec": 54,
-   "avg_pct": 0.2,
+   "watch_min": 239,
+   "avg_sec": 2870,
+   "avg_pct": 12.4,
    "subs": 0,
    "shares": 0,
-   "views28": 10,
-   "watch28_min": 2
+   "views28": 12,
+   "watch28_min": 239
   },
   {
    "id": "XwWOuiXrxgs",
@@ -3194,13 +3243,13 @@
    "views": 10,
    "likes": 1,
    "comments": 0,
-   "watch_min": 6,
-   "avg_sec": 194,
-   "avg_pct": 323.7,
+   "watch_min": 7,
+   "avg_sec": 141,
+   "avg_pct": 235,
    "subs": 0,
    "shares": 0,
-   "views28": 9,
-   "watch28_min": 6
+   "views28": 10,
+   "watch28_min": 7
   },
   {
    "id": "EaAtC-wxRTc",
@@ -3437,7 +3486,7 @@
    "avg_pct": 33.5,
    "subs": 0,
    "shares": 0,
-   "views28": 24,
+   "views28": 26,
    "watch28_min": 2
   },
   {
@@ -3598,7 +3647,7 @@
    "avg_pct": 31.9,
    "subs": 0,
    "shares": 0,
-   "views28": 29,
+   "views28": 30,
    "watch28_min": 2
   },
   {
@@ -3657,11 +3706,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
-   "avg_sec": 10,
-   "avg_pct": 17.1,
+   "avg_sec": 9,
+   "avg_pct": 15.9,
    "subs": 0,
    "shares": 0,
-   "views28": 21,
+   "views28": 22,
    "watch28_min": 1
   },
   {
@@ -3682,7 +3731,7 @@
    "avg_pct": 29.9,
    "subs": 0,
    "shares": 0,
-   "views28": 13,
+   "views28": 14,
    "watch28_min": 0
   },
   {
@@ -4011,7 +4060,7 @@
    "avg_pct": 13.5,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -4070,11 +4119,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
-   "avg_sec": 26,
-   "avg_pct": 44.9,
+   "avg_sec": 25,
+   "avg_pct": 41.8,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 2
   },
   {
@@ -4116,7 +4165,7 @@
    "avg_pct": 38.2,
    "subs": 0,
    "shares": 0,
-   "views28": 22,
+   "views28": 23,
    "watch28_min": 3
   },
   {
@@ -4129,7 +4178,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/gQwEHUznqtA/mqdefault.jpg",
-   "views": 24,
+   "views": 25,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -4158,7 +4207,7 @@
    "avg_pct": 23.3,
    "subs": 0,
    "shares": 0,
-   "views28": 13,
+   "views28": 14,
    "watch28_min": 1
   },
   {
@@ -4303,7 +4352,7 @@
    "avg_pct": 26.2,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 0
   },
   {
@@ -4340,13 +4389,13 @@
    "views": 16,
    "likes": 0,
    "comments": 0,
-   "watch_min": 39,
-   "avg_sec": 1162,
-   "avg_pct": 1937.2,
+   "watch_min": 40,
+   "avg_sec": 777,
+   "avg_pct": 1296.4,
    "subs": 0,
    "shares": 0,
-   "views28": 14,
-   "watch28_min": 39
+   "views28": 15,
+   "watch28_min": 40
   },
   {
    "id": "OSVtGuJomSo",
@@ -4362,11 +4411,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
+   "avg_sec": 1,
+   "avg_pct": 2.2,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -4453,11 +4502,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 5,
-   "avg_sec": 29,
+   "avg_sec": 27,
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 17,
+   "views28": 20,
    "watch28_min": 5
   },
   {
@@ -4492,7 +4541,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 2,
    "watch28_min": 0
   },
   {
@@ -4628,11 +4677,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 28,
+   "avg_sec": 25,
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -4772,7 +4821,7 @@
    "avg_pct": 47.5,
    "subs": 0,
    "shares": 0,
-   "views28": 16,
+   "views28": 17,
    "watch28_min": 1
   },
   {
@@ -4933,7 +4982,7 @@
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 4,
    "watch28_min": 0
   },
   {
@@ -4954,7 +5003,7 @@
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -4969,7 +5018,14 @@
    "thumb": "https://i.ytimg.com/vi/zb5r-4VqkJo/mqdefault.jpg",
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "xKurfUKCUDQ",
@@ -5089,13 +5145,13 @@
    "views": 10,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 8,
+   "watch_min": 1,
+   "avg_sec": 16,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
-   "watch28_min": 0
+   "views28": 9,
+   "watch28_min": 1
   },
   {
    "id": "R5O0DScfFhM",
@@ -5152,13 +5208,13 @@
    "views": 93,
    "likes": 2,
    "comments": 0,
-   "watch_min": 1086,
-   "avg_sec": 1511,
-   "avg_pct": 4.3,
+   "watch_min": 1094,
+   "avg_sec": 1440,
+   "avg_pct": 4.1,
    "subs": 2,
    "shares": 1,
-   "views28": 88,
-   "watch28_min": 1086
+   "views28": 90,
+   "watch28_min": 1094
   },
   {
    "id": "cUei16DsH4M",
@@ -5216,11 +5272,11 @@
    "likes": 2,
    "comments": 0,
    "watch_min": 392,
-   "avg_sec": 838,
-   "avg_pct": 5.7,
+   "avg_sec": 809,
+   "avg_pct": 5.5,
    "subs": 1,
    "shares": 0,
-   "views28": 73,
+   "views28": 78,
    "watch28_min": 392
   }
  ],
@@ -5840,23 +5896,30 @@
    "watch_min": 25,
    "subs": 0,
    "lost": 0
+  },
+  {
+   "date": "2026-12-15",
+   "views": 127,
+   "watch_min": 257,
+   "subs": 0,
+   "lost": 0
   }
  ],
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 1006,
-   "watch_min": 1844
+   "views": 1118,
+   "watch_min": 1854
   },
   {
    "source": "SHORTS",
-   "views": 208,
+   "views": 209,
    "watch_min": 20
   },
   {
    "source": "SUBSCRIBER",
-   "views": 178,
-   "watch_min": 77
+   "views": 182,
+   "watch_min": 78
   },
   {
    "source": "YT_CHANNEL",
@@ -5865,23 +5928,23 @@
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 25,
-   "watch_min": 491
+   "views": 31,
+   "watch_min": 736
   },
   {
    "source": "EXT_URL",
-   "views": 19,
-   "watch_min": 10
+   "views": 20,
+   "watch_min": 11
+  },
+  {
+   "source": "YT_OTHER_PAGE",
+   "views": 17,
+   "watch_min": 3
   },
   {
    "source": "NO_LINK_OTHER",
    "views": 14,
    "watch_min": 545
-  },
-  {
-   "source": "YT_OTHER_PAGE",
-   "views": 14,
-   "watch_min": 2
   },
   {
    "source": "SHORTS_CONTENT_LINKS",
@@ -5902,8 +5965,8 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 156,
-   "watch_min": 10
+   "views": 164,
+   "watch_min": 11
   },
   {
    "term": "agatha christie audiobook",
@@ -5912,7 +5975,12 @@
   },
   {
    "term": "gulliver's travels",
-   "views": 13,
+   "views": 14,
+   "watch_min": 0
+  },
+  {
+   "term": "black screen audiobook",
+   "views": 12,
    "watch_min": 0
   },
   {
@@ -5921,13 +5989,8 @@
    "watch_min": 0
   },
   {
-   "term": "black screen audiobook",
-   "views": 10,
-   "watch_min": 0
-  },
-  {
    "term": "strange case of dr jekyll and mr hyde",
-   "views": 10,
+   "views": 11,
    "watch_min": 1
   },
   {
@@ -5956,14 +6019,14 @@
    "watch_min": 0
   },
   {
+   "term": "far from the madding crowd",
+   "views": 6,
+   "watch_min": 0
+  },
+  {
    "term": "robinson crusoe",
    "views": 6,
    "watch_min": 2
-  },
-  {
-   "term": "far from the madding crowd",
-   "views": 5,
-   "watch_min": 0
   },
   {
    "term": "gustave le bon",
@@ -5991,12 +6054,27 @@
    "watch_min": 2
   },
   {
+   "term": "count of monte cristo",
+   "views": 4,
+   "watch_min": 0
+  },
+  {
    "term": "gulliver's travels by jonathan swift",
    "views": 4,
    "watch_min": 0
   },
   {
    "term": "jane eyre",
+   "views": 4,
+   "watch_min": 0
+  },
+  {
+   "term": "khalil gibran",
+   "views": 4,
+   "watch_min": 0
+  },
+  {
+   "term": "persuasion 2025 full movie",
    "views": 4,
    "watch_min": 0
   },
@@ -6009,28 +6087,13 @@
    "term": "the count of monte cristo",
    "views": 4,
    "watch_min": 0
-  },
-  {
-   "term": "the haunted man",
-   "views": 4,
-   "watch_min": 2
-  },
-  {
-   "term": "the odyssey audiobook",
-   "views": 4,
-   "watch_min": 0
-  },
-  {
-   "term": "the secret garden",
-   "views": 4,
-   "watch_min": 0
   }
  ],
  "countries": [
   {
    "country": "US",
-   "views": 532,
-   "watch_min": 1310
+   "views": 559,
+   "watch_min": 1550
   },
   {
    "country": "IN",
@@ -6046,25 +6109,25 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 998,
-   "watch_min": 1637
+   "views": 1069,
+   "watch_min": 1880
   },
   {
    "device": "DESKTOP",
-   "views": 331,
-   "watch_min": 631
+   "views": 365,
+   "watch_min": 635
   },
   {
    "device": "TV",
-   "views": 109,
-   "watch_min": 716
+   "views": 127,
+   "watch_min": 718
   },
   {
    "device": "TABLET",
-   "views": 66,
-   "watch_min": 364
+   "views": 70,
+   "watch_min": 373
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-17T18:25:42Z"
+ "data_updated": "2026-12-17T20:10:10Z"
 }
