@@ -11301,12 +11301,17 @@
     "r": "audio/les-mis-rables/299.mp3",
     "d": 557.358,
     "t": "BOOK FOURTEENTH.--THE GRANDEURS OF DESPAIR, CHAPTER I--THE FLAG: ACT FIRST"
+   },
+   {
+    "r": "audio/les-mis-rables/300.mp3",
+    "d": 530.259,
+    "t": "CHAPTER II--THE FLAG: ACT SECOND"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2848.1,
-  "note": "About 77% of the book is recorded so far (through BOOK FOURTEENTH.--THE GRANDEURS OF DESPAIR, CHAPTER I--THE FLAG: ACT FIRST). One more chapter is added every 12 hours."
+  "size_mb": 2854.6,
+  "note": "About 77% of the book is recorded so far (through CHAPTER II--THE FLAG: ACT SECOND). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
