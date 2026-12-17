@@ -8,8 +8,8 @@ For every full-length video and Short that is on the channel (public or private)
   - for books in more than one part, the book's own playlist (e.g. "Dracula"), parts in order;
   - for Shorts, "Can't Sleep? Try a Boring Book".
 It finds the videos by their YouTube id in youtube/videos.json / shorts.json, or else by title in the
-channel's uploads, so videos Kevin uploaded by hand count too. It only adds; it never removes or reorders
-anything already there. Playlist descriptions it writes never say "free", and it takes "free" out of
+channel's uploads, so videos Kevin uploaded by hand count too. It only adds, except that a sound playlist
+drops a book's old copy once the book has a newer upload; it never reorders. Playlist descriptions it writes never say "free", and it takes "free" out of
 the Shorts playlist's description.
 
 Also sets every video's languages to English (United States) and turns YouTube's AI-use label to No
@@ -212,7 +212,13 @@ def run(dry):
     for p in pages('playlists', {'part': 'snippet', 'mine': 'true'}):
         have[norm(p['snippet']['title'])] = p
 
-    added, made = 0, 0
+    added, made, removed = 0, 0, 0
+    book_ids = {}        # book title -> every YouTube id videos.json lists for it (all parts)
+    for slug, v in videos.items():
+        ids = set((v.get('youtube_ids') or {}).values()) | {vid for k, sl, _, vid in learned if k == 'video' and sl == slug}
+        t = ((v.get('paste') or {}).get((v.get('files') or [None])[0]) or {}).get('title')
+        if ids and t:
+            book_ids.setdefault(norm(book_title(t)), set()).update(ids)
     # Shorts playlist first, then the rest: playlists go before the language / AI-label edits, which use
     # most of the day's API units, so a busy upload day still leaves room to file every new video and Short.
     for title, (desc, vids) in sorted(want.items(), key=lambda kv: kv[0] != SHORTS_PLAYLIST):
@@ -234,8 +240,25 @@ def run(dry):
                 time.sleep(10)     # YouTube needs a moment before a new playlist takes videos
         else:
             pid = p['id']
-            inside = {it['snippet']['resourceId']['videoId']
-                      for it in pages('playlistItems', {'part': 'snippet', 'playlistId': pid})}
+            items = list(pages('playlistItems', {'part': 'snippet', 'playlistId': pid}))
+            inside = {it['snippet']['resourceId']['videoId'] for it in items}
+            # A sound playlist keeps only a book's current upload: when a book was remade or relaunched, its old
+            # copy (an id videos.json no longer lists for that book) comes out (Kevin, 2026-12-17).
+            if title.endswith(' Ambience'):
+                for it in items:
+                    vid, vt = it['snippet']['resourceId']['videoId'], it['snippet'].get('title', '')
+                    cur = book_ids.get(norm(book_title(vt)))
+                    if not cur or vid in cur or '#shorts' in vt.lower():
+                        continue
+                    print('%s: - %s (%s, replaced by a newer upload)' % (title, vt, vid))
+                    removed += 1
+                    if not dry:
+                        try:
+                            call('DELETE', 'playlistItems', {'id': it['id']})
+                        except RuntimeError as e:
+                            print('::warning::%s: could not take out %s (%s)' % (title, vid, str(e).split(':')[0]))
+                            continue
+                    inside.discard(vid)
             old = p['snippet'].get('description', '')
             if re.search(r'\bfree\b', old, re.I):
                 new = desc if title != SHORTS_PLAYLIST else SHORTS_DESC
@@ -270,7 +293,7 @@ def run(dry):
         if bp and bp[1] == bp[2] and pid and all(vid in inside for vid, _ in vids) \
                 and not videos.get(bp[0], {}).get('playlist'):
             pl_done.append(bp[0])
-    print('Playlists: %d made, %d videos added%s' % (made, added, ' (dry run, nothing changed)' if dry else ''))
+    print('Playlists: %d made, %d videos added, %d old copies taken out%s' % (made, added, removed, ' (dry run, nothing changed)' if dry else ''))
 
     if (learned or pl_done) and not dry:
         def write():
