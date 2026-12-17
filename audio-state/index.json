@@ -11121,12 +11121,17 @@
     "r": "audio/les-mis-rables/263.mp3",
     "d": 927.069,
     "t": "CHAPTER III--SLANG WHICH WEEPS AND SLANG WHICH LAUGHS"
+   },
+   {
+    "r": "audio/les-mis-rables/264.mp3",
+    "d": 860.406,
+    "t": "CHAPTER IV--THE TWO DUTIES: TO WATCH AND TO HOPE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2520.5,
-  "note": "About 68% of the book is recorded so far (through CHAPTER III--SLANG WHICH WEEPS AND SLANG WHICH LAUGHS). One more chapter is added every 12 hours."
+  "size_mb": 2530.9,
+  "note": "About 68% of the book is recorded so far (through CHAPTER IV--THE TWO DUTIES: TO WATCH AND TO HOPE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
