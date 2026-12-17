@@ -66,7 +66,7 @@ var STAGES=[
  ['wait','Waiting to record','Text is in. A farm picks it up next.'],
  ['rec','Recording audio','Farms are reading it aloud.'],
  ['vid','Making the video','Audio is done. A farm makes the sleep video.'],
- ['post','Ready to post','Video is up as private. Make it public in YouTube Studio.',1],
+ ['post','Ready to post','The video goes up as private overnight. Then make it public in YouTube Studio (tap the book).',1],
  ['shorts','Shorts','Set the Related video, make the Short public, then tap Done. Tap a book to open its Short in YouTube Studio.',1],
  ['done','On YouTube','Everything is out.'],
  ['no','Said no','Books you turned down. They are never suggested again. Tap Approve if you change your mind.']];
@@ -89,6 +89,10 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
       PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},COM=r[9],ALIVE=r[10]||[],PRIV={};
   (YT.videos||[]).forEach(function(x){PRIV[x.id]=x.privacy});
   Object.keys(SH).forEach(function(k){if(SH[k].remake)delete SH[k]});
+  // The video (or first part) still to make public: its YouTube id, if the nightly upload has put it up.
+  function postId(s){var v=V[s]||{},ids=v.youtube_ids||{},up=v.uploaded_parts||[];
+    var f=(v.files||Object.keys(ids)).filter(function(f,i){return ids[f]&&up.indexOf(i+1)<0&&PRIV[ids[f]]!=='public'})[0];return f?ids[f]:''}
+  var STUDIO='https://studio.youtube.com/channel/'+((YT.channel||{}).id||'UCsevdCJ7hG1p_exXjerfqgA')+'/videos/upload?filter='+encodeURIComponent('[{"name":"VISIBILITY","value":["PRIVATE"]}]');
   function parts(s){return(IX[s]||{}).parts||[]}
   function pct(s){var e=IX[s];if(!e||!parts(s).length)return 0;if((e.note||'').indexOf('Complete')===0)return 100;var mm=/About (\d+)%/.exec(e.note||'');return mm?+mm[1]:0}
   function hours(s){return parts(s).reduce(function(a,p){return a+(p.d||0)},0)/3600}
@@ -104,7 +108,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
 
   // What a book needs from Kevin (red "Needs you" pill).
   function needs(s){var v=V[s],sh=SH[s],n=[];
-    if(v&&!v.remake&&!v.uploaded)n.push('Make the video public');
+    if(v&&!v.remake&&!v.uploaded&&postId(s))n.push('Make the video public');   // no YouTube id yet = the nightly upload hasn't taken it
     if(v&&v.remake&&v.old_on_youtube&&v.uploaded)n.push('Delete the old video');
     // Kevin's rule: a Short goes public once its Related video (the book's full video) is set, so both wait for that video.
     var full=v&&v.youtube_ids&&v.youtube_ids[(v.files||[])[0]],sd=sh&&SDONE[s]&&SDONE[s]>Date.parse(sh.made||0);
@@ -126,9 +130,9 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     else if(!n&&P<100){st='wait'}
     else if(P<100){st='rec';d=P+'%'+(rec[s]?' · '+esc(rec[s]):'')+'<div class="bar"><i style="width:'+P+'%"></i></div>'}
     else if(!v||(v.remake&&!v.uploaded)){st='vid';d=fmt(hours(s),1)+' h of audio'}
-    else if(!v.uploaded){st='post'}
+    else if(!v.uploaded){st='post';if(!postId(s))d='Goes up tonight (private)'}
     else{st='done'}
-    var u=(st==='rec'||st==='vid')?'/admin/farms.html':st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/';
+    var u=(st==='rec'||st==='vid')?'/admin/farms.html':st==='post'?(postId(s)?'https://studio.youtube.com/video/'+postId(s)+'/edit':STUDIO):st==='done'&&b.yt?b.yt:'https://boringassbooks.com/books/'+s+'/';
     G[st].push({b:b,d:d,P:P,u:u,n:nd});
     var sn=nd.filter(function(x){return/Short/.test(x)});
     if(sn.length)G.shorts.push({s:s,b:b,d:'<button class="sdone" data-s="'+esc(s)+'" title="Related video set and Short public">Done</button>',u:sh.youtube_id?'https://studio.youtube.com/video/'+sh.youtube_id+'/edit':u,n:sn});
@@ -149,7 +153,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});
     return'<details class="stage'+(st[3]?' you':'')+'"'+(st[0]!=='no'&&L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
       +'<div class="books">'+(L.length?L.map(function(x){if(x.sug)return sugRow(x);var ext=x.u.charAt(0)!=='/';
-        return'<a class="bk" href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube/.test(x.u)?'Open the Short in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
+        return'<a class="bk" href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
         +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
         +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
         +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
