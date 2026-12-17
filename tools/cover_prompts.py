@@ -69,21 +69,31 @@ def pending(B, today):
         date = f.name[:10]
         old = (today - datetime.date.fromisoformat(date)).days > 30
         s = f.read_text()
-        info = {}
-        for m in re.finditer(r'^\d+\.\s+\*\*(.+?)\*\*(?:,| by)\s+(.+?)\s+\((.*?)\)\.?\s*(.*)\n(?:[ \t]+(.+))?', s, re.M):
-            info[norm(m.group(1))] = (m.group(2).strip().rstrip(','), (m.group(3) + ('. ' + m.group(4).strip().rstrip('.') if m.group(4).strip() else '')).strip(), (m.group(5) or '').strip())
-        for m in re.finditer(r'Image \d of 5 \(([^)]+)\): (.*?)(?=\n\s*\n|\n```)', s, re.S):
+        scenes = {norm(m.group(1)): ' '.join(m.group(2).split())
+                  for m in re.finditer(r'Image \d of \d+ \(([^)]+)\): (.*?)(?=\n\s*\n|\n```)', s, re.S)}
+        # Each book: "N. **Title** by Author (year). Genre." then indented lines: the pitch, "Text: <url>".
+        for m in re.finditer(r'^\d+\.\s+\*\*(.+?)\*\*(?:,| by)\s+(.+?)\s+\((.*?)\)\.?[ \t]*(.*)\n((?:[ \t]+\S.*\n?)*)', s, re.M):
             t = m.group(1).strip(); k = norm(t); slug = slugify(t)
+            if norm(re.split(r'[:;(]', t)[0]) in have:   # "Kwaidan: Stories and..." is "Kwaidan" on the site
+                continue
             if k in have or k in seen or any(k.startswith(h) or h.startswith(k) for h in have if len(h) > 8):
                 continue
             seen.add(k)
             d = (dec.get(slug) or {}).get('d', '')
             if old and not d:
                 continue
-            a, yr, pitch = info.get(k) or next((v for kk, v in info.items() if kk.startswith(k) or k.startswith(kk)), ('', '', ''))
-            out.append({'t': t, 'a': a, 'slug': slug, 'info': yr, 'pitch': pitch,
-                        'scene': ' '.join(m.group(2).split()), 'date': date,
-                        'status': d or 'suggested'})
+            pitch, src = [], ''
+            for line in m.group(5).splitlines():
+                line = line.strip()
+                if re.match(r'(Text|Source):\s*\S', line):
+                    src = line.split(':', 1)[1].strip()
+                elif line:
+                    pitch.append(line)
+            g = m.group(4).strip().rstrip('.')
+            out.append({'t': t, 'a': m.group(2).strip().rstrip(','), 'slug': slug,
+                        'info': (m.group(3) + ('. ' + g if g else '')).strip(), 'pitch': ' '.join(pitch), 'src': src,
+                        'scene': scenes.get(k) or next((v for kk, v in scenes.items() if kk.startswith(k) or k.startswith(kk)), ''),
+                        'date': date, 'status': d or 'suggested'})
     # A rejected book whose suggestion file is gone still stays on the "Said no" list.
     for slug, x in dec.items():
         if x.get('d') == 'rejected' and norm(x['t']) not in seen and norm(x['t']) not in have:
@@ -128,7 +138,7 @@ def main():
         out.append('None right now.')
     for i, b in enumerate(need, 1):
         out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
-    pend = [x for x in pending(B, today) if x['status'] == 'approved']   # only books Kevin approved
+    pend = [x for x in pending(B, today) if x['status'] == 'approved' and x['scene']]   # only books Kevin approved
     out += ['', '', 'PART 2: APPROVED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
     if not pend:
         out.append('None right now.')

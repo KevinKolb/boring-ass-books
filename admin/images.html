@@ -132,7 +132,7 @@ document.getElementById('list').onclick=function(e){var b=e.target.closest('[dat
   b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
 document.getElementById('q').oninput=render;
 document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
-Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).filter(function(x){return!x.status||x.status==='approved'});D=r[3]||{};
+Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).filter(function(x){return(!x.status||x.status==='approved')&&x.scene});D=r[3]||{};
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];P=r[1];
   document.getElementById('std').textContent=P.header;
   BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:''});
