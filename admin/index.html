@@ -170,13 +170,12 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length,nb=nf-quiet.filter(function(w){return farms[w]}).length;   // busy = farms with a job that aren't quiet (a quiet idle farm isn't one of nf)
-  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],[nb+idle.length,'Farms running'+(idle.length?' ('+nb+' busy, '+idle.length+' idle: '+idle.join(', ')+')':''),'/admin/farms.html']]
-    .concat(quiet.length?[[quiet.length,(quiet.length>1?'Farms quiet: ':'Farm quiet: ')+quiet.join(', '),'/admin/farms.html','bad']]:[])
-    .concat([[vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
+  var B=[[BOOKS.length,'Books'],[live,'Live on the site'],[fmt(hrs,0),'Hours of audio'],   // Kevin (2026-12-17): no farm stats on BAB Admin; they live on the Farms page
+    [vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'Subscribers'],
     [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print'],
     [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
     [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
-    [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']]);
+    [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']];
   $('badges').innerHTML=B.map(function(x){var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}).join('');
   $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
