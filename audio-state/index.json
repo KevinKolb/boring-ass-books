@@ -11206,21 +11206,22 @@
     "r": "audio/les-mis-rables/280.mp3",
     "d": 485.203,
     "t": "BOOK ELEVENTH.--THE ATOM FRATERNIZES WITH THE HURRICANE, CHAPTER I--SOME EXPLANATIONS WITH REGARD TO THE ORIGIN OF GAVROCHE'S POETRY. THE INFLUENCE OF AN ACADEMICIAN ON THIS POETRY"
+   },
+   {
+    "r": "audio/les-mis-rables/281.mp3",
+    "d": 638.841,
+    "t": "CHAPTER II--GAVROCHE ON THE MARCH"
+   },
+   {
+    "r": "audio/les-mis-rables/282.mp3",
+    "d": 320.003,
+    "t": "CHAPTER III--JUST INDIGNATION OF A HAIR-DRESSER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2708.6,
-  "note": "About 73% of the book is recorded so far (through BOOK ELEVENTH.--THE ATOM FRATERNIZES WITH THE HURRICANE, CHAPTER I--SOME EXPLANATIONS WITH REGARD TO THE ORIGIN OF GAVROCHE'S POETRY. THE INFLUENCE OF AN ACADEMICIAN ON THIS POETRY). One more chapter is added every 12 hours.",
-  "ahead": {
-   "282": {
-    "r": "audio/les-mis-rables/282.mp3",
-    "d": 320.003,
-    "t": "CHAPTER III--JUST INDIGNATION OF A HAIR-DRESSER",
-    "s": 9797,
-    "e": 9822
-   }
-  }
+  "size_mb": 2716.4,
+  "note": "About 73% of the book is recorded so far (through CHAPTER III--JUST INDIGNATION OF A HAIR-DRESSER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
