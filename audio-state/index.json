@@ -11466,12 +11466,17 @@
     "r": "audio/les-mis-rables/332.mp3",
     "d": 731.801,
     "t": "CHAPTER XXII--FOOT TO FOOT"
+   },
+   {
+    "r": "audio/les-mis-rables/333.mp3",
+    "d": 660.541,
+    "t": "CHAPTER XXIII--ORESTES FASTING AND PYLADES DRUNK"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3137.6,
-  "note": "About 86% of the book is recorded so far (through CHAPTER XXII--FOOT TO FOOT). One more chapter is added every 12 hours."
+  "size_mb": 3145.6,
+  "note": "About 86% of the book is recorded so far (through CHAPTER XXIII--ORESTES FASTING AND PYLADES DRUNK). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
