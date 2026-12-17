@@ -11510,8 +11510,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3204.6,
-  "note": "About 87% of the book is recorded so far (through CHAPTER VI--FUTURE PROGRESS). One more chapter is added every 12 hours."
+  "size_mb": 3210.2,
+  "note": "About 87% of the book is recorded so far (through CHAPTER VI--FUTURE PROGRESS). One more chapter is added every 12 hours.",
+  "ahead": {
+   "342": {
+    "r": "audio/les-mis-rables/342.mp3",
+    "d": 454.638,
+    "t": "CHAPTER II--EXPLANATION",
+    "s": 11634,
+    "e": 11649
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
