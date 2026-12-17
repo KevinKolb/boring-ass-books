@@ -11355,8 +11355,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2932.0,
-  "note": "About 80% of the book is recorded so far (through CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL). One more chapter is added every 12 hours."
+  "size_mb": 2934.3,
+  "note": "About 80% of the book is recorded so far (through CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL). One more chapter is added every 12 hours.",
+  "ahead": {
+   "311": {
+    "r": "audio/les-mis-rables/311.mp3",
+    "d": 180.254,
+    "t": "CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE",
+    "s": 10793,
+    "e": 10801
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
