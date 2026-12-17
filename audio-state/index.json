@@ -11656,12 +11656,17 @@
     "r": "audio/les-mis-rables/370.mp3",
     "d": 534.37,
     "t": "CHAPTER II--ANOTHER STEP BACKWARDS"
+   },
+   {
+    "r": "audio/les-mis-rables/371.mp3",
+    "d": 881.186,
+    "t": "CHAPTER III--THEY RECALL THE GARDEN OF THE RUE PLUMET"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3569.9,
-  "note": "About 96% of the book is recorded so far (through CHAPTER II--ANOTHER STEP BACKWARDS). One more chapter is added every 12 hours."
+  "size_mb": 3580.6,
+  "note": "About 97% of the book is recorded so far (through CHAPTER III--THEY RECALL THE GARDEN OF THE RUE PLUMET). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
