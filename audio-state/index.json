@@ -11431,21 +11431,22 @@
     "r": "audio/les-mis-rables/325.mp3",
     "d": 589.181,
     "t": "CHAPTER XV--GAVROCHE OUTSIDE"
+   },
+   {
+    "r": "audio/les-mis-rables/326.mp3",
+    "d": 1746.066,
+    "t": "CHAPTER XVI--HOW FROM A BROTHER ONE BECOMES A FATHER"
+   },
+   {
+    "r": "audio/les-mis-rables/327.mp3",
+    "d": 328.595,
+    "t": "CHAPTER XVII--MORTUUS PATER FILIUM MORITURUM EXPECTAT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3058.3,
-  "note": "About 83% of the book is recorded so far (through CHAPTER XV--GAVROCHE OUTSIDE). One more chapter is added every 12 hours.",
-  "ahead": {
-   "327": {
-    "r": "audio/les-mis-rables/327.mp3",
-    "d": 328.595,
-    "t": "CHAPTER XVII--MORTUUS PATER FILIUM MORITURUM EXPECTAT",
-    "s": 11237,
-    "e": 11254
-   }
-  }
+  "size_mb": 3079.3,
+  "note": "About 84% of the book is recorded so far (through CHAPTER XVII--MORTUUS PATER FILIUM MORITURUM EXPECTAT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
