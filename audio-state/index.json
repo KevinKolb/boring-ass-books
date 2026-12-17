@@ -11495,8 +11495,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3178.8,
-  "note": "About 86% of the book is recorded so far (through CHAPTER III--BRUNESEAU). One more chapter is added every 12 hours."
+  "size_mb": 3182.1,
+  "note": "About 86% of the book is recorded so far (through CHAPTER III--BRUNESEAU). One more chapter is added every 12 hours.",
+  "ahead": {
+   "339": {
+    "r": "audio/les-mis-rables/339.mp3",
+    "d": 270.393,
+    "t": "CHAPTER V--PRESENT PROGRESS",
+    "s": 11587,
+    "e": 11592
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
