@@ -103,6 +103,10 @@ def read_data_api(out, vids, books):
                       'videos': int(st.get('videoCount', 0))}
     uploads = ch['contentDetails']['relatedPlaylists']['uploads']
     ids = [it['contentDetails']['videoId'] for it in pages('playlistItems', {'part': 'contentDetails', 'playlistId': uploads})]
+    # The uploads playlist can leave videos out (2026-12-17: 5 public Shorts were missing), so also ask for
+    # every video and Short we uploaded ourselves (videos.json / shorts.json). Deleted ones just don't come back.
+    seen = set(ids)
+    ids += [k for k in books if k not in seen]
 
     for i in range(0, len(ids), 50):
         j = data('videos', {'part': 'snippet,contentDetails,statistics,status', 'id': ','.join(ids[i:i + 50])})
