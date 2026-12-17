@@ -11635,8 +11635,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3490.0,
-  "note": "About 94% of the book is recorded so far (through CHAPTER IV--THE IMMORTAL LIVER 68). One more chapter is added every 12 hours."
+  "size_mb": 3495.1,
+  "note": "About 94% of the book is recorded so far (through CHAPTER IV--THE IMMORTAL LIVER 68). One more chapter is added every 12 hours.",
+  "ahead": {
+   "367": {
+    "r": "audio/les-mis-rables/367.mp3",
+    "d": 413.797,
+    "t": "CHAPTER I--THE SEVENTH CIRCLE AND THE EIGHTH HEAVEN (continued)",
+    "s": 12694,
+    "e": 12714
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
