@@ -11596,28 +11596,27 @@
     "r": "audio/les-mis-rables/358.mp3",
     "d": 260.498,
     "t": "CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY"
+   },
+   {
+    "r": "audio/les-mis-rables/359.mp3",
+    "d": 1756.371,
+    "t": "CHAPTER VI--THE TWO OLD MEN DO EVERYTHING, EACH ONE AFTER HIS OWN FASHION, TO RENDER COSETTE HAPPY"
+   },
+   {
+    "r": "audio/les-mis-rables/360.mp3",
+    "d": 497.454,
+    "t": "CHAPTER VII--THE EFFECTS OF DREAMS MINGLED WITH HAPPINESS"
+   },
+   {
+    "r": "audio/les-mis-rables/361.mp3",
+    "d": 863.049,
+    "t": "CHAPTER VIII--TWO MEN IMPOSSIBLE TO FIND"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3406.0,
-  "note": "About 91% of the book is recorded so far (through CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY). One more chapter is added every 12 hours.",
-  "ahead": {
-   "360": {
-    "r": "audio/les-mis-rables/360.mp3",
-    "d": 497.454,
-    "t": "CHAPTER VII--THE EFFECTS OF DREAMS MINGLED WITH HAPPINESS",
-    "s": 12239,
-    "e": 12253
-   },
-   "361": {
-    "r": "audio/les-mis-rables/361.mp3",
-    "d": 863.049,
-    "t": "CHAPTER VIII--TWO MEN IMPOSSIBLE TO FIND",
-    "s": 12253,
-    "e": 12296
-   }
-  }
+  "size_mb": 3427.2,
+  "note": "About 92% of the book is recorded so far (through CHAPTER VIII--TWO MEN IMPOSSIBLE TO FIND). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
