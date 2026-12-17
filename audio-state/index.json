@@ -11061,12 +11061,17 @@
     "r": "audio/les-mis-rables/251.mp3",
     "d": 350.094,
     "t": "BOOK FIFTH.--THE END OF WHICH DOES NOT RESEMBLE THE BEGINNING, CHAPTER I--SOLITUDE AND THE BARRACKS COMBINED"
+   },
+   {
+    "r": "audio/les-mis-rables/252.mp3",
+    "d": 643.571,
+    "t": "CHAPTER II--COSETTE'S APPREHENSIONS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2338.8,
-  "note": "About 62% of the book is recorded so far (through BOOK FIFTH.--THE END OF WHICH DOES NOT RESEMBLE THE BEGINNING, CHAPTER I--SOLITUDE AND THE BARRACKS COMBINED). One more chapter is added every 12 hours."
+  "size_mb": 2346.6,
+  "note": "About 62% of the book is recorded so far (through CHAPTER II--COSETTE'S APPREHENSIONS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
