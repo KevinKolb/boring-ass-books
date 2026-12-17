@@ -11361,21 +11361,22 @@
     "r": "audio/les-mis-rables/311.mp3",
     "d": 180.254,
     "t": "CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE"
+   },
+   {
+    "r": "audio/les-mis-rables/312.mp3",
+    "d": 639.337,
+    "t": "LONG LIVE THE PEOPLES!"
+   },
+   {
+    "r": "audio/les-mis-rables/313.mp3",
+    "d": 334.265,
+    "t": "CHAPTER III--LIGHT AND SHADOW"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2957.9,
-  "note": "About 81% of the book is recorded so far (through CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE). One more chapter is added every 12 hours.",
-  "ahead": {
-   "313": {
-    "r": "audio/les-mis-rables/313.mp3",
-    "d": 334.265,
-    "t": "CHAPTER III--LIGHT AND SHADOW",
-    "s": 10826,
-    "e": 10841
-   }
-  }
+  "size_mb": 2965.7,
+  "note": "About 81% of the book is recorded so far (through CHAPTER III--LIGHT AND SHADOW). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
