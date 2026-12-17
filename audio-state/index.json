@@ -11590,8 +11590,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3373.5,
-  "note": "About 91% of the book is recorded so far (through CHAPTER III--MARIUS ATTACKED). One more chapter is added every 12 hours."
+  "size_mb": 3376.7,
+  "note": "About 91% of the book is recorded so far (through CHAPTER III--MARIUS ATTACKED). One more chapter is added every 12 hours.",
+  "ahead": {
+   "358": {
+    "r": "audio/les-mis-rables/358.mp3",
+    "d": 260.498,
+    "t": "CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY",
+    "s": 12198,
+    "e": 12204
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
