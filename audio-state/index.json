@@ -11491,21 +11491,22 @@
     "r": "audio/les-mis-rables/337.mp3",
     "d": 626.905,
     "t": "CHAPTER III--BRUNESEAU"
+   },
+   {
+    "r": "audio/les-mis-rables/338.mp3",
+    "d": 801.543,
+    "t": "CHAPTER IV"
+   },
+   {
+    "r": "audio/les-mis-rables/339.mp3",
+    "d": 270.393,
+    "t": "CHAPTER V--PRESENT PROGRESS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3182.1,
-  "note": "About 86% of the book is recorded so far (through CHAPTER III--BRUNESEAU). One more chapter is added every 12 hours.",
-  "ahead": {
-   "339": {
-    "r": "audio/les-mis-rables/339.mp3",
-    "d": 270.393,
-    "t": "CHAPTER V--PRESENT PROGRESS",
-    "s": 11587,
-    "e": 11592
-   }
-  }
+  "size_mb": 3191.8,
+  "note": "About 87% of the book is recorded so far (through CHAPTER V--PRESENT PROGRESS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
