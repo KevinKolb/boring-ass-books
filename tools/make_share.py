@@ -48,6 +48,59 @@ def books():
     return json.loads(re.search(r'const BOOKS=(\[.*?\]);\n', s, re.S).group(1))
 
 
+_SNAPS = None
+
+
+def snapshots():
+    """Each book's popup as the home page draws it (tools/snap_popups.py saves them)."""
+    global _SNAPS
+    if _SNAPS is None:
+        f = os.path.join(ROOT, 'tools', 'popup-snapshots.json')
+        _SNAPS = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    return _SNAPS
+
+
+def site_css():
+    """The home page's own stylesheet, so a book page looks exactly like the popup and follows its changes."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    return re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+
+
+# Where each popup button goes from a book page (the home page runs these in place).
+ACT_TO = {'listenfull': 'listen', 'listen': 'listen', 'sample': 'listen', 'read': 'read'}
+
+
+def popup_html(snap, sl):
+    """A saved popup made fit for a page at /books/<slug>/: links work without the home page's script."""
+    h = re.sub(r'\s+onerror="[^"]*"', '', snap)
+    h = re.sub(r'\b(src|href)="(?!https?:|/|#|mailto:|data:)', r'\1="/', h)
+
+    def fix(m):
+        tag = m.group(0)
+        act = re.search(r'data-act="([^"]*)"', tag)
+        if act and 'href="#"' in tag:
+            tag = tag.replace('href="#"', f'href="/#{ACT_TO.get(act.group(1), "book")}/{sl}"')
+        return tag
+    return re.sub(r'<a\b[^>]*>', fix, h)
+
+
+POPUP_CSS = """dialog#dlg[open]{position:relative;inset:auto;display:block;margin:32px auto;max-height:none;overflow:visible;z-index:1}
+@media(max-width:700px){dialog#dlg[open]{margin:0;height:auto;max-height:none;min-height:100vh;min-height:100dvh}}
+a.dx{display:grid;place-items:center;text-decoration:none}
+.bx{padding:8px 36px 30px;color:#cfd3dc}
+.bx section{padding:22px 0 6px;border-top:1px solid var(--line);margin-top:16px}
+.bx h2{font:700 1.35rem/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#fff6e0}
+.bx .ch{columns:2 240px;column-gap:32px;padding-left:22px;margin:0}.bx .ch li{break-inside:avoid;margin:3px 0}.bx .ch span{color:var(--mute);font-size:.85rem;margin-left:6px}
+.bx .shelf{color:var(--mute);font-size:.92rem;margin:16px 0 0}.bx .shelf a{color:var(--gold);margin-right:10px}
+.bx .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.bx .grid a{display:flex;gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);text-decoration:none;color:var(--ink);height:100%}
+.bx .grid img{width:60px;height:90px;object-fit:cover;border-radius:4px;flex:none}
+.bx .grid b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.02rem;line-height:1.2}
+.bx .grid small{display:block;color:var(--gold);margin:3px 0}.bx .grid p{margin:0;color:var(--mute);font-size:.84rem;line-height:1.4}
+.bx .about{color:var(--mute);font-size:.85rem}
+@media(max-width:700px){.bx{padding:6px 18px 28px}}"""
+
+
 def fraunces(size, wght=700, opsz=None):
     f = ImageFont.truetype(os.path.join(FONTS, 'Fraunces.ttf'), size)
     f.set_variation_by_axes([min(144, opsz or size), wght, 0, 0])
@@ -187,7 +240,10 @@ def card(b, sl):
 def page(b, sl, img_bytes, rec=None):
     """The book's page. Published books get a real page that search engines and AI assistants can read
     (Kevin, 2026-12-11: help people find the site on Google), with a big Listen button into the player.
-    Books not on the site yet keep the old tiny page: noindex, and straight on to /#book/<slug>."""
+    Books not on the site yet keep the old tiny page: noindex, and straight on to /#book/<slug>.
+    Kevin (2026-12-17): people go straight on to the book's popup (/#book/<slug>) on every book page; what
+    link previews, search engines and browsers without JavaScript see is a copy of that popup
+    (tools/snap_popups.py), with the chapter list and related books under it."""
     rec = seo.audio() if rec is None else rec
     e = lambda s: html.escape(s, quote=True)
     url = f'{SITE}/books/{sl}/'
@@ -279,6 +335,32 @@ def page(b, sl, img_bytes, rec=None):
             {'@type': 'ListItem', 'position': 1, 'name': 'Boring Ass Books', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'All books', 'item': SITE + '/books/'},
             {'@type': 'ListItem', 'position': 3, 'name': b['t'], 'item': url}]}]}
+
+    snap = snapshots().get(sl)
+    if snap:
+        about = f'<p class="about">{e(seo.ABOUT)}</p>'
+        return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>location.replace("/#book/{sl}")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Made by tools/make_share.py from the home page's popup (tools/snap_popups.py). Edit those, not this file. -->
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+{seo.HEAD_COMMON}
+{og}
+{seo.ld(data)}
+<style>{site_css()}
+{POPUP_CSS}</style>
+</head>
+<body>
+<dialog id="dlg" open aria-labelledby="dtitle"><a class="dx" href="/" aria-label="All books">&times;</a><div id="dbody">{popup_html(snap, sl)}
+<div class="bx">{chapters}{shelf}{more_html}{about}</div></div></dialog>
+</body>
+</html>
+'''
 
     return f'''<!doctype html>
 <html lang="en">
