@@ -11600,8 +11600,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3389.4,
-  "note": "About 91% of the book is recorded so far (through CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY). One more chapter is added every 12 hours."
+  "size_mb": 3395.5,
+  "note": "About 91% of the book is recorded so far (through CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY). One more chapter is added every 12 hours.",
+  "ahead": {
+   "360": {
+    "r": "audio/les-mis-rables/360.mp3",
+    "d": 497.454,
+    "t": "CHAPTER VII--THE EFFECTS OF DREAMS MINGLED WITH HAPPINESS",
+    "s": 12239,
+    "e": 12253
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
