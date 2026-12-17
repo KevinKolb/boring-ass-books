@@ -10966,12 +10966,17 @@
     "r": "audio/les-mis-rables/232.mp3",
     "d": 1564.535,
     "t": "CHAPTER III--LOUIS PHILIPPE"
+   },
+   {
+    "r": "audio/les-mis-rables/233.mp3",
+    "d": 1538.834,
+    "t": "CHAPTER IV--CRACKS BENEATH THE FOUNDATION"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2111.0,
-  "note": "About 57% of the book is recorded so far (through CHAPTER III--LOUIS PHILIPPE). One more chapter is added every 12 hours."
+  "size_mb": 2129.6,
+  "note": "About 57% of the book is recorded so far (through CHAPTER IV--CRACKS BENEATH THE FOUNDATION). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
