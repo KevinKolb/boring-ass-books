@@ -8,6 +8,10 @@ Usage:
                                              (in youtube/shorts.json)
   python3 tools/make_short.py --all          every published book with audio
   add --list to print the books instead of making them
+  add --instagram for the Instagram Reel version (tools/reels.py, workflow "Instagram Reels"): the same clip,
+                but the end card says "Tap the link in our bio" instead of pointing to the YouTube channel, the
+                files are <slug>-reel.mp4/.json, the text is an Instagram caption, and --pending reads
+                instagram/reels.json. The bio link is boringassbooks.com/ig/, a page of every book with a Reel.
 
 For each book, in --out (default shorts/):
   <slug>-short.mp4    1080x1920, about a minute: the cover under "Can't sleep?", the book's one-line hook and
@@ -35,6 +39,7 @@ SITE = "boringassbooks.com"
 # YouTube's buttons cover the right edge and the bottom (title, channel, comments), and the
 # search bar the top, so everything that matters stays between these lines.
 TOP, BOTTOM, SIDE = 210, 1540, 70
+INSTAGRAM = False                  # --instagram: make the Instagram Reel version
 
 
 def in_season(b, today=None):
@@ -155,8 +160,8 @@ def end_frame(b, sl, cover, hrs, complete):
     y += 50 + ch + 70
     d.text((W / 2, y), "Listen at", font=share.inter(42, 500), fill=share.INK, anchor="ma")
     d.text((W / 2, y + 62), SITE, font=share.inter(62, 700), fill=share.GOLD, anchor="ma")
-    d.text((W / 2, y + 170), "Full-length sleep videos on this channel", font=share.inter(36, 400),
-           fill=share.MUTE, anchor="ma")
+    d.text((W / 2, y + 170), "Tap the link in our bio" if INSTAGRAM else "Full-length sleep videos on this channel",
+           font=share.inter(36, 400), fill=share.MUTE, anchor="ma")
     return im.convert("RGB")
 
 
@@ -180,6 +185,20 @@ def paste_text(b, sl, hrs, complete, amb):
     tags = ", ".join([b["t"], b["a"], "audiobook", "sleep audiobook", "bedtime story", "can't sleep",
                       "audiobook for sleep", "shorts", "public domain", "boring books for sleep"])
     return {"title": title, "description": desc, "tags": tags}
+
+
+def reel_caption(b, sl, hrs, complete, amb):
+    """The Instagram caption. Links in captions aren't clickable on Instagram, so it points to the bio link
+    (boringassbooks.com/ig/, every book with a Reel) and also spells out the book's own address."""
+    whole = ("The whole audiobook (%s)" % hours_text(hrs)) if complete else "The audiobook (more is recorded every day)"
+    cap = "\n".join([
+        "Can't sleep? The opening of %s by %s, read slowly, with %s in the background." % (b["t"], b["a"], yt.amb_prose(amb)), "",
+        b.get("h", ""), "",
+        "%s is on our website: tap the link in our bio and pick %s." % (whole, b["t"]),
+        "Or type %s/books/%s" % (SITE, sl), "",
+        "The narration is AI-generated. The text is in the public domain.", "",
+        "#sleep #audiobook #bedtimestory #insomnia #bookstagram"])
+    return {"caption": cap}
 
 
 def video_ambience(slug):
@@ -233,7 +252,8 @@ def make(sl, b, st, out, amb, seconds, tmp):
           "[4:v]scale=%d:%d,fps=%d,trim=duration=%.2f,setpts=PTS-STARTPTS[e];"
           "[a][e]xfade=transition=fade:duration=1:offset=%.2f,format=yuv420p[v]"
           % (W * 2, H * 2, frames, frames, W, H, FPS, main_len + 1, W, H, FPS, END, main_len))
-    mp4 = os.path.join(out, sl + "-short.mp4")
+    kind = "-reel" if INSTAGRAM else "-short"
+    mp4 = os.path.join(out, sl + kind + ".mp4")
     yt.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist,
             "-f", "concat", "-safe", "0", "-i", alist,
             "-stream_loop", "-1", "-i", ambwav,
@@ -242,8 +262,9 @@ def make(sl, b, st, out, amb, seconds, tmp):
             "-filter_complex", vf + ";" + af,
             "-map", "[v]", "-map", "[o]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % seconds, "-movflags", "+faststart", mp4])
-    info = dict(paste_text(b, sl, hrs, complete, amb), ambience=amb, seconds=round(seconds, 1))
-    json.dump(info, open(os.path.join(out, sl + "-short.json"), "w"), indent=1)
+    text = reel_caption(b, sl, hrs, complete, amb) if INSTAGRAM else paste_text(b, sl, hrs, complete, amb)
+    info = dict(text, ambience=amb, seconds=round(seconds, 1), t=b["t"], a=b["a"], cover=b["cover"])
+    json.dump(info, open(os.path.join(out, sl + kind + ".json"), "w"), indent=1)
     print("made", mp4, flush=True)
     return info
 
@@ -257,7 +278,10 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--list", action="store_true", help="only print the slugs that would be made")
+    ap.add_argument("--instagram", action="store_true", help="make the Instagram Reel version")
     a = ap.parse_args()
+    global INSTAGRAM
+    INSTAGRAM = a.instagram
     bk = books()
     idx = json.load(open(os.path.join(ROOT, "audio-state", "index.json")))
     have = [s for s in bk if (idx.get(s) or {}).get("parts")]
@@ -265,7 +289,8 @@ def main():
         slugs = have
     elif a.pending:
         try:
-            done = json.load(open(os.path.join(ROOT, "youtube", "shorts.json")))
+            done = json.load(open(os.path.join(ROOT, "instagram" if a.instagram else "youtube",
+                                               "reels.json" if a.instagram else "shorts.json")))
         except (OSError, ValueError):
             done = {}
         slugs = [s for s in have if s not in done or done[s].get("remake")]
