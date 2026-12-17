@@ -11306,12 +11306,17 @@
     "r": "audio/les-mis-rables/300.mp3",
     "d": 530.259,
     "t": "CHAPTER II--THE FLAG: ACT SECOND"
+   },
+   {
+    "r": "audio/les-mis-rables/301.mp3",
+    "d": 226.313,
+    "t": "CHAPTER III--GAVROCHE WOULD HAVE DONE BETTER TO ACCEPT ENJOLRAS' CARBINE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2854.6,
-  "note": "About 77% of the book is recorded so far (through CHAPTER II--THE FLAG: ACT SECOND). One more chapter is added every 12 hours."
+  "size_mb": 2857.4,
+  "note": "About 77% of the book is recorded so far (through CHAPTER III--GAVROCHE WOULD HAVE DONE BETTER TO ACCEPT ENJOLRAS' CARBINE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
