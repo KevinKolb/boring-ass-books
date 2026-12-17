@@ -758,7 +758,7 @@
    "les-mis-rables-part8.mp4"
   ],
   "made": "2026-12-17",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "les-mis-rables-part1.mp4": {
     "title": "Les Mis\u00e9rables (Part 1 of 8) by Victor Hugo | Audiobook for Sleep | Night train",
@@ -801,17 +801,6 @@
     "tags": "Les Mis\u00e9rables, Victor Hugo, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, french, historical, epic"
    }
   },
-  "download": {
-   "les-mis-rables-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part1.mp4",
-   "les-mis-rables-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part2.mp4",
-   "les-mis-rables-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part3.mp4",
-   "les-mis-rables-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part4.mp4",
-   "les-mis-rables-part5.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part5.mp4",
-   "les-mis-rables-part6.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part6.mp4",
-   "les-mis-rables-part7.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part7.mp4",
-   "les-mis-rables-part8.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part8.mp4",
-   "Les-Miserables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/Les-Miserables.jpg"
-  },
   "thumbnail": "Les-Miserables.jpg",
   "youtube_ids": {
    "les-mis-rables-part1.mp4": "Fq5prpZ5ysA",
@@ -820,8 +809,11 @@
    "les-mis-rables-part4.mp4": "DFHmCuw5jPg",
    "les-mis-rables-part5.mp4": "e3qUJkqNhEo",
    "les-mis-rables-part6.mp4": "j5UKdbLwUqo",
-   "les-mis-rables-part7.mp4": "LTQG03KfdI8"
-  }
+   "les-mis-rables-part7.mp4": "LTQG03KfdI8",
+   "les-mis-rables-part8.mp4": "od2WrIOH028"
+  },
+  "uploaded_on": "2026-12-17",
+  "private": true
  },
  "little-women": {
   "computer": "HP_840_G10",
