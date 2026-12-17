@@ -11681,35 +11681,32 @@
     "r": "audio/les-mis-rables/375.mp3",
     "d": 551.605,
     "t": "CHAPTER III--A PEN IS HEAVY TO THE MAN WHO LIFTED THE FAUCHELEVENT'S CART"
+   },
+   {
+    "r": "audio/les-mis-rables/376.mp3",
+    "d": 3255.062,
+    "t": "CHAPTER IV--A BOTTLE OF INK WHICH ONLY SUCCEEDED IN WHITENING"
+   },
+   {
+    "r": "audio/les-mis-rables/377.mp3",
+    "d": 537.914,
+    "t": "CHAPTER IV--A BOTTLE OF INK WHICH ONLY SUCCEEDED IN WHITENING (continued)"
+   },
+   {
+    "r": "audio/les-mis-rables/378.mp3",
+    "d": 1961.442,
+    "t": "CHAPTER V--A NIGHT BEHIND WHICH THERE IS DAY"
+   },
+   {
+    "r": "audio/les-mis-rables/379.mp3",
+    "d": 157.065,
+    "t": "CHAPTER VI--THE GRASS COVERS AND THE RAIN EFFACES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3633.5,
-  "note": "About 97% of the book is recorded so far (through CHAPTER III--A PEN IS HEAVY TO THE MAN WHO LIFTED THE FAUCHELEVENT'S CART). One more chapter is added every 12 hours.",
-  "ahead": {
-   "377": {
-    "r": "audio/les-mis-rables/377.mp3",
-    "d": 537.914,
-    "t": "CHAPTER IV--A BOTTLE OF INK WHICH ONLY SUCCEEDED IN WHITENING (continued)",
-    "s": 13205,
-    "e": 13238
-   },
-   "378": {
-    "r": "audio/les-mis-rables/378.mp3",
-    "d": 1961.442,
-    "t": "CHAPTER V--A NIGHT BEHIND WHICH THERE IS DAY",
-    "s": 13238,
-    "e": 13365
-   },
-   "379": {
-    "r": "audio/les-mis-rables/379.mp3",
-    "d": 157.065,
-    "t": "CHAPTER VI--THE GRASS COVERS AND THE RAIN EFFACES",
-    "s": 13365,
-    "e": 13371
-   }
-  }
+  "size_mb": 3672.7,
+  "note": "About 100% of the book is recorded so far (through CHAPTER VI--THE GRASS COVERS AND THE RAIN EFFACES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
