@@ -11066,12 +11066,17 @@
     "r": "audio/les-mis-rables/252.mp3",
     "d": 643.571,
     "t": "CHAPTER II--COSETTE'S APPREHENSIONS"
+   },
+   {
+    "r": "audio/les-mis-rables/253.mp3",
+    "d": 569.955,
+    "t": "CHAPTER III--ENRICHED WITH COMMENTARIES BY TOUSSAINT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2346.6,
-  "note": "About 62% of the book is recorded so far (through CHAPTER II--COSETTE'S APPREHENSIONS). One more chapter is added every 12 hours."
+  "size_mb": 2353.5,
+  "note": "About 63% of the book is recorded so far (through CHAPTER III--ENRICHED WITH COMMENTARIES BY TOUSSAINT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
