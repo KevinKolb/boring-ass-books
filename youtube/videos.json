@@ -52,7 +52,7 @@
    "a-little-princess.mp4"
   ],
   "made": "2026-12-16",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-little-princess.mp4": {
     "title": "A Little Princess by Frances Hodgson Burnett | Full Audiobook for Sleep | Ocean waves | Black Screen",
@@ -60,11 +60,12 @@
     "tags": "A Little Princess, Frances Hodgson Burnett, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, children, cozy, london"
    }
   },
-  "download": {
-   "a-little-princess.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-little-princess/a-little-princess.mp4",
-   "A-Little-Princess.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-little-princess/A-Little-Princess.jpg"
+  "thumbnail": "A-Little-Princess.jpg",
+  "youtube_ids": {
+   "a-little-princess.mp4": "_Tw5vJGp0ic"
   },
-  "thumbnail": "A-Little-Princess.jpg"
+  "uploaded_on": "2026-12-17",
+  "private": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
