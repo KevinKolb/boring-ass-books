@@ -812,7 +812,10 @@
    "les-mis-rables-part8.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/les-mis-rables-part8.mp4",
    "Les-Miserables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-les-mis-rables/Les-Miserables.jpg"
   },
-  "thumbnail": "Les-Miserables.jpg"
+  "thumbnail": "Les-Miserables.jpg",
+  "youtube_ids": {
+   "les-mis-rables-part1.mp4": "Fq5prpZ5ysA"
+  }
  },
  "little-women": {
   "computer": "HP_840_G10",
