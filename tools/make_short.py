@@ -186,6 +186,24 @@ def ig_end_frame(b, sl, cover, hrs, complete):
     return im.convert("RGB")
 
 
+def story_frame(b, sl, cover, complete):
+    """A 9:16 Instagram Story picture for the book. Kevin adds a Link sticker (boringassbooks.com/books/<slug>/) in the
+    empty band above the bottom; Instagram's own buttons cover the top ~250 and bottom ~250 px."""
+    im = backdrop(cover, sl + "-story")
+    d = ImageDraw.Draw(im)
+    brand(im, d, 270)
+    d.text((W / 2, 370), "Can't sleep?", font=share.fraunces(96, 700), fill=share.INK, anchor="ma")
+    ch = 700
+    im = paste_cover(im, cover, ch, W // 2, 520)
+    d = ImageDraw.Draw(im)
+    f, lines, s = share.fit(d, b["h"], lambda s: share.inter(s, 400), range(38, 26, -2), W - 2 * SIDE, 2)
+    y = centered(d, lines, f, 520 + ch + 40, share.MUTE, round(s * 1.3))
+    d.text((W / 2, max(y + 30, 1380)), ("The whole audiobook, read slowly" if complete else "Read slowly, more every day"),
+           font=share.inter(42, 600), fill=share.GOLD, anchor="ma")
+    d.text((W / 2, max(y + 30, 1380) + 64), "Tap the link below  \u2193", font=share.inter(36, 500), fill=share.INK, anchor="ma")
+    return im.convert("RGB")
+
+
 def end_frame(b, sl, cover, hrs, complete):
     im = backdrop(cover, sl + "-end")
     d = ImageDraw.Draw(im)
@@ -304,6 +322,8 @@ def make(sl, b, st, out, amb, seconds, tmp):
             "-filter_complex", vf + ";" + af,
             "-map", "[v]", "-map", "[o]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % seconds, "-movflags", "+faststart", mp4])
+    if INSTAGRAM:
+        story_frame(b, sl, cover, complete).save(os.path.join(out, sl + "-story.jpg"), quality=90)
     text = reel_caption(b, sl, hrs, complete, amb) if INSTAGRAM else paste_text(b, sl, hrs, complete, amb)
     info = dict(text, ambience=amb, seconds=round(seconds, 1), t=b["t"], a=b["a"], cover=b["cover"])
     json.dump(info, open(os.path.join(out, sl + kind + ".json"), "w"), indent=1)
