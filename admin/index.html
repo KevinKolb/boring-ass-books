@@ -32,7 +32,7 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .noimg{width:32px;height:48px;border-radius:4px;background:var(--deep);border:1px dashed var(--line2);flex:none}
 @media(max-width:600px){.badges{grid-template-columns:repeat(3,1fr);gap:8px}.badge{padding:10px}.badge b{font-size:22px}.badge span{font-size:11.5px}.bk .d{font-size:12px}}
 .crumbs a+span+a+span+a{margin-left:0}
-@media(max-width:600px){.crumbs{gap:6px}.crumbs a+span+a{padding:5px 10px;font-size:13px;white-space:nowrap}.crumbs a:first-child{font-size:15px}}
+@media(max-width:600px){.crumbs{gap:6px;flex-wrap:wrap;row-gap:8px}.crumbs a+span+a{padding:5px 10px;font-size:13px;white-space:nowrap;margin-left:0}.crumbs a:first-child{font-size:15px;flex-basis:100%}}
 .sdone{font:600 12px var(--sans);color:#1a1405;background:var(--gold);border:0;border-radius:999px;padding:6px 14px;margin-left:8px;cursor:pointer}.sdone:disabled{opacity:.6;cursor:default}
 .smsg{display:block;color:var(--mute);font-size:12px;margin-top:4px;white-space:normal}
 #keybox{margin:0 0 26px}
@@ -41,7 +41,7 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .sg .t b{white-space:normal}.sg .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0 44px}
 .sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 </style></head><body><main>
-<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/old.html">Admin old →</a></nav>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/old.html">Admin old →</a></nav>
 <h1>BAB Admin</h1>
 <p class="sub">Every number on top, then every book under the stage it's in right now.</p>
 <p class="sub status" id="upd">Loading…</p>
