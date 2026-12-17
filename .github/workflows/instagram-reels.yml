@@ -24,7 +24,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: instagram-reels-${{ inputs.action == 'Mark posted' && inputs.book || 'make' }}   # a Mark never waits behind (or cancels) a Make
+  group: instagram-reels-${{ inputs.book || 'make' }}   # one book (Make or Mark) never waits behind a long run
   cancel-in-progress: false
 jobs:
   reels:
