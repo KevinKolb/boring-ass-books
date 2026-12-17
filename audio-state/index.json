@@ -11160,7 +11160,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2593.6,
+  "size_mb": 2599.6,
   "note": "About 70% of the book is recorded so far (through CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS). One more chapter is added every 12 hours.",
   "ahead": {
    "272": {
@@ -11169,6 +11169,13 @@
     "t": "BOOK NINTH.--WHITHER ARE THEY GOING?, CHAPTER I--JEAN VALJEAN",
     "s": 9541,
     "e": 9567
+   },
+   "273": {
+    "r": "audio/les-mis-rables/273.mp3",
+    "d": 494.073,
+    "t": "CHAPTER II--MARIUS",
+    "s": 9567,
+    "e": 9587
    }
   }
  },
