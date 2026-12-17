@@ -10951,12 +10951,17 @@
     "r": "audio/les-mis-rables/229.mp3",
     "d": 12.627,
     "t": "VOLUME IV.--SAINT-DENIS"
+   },
+   {
+    "r": "audio/les-mis-rables/230.mp3",
+    "d": 1187.23,
+    "t": "BOOK FIRST.--A FEW PAGES OF HISTORY, CHAPTER I--WELL CUT"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2069.4,
-  "note": "About 56% of the book is recorded so far (through VOLUME IV.--SAINT-DENIS). One more chapter is added every 12 hours."
+  "size_mb": 2083.7,
+  "note": "About 56% of the book is recorded so far (through BOOK FIRST.--A FEW PAGES OF HISTORY, CHAPTER I--WELL CUT). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
