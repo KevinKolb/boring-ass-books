@@ -59,6 +59,10 @@ def decisions():
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+NOSCENE = ("Pick one calm, specific scene from this book's own text, with its people and places "
+           "exactly as the author describes them.")
+
+
 def pending(B, today):
     """Suggested books from covers/suggestions/*.md that aren't in BOOKS yet.
     Nothing here is on the site: a book only comes in after Kevin approves it on /admin/."""
@@ -138,14 +142,16 @@ def main():
         out.append('None right now.')
     for i, b in enumerate(need, 1):
         out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
-    pend = [x for x in pending(B, today) if x['status'] == 'approved' and x['scene']]   # only books Kevin approved
-    out += ['', '', 'PART 2: APPROVED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
+    # Suggested and approved books not on the site yet (Kevin 2026-12-17: the ChatGPT list includes suggestions).
+    # Their art waits in covers/inbox/ until the book is brought in. Rejected books are left out.
+    pend = [x for x in pending(B, today) if x['status'] != 'rejected']
+    out += ['', '', 'PART 2: SUGGESTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
     if not pend:
         out.append('None right now.')
     for i, x in enumerate(pend, 1):
         out += ['', '--- Suggested cover ' + str(i) + ' of ' + str(len(pend)) + ' (' + x['date'] + ') ---',
                 save_as(slugify(x['t'])),
-                data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\nScene: ' + x['scene']]
+                data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\nScene: ' + (x['scene'] or NOSCENE)]
     if not need and not pend:
         out += ['', 'No new covers needed today.']
     (COV / 'new.txt').write_text('\n'.join(out) + '\n')
