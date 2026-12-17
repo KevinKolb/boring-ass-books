@@ -11546,21 +11546,22 @@
     "r": "audio/les-mis-rables/348.mp3",
     "d": 970.969,
     "t": "CHAPTER VIII--THE TORN COAT-TAIL"
+   },
+   {
+    "r": "audio/les-mis-rables/349.mp3",
+    "d": 873.747,
+    "t": "CHAPTER IX--MARIUS PRODUCES ON SOME ONE WHO IS A JUDGE OF THE MATTER, THE EFFECT OF BEING DEAD"
+   },
+   {
+    "r": "audio/les-mis-rables/350.mp3",
+    "d": 366.531,
+    "t": "CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3285.3,
-  "note": "About 88% of the book is recorded so far (through CHAPTER VIII--THE TORN COAT-TAIL). One more chapter is added every 12 hours.",
-  "ahead": {
-   "350": {
-    "r": "audio/les-mis-rables/350.mp3",
-    "d": 366.531,
-    "t": "CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE",
-    "s": 11870,
-    "e": 11904
-   }
-  }
+  "size_mb": 3295.9,
+  "note": "About 89% of the book is recorded so far (through CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
