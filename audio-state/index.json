@@ -11635,7 +11635,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3495.1,
+  "size_mb": 3515.9,
   "note": "About 94% of the book is recorded so far (through CHAPTER IV--THE IMMORTAL LIVER 68). One more chapter is added every 12 hours.",
   "ahead": {
    "367": {
@@ -11644,6 +11644,13 @@
     "t": "CHAPTER I--THE SEVENTH CIRCLE AND THE EIGHTH HEAVEN (continued)",
     "s": 12694,
     "e": 12714
+   },
+   "368": {
+    "r": "audio/les-mis-rables/368.mp3",
+    "d": 1723.549,
+    "t": "CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN",
+    "s": 12714,
+    "e": 12769
    }
   }
  },
