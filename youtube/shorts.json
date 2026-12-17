@@ -40,7 +40,9 @@
   "uploaded": true,
   "youtube_id": "Tda0gi0RGIs",
   "uploaded_on": "2026-12-15",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-17"
  },
  "adventures-of-huckleberry-finn": {
   "made": "2026-12-07",
