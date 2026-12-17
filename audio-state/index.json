@@ -11530,8 +11530,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3245.9,
-  "note": "About 87% of the book is recorded so far (through CHAPTER IV--HE ALSO BEARS HIS CROSS). One more chapter is added every 12 hours."
+  "size_mb": 3251.2,
+  "note": "About 87% of the book is recorded so far (through CHAPTER IV--HE ALSO BEARS HIS CROSS). One more chapter is added every 12 hours.",
+  "ahead": {
+   "346": {
+    "r": "audio/les-mis-rables/346.mp3",
+    "d": 436.579,
+    "t": "CHAPTER VI--THE FONTIS",
+    "s": 11723,
+    "e": 11734
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
