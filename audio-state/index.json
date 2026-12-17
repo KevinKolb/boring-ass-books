@@ -11426,12 +11426,17 @@
     "r": "audio/les-mis-rables/324.mp3",
     "d": 422.819,
     "t": "CHAPTER XIV--WHEREIN WILL APPEAR THE NAME OF ENJOLRAS' MISTRESS"
+   },
+   {
+    "r": "audio/les-mis-rables/325.mp3",
+    "d": 589.181,
+    "t": "CHAPTER XV--GAVROCHE OUTSIDE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3047.1,
-  "note": "About 83% of the book is recorded so far (through CHAPTER XIV--WHEREIN WILL APPEAR THE NAME OF ENJOLRAS' MISTRESS). One more chapter is added every 12 hours."
+  "size_mb": 3054.3,
+  "note": "About 83% of the book is recorded so far (through CHAPTER XV--GAVROCHE OUTSIDE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
