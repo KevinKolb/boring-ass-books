@@ -16,4 +16,20 @@ for src in sorted(ROOT.glob('books/*/*-original-art.png')):
     im.thumbnail((300, 450), Image.LANCZOS)
     im.save(dst, 'JPEG', quality=82, optimize=True, progressive=True)
     made += 1
+# Art in covers/inbox/ for suggested books not on the site yet -> covers/waiting/<slug>.jpg,
+# so the Images page can show it before the book comes in. Thumbs whose art has gone are removed.
+WAIT = ROOT / 'covers' / 'waiting'
+srcs = {f.stem: f for f in sorted((ROOT / 'covers' / 'inbox').glob('*')) if f.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp')}
+for old in WAIT.glob('*.jpg'):
+    if old.stem not in srcs:
+        old.unlink()
+for slug, src in srcs.items():
+    dst = WAIT / (slug + '.jpg')
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime and '--all' not in sys.argv:
+        continue
+    WAIT.mkdir(exist_ok=True)
+    im = Image.open(src).convert('RGB')
+    im.thumbnail((300, 450), Image.LANCZOS)
+    im.save(dst, 'JPEG', quality=82, optimize=True, progressive=True)
+    made += 1
 print('art thumbs made:', made)

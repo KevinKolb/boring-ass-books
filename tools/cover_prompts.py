@@ -8,7 +8,8 @@
   covers/all.txt        every book's single-cover prompt
   covers/pending.json   suggested books (covers/suggestions/, last 30 days, plus every approved one)
                         not on the site yet: [{t, a, slug, info, pitch, scene, date, status}], newest
-                        first. status = "suggested" (waiting for Kevin on /admin/), "approved"
+                        first. "art" = covers/waiting/<slug>.jpg when its cover art is already in
+                        covers/inbox/ (those are left out of new.txt). status = "suggested" (waiting for Kevin on /admin/), "approved"
                         (the nightly run brings it in) or "rejected" (kept for the "Said no"
                         list on /admin/, never brought in or suggested again).
   covers/decisions.json Kevin's Approve/Reject taps on /admin/ (tools/book_decision.py)
@@ -63,6 +64,11 @@ NOSCENE = ("Pick one calm, specific scene from this book's own text, with its pe
            "exactly as the author describes them.")
 
 
+def inbox_art(slug):
+    """Art ChatGPT (or Kevin) already saved in covers/inbox/ for a book not on the site yet."""
+    return next((f for e in ('png', 'jpg', 'jpeg', 'webp') for f in [COV / 'inbox' / (slug + '.' + e)] if f.exists()), None)
+
+
 def pending(B, today):
     """Suggested books from covers/suggestions/*.md that aren't in BOOKS yet.
     Nothing here is on the site: a book only comes in after Kevin approves it on /admin/."""
@@ -98,6 +104,8 @@ def pending(B, today):
                         'info': (m.group(3) + ('. ' + g if g else '')).strip(), 'pitch': ' '.join(pitch), 'src': src,
                         'scene': scenes.get(k) or next((v for kk, v in scenes.items() if kk.startswith(k) or k.startswith(kk)), ''),
                         'date': date, 'status': d or 'suggested'})
+            if inbox_art(slug):
+                out[-1]['art'] = 'covers/waiting/' + slug + '.jpg'
     # A rejected book whose suggestion file is gone still stays on the "Said no" list.
     for slug, x in dec.items():
         if x.get('d') == 'rejected' and norm(x['t']) not in seen and norm(x['t']) not in have:
@@ -144,7 +152,8 @@ def main():
         out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
     # Suggested and approved books not on the site yet (Kevin 2026-12-17: the ChatGPT list includes suggestions).
     # Their art waits in covers/inbox/ until the book is brought in. Rejected books are left out.
-    pend = [x for x in pending(B, today) if x['status'] != 'rejected']
+    # Books whose art is already waiting in covers/inbox/ are left out, so they aren't drawn again every day.
+    pend = [x for x in pending(B, today) if x['status'] != 'rejected' and not x.get('art')]
     out += ['', '', 'PART 2: SUGGESTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
     if not pend:
         out.append('None right now.')
