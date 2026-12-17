@@ -11661,12 +11661,17 @@
     "r": "audio/les-mis-rables/371.mp3",
     "d": 881.186,
     "t": "CHAPTER III--THEY RECALL THE GARDEN OF THE RUE PLUMET"
+   },
+   {
+    "r": "audio/les-mis-rables/372.mp3",
+    "d": 363.858,
+    "t": "CHAPTER IV--ATTRACTION AND EXTINCTION"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3580.6,
-  "note": "About 97% of the book is recorded so far (through CHAPTER III--THEY RECALL THE GARDEN OF THE RUE PLUMET). One more chapter is added every 12 hours."
+  "size_mb": 3585.1,
+  "note": "About 97% of the book is recorded so far (through CHAPTER IV--ATTRACTION AND EXTINCTION). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
