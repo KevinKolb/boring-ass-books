@@ -3,6 +3,7 @@
 
   python3 tools/reels.py publish DIR     put each DIR/<slug>-reel.mp4 on the GitHub release "reels" (a temporary
                                          download, phone friendly) and record it in instagram/reels.json
+  (each Reel also gets <slug>-story.jpg, a Story picture to post with a Link sticker to the book's page)
   python3 tools/reels.py posted BOOK     Kevin posted BOOK's Reel on Instagram: records the date (the bio-link
                                          page boringassbooks.com/ig/ puts it first) and deletes the download
 
@@ -44,11 +45,17 @@ def publish(folder):
     for mp4 in files:
         slug = os.path.basename(mp4)[:-len("-reel.mp4")]
         info = json.load(open(mp4[:-4] + ".json", encoding="utf-8"))
+        story = mp4[:-len("-reel.mp4")] + "-story.jpg"
         shorts.gh("release", "upload", TAG, mp4, "--clobber", "-R", REPO)
+        if os.path.exists(story):
+            shorts.gh("release", "upload", TAG, story, "--clobber", "-R", REPO)
         old = d.get(slug, {})
         d[slug] = {"made": time.strftime("%Y-%m-%d"), "t": info["t"], "a": info["a"], "cover": info["cover"],
                    "ambience": info["ambience"], "seconds": info["seconds"], "download": url(slug),
-                   "caption": info["caption"], "posted": False}
+                   "caption": info["caption"], "posted": False,
+                   "link": "https://boringassbooks.com/books/%s/" % slug}
+        if os.path.exists(story):
+            d[slug]["story"] = "https://github.com/%s/releases/download/%s/%s-story.jpg" % (REPO, TAG, slug)
         if old.get("posted_on"):
             d[slug]["posted_on"] = old["posted_on"]     # a remake: the earlier Reel is still up
         print("published", slug, flush=True)

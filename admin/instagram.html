@@ -27,6 +27,7 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <li>Tap <b>Download</b>, then save the video to your phone.</li>
 <li>Tap <b>Copy caption</b>.</li>
 <li>In Instagram: + → Reel → pick the video → paste the caption → Share. Turn on "Also share to Facebook" if you like.</li>
+<li>Story: tap <b>Story picture</b> and save it, tap <b>Copy link</b>. In Instagram: + → Story → pick the picture → sticker button → Link → paste → place it on the empty space under "Tap the link below" → Your story.</li>
 <li>Back here, tap <b>Posted</b>. The book moves to the top of the bio link page, <a href="/ig/" target="_blank">boringassbooks.com/ig/</a>.</li>
 </ol>
 <p class="sub">Your Instagram bio link should be <b>boringassbooks.com/ig/</b>. New Reels are made every night for books that don't have one yet.</p>
@@ -53,7 +54,8 @@ function card(s,v,todo){
   return'<div class="card reel" data-s="'+esc(s)+'"><img src="'+esc(thumb(v.cover))+'" alt="" loading="lazy"><div class="t"><b>'+esc(v.t)+'</b>'
     +'<span class="small dim">'+esc(v.a)+' · made '+esc(v.made)+(v.posted_on?' · posted '+esc(v.posted_on):'')+'</span>'
     +(todo?'<div class="acts">'+(v.download?'<a class="btn primary" href="'+esc(v.download)+'">Download</a>':'')
-      +'<button class="btn" data-copy>Copy caption</button><button class="btn" data-posted>Posted</button><span class="small msg"></span></div>'
+      +'<button class="btn" data-copy>Copy caption</button>'
+      +(v.story?'<a class="btn" href="'+esc(v.story)+'">Story picture</a>':'')+'<button class="btn" data-link>Copy link</button><button class="btn" data-posted>Posted</button><span class="small msg"></span></div>'
       +'<details><summary class="small">Caption</summary><pre>'+esc(v.caption)+'</pre></details>':'')
     +'</div></div>'}
 function draw(){
@@ -64,6 +66,8 @@ function draw(){
   $('done').innerHTML=done.map(function(s){return card(s,D[s],false)}).join('')||'<p class="sub">None yet.</p>';
   document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var s=b.closest('.reel').dataset.s;
     navigator.clipboard.writeText(D[s].caption).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Copy failed'})}});
+  document.querySelectorAll('[data-link]').forEach(function(b){b.onclick=function(){var s=b.closest('.reel').dataset.s;
+    navigator.clipboard.writeText(D[s].link||('https://boringassbooks.com/books/'+s+'/')).then(function(){b.textContent='Link copied ✓'},function(){b.textContent='Copy failed'})}});
   document.querySelectorAll('[data-posted]').forEach(function(b){b.onclick=function(){var row=b.closest('.reel'),s=row.dataset.s,msg=row.querySelector('.msg');
     withKey(function(){b.disabled=true;msg.textContent='Marking it…';
       dispatch('instagram-reels.yml',{action:'Mark posted',book:s}).then(function(){
