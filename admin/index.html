@@ -35,6 +35,10 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .sdone{font:600 12px var(--sans);color:#1a1405;background:var(--gold);border:0;border-radius:999px;padding:6px 14px;margin-left:8px;cursor:pointer}.sdone:disabled{opacity:.6;cursor:default}
 .smsg{display:block;color:var(--mute);font-size:12px;margin-top:4px;white-space:normal}
 #keybox{margin:0 0 26px}
+.bk.sg{display:block;padding:12px}.bk.sg:hover{background:none}.bk.sg:hover b{color:inherit}
+.sg .row{display:flex;align-items:flex-start;gap:12px}.sg .p{color:var(--ink,#e9e6f5);opacity:.85;font-size:13.5px;margin:4px 0 0;white-space:normal}
+.sg .t b{white-space:normal}.sg .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0 44px}
+.sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/old.html">Admin old →</a></nav>
 <h1>BAB Admin</h1>
@@ -55,7 +59,7 @@ function opt(p){return p.catch(function(){return{}})}
 
 // The stages, in order. A book sits in the first one it hasn't finished.
 var STAGES=[
- ['sug','Suggested books','Picked by the nightly run. Waiting for your cover art (Images page has the prompt).',1],
+ ['sug','Suggested books','Picked by the nightly run. Nothing comes into the site until you tap Approve. Approved books come in that night, still hidden until they have your cover and audio.',1],
  ['cover','Needs your cover','Make the art in ChatGPT and drop it in covers/inbox.',1],
  ['wait','Waiting to record','Text is in. A farm picks it up next.'],
  ['rec','Recording audio','Farms are reading it aloud.'],
@@ -63,6 +67,7 @@ var STAGES=[
  ['post','Ready to post','Video is up as private. Make it public in YouTube Studio.',1],
  ['shorts','Shorts','Set the Related video, make the Short public, then tap Done. Tap a book to open its Short in YouTube Studio.',1],
  ['done','On YouTube','Everything is out.']];
+var DEC={};try{DEC=JSON.parse(localStorage.getItem('bab_dec')||'{}')}catch(e){}   // Approve/Reject taps not yet on GitHub
 var QUIET=90,RELDONE={},SDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related')||'{}');SDONE=JSON.parse(localStorage.getItem('bab_shortdone')||'{}')}catch(e){}
 // A Short's statuses (youtube/shorts.json): made (download waiting) -> uploaded as private ("uploaded"+"private", nightly API run)
 // -> Related video set ("related") -> public ("public", or YouTube insights says public). The Shorts "Done" button
@@ -108,7 +113,9 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     return n}
 
   var G={},hrs=0,live=0,ebook=0,print=0;STAGES.forEach(function(st){G[st[0]]=[]});
-  PEND.forEach(function(b){G.sug.push({b:{t:b.t,a:b.a},d:b.date?'Suggested '+esc(b.date):'',u:'/admin/images.html',n:['Make the cover art']})});
+  PEND.forEach(function(b){var st=b.status||'suggested',L=DEC[b.slug];
+    if(L&&now-L.at<15*6e4){if(L.d==='reject')return;st=L.d==='approve'?'approved':'suggested'}
+    G.sug.push({sug:b,st:st,b:{t:b.t,a:b.a},d:'',u:'',n:st==='approved'?[]:['Approve or reject']})});
   BOOKS.forEach(function(b){
     var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',P=pct(s),n=parts(s).length,v=V[s],sh=SH[s],st,d='',nd=needs(s);
     hrs+=hours(s);if(!b.needsCover&&n)live++;if((b.buy||{}).pdf)ebook++;if((b.buy||{}).paperback||(b.buy||{}).hardcover)print++;
@@ -138,16 +145,35 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
     L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});
     return'<details class="stage'+(st[3]?' you':'')+'"'+(L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
-      +'<div class="books">'+(L.length?L.map(function(x){var ext=x.u.charAt(0)!=='/';
+      +'<div class="books">'+(L.length?L.map(function(x){if(x.sug)return sugRow(x);var ext=x.u.charAt(0)!=='/';
         return'<a class="bk" href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube/.test(x.u)?'Open the Short in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
         +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
         +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
         +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div></a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
-  bindDone();
+  bindDone();bindSug();
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 
 // ---- Shorts "Done": starts the "YouTube Shorts" workflow (Mark done), with the same GitHub key as the other admin pages ----
+// ---- Suggested books: Approve / Reject (workflow "Book decision", tools/book_decision.py) ----
+function sugRow(x){var b=x.sug,ap=x.st==='approved';
+  return'<div class="bk sg" data-slug="'+esc(b.slug)+'"><div class="row"><i class="noimg"></i><div class="t"><b>'+esc(b.t)+'</b>'
+    +'<span>'+esc([b.a,b.info].filter(Boolean).join(' · '))+(b.date?' · suggested '+esc(b.date):'')+'</span>'
+    +(b.pitch?'<p class="p">'+esc(b.pitch)+'</p>':'')+'</div>'
+    +'<div class="d">'+(ap?'':'<span class="need">Needs you</span>')+'</div></div>'
+    +'<div class="acts">'+(ap?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio).</span><button class="btn" data-dec="undo">Undo</button>'
+      :'<button class="btn primary" data-dec="approve">Approve</button><button class="btn" data-dec="reject">Reject</button>')
+    +'<span class="msg"></span></div></div>'}
+function bindSug(){document.querySelectorAll('.sg [data-dec]').forEach(function(btn){btn.onclick=function(){
+  var row=btn.closest('.sg'),slug=row.getAttribute('data-slug'),d=btn.getAttribute('data-dec'),msg=row.querySelector('.msg');
+  withKey(function(){row.querySelectorAll('button').forEach(function(x){x.disabled=true});msg.textContent='Saving…';
+    dispatch('book-decision.yml',{decision:d,book:slug}).then(function(){
+      DEC[slug]={d:d,at:Date.now()};try{localStorage.setItem('bab_dec',JSON.stringify(DEC))}catch(x){}
+      if(d==='reject'){row.style.display='none';return}
+      row.querySelector('.acts').innerHTML=d==='approve'?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio).</span>':'<span class="msg">Back to waiting for a decision. Reload in a minute.</span>'},
+    function(e){row.querySelectorAll('button').forEach(function(x){x.disabled=false});
+      if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
+      else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
 function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
 function dispatch(wf,inputs){
   return fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/'+wf+'/dispatches',{method:'POST',
