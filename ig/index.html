@@ -5,7 +5,7 @@
 <link rel="icon" href="/favicon.ico?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- The Instagram bio link (instagram.com/boringbooksforsleep). Lists every book that has a Reel, newest posted first.
+<!-- The Instagram bio link (instagram.com/boringbooksforsleep). Lists only books whose Reel is posted, most recently posted first.
      Data: instagram/reels.json (tools/reels.py, workflow "Instagram Reels"). -->
 <style>
 :root{--bg:#070b1d;--ink:#eceaf6;--mute:#a9abc9;--gold:#f2d08c;--line:#232850}
@@ -47,9 +47,9 @@ function show(){var q=document.getElementById('q').value.trim().toLowerCase();
     :'<li class="sub">No match. <a href="/" style="color:var(--gold)">See every book</a>.</li>'}
 fetch('/instagram/reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
   ALL=Object.keys(d).map(function(s){var v=d[s];return{s:s,t:v.t,a:v.a,cover:v.cover||'',posted:!!v.posted_on,when:v.posted_on||''}})
-    .filter(function(r){return r.t});
-  // newest posted first; then the rest (not posted yet) by title
-  ALL.sort(function(x,y){return(y.when>x.when)-(y.when<x.when)||x.t.localeCompare(y.t)});
+    .filter(function(r){return r.t&&r.posted});
+  // only books whose Reel is posted, most recently posted first (Kevin, 2026-12-17)
+  ALL.sort(function(x,y){return(y.when>x.when)-(y.when<x.when)});
   if(!ALL.length){location.replace('/');return}
   show()}).catch(function(){location.replace('/')});
 document.getElementById('q').oninput=show;
