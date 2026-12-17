@@ -28,6 +28,12 @@
 .itabs button[aria-selected=true]{color:var(--gold);border-bottom-color:var(--gold)}
 .hframe{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--deep)}
 .hframe iframe{border:0;display:block;transform-origin:0 0;background:#000;margin:0 auto}
+.pvs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 18px}
+.pv{background:none;border:0;padding:0;cursor:pointer;color:var(--mute);font:500 13px var(--sans);text-align:center}
+.pv .scr{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:10px;background:var(--deep);margin:0 0 6px}
+.pv[data-t=phone] .scr{border-radius:18px}
+.pv iframe{border:0;display:block;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0}
+.pv[aria-pressed=true]{color:var(--gold)}.pv[aria-pressed=true] .scr{border-color:var(--gold)}
 .grp{margin:18px 0 0}.grp>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font:500 22px var(--serif);margin:0 0 12px;padding:6px 0}
 .grp>summary::-webkit-details-marker{display:none}.grp>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .15s}.grp:not([open])>summary::after{transform:rotate(-90deg)}
 .grp>summary .n{font:600 13px var(--sans);color:#1a1405;background:var(--gold);border-radius:999px;padding:1px 9px}
@@ -59,7 +65,8 @@
 <div id="list"></div>
 </section>
 <section id="t-hero" hidden>
-<p class="sub">Pick the hero book, then drag and zoom its picture. Each screen size keeps its own position, so set Phone, Tablet and Desktop one at a time. Saves stay in this browser until you copy them to Claude.</p>
+<p class="sub">Pick the hero book, then drag and zoom its picture. The three small screens show how it looks right now on a phone, a tablet and a computer. Tap one to edit that size. Saves stay in this browser until you copy them to Claude.</p>
+<div class="pvs" id="pvs"><button class="pv" data-t="phone" data-w="390" aria-pressed="true"><div class="scr"><iframe title="Phone preview" tabindex="-1"></iframe></div>Phone</button><button class="pv" data-t="tablet" data-w="820" aria-pressed="false"><div class="scr"><iframe title="Tablet preview" tabindex="-1"></iframe></div>Tablet</button><button class="pv" data-t="desktop" data-w="1280" aria-pressed="false"><div class="scr"><iframe title="Desktop preview" tabindex="-1"></iframe></div>Desktop</button></div>
 <div class="filters" id="hsz"><button data-w="390" aria-pressed="true">Phone</button><button data-w="820" aria-pressed="false">Tablet</button><button data-w="1280" aria-pressed="false">Desktop</button><a class="btn" href="/?heroedit" target="_blank" rel="noopener" style="margin-left:auto">Open full screen ↗</a></div>
 <div class="hframe" id="hframe"><iframe id="hif" title="Hero adjuster" loading="lazy"></iframe></div>
 </section>
@@ -69,13 +76,26 @@
 var tabs=document.querySelectorAll('.itabs button'),W=390;
 function fit(){var f=document.getElementById('hif'),box=document.getElementById('hframe'),sc=Math.min(1,box.clientWidth/W),h=W<600?780:W<1000?900:820;
   f.style.width=W+'px';f.style.height=h+'px';f.style.transform='scale('+sc+')';box.style.height=Math.round(h*sc)+'px'}
+/* Live previews: each tiny screen is the home page at that width (/?heropv); the editor below calls __heroEdited on every change. */
+var PH=230,pvs=document.querySelectorAll('#pvs .pv'),last=null;
+/* one height for all three, small enough that they sit in one row */
+function pvH(){var r=0;pvs.forEach(function(b){r+=+b.dataset.w/(+b.dataset.hh||+b.dataset.h0)});var av=document.getElementById('pvs').clientWidth-30;return Math.max(120,Math.min(260,Math.floor(av/r)))}
+function pvAll(){PH=pvH();pvs.forEach(function(b){pvSize(b,+b.dataset.hh||+b.dataset.h0)})}
+function pvSize(b,hh){var w=+b.dataset.w,sc=PH/hh,f=b.querySelector('iframe'),box=b.querySelector('.scr');
+  f.style.width=w+'px';f.style.height=hh+'px';f.style.transform='scale('+sc+')';box.style.width=Math.round(w*sc)+'px';box.style.height=PH+'px'}
+function pvDraw(b){if(!last)return;try{var win=b.querySelector('iframe').contentWindow;if(!win.__heroShow)return;
+  var hh=win.__heroShow(last.k,b.dataset.t===last.t?last.s:null);if(hh&&hh!==+b.dataset.hh){b.dataset.hh=hh;pvAll();win.__heroShow(last.k,b.dataset.t===last.t?last.s:null)}}catch(e){}}
+window.__heroEdited=function(k,t,s){last={k:k,t:t,s:{x:s.x,y:s.y,z:s.z}};pvs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t);pvDraw(b)})};
+pvs.forEach(function(b){b.dataset.h0=b.dataset.t==='phone'?760:b.dataset.t==='tablet'?900:700;var f=b.querySelector('iframe');f.onload=function(){pvDraw(b)};
+  b.onclick=function(){var x=document.querySelector('#hsz button[data-w="'+b.dataset.w+'"]');if(x)x.click()}});
+pvAll();
 function show(t){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
   document.getElementById('t-covers').hidden=t!=='covers';document.getElementById('t-hero').hidden=t!=='hero';
-  if(t==='hero'){var f=document.getElementById('hif');if(!f.src)f.src='/?heroedit';fit()}
+  if(t==='hero'){var f=document.getElementById('hif');if(!f.src){f.src='/?heroedit';pvs.forEach(function(b){b.querySelector('iframe').src='/?heropv'})}fit();pvAll()}
   history.replaceState(null,'',t==='hero'?'#hero':location.pathname+location.search)}
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 document.querySelectorAll('#hsz button').forEach(function(b){b.onclick=function(){W=+b.dataset.w;document.querySelectorAll('#hsz button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fit()}});
-addEventListener('resize',function(){if(!document.getElementById('t-hero').hidden)fit()});
+addEventListener('resize',function(){if(!document.getElementById('t-hero').hidden){fit();pvAll()}});
 if(location.hash==='#hero')show('hero');
 })();
 </script>
@@ -137,7 +157,7 @@ function render(){
 document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)return copy(full(b.getAttribute('data-redo')),b,'Redo');
   b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
 document.getElementById('q').oninput=render;
-document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
+document.querySelectorAll('#t-covers .filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('#t-covers .filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
 Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).filter(function(x){return x.status!=='rejected'}).map(function(x){if(!x.scene)x.scene=NOSCENE;return x});D=r[3]||{};
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];P=r[1];
   document.getElementById('std').textContent=P.header;

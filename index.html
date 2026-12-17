@@ -1380,7 +1380,7 @@ function r2(v){return Math.round(v*1000)/1000}
 function base(k){return Object.assign({},ALL[k]||{},ed[k]||{})}
 function legacyE(){var v=(window.__Hall||{})[cur];return v==null?.45:v}
 function load(){var t=window.__heroType(),b=base(cur)[t];s=b?{x:b.x==null?.5:b.x,y:b.y==null?legacyE():b.y,z:b.z||1}:{x:.5,y:legacyE(),z:1};dirty=false}
-function paint(){document.documentElement.style.setProperty('--hero',"url('books/"+window.__HS[cur]+"')");window.__heroFit(s);zr.value=Math.round(s.z*100);zv.textContent=Math.round(s.z*100)+'%';status()}
+function paint(){document.documentElement.style.setProperty('--hero',"url('books/"+window.__HS[cur]+"')");window.__heroFit(s);zr.value=Math.round(s.z*100);zv.textContent=Math.round(s.z*100)+'%';status();try{if(parent!==window&&parent.__heroEdited)parent.__heroEdited(cur,window.__heroType(),s)}catch(e){}}
 function status(){var t=window.__heroType(),b=base(cur),n=Object.keys(ed).length;
  ty.textContent='Editing: '+LAB[t]+' ('+innerWidth+'px wide)';
  msg.textContent=TYPES.map(function(x){return LAB[x]+(b[x]?' ✓':' –')}).join('  ')+(dirty?'  · unsaved':'')+'  · '+n+' book'+(n==1?'':'s')+' not live yet'}
@@ -1405,6 +1405,18 @@ function end(){drag=null;h.style.cursor='grab'}h.addEventListener('pointerup',en
 h.addEventListener('wheel',function(e){if(!e.ctrlKey&&!e.altKey)return;e.preventDefault();s.z=Math.max(1,Math.min(3,s.z*(e.deltaY<0?1.05:1/1.05)));dirty=true;paint()},{passive:false});
 var lastT=window.__heroType();addEventListener('resize',function(){var t=window.__heroType();if(t!==lastT){lastT=t;load()}paint()});
 show(cur);
+})();
+</script>
+<script>/* Hero preview: /?heropv shows only the top of the page, untouchable, for the Phone/Tablet/Desktop previews on admin/images.html#hero. The admin page calls __heroShow(book, spec); spec null = the saved value for this width (site + this browser's unsent saves). */
+(function(){
+if(!/[?&]heropv/.test(location.search))return;
+var h=document.querySelector('.hero');if(!h||!window.__heroFit)return;
+window.__heroEditing=true;var st=document.createElement('style');st.textContent='html,body{overflow:hidden!important}body *{pointer-events:none!important}#heBar{display:none!important}';document.head.appendChild(st);
+function legacy(k){var v=(window.__Hall||{})[k];return v==null?.45:v}
+window.__heroShow=function(k,s){var HS=window.__HS||{};if(!HS[k])return;var t=window.__heroType();
+ if(!s){var ed={};try{ed=JSON.parse(localStorage.getItem('bab_hero_edits2')||'{}')}catch(e){}var b=Object.assign({},(window.__HPall||{})[k]||{},ed[k]||{})[t];s=b?{x:b.x==null?.5:b.x,y:b.y==null?legacy(k):b.y,z:b.z||1}:{x:.5,y:legacy(k),z:1}}
+ window.__hn=k;if(window.__nowShow)window.__nowShow();document.documentElement.style.setProperty('--hero',"url('books/"+HS[k]+"')");window.__heroFit(s);
+ return Math.ceil(h.getBoundingClientRect().bottom+scrollY)};
 })();
 </script>
 <style>#heBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#101726;border:1px solid #e0c68a;border-radius:12px;padding:10px 12px;color:#e9e4d6;font:600 .85rem Inter,sans-serif;box-shadow:0 8px 30px #000a;width:max-content;max-width:calc(100vw - 20px)}#heBar .heRow{display:inline-flex;gap:6px;align-items:center}#heBar button,#heBar select{font:600 .85rem Inter,sans-serif;background:#e0c68a;color:#0a0f26;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}#heBar select{background:#222a3d;color:#e9e4d6;max-width:9.5rem}#heBar input[type=range]{width:120px;accent-color:#e0c68a}#heType{color:#e0c68a}#heMsg{font-weight:400;color:#aab0c8}#heHelp{flex-basis:100%;font-weight:400;color:#8a90a8;font-size:.75rem}</style>
