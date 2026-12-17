@@ -11351,21 +11351,22 @@
     "r": "audio/les-mis-rables/309.mp3",
     "d": 926.126,
     "t": "CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL"
+   },
+   {
+    "r": "audio/les-mis-rables/310.mp3",
+    "d": 1614.523,
+    "t": "VOLUME V--JEAN VALJEAN, BOOK FIRST.--THE WAR BETWEEN FOUR WALLS, CHAPTER I--THE CHARYBDIS OF THE FAUBOURG SAINT ANTOINE AND THE SCYLLA OF THE FAUBOURG DU TEMPLE"
+   },
+   {
+    "r": "audio/les-mis-rables/311.mp3",
+    "d": 180.254,
+    "t": "CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2934.3,
-  "note": "About 80% of the book is recorded so far (through CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL). One more chapter is added every 12 hours.",
-  "ahead": {
-   "311": {
-    "r": "audio/les-mis-rables/311.mp3",
-    "d": 180.254,
-    "t": "CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE",
-    "s": 10793,
-    "e": 10801
-   }
-  }
+  "size_mb": 2953.8,
+  "note": "About 81% of the book is recorded so far (through CHAPTER II--WHAT IS TO BE DONE IN THE ABYSS IF ONE DOES NOT CONVERSE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
