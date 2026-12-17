@@ -11346,12 +11346,17 @@
     "r": "audio/les-mis-rables/308.mp3",
     "d": 297.118,
     "t": "CHAPTER III--WHILE COSETTE AND TOUSSAINT ARE ASLEEP"
+   },
+   {
+    "r": "audio/les-mis-rables/309.mp3",
+    "d": 926.126,
+    "t": "CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2920.8,
-  "note": "About 80% of the book is recorded so far (through CHAPTER III--WHILE COSETTE AND TOUSSAINT ARE ASLEEP). One more chapter is added every 12 hours."
+  "size_mb": 2932.0,
+  "note": "About 80% of the book is recorded so far (through CHAPTER IV--GAVROCHE'S EXCESS OF ZEAL). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
