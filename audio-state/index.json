@@ -11130,8 +11130,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2530.9,
-  "note": "About 68% of the book is recorded so far (through CHAPTER IV--THE TWO DUTIES: TO WATCH AND TO HOPE). One more chapter is added every 12 hours."
+  "size_mb": 2536.1,
+  "note": "About 68% of the book is recorded so far (through CHAPTER IV--THE TWO DUTIES: TO WATCH AND TO HOPE). One more chapter is added every 12 hours.",
+  "ahead": {
+   "266": {
+    "r": "audio/les-mis-rables/266.mp3",
+    "d": 422.025,
+    "t": "CHAPTER II--THE BEWILDERMENT OF PERFECT HAPPINESS",
+    "s": 9133,
+    "e": 9141
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
