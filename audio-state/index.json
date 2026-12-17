@@ -11556,12 +11556,17 @@
     "r": "audio/les-mis-rables/350.mp3",
     "d": 366.531,
     "t": "CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE"
+   },
+   {
+    "r": "audio/les-mis-rables/351.mp3",
+    "d": 348.094,
+    "t": "CHAPTER XI--CONCUSSION IN THE ABSOLUTE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3295.9,
-  "note": "About 89% of the book is recorded so far (through CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE). One more chapter is added every 12 hours."
+  "size_mb": 3300.2,
+  "note": "About 89% of the book is recorded so far (through CHAPTER XI--CONCUSSION IN THE ABSOLUTE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
