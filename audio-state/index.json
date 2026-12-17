@@ -11191,28 +11191,27 @@
     "r": "audio/les-mis-rables/277.mp3",
     "d": 1172.625,
     "t": "CHAPTER III--A BURIAL; AN OCCASION TO BE BORN AGAIN"
+   },
+   {
+    "r": "audio/les-mis-rables/278.mp3",
+    "d": 1101.027,
+    "t": "CHAPTER IV--THE EBULLITIONS OF FORMER DAYS"
+   },
+   {
+    "r": "audio/les-mis-rables/279.mp3",
+    "d": 587.897,
+    "t": "CHAPTER V--ORIGINALITY OF PARIS"
+   },
+   {
+    "r": "audio/les-mis-rables/280.mp3",
+    "d": 485.203,
+    "t": "BOOK ELEVENTH.--THE ATOM FRATERNIZES WITH THE HURRICANE, CHAPTER I--SOME EXPLANATIONS WITH REGARD TO THE ORIGIN OF GAVROCHE'S POETRY. THE INFLUENCE OF AN ACADEMICIAN ON THIS POETRY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2691.4,
-  "note": "About 72% of the book is recorded so far (through CHAPTER III--A BURIAL; AN OCCASION TO BE BORN AGAIN). One more chapter is added every 12 hours.",
-  "ahead": {
-   "279": {
-    "r": "audio/les-mis-rables/279.mp3",
-    "d": 587.897,
-    "t": "CHAPTER V--ORIGINALITY OF PARIS",
-    "s": 9705,
-    "e": 9730
-   },
-   "280": {
-    "r": "audio/les-mis-rables/280.mp3",
-    "d": 485.203,
-    "t": "BOOK ELEVENTH.--THE ATOM FRATERNIZES WITH THE HURRICANE, CHAPTER I--SOME EXPLANATIONS WITH REGARD TO THE ORIGIN OF GAVROCHE'S POETRY. THE INFLUENCE OF AN ACADEMICIAN ON THIS POETRY",
-    "s": 9730,
-    "e": 9748
-   }
-  }
+  "size_mb": 2704.7,
+  "note": "About 73% of the book is recorded so far (through BOOK ELEVENTH.--THE ATOM FRATERNIZES WITH THE HURRICANE, CHAPTER I--SOME EXPLANATIONS WITH REGARD TO THE ORIGIN OF GAVROCHE'S POETRY. THE INFLUENCE OF AN ACADEMICIAN ON THIS POETRY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
