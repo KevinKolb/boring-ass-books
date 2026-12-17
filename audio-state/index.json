@@ -11250,7 +11250,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2749.4,
+  "size_mb": 2758.4,
   "note": "About 74% of the book is recorded so far (through CARPE HO RAS). One more chapter is added every 12 hours.",
   "ahead": {
    "290": {
@@ -11259,6 +11259,13 @@
     "t": "CHAPTER III--NIGHT BEGINS TO DESCEND UPON GRANTAIRE",
     "s": 10040,
     "e": 10074
+   },
+   "291": {
+    "r": "audio/les-mis-rables/291.mp3",
+    "d": 739.966,
+    "t": "CHAPTER IV--AN ATTEMPT TO CONSOLE THE WIDOW HUCHELOUP",
+    "s": 10074,
+    "e": 10104
    }
   }
  },
