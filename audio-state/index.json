@@ -11160,8 +11160,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2589.3,
-  "note": "About 70% of the book is recorded so far (through CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS). One more chapter is added every 12 hours."
+  "size_mb": 2593.6,
+  "note": "About 70% of the book is recorded so far (through CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS). One more chapter is added every 12 hours.",
+  "ahead": {
+   "272": {
+    "r": "audio/les-mis-rables/272.mp3",
+    "d": 349.363,
+    "t": "BOOK NINTH.--WHITHER ARE THEY GOING?, CHAPTER I--JEAN VALJEAN",
+    "s": 9541,
+    "e": 9567
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
