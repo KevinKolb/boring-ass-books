@@ -144,6 +144,48 @@ def main_frame(b, sl, cover, hrs, complete):
     return im.convert("RGB")
 
 
+# Instagram shows a Reel uncropped only full-screen on a phone. The profile grid and the feed crop it to the middle
+# (about 3:4 and 4:5) and the desktop viewer to the middle square, so on Reels every word and the cover sit inside
+# the middle square (Kevin's first Reel, 2026-12-17: the bottom line was cut off on the computer).
+SQ0, SQ1 = (H - W) // 2 + 50, (H + W) // 2 - 50      # y 470..1450
+
+
+def ig_main_frame(b, sl, cover, hrs, complete):
+    im = backdrop(cover, sl)
+    d = ImageDraw.Draw(im)
+    brand(im, d, SQ0 - 150)
+    d.text((W / 2, SQ0), "Can't sleep?", font=share.fraunces(80, 700), fill=share.INK, anchor="ma")
+    ch = 560
+    im = paste_cover(im, cover, ch, W // 2, SQ0 + 115)
+    d = ImageDraw.Draw(im)
+    y = SQ0 + 115 + ch + 26
+    f, lines, s = share.fit(d, b["h"], lambda s: share.inter(s, 400), range(34, 24, -2), W - 2 * SIDE, 2)
+    y = centered(d, lines, f, y, share.MUTE, round(s * 1.3))
+    y = max(y + 22, SQ1 - 100)
+    d.text((W / 2, y), "The whole audiobook:" if complete else "Keep listening at:", font=share.inter(34, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y + 46), SITE, font=share.inter(48, 700), fill=share.GOLD, anchor="ma")
+    return im.convert("RGB")
+
+
+def ig_end_frame(b, sl, cover, hrs, complete):
+    im = backdrop(cover, sl + "-end")
+    d = ImageDraw.Draw(im)
+    brand(im, d, SQ0 - 150)
+    d.text((W / 2, SQ0), "Want the rest?", font=share.fraunces(84, 700), fill=share.INK, anchor="ma")
+    line = ("All %s of %s, read slowly to help you fall asleep." % (hours_text(hrs), b["t"]) if complete else
+            "%s, read slowly to help you fall asleep. More is recorded every day." % b["t"])
+    f, lines, s = share.fit(d, line, lambda s: share.inter(s, 450), range(38, 26, -2), W - 2 * SIDE, 2)
+    y = centered(d, lines, f, SQ0 + 125, share.MUTE, round(s * 1.3))
+    ch = 400
+    im = paste_cover(im, cover, ch, W // 2, y + 30)
+    d = ImageDraw.Draw(im)
+    y = max(y + 30 + ch + 40, SQ1 - 200)
+    d.text((W / 2, y), "Listen at", font=share.inter(36, 500), fill=share.INK, anchor="ma")
+    d.text((W / 2, y + 50), SITE, font=share.inter(56, 700), fill=share.GOLD, anchor="ma")
+    d.text((W / 2, y + 140), "Tap the link in our bio", font=share.inter(36, 500), fill=share.MUTE, anchor="ma")
+    return im.convert("RGB")
+
+
 def end_frame(b, sl, cover, hrs, complete):
     im = backdrop(cover, sl + "-end")
     d = ImageDraw.Draw(im)
@@ -218,8 +260,8 @@ def make(sl, b, st, out, amb, seconds, tmp):
     cache = os.path.join(tmp, "sections"); os.makedirs(cache, exist_ok=True)
     cover = Image.open(yt.repo_file(b["cover"], cache)).convert("RGB")
     a_png, e_png = os.path.join(tmp, sl + "-a.png"), os.path.join(tmp, sl + "-e.png")
-    main_frame(b, sl, cover, hrs, complete).save(a_png)
-    end_frame(b, sl, cover, hrs, complete).save(e_png)
+    (ig_main_frame if INSTAGRAM else main_frame)(b, sl, cover, hrs, complete).save(a_png)
+    (ig_end_frame if INSTAGRAM else end_frame)(b, sl, cover, hrs, complete).save(e_png)
 
     # Audio: the opening sections (enough to fill the clip), background under it, same mix as the long videos.
     need, t = [], 0.0
