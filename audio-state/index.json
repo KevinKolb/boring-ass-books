@@ -11486,12 +11486,17 @@
     "r": "audio/les-mis-rables/336.mp3",
     "d": 725.337,
     "t": "CHAPTER II--ANCIENT HISTORY OF THE SEWER"
+   },
+   {
+    "r": "audio/les-mis-rables/337.mp3",
+    "d": 626.905,
+    "t": "CHAPTER III--BRUNESEAU"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3171.2,
-  "note": "About 86% of the book is recorded so far (through CHAPTER II--ANCIENT HISTORY OF THE SEWER). One more chapter is added every 12 hours."
+  "size_mb": 3178.8,
+  "note": "About 86% of the book is recorded so far (through CHAPTER III--BRUNESEAU). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
