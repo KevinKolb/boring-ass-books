@@ -8,8 +8,9 @@
   covers/all.txt        every book's single-cover prompt
   covers/pending.json   suggested books (covers/suggestions/, last 30 days, plus every approved one)
                         not on the site yet: [{t, a, slug, info, pitch, scene, date, status}], newest
-                        first. status = "suggested" (waiting for Kevin on /admin/) or "approved"
-                        (the nightly run brings it in). Rejected ones are left out.
+                        first. status = "suggested" (waiting for Kevin on /admin/), "approved"
+                        (the nightly run brings it in) or "rejected" (kept for the "Said no"
+                        list on /admin/, never brought in or suggested again).
   covers/decisions.json Kevin's Approve/Reject taps on /admin/ (tools/book_decision.py)
 
 python3 tools/cover_prompts.py          rebuild new.txt and all.txt
@@ -77,12 +78,17 @@ def pending(B, today):
                 continue
             seen.add(k)
             d = (dec.get(slug) or {}).get('d', '')
-            if d == 'rejected' or (old and d != 'approved'):
+            if old and not d:
                 continue
             a, yr, pitch = info.get(k) or next((v for kk, v in info.items() if kk.startswith(k) or k.startswith(kk)), ('', '', ''))
             out.append({'t': t, 'a': a, 'slug': slug, 'info': yr, 'pitch': pitch,
                         'scene': ' '.join(m.group(2).split()), 'date': date,
-                        'status': 'approved' if d == 'approved' else 'suggested'})
+                        'status': d or 'suggested'})
+    # A rejected book whose suggestion file is gone still stays on the "Said no" list.
+    for slug, x in dec.items():
+        if x.get('d') == 'rejected' and norm(x['t']) not in seen and norm(x['t']) not in have:
+            out.append({'t': x['t'], 'a': x.get('a', ''), 'slug': slug, 'info': '', 'pitch': '', 'scene': '',
+                        'date': '', 'status': 'rejected'})
     return out
 
 
