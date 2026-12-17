@@ -11266,21 +11266,22 @@
     "r": "audio/les-mis-rables/292.mp3",
     "d": 408.578,
     "t": "CHAPTER V--PREPARATIONS"
+   },
+   {
+    "r": "audio/les-mis-rables/293.mp3",
+    "d": 515.042,
+    "t": "CHAPTER VI--WAITING"
+   },
+   {
+    "r": "audio/les-mis-rables/294.mp3",
+    "d": 700.131,
+    "t": "CHAPTER VII--THE MAN RECRUITED IN THE RUE DES BILLETTES"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2794.9,
-  "note": "About 76% of the book is recorded so far (through CHAPTER V--PREPARATIONS). One more chapter is added every 12 hours.",
-  "ahead": {
-   "294": {
-    "r": "audio/les-mis-rables/294.mp3",
-    "d": 700.131,
-    "t": "CHAPTER VII--THE MAN RECRUITED IN THE RUE DES BILLETTES",
-    "s": 10142,
-    "e": 10188
-   }
-  }
+  "size_mb": 2801.2,
+  "note": "About 76% of the book is recorded so far (through CHAPTER VII--THE MAN RECRUITED IN THE RUE DES BILLETTES). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
