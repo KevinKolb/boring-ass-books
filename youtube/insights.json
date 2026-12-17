@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:15:44Z",
+ "updated": "2026-12-17T09:25:41Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -11,6 +11,20 @@
  },
  "videos": [
   {
+   "id": "_Tw5vJGp0ic",
+   "title": "A Little Princess by Frances Hodgson Burnett | Full Audiobook for Sleep | Ocean waves | Black Screen",
+   "book": "a-little-princess",
+   "kind": "video",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-17",
+   "seconds": 33086,
+   "thumb": "https://i9.ytimg.com/vi/_Tw5vJGp0ic/mqdefault.jpg?sqp=COzUjtkG&rs=AOn4CLBpzUQ_-n3kp7o1RgGAunjQz8nP8g",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "3hBAa2aU8yo",
    "title": "The Diary of Samuel Pepys (Part 12 of 15) by Samuel Pepys | Audiobook for Sleep | Rain on a tin roof",
    "book": "the-diary-of-samuel-pepys",
@@ -20,7 +34,7 @@
    "published": "2026-12-17",
    "seconds": 39705,
    "thumb": "https://i.ytimg.com/vi/3hBAa2aU8yo/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -146,7 +160,7 @@
    "published": "2026-12-17",
    "seconds": 39306,
    "thumb": "https://i.ytimg.com/vi/29dGS88UkqE/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -258,7 +272,7 @@
    "published": "2026-12-16",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Nb9-12BD__Q/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -453,7 +467,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg?sqp=CIS0jtkG&rs=AOn4CLBYwhTO7dpCi4Z1b70wOU8QtzJiMQ",
+   "thumb": "https://i9.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg?sqp=COzUjtkG&rs=AOn4CLBYXER4bAkxK9gv7KOoiou5JbO-PA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -467,7 +481,7 @@
    "privacy": "private",
    "published": "2026-12-15",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg?sqp=CIS0jtkG&rs=AOn4CLCMDQpEKJgWRjeicTZB56xXOBCgDQ",
+   "thumb": "https://i9.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg?sqp=COzUjtkG&rs=AOn4CLA4S48wXGwGXSbcMpjtawBscVUt8g",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -482,7 +496,7 @@
    "published": "2026-12-15",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ev_waildDkI/mqdefault.jpg",
-   "views": 21,
+   "views": 23,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1243,6 +1257,27 @@
    "watch28_min": 0
   },
   {
+   "id": "P51x4_JodBg",
+   "title": "Can't sleep? The Consolation of Philosophy by Boethius, read slowly #shorts",
+   "book": "the-consolation-of-philosophy",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/P51x4_JodBg/mqdefault.jpg",
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 5,
+   "watch28_min": 0
+  },
+  {
    "id": "CW8tyvuWiMQ",
    "title": "Can't sleep? War and Peace by Leo Tolstoy, read slowly #shorts",
    "book": "war-and-peace",
@@ -1663,20 +1698,6 @@
    "comments": 0
   },
   {
-   "id": "LaeunEzsLXQ",
-   "title": "The Voyage of the Beagle (Part 3 of 3) by Charles Darwin | Audiobook for Sleep | Wind",
-   "book": "the-voyage-of-the-beagle",
-   "kind": "video",
-   "part": 3,
-   "privacy": "public",
-   "published": "2026-12-13",
-   "seconds": 28312,
-   "thumb": "https://i.ytimg.com/vi/LaeunEzsLXQ/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "2XsG6uVhvRY",
    "title": "Can't sleep? The Pilgrim's Progress by John Bunyan, read slowly #shorts",
    "book": "the-pilgrim-s-progress",
@@ -1863,6 +1884,27 @@
    "subs": 0,
    "shares": 0,
    "views28": 2,
+   "watch28_min": 0
+  },
+  {
+   "id": "h4WoGf5_AU8",
+   "title": "Crime and Punishment (Part 2 of 3) by Fyodor Dostoevsky | Audiobook for Sleep | Ocean waves",
+   "book": "crime-and-punishment",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-12",
+   "seconds": 40351,
+   "thumb": "https://i.ytimg.com/vi/h4WoGf5_AU8/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 2,
+   "avg_pct": 0.0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
    "watch28_min": 0
   },
   {
@@ -2071,7 +2113,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UWr6N9wbeUw/mqdefault.jpg",
-   "views": 28,
+   "views": 29,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -2769,6 +2811,27 @@
    "watch28_min": 1
   },
   {
+   "id": "lPTFTBd3TZk",
+   "title": "Three Men in a Boat by Jerome K. Jerome | Full Audiobook for Sleep | Rain | Black Screen",
+   "book": "three-men-in-a-boat",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 33048,
+   "thumb": "https://i.ytimg.com/vi/lPTFTBd3TZk/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 30,
+   "avg_pct": 0.1,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
+  },
+  {
    "id": "Y6xtgERoEIs",
    "title": "The Pilgrim's Progress by John Bunyan | Full Audiobook for Sleep | Rain on a tin roof | Black Screen",
    "book": "the-pilgrim-s-progress",
@@ -3065,7 +3128,7 @@
    "published": "2026-12-11",
    "seconds": 17839,
    "thumb": "https://i.ytimg.com/vi/83Nzyxm9o-I/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -3089,20 +3152,6 @@
    "shares": 0,
    "views28": 2,
    "watch28_min": 0
-  },
-  {
-   "id": "xLoISo8RukU",
-   "title": "The Rime of the Ancient Mariner | Audiobook for Sleep | Rain on a tin roof",
-   "book": "the-rime-of-the-ancient-mariner",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 2006,
-   "thumb": "https://i.ytimg.com/vi/xLoISo8RukU/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "Z5aihPvROzM",
@@ -3219,7 +3268,7 @@
    "published": "2026-12-11",
    "seconds": 36340,
    "thumb": "https://i.ytimg.com/vi/8BhjsUTMAA8/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3401,7 +3450,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ujxHa9q_-fE/mqdefault.jpg",
-   "views": 23,
+   "views": 24,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3548,7 +3597,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/1-0UBXO5Dqg/mqdefault.jpg",
-   "views": 14,
+   "views": 15,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3756,7 +3805,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/OSVtGuJomSo/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3882,7 +3931,7 @@
    "published": "2026-12-10",
    "seconds": 13652,
    "thumb": "https://i.ytimg.com/vi/ee5RNEiDqyI/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 228,
@@ -4144,6 +4193,27 @@
    "views": 0,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "id": "ft0DlwirB5c",
+   "title": "Second Variety and Other Stories (Part 2 of 2) | Audiobook for Sleep | Thunderstorm",
+   "book": "second-variety-and-other-stories",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-10",
+   "seconds": 17244,
+   "thumb": "https://i.ytimg.com/vi/ft0DlwirB5c/mqdefault.jpg",
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "O3ypgVmI5Mo",
@@ -5443,5 +5513,5 @@
   }
  ],
  "analytics_error": null,
- "data_updated": "2026-12-17T08:15:44Z"
+ "data_updated": "2026-12-17T09:25:41Z"
 }
