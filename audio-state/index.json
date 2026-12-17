@@ -11600,7 +11600,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3395.5,
+  "size_mb": 3406.0,
   "note": "About 91% of the book is recorded so far (through CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY). One more chapter is added every 12 hours.",
   "ahead": {
    "360": {
@@ -11609,6 +11609,13 @@
     "t": "CHAPTER VII--THE EFFECTS OF DREAMS MINGLED WITH HAPPINESS",
     "s": 12239,
     "e": 12253
+   },
+   "361": {
+    "r": "audio/les-mis-rables/361.mp3",
+    "d": 863.049,
+    "t": "CHAPTER VIII--TWO MEN IMPOSSIBLE TO FIND",
+    "s": 12253,
+    "e": 12296
    }
   }
  },
