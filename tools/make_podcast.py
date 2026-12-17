@@ -111,6 +111,8 @@ def feed():
             secs = p['d'] + sum(c['d'] for c in host)
             size = int(p['d'] * CHAPTER_BYTES) + sum(c['b'] for c in host)
             label = p.get('t') or f'Part {n + 1}'
+            if label.isupper():   # "CHAPTER XXIII" -> "Chapter XXIII"
+                label = ' '.join(w if re.fullmatch(r'[IVXLCDM]+\.?', w) else w.capitalize() for w in label.split())
             when = dates[f'{s}/{n:03d}']
             newest = max(newest or when, when)
             desc = (f'{b["t"]} by {b["a"]} ({year(b["y"])}), {label}. {hook} '
