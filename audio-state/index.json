@@ -11111,12 +11111,17 @@
     "r": "audio/les-mis-rables/261.mp3",
     "d": 1568.973,
     "t": "BOOK SEVENTH.--SLANG, CHAPTER I--ORIGIN"
+   },
+   {
+    "r": "audio/les-mis-rables/262.mp3",
+    "d": 1801.497,
+    "t": "CHAPTER II--ROOTS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2487.6,
-  "note": "About 67% of the book is recorded so far (through BOOK SEVENTH.--SLANG, CHAPTER I--ORIGIN). One more chapter is added every 12 hours."
+  "size_mb": 2509.3,
+  "note": "About 68% of the book is recorded so far (through CHAPTER II--ROOTS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
