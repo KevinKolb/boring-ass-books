@@ -11685,7 +11685,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3607.9,
+  "size_mb": 3631.5,
   "note": "About 97% of the book is recorded so far (through CHAPTER III--A PEN IS HEAVY TO THE MAN WHO LIFTED THE FAUCHELEVENT'S CART). One more chapter is added every 12 hours.",
   "ahead": {
    "377": {
@@ -11694,6 +11694,13 @@
     "t": "CHAPTER IV--A BOTTLE OF INK WHICH ONLY SUCCEEDED IN WHITENING (continued)",
     "s": 13205,
     "e": 13238
+   },
+   "378": {
+    "r": "audio/les-mis-rables/378.mp3",
+    "d": 1961.442,
+    "t": "CHAPTER V--A NIGHT BEHIND WHICH THERE IS DAY",
+    "s": 13238,
+    "e": 13365
    }
   }
  },
