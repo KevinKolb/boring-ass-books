@@ -10991,12 +10991,17 @@
     "r": "audio/les-mis-rables/237.mp3",
     "d": 343.021,
     "t": "CHAPTER II--EMBRYONIC FORMATION OF CRIMES IN THE INCUBATION OF PRISONS"
+   },
+   {
+    "r": "audio/les-mis-rables/238.mp3",
+    "d": 622.414,
+    "t": "BRUJON, 1811"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2185.6,
-  "note": "About 59% of the book is recorded so far (through CHAPTER II--EMBRYONIC FORMATION OF CRIMES IN THE INCUBATION OF PRISONS). One more chapter is added every 12 hours."
+  "size_mb": 2193.2,
+  "note": "About 59% of the book is recorded so far (through BRUJON, 1811). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
