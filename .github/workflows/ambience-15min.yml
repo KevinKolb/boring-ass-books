@@ -53,7 +53,9 @@ jobs:
             if [ "$(echo "$d < 890" | bc)" = 1 ]; then todo="$todo $t"; fi
           done
           echo "Still short:$todo"
-          pick=$(echo $todo | tr ' ' '\n' | head -n "$n" | tr '\n' ' ')
+          # xargs trims: with nothing left this must be empty, or the next step ran make_ambience.py with
+          # no names, which remakes every sound (that happened once, on 2026-12-17).
+          pick=$(echo $todo | tr ' ' '\n' | head -n "$n" | xargs)
           echo "tracks=$pick" >> "$GITHUB_OUTPUT"
           echo "left=$(echo $todo | wc -w)" >> "$GITHUB_OUTPUT"
         env:
