@@ -11401,21 +11401,22 @@
     "r": "audio/les-mis-rables/319.mp3",
     "d": 332.627,
     "t": "CHAPTER IX--EMPLOYMENT OF THE OLD TALENTS OF A POACHER AND THAT INFALLIBLE MARKSMANSHIP WHICH INFLUENCED THE CONDEMNATION OF 1796"
+   },
+   {
+    "r": "audio/les-mis-rables/320.mp3",
+    "d": 753.975,
+    "t": "CHAPTER X--DAWN"
+   },
+   {
+    "r": "audio/les-mis-rables/321.mp3",
+    "d": 235.859,
+    "t": "CHAPTER XI--THE SHOT WHICH MISSES NOTHING AND KILLS NO ONE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3019.8,
-  "note": "About 82% of the book is recorded so far (through CHAPTER IX--EMPLOYMENT OF THE OLD TALENTS OF A POACHER AND THAT INFALLIBLE MARKSMANSHIP WHICH INFLUENCED THE CONDEMNATION OF 1796). One more chapter is added every 12 hours.",
-  "ahead": {
-   "321": {
-    "r": "audio/les-mis-rables/321.mp3",
-    "d": 235.859,
-    "t": "CHAPTER XI--THE SHOT WHICH MISSES NOTHING AND KILLS NO ONE",
-    "s": 11059,
-    "e": 11071
-   }
-  }
+  "size_mb": 3028.9,
+  "note": "About 83% of the book is recorded so far (through CHAPTER XI--THE SHOT WHICH MISSES NOTHING AND KILLS NO ONE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
