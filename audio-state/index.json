@@ -11051,12 +11051,17 @@
     "r": "audio/les-mis-rables/249.mp3",
     "d": 482.883,
     "t": "BOOK FOURTH.--SUCCOR FROM BELOW MAY TURN OUT TO BE SUCCOR FROM ON HIGH, CHAPTER I--A WOUND WITHOUT, HEALING WITHIN"
+   },
+   {
+    "r": "audio/les-mis-rables/250.mp3",
+    "d": 1584.281,
+    "t": "CHAPTER II--MOTHER PLUTARQUE FINDS NO DIFFICULTY IN EXPLAINING A PHENOMENON"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2315.4,
-  "note": "About 61% of the book is recorded so far (through BOOK FOURTH.--SUCCOR FROM BELOW MAY TURN OUT TO BE SUCCOR FROM ON HIGH, CHAPTER I--A WOUND WITHOUT, HEALING WITHIN). One more chapter is added every 12 hours."
+  "size_mb": 2334.5,
+  "note": "About 62% of the book is recorded so far (through CHAPTER II--MOTHER PLUTARQUE FINDS NO DIFFICULTY IN EXPLAINING A PHENOMENON). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
