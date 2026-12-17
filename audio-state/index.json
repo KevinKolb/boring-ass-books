@@ -11566,21 +11566,22 @@
     "r": "audio/les-mis-rables/352.mp3",
     "d": 1169.682,
     "t": "CHAPTER XII--THE GRANDFATHER"
+   },
+   {
+    "r": "audio/les-mis-rables/353.mp3",
+    "d": 2590.897,
+    "t": "BOOK FOURTH.--JAVERT DERAILED, CHAPTER I"
+   },
+   {
+    "r": "audio/les-mis-rables/354.mp3",
+    "d": 690.329,
+    "t": "BOOK FIFTH.--GRANDSON AND GRANDFATHER, CHAPTER I--IN WHICH THE TREE WITH THE ZINC PLASTER APPEARS AGAIN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3322.7,
-  "note": "About 89% of the book is recorded so far (through CHAPTER XII--THE GRANDFATHER). One more chapter is added every 12 hours.",
-  "ahead": {
-   "354": {
-    "r": "audio/les-mis-rables/354.mp3",
-    "d": 690.329,
-    "t": "BOOK FIFTH.--GRANDSON AND GRANDFATHER, CHAPTER I--IN WHICH THE TREE WITH THE ZINC PLASTER APPEARS AGAIN",
-    "s": 12041,
-    "e": 12074
-   }
-  }
+  "size_mb": 3353.9,
+  "note": "About 90% of the book is recorded so far (through BOOK FIFTH.--GRANDSON AND GRANDFATHER, CHAPTER I--IN WHICH THE TREE WITH THE ZINC PLASTER APPEARS AGAIN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
