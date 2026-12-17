@@ -11185,8 +11185,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2648.2,
-  "note": "About 72% of the book is recorded so far (through BOOK TENTH.--THE 5TH OF JUNE, 1832, CHAPTER I--THE SURFACE OF THE QUESTION). One more chapter is added every 12 hours."
+  "size_mb": 2662.4,
+  "note": "About 72% of the book is recorded so far (through BOOK TENTH.--THE 5TH OF JUNE, 1832, CHAPTER I--THE SURFACE OF THE QUESTION). One more chapter is added every 12 hours.",
+  "ahead": {
+   "277": {
+    "r": "audio/les-mis-rables/277.mp3",
+    "d": 1172.625,
+    "t": "CHAPTER III--A BURIAL; AN OCCASION TO BE BORN AGAIN",
+    "s": 9662,
+    "e": 9679
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
