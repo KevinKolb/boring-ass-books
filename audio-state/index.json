@@ -11411,12 +11411,17 @@
     "r": "audio/les-mis-rables/321.mp3",
     "d": 235.859,
     "t": "CHAPTER XI--THE SHOT WHICH MISSES NOTHING AND KILLS NO ONE"
+   },
+   {
+    "r": "audio/les-mis-rables/322.mp3",
+    "d": 674.862,
+    "t": "CHAPTER XII--DISORDER A PARTISAN OF ORDER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3028.9,
-  "note": "About 83% of the book is recorded so far (through CHAPTER XI--THE SHOT WHICH MISSES NOTHING AND KILLS NO ONE). One more chapter is added every 12 hours."
+  "size_mb": 3037.1,
+  "note": "About 83% of the book is recorded so far (through CHAPTER XII--DISORDER A PARTISAN OF ORDER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
