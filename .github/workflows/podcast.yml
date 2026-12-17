@@ -1,0 +1,67 @@
+# The Boring Books podcast (Kevin, 2026-12-17): a TCM-style host getting ready for bed introduces each book.
+#   1. records the host's intro for any newly published book (tools/podcast_host.py --missing)
+#   2. dates any newly recorded chapter, which makes it a new episode (tools/make_podcast.py --stamp)
+#   3. commits podcast/; "Publish site" then rebuilds https://boringassbooks.com/podcast.xml from it.
+# The episodes themselves are joined on the fly by the media Worker (/podcast/<slug>/<NNN>.mp3).
+name: Podcast
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Re-record the host intro for this book (slug, e.g. frankenstein). Leave empty for new books only.'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /index.html
+            /audio-state/index.json
+            /podcast/
+            /books/*/*-cover-with-words.jpg
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q kokoro-onnx soundfile
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/bab-kokoro
+          key: kokoro-v1.0-int8
+      - name: Host intros for new books
+        env:
+          BOOK: ${{ inputs.book }}
+        run: |
+          if [ -n "$BOOK" ]; then python3 tools/podcast_host.py --book "$BOOK" --force
+          else python3 tools/podcast_host.py --missing --limit 40; fi
+      - name: Date new episodes
+        run: python3 tools/make_podcast.py --stamp
+      - name: Check the feed builds
+        run: python3 tools/make_podcast.py --out /tmp/podcast.xml
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git add --sparse podcast/
+            if git diff --cached --quiet; then echo "no change"; exit 0; fi
+            git commit -q -m "Podcast: host intros and new episode dates"
+            git push -q origin HEAD:main && exit 0
+            # main moved (the farms commit every few minutes). Only this workflow writes podcast/, so put our
+            # podcast/ on top of the newest main and try again.
+            sleep 5
+            rm -rf /tmp/pod && cp -r podcast /tmp/pod
+            git fetch -q --depth 1 origin main && git reset -q --hard origin/main || continue
+            rm -rf podcast && cp -r /tmp/pod podcast
+          done
+          exit 1

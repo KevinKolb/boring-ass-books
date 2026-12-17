@@ -1,0 +1,897 @@
+{
+ "clips": {
+  "book/a-christmas-carol-first.mp3": {
+   "d": 61.2,
+   "b": 734400
+  },
+  "book/a-christmas-carol-more.mp3": {
+   "d": 6.192,
+   "b": 74304
+  },
+  "book/a-lady-s-life-in-the-rocky-mountains-first.mp3": {
+   "d": 65.664,
+   "b": 787968
+  },
+  "book/a-lady-s-life-in-the-rocky-mountains-more.mp3": {
+   "d": 8.208,
+   "b": 98496
+  },
+  "book/a-little-princess-first.mp3": {
+   "d": 60.336,
+   "b": 724032
+  },
+  "book/a-little-princess-more.mp3": {
+   "d": 6.864,
+   "b": 82368
+  },
+  "book/adventures-of-huckleberry-finn-first.mp3": {
+   "d": 61.248,
+   "b": 734976
+  },
+  "book/adventures-of-huckleberry-finn-more.mp3": {
+   "d": 7.152,
+   "b": 85824
+  },
+  "book/alice-s-adventures-in-wonderland-first.mp3": {
+   "d": 63.48,
+   "b": 761760
+  },
+  "book/alice-s-adventures-in-wonderland-more.mp3": {
+   "d": 7.416,
+   "b": 88992
+  },
+  "book/anne-of-green-gables-first.mp3": {
+   "d": 64.8,
+   "b": 777600
+  },
+  "book/anne-of-green-gables-more.mp3": {
+   "d": 6.936,
+   "b": 83232
+  },
+  "book/around-the-world-in-80-days-first.mp3": {
+   "d": 63.984,
+   "b": 767808
+  },
+  "book/around-the-world-in-80-days-more.mp3": {
+   "d": 6.936,
+   "b": 83232
+  },
+  "book/black-beauty-first.mp3": {
+   "d": 60.48,
+   "b": 725760
+  },
+  "book/black-beauty-more.mp3": {
+   "d": 5.688,
+   "b": 68256
+  },
+  "book/cape-cod-first.mp3": {
+   "d": 60.624,
+   "b": 727488
+  },
+  "book/cape-cod-more.mp3": {
+   "d": 6.168,
+   "b": 74016
+  },
+  "book/carmilla-first.mp3": {
+   "d": 61.848,
+   "b": 742176
+  },
+  "book/carmilla-more.mp3": {
+   "d": 6.504,
+   "b": 78048
+  },
+  "book/christmas-stories-first.mp3": {
+   "d": 61.512,
+   "b": 738144
+  },
+  "book/christmas-stories-more.mp3": {
+   "d": 6.12,
+   "b": 73440
+  },
+  "book/cranford-first.mp3": {
+   "d": 60.864,
+   "b": 730368
+  },
+  "book/cranford-more.mp3": {
+   "d": 5.88,
+   "b": 70560
+  },
+  "book/crime-and-punishment-first.mp3": {
+   "d": 60.288,
+   "b": 723456
+  },
+  "book/crime-and-punishment-more.mp3": {
+   "d": 6.864,
+   "b": 82368
+  },
+  "book/don-quixote-first.mp3": {
+   "d": 61.848,
+   "b": 742176
+  },
+  "book/don-quixote-more.mp3": {
+   "d": 6.792,
+   "b": 81504
+  },
+  "book/dracula-first.mp3": {
+   "d": 55.752,
+   "b": 669024
+  },
+  "book/dracula-more.mp3": {
+   "d": 5.616,
+   "b": 67392
+  },
+  "book/far-from-the-madding-crowd-first.mp3": {
+   "d": 60.504,
+   "b": 726048
+  },
+  "book/far-from-the-madding-crowd-more.mp3": {
+   "d": 6.648,
+   "b": 79776
+  },
+  "book/flatland-first.mp3": {
+   "d": 62.688,
+   "b": 752256
+  },
+  "book/flatland-more.mp3": {
+   "d": 5.616,
+   "b": 67392
+  },
+  "book/frankenstein-first.mp3": {
+   "d": 57.84,
+   "b": 694080
+  },
+  "book/frankenstein-more.mp3": {
+   "d": 5.76,
+   "b": 69120
+  },
+  "book/ghost-stories-of-an-antiquary-first.mp3": {
+   "d": 61.848,
+   "b": 742176
+  },
+  "book/ghost-stories-of-an-antiquary-more.mp3": {
+   "d": 7.536,
+   "b": 90432
+  },
+  "book/gitanjali-first.mp3": {
+   "d": 60.144,
+   "b": 721728
+  },
+  "book/gitanjali-more.mp3": {
+   "d": 6.504,
+   "b": 78048
+  },
+  "book/great-expectations-first.mp3": {
+   "d": 62.208,
+   "b": 746496
+  },
+  "book/great-expectations-more.mp3": {
+   "d": 6.504,
+   "b": 78048
+  },
+  "book/grimms-fairy-tales-first.mp3": {
+   "d": 62.856,
+   "b": 754272
+  },
+  "book/grimms-fairy-tales-more.mp3": {
+   "d": 6.408,
+   "b": 76896
+  },
+  "book/gulliver-s-travels-first.mp3": {
+   "d": 63.84,
+   "b": 766080
+  },
+  "book/gulliver-s-travels-more.mp3": {
+   "d": 6.384,
+   "b": 76608
+  },
+  "book/heidi-first.mp3": {
+   "d": 60.288,
+   "b": 723456
+  },
+  "book/heidi-more.mp3": {
+   "d": 5.616,
+   "b": 67392
+  },
+  "book/jane-eyre-first.mp3": {
+   "d": 60.312,
+   "b": 723744
+  },
+  "book/jane-eyre-more.mp3": {
+   "d": 5.904,
+   "b": 70848
+  },
+  "book/just-so-stories-first.mp3": {
+   "d": 57.552,
+   "b": 690624
+  },
+  "book/just-so-stories-more.mp3": {
+   "d": 6.264,
+   "b": 75168
+  },
+  "book/kwaidan-first.mp3": {
+   "d": 58.128,
+   "b": 697536
+  },
+  "book/kwaidan-more.mp3": {
+   "d": 5.736,
+   "b": 68832
+  },
+  "book/les-mis-rables-first.mp3": {
+   "d": 65.016,
+   "b": 780192
+  },
+  "book/les-mis-rables-more.mp3": {
+   "d": 6.072,
+   "b": 72864
+  },
+  "book/little-women-first.mp3": {
+   "d": 61.44,
+   "b": 737280
+  },
+  "book/little-women-more.mp3": {
+   "d": 6.168,
+   "b": 74016
+  },
+  "book/meditations-first.mp3": {
+   "d": 59.952,
+   "b": 719424
+  },
+  "book/meditations-more.mp3": {
+   "d": 6.312,
+   "b": 75744
+  },
+  "book/moby-dick-first.mp3": {
+   "d": 57.144,
+   "b": 685728
+  },
+  "book/moby-dick-more.mp3": {
+   "d": 5.712,
+   "b": 68544
+  },
+  "book/old-christmas-first.mp3": {
+   "d": 61.968,
+   "b": 743616
+  },
+  "book/old-christmas-more.mp3": {
+   "d": 6.312,
+   "b": 75744
+  },
+  "book/persuasion-first.mp3": {
+   "d": 61.56,
+   "b": 738720
+  },
+  "book/persuasion-more.mp3": {
+   "d": 5.688,
+   "b": 68256
+  },
+  "book/peter-pan-first.mp3": {
+   "d": 57.12,
+   "b": 685440
+  },
+  "book/peter-pan-more.mp3": {
+   "d": 6.0,
+   "b": 72000
+  },
+  "book/pinocchio-first.mp3": {
+   "d": 59.592,
+   "b": 715104
+  },
+  "book/pinocchio-more.mp3": {
+   "d": 5.856,
+   "b": 70272
+  },
+  "book/pride-and-prejudice-first.mp3": {
+   "d": 56.712,
+   "b": 680544
+  },
+  "book/pride-and-prejudice-more.mp3": {
+   "d": 6.36,
+   "b": 76320
+  },
+  "book/robinson-crusoe-first.mp3": {
+   "d": 61.776,
+   "b": 741312
+  },
+  "book/robinson-crusoe-more.mp3": {
+   "d": 6.504,
+   "b": 78048
+  },
+  "book/second-variety-and-other-stories-first.mp3": {
+   "d": 66.264,
+   "b": 795168
+  },
+  "book/second-variety-and-other-stories-more.mp3": {
+   "d": 7.464,
+   "b": 89568
+  },
+  "book/siddhartha-first.mp3": {
+   "d": 59.496,
+   "b": 713952
+  },
+  "book/siddhartha-more.mp3": {
+   "d": 5.472,
+   "b": 65664
+  },
+  "book/struwwelpeter-first.mp3": {
+   "d": 61.392,
+   "b": 736704
+  },
+  "book/struwwelpeter-more.mp3": {
+   "d": 5.928,
+   "b": 71136
+  },
+  "book/tarzan-of-the-apes-first.mp3": {
+   "d": 61.464,
+   "b": 737568
+  },
+  "book/tarzan-of-the-apes-more.mp3": {
+   "d": 6.72,
+   "b": 80640
+  },
+  "book/the-adventures-of-sherlock-holmes-first.mp3": {
+   "d": 65.592,
+   "b": 787104
+  },
+  "book/the-adventures-of-sherlock-holmes-more.mp3": {
+   "d": 8.112,
+   "b": 97344
+  },
+  "book/the-adventures-of-tom-sawyer-first.mp3": {
+   "d": 63.216,
+   "b": 758592
+  },
+  "book/the-adventures-of-tom-sawyer-more.mp3": {
+   "d": 6.888,
+   "b": 82656
+  },
+  "book/the-arabian-nights-first.mp3": {
+   "d": 65.184,
+   "b": 782208
+  },
+  "book/the-arabian-nights-more.mp3": {
+   "d": 6.264,
+   "b": 75168
+  },
+  "book/the-art-of-public-speaking-first.mp3": {
+   "d": 69.96,
+   "b": 839520
+  },
+  "book/the-art-of-public-speaking-more.mp3": {
+   "d": 8.784,
+   "b": 105408
+  },
+  "book/the-art-of-war-first.mp3": {
+   "d": 62.4,
+   "b": 748800
+  },
+  "book/the-art-of-war-more.mp3": {
+   "d": 5.568,
+   "b": 66816
+  },
+  "book/the-autobiography-of-benjamin-franklin-first.mp3": {
+   "d": 68.928,
+   "b": 827136
+  },
+  "book/the-autobiography-of-benjamin-franklin-more.mp3": {
+   "d": 8.688,
+   "b": 104256
+  },
+  "book/the-bhagavad-gita-first.mp3": {
+   "d": 60.456,
+   "b": 725472
+  },
+  "book/the-bhagavad-gita-more.mp3": {
+   "d": 6.12,
+   "b": 73440
+  },
+  "book/the-book-of-tea-first.mp3": {
+   "d": 60.408,
+   "b": 724896
+  },
+  "book/the-book-of-tea-more.mp3": {
+   "d": 6.672,
+   "b": 80064
+  },
+  "book/the-call-of-the-wild-first.mp3": {
+   "d": 61.104,
+   "b": 733248
+  },
+  "book/the-call-of-the-wild-more.mp3": {
+   "d": 6.48,
+   "b": 77760
+  },
+  "book/the-chemical-history-of-a-candle-first.mp3": {
+   "d": 63.384,
+   "b": 760608
+  },
+  "book/the-chemical-history-of-a-candle-more.mp3": {
+   "d": 7.488,
+   "b": 89856
+  },
+  "book/the-chimes-first.mp3": {
+   "d": 62.4,
+   "b": 748800
+  },
+  "book/the-chimes-more.mp3": {
+   "d": 5.808,
+   "b": 69696
+  },
+  "book/the-compleat-angler-first.mp3": {
+   "d": 65.328,
+   "b": 783936
+  },
+  "book/the-compleat-angler-more.mp3": {
+   "d": 6.264,
+   "b": 75168
+  },
+  "book/the-consolation-of-philosophy-first.mp3": {
+   "d": 62.784,
+   "b": 753408
+  },
+  "book/the-consolation-of-philosophy-more.mp3": {
+   "d": 6.72,
+   "b": 80640
+  },
+  "book/the-count-of-monte-cristo-first.mp3": {
+   "d": 61.68,
+   "b": 740160
+  },
+  "book/the-count-of-monte-cristo-more.mp3": {
+   "d": 7.416,
+   "b": 88992
+  },
+  "book/the-cricket-on-the-hearth-first.mp3": {
+   "d": 60.288,
+   "b": 723456
+  },
+  "book/the-cricket-on-the-hearth-more.mp3": {
+   "d": 6.696,
+   "b": 80352
+  },
+  "book/the-crowd-first.mp3": {
+   "d": 68.16,
+   "b": 817920
+  },
+  "book/the-crowd-more.mp3": {
+   "d": 5.856,
+   "b": 70272
+  },
+  "book/the-diary-of-samuel-pepys-first.mp3": {
+   "d": 65.616,
+   "b": 787392
+  },
+  "book/the-diary-of-samuel-pepys-more.mp3": {
+   "d": 7.08,
+   "b": 84960
+  },
+  "book/the-gift-of-the-magi-and-other-stories-first.mp3": {
+   "d": 63.456,
+   "b": 761472
+  },
+  "book/the-gift-of-the-magi-and-other-stories-more.mp3": {
+   "d": 7.704,
+   "b": 92448
+  },
+  "book/the-great-gatsby-first.mp3": {
+   "d": 58.728,
+   "b": 704736
+  },
+  "book/the-great-gatsby-more.mp3": {
+   "d": 6.576,
+   "b": 78912
+  },
+  "book/the-haunted-man-and-the-ghost-s-bargain-first.mp3": {
+   "d": 60.576,
+   "b": 726912
+  },
+  "book/the-haunted-man-and-the-ghost-s-bargain-more.mp3": {
+   "d": 7.776,
+   "b": 93312
+  },
+  "book/the-histories-first.mp3": {
+   "d": 60.408,
+   "b": 724896
+  },
+  "book/the-histories-more.mp3": {
+   "d": 5.52,
+   "b": 66240
+  },
+  "book/the-hound-of-the-baskervilles-first.mp3": {
+   "d": 60.672,
+   "b": 728064
+  },
+  "book/the-hound-of-the-baskervilles-more.mp3": {
+   "d": 7.656,
+   "b": 91872
+  },
+  "book/the-innocence-of-father-brown-first.mp3": {
+   "d": 62.76,
+   "b": 753120
+  },
+  "book/the-innocence-of-father-brown-more.mp3": {
+   "d": 7.512,
+   "b": 90144
+  },
+  "book/the-interpretation-of-dreams-first.mp3": {
+   "d": 67.968,
+   "b": 815616
+  },
+  "book/the-interpretation-of-dreams-more.mp3": {
+   "d": 7.272,
+   "b": 87264
+  },
+  "book/the-invisible-man-first.mp3": {
+   "d": 62.136,
+   "b": 745632
+  },
+  "book/the-invisible-man-more.mp3": {
+   "d": 6.48,
+   "b": 77760
+  },
+  "book/the-island-of-doctor-moreau-first.mp3": {
+   "d": 63.384,
+   "b": 760608
+  },
+  "book/the-island-of-doctor-moreau-more.mp3": {
+   "d": 7.296,
+   "b": 87552
+  },
+  "book/the-jungle-book-first.mp3": {
+   "d": 66.744,
+   "b": 800928
+  },
+  "book/the-jungle-book-more.mp3": {
+   "d": 6.336,
+   "b": 76032
+  },
+  "book/the-kalevala-first.mp3": {
+   "d": 61.728,
+   "b": 740736
+  },
+  "book/the-kalevala-more.mp3": {
+   "d": 6.12,
+   "b": 73440
+  },
+  "book/the-legend-of-sleepy-hollow-first.mp3": {
+   "d": 65.304,
+   "b": 783648
+  },
+  "book/the-legend-of-sleepy-hollow-more.mp3": {
+   "d": 7.512,
+   "b": 90144
+  },
+  "book/the-life-and-adventures-of-santa-claus-first.mp3": {
+   "d": 65.16,
+   "b": 781920
+  },
+  "book/the-life-and-adventures-of-santa-claus-more.mp3": {
+   "d": 8.16,
+   "b": 97920
+  },
+  "book/the-life-of-the-spider-first.mp3": {
+   "d": 60.504,
+   "b": 726048
+  },
+  "book/the-life-of-the-spider-more.mp3": {
+   "d": 6.696,
+   "b": 80352
+  },
+  "book/the-moonstone-first.mp3": {
+   "d": 66.336,
+   "b": 796032
+  },
+  "book/the-moonstone-more.mp3": {
+   "d": 5.928,
+   "b": 71136
+  },
+  "book/the-mysterious-affair-at-styles-first.mp3": {
+   "d": 61.872,
+   "b": 742464
+  },
+  "book/the-mysterious-affair-at-styles-more.mp3": {
+   "d": 7.44,
+   "b": 89280
+  },
+  "book/the-natural-history-of-selborne-first.mp3": {
+   "d": 61.512,
+   "b": 738144
+  },
+  "book/the-natural-history-of-selborne-more.mp3": {
+   "d": 7.104,
+   "b": 85248
+  },
+  "book/the-night-before-christmas-and-other-popular-stories-for-children-first.mp3": {
+   "d": 66.816,
+   "b": 801792
+  },
+  "book/the-night-before-christmas-and-other-popular-stories-for-children-more.mp3": {
+   "d": 9.96,
+   "b": 119520
+  },
+  "book/the-odyssey-first.mp3": {
+   "d": 64.632,
+   "b": 775584
+  },
+  "book/the-odyssey-more.mp3": {
+   "d": 5.16,
+   "b": 61920
+  },
+  "book/the-picture-of-dorian-gray-first.mp3": {
+   "d": 59.64,
+   "b": 715680
+  },
+  "book/the-picture-of-dorian-gray-more.mp3": {
+   "d": 7.08,
+   "b": 84960
+  },
+  "book/the-pilgrim-s-progress-first.mp3": {
+   "d": 62.184,
+   "b": 746208
+  },
+  "book/the-pilgrim-s-progress-more.mp3": {
+   "d": 6.504,
+   "b": 78048
+  },
+  "book/the-prince-first.mp3": {
+   "d": 64.056,
+   "b": 768672
+  },
+  "book/the-prince-more.mp3": {
+   "d": 6.072,
+   "b": 72864
+  },
+  "book/the-prophet-first.mp3": {
+   "d": 59.184,
+   "b": 710208
+  },
+  "book/the-prophet-more.mp3": {
+   "d": 5.736,
+   "b": 68832
+  },
+  "book/the-railway-children-first.mp3": {
+   "d": 58.296,
+   "b": 699552
+  },
+  "book/the-railway-children-more.mp3": {
+   "d": 6.192,
+   "b": 74304
+  },
+  "book/the-rime-of-the-ancient-mariner-first.mp3": {
+   "d": 64.44,
+   "b": 773280
+  },
+  "book/the-rime-of-the-ancient-mariner-more.mp3": {
+   "d": 7.848,
+   "b": 94176
+  },
+  "book/the-scarlet-letter-first.mp3": {
+   "d": 63.144,
+   "b": 757728
+  },
+  "book/the-scarlet-letter-more.mp3": {
+   "d": 6.528,
+   "b": 78336
+  },
+  "book/the-science-of-getting-rich-first.mp3": {
+   "d": 67.632,
+   "b": 811584
+  },
+  "book/the-science-of-getting-rich-more.mp3": {
+   "d": 7.296,
+   "b": 87552
+  },
+  "book/the-secret-garden-first.mp3": {
+   "d": 60.768,
+   "b": 729216
+  },
+  "book/the-secret-garden-more.mp3": {
+   "d": 6.888,
+   "b": 82656
+  },
+  "book/the-strange-case-of-dr-jekyll-and-mr-hyde-first.mp3": {
+   "d": 63.528,
+   "b": 762336
+  },
+  "book/the-strange-case-of-dr-jekyll-and-mr-hyde-more.mp3": {
+   "d": 9.408,
+   "b": 112896
+  },
+  "book/the-time-machine-first.mp3": {
+   "d": 65.256,
+   "b": 783072
+  },
+  "book/the-time-machine-more.mp3": {
+   "d": 6.336,
+   "b": 76032
+  },
+  "book/the-velveteen-rabbit-first.mp3": {
+   "d": 61.104,
+   "b": 733248
+  },
+  "book/the-velveteen-rabbit-more.mp3": {
+   "d": 6.696,
+   "b": 80352
+  },
+  "book/the-voyage-of-the-beagle-first.mp3": {
+   "d": 63.888,
+   "b": 766656
+  },
+  "book/the-voyage-of-the-beagle-more.mp3": {
+   "d": 6.792,
+   "b": 81504
+  },
+  "book/the-war-of-the-worlds-first.mp3": {
+   "d": 63.528,
+   "b": 762336
+  },
+  "book/the-war-of-the-worlds-more.mp3": {
+   "d": 6.696,
+   "b": 80352
+  },
+  "book/the-wind-in-the-willows-first.mp3": {
+   "d": 60.696,
+   "b": 728352
+  },
+  "book/the-wind-in-the-willows-more.mp3": {
+   "d": 6.648,
+   "b": 79776
+  },
+  "book/the-wonderful-adventures-of-nils-first.mp3": {
+   "d": 60.84,
+   "b": 730080
+  },
+  "book/the-wonderful-adventures-of-nils-more.mp3": {
+   "d": 7.728,
+   "b": 92736
+  },
+  "book/the-wonderful-wizard-of-oz-first.mp3": {
+   "d": 61.896,
+   "b": 742752
+  },
+  "book/the-wonderful-wizard-of-oz-more.mp3": {
+   "d": 7.248,
+   "b": 86976
+  },
+  "book/three-men-in-a-boat-first.mp3": {
+   "d": 61.944,
+   "b": 743328
+  },
+  "book/three-men-in-a-boat-more.mp3": {
+   "d": 6.888,
+   "b": 82656
+  },
+  "book/through-the-looking-glass-first.mp3": {
+   "d": 63.528,
+   "b": 762336
+  },
+  "book/through-the-looking-glass-more.mp3": {
+   "d": 6.336,
+   "b": 76032
+  },
+  "book/travels-with-a-donkey-in-the-cevennes-first.mp3": {
+   "d": 66.936,
+   "b": 803232
+  },
+  "book/travels-with-a-donkey-in-the-cevennes-more.mp3": {
+   "d": 8.448,
+   "b": 101376
+  },
+  "book/treasure-island-first.mp3": {
+   "d": 60.888,
+   "b": 730656
+  },
+  "book/treasure-island-more.mp3": {
+   "d": 6.6,
+   "b": 79200
+  },
+  "book/twenty-thousand-leagues-under-the-sea-first.mp3": {
+   "d": 63.936,
+   "b": 767232
+  },
+  "book/twenty-thousand-leagues-under-the-sea-more.mp3": {
+   "d": 7.464,
+   "b": 89568
+  },
+  "book/walden-first.mp3": {
+   "d": 57.816,
+   "b": 693792
+  },
+  "book/walden-more.mp3": {
+   "d": 5.928,
+   "b": 71136
+  },
+  "book/war-and-peace-first.mp3": {
+   "d": 65.832,
+   "b": 789984
+  },
+  "book/war-and-peace-more.mp3": {
+   "d": 5.952,
+   "b": 71424
+  },
+  "book/winnie-the-pooh-first.mp3": {
+   "d": 60.84,
+   "b": 730080
+  },
+  "book/winnie-the-pooh-more.mp3": {
+   "d": 5.592,
+   "b": 67104
+  },
+  "book/wuthering-heights-first.mp3": {
+   "d": 57.768,
+   "b": 693216
+  },
+  "book/wuthering-heights-more.mp3": {
+   "d": 6.048,
+   "b": 72576
+  },
+  "open-0.mp3": {
+   "d": 9.768,
+   "b": 117216
+  },
+  "open-1.mp3": {
+   "d": 9.408,
+   "b": 112896
+  },
+  "open-2.mp3": {
+   "d": 9.792,
+   "b": 117504
+  },
+  "open-3.mp3": {
+   "d": 10.8,
+   "b": 129600
+  },
+  "open-4.mp3": {
+   "d": 9.6,
+   "b": 115200
+  },
+  "open-5.mp3": {
+   "d": 10.68,
+   "b": 128160
+  },
+  "open-6.mp3": {
+   "d": 11.928,
+   "b": 143136
+  },
+  "open-7.mp3": {
+   "d": 11.88,
+   "b": 142560
+  },
+  "outro-0.mp3": {
+   "d": 15.576,
+   "b": 186912
+  },
+  "outro-1.mp3": {
+   "d": 12.648,
+   "b": 151776
+  },
+  "outro-2.mp3": {
+   "d": 12.192,
+   "b": 146304
+  },
+  "outro-3.mp3": {
+   "d": 12.648,
+   "b": 151776
+  },
+  "settle-0.mp3": {
+   "d": 5.664,
+   "b": 67968
+  },
+  "settle-1.mp3": {
+   "d": 5.928,
+   "b": 71136
+  },
+  "settle-2.mp3": {
+   "d": 4.56,
+   "b": 54720
+  },
+  "settle-3.mp3": {
+   "d": 6.264,
+   "b": 75168
+  }
+ },
+ "pools": {
+  "open": 8,
+  "settle": 4,
+  "outro": 4
+ }
+}
