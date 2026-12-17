@@ -11586,21 +11586,22 @@
     "r": "audio/les-mis-rables/356.mp3",
     "d": 598.145,
     "t": "CHAPTER III--MARIUS ATTACKED"
+   },
+   {
+    "r": "audio/les-mis-rables/357.mp3",
+    "d": 1053.038,
+    "t": "CHAPTER IV--MADEMOISELLE GILLENORMAND ENDS BY NO LONGER THINKING IT A BAD THING THAT M. FAUCHELEVENT SHOULD HAVE ENTERED WITH SOMETHING UNDER HIS ARM"
+   },
+   {
+    "r": "audio/les-mis-rables/358.mp3",
+    "d": 260.498,
+    "t": "CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3376.7,
-  "note": "About 91% of the book is recorded so far (through CHAPTER III--MARIUS ATTACKED). One more chapter is added every 12 hours.",
-  "ahead": {
-   "358": {
-    "r": "audio/les-mis-rables/358.mp3",
-    "d": 260.498,
-    "t": "CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY",
-    "s": 12198,
-    "e": 12204
-   }
-  }
+  "size_mb": 3389.4,
+  "note": "About 91% of the book is recorded so far (through CHAPTER V--DEPOSIT YOUR MONEY IN A FOREST RATHER THAN WITH A NOTARY). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
