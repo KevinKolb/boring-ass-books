@@ -41,41 +41,15 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .sg .t b{white-space:normal}.sg .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0 44px}
 .sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 .sg .row a{flex:none;display:block}.sg .row img{width:64px;height:96px;border-radius:6px}
-ol.how{list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
-ol.how li{position:relative;padding:4px 0 18px 46px;color:#d8d6ea}
-ol.how li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);background:var(--card2);border:1px solid var(--line2);color:var(--mute)}
-ol.how li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:1px;background:var(--line)}
-ol.how li:last-child::after{display:none}
-ol.how li.y::before{background:var(--gold);border-color:var(--gold);color:#1a1405}
-ol.how b{color:var(--ink);font:500 18px var(--serif)}
-.tag{display:inline-block;font:600 11px/1.6 var(--sans);letter-spacing:.04em;padding:1px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
-.tag.auto{background:#7fd6a81a;color:var(--good);border:1px solid #7fd6a844}.tag.you{background:#f2d08c1f;color:var(--gold);border:1px solid #f2d08c55}
-.howbox{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 8px;box-shadow:var(--shadow)}
-#how{margin-top:34px}
 .bk .steps{flex:none;font:500 12px var(--sans);color:var(--gold);border:1px solid #f2d08c55;border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}.bk .steps:hover{background:#f2d08c1a;border-color:var(--gold)}
 </style></head><body><main>
-<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/instagram.html">Instagram</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a></nav>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/instagram.html">Instagram</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a></nav>
 <h1>BAB Admin</h1>
-<p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Steps</b> on a book for all its steps and Redo. How it all works is at the bottom.</p>
+<p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Steps</b> on a book for all its steps and Redo.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 <div class="badges" id="badges"></div>
 <div id="stages"></div>
-<details class="stage" id="how"><summary class="sh"><h2>How everything gets made</h2><span class="why">The whole pipeline, and the few steps that need you.</span></summary>
-<p class="sub">Times are US Central. <span class="tag auto">Auto</span> runs by itself. <span class="tag you">You</span> is the only part that needs you.</p>
-<div class="howbox"><ol class="how">
-<li class="y"><b>Book text</b><span class="tag you">You: approve</span><br>Every night at 1:30 AM Claude suggests 5 public-domain books under Suggested books at the top of this page. Nothing comes in until you tap Approve. The next night Claude pulls each approved book's text from Project Gutenberg and builds the read-along text, ebook, PDF and print files. New books stay hidden until they have your cover and some audio.</li>
-<li class="y"><b>Cover</b><span class="tag you">You: make the art</span><br>Claude writes each approved book's cover prompt (<a href="/admin/images.html">Images</a>). You make the picture in ChatGPT, no words, and <a href="https://github.com/KevinKolb/boring-ass-books/upload/main/covers/inbox">upload it to covers/inbox</a> named after the book (e.g. <code>peter-pan.png</code>). A workflow adds the title, thumbnails, ebook cover and share card.</li>
-<li><b>Audio</b><span class="tag auto">Auto</span><br>The farm computers read books aloud with an AI voice, one chapter at a time, and upload each chapter. A book goes live on the site by itself after its first chapter. Just keep the farms on.</li>
-<li><b>Sleep video</b><span class="tag auto">Auto</span><br>When a book's audio is finished, a farm makes the YouTube video: cover, fade to black, a random background sound, plus title, description, chapters and thumbnail.</li>
-<li><b>Short</b><span class="tag auto">Auto</span><br>At 12:47 AM a 1-minute vertical Short is made for every live book that doesn't have one.</li>
-<li class="y"><b>YouTube upload</b><span class="tag you">You: make public</span><br>At 2:17 AM new Shorts and videos go up to YouTube as private, the playlists get filled, and the temporary copies are deleted. You switch them to public in YouTube Studio.</li>
-<li><b>YouTube link on the site</b><span class="tag auto">Auto</span><br>The night after you make a video public, its book page gets the "Other ways to listen" button, which opens a YouTube popup.</li>
-<li class="y"><b>Print books</b><span class="tag you">You: upload to Amazon</span><br>Paperback and hardcover files are made with the book. You upload them to Amazon KDP and send Claude the Amazon link for the book page.</li>
-<li><b>Website and stats</b><span class="tag auto">Auto</span><br>Every change publishes in a few minutes. Farm stats update hourly. Something wrong? Tap <b>Steps</b> on any book here and use Redo for audio, video or Short; for text or a cover, ask Claude.</li>
-<li class="y"><b>Newsletter</b><span class="tag you">You: press send</span><br>Visitors sign up at the bottom of the home page and get a welcome email. Every Saturday around noon Claude drafts The Nightcap in a project thread; you paste it into a Resend Broadcast and send it Sunday evening.</li>
-</ol></div>
-</details>
 </main>
 <script>
 var REPO='KevinKolb/boring-ass-books',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',
