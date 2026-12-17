@@ -4,6 +4,8 @@
   python3 tools/shorts.py publish DIR     put each DIR/<slug>.mp4 on the GitHub release "shorts" (a temporary
                                           download, phone friendly) and record it in youtube/shorts.json
   python3 tools/shorts.py uploaded BOOK   mark BOOK's Short uploaded and delete its download
+  python3 tools/shorts.py done BOOK       Kevin finished the Shorts step for BOOK (Related video set, Short
+                                          public, any old Short deleted): records "related" and "public"
   python3 tools/shorts.py rename          rename downloads from the old <slug>.mp4 to <slug>-short.mp4
 
 Needs the gh CLI and GH_TOKEN with contents: write.
@@ -114,7 +116,20 @@ def uploaded(want):
     print("marked uploaded:", s)
 
 
+def done(want):
+    """The admin page's Shorts "Done" button: Related video set and the Short made public in Studio."""
+    d = load()
+    s = find(d, want)
+    d[s]["related"] = True
+    d[s]["public"] = True
+    d[s]["done_on"] = time.strftime("%Y-%m-%d")
+    d[s].pop("private", None)
+    d[s].pop("old_on_youtube", None)
+    save(d)
+    print("Shorts step done:", s)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("publish", "uploaded", "rename") or (sys.argv[1] != "rename" and len(sys.argv) < 3):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("publish", "uploaded", "done", "rename") or (sys.argv[1] != "rename" and len(sys.argv) < 3):
         sys.exit(__doc__)
-    {"publish": publish, "uploaded": uploaded, "rename": rename}[sys.argv[1]](" ".join(sys.argv[2:]).strip())
+    {"publish": publish, "uploaded": uploaded, "done": done, "rename": rename}[sys.argv[1]](" ".join(sys.argv[2:]).strip())
