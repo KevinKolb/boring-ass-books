@@ -11631,28 +11631,27 @@
     "r": "audio/les-mis-rables/365.mp3",
     "d": 960.542,
     "t": "CHAPTER IV--THE IMMORTAL LIVER 68"
+   },
+   {
+    "r": "audio/les-mis-rables/366.mp3",
+    "d": 3057.932,
+    "t": "BOOK SEVENTH.--THE LAST DRAUGHT FROM THE CUP, CHAPTER I--THE SEVENTH CIRCLE AND THE EIGHTH HEAVEN"
+   },
+   {
+    "r": "audio/les-mis-rables/367.mp3",
+    "d": 413.797,
+    "t": "CHAPTER I--THE SEVENTH CIRCLE AND THE EIGHTH HEAVEN (continued)"
+   },
+   {
+    "r": "audio/les-mis-rables/368.mp3",
+    "d": 1723.549,
+    "t": "CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3515.9,
-  "note": "About 94% of the book is recorded so far (through CHAPTER IV--THE IMMORTAL LIVER 68). One more chapter is added every 12 hours.",
-  "ahead": {
-   "367": {
-    "r": "audio/les-mis-rables/367.mp3",
-    "d": 413.797,
-    "t": "CHAPTER I--THE SEVENTH CIRCLE AND THE EIGHTH HEAVEN (continued)",
-    "s": 12694,
-    "e": 12714
-   },
-   "368": {
-    "r": "audio/les-mis-rables/368.mp3",
-    "d": 1723.549,
-    "t": "CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN",
-    "s": 12714,
-    "e": 12769
-   }
-  }
+  "size_mb": 3552.7,
+  "note": "About 95% of the book is recorded so far (through CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
