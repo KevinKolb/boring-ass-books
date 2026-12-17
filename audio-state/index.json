@@ -11316,12 +11316,17 @@
     "r": "audio/les-mis-rables/302.mp3",
     "d": 511.667,
     "t": "CHAPTER IV--THE BARREL OF POWDER"
+   },
+   {
+    "r": "audio/les-mis-rables/303.mp3",
+    "d": 360.382,
+    "t": "CHAPTER V--END OF THE VERSES OF JEAN PROUVAIRE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2863.6,
-  "note": "About 78% of the book is recorded so far (through CHAPTER IV--THE BARREL OF POWDER). One more chapter is added every 12 hours."
+  "size_mb": 2868.0,
+  "note": "About 78% of the book is recorded so far (through CHAPTER V--END OF THE VERSES OF JEAN PROUVAIRE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
