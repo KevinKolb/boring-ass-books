@@ -11291,21 +11291,22 @@
     "r": "audio/les-mis-rables/297.mp3",
     "d": 572.551,
     "t": "CHAPTER II--AN OWL'S VIEW OF PARIS"
+   },
+   {
+    "r": "audio/les-mis-rables/298.mp3",
+    "d": 1261.429,
+    "t": "CHAPTER III--THE EXTREME EDGE"
+   },
+   {
+    "r": "audio/les-mis-rables/299.mp3",
+    "d": 557.358,
+    "t": "BOOK FOURTEENTH.--THE GRANDEURS OF DESPAIR, CHAPTER I--THE FLAG: ACT FIRST"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2832.9,
-  "note": "About 77% of the book is recorded so far (through CHAPTER II--AN OWL'S VIEW OF PARIS). One more chapter is added every 12 hours.",
-  "ahead": {
-   "299": {
-    "r": "audio/les-mis-rables/299.mp3",
-    "d": 557.358,
-    "t": "BOOK FOURTEENTH.--THE GRANDEURS OF DESPAIR, CHAPTER I--THE FLAG: ACT FIRST",
-    "s": 10299,
-    "e": 10337
-   }
-  }
+  "size_mb": 2848.1,
+  "note": "About 77% of the book is recorded so far (through BOOK FOURTEENTH.--THE GRANDEURS OF DESPAIR, CHAPTER I--THE FLAG: ACT FIRST). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
