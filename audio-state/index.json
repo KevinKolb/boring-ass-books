@@ -11550,8 +11550,17 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3280.8,
-  "note": "About 88% of the book is recorded so far (through CHAPTER VIII--THE TORN COAT-TAIL). One more chapter is added every 12 hours."
+  "size_mb": 3285.3,
+  "note": "About 88% of the book is recorded so far (through CHAPTER VIII--THE TORN COAT-TAIL). One more chapter is added every 12 hours.",
+  "ahead": {
+   "350": {
+    "r": "audio/les-mis-rables/350.mp3",
+    "d": 366.531,
+    "t": "CHAPTER X--RETURN OF THE SON WHO WAS PRODIGAL OF HIS LIFE",
+    "s": 11870,
+    "e": 11904
+   }
+  }
  },
  "the-scarlet-letter": {
   "parts": [
