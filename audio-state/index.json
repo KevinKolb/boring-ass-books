@@ -11145,7 +11145,7 @@
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2559.9,
+  "size_mb": 2573.2,
   "note": "About 69% of the book is recorded so far (through CHAPTER III--THE BEGINNING OF SHADOW). One more chapter is added every 12 hours.",
   "ahead": {
    "269": {
@@ -11154,6 +11154,13 @@
     "t": "CHAPTER V--THINGS OF THE NIGHT",
     "s": 9313,
     "e": 9315
+   },
+   "270": {
+    "r": "audio/les-mis-rables/270.mp3",
+    "d": 1099.539,
+    "t": "CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS",
+    "s": 9315,
+    "e": 9412
    }
   }
  },
