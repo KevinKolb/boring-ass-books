@@ -11046,12 +11046,17 @@
     "r": "audio/les-mis-rables/248.mp3",
     "d": 2070.273,
     "t": "CHAPTER VIII--THE CHAIN-GANG"
+   },
+   {
+    "r": "audio/les-mis-rables/249.mp3",
+    "d": 482.883,
+    "t": "BOOK FOURTH.--SUCCOR FROM BELOW MAY TURN OUT TO BE SUCCOR FROM ON HIGH, CHAPTER I--A WOUND WITHOUT, HEALING WITHIN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2309.5,
-  "note": "About 61% of the book is recorded so far (through CHAPTER VIII--THE CHAIN-GANG). One more chapter is added every 12 hours."
+  "size_mb": 2315.4,
+  "note": "About 61% of the book is recorded so far (through BOOK FOURTH.--SUCCOR FROM BELOW MAY TURN OUT TO BE SUCCOR FROM ON HIGH, CHAPTER I--A WOUND WITHOUT, HEALING WITHIN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
