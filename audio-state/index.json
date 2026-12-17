@@ -11616,21 +11616,22 @@
     "r": "audio/les-mis-rables/362.mp3",
     "d": 1826.762,
     "t": "BOOK SIXTH.--THE SLEEPLESS NIGHT, CHAPTER I--THE 16TH OF FEBRUARY, 1833"
+   },
+   {
+    "r": "audio/les-mis-rables/363.mp3",
+    "d": 1934.946,
+    "t": "CHAPTER II--JEAN VALJEAN STILL WEARS HIS ARM IN A SLING"
+   },
+   {
+    "r": "audio/les-mis-rables/364.mp3",
+    "d": 484.574,
+    "t": "CHAPTER III--THE INSEPARABLE"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3455.1,
-  "note": "About 93% of the book is recorded so far (through BOOK SIXTH.--THE SLEEPLESS NIGHT, CHAPTER I--THE 16TH OF FEBRUARY, 1833). One more chapter is added every 12 hours.",
-  "ahead": {
-   "364": {
-    "r": "audio/les-mis-rables/364.mp3",
-    "d": 484.574,
-    "t": "CHAPTER III--THE INSEPARABLE",
-    "s": 12471,
-    "e": 12485
-   }
-  }
+  "size_mb": 3478.4,
+  "note": "About 93% of the book is recorded so far (through CHAPTER III--THE INSEPARABLE). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
