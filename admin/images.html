@@ -28,6 +28,9 @@
 .itabs button[aria-selected=true]{color:var(--gold);border-bottom-color:var(--gold)}
 .hframe{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--deep)}
 .hframe iframe{border:0;display:block;transform-origin:0 0;background:#000;margin:0 auto}
+.grp{margin:18px 0 0}.grp>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font:500 22px var(--serif);margin:0 0 12px;padding:6px 0}
+.grp>summary::-webkit-details-marker{display:none}.grp>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .15s}.grp:not([open])>summary::after{transform:rotate(-90deg)}
+.grp>summary .n{font:600 13px var(--sans);color:#1a1405;background:var(--gold);border-radius:999px;padding:1px 9px}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Images</h1>
@@ -99,13 +102,13 @@ function key(b){return b.t.toLowerCase().replace(/^(the|a|an) /,'').replace(/[^a
 // No-cover books first, then newest cover to oldest (covers/dates.json), then A to Z
 function sorted(){return BOOKS.slice().sort(function(x,y){return (y.needsCover?1:0)-(x.needsCover?1:0)||(D[y.slug]||'').localeCompare(D[x.slug]||'')||key(x).localeCompare(key(y))})}
 function render(){
-  var q=document.getElementById('q').value.toLowerCase().trim(),h='',n=0;
+  var q=document.getElementById('q').value.toLowerCase().trim(),h='',hc='',nc=0,n=0;
   sorted().forEach(function(b){
     var p=P.books[b.slug],src=p?p.src:'none';
     if(F==='used'&&src!=='used')return;if(F==='new'&&src!=='new')return;if(F==='need'&&!b.needsCover)return;
     if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
     var thumb='/'+b.cover.replace('-cover-with-words.jpg','-thumb.jpg'),base=b.cover.replace('-cover-with-words.jpg','');
-    h+='<div class="bk"><div class="pics">'+
+    var row='<div class="bk"><div class="pics">'+
       '<a href="'+RAWFULL+esc(base)+'-original-art.png" target="_blank" rel="noopener" title="Original art, full size"><img loading="lazy" src="/'+esc(base)+'-art-thumb.jpg" alt="'+esc(b.t)+' original art" onerror="this.onerror=null;this.src=\''+RAWFULL+esc(base)+'-original-art.png\'"><span>Original</span></a>'+
       '<a href="/'+esc(b.cover)+'" target="_blank" rel="noopener" title="Cover with words, full size"><img loading="lazy" src="'+esc(thumb)+'" alt="'+esc(b.t)+' cover" onerror="this.onerror=null;this.src=\'/'+esc(b.cover)+'\'"><span>With words</span></a>'+
       '</div><div>'+
@@ -115,6 +118,7 @@ function render(){
       (p?'<button class="btn" data-redo="'+esc(b.slug)+'">Redo</button>':'')+'</div>'+
       (p?'<p class="pr">'+esc(p.scene)+'</p><p class="pl">+ the standard opening above. Redo copies the whole prompt.</p>':'<p class="none">No prompt yet. The daily cover task writes one from the book’s text.</p>')+
       '</div></div>';
+    if(b.needsCover)h+=row;else{hc+=row;nc++}
   });
   var ph='';
   if(F==='all'||F==='need')PEND.forEach(function(b,i){
@@ -126,7 +130,9 @@ function render(){
       '<p class="pr">'+esc(b.scene)+'</p><p class="pl">+ the standard opening above. Copy prompt copies the whole prompt.</p></div></div>';
   });
   h=ph+h;
+  if(nc)h+='<details class="grp" id="hascov"'+(q||localStorage.getItem('bab_img_open')==='1'?' open':'')+'><summary>Books with covers <span class="n">'+nc+'</span></summary>'+hc+'</details>';
   document.getElementById('list').innerHTML=h||'<p class="none">Nothing matches.</p>';
+  var g=document.getElementById('hascov');if(g)g.ontoggle=function(){if(!q)try{localStorage.setItem('bab_img_open',g.open?'1':'0')}catch(e){}};
 }
 document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)return copy(full(b.getAttribute('data-redo')),b,'Redo');
   b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
