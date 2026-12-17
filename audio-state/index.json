@@ -11156,28 +11156,27 @@
     "r": "audio/les-mis-rables/270.mp3",
     "d": 1099.539,
     "t": "CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS"
+   },
+   {
+    "r": "audio/les-mis-rables/271.mp3",
+    "d": 2482.761,
+    "t": "CHAPTER VII--THE OLD HEART AND THE YOUNG HEART IN THE PRESENCE OF EACH OTHER"
+   },
+   {
+    "r": "audio/les-mis-rables/272.mp3",
+    "d": 349.363,
+    "t": "BOOK NINTH.--WHITHER ARE THEY GOING?, CHAPTER I--JEAN VALJEAN"
+   },
+   {
+    "r": "audio/les-mis-rables/273.mp3",
+    "d": 494.073,
+    "t": "CHAPTER II--MARIUS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2599.6,
-  "note": "About 70% of the book is recorded so far (through CHAPTER VI--MARIUS BECOMES PRACTICAL ONCE MORE TO THE EXTENT OF GIVING COSETTE HIS ADDRESS). One more chapter is added every 12 hours.",
-  "ahead": {
-   "272": {
-    "r": "audio/les-mis-rables/272.mp3",
-    "d": 349.363,
-    "t": "BOOK NINTH.--WHITHER ARE THEY GOING?, CHAPTER I--JEAN VALJEAN",
-    "s": 9541,
-    "e": 9567
-   },
-   "273": {
-    "r": "audio/les-mis-rables/273.mp3",
-    "d": 494.073,
-    "t": "CHAPTER II--MARIUS",
-    "s": 9567,
-    "e": 9587
-   }
-  }
+  "size_mb": 2629.5,
+  "note": "About 72% of the book is recorded so far (through CHAPTER II--MARIUS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
