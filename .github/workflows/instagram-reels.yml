@@ -1,0 +1,82 @@
+# Instagram Reels: the YouTube Short of each book, remade for Instagram (end card says "Tap the link in our bio",
+# Instagram caption). See tools/make_short.py --instagram and tools/reels.py.
+# Actions -> "Instagram Reels" -> Run workflow:
+#   Make (leave book empty)  every published book with audio that has no Reel yet
+#   Make + book              just that book (makes it again if it already has one)
+#   Remake all               every book again (after a change to how Reels look or sound)
+#   Mark posted + book       after posting it on Instagram: marks it (it goes to the top of /ig/) and deletes its download
+# Also runs every night (Make). Each Reel (<book>-reel.mp4) goes on the release "reels" and into
+# instagram/reels.json; /admin/instagram.html shows them with Download, Copy caption and Posted buttons.
+name: Instagram Reels
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        default: Make
+        options: [Make, Remake all, Mark posted]
+      book:
+        description: 'Book (name or title). Empty with Make = every book that has no Reel yet'
+        required: false
+  schedule:
+    - cron: '17 7 * * *'   # every night, ~1:17 AM US Central
+permissions:
+  contents: write
+concurrency:
+  group: instagram-reels-${{ inputs.action == 'Mark posted' && inputs.book || 'make' }}   # a Mark never waits behind (or cancels) a Make
+  cancel-in-progress: false
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        if: inputs.action != 'Mark posted'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pillow==13.0.0
+      - name: Run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION: ${{ inputs.action || 'Make' }}
+          BOOK: ${{ inputs.book }}
+        run: |
+          git config user.name "Instagram Reels"; git config user.email "audio@boringassbooks.com"
+          commit() {   # push instagram/reels.json; if a farm pushed first, redo the bookkeeping on the newest main
+            for i in 1 2 3 4 5 6; do
+              git add instagram/reels.json
+              git diff --cached --quiet && return 0
+              git commit -qm "$1"
+              git push -q origin HEAD:main && return 0
+              sleep $((RANDOM % 8 + 2))
+              git fetch -q origin main && git reset -q --hard origin/main
+              eval "$2"
+            done
+            return 1
+          }
+          if [ "$ACTION" = "Mark posted" ]; then
+            [ -n "$BOOK" ] || { echo "Type the book"; exit 1; }
+            python3 tools/reels.py posted "$BOOK"
+            commit "Instagram Reel posted: $BOOK" 'python3 tools/reels.py posted "$BOOK"'
+            exit 0
+          fi
+          if [ "$ACTION" = "Remake all" ]; then
+            list=$(python3 tools/make_short.py --instagram --all --list)
+          elif [ -n "$BOOK" ]; then
+            SLUG=$(python3 -c "import sys;sys.path.insert(0,'tools');import shorts,make_short as m;print(shorts.find({s:1 for s in m.books()},sys.argv[1]))" "$BOOK")
+            list="$SLUG"
+          else
+            list=$(python3 tools/make_short.py --instagram --pending --list)
+          fi
+          [ -n "$list" ] || { echo "Every book with audio already has a Reel."; exit 0; }
+          failed=""
+          for s in $list; do
+            rm -rf out; mkdir out
+            if python3 tools/make_short.py "$s" --instagram --out out; then
+              python3 tools/reels.py publish out
+              commit "Instagram Reel: $s" 'python3 tools/reels.py publish out'
+            else
+              failed="$failed $s"
+            fi
+          done
+          [ -z "$failed" ] || { echo "Failed:$failed"; exit 1; }

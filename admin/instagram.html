@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Instagram · BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+.reel{display:flex;gap:14px;align-items:flex-start;padding:12px;margin:0 0 10px}
+.reel img{width:60px;height:90px;object-fit:cover;border-radius:6px;flex:none;background:#151a3a}
+.reel .t{flex:1;min-width:0}.reel .t b{display:block}
+.reel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.reel pre{white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0 0;opacity:.85}
+ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
+</style></head><body><main>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
+<h1>Instagram</h1>
+<p class="sub">Reels to post on <a href="https://www.instagram.com/boringbooksforsleep/" target="_blank" rel="noopener">@boringbooksforsleep</a>: the book's YouTube Short, with an end card that says "Tap the link in our bio".</p>
+<p class="sub status" id="status"></p>
+
+<div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Posted button needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
+
+<div class="tiles">
+<div class="tile"><b id="tTo">…</b><span>Ready to post</span></div>
+<div class="tile"><b id="tDone">…</b><span>Posted</span></div>
+</div>
+
+<h2>How to post one (on your phone)</h2>
+<ol class="steps">
+<li>Tap <b>Download</b>, then save the video to your phone.</li>
+<li>Tap <b>Copy caption</b>.</li>
+<li>In Instagram: + → Reel → pick the video → paste the caption → Share. Turn on "Also share to Facebook" if you like.</li>
+<li>Back here, tap <b>Posted</b>. The book moves to the top of the bio link page, <a href="/ig/" target="_blank">boringassbooks.com/ig/</a>.</li>
+</ol>
+<p class="sub">Your Instagram bio link should be <b>boringassbooks.com/ig/</b>. New Reels are made every night for books that don't have one yet.</p>
+
+<h2>Ready to post</h2>
+<div id="todo"><p class="sub">Loading…</p></div>
+<details><summary>Posted</summary><div id="done"></div></details>
+</main>
+<script>
+var REPO='KevinKolb/boring-ass-books',$=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var MINE={};try{MINE=JSON.parse(localStorage.getItem('bab_igposted')||'{}')}catch(e){}   // Posted taps not yet on GitHub
+var D={};
+function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
+function dispatch(wf,inputs){
+  return fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/'+wf+'/dispatches',{method:'POST',
+    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:inputs})})
+    .then(function(r){if(!r.ok){var e=new Error('GitHub '+r.status);e.status=r.status;throw e}})}
+var KEYNEXT=null;
+function withKey(fn){if(ghTok())return fn();KEYNEXT=fn;$('keybox').hidden=false;$('keyin').focus()}
+$('keysave').onclick=function(){var v=$('keyin').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
+function thumb(c){return'/'+String(c||'').replace(/-cover-with-words\.jpg$/,'-thumb.jpg')}
+function card(s,v,todo){
+  return'<div class="card reel" data-s="'+esc(s)+'"><img src="'+esc(thumb(v.cover))+'" alt="" loading="lazy"><div class="t"><b>'+esc(v.t)+'</b>'
+    +'<span class="small dim">'+esc(v.a)+' · made '+esc(v.made)+(v.posted_on?' · posted '+esc(v.posted_on):'')+'</span>'
+    +(todo?'<div class="acts">'+(v.download?'<a class="btn primary" href="'+esc(v.download)+'">Download</a>':'')
+      +'<button class="btn" data-copy>Copy caption</button><button class="btn" data-posted>Posted</button><span class="small msg"></span></div>'
+      +'<details><summary class="small">Caption</summary><pre>'+esc(v.caption)+'</pre></details>':'')
+    +'</div></div>'}
+function draw(){
+  var keys=Object.keys(D).sort(function(a,b){return D[a].t.localeCompare(D[b].t)});
+  var todo=keys.filter(function(s){return!D[s].posted&&!MINE[s]}),done=keys.filter(function(s){return D[s].posted||MINE[s]});
+  $('tTo').textContent=todo.length;$('tDone').textContent=done.length;
+  $('todo').innerHTML=todo.length?todo.map(function(s){return card(s,D[s],true)}).join(''):'<p class="sub">Nothing waiting. New Reels are made every night.</p>';
+  $('done').innerHTML=done.map(function(s){return card(s,D[s],false)}).join('')||'<p class="sub">None yet.</p>';
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var s=b.closest('.reel').dataset.s;
+    navigator.clipboard.writeText(D[s].caption).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Copy failed'})}});
+  document.querySelectorAll('[data-posted]').forEach(function(b){b.onclick=function(){var row=b.closest('.reel'),s=row.dataset.s,msg=row.querySelector('.msg');
+    withKey(function(){b.disabled=true;msg.textContent='Marking it…';
+      dispatch('instagram-reels.yml',{action:'Mark posted',book:s}).then(function(){
+        MINE[s]=Date.now();try{localStorage.setItem('bab_igposted',JSON.stringify(MINE))}catch(x){}
+        b.textContent='Posted ✓';msg.textContent='Saved. It goes to the top of /ig/ in a few minutes.';setTimeout(function(){row.style.opacity='.35'},400)},
+      function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
+        else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
+fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/reels.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
+  D=d;Object.keys(MINE).forEach(function(s){if(D[s]&&D[s].posted)delete MINE[s]});try{localStorage.setItem('bab_igposted',JSON.stringify(MINE))}catch(x){}
+  draw();$('status').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.'})
+  .catch(function(e){$('status').textContent='Could not load: '+e.message});
+</script>
+</body></html>

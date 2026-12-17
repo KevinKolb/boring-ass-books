@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Instagram · Boring Ass Books</title>
+<meta name="description" content="The books from our Instagram Reels, read slowly to help you fall asleep. Tap one to listen.">
+<link rel="icon" href="/favicon.ico?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The Instagram bio link (instagram.com/boringbooksforsleep). Lists every book that has a Reel, newest posted first.
+     Data: instagram/reels.json (tools/reels.py, workflow "Instagram Reels"). -->
+<style>
+:root{--bg:#070b1d;--ink:#eceaf6;--mute:#a9abc9;--gold:#f2d08c;--line:#232850}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);font-weight:600;letter-spacing:.04em;text-decoration:none;font-size:.9rem}
+.brand img{height:32px}
+h1{font:700 2rem/1.15 Fraunces,Georgia,serif;text-align:center;margin:18px 0 6px}
+p.sub{color:var(--mute);text-align:center;margin:0 0 18px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0e1430;color:var(--ink);font:inherit;margin:0 0 16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+a.bk{display:flex;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#0b1027;color:inherit;text-decoration:none}
+a.bk:hover,a.bk:focus{border-color:var(--gold)}
+a.bk img{width:64px;height:96px;object-fit:cover;border-radius:6px;flex:none;background:#151a3a}
+a.bk b{display:block;font:600 1.05rem/1.25 Fraunces,Georgia,serif}
+a.bk span{display:block;color:var(--mute);font-size:.86rem}
+a.bk em{display:inline-block;margin-top:4px;color:var(--gold);font-style:normal;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.all{display:block;text-align:center;margin:22px 0 0;color:var(--gold);font-weight:600}
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"61f591e573ad45a4885bb138bbe418fb"}'></script>
+</head><body><main>
+<a class="brand" href="/"><img src="/assets/logo.png" alt="">BORING ASS BOOKS</a>
+<h1>Can't sleep?</h1>
+<p class="sub">Pick the book from the Reel you just watched. Each one is read slowly, start to finish, to help you drift off.</p>
+<input id="q" type="search" placeholder="Find a book" aria-label="Find a book">
+<ul id="list"><li class="sub">Loading…</li></ul>
+<a class="all" href="/">See every book →</a>
+</main>
+<script>
+var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var ALL=[];
+function show(){var q=document.getElementById('q').value.trim().toLowerCase();
+  var rows=ALL.filter(function(r){return!q||(r.t+' '+r.a).toLowerCase().indexOf(q)>=0});
+  document.getElementById('list').innerHTML=rows.length?rows.map(function(r,i){
+    var thumb=r.cover.replace(/-cover-with-words\.jpg$/,'-thumb.jpg');
+    return'<li><a class="bk" href="/books/'+esc(r.s)+'/"><img src="/'+esc(thumb)+'" onerror="this.onerror=null;this.src=\'/'+esc(r.cover)+'\'" alt="" loading="lazy">'
+      +'<div><b>'+esc(r.t)+'</b><span>'+esc(r.a)+'</span>'+(i===0&&!q&&r.posted?'<em>Newest Reel</em>':'')+'</div></a></li>'}).join('')
+    :'<li class="sub">No match. <a href="/" style="color:var(--gold)">See every book</a>.</li>'}
+fetch('/instagram/reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  ALL=Object.keys(d).map(function(s){var v=d[s];return{s:s,t:v.t,a:v.a,cover:v.cover||'',posted:!!v.posted_on,when:v.posted_on||''}})
+    .filter(function(r){return r.t});
+  // newest posted first; then the rest (not posted yet) by title
+  ALL.sort(function(x,y){return(y.when>x.when)-(y.when<x.when)||x.t.localeCompare(y.t)});
+  if(!ALL.length){location.replace('/');return}
+  show()}).catch(function(){location.replace('/')});
+document.getElementById('q').oninput=show;
+</script>
+</body></html>
