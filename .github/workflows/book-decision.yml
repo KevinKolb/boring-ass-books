@@ -1,0 +1,39 @@
+# Run by the Approve / Reject buttons under "Suggested books" on /admin/ (see tools/book_decision.py).
+# A suggested book only comes into the site (unpublished) after it is approved here.
+name: Book decision
+on:
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: 'approve, reject or undo'
+        type: choice
+        options: [approve, reject, undo]
+      book:
+        description: 'Suggested book slug, e.g. cape-cod'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: book-decision
+  cancel-in-progress: false
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record and commit
+        env:
+          DECISION: ${{ inputs.decision }}
+          BOOK: ${{ inputs.book }}
+        run: |
+          git config user.name "Book decision"; git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/book_decision.py "$DECISION" "$BOOK"
+            git add covers/decisions.json covers/pending.json covers/new.txt covers/all.txt covers/existing.txt
+            git diff --cached --quiet && exit 0
+            git commit -qm "Book $DECISION: $BOOK"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

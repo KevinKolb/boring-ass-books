@@ -6,8 +6,11 @@
                         site books with "needsCover", then suggested books not on the site yet
   covers/existing.txt   thumbnail URLs of every finished cover (so new people don't repeat)
   covers/all.txt        every book's single-cover prompt
-  covers/pending.json   suggested books (covers/suggestions/, last 14 days) not on the site yet,
-                        so they have no cover: [{t, a, scene, date}], newest first
+  covers/pending.json   suggested books (covers/suggestions/, last 30 days, plus every approved one)
+                        not on the site yet: [{t, a, slug, info, pitch, scene, date, status}], newest
+                        first. status = "suggested" (waiting for Kevin on /admin/) or "approved"
+                        (the nightly run brings it in). Rejected ones are left out.
+  covers/decisions.json Kevin's Approve/Reject taps on /admin/ (tools/book_decision.py)
 
 python3 tools/cover_prompts.py          rebuild new.txt and all.txt
 python3 tools/cover_prompts.py --check  list BOOKS entries with no prompt yet (exit 1 if any)
@@ -50,25 +53,36 @@ def norm(t):
     return re.sub(r'[^a-z0-9]+', ' ', t).strip()
 
 
+def decisions():
+    f = COV / 'decisions.json'
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def pending(B, today):
-    """Suggested books from recent covers/suggestions/*.md that aren't in BOOKS yet."""
+    """Suggested books from covers/suggestions/*.md that aren't in BOOKS yet.
+    Nothing here is on the site: a book only comes in after Kevin approves it on /admin/."""
     have = {norm(b['t']) for b in B}
+    dec = decisions()
     out, seen = [], set()
     for f in sorted((COV / 'suggestions').glob('20??-??-??*.md'), reverse=True):
         date = f.name[:10]
-        if (today - datetime.date.fromisoformat(date)).days > 14:
-            continue
+        old = (today - datetime.date.fromisoformat(date)).days > 30
         s = f.read_text()
-        authors = {}
-        for m in re.finditer(r'^\d+\.\s+\*\*(.+?)\*\*(?:,| by)\s+(.+?)\s+\(', s, re.M):
-            authors[norm(m.group(1))] = m.group(2).strip().rstrip(',')
+        info = {}
+        for m in re.finditer(r'^\d+\.\s+\*\*(.+?)\*\*(?:,| by)\s+(.+?)\s+\((.*?)\)\.?\s*(.*)\n(?:[ \t]+(.+))?', s, re.M):
+            info[norm(m.group(1))] = (m.group(2).strip().rstrip(','), (m.group(3) + ('. ' + m.group(4).strip().rstrip('.') if m.group(4).strip() else '')).strip(), (m.group(5) or '').strip())
         for m in re.finditer(r'Image \d of 5 \(([^)]+)\): (.*?)(?=\n\s*\n|\n```)', s, re.S):
-            t = m.group(1).strip(); k = norm(t)
+            t = m.group(1).strip(); k = norm(t); slug = slugify(t)
             if k in have or k in seen or any(k.startswith(h) or h.startswith(k) for h in have if len(h) > 8):
                 continue
             seen.add(k)
-            a = authors.get(k) or next((v for kk, v in authors.items() if kk.startswith(k) or k.startswith(kk)), '')
-            out.append({'t': t, 'a': a, 'scene': ' '.join(m.group(2).split()), 'date': date})
+            d = (dec.get(slug) or {}).get('d', '')
+            if d == 'rejected' or (old and d != 'approved'):
+                continue
+            a, yr, pitch = info.get(k) or next((v for kk, v in info.items() if kk.startswith(k) or k.startswith(kk)), ('', '', ''))
+            out.append({'t': t, 'a': a, 'slug': slug, 'info': yr, 'pitch': pitch,
+                        'scene': ' '.join(m.group(2).split()), 'date': date,
+                        'status': 'approved' if d == 'approved' else 'suggested'})
     return out
 
 
@@ -108,8 +122,8 @@ def main():
         out.append('None right now.')
     for i, b in enumerate(need, 1):
         out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
-    pend = pending(B, today)
-    out += ['', '', 'PART 2: SUGGESTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
+    pend = [x for x in pending(B, today) if x['status'] == 'approved']   # only books Kevin approved
+    out += ['', '', 'PART 2: APPROVED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
     if not pend:
         out.append('None right now.')
     for i, x in enumerate(pend, 1):
