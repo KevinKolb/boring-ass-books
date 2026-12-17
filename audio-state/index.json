@@ -11246,28 +11246,27 @@
     "r": "audio/les-mis-rables/288.mp3",
     "d": 491.801,
     "t": "CARPE HO RAS"
+   },
+   {
+    "r": "audio/les-mis-rables/289.mp3",
+    "d": 1910.573,
+    "t": "CHAPTER II--PRELIMINARY GAYETIES"
+   },
+   {
+    "r": "audio/les-mis-rables/290.mp3",
+    "d": 641.561,
+    "t": "CHAPTER III--NIGHT BEGINS TO DESCEND UPON GRANTAIRE"
+   },
+   {
+    "r": "audio/les-mis-rables/291.mp3",
+    "d": 739.966,
+    "t": "CHAPTER IV--AN ATTEMPT TO CONSOLE THE WIDOW HUCHELOUP"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2758.4,
-  "note": "About 74% of the book is recorded so far (through CARPE HO RAS). One more chapter is added every 12 hours.",
-  "ahead": {
-   "290": {
-    "r": "audio/les-mis-rables/290.mp3",
-    "d": 641.561,
-    "t": "CHAPTER III--NIGHT BEGINS TO DESCEND UPON GRANTAIRE",
-    "s": 10040,
-    "e": 10074
-   },
-   "291": {
-    "r": "audio/les-mis-rables/291.mp3",
-    "d": 739.966,
-    "t": "CHAPTER IV--AN ATTEMPT TO CONSOLE THE WIDOW HUCHELOUP",
-    "s": 10074,
-    "e": 10104
-   }
-  }
+  "size_mb": 2781.4,
+  "note": "About 75% of the book is recorded so far (through CHAPTER IV--AN ATTEMPT TO CONSOLE THE WIDOW HUCHELOUP). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
