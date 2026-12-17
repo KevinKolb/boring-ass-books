@@ -11646,12 +11646,17 @@
     "r": "audio/les-mis-rables/368.mp3",
     "d": 1723.549,
     "t": "CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN"
+   },
+   {
+    "r": "audio/les-mis-rables/369.mp3",
+    "d": 883.534,
+    "t": "BOOK EIGHTH.--FADING AWAY OF THE TWILIGHT, CHAPTER I--THE LOWER CHAMBER"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3552.7,
-  "note": "About 95% of the book is recorded so far (through CHAPTER II--THE OBSCURITIES WHICH A REVELATION CAN CONTAIN). One more chapter is added every 12 hours."
+  "size_mb": 3563.4,
+  "note": "About 96% of the book is recorded so far (through BOOK EIGHTH.--FADING AWAY OF THE TWILIGHT, CHAPTER I--THE LOWER CHAMBER). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
