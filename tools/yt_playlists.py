@@ -242,6 +242,22 @@ def run(dry):
             pid = p['id']
             items = list(pages('playlistItems', {'part': 'snippet', 'playlistId': pid}))
             inside = {it['snippet']['resourceId']['videoId'] for it in items}
+            # A video listed twice comes out once (2026-12-17: the Shorts playlist held 37 Shorts twice, 141 for 104).
+            seen = set()
+            for it in list(items):
+                vid = it['snippet']['resourceId']['videoId']
+                if vid not in seen:
+                    seen.add(vid)
+                    continue
+                print('%s: - %s (%s, listed twice)' % (title, it['snippet'].get('title', ''), vid))
+                removed += 1
+                if not dry:
+                    try:
+                        call('DELETE', 'playlistItems', {'id': it['id']})
+                    except RuntimeError as e:
+                        print('::warning::%s: could not take out the second %s (%s)' % (title, vid, str(e).split(':')[0]))
+                        continue
+                items.remove(it)
             # A sound playlist keeps only a book's current upload: when a book was remade or relaunched, its old
             # copy (an id videos.json no longer lists for that book) comes out (Kevin, 2026-12-17).
             if title.endswith(' Ambience'):
@@ -293,7 +309,7 @@ def run(dry):
         if bp and bp[1] == bp[2] and pid and all(vid in inside for vid, _ in vids) \
                 and not videos.get(bp[0], {}).get('playlist'):
             pl_done.append(bp[0])
-    print('Playlists: %d made, %d videos added, %d old copies taken out%s' % (made, added, removed, ' (dry run, nothing changed)' if dry else ''))
+    print('Playlists: %d made, %d videos added, %d old copies or doubles taken out%s' % (made, added, removed, ' (dry run, nothing changed)' if dry else ''))
 
     if (learned or pl_done) and not dry:
         def write():
