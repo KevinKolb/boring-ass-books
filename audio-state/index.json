@@ -10981,12 +10981,17 @@
     "r": "audio/les-mis-rables/235.mp3",
     "d": 808.862,
     "t": "CHAPTER VI--ENJOLRAS AND HIS LIEUTENANTS"
+   },
+   {
+    "r": "audio/les-mis-rables/236.mp3",
+    "d": 1167.033,
+    "t": "BOOK SECOND.--\u00c9PONINE, CHAPTER I--THE LARK'S MEADOW"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2167.3,
-  "note": "About 58% of the book is recorded so far (through CHAPTER VI--ENJOLRAS AND HIS LIEUTENANTS). One more chapter is added every 12 hours."
+  "size_mb": 2181.4,
+  "note": "About 58% of the book is recorded so far (through BOOK SECOND.--\u00c9PONINE, CHAPTER I--THE LARK'S MEADOW). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
