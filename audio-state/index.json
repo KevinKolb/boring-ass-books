@@ -11286,12 +11286,17 @@
     "r": "audio/les-mis-rables/296.mp3",
     "d": 591.395,
     "t": "BOOK THIRTEENTH.--MARIUS ENTERS THE SHADOW, CHAPTER I--FROM THE RUE PLUMET TO THE QUARTIER SAINT-DENIS"
+   },
+   {
+    "r": "audio/les-mis-rables/297.mp3",
+    "d": 572.551,
+    "t": "CHAPTER II--AN OWL'S VIEW OF PARIS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2819.1,
-  "note": "About 77% of the book is recorded so far (through BOOK THIRTEENTH.--MARIUS ENTERS THE SHADOW, CHAPTER I--FROM THE RUE PLUMET TO THE QUARTIER SAINT-DENIS). One more chapter is added every 12 hours."
+  "size_mb": 2826.1,
+  "note": "About 77% of the book is recorded so far (through CHAPTER II--AN OWL'S VIEW OF PARIS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
