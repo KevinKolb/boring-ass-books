@@ -11476,12 +11476,17 @@
     "r": "audio/les-mis-rables/334.mp3",
     "d": 550.695,
     "t": "CHAPTER XXIV--PRISONER"
+   },
+   {
+    "r": "audio/les-mis-rables/335.mp3",
+    "d": 833.294,
+    "t": "BOOK SECOND.--THE INTESTINE OF THE LEVIATHAN, CHAPTER I--THE LAND IMPOVERISHED BY THE SEA"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 3152.3,
-  "note": "About 86% of the book is recorded so far (through CHAPTER XXIV--PRISONER). One more chapter is added every 12 hours."
+  "size_mb": 3162.4,
+  "note": "About 86% of the book is recorded so far (through BOOK SECOND.--THE INTESTINE OF THE LEVIATHAN, CHAPTER I--THE LAND IMPOVERISHED BY THE SEA). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
