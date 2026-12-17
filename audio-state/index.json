@@ -11031,12 +11031,17 @@
     "r": "audio/les-mis-rables/245.mp3",
     "d": 904.301,
     "t": "CHAPTER V--THE ROSE PERCEIVES THAT IT IS AN ENGINE OF WAR"
+   },
+   {
+    "r": "audio/les-mis-rables/246.mp3",
+    "d": 668.787,
+    "t": "CHAPTER VI--THE BATTLE BEGUN"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2263.5,
-  "note": "About 60% of the book is recorded so far (through CHAPTER V--THE ROSE PERCEIVES THAT IT IS AN ENGINE OF WAR). One more chapter is added every 12 hours."
+  "size_mb": 2271.6,
+  "note": "About 61% of the book is recorded so far (through CHAPTER VI--THE BATTLE BEGUN). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
