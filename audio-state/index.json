@@ -11231,21 +11231,22 @@
     "r": "audio/les-mis-rables/285.mp3",
     "d": 270.051,
     "t": "CHAPTER VI--RECRUITS"
+   },
+   {
+    "r": "audio/les-mis-rables/286.mp3",
+    "d": 627.479,
+    "t": "BOOK TWELFTH.--CORINTHE, CHAPTER I--HISTORY OF CORINTHE FROM ITS FOUNDATION"
+   },
+   {
+    "r": "audio/les-mis-rables/287.mp3",
+    "d": 21.731,
+    "t": "CARPES HO GRAS"
    }
   ],
   "sample": true,
   "sd": 75,
-  "size_mb": 2728.0,
-  "note": "About 74% of the book is recorded so far (through CHAPTER VI--RECRUITS). One more chapter is added every 12 hours.",
-  "ahead": {
-   "287": {
-    "r": "audio/les-mis-rables/287.mp3",
-    "d": 21.731,
-    "t": "CARPES HO GRAS",
-    "s": 9928,
-    "e": 9930
-   }
-  }
+  "size_mb": 2735.6,
+  "note": "About 74% of the book is recorded so far (through CARPES HO GRAS). One more chapter is added every 12 hours."
  },
  "the-scarlet-letter": {
   "parts": [
