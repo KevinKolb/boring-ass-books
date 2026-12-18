@@ -45,7 +45,7 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .badges.top{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;margin-bottom:12px}.badges.top .badge{padding:16px 18px}.badges.top .badge b{font-size:36px}@media(max-width:600px){.badges.top .badge{padding:12px}.badges.top .badge b{font-size:28px}}
 button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}button.badge:hover{border-color:#f2d08c88}button.badge[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.badge[aria-pressed=true] span{color:var(--gold)}
 </style></head><body><main>
-<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/instagram.html">Instagram</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a></nav>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/instagram.html">Instagram</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/youtube.html">YouTube</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a></nav>
 <h1>BAB Admin</h1>
 <p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Steps</b> on a book for all its steps and Redo.</p>
 <p class="sub status" id="upd">Loading…</p>
@@ -149,7 +149,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length,nb=nf-quiet.filter(function(w){return farms[w]}).length;   // busy = farms with a job that aren't quiet (a quiet idle farm isn't one of nf)
   var nSug=G.sug.filter(function(x){return x.st==='suggested'}).length,nNo=G.no.length;
   var B=[[live,'Published'+(BOOKS.length>live?' · '+(BOOKS.length-live)+' not live yet':'')],[nSug,'Suggested'],[nNo,'Rejected'],[fmt(hrs,0),'Hours of audio'],   // Kevin (2026-12-17): no farm stats on BAB Admin; they live on the Farms page
-    [vUp,'Videos on YouTube',0,0,'vid'],[sUp,'Shorts on YouTube',0,0,'sh'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'YouTube subscribers'],
+    
     [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale',0,0,'eb'],[print,'In print',0,0,'pr'],
     [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
     [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
