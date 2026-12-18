@@ -1,5 +1,5 @@
 # Uploads finished videos and Shorts to YouTube as PRIVATE through the YouTube API, then fills the playlists
-# (sound playlists, one per multi-part book, and the Shorts playlist; see tools/yt_playlists.py).
+# (sound playlists, one per book, and the Shorts playlist; see tools/yt_playlists.py).
 # Shorts go first, and only for books whose full video is already up.
 # See tools/yt_api_upload.py. Actions -> "YouTube upload (private)" -> Run workflow.
 # Also runs every night and uploads whatever the farms finished, until the day's API limit.

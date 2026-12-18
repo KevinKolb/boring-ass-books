@@ -262,7 +262,7 @@ function pills(s,part){var P=pct(s),n=parts(s).length,v=VIDS[s],sh=SHORTS[s],e=I
   st.video=v&&!v.remake?'done':(vidBy(s)||(v&&v.remake))?'doing':'wait';
   st.short=sh?'done':'wait';
   st.posted=delOld(s)?'you':!v||v.remake?'wait':vidUp(s,part)&&(part>1||shortUp(s))?'done':'you';
-  st.playlist=nParts(s)>1?(v.playlist||hidden('p:'+s)?'done':v.uploaded?'you':'wait'):'none';
+  st.playlist=nParts(s)?(v.playlist||hidden('p:'+s)?'done':'wait'):'none';  // the nightly upload run fills book playlists itself
   st.print=buyPrint(s)?'done':'wait';
   return st}
 function needsYou(s,part){var p=pills(s,part);return PK.some(function(k){return p[k]==='you'})}
@@ -358,10 +358,10 @@ function bookBody(s,now,part){var p=pills(s,part),P=pct(s),n=parts(s).length,r=r
   else pb='<p class="small">Posted once the full video is made.</p>';
   h+=sec(s,'posted',p.posted,LBL[p.posted],pb);
   // Playlist (videos in parts)
-  if(p.playlist!=='none')h+=sec(s,'playlist',p.playlist,LBL[p.playlist],p.playlist==='done'?'<p>All '+NF+' parts are in the playlist <b>'+esc(title(s))+'</b>.</p>'
+  if(p.playlist!=='none')h+=sec(s,'playlist',p.playlist,LBL[p.playlist],p.playlist==='done'?'<p>'+(NF>1?'All '+NF+' parts are':'The video is')+' in the playlist <b>'+esc(title(s))+'</b>.</p>'
     :p.playlist==='you'?'<div class="kbtns">'+copyBtn(title(s),'playlist name')+'<a class="kb" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio</a></div><p>Content, Playlists, New playlist: paste the name and make it Public. Then add all '+NF+' parts in order.</p>'
       +'<div class="tdw"><button class="tdone tplay" data-s="'+esc(s)+'">Done, all parts are in the playlist</button><p class="small tmsg"></p></div>'
-    :'<p class="small">Once all '+NF+' parts are posted, they go into one playlist named <b>'+esc(title(s))+'</b>.</p>');
+    :'<p class="small">Once '+(NF>1?'all '+NF+' parts are':'the video is')+' posted, the nightly YouTube run puts '+(NF>1?'them':'it')+' in a playlist named <b>'+esc(title(s))+'</b>.</p>');
   // Print
   var bu=b.buy||{};
   h+=sec(s,'print',p.print,p.print==='done'?'Listed':'Not listed',p.print==='done'?'<p>'+[['paperback','Paperback'],['hardcover','Hardcover'],['amazon','Amazon']].filter(function(x){return bu[x[0]]}).map(function(x){return'<a href="'+esc(bu[x[0]])+'" target="_blank" rel="noopener">'+x[1]+'</a>'}).join(' &nbsp;·&nbsp; ')+'</p>'
