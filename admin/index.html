@@ -42,12 +42,14 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 .sg .row a{flex:none;display:block}.sg .row img{width:64px;height:96px;border-radius:6px}
 .bk .steps{flex:none;font:500 12px var(--sans);color:var(--gold);border:1px solid #f2d08c55;border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}.bk .steps:hover{background:#f2d08c1a;border-color:var(--gold)}
+.badges.top{grid-template-columns:repeat(3,1fr)!important;margin-bottom:10px}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/instagram.html">Instagram</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a></nav>
 <h1>BAB Admin</h1>
 <p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Steps</b> on a book for all its steps and Redo.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
+<div class="badges top" id="badges0"></div>
 <div class="badges" id="badges"></div>
 <div id="stages"></div>
 </main>
@@ -151,7 +153,8 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
     [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
     [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']];
-  $('badges').innerHTML=B.map(function(x){var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}).join('');
+  function badge(x){var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}
+  $('badges0').innerHTML=B.slice(0,3).map(badge).join('');$('badges').innerHTML=B.slice(3).map(badge).join('');   // Kevin: Published, Suggested, Rejected on their own full-width row
   // Newsletter sign-ups: private list behind the media Worker, read with the same GitHub key as the buttons.
   (function(){var el=document.querySelector('#badges a[href="/admin/newsletter.html"] b');if(!el)return;
     if(!ghTok()){el.textContent='–';return}
