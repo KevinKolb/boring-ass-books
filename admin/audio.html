@@ -1,5 +1,53 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>BAB Admin</title>
-<script>location.replace('/admin/')</script>
-<meta http-equiv="refresh" content="0;url=/admin/"></head>
-<body style="background:#070b1d;color:#eceaf7;font:16px Inter,system-ui,sans-serif;padding:24px">This page moved to <a style="color:#f2d08c" href="/admin/">BAB Admin</a>.</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Audio · BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+.ab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
+@media(max-width:600px){.ab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.yb{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;color:inherit;text-align:left}
+.yb b{display:block;font:500 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}.yb span{color:var(--mute);font-size:13px}
+button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}button.yb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.yb[aria-pressed=true] span{color:var(--gold)}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.v{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.v:first-child{border-top:0}.v:hover{background:#8f9bff12}.v:hover b{color:var(--gold)}
+.v img{width:32px;height:48px;object-fit:cover;border-radius:4px;background:var(--deep);flex:none}
+.v .t{flex:1;min-width:0}.v .t b{display:block;font:500 16px/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v .t span{color:var(--mute);font-size:12.5px}
+.v .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.v .n small{display:block;color:var(--mute);font-size:12px}
+.bar{width:90px;height:6px;border-radius:3px;background:var(--deep);overflow:hidden;margin:4px 0 0 auto}.bar i{display:block;height:100%;background:var(--gold)}
+</style></head><body><main>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
+<h1>Audio</h1>
+<p class="sub">Every book's narration. Tap Recorded, Recording or Not started to see only those; tap again for all. Tap a book for its steps and Redo. The computers doing the reading are on <a href="/admin/farms.html">Farms</a>.</p>
+<p class="sub status" id="upd">Loading…</p>
+<div class="ab" id="badges"></div>
+<h2 id="lh">Every book</h2>
+<div class="list" id="list"></div>
+</main>
+<script>
+var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',IMG=/boringassbooks\.com$/.test(location.hostname)?'/':RAW,F='',L=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n,d){return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function get(u,t){return fetch(u+'?v='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return t?r.text():r.json()})}
+Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json')]).then(function(r){
+  var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1]||{};
+  L=BOOKS.map(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',e=IX[s]||{},p=e.parts||[],
+      h=p.reduce(function(a,x){return a+(x.d||0)},0)/3600,P=!p.length?0:(e.note||'').indexOf('Complete')===0?100:+((/About (\d+)%/.exec(e.note||'')||[0,0])[1]);
+    return{s:s,b:b,h:h,P:P,n:p.length,st:!p.length?'none':P>=100?'done':'rec'}});
+  var c={done:0,rec:0,none:0},hrs=0;L.forEach(function(x){c[x.st]++;hrs+=x.h});
+  // Kevin: badges are filters. Hours is a total, not a group of books.
+  $('badges').innerHTML='<div class="yb"><b>'+fmt(hrs)+'</b><span>Hours of audio</span></div>'
+    +[['done','Recorded'],['rec','Recording'],['none','Not started']].map(function(x){return'<button class="yb" data-f="'+x[0]+'" aria-pressed="false"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></button>'}).join('');
+  document.querySelectorAll('button.yb').forEach(function(b){b.onclick=function(){F=F===b.dataset.f?'':b.dataset.f;draw()}});
+  $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
+  draw();
+}).catch(function(e){$('upd').textContent='Could not load: '+e.message});
+function draw(){
+  document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
+  $('lh').textContent={done:'Recorded',rec:'Recording',none:'Not started'}[F]||'Every book';
+  var R=L.filter(function(x){return!F||x.st===F}).sort(function(a,b){var o={rec:0,none:1,done:2};return o[a.st]-o[b.st]||b.P-a.P||a.b.t.localeCompare(b.b.t)});
+  $('list').innerHTML=R.map(function(x){return'<a class="v" href="/admin/book.html?b='+encodeURIComponent(x.s)+'">'+(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'')
+    +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div>'
+    +'<div class="n">'+(x.st==='none'?'<small>Not started</small>':fmt(x.h,1)+' h<small>'+(x.st==='done'?'Complete':x.P+'% recorded')+'</small>'+(x.st==='rec'?'<div class="bar"><i style="width:'+x.P+'%"></i></div>':''))+'</div></a>'}).join('')||'<p class="sub" style="padding:12px">Nothing here.</p>'}
+</script>
+</body></html>
