@@ -68,7 +68,7 @@ function opt(p){return p.catch(function(){return{}})}
 
 // The stages, in order. A book sits in the first one it hasn't finished.
 var STAGES=[
- ['sug','Suggested books','Picked by the nightly run. Nothing comes into the site until you tap Approve. Approved books come in that night, still hidden until they have your cover and audio.',1],
+ ['sug','Suggested','Picked by the nightly run. Nothing comes into the site until you tap Approve. Approved books come in that night, still hidden until they have your cover and audio.',1],
  ['cover','Needs your cover','Make the art in ChatGPT and drop it in covers/inbox.',1],
  ['wait','Waiting to record','Text is in. A farm picks it up next.'],
  ['rec','Recording audio','Farms are reading it aloud.'],
@@ -76,7 +76,7 @@ var STAGES=[
  ['post','Ready to post','The video goes up as private overnight. Then make it public in YouTube Studio (tap the book).',1],
  ['shorts','Shorts','The video is out; only its Short is left. Set the Related video, make the Short public, then tap Done. Tap a book to open its Short in YouTube Studio.',1],
  ['done','On YouTube','Everything is out.'],
- ['no','Said no','Books you turned down. They are never suggested again. Tap Approve if you change your mind.']];
+ ['no','Rejected','Books you turned down. They are never suggested again. Tap Approve if you change your mind.']];
 var DEC={};try{DEC=JSON.parse(localStorage.getItem('bab_dec')||'{}')}catch(e){}   // Approve/Reject taps not yet on GitHub
 var QUIET=90,RELDONE={},SDONE={};try{RELDONE=JSON.parse(localStorage.getItem('bab_related')||'{}');SDONE=JSON.parse(localStorage.getItem('bab_shortdone')||'{}')}catch(e){}
 // A Short's statuses (youtube/shorts.json): made (download waiting) -> uploaded as private ("uploaded"+"private", nightly API run)
@@ -171,8 +171,8 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
 
 // ---- Shorts "Done": starts the "YouTube Shorts" workflow (Mark done), with the same GitHub key as the other admin pages ----
 // ---- Suggested books: Approve / Reject (workflow "Book decision", tools/book_decision.py) ----
-// Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Suggested = books waiting for Approve/Reject, Rejected = Said no.
-var FILTER='',OPEN0=null;
+// Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Suggested = books waiting for Approve/Reject, Rejected = turned down.
+var FILTER='pub',OPEN0=null;   // Kevin: show published books by default
 function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OPEN0){OPEN0={};D.forEach(function(d){OPEN0[d.dataset.stage]=d.open})}
   document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===FILTER)});
   D.forEach(function(d){var st=d.dataset.stage,rows=d.querySelectorAll('.bk'),n=0;
@@ -197,7 +197,7 @@ function bindSug(){document.querySelectorAll('.sg [data-dec]').forEach(function(
   withKey(function(){row.querySelectorAll('button').forEach(function(x){x.disabled=true});msg.textContent='Saving…';
     dispatch('book-decision.yml',{decision:d,book:slug}).then(function(){
       DEC[slug]={d:d,at:Date.now()};try{localStorage.setItem('bab_dec',JSON.stringify(DEC))}catch(x){}
-      row.querySelector('.acts').innerHTML=d==='reject'?'<span class="msg">Said no. It moves to the Said no list at the bottom and is never suggested again.</span>':d==='approve'?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio).</span>':'<span class="msg">Back to waiting for a decision. Reload in a minute.</span>'},
+      row.querySelector('.acts').innerHTML=d==='reject'?'<span class="msg">Rejected. It moves to the Rejected list and is never suggested again.</span>':d==='approve'?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio).</span>':'<span class="msg">Back to waiting for a decision. Reload in a minute.</span>'},
     function(e){row.querySelectorAll('button').forEach(function(x){x.disabled=false});
       if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
       else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
