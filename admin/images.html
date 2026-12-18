@@ -142,45 +142,33 @@ function render(){
     if(b.needsCover)h+=row;else{hc+=row;nc++}
   });
   var ph='';
-  if(F==='all'||F==='need')PEND.forEach(function(b,i){
+  // Kevin: no separate rejected section. Every book without a cover is on top; rejected ones are just tagged Rejected.
+  if(F==='all'||F==='need'||F==='no')PEND.forEach(function(b,i){
+    if(F==='no'&&b.status!=='rejected')return;
     if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;
     var pic=b.art?'<a href="'+RAWFULL+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art, full size"><img loading="lazy" src="'+RAWFULL+esc(b.art)+'" alt="'+esc(b.t)+' cover art"><span>Art ready</span></a>':'<div class="ph">No cover yet</div>';
     ph+='<div class="bk nocov"><div class="pics">'+pic+'</div><div>'+
       '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
-      '<span class="tag need">'+(b.status==='approved'?'Approved, comes into the site tonight':'Suggested'+(b.date?' '+fmtDate(b.date):'')+', waiting for your Approve on <a href="/admin/">BAB Admin</a>')+'</span>'+
+      '<span class="tag need">'+(b.status==='rejected'?'Rejected'+(b.date?' (suggested '+fmtDate(b.date)+')':'')+'. Never suggested again; Approve after all on <a href="/admin/">BAB Admin</a>':b.status==='approved'?'Approved, comes into the site tonight':'Suggested'+(b.date?' '+fmtDate(b.date):'')+', waiting for your Approve on <a href="/admin/">BAB Admin</a>')+'</span>'+
       (b.art?'<span class="tag used" style="margin-left:6px">Cover art made, goes on when the book comes in</span>':'')+'</div>'+
       '<button class="btn" data-pend="'+i+'">Copy prompt</button></div>'+
       '<p class="pr">'+esc(b.scene)+'</p><p class="pl">+ the standard opening above. Copy prompt copies the whole prompt.</p></div></div>';
   });
-  var rh='',nr=0;
-  if(F==='all'||F==='no')REJ.forEach(function(b,i){
-    if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;nr++;
-    var pic=b.art?'<a href="'+RAWFULL+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art, full size"><img loading="lazy" src="'+RAWFULL+esc(b.art)+'" alt="'+esc(b.t)+' cover art"><span>Art made</span></a>':'<div class="ph">No cover yet</div>';
-    rh+='<div class="bk rej"><div class="pics">'+pic+'</div><div>'+
-      '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
-      '<span class="tag need">Rejected'+(b.date?' (suggested '+fmtDate(b.date)+')':'')+'. Never suggested again, but ChatGPT still makes its cover. Approve after all on <a href="/admin/">BAB Admin</a></span></div>'+
-      '<button class="btn" data-rej="'+i+'">Copy prompt</button></div>'+
-      '<p class="pr">'+esc(b.scene)+'</p></div></div>';
-  });
   h=ph+h;
   if(nc)h+='<details class="grp" id="hascov"'+(q||localStorage.getItem('bab_img_open')==='1'?' open':'')+'><summary>Books with covers <span class="n">'+nc+'</span></summary>'+hc+'</details>';
-  // Kevin: rejected books show here too, folded at the bottom (open on the Rejected filter)
-  if(nr)h+=F==='no'?rh:'<details class="grp" id="rejg"'+(q||localStorage.getItem('bab_img_rej')==='1'?' open':'')+'><summary>Rejected <span class="n">'+nr+'</span></summary>'+rh+'</details>';
   document.getElementById('list').innerHTML=h||'<p class="none">Nothing matches.</p>';
-  var rg=document.getElementById('rejg');if(rg)rg.ontoggle=function(){if(!q)try{localStorage.setItem('bab_img_rej',rg.open?'1':'0')}catch(e){}};
   var g=document.getElementById('hascov');if(g)g.ontoggle=function(){if(!q)try{localStorage.setItem('bab_img_open',g.open?'1':'0')}catch(e){}};
 }
 document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)return copy(full(b.getAttribute('data-redo')),b,'Redo');
-  b=e.target.closest('[data-rej]');if(b){var y=REJ[+b.getAttribute('data-rej')];return copy(P.header+'\n\nBook: '+y.t+(y.a?' by '+y.a:'')+'.\nScene: '+y.scene,b,'Copy prompt')}
   b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
 document.getElementById('q').oninput=render;
 document.querySelectorAll('#t-covers .filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('#t-covers .filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
-Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).map(function(x){if(!x.scene)x.scene=NOSCENE;return x});REJ=PEND.filter(function(x){return x.status==='rejected'});PEND=PEND.filter(function(x){return x.status!=='rejected'});D=r[3]||{};
+Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).map(function(x){if(!x.scene)x.scene=NOSCENE;return x});REJ=PEND.filter(function(x){return x.status==='rejected'});D=r[3]||{};
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);BOOKS=m?JSON.parse(m[1]):[];P=r[1];
   document.getElementById('std').textContent=P.header;
   BOOKS.forEach(function(b){var mm=/books\/([^/]+)\//.exec(b.cover||'');b.slug=mm?mm[1]:''});
   var used=0,nw=0,none=0;BOOKS.forEach(function(b){var p=P.books[b.slug];if(!p)none++;else if(p.src==='used')used++;else nw++});
-  document.getElementById('sub').textContent=BOOKS.length+' books · '+used+' with the prompt used for the cover · '+nw+' with a new prompt from the text'+(none?' · '+none+' without a prompt yet':'')+(PEND.length?' · '+PEND.length+' suggested books not on the site yet (at the top'+(PEND.filter(function(x){return x.art}).length?', '+PEND.filter(function(x){return x.art}).length+' with cover art ready':'')+')':'')+(REJ.length?' · '+REJ.length+' rejected (folded at the bottom)':'')+'. Newest covers first. Redo copies that book’s prompt.';
+  document.getElementById('sub').textContent=BOOKS.length+' books · '+used+' with the prompt used for the cover · '+nw+' with a new prompt from the text'+(none?' · '+none+' without a prompt yet':'')+(PEND.length?' · '+PEND.length+' suggested books not on the site yet'+(REJ.length?', '+REJ.length+' of them rejected':'')+' (at the top'+(PEND.filter(function(x){return x.art}).length?', '+PEND.filter(function(x){return x.art}).length+' with cover art ready':'')+')':'')+'. Newest covers first. Redo copies that book’s prompt.';
   render();
 }).catch(function(e){document.getElementById('sub').textContent='Could not load: '+e.message});
 </script>
