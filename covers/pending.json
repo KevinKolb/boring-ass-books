@@ -1,5 +1,60 @@
 [
  {
+  "t": "Emma",
+  "a": "Jane Austen",
+  "slug": "emma",
+  "info": "1815. Novel",
+  "pitch": "A rich young woman with nothing to do decides to arrange everyone's love life in her village. It goes wrong slowly and politely for about 400 pages.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Emma_158/master/158.txt",
+  "scene": "",
+  "date": "2026-12-18",
+  "status": "suggested"
+ },
+ {
+  "t": "The Analects of Confucius",
+  "a": "Confucius",
+  "slug": "the-analects-of-confucius",
+  "info": "c. 400 BC, translated by James Legge, 1861. Philosophy, China",
+  "pitch": "Short sayings from a teacher who believed in good manners, respecting your elders and going to bed at a sensible hour. Each one is about three lines long, so you can drift off between them.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Analects-of-Confucius-from-the-Chinese-Classics_3330/master/3330.txt",
+  "scene": "",
+  "date": "2026-12-18",
+  "status": "suggested"
+ },
+ {
+  "t": "The Woman in White",
+  "a": "Wilkie Collins",
+  "slug": "the-woman-in-white",
+  "info": "1860. Mystery",
+  "pitch": "A drawing teacher meets a mysterious woman in white on a moonlit road, and then several narrators take turns explaining it all at great length. The original slow-burn thriller.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Woman-in-White_583/master/583.txt",
+  "scene": "",
+  "date": "2026-12-18",
+  "status": "suggested"
+ },
+ {
+  "t": "At the Back of the North Wind",
+  "a": "George MacDonald",
+  "slug": "at-the-back-of-the-north-wind",
+  "info": "1871. Children's",
+  "pitch": "A coachman's little boy named Diamond sleeps in a hayloft, and the North Wind, a tall lady with long hair, comes through a hole in the wall to take him on night journeys. Dreamy, kind and very slow.",
+  "src": "https://raw.githubusercontent.com/GITenberg/At-the-Back-of-the-North-Wind_225/master/225.txt",
+  "scene": "",
+  "date": "2026-12-18",
+  "status": "suggested"
+ },
+ {
+  "t": "Idylls of the King",
+  "a": "Alfred, Lord Tennyson",
+  "slug": "idylls-of-the-king",
+  "info": "1859 to 1885. Poetry, myth",
+  "pitch": "King Arthur and his knights, told in long, rolling blank verse. Lots of mist, lakes, barges and people riding very slowly toward Camelot.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Idylls-of-the-King_610/master/610.txt",
+  "scene": "",
+  "date": "2026-12-18",
+  "status": "suggested"
+ },
+ {
   "t": "Silas Marner",
   "a": "George Eliot",
   "slug": "silas-marner",
