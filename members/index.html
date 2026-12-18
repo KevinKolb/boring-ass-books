@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070b1d">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<title>Membership · Boring Ass Books</title>
+<title>Become a member · Boring Ass Books</title>
+<meta name="description" content="Become a member of Boring Ass Books with just your email. Every book stays open to everyone.">
+<link rel="canonical" href="https://boringassbooks.com/members/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- Membership page. Built 2026-12-12. Kevin 2026-12-14: membership supports the site; every book and download stays open to everyone.
+<!-- Members page. Kevin 2026-12-17: anyone becomes a member with their email (passwordless link), everything stays open,
+     sign-up asks about the newsletter. Paying to support shows only once the Worker has STRIPE_KEY ("support": true).
      Talks to the media Worker's /members/ calls (tools/media-worker/worker.js). -->
 <style>
 :root{--bg:#070b1d;--ink:#eceaf7;--mute:#9a9cc0;--gold:#ead3a2;--line:#ffffff20;--card:#0d1430}
@@ -42,6 +44,11 @@ form button{margin-top:0}
 .msg{margin-top:12px;min-height:20px;color:var(--gold)}
 .err{color:#ff9d9d}
 [hidden]{display:none!important}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;line-height:1.45;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.hp{position:absolute;left:-9999px}
+.join{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.join form{margin-top:4px}
 </style>
 </head>
 <body>
@@ -49,48 +56,53 @@ form button{margin-top:0}
   <a class="home" href="/">Boring Ass Books</a>
 
   <section id="pitch">
-    <h1>Keep the books coming.</h1>
-    <p class="lede">Everything on Boring Ass Books stays open to everyone: listening, reading, and every download. A membership is how listeners keep it that way, and how new books get recorded.</p>
+    <h1>Become a member.</h1>
+    <p class="lede">All it takes is your email. Every book on Boring Ass Books stays open to everyone, members or not. Joining tells us people are listening, and it keeps you in the loop.</p>
     <ul class="get">
-      <li>Pays for recording new books and keeping the audio online</li>
-      <li>Keeps every book open to everyone, members or not</li>
-      <li>Nothing changes about how you listen or read</li>
-      <li>Cancel any time from your billing page</li>
+      <li>Sign in on your phone, tablet or computer with a link, no password</li>
+      <li>Hear first when new books and new recordings arrive</li>
+      <li>The Nightcap newsletter, if you want it: one short, quiet email a week</li>
     </ul>
-    <div class="plans">
+    <div class="join">
+      <form id="joinForm" novalidate>
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required aria-label="Your email">
+        <button type="submit">Become a member</button>
+      </form>
+      <label class="check"><input type="checkbox" id="wantsNl"> <span>Also send me The Nightcap, a short, quiet email about once a week. Unsubscribe any time.</span></label>
+      <p class="small">Already a member? Type your email and we'll send you a sign-in link.</p>
+      <div class="msg" id="joinMsg" role="status"></div>
+    </div>
+  </section>
+
+  <section class="box" id="you" hidden>
+    <h2>You're a member.</h2>
+    <p class="small" id="youText"></p>
+    <label class="check"><input type="checkbox" id="nlToggle"> <span>Send me The Nightcap, a short, quiet email about once a week</span></label>
+    <div class="msg" id="youMsg" role="status"></div>
+    <a class="btn" href="/" style="display:inline-block;text-decoration:none">Back to the books</a>
+    <button class="ghost" id="signout">Sign out</button>
+  </section>
+
+  <section class="box" id="support" hidden>
+    <h2 id="supTitle">Help keep the books coming</h2>
+    <p class="small" id="supText">Want to do a little more? A supporter membership pays for recording new books and keeping the audio online. Nothing changes about how you listen or read.</p>
+    <div class="plans" id="plans">
       <div class="plan">
         <div class="name">Monthly</div>
         <div class="price">$4.99 <small>a month</small></div>
         <div class="note">&nbsp;</div>
-        <button data-plan="month">Join monthly</button>
+        <button data-plan="month">Support monthly</button>
       </div>
       <div class="plan best">
         <div class="name">Yearly</div>
         <div class="price">$34.99 <small>a year</small></div>
-        <div class="note">About $2.92 a month, 41% less than monthly</div>
-        <button data-plan="year">Join yearly</button>
+        <div class="note">About $2.92 a month</div>
+        <button data-plan="year">Support yearly</button>
       </div>
     </div>
-    <p class="small">Checkout is handled by Stripe. Sales tax is added where it applies.</p>
-    <div class="msg" id="joinMsg"></div>
-  </section>
-
-  <section class="box" id="you" hidden>
-    <h2 id="youTitle"></h2>
-    <p class="small" id="youText"></p>
     <button id="billing" hidden>Manage billing or cancel</button>
-    <button class="ghost" id="signout">Sign out</button>
-    <div class="msg" id="youMsg"></div>
-  </section>
-
-  <section class="box" id="signin">
-    <h2>Already a member?</h2>
-    <p class="small">Type the email you joined with and we'll send you a sign-in link. No password needed.</p>
-    <form id="signinForm">
-      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit">Send my link</button>
-    </form>
-    <div class="msg" id="signinMsg"></div>
+    <div class="msg" id="supMsg" role="status"></div>
   </section>
 </main>
 <script>
@@ -104,75 +116,84 @@ async function call(path, opts = {}) {
   if (!r.ok) throw Object.assign(new Error(j.error || "Something went wrong. Please try again."), { status: r.status });
   return j;
 }
-const authed = (s) => ({ headers: { authorization: "Bearer " + s } });
+const authed = (s, extra = {}) => ({ ...extra, headers: { ...(extra.headers || {}), authorization: "Bearer " + s } });
+const post = (body) => ({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+let me = null;
 
 function show(st) {
+  me = st;
   localStorage.setItem(KEY, st.s);
-  $("you").hidden = false; $("signin").hidden = true;
-  if (st.member) {
-    $("pitch").hidden = true;
-    $("youTitle").textContent = "You're a member. Thank you.";
-    $("youText").textContent = `Signed in as ${st.email}. ` + (st.renews ? `Your ${st.plan === "year" ? "yearly" : "monthly"} membership renews on ${fmt(st.renews)}.` : st.ends ? `Your membership ends on ${fmt(st.ends)}.` : "");
-    $("billing").hidden = false;
-  } else {
-    $("pitch").hidden = false;
-    $("youTitle").textContent = "Signed in";
-    $("youText").textContent = `Signed in as ${st.email}. This email doesn't have a membership right now.`;
-    $("billing").hidden = true;
+  try { localStorage.setItem("bab_member_email", st.email); } catch (e) {}
+  $("pitch").hidden = true; $("you").hidden = false;
+  $("youText").textContent = `Signed in as ${st.email}. Thanks for being here.`;
+  $("nlToggle").checked = !!st.newsletter;
+  $("support").hidden = !st.support;
+  if (st.supporter) {
+    $("supTitle").textContent = "Thank you for supporting the books.";
+    $("supText").textContent = st.renews ? `Your ${st.plan === "year" ? "yearly" : "monthly"} support renews on ${fmt(st.renews)}.` : st.ends ? `Your support ends on ${fmt(st.ends)}.` : "";
+    $("plans").hidden = true; $("billing").hidden = false;
   }
 }
 
 async function start() {
   const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
   try {
-    if (q.get("cs")) {                       // just paid
+    if (q.get("cs")) {                       // just paid to support
       const st = await call("welcome?cs=" + encodeURIComponent(q.get("cs")));
       history.replaceState(null, "", location.pathname);
-      show(st); say($("youMsg"), "Welcome in. Thank you for joining.");
-      return;
+      show(st); say($("supMsg"), "Thank you. Your support is all set."); return;
     }
-    if (h.get("k")) {                        // sign-in link from the email
+    if (h.get("k")) {                        // link from the email
       const st = await call("me", authed(h.get("k")));
       history.replaceState(null, "", location.pathname);
-      show(st); return;
+      show(st); say($("youMsg"), "You're signed in."); return;
     }
     const s = localStorage.getItem(KEY);
     if (s) show(await call("me", authed(s)));
+    else await call("ping");             // the Worker isn't updated yet: say so instead of a broken form
   } catch (e) {
     if (e.status === 401) localStorage.removeItem(KEY);
-    say($("signinMsg"), e.message, true);
+    if (e.status === 404 || e.status === 503) { $("joinForm").querySelector("button").disabled = true; say($("joinMsg"), "Memberships open very soon. Please check back in a little while."); return; }
+    say($("joinMsg"), e.message, true);
   }
 }
 
-document.querySelectorAll("[data-plan]").forEach((b) => b.addEventListener("click", async () => {
-  b.disabled = true; say($("joinMsg"), "Opening checkout…");
-  try {
-    const s = localStorage.getItem(KEY);
-    let email;
-    if (s) { try { email = (await call("me", authed(s))).email; } catch (e) {} }
-    const j = await call("join", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: b.dataset.plan, email }) });
-    location.href = j.url;
-  } catch (e) { say($("joinMsg"), e.message, true); b.disabled = false; }
-}));
-
-$("signinForm").addEventListener("submit", async (ev) => {
+$("joinForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say($("joinMsg"), "That email doesn\u2019t look right.", true); $("email").focus(); return; }
   const btn = ev.target.querySelector("button"); btn.disabled = true;
+  say($("joinMsg"), "Sending your link\u2026");
   try {
-    await call("signin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: $("email").value }) });
-    say($("signinMsg"), "Check your email for the sign-in link. It works for 24 hours.");
-  } catch (e) { say($("signinMsg"), e.message, true); }
+    await call("register", post({ email, newsletter: $("wantsNl").checked, website: ev.target.website.value, from: document.referrer ? new URL(document.referrer).pathname : "" }));
+    say($("joinMsg"), "Check your email and tap the link to finish. It works for 24 hours.");
+  } catch (e) { say($("joinMsg"), e.message, true); }
   btn.disabled = false;
 });
 
-$("billing").addEventListener("click", async () => {
-  $("billing").disabled = true;
-  try { location.href = (await call("billing", { method: "POST", ...authed(localStorage.getItem(KEY)) })).url; }
-  catch (e) { say($("youMsg"), e.message, true); $("billing").disabled = false; }
+$("nlToggle").addEventListener("change", async (ev) => {
+  const on = ev.target.checked; ev.target.disabled = true;
+  try {
+    const j = await call("newsletter", authed(localStorage.getItem(KEY), post({ on })));
+    say($("youMsg"), j.newsletter ? "You're on the list for The Nightcap." : "The Nightcap is turned off.");
+  } catch (e) { ev.target.checked = !on; say($("youMsg"), e.message, true); }
+  ev.target.disabled = false;
 });
 
-$("signout").addEventListener("click", () => { localStorage.removeItem(KEY); location.reload(); });
+document.querySelectorAll("[data-plan]").forEach((b) => b.addEventListener("click", async () => {
+  b.disabled = true; say($("supMsg"), "Opening checkout\u2026");
+  try { location.href = (await call("join", post({ plan: b.dataset.plan, email: me && me.email }))).url; }
+  catch (e) { say($("supMsg"), e.message, true); b.disabled = false; }
+}));
+
+$("billing").addEventListener("click", async () => {
+  $("billing").disabled = true;
+  try { location.href = (await call("billing", authed(localStorage.getItem(KEY), { method: "POST" }))).url; }
+  catch (e) { say($("supMsg"), e.message, true); $("billing").disabled = false; }
+});
+
+$("signout").addEventListener("click", () => { localStorage.removeItem(KEY); localStorage.removeItem("bab_member_email"); location.reload(); });
 start();
 </script>
 </body>

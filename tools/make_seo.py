@@ -115,7 +115,7 @@ def llms(bs, rec):
 def home_footer():
     """index.html with its footer "Browse" links set to every home page filter, so a new category shows up there too."""
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    links = ' · '.join(['<a href="/books/">All books</a>'] +
+    links = ' · '.join(['<a href="/books/">All books</a>', '<a href="/members/">Become a member</a>'] +
                        [f'<a href="/{k}/">{html.escape(label)}</a>' for _, k, label in seo.filters()])
     return re.sub(r'(<nav class="footlinks" aria-label="Browse">).*?(</nav>)', lambda m: m.group(1) + links + m.group(2), s, count=1, flags=re.S)
 
