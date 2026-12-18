@@ -48,7 +48,7 @@
 
 <div class="feed">
   <b>For ChatGPT</b>
-  <p>Paste this into ChatGPT and it fetches whatever covers need making now (books waiting for a cover, plus the newest suggested books):</p>
+  <p>Paste this into ChatGPT and it fetches whatever covers need making now (books waiting for a cover, plus suggested and rejected books):</p>
   <p><code id="ask"></code></p>
   <button class="btn" id="askbtn">Copy for ChatGPT</button>
   <details><summary style="cursor:pointer;color:var(--gold);font-size:14px;margin-top:8px">Standard opening every prompt starts with</summary><p class="std" id="std"></p></details>
@@ -155,10 +155,10 @@ function render(){
   var rh='',nr=0;
   if(F==='all'||F==='no')REJ.forEach(function(b,i){
     if(q&&(b.t+' '+b.a).toLowerCase().indexOf(q)<0)return;n++;nr++;
-    var pic=b.art?'<a href="'+RAWFULL+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art, full size"><img loading="lazy" src="'+RAWFULL+esc(b.art)+'" alt="'+esc(b.t)+' cover art"><span>Art made</span></a>':'<div class="ph">No cover</div>';
+    var pic=b.art?'<a href="'+RAWFULL+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art, full size"><img loading="lazy" src="'+RAWFULL+esc(b.art)+'" alt="'+esc(b.t)+' cover art"><span>Art made</span></a>':'<div class="ph">No cover yet</div>';
     rh+='<div class="bk rej"><div class="pics">'+pic+'</div><div>'+
       '<div class="hd"><div><h2>'+esc(b.t)+'</h2><div class="a">'+esc(b.a)+'</div>'+
-      '<span class="tag need">Rejected'+(b.date?' (suggested '+fmtDate(b.date)+')':'')+'. Never suggested again. Approve after all on <a href="/admin/">BAB Admin</a></span></div>'+
+      '<span class="tag need">Rejected'+(b.date?' (suggested '+fmtDate(b.date)+')':'')+'. Never suggested again, but ChatGPT still makes its cover. Approve after all on <a href="/admin/">BAB Admin</a></span></div>'+
       '<button class="btn" data-rej="'+i+'">Copy prompt</button></div>'+
       '<p class="pr">'+esc(b.scene)+'</p></div></div>';
   });
