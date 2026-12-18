@@ -3,6 +3,8 @@
 <meta name="robots" content="noindex,nofollow"><title>Newsletter · BAB Admin</title>
 <link rel="stylesheet" href="/admin/admin.css">
 <style>
+button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.tile:hover{border-color:#f2d08c88}button.tile[aria-pressed=true]{border-color:var(--gold)}button.tile[aria-pressed=true] span{color:var(--gold)}
+#tMailBox.bad b{color:#ff8a8a}#tMailBox.good b{color:var(--good)}
 ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 </style></head><body><main>
@@ -14,15 +16,15 @@ ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 <div id="err" class="err" hidden></div>
 
 <div class="tiles">
-<div class="tile"><b id="tTotal">…</b><span>Subscribers</span></div>
-<div class="tile"><b id="tWeek">…</b><span>New in the last 7 days</span></div>
-<div class="tile"><b id="tToday">…</b><span>New today</span></div>
-<div class="tile" id="tMailBox"><b id="tMail">…</b><span>Welcome email</span></div>
+<button class="tile" data-f="all" aria-pressed="true"><b id="tTotal">…</b><span>Subscribers</span></button>
+<button class="tile" data-f="week" aria-pressed="false"><b id="tWeek">…</b><span>New in the last 7 days</span></button>
+<button class="tile" data-f="today" aria-pressed="false"><b id="tToday">…</b><span>New today</span></button>
 </div>
+<p class="sub status" id="tMailBox">Welcome email: <b id="tMail">…</b></p>
 <p class="sub" id="lastErr" hidden></p>
 
-<h2>Subscribers</h2>
-<div class="row"><button class="btn" id="copy">Copy all emails</button><span class="sub" id="copied" style="margin:0"></span></div>
+<h2 id="listh">Subscribers</h2>
+<div class="row"><button class="btn" id="copy">Copy these emails</button><span class="sub" id="copied" style="margin:0"></span></div>
 <div class="tw"><table><thead><tr><th>Email</th><th>Signed up</th><th>Welcome sent</th><th>From page</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="sub">Loading…</td></tr></tbody></table></div>
 
 <h2>Sending an issue</h2>
@@ -40,7 +42,9 @@ const $=id=>document.getElementById(id);
 const key=()=>{try{return localStorage.getItem('bab_gh')||''}catch(e){return''}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const when=t=>{if(!t)return'';const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString([], {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
-let emails=[];
+let emails=[],ALL=[],F='all';   // Kevin: badges are filters; all subscribers by default
+const DAY=864e5,inF=x=>F==='all'||(F==='week'?Date.now()-new Date(x.at)<7*DAY:new Date(x.at).toDateString()===new Date().toDateString());
+document.querySelectorAll('button.tile').forEach(b=>b.onclick=()=>{F=F===b.dataset.f&&F!=='all'?'all':b.dataset.f;document.querySelectorAll('button.tile').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===F));draw()});
 $('keysave').onclick=()=>{const v=$('keyin').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(e){}$('keybox').hidden=true;load()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(emails.join('\n'));$('copied').textContent=emails.length+' copied'}catch(e){$('copied').textContent='Copy failed'}};
 async function load(){
@@ -52,14 +56,18 @@ async function load(){
   if(r.status===403){try{localStorage.removeItem('bab_gh')}catch(e){}$('keybox').hidden=false;$('err').hidden=false;$('err').textContent='That GitHub key did not work. Paste a new one above.';return}
   if(!r.ok){$('err').hidden=false;$('err').textContent=r.status===404||r.status===405?'The media Worker needs a redeploy for this page (copy tools/media-worker/worker.js into bab-media-gate).':(j.error||'Error '+r.status);return}
   const s=j.subscribers||[],now=Date.now(),day=864e5;
-  emails=s.map(x=>x.email);
+  ALL=s;
   $('tTotal').textContent=s.length;
   $('tWeek').textContent=s.filter(x=>now-new Date(x.at)<7*day).length;
   $('tToday').textContent=s.filter(x=>new Date(x.at).toDateString()===new Date().toDateString()).length;
   const bad=j.lastError&&j.lastError.at&&(now-new Date(j.lastError.at)<2*day);
   $('tMail').textContent=!j.resend?'Off':bad?'Problem':'Working';
-  $('tMailBox').className='tile '+(j.resend&&!bad?'good':'bad');
+  $('tMailBox').className='sub status '+(j.resend&&!bad?'good':'bad');
   if(j.lastError){$('lastErr').hidden=false;$('lastErr').textContent='Last email problem ('+when(j.lastError.at)+'): '+j.lastError.error}
+  draw();
+}
+function draw(){const s=ALL.filter(inF);emails=s.map(x=>x.email);
+  $('listh').textContent=F==='all'?'Subscribers':F==='week'?'New in the last 7 days':'New today';
   $('rows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.email)}</td><td>${when(x.at)}</td><td>${x.welcomed?'<span class="ok">Yes</span>':'<span class="no">Not yet</span>'}</td><td>${esc(x.from||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="sub">No sign-ups yet.</td></tr>';
 }
 load();
