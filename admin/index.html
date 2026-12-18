@@ -45,6 +45,7 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .badges.top{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;margin-bottom:12px}.badges.top .badge{padding:16px 18px}.badges.top .badge b{font-size:36px}@media(max-width:600px){.badges.top .badge{padding:12px}.badges.top .badge b{font-size:28px}}
 button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}button.badge:hover{border-color:#f2d08c88}button.badge[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.badge[aria-pressed=true] span{color:var(--gold)}
 .crumbs span.sep{display:block;width:1px;height:24px;background:var(--line2);margin:0 4px;flex:none}
+.fh{cursor:default;margin:0 0 10px}.fh::after{display:none}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/listen.html">Listen</a><span>·</span><a href="/admin/read.html">Read</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a><span class="sep" aria-hidden="true"></span><a href="/admin/youtube.html">YouTube</a><span>·</span><a href="/admin/instagram.html">Instagram</a></nav>
 <h1>BAB Admin</h1>
@@ -53,6 +54,7 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 <div class="badges top" id="badges0"></div>
 <div class="badges" id="badges"></div>
+<div class="sh fh" id="fh" style="display:none"><h2></h2><span class="n"></span></div>
 <div id="stages"></div>
 </main>
 <script>
@@ -176,7 +178,12 @@ function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OP
   D.forEach(function(d){var st=d.dataset.stage,rows=d.querySelectorAll('.bk'),n=0;
     rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
     var show=!FILTER||n>0;d.style.display=show?'':'none';d.open=FILTER?show:OPEN0[st];
-    var c=d.querySelector('.n');if(c)c.textContent=n;var e=d.querySelector('.empty');if(e)e.style.display=FILTER?'none':''})}
+    var c=d.querySelector('.n');if(c)c.textContent=n;var e=d.querySelector('.empty');if(e)e.style.display=FILTER?'none':'';
+    // Filtered: one heading named after the badge (Kevin: "Published", not the stage names), stage headings hidden.
+    var sm=d.querySelector('summary');if(sm)sm.style.display=FILTER?'none':'';d.style.marginBottom=FILTER?'8px':''});
+  var tot=0;document.querySelectorAll('#stages .bk').forEach(function(r){if(r.style.display!=='none')tot++});
+  var B0=FILTER&&document.querySelector('#badges0 button[data-f="'+FILTER+'"] span'),fh=$('fh');
+  fh.style.display=FILTER?'':'none';if(FILTER){fh.querySelector('h2').textContent=(B0?B0.textContent:'').split(' · ')[0];fh.querySelector('.n').textContent=tot}}
 function sugRow(x){var b=x.sug,ap=x.st==='approved',no=x.st==='rejected';
   return'<div class="bk sg" data-st="'+esc(x.st)+'" data-slug="'+esc(b.slug)+'"><div class="row">'+(b.art?'<a href="'+RAW+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art from ChatGPT, full size"><img loading="lazy" src="'+RAW+esc(b.art)+'" alt="'+esc(b.t)+' cover art"></a>':'<i class="noimg"></i>')+'<div class="t"><b>'+esc(b.t)+'</b>'
     +'<span>'+esc([b.a,b.info].filter(Boolean).join(' · '))+(b.date?' · suggested '+esc(b.date):'')+'</span>'
