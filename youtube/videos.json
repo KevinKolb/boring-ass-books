@@ -19,7 +19,8 @@
   "thumbnail": "A-Christmas-Carol.jpg",
   "youtube_ids": {
    "a-christmas-carol.mp4": "pqhghlHBoSc"
-  }
+  },
+  "playlist": true
  },
  "a-lady-s-life-in-the-rocky-mountains": {
   "computer": "HP_840_G10",
@@ -42,7 +43,8 @@
    "a-lady-s-life-in-the-rocky-mountains.mp4": "SmPjquq7qCQ"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "a-little-princess": {
   "computer": "KevinsSurface",
@@ -65,7 +67,8 @@
    "a-little-princess.mp4": "_Tw5vJGp0ic"
   },
   "uploaded_on": "2026-12-17",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
@@ -118,7 +121,8 @@
   "uploaded_on": "2026-12-07",
   "youtube_ids": {
    "alice-s-adventures-in-wonderland.mp4": "cUei16DsH4M"
-  }
+  },
+  "playlist": true
  },
  "anne-of-green-gables": {
   "computer": "HP_840_G10",
@@ -170,7 +174,8 @@
   "uploaded_on": "2026-12-07",
   "youtube_ids": {
    "around-the-world-in-80-days.mp4": "3U5mFBIA_4Q"
-  }
+  },
+  "playlist": true
  },
  "black-beauty": {
   "computer": "KevinsSurface",
@@ -193,7 +198,8 @@
    "black-beauty.mp4": "uEaidnjljfE"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "cape-cod": {
   "computer": "KevinsSurface",
@@ -216,7 +222,8 @@
    "cape-cod.mp4": "HyX-TVGKQIQ"
   },
   "uploaded_on": "2026-12-15",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "carmilla": {
   "computer": "elitebook0001",
@@ -238,7 +245,8 @@
   "uploaded_on": "2026-12-07",
   "youtube_ids": {
    "carmilla.mp4": "M2-fxsG8KpM"
-  }
+  },
+  "playlist": true
  },
  "christmas-stories": {
   "computer": "KevinsSurface",
@@ -261,7 +269,8 @@
    "christmas-stories.mp4": "NnGb58rQTaQ"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "cranford": {
   "computer": "HP_840_G10",
@@ -284,7 +293,8 @@
    "cranford.mp4": "BKfKrQgESMk"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "crime-and-punishment": {
   "computer": "HP_840_G10",
@@ -458,7 +468,8 @@
   "uploaded_on": "2026-12-10",
   "youtube_ids": {
    "flatland.mp4": "qQfozWK9DFI"
-  }
+  },
+  "playlist": true
  },
  "frankenstein": {
   "computer": "HP_840_G10",
@@ -480,7 +491,8 @@
   "thumbnail": "Frankenstein.jpg",
   "youtube_ids": {
    "frankenstein.mp4": "XO-d7HaQAvE"
-  }
+  },
+  "playlist": true
  },
  "ghost-stories-of-an-antiquary": {
   "computer": "elitebook0001",
@@ -718,7 +730,8 @@
    "just-so-stories.mp4": "0mnMOJZ4ukk"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "kwaidan": {
   "computer": "elitebook0001",
