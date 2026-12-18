@@ -142,10 +142,15 @@ async function readJson(req) { try { return await req.json(); } catch (e) { retu
 // Membership is looked up in Stripe (the customer's subscriptions) and remembered in R2 under members/
 // for a few hours, so there is no database. Prices are found by their lookup keys, so the same code works in any Stripe account (sandbox or live).
 //
-//   POST /members/join     {plan:"month"|"year", email?}  starts Stripe Checkout for a membership, answers {"url"}
+//   POST /members/register {email, newsletter:true|false}  becomes a member (no charge): emails a link that finishes sign-up;
+//                                                          the newsletter choice is applied when that link is opened
+//   POST /members/newsletter (token) {on:true|false}       turn the newsletter on or off for the signed-in member
+//   POST /members/join     {plan:"month"|"year", email?}  starts Stripe Checkout for a paid supporter membership, answers {"url"}
 //   GET  /members/welcome?cs=<checkout session id>         right after paying: answers like /members/me and signs this device in
 //   POST /members/signin   {email}                        emails a sign-in link to boringassbooks.com/members/ (answers ok either way)
-//   GET  /members/me       (token)                         {"email","s","member":true|false,"plan","renews","ends"}
+//   GET  /members/me       (token)                         {"email","s","member":true,"newsletter","supporter","plan","renews","ends","support"}
+// 2026-12-17 (Kevin): everyone can become a member by email; everything stays open. Paying (supporter) is optional and only
+// offered once STRIPE_KEY is set ("support": true). Members are kept in R2 under accounts/<hash>.json.
 //   POST /members/billing  (token)                         Stripe's own billing page (change card, switch plan, cancel), answers {"url"}
 const LOOKUP = { month: 'bab_member_month', year: 'bab_member_year' };
 let priceCache = { at: 0, ids: null };
@@ -202,6 +207,7 @@ async function refreshMember(env, email, rec) {
 }
 // Cached for 6 hours while a member, 10 minutes while not (so a new member shows up quickly).
 async function memberStatus(env, email, fresh) {
+  if (!env.STRIPE_KEY) return { member: false };
   const rec = await memberRecord(env, email);
   const age = rec ? Date.now() - (rec.checked || 0) : Infinity;
   const stillGood = rec && rec.member && (!rec.until || rec.until > Date.now());
@@ -216,7 +222,8 @@ async function isMember(env, req, url) {
   const who = await verify(env, sessionToken(req, url));
   return !!who && who.kind !== 'l' && (await memberStatus(env, who.email)).member;
 }
-const publicStatus = (email, s, st) => ({ email, s, member: !!st.member, plan: st.plan || null,
+const publicStatus = (env, email, s, st, acct) => ({ email, s, member: true, newsletter: !!(acct && acct.newsletter),
+  supporter: !!st.member, support: !!env.STRIPE_KEY, plan: st.plan || null,
   renews: st.member && !st.cancels && st.until ? new Date(st.until).toISOString() : null,
   ends: st.member && st.cancels && st.until ? new Date(st.until).toISOString() : null });
 
@@ -257,18 +264,59 @@ async function welcome(env, url) {
   if (ses.mode !== 'subscription' || ses.status !== 'complete' || !email) return json({ error: 'That checkout isn’t finished yet.' }, 402);
   const st = { customer: ses.customer, ...fromSub(ses.subscription) };
   await saveMember(env, email, st);
-  return json(publicStatus(email, await sign(env, email, 's', 365), st));
+  const acct = await saveAccount(env, email, (a) => { a.supporter = true; });
+  return json(publicStatus(env, email, await sign(env, email, 's', 365), st, acct));
+}
+const accountKey = async (email) => `accounts/${await sha('acct|' + email)}.json`;
+async function getAccount(env, email) {
+  const o = await env.MEDIA.get(await accountKey(email));
+  return o ? (await o.json().catch(() => null)) : null;
+}
+// Read, change and save a member's record (created on first use).
+async function saveAccount(env, email, change) {
+  const a = (await getAccount(env, email)) || { email, joined: new Date().toISOString() };
+  if (change) change(a);
+  await env.MEDIA.put(await accountKey(email), JSON.stringify(a), { httpMetadata: { contentType: 'application/json' } });
+  return a;
+}
+async function sendLink(env, email, welcome) {
+  const link = `${MEMBER_PAGE}#k=${await sign(env, email, 'l', 1)}`;
+  const lead = welcome ? 'Welcome to Boring Ass Books. Tap the button to finish becoming a member.' : 'Here is your link to sign in to Boring Ass Books.';
+  const btn = welcome ? 'Finish signing up' : 'Sign me in';
+  const text = `${lead}\n\n${link}\n\nIt works for 24 hours. If you didn't ask for this, you can ignore this email.`;
+  const html = `<div style="font:16px/1.5 Georgia,serif;color:#222;max-width:480px"><p>${lead}</p>
+<p><a href="${link}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#e6c98a;color:#0a0f26;font-weight:bold;text-decoration:none">${btn}</a></p>
+<p style="color:#777;font-size:13px">The button works for 24 hours. If you didn't ask for this, you can ignore this email.</p></div>`;
+  await sendMail(env, email, welcome ? 'Welcome to Boring Ass Books' : 'Sign in to Boring Ass Books', text, html);
+}
+async function register(env, req) {
+  const b = await readJson(req);
+  if (b.website) return json({ ok: true });            // hidden field only bots fill in
+  const email = cleanEmail(b.email);
+  if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  const had = await getAccount(env, email);
+  await saveAccount(env, email, (a) => { a.wantsNewsletter = !!b.newsletter; if (!a.from) a.from = String(b.from || '').slice(0, 60); });
+  await sendLink(env, email, !(had && had.confirmed));
+  return json({ ok: true });
+}
+async function setNewsletter(env, email, on, from) {
+  if (on) await addToNewsletter(env, email, from || 'members');
+  else await removeFromNewsletter(env, email);
+  return saveAccount(env, email, (a) => { a.newsletter = !!on; delete a.wantsNewsletter; });
+}
+async function newsletterToggle(env, req, url) {
+  const who = await verify(env, sessionToken(req, url));
+  if (!who || who.kind === 'l') return json({ error: 'Please sign in again.' }, 401);
+  const b = await readJson(req);
+  const acct = await setNewsletter(env, who.email, !!b.on);
+  return json({ ok: true, newsletter: !!acct.newsletter });
 }
 async function memberSignin(env, req) {
   const b = await readJson(req);
   const email = cleanEmail(b.email);
-  if (!email) return json({ error: 'That email address doesn’t look right.' }, 400);
-  const link = `${MEMBER_PAGE}#k=${await sign(env, email, 'l', 1)}`;
-  const text = `Here is your link to sign in to Boring Ass Books:\n\n${link}\n\nIt works for 24 hours. If you didn't ask for this, you can ignore this email.`;
-  const html = `<div style="font:16px/1.5 Georgia,serif;color:#222;max-width:480px"><p>Here is your link to sign in to Boring Ass Books.</p>
-<p><a href="${link}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#e6c98a;color:#0a0f26;font-weight:bold;text-decoration:none">Sign me in</a></p>
-<p style="color:#777;font-size:13px">The button works for 24 hours. If you didn't ask for this, you can ignore this email.</p></div>`;
-  await sendMail(env, email, 'Sign in to Boring Ass Books', text, html);
+  if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  const had = await getAccount(env, email);
+  await sendLink(env, email, !(had && had.confirmed));
   return json({ ok: true });
 }
 async function me(env, req, url) {
@@ -277,7 +325,13 @@ async function me(env, req, url) {
   if (!who) return json({ error: 'This sign-in has run out. Ask for a new link.' }, 401);
   // Swap a one-day emailed link for a one-year session kept on this device (or in the app).
   const s = who.kind === 's' ? tok : await sign(env, who.email, 's', 365);
-  return json(publicStatus(who.email, s, await memberStatus(env, who.email, who.kind === 'l' || url.searchParams.get('fresh') === '1')));
+  let acct = await getAccount(env, who.email);
+  if (who.kind === 'l') {                              // an emailed link was opened: the address is real, so finish sign-up
+    acct = await saveAccount(env, who.email, (a) => { if (!a.confirmed) a.confirmed = new Date().toISOString(); });
+    if (acct.wantsNewsletter !== undefined) acct = await setNewsletter(env, who.email, acct.wantsNewsletter, acct.from);
+  }
+  const st = await memberStatus(env, who.email, who.kind === 'l' || url.searchParams.get('fresh') === '1');
+  return json(publicStatus(env, who.email, s, st, acct));
 }
 async function billing(env, req, url) {
   const who = await verify(env, sessionToken(req, url));
@@ -288,13 +342,16 @@ async function billing(env, req, url) {
   return json({ url: p.url });
 }
 async function membersRoute(env, req, url, path) {
-  if (!env.STRIPE_KEY) return json({ error: 'Memberships aren’t switched on yet.' }, 503);
   try {
-    if (req.method === 'POST' && path === '/members/join') return await join(env, req);
+    if (path === '/members/ping') return json({ ok: true, support: !!env.STRIPE_KEY });   // lets the site show member links only once this Worker is live
+    if (req.method === 'POST' && path === '/members/register') return await register(env, req);
     if (req.method === 'POST' && path === '/members/signin') return await memberSignin(env, req);
+    if (req.method === 'GET' && path === '/members/me') return await me(env, req, url);
+    if (req.method === 'POST' && path === '/members/newsletter') return await newsletterToggle(env, req, url);
+    if (!env.STRIPE_KEY) return json({ error: 'Supporting with a payment isn’t switched on yet.' }, 503);
+    if (req.method === 'POST' && path === '/members/join') return await join(env, req);
     if (req.method === 'POST' && path === '/members/billing') return await billing(env, req, url);
     if (req.method === 'GET' && path === '/members/welcome') return await welcome(env, url);
-    if (req.method === 'GET' && path === '/members/me') return await me(env, req, url);
   } catch (e) { return json({ error: String(e.message || e) }, 502); }
   return json({ error: 'not found' }, 404);
 }
@@ -309,29 +366,51 @@ async function newsletter(env, req) {
   const b = await readJson(req);
   if (b.website) return json({ ok: true });            // hidden field only bots fill in
   const email = cleanEmail(b.email);
-  if (!email) return json({ error: 'That email doesn’t look right.' }, 400);
+  if (!email) return json({ error: 'That email doesn\u2019t look right.' }, 400);
+  await addToNewsletter(env, email, b.from);
+  return json({ ok: true });
+}
+async function addToNewsletter(env, email, from) {
   const key = 'newsletter/' + (await sha('nl|' + email)) + '.json';
   const old = await env.MEDIA.get(key);
-  const rec = old ? await old.json().catch(() => ({})) : { email, at: new Date().toISOString(), from: String(b.from || '').slice(0, 60) };
-  const out = { ok: true };
+  const rec = old ? await old.json().catch(() => ({})) : { email, at: new Date().toISOString(), from: String(from || '').slice(0, 60) };
+  delete rec.unsubscribed;
   if (env.RESEND_KEY) {
     const r = await fetch('https://api.resend.com/contacts', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ email, unsubscribed: false }),
     });
-    if (!r.ok && r.status !== 409) await nlError(env, 'contact ' + r.status + ': ' + (await r.text()).slice(0, 300));
+    if (r.status === 409) await resendContact(env, email, false);   // already there (maybe unsubscribed): switch back on
+    else if (!r.ok) await nlError(env, 'contact ' + r.status + ': ' + (await r.text()).slice(0, 300));
     if (!rec.welcomed) {                               // welcome once; retried on a later sign-up if it failed
       try {
-        await sendMail(env, email, 'You’re on the list',
-          'Thanks for signing up for the Boring Ass Books newsletter.\n\nAbout once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.\n\nhttps://boringassbooks.com\n\nSleep well.',
-          '<p>Thanks for signing up for the Boring Ass Books newsletter.</p><p>About once a week we’ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what’s coming next.</p><p><a href="https://boringassbooks.com">boringassbooks.com</a></p><p>Sleep well.</p>');
+        await sendMail(env, email, 'You\u2019re on the list',
+          'Thanks for signing up for the Boring Ass Books newsletter.\n\nAbout once a week we\u2019ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what\u2019s coming next.\n\nhttps://boringassbooks.com\n\nSleep well.',
+          '<p>Thanks for signing up for the Boring Ass Books newsletter.</p><p>About once a week we\u2019ll send a short, quiet note: which books just got their audio, a sleepy passage to read before bed, and what\u2019s coming next.</p><p><a href="https://boringassbooks.com">boringassbooks.com</a></p><p>Sleep well.</p>');
         rec.welcomed = new Date().toISOString();
       } catch (e) { await nlError(env, 'welcome: ' + String(e.message || e).slice(0, 300)); }
     }
   }
   await env.MEDIA.put(key, JSON.stringify(rec), { httpMetadata: { contentType: 'application/json' } });
-  return json(out);
+}
+async function resendContact(env, email, unsubscribed) {
+  const r = await fetch('https://api.resend.com/contacts/' + encodeURIComponent(email), {
+    method: 'PATCH',
+    headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ unsubscribed }),
+  });
+  if (!r.ok && r.status !== 404) await nlError(env, 'contact update ' + r.status + ': ' + (await r.text()).slice(0, 300));
+}
+async function removeFromNewsletter(env, email) {
+  const key = 'newsletter/' + (await sha('nl|' + email)) + '.json';
+  const old = await env.MEDIA.get(key);
+  if (old) {
+    const rec = await old.json().catch(() => ({ email }));
+    rec.unsubscribed = new Date().toISOString();
+    await env.MEDIA.put(key, JSON.stringify(rec), { httpMetadata: { contentType: 'application/json' } });
+  }
+  if (env.RESEND_KEY) await resendContact(env, email, true);
 }
 // The last newsletter email problem, readable at GET /newsletter (no addresses or keys in it), so a failure is visible.
 async function nlError(env, msg) {
@@ -367,7 +446,7 @@ async function nlList(env, req) {
   const subs = [];
   for (let i = 0; i < keys.length; i += 50) {
     const part = await Promise.all(keys.slice(i, i + 50).map(async (k) => { const o = await env.MEDIA.get(k); return o ? o.json().catch(() => null) : null; }));
-    for (const r of part) if (r && r.email) subs.push({ email: r.email, at: r.at || '', from: r.from || '', welcomed: r.welcomed || '' });
+    for (const r of part) if (r && r.email) subs.push({ email: r.email, at: r.at || '', from: r.from || '', welcomed: r.welcomed || '', unsubscribed: r.unsubscribed || '' });
   }
   subs.sort((a, b) => (b.at > a.at ? 1 : -1));
   const st = await env.MEDIA.get('newsletter-status/last-error.json');
