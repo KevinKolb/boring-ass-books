@@ -102,6 +102,12 @@ def read_data_api(out, vids, books):
                       'subscribers': int(st.get('subscriberCount', 0)), 'views': int(st.get('viewCount', 0)),
                       'videos': int(st.get('videoCount', 0))}
     uploads = ch['contentDetails']['relatedPlaylists']['uploads']
+    # The channel's playlists, for the YouTube admin page's Playlists badge (Kevin, 2026-12-18).
+    out['playlists'] = sorted(({'id': p['id'], 'title': p['snippet'].get('title', ''),
+                                'count': int(p.get('contentDetails', {}).get('itemCount', 0)),
+                                'thumb': ((p['snippet'].get('thumbnails') or {}).get('medium') or {}).get('url', '')}
+                               for p in pages('playlists', {'part': 'snippet,contentDetails', 'mine': 'true'})),
+                              key=lambda p: p['title'].lower())
     ids = [it['contentDetails']['videoId'] for it in pages('playlistItems', {'part': 'contentDetails', 'playlistId': uploads})]
     # The uploads playlist can leave videos out (2026-12-17: 5 public Shorts were missing), so also ask for
     # every video and Short we uploaded ourselves (videos.json / shorts.json). Deleted ones just don't come back.
@@ -168,6 +174,7 @@ def main():
             prev = json.load(open(a.prev, encoding='utf-8'))
         if prev.get('videos'):
             out['channel'] = prev.get('channel', {})
+            out['playlists'] = prev.get('playlists', [])
             vids.update((v['id'], v) for v in prev['videos'])
             since = prev.get('data_updated') or prev.get('updated')
         else:
