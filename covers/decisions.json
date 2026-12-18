@@ -1,4 +1,10 @@
 {
+ "emma": {
+  "a": "Jane Austen",
+  "d": "approved",
+  "on": "2026-12-18",
+  "t": "Emma"
+ },
  "silas-marner": {
   "a": "George Eliot",
   "d": "rejected",
