@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T03:28:24Z",
+ "updated": "2026-12-18T06:32:22Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -2072,7 +2072,7 @@
    "avg_pct": 3.2,
    "subs": 0,
    "shares": 0,
-   "views28": 14,
+   "views28": 13,
    "watch28_min": 0
   },
   {
@@ -2513,7 +2513,7 @@
    "avg_pct": 11.5,
    "subs": 0,
    "shares": 0,
-   "views28": 26,
+   "views28": 25,
    "watch28_min": 0
   },
   {
@@ -3752,7 +3752,7 @@
    "avg_pct": 0.2,
    "subs": 0,
    "shares": 0,
-   "views28": 6,
+   "views28": 5,
    "watch28_min": 3
   },
   {
@@ -4102,7 +4102,7 @@
    "avg_pct": 24.6,
    "subs": 0,
    "shares": 0,
-   "views28": 66,
+   "views28": 65,
    "watch28_min": 3
   },
   {
@@ -5901,12 +5901,12 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 1118,
+   "views": 1121,
    "watch_min": 1854
   },
   {
    "source": "SHORTS",
-   "views": 209,
+   "views": 207,
    "watch_min": 20
   },
   {
@@ -5936,7 +5936,7 @@
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 14,
+   "views": 13,
    "watch_min": 545
   },
   {
@@ -5958,7 +5958,7 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 164,
+   "views": 166,
    "watch_min": 11
   },
   {
@@ -6007,11 +6007,6 @@
    "watch_min": 1
   },
   {
-   "term": "dark screen audiobook",
-   "views": 6,
-   "watch_min": 0
-  },
-  {
    "term": "far from the madding crowd",
    "views": 6,
    "watch_min": 0
@@ -6022,6 +6017,16 @@
    "watch_min": 2
   },
   {
+   "term": "a christmas carol audiobook",
+   "views": 5,
+   "watch_min": 21
+  },
+  {
+   "term": "dark screen audiobook",
+   "views": 5,
+   "watch_min": 0
+  },
+  {
    "term": "gustave le bon",
    "views": 5,
    "watch_min": 6
@@ -6030,11 +6035,6 @@
    "term": "little women",
    "views": 5,
    "watch_min": 0
-  },
-  {
-   "term": "a christmas carol audiobook",
-   "views": 4,
-   "watch_min": 20
   },
   {
    "term": "agatha christie audiobook hugh fraser",
@@ -6102,13 +6102,13 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 1069,
+   "views": 1068,
    "watch_min": 1880
   },
   {
    "device": "DESKTOP",
-   "views": 365,
-   "watch_min": 635
+   "views": 366,
+   "watch_min": 634
   },
   {
    "device": "TV",
@@ -6442,5 +6442,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-18T03:28:24Z"
+ "data_updated": "2026-12-18T03:28:24Z",
+ "data_error": "The request cannot be completed because you have exceeded your quota. (403)",
+ "data_quota": true
 }
