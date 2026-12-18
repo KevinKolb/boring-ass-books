@@ -218,7 +218,8 @@ def run(dry):
     for p in pages('playlists', {'part': 'snippet', 'mine': 'true'}):
         have[norm(p['snippet']['title'])] = p
 
-    added, made, removed = 0, 0, 0
+    added, made, removed, skipped = 0, 0, 0, 0
+    create_blocked = False
     book_ids = {}        # book title -> every YouTube id videos.json lists for it (all parts)
     for slug, v in videos.items():
         ids = set((v.get('youtube_ids') or {}).values()) | {vid for k, sl, _, vid in learned if k == 'video' and sl == slug}
@@ -229,6 +230,9 @@ def run(dry):
     # most of the day's API units, so a busy upload day still leaves room to file every new video and Short.
     for title, (desc, vids) in sorted(want.items(), key=lambda kv: kv[0] != SHORTS_PLAYLIST):
         p = have.get(norm(title))
+        if not p and create_blocked:
+            skipped += 1     # YouTube stopped new playlists for today: the next run makes the rest
+            continue
         if not p:
             print('new playlist: %s' % title)
             made += 1
@@ -240,7 +244,13 @@ def run(dry):
                         'snippet': {'title': title, 'description': desc},
                         'status': {'privacyStatus': 'public'}})
                 except RuntimeError as e:
+                    made -= 1
                     print('::warning::could not make playlist %s (%s); next run tries again' % (title, str(e).split(':')[0]))
+                    # 429 here = YouTube's cap on new playlists (2026-12-18: it stopped after 12 in a row and every
+                    # retry after that failed too). Stop making new ones this run so time and API units go to the rest.
+                    if ' 429' in str(e):
+                        create_blocked = True
+                        print('YouTube is not taking more new playlists today; the rest get made on the next run.')
                     continue
                 pid, inside = p['id'], set()
                 time.sleep(10)     # YouTube needs a moment before a new playlist takes videos
@@ -315,7 +325,8 @@ def run(dry):
         if bp and bp[1] == bp[2] and pid and all(vid in inside for vid, _ in vids) \
                 and not videos.get(bp[0], {}).get('playlist'):
             pl_done.append(bp[0])
-    print('Playlists: %d made, %d videos added, %d old copies or doubles taken out%s' % (made, added, removed, ' (dry run, nothing changed)' if dry else ''))
+    print('Playlists: %d made, %d videos added, %d old copies or doubles taken out%s%s' % (made, added, removed,
+          ', %d new playlists left for the next run' % skipped if skipped else '', ' (dry run, nothing changed)' if dry else ''))
 
     if (learned or pl_done) and not dry:
         def write():
