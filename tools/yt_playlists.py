@@ -5,7 +5,7 @@
 
 For every full-length video and Short that is on the channel (public or private), makes sure it is in:
   - its sound's playlist, "<Sound> Ambience" (e.g. "Rain on a Tin Roof Ambience"), made if missing;
-  - for books in more than one part, the book's own playlist (e.g. "Dracula"), parts in order;
+  - the book's own playlist (e.g. "Dracula"), parts in order; every book, even one with a single video;
   - for Shorts, "Can't Sleep? Try a Boring Book".
 It finds the videos by their YouTube id in youtube/videos.json / shorts.json, or else by title in the
 channel's uploads, so videos Kevin uploaded by hand count too. It only adds, except that a sound playlist
@@ -179,11 +179,17 @@ def run(dry):
                 'Press play, turn off the light, and let it do the rest.' % amb_prose(v['ambience']))
         for vid in found:
             add(title_case(sound) + ' Ambience', desc, vid)
+        # Every book gets its own playlist, even a one-video book (Kevin, 2026-12-18; before, multi-part only).
+        bt = book_title((paste.get(files[0]) or {}).get('title', slug))
         if len(files) > 1:
-            bt = book_title((paste.get(files[0]) or {}).get('title', slug))
             bdesc = ('%s, read slowly for sleep in %d parts, with %s softly in the background. Play the parts in order. '
                      'Listen, read, or get the book: https://boringassbooks.com/books/%s/'
                      % (bt, len(files), amb_prose(v['ambience']), slug))
+        else:
+            bdesc = ('%s, read slowly for sleep from start to finish, with %s softly in the background. '
+                     'Listen, read, or get the book: https://boringassbooks.com/books/%s/'
+                     % (bt, amb_prose(v['ambience']), slug))
+        if norm(bt) != norm(SHORTS_PLAYLIST) and not norm(bt).endswith(' ambience'):
             book_pl[bt] = (slug, len(files), len(found))
             for i, vid in enumerate(found):
                 add(bt, bdesc, vid, i)     # parts in order, even when a later part went up first
