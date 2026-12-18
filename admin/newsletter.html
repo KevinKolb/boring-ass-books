@@ -5,6 +5,7 @@
 <style>
 button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer}button.tile:hover{border-color:#f2d08c88}button.tile[aria-pressed=true]{border-color:var(--gold)}button.tile[aria-pressed=true] span{color:var(--gold)}
 #tMailBox.bad b{color:#ff8a8a}#tMailBox.good b{color:var(--good)}
+.tiles.three{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}.tiles.three .tile{width:100%;min-width:0}
 ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 </style></head><body><main>
@@ -15,10 +16,10 @@ ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The subscriber list is private, so this page needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
 <div id="err" class="err" hidden></div>
 
-<div class="tiles">
+<div class="tiles three">
 <button class="tile" data-f="all" aria-pressed="true"><b id="tTotal">…</b><span>Subscribers</span></button>
-<button class="tile" data-f="week" aria-pressed="false"><b id="tWeek">…</b><span>New in the last 7 days</span></button>
-<button class="tile" data-f="today" aria-pressed="false"><b id="tToday">…</b><span>New today</span></button>
+<button class="tile" data-f="week" aria-pressed="false"><b id="tWeek">…</b><span>This week</span></button>
+<button class="tile" data-f="today" aria-pressed="false"><b id="tToday">…</b><span>Today</span></button>
 </div>
 <p class="sub status" id="tMailBox">Welcome email: <b id="tMail">…</b></p>
 <p class="sub" id="lastErr" hidden></p>
@@ -67,7 +68,7 @@ async function load(){
   draw();
 }
 function draw(){const s=ALL.filter(inF);emails=s.map(x=>x.email);
-  $('listh').textContent=F==='all'?'Subscribers':F==='week'?'New in the last 7 days':'New today';
+  $('listh').textContent=F==='all'?'Subscribers':F==='week'?'This week':'Today';
   $('rows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.email)}</td><td>${when(x.at)}</td><td>${x.welcomed?'<span class="ok">Yes</span>':'<span class="no">Not yet</span>'}</td><td>${esc(x.from||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="sub">No sign-ups yet.</td></tr>';
 }
 load();
