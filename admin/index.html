@@ -149,14 +149,9 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length,nb=nf-quiet.filter(function(w){return farms[w]}).length;   // busy = farms with a job that aren't quiet (a quiet idle farm isn't one of nf)
   var nSug=G.sug.filter(function(x){return x.st==='suggested'}).length,nNo=G.no.length;
-  var B=[[live,'Published'+(BOOKS.length>live?' · '+(BOOKS.length-live)+' not live yet':'')],[nSug,'Suggested'],[nNo,'Rejected'],   // Kevin (2026-12-17): no farm stats on BAB Admin; they live on the Farms page
-    
-    [fmt(visits),'Site visits, 30 days'],
-    [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
-    [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
-    [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']];
+  var B=[[live,'Published'+(BOOKS.length>live?' · '+(BOOKS.length-live)+' not live yet':'')],[nSug,'Suggested'],[nNo,'Rejected']];   // Kevin: farm, YouTube, audio, read, visits and money badges live on their own pages
   function badge(x){if(x[4])return'<button class="badge" data-f="'+x[4]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>';var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}
-  $('badges0').innerHTML=B.slice(0,3).map(function(x,i){return'<button class="badge" data-f="'+['pub','sug','no'][i]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>'}).join('');$('badges').innerHTML=B.slice(3).map(badge).join('');   // Kevin: Published, Suggested, Rejected on their own full-width row
+  $('badges0').innerHTML=B.slice(0,3).map(function(x,i){return'<button class="badge" data-f="'+['pub','sug','no'][i]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>'}).join('');$('badges').innerHTML=B.slice(3).map(badge).join('');$('badges').style.display=B.length<=3?'none':'';   // Kevin: Published, Suggested, Rejected on their own full-width row
   $('stages').innerHTML=STAGES.map(function(st){var L=G[st[0]];
     if(st[0]==='rec')L.sort(function(a,b){return b.P-a.P});
     L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});

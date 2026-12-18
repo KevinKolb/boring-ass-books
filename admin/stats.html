@@ -30,6 +30,7 @@ td img.cv{width:34px;aspect-ratio:2/3}
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Stats</h1>
 <p class="sub">Books, the website, plays in the site’s player and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
+<div class="tiles" id="toptiles"></div>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Refresh button starts a job on GitHub, so it needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 
 <h2 class="big">Books</h2>
@@ -288,5 +289,15 @@ function renderP(j){var R=j.rows||[],byD={},byB={};
 function loadP(){return fetch(MEDIA+'/plays?days=30',{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){$('pnote').innerHTML='';renderP(j)},
   function(){$('psub').textContent='No player numbers yet.';$('pnote').innerHTML='<div class="hint"><b>The play counter starts once the media Worker is redeployed.</b> In Cloudflare: Workers &amp; Pages → bab-media-gate → Edit code, paste in <a href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/media-worker/worker.js" target="_blank" rel="noopener">tools/media-worker/worker.js</a>, then Deploy. Nothing else to set up.</div>'})}
 load();loadW();loadB();loadP();
+</script>
+<script>
+// Moved from BAB Admin (Kevin, 2026-12-18): site visits and the money badges.
+(function(){var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',v='?v='+Math.floor(Date.now()/6e4);
+  function f(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function j(u){return fetch(RAW+u+v,{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})}
+  Promise.all([j('stats/website.json'),j('stats/money.json')]).then(function(r){var W=r[0],M=r[1],visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0);
+    var T=[[f(visits),'Site visits, 30 days'],[M.sales?'$'+f(M.sales.usd):'–',M.sales?'Sales ('+M.sales.count+')':'Sales · not connected yet'],
+      [M.members!=null?f(M.members):'–',M.members!=null?'Members':'Members · not connected yet'],[M.amazon?'$'+f(M.amazon.usd,2):'–',M.amazon?'Amazon commissions':'Amazon commissions · not in yet']];
+    document.getElementById('toptiles').innerHTML=T.map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('')})})();
 </script>
 </body></html>
