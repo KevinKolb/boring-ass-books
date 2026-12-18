@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T03:27:01Z",
+ "updated": "2026-12-18T03:28:30Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -42,13 +42,8 @@
  "pages": [
   {
    "requestPath": "/",
-   "views": 550,
-   "visits": 230
-  },
-  {
-   "requestPath": "/ig/",
-   "views": 10,
-   "visits": 10
+   "views": 600,
+   "visits": 250
   }
  ],
  "referrers": [
@@ -66,8 +61,18 @@
  "countries": [
   {
    "countryName": "US",
-   "views": 560,
-   "visits": 240
+   "views": 580,
+   "visits": 230
+  },
+  {
+   "countryName": "DK",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "countryName": "IE",
+   "views": 10,
+   "visits": 10
   }
  ],
  "devices": [
