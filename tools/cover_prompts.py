@@ -151,14 +151,14 @@ def main():
     for i, b in enumerate(need, 1):
         out += ['', '--- Cover ' + str(i) + ' of ' + str(len(need)) + ' ---', save_as(b['slug']), prompt(data, b['slug'])]
     # Suggested and approved books not on the site yet (Kevin 2026-12-17: the ChatGPT list includes suggestions).
-    # Their art waits in covers/inbox/ until the book is brought in. Rejected books are left out.
+    # Their art waits in covers/inbox/ until the book is brought in. Kevin (2026-12-18): rejected books get covers too.
     # Books whose art is already waiting in covers/inbox/ are left out, so they aren't drawn again every day.
-    pend = [x for x in pending(B, today) if x['status'] != 'rejected' and not x.get('art')]
-    out += ['', '', 'PART 2: SUGGESTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
+    pend = [x for x in pending(B, today) if not x.get('art')]
+    out += ['', '', 'PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (' + str(len(pend)) + ')']
     if not pend:
         out.append('None right now.')
     for i, x in enumerate(pend, 1):
-        out += ['', '--- Suggested cover ' + str(i) + ' of ' + str(len(pend)) + ' (' + x['date'] + ') ---',
+        out += ['', '--- Suggested cover ' + str(i) + ' of ' + str(len(pend)) + (' (' + x['date'] + ')' if x['date'] else '') + ' ---',
                 save_as(slugify(x['t'])),
                 data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\nScene: ' + (x['scene'] or NOSCENE)]
     if not need and not pend:
