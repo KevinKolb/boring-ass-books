@@ -3,8 +3,8 @@
 <meta name="robots" content="noindex,nofollow"><title>YouTube · BAB Admin</title>
 <link rel="stylesheet" href="/admin/admin.css">
 <style>
-.ytb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
-@media(max-width:600px){.ytb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ytb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 28px}
+@media(max-width:600px){.ytb{grid-template-columns:repeat(3,minmax(0,1fr))}.yb b{font-size:24px}.yb{padding:12px}}
 .yb{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;color:inherit;text-align:left}
 .yb b{display:block;font:500 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}.yb span{color:var(--mute);font-size:13px}
 button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}button.yb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.yb[aria-pressed=true] span{color:var(--gold)}
@@ -17,7 +17,7 @@ button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}butto
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>YouTube</h1>
-<p class="sub">The Boring Books channel. Tap Videos or Shorts to see only those; tap again for everything. More numbers are on <a href="/admin/stats.html#youtube">Stats</a>.</p>
+<p class="sub">The Boring Books channel. Tap Videos, Shorts or Playlists to see only those; tap again for everything. More numbers are on <a href="/admin/stats.html#youtube">Stats</a>.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div class="ytb" id="badges"></div>
 <h2 id="lh">Everything on the channel</h2>
@@ -28,12 +28,13 @@ var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',F='
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return Number(n||0).toLocaleString()}
-var V=[];
+var V=[],PL=[];
 fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(function(r){return r.json()}).then(function(Y){
-  var ch=Y.channel||{};V=(Y.videos||[]).slice().sort(function(a,b){return(b.views||0)-(a.views||0)});
+  var ch=Y.channel||{};PL=Y.playlists||[];V=(Y.videos||[]).slice().sort(function(a,b){return(b.views||0)-(a.views||0)});
   var nv=V.filter(function(x){return x.kind!=='short'}).length,ns=V.length-nv;
   $('badges').innerHTML='<button class="yb" data-f="video" aria-pressed="false"><b>'+fmt(nv)+'</b><span>Videos</span></button>'
     +'<button class="yb" data-f="short" aria-pressed="false"><b>'+fmt(ns)+'</b><span>Shorts</span></button>'
+    +'<button class="yb" data-f="pl" aria-pressed="false"><b>'+(Y.playlists?fmt(PL.length):'…')+'</b><span>Playlists</span></button>'
     +'<div class="yb"><b>'+fmt(ch.views)+'</b><span>Views</span></div><div class="yb"><b>'+fmt(ch.subscribers)+'</b><span>Subscribers</span></div>';
   // Kevin: badges are filters.
   document.querySelectorAll('button.yb').forEach(function(b){b.onclick=function(){F=F===b.dataset.f?'':b.dataset.f;draw()}});
@@ -42,7 +43,8 @@ fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
-  $('lh').textContent=F==='video'?'Videos':F==='short'?'Shorts':'Everything on the channel';
+  $('lh').textContent=F==='video'?'Videos':F==='short'?'Shorts':F==='pl'?'Playlists':'Everything on the channel';
+  if(F==='pl'){$('list').innerHTML=PL.map(function(p){return'<a class="v" href="https://www.youtube.com/playlist?list='+esc(p.id)+'" target="_blank" rel="noopener">'+(p.thumb?'<img loading="lazy" src="'+esc(p.thumb)+'" alt="">':'')+'<div class="t"><b>'+esc(p.title)+'</b><span>Playlist</span></div><div class="n">'+fmt(p.count)+'<small>videos</small></div></a>'}).join('')||'<p class="sub" style="padding:12px">The playlist list fills in at the next YouTube check (every 3 hours).</p>';return}
   var L=V.filter(function(x){return!F||(F==='short'?x.kind==='short':x.kind!=='short')});
   $('list').innerHTML=L.map(function(x){var sh=x.kind==='short',u=sh?'https://www.youtube.com/shorts/'+x.id:'https://youtu.be/'+x.id;
     return'<a class="v'+(sh?' sh':'')+'" href="'+u+'" target="_blank" rel="noopener">'+(x.thumb?'<img loading="lazy" src="'+esc(x.thumb)+'" alt="">':'')
