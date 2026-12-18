@@ -142,19 +142,19 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     var sn=nd.filter(function(x){return/Short/.test(x)}),sdb='<button class="sdone" data-s="'+esc(s)+'" title="Related video set and Short public">Done</button>';
     if(sn.length&&st==='done'){st='shorts';d=sdb;u=sh.youtube_id?'https://studio.youtube.com/video/'+sh.youtube_id+'/edit':u}
     else if(sn.length)d+=(d?' ':'')+sdb;
-    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:!b.needsCover&&n>0});
+    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:!b.needsCover&&n>0,f:[v&&v.uploaded?'vid':'',sh&&sh.uploaded?'sh':'',(b.buy||{}).pdf?'eb':'',((b.buy||{}).paperback||(b.buy||{}).hardcover)?'pr':''].filter(Boolean).join(' ')});
   });
   function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length,nb=nf-quiet.filter(function(w){return farms[w]}).length;   // busy = farms with a job that aren't quiet (a quiet idle farm isn't one of nf)
   var nSug=G.sug.filter(function(x){return x.st==='suggested'}).length,nNo=G.no.length;
   var B=[[live,'Published'+(BOOKS.length>live?' · '+(BOOKS.length-live)+' not live yet':'')],[nSug,'Suggested'],[nNo,'Rejected'],[fmt(hrs,0),'Hours of audio'],   // Kevin (2026-12-17): no farm stats on BAB Admin; they live on the Farms page
-    [vUp,'Videos on YouTube'],[sUp,'Shorts on YouTube'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'YouTube subscribers'],['…','Newsletter subscribers','/admin/newsletter.html'],
-    [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale'],[print,'In print'],
+    [vUp,'Videos on YouTube',0,0,'vid'],[sUp,'Shorts on YouTube',0,0,'sh'],[fmt(ch.views||0),'YouTube views'],[ch.subscribers||0,'YouTube subscribers'],['…','Newsletter subscribers','/admin/newsletter.html'],
+    [fmt(visits),'Site visits, 30 days'],[ebook,'eBooks for sale',0,0,'eb'],[print,'In print',0,0,'pr'],
     [money(MON.sales,function(x){return'$'+fmt(x.usd,0)}),MON.sales?'Sales ('+MON.sales.count+')':'Sales · not connected yet'],
     [money(MON.members,fmt),MON.members!=null?'Members':'Members · not connected yet'],
     [money(MON.amazon,function(x){return'$'+fmt(x.usd,2)}),MON.amazon?'Amazon commissions':'Amazon commissions · not in yet']];
-  function badge(x){var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}
+  function badge(x){if(x[4])return'<button class="badge" data-f="'+x[4]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>';var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}
   $('badges0').innerHTML=B.slice(0,3).map(function(x,i){return'<button class="badge" data-f="'+['pub','sug','no'][i]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>'}).join('');$('badges').innerHTML=B.slice(3).map(badge).join('');   // Kevin: Published, Suggested, Rejected on their own full-width row
   // Newsletter sign-ups: private list behind the media Worker, read with the same GitHub key as the buttons.
   (function(){var el=document.querySelector('#badges a[href="/admin/newsletter.html"] b');if(!el)return;
@@ -166,24 +166,24 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});
     return'<details data-stage="'+st[0]+'" class="stage'+(st[3]?' you':'')+'"'+(st[0]!=='no'&&L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
       +'<div class="books">'+(L.length?L.map(function(x){if(x.sug)return sugRow(x);var ext=x.u.charAt(0)!=='/';
-        return'<a class="bk"'+(x.live?' data-live="1"':'')+' href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
+        return'<a class="bk"'+(x.live?' data-live="1"':'')+' data-f="'+(x.f||'')+'"'+' href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
         +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
         +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
         +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div>'+(x.s?'<span class="steps" role="link" tabindex="0" data-s="'+esc(x.s)+'" title="Every step for this book, with Redo">Steps ›</span>':'')+'</a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
   bindDone();bindSug();
-  $('badges0').querySelectorAll('button').forEach(function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f?'':b.dataset.f;applyFilter()}});applyFilter();
+  document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f?'':b.dataset.f;applyFilter()}});applyFilter();
   document.querySelectorAll('.bk .steps').forEach(function(e){e.onclick=function(ev){ev.preventDefault();ev.stopPropagation();location.href='/admin/book.html?b='+encodeURIComponent(e.dataset.s)}});
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 
 // ---- Shorts "Done": starts the "YouTube Shorts" workflow (Mark done), with the same GitHub key as the other admin pages ----
 // ---- Suggested books: Approve / Reject (workflow "Book decision", tools/book_decision.py) ----
-// Top badges filter the book list: Published = live books, Suggested = books waiting for Approve/Reject, Rejected = Said no.
+// Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Suggested = books waiting for Approve/Reject, Rejected = Said no.
 var FILTER='',OPEN0=null;
 function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OPEN0){OPEN0={};D.forEach(function(d){OPEN0[d.dataset.stage]=d.open})}
-  $('badges0').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===FILTER)});
+  document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===FILTER)});
   D.forEach(function(d){var st=d.dataset.stage,rows=d.querySelectorAll('.bk'),n=0;
-    rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':st==='no');r.style.display=ok?'':'none';if(ok)n++});
+    rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
     var show=!FILTER||n>0;d.style.display=show?'':'none';d.open=FILTER?show:OPEN0[st];
     var c=d.querySelector('.n');if(c)c.textContent=n;var e=d.querySelector('.empty');if(e)e.style.display=FILTER?'none':''})}
 function sugRow(x){var b=x.sug,ap=x.st==='approved',no=x.st==='rejected';
