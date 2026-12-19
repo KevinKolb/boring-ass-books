@@ -2,8 +2,28 @@ BORING ASS BOOKS: COVERS TO MAKE NOW
 Updated 2026-12-19. Rules every cover follows: https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/RULES.txt
 To ChatGPT: make each cover below as its own separate image, one at a time, 2:3 portrait 1024x1536. Never put two covers in one image.
 
-PART 1: BOOKS ON THE SITE WAITING FOR A COVER (0)
-None right now.
+PART 1: BOOKS ON THE SITE WAITING FOR A COVER (3)
+
+--- Cover 1 of 3 ---
+SAVE AS: covers/inbox/emma.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: Emma by Jane Austen.
+Scene: The drawing-room at Hartfield, an English country house, about 1814, late in the day with dusk outside the tall window. Emma Woodhouse, nearly twenty-one, sits at a small easel or with a drawing board on her lap, taking Harriet Smith's likeness. The book gives Emma hazel eyes, a healthy bloom, regular features and a firm, upright figure, and says nothing of her hair: make it a warm chestnut brown, pinned up simply. Harriet, seventeen, sits posed in a chair across from her, exactly as the text describes her: short, plump and fair, with a fine bloom, blue eyes, light hair and a look of great sweetness, in a pale gown. Candles not yet lit, soft grey-violet light from the window, a vase of flowers. Calm, quiet, slightly comic stillness. Palette: dove grey, muted blue and cream, warm skin tones, a band of rose dusk in the window.
+
+--- Cover 2 of 3 ---
+SAVE AS: covers/inbox/the-woman-in-white.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Woman in White by Wilkie Collins.
+Scene: A lonely high-road outside London near Hampstead, nearly one o'clock on a hot, moonlit July night in 1849. In the middle of the road stands a solitary woman dressed from head to foot in white: white bonnet, white shawl and white gown of plain, inexpensive cloth, a small bag in her hand, her other hand pointing toward a dark cloud over London. As the text describes her: slight, a little above average height, with a colourless, youthful face, thin about the cheeks and chin, large grave, wistful eyes, nervous lips and light hair of a pale brownish-yellow. Facing her, seen partly from behind, Walter Hartright, a drawing teacher of twenty-eight in a dark coat; the book does not describe his looks, so make him lean with short sandy-brown hair and no beard. Hedges and dark trees line the road, a full moon above. Still, quiet and strange. Palette: deep blue night, silver moonlight on the white dress, black hedges.
+
+--- Cover 3 of 3 ---
+SAVE AS: covers/inbox/relativity-the-special-and-general-theory.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: Relativity: The Special and General Theory by Albert Einstein.
+Scene: A long, straight railway embankment running across flat, open country at night, with a distant storm. At the same instant two lightning flashes strike the rails at two places far apart, one to the left and one to the right. Exactly halfway between them, beside the track, stands a single small observer with a simple stand holding two mirrors set at a right angle, so he can see both places at once. The book does not describe him: make him a stocky middle-aged man in a long overcoat and flat cap with a short grey beard, seen from the side. A long passenger train with lit windows is rushing along the rails from left to right, and at the window in the middle of the train one passenger sits looking out. Very wide composition, all figures tiny, the embankment and the long train forming a strong horizontal line under a huge sky. Palette: steel blue and violet storm sky, white-violet lightning, amber train windows. Calm and still despite the flashes.
 
 
 PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (5)
