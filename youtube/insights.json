@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:13:33Z",
+ "updated": "2026-12-19T09:26:00Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -3569,7 +3569,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/5HQHEvjaCUc/mqdefault.jpg",
-   "views": 33,
+   "views": 34,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -4780,7 +4780,7 @@
    "published": "2026-12-10",
    "seconds": 39561,
    "thumb": "https://i.ytimg.com/vi/Hfokfy_pdmQ/mqdefault.jpg",
-   "views": 14,
+   "views": 15,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -6164,11 +6164,6 @@
    "watch_min": 0
   },
   {
-   "term": "agatha christie audiobook hugh fraser",
-   "views": 4,
-   "watch_min": 0
-  },
-  {
    "term": "audiobook full",
    "views": 4,
    "watch_min": 2
@@ -6185,6 +6180,11 @@
   },
   {
    "term": "jane eyre",
+   "views": 4,
+   "watch_min": 0
+  },
+  {
+   "term": "khalil gibran",
    "views": 4,
    "watch_min": 0
   }
@@ -6381,6 +6381,18 @@
    "thumb": "https://i.ytimg.com/vi/XO-d7HaQAvE/mqdefault.jpg"
   },
   {
+   "id": "PLYBYiTJU_oyM",
+   "title": "Ghost Stories of an Antiquary",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/s3qTBZJh5rg/mqdefault.jpg"
+  },
+  {
+   "id": "PLCok0hjAGbDQ",
+   "title": "Gitanjali",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/8gP3dzDYJto/mqdefault.jpg"
+  },
+  {
    "id": "PLS-8hXCI6xQM",
    "title": "Great Expectations",
    "count": 3,
@@ -6417,6 +6429,12 @@
    "thumb": "https://i.ytimg.com/vi/0mnMOJZ4ukk/mqdefault.jpg"
   },
   {
+   "id": "PLLRsv0BuCkcA",
+   "title": "Kwaidan",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/83Nzyxm9o-I/mqdefault.jpg"
+  },
+  {
    "id": "PLMriM3YVWsQQ",
    "title": "Les Misérables",
    "count": 8,
@@ -6427,6 +6445,12 @@
    "title": "Little Women",
    "count": 3,
    "thumb": "https://i.ytimg.com/vi/n4ArpOMH4Qg/mqdefault.jpg"
+  },
+  {
+   "id": "PLar_g6sqW_GM",
+   "title": "Meditations",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/VqBz56k1bsY/mqdefault.jpg"
   },
   {
    "id": "PLKirt5amazo0",
@@ -6453,6 +6477,12 @@
    "thumb": "https://i.ytimg.com/vi/BKfKrQgESMk/mqdefault.jpg"
   },
   {
+   "id": "PLO8_L9X-VdYo",
+   "title": "Old Christmas",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/JGr5hjm-3gw/mqdefault.jpg"
+  },
+  {
    "id": "PLfHVQI8gyvnA",
    "title": "Outer Space Ambience",
    "count": 9,
@@ -6463,6 +6493,18 @@
    "title": "Persuasion",
    "count": 2,
    "thumb": "https://i.ytimg.com/vi/uf9XmEIAV4w/mqdefault.jpg"
+  },
+  {
+   "id": "PLDlYVVS1FfTI",
+   "title": "Peter Pan",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/utItvwGL0lk/mqdefault.jpg"
+  },
+  {
+   "id": "PLCqk_XxKCg58",
+   "title": "Pinocchio",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/xKurfUKCUDQ/mqdefault.jpg"
   },
   {
    "id": "PLBMWn39f9Jsk",
@@ -6501,6 +6543,18 @@
    "thumb": "https://i.ytimg.com/vi/L3Vcl8gmkV8/mqdefault.jpg"
   },
   {
+   "id": "PLe9Peuzaz3hI",
+   "title": "Siddhartha",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/NI49CzLwhtg/mqdefault.jpg"
+  },
+  {
+   "id": "PLLbEBEjOiY8Y",
+   "title": "Struwwelpeter",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/zhoLFrgWgS4/mqdefault.jpg"
+  },
+  {
    "id": "PLBGgxGujeAbM",
    "title": "Tarzan of the Apes",
    "count": 2,
@@ -6513,6 +6567,12 @@
    "thumb": "https://i.ytimg.com/vi/11yHAmlvvlI/mqdefault.jpg"
   },
   {
+   "id": "PLUFWKypf0bLk",
+   "title": "The Adventures of Tom Sawyer",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/8BhjsUTMAA8/mqdefault.jpg"
+  },
+  {
    "id": "PLSf8v99TuPW8",
    "title": "The Arabian Nights",
    "count": 2,
@@ -6523,6 +6583,18 @@
    "title": "The Art of Public Speaking",
    "count": 2,
    "thumb": "https://i.ytimg.com/vi/JfS0_6SXizc/mqdefault.jpg"
+  },
+  {
+   "id": "PLd8i7c1O_Z90",
+   "title": "The Art of War",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/ghngRQvRQeM/mqdefault.jpg"
+  },
+  {
+   "id": "PLLNrfRzQfOEU",
+   "title": "The Autobiography of Benjamin Franklin",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/QWnFSfZkbi8/mqdefault.jpg"
   },
   {
    "id": "PLF8Qw8op4zZk",
@@ -6627,5 +6699,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-19T08:13:33Z"
+ "data_updated": "2026-12-19T09:26:00Z"
 }
