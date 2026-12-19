@@ -515,7 +515,8 @@
    "ghost-stories-of-an-antiquary.mp4": "s3qTBZJh5rg"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "gitanjali": {
   "computer": "elitebook0001",
@@ -538,7 +539,8 @@
    "gitanjali.mp4": "8gP3dzDYJto"
   },
   "uploaded_on": "2026-12-13",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "great-expectations": {
   "computer": "HP_840_G10",
@@ -754,7 +756,8 @@
    "kwaidan.mp4": "83Nzyxm9o-I"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "les-mis-rables": {
   "computer": "elitebook0001",
@@ -888,7 +891,8 @@
    "meditations.mp4": "VqBz56k1bsY"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "moby-dick": {
   "computer": "elitebook0001",
@@ -949,7 +953,8 @@
    "old-christmas.mp4": "JGr5hjm-3gw"
   },
   "uploaded_on": "2026-12-15",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "persuasion": {
   "computer": "elitebook0001",
@@ -1002,7 +1007,8 @@
   "uploaded_on": "2026-12-07",
   "youtube_ids": {
    "peter-pan.mp4": "utItvwGL0lk"
-  }
+  },
+  "playlist": true
  },
  "pinocchio": {
   "computer": "HP_840_G10",
@@ -1024,7 +1030,8 @@
   "uploaded_on": "2026-12-10",
   "youtube_ids": {
    "pinocchio.mp4": "xKurfUKCUDQ"
-  }
+  },
+  "playlist": true
  },
  "pride-and-prejudice": {
   "computer": "elitebook0001",
@@ -1140,7 +1147,8 @@
    "siddhartha.mp4": "NI49CzLwhtg"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
@@ -1163,7 +1171,8 @@
    "struwwelpeter.mp4": "zhoLFrgWgS4"
   },
   "uploaded_on": "2026-12-10",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "tarzan-of-the-apes": {
   "computer": "HP_840_G10",
@@ -1248,7 +1257,8 @@
    "the-adventures-of-tom-sawyer.mp4": "8BhjsUTMAA8"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-arabian-nights": {
   "computer": "KevinsSurface",
@@ -1333,7 +1343,8 @@
    "the-art-of-war.mp4": "ghngRQvRQeM"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-autobiography-of-benjamin-franklin": {
   "computer": "HP_840_G10",
@@ -1356,7 +1367,8 @@
    "the-autobiography-of-benjamin-franklin.mp4": "QWnFSfZkbi8"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-bhagavad-gita": {
   "computer": "elitebook0001",
