@@ -55,18 +55,6 @@
   "status": "suggested"
  },
  {
-  "t": "Emma",
-  "a": "Jane Austen",
-  "slug": "emma",
-  "info": "1815. Novel",
-  "pitch": "A rich young woman with nothing to do decides to arrange everyone's love life in her village. It goes wrong slowly and politely for about 400 pages.",
-  "src": "https://raw.githubusercontent.com/GITenberg/Emma_158/master/158.txt",
-  "scene": "",
-  "date": "2026-12-18",
-  "status": "approved",
-  "art": "covers/waiting/emma.jpg"
- },
- {
   "t": "The Analects of Confucius",
   "a": "Confucius",
   "slug": "the-analects-of-confucius",
@@ -77,18 +65,6 @@
   "date": "2026-12-18",
   "status": "suggested",
   "art": "covers/waiting/the-analects-of-confucius.jpg"
- },
- {
-  "t": "The Woman in White",
-  "a": "Wilkie Collins",
-  "slug": "the-woman-in-white",
-  "info": "1860. Mystery",
-  "pitch": "A drawing teacher meets a mysterious woman in white on a moonlit road, and then several narrators take turns explaining it all at great length. The original slow-burn thriller.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Woman-in-White_583/master/583.txt",
-  "scene": "",
-  "date": "2026-12-18",
-  "status": "approved",
-  "art": "covers/waiting/the-woman-in-white.jpg"
  },
  {
   "t": "At the Back of the North Wind",
@@ -161,17 +137,5 @@
   "date": "2026-12-17",
   "status": "suggested",
   "art": "covers/waiting/a-child-s-garden-of-verses.jpg"
- },
- {
-  "t": "Relativity: The Special and General Theory",
-  "a": "Albert Einstein",
-  "slug": "relativity-the-special-and-general-theory",
-  "info": "1916, translated by Robert W. Lawson, 1920. Science",
-  "pitch": "Einstein explains relativity to ordinary people using trains, lightning and a man standing on an embankment. You will understand it right up until you fall asleep.",
-  "src": "",
-  "scene": "A long, straight railway embankment running across flat, open country at night, with a distant storm. At the same instant two lightning flashes strike the rails at two places far apart, one to the left and one to the right. Exactly halfway between them, beside the track, stands a single small observer with a simple stand holding two mirrors set at a right angle, so he can see both places at once. The book does not describe him: make him a stocky middle-aged man in a long overcoat and flat cap with a short grey beard, seen from the side. A long passenger train with lit windows is rushing along the rails from left to right, and at the window in the middle of the train one passenger sits looking out. Very wide composition, all figures tiny, the embankment and the long train forming a strong horizontal line under a huge sky. Palette: steel blue and violet storm sky, white-violet lightning, amber train windows. Calm and still despite the flashes.",
-  "date": "2026-12-17",
-  "status": "approved",
-  "art": "covers/waiting/relativity-the-special-and-general-theory.jpg"
  }
 ]

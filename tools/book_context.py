@@ -288,4 +288,7 @@ CONTEXT = {
  'The Innocence of Father Brown': [('Published 1911', [('France', 'The Mona Lisa was stolen from the Louvre in August.'), ('Antarctica', "Roald Amundsen's party reached the South Pole in December.")])],
  'Old Christmas': [('Written 1819 to 1820', [('Britain', 'King George III died in January 1820, and his son became George IV.'), ('United States', 'The Missouri Compromise was passed in March 1820.')])],
  'Cape Cod': [('Walked 1849 to 1855, published 1865', [('United States', 'The Civil War ended in April 1865, and President Lincoln was shot days later.'), ('Britain', "Lewis Carroll's Alice's Adventures in Wonderland came out in November 1865.")])],
+ 'Emma': [('Published 1815', [('Britain', 'The Battle of Waterloo was fought in June 1815, six months before Emma came out.'), ('United States', 'The War of 1812 ended with the Battle of New Orleans in January 1815.')])],
+ 'The Woman in White': [('Serialized 1859 to 1860', [('Britain', "Charles Darwin's On the Origin of Species was published in November 1859."), ('United States', 'Abraham Lincoln was elected president in November 1860.')])],
+ 'Relativity: The Special and General Theory': [('Written 1916, translated 1920', [('Europe', 'The First World War was in its third year; the Battle of Verdun was fought through most of 1916.'), ('United States', 'In 1920 women voted in a presidential election across the country for the first time.')])],
 }

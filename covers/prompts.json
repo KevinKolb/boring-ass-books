@@ -728,6 +728,27 @@
    "scene": "The great outer beach of Cape Cod, Massachusetts, at dusk in about 1850. A steep bank of clay and sand, more than a hundred feet high, rises from the beach on the right; set back from its edge on the top stands the white-washed tower of the Highland Light, its lamp just lit and glowing. On the left, long Atlantic breakers roll in white over a wide, empty, wet sand beach with a few scraps of old wreck wood. Walking along the beach away from the viewer, tiny in the frame, two men in long dark coats and hats, one carrying an open umbrella against the wind. No faces. Palette: slate blue and grey-green sea, pale sand, a last band of apricot light low in the sky, the warm point of the lighthouse lamp. Wide, windy, lonely and calm.",
    "src": "used",
    "date": "2026-12-12"
+  },
+  "emma": {
+   "t": "Emma",
+   "a": "Jane Austen",
+   "scene": "The drawing-room at Hartfield, an English country house, about 1814, late in the day with dusk outside the tall window. Emma Woodhouse, nearly twenty-one, sits at a small easel or with a drawing board on her lap, taking Harriet Smith's likeness. The book gives Emma hazel eyes, a healthy bloom, regular features and a firm, upright figure, and says nothing of her hair: make it a warm chestnut brown, pinned up simply. Harriet, seventeen, sits posed in a chair across from her, exactly as the text describes her: short, plump and fair, with a fine bloom, blue eyes, light hair and a look of great sweetness, in a pale gown. Candles not yet lit, soft grey-violet light from the window, a vase of flowers. Calm, quiet, slightly comic stillness. Palette: dove grey, muted blue and cream, warm skin tones, a band of rose dusk in the window.",
+   "src": "new",
+   "date": "2026-12-19"
+  },
+  "the-woman-in-white": {
+   "t": "The Woman in White",
+   "a": "Wilkie Collins",
+   "scene": "A lonely high-road outside London near Hampstead, nearly one o'clock on a hot, moonlit July night in 1849. In the middle of the road stands a solitary woman dressed from head to foot in white: white bonnet, white shawl and white gown of plain, inexpensive cloth, a small bag in her hand, her other hand pointing toward a dark cloud over London. As the text describes her: slight, a little above average height, with a colourless, youthful face, thin about the cheeks and chin, large grave, wistful eyes, nervous lips and light hair of a pale brownish-yellow. Facing her, seen partly from behind, Walter Hartright, a drawing teacher of twenty-eight in a dark coat; the book does not describe his looks, so make him lean with short sandy-brown hair and no beard. Hedges and dark trees line the road, a full moon above. Still, quiet and strange. Palette: deep blue night, silver moonlight on the white dress, black hedges.",
+   "src": "new",
+   "date": "2026-12-19"
+  },
+  "relativity-the-special-and-general-theory": {
+   "t": "Relativity: The Special and General Theory",
+   "a": "Albert Einstein",
+   "scene": "A long, straight railway embankment running across flat, open country at night, with a distant storm. At the same instant two lightning flashes strike the rails at two places far apart, one to the left and one to the right. Exactly halfway between them, beside the track, stands a single small observer with a simple stand holding two mirrors set at a right angle, so he can see both places at once. The book does not describe him: make him a stocky middle-aged man in a long overcoat and flat cap with a short grey beard, seen from the side. A long passenger train with lit windows is rushing along the rails from left to right, and at the window in the middle of the train one passenger sits looking out. Very wide composition, all figures tiny, the embankment and the long train forming a strong horizontal line under a huge sky. Palette: steel blue and violet storm sky, white-violet lightning, amber train windows. Calm and still despite the flashes.",
+   "src": "new",
+   "date": "2026-12-19"
   }
  }
 }
