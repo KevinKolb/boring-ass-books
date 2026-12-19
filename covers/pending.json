@@ -1,5 +1,60 @@
 [
  {
+  "t": "Middlemarch",
+  "a": "George Eliot",
+  "slug": "middlemarch",
+  "info": "1871 to 1872. Novel",
+  "pitch": "Everyone in a quiet English town marries the wrong person and then spends 800 pages thinking about it very carefully. Often called the greatest English novel, and also one of the longest.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Middlemarch_145/master/145.txt",
+  "scene": "",
+  "date": "2026-12-19",
+  "status": "suggested"
+ },
+ {
+  "t": "Leaves of Grass",
+  "a": "Walt Whitman",
+  "slug": "leaves-of-grass",
+  "info": "1855, final edition 1892. Poetry",
+  "pitch": "A man lies in the grass and lists everything in America, lovingly, one long line at a time. Perfect for drifting off somewhere around the fortieth noun.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Leaves-of-Grass_1322/master/1322.txt",
+  "scene": "",
+  "date": "2026-12-19",
+  "status": "suggested"
+ },
+ {
+  "t": "Two Years Before the Mast",
+  "a": "Richard Henry Dana Jr.",
+  "slug": "two-years-before-the-mast",
+  "info": "1840. Travel, memoir",
+  "pitch": "A Harvard student takes a break from his studies to sail around Cape Horn as a common sailor and spends a great deal of time folding hides on a California beach. The sea is calm more often than you'd think.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Two-Years-Before-the-Mast_2055/master/2055.txt",
+  "scene": "",
+  "date": "2026-12-19",
+  "status": "suggested"
+ },
+ {
+  "t": "The Age of Fable",
+  "a": "Thomas Bulfinch",
+  "slug": "the-age-of-fable",
+  "info": "1855. Myth and folklore",
+  "pitch": "The Greek and Roman myths retold by a Boston bank clerk, who made the gods sound like well-behaved neighbors. Every story is short, so nobody minds when you fall asleep halfway through Hercules.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Bulfinch-s-Mythology--The-Age-of-Fable_3327/master/3327.txt",
+  "scene": "",
+  "date": "2026-12-19",
+  "status": "suggested"
+ },
+ {
+  "t": "The Story of Doctor Dolittle",
+  "a": "Hugh Lofting",
+  "slug": "the-story-of-doctor-dolittle",
+  "info": "1920. Children's",
+  "pitch": "A country doctor loses all his human patients because his house is full of animals, so his parrot teaches him to talk to them instead. Then he sails to Africa, very politely.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Story-of-Doctor-Dolittle_501/master/501.txt",
+  "scene": "",
+  "date": "2026-12-19",
+  "status": "suggested"
+ },
+ {
   "t": "Emma",
   "a": "Jane Austen",
   "slug": "emma",
