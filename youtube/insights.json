@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T03:26:03Z",
+ "updated": "2026-12-19T06:30:21Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -20,7 +20,7 @@
    "published": "2026-12-17",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/KQntFf01OY4/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -146,7 +146,7 @@
    "published": "2026-12-17",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg",
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "comments": 0
   },
@@ -328,7 +328,7 @@
    "published": "2026-12-17",
    "seconds": 40292,
    "thumb": "https://i.ytimg.com/vi/gF14LzePVKc/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -391,7 +391,7 @@
    "published": "2026-12-16",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/xnyZoeiQ99Y/mqdefault.jpg",
-   "views": 14,
+   "views": 17,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -454,7 +454,7 @@
    "published": "2026-12-16",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Nb9-12BD__Q/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -699,7 +699,7 @@
    "published": "2026-12-15",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ev_waildDkI/mqdefault.jpg",
-   "views": 27,
+   "views": 28,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -755,7 +755,7 @@
    "published": "2026-12-15",
    "seconds": 9307,
    "thumb": "https://i.ytimg.com/vi/JGr5hjm-3gw/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1805,7 +1805,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/g1aNAk7zXIU/mqdefault.jpg",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3667,7 +3667,7 @@
    "published": "2026-12-11",
    "seconds": 6407,
    "thumb": "https://i.ytimg.com/vi/ghngRQvRQeM/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3751,7 +3751,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/B7FhLgRdsHM/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4661,7 +4661,7 @@
    "published": "2026-12-10",
    "seconds": 40521,
    "thumb": "https://i.ytimg.com/vi/Rufw_AYvlVU/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -5375,7 +5375,7 @@
    "published": "2026-12-06",
    "seconds": 14673,
    "thumb": "https://i.ytimg.com/vi/pqhghlHBoSc/mqdefault.jpg",
-   "views": 84,
+   "views": 85,
    "likes": 2,
    "comments": 0,
    "watch_min": 394,
@@ -6008,7 +6008,7 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 1239,
+   "views": 1236,
    "watch_min": 2205
   },
   {
@@ -6024,7 +6024,7 @@
   {
    "source": "RELATED_VIDEO",
    "views": 45,
-   "watch_min": 811
+   "watch_min": 936
   },
   {
    "source": "YT_CHANNEL",
@@ -6065,7 +6065,7 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 189,
+   "views": 187,
    "watch_min": 12
   },
   {
@@ -6075,7 +6075,7 @@
   },
   {
    "term": "gulliver's travels",
-   "views": 14,
+   "views": 13,
    "watch_min": 0
   },
   {
@@ -6209,8 +6209,8 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 1167,
-   "watch_min": 2050
+   "views": 1164,
+   "watch_min": 2175
   },
   {
    "device": "DESKTOP",
@@ -6627,5 +6627,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-19T03:26:03Z"
+ "data_updated": "2026-12-19T06:30:21Z"
 }
