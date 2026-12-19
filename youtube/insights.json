@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:24:33Z",
+ "updated": "2026-12-19T00:38:32Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -104,7 +104,7 @@
    "published": "2026-12-17",
    "seconds": 41343,
    "thumb": "https://i.ytimg.com/vi/iJG2TRZUMUQ/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -811,7 +811,7 @@
    "published": "2026-12-14",
    "seconds": 11738,
    "thumb": "https://i.ytimg.com/vi/sYEVo8y9_xI/mqdefault.jpg",
-   "views": 13,
+   "views": 14,
    "likes": 0,
    "comments": 0,
    "watch_min": 7,
@@ -881,7 +881,7 @@
    "published": "2026-12-14",
    "seconds": 40043,
    "thumb": "https://i.ytimg.com/vi/VuOBPOkfomY/mqdefault.jpg",
-   "views": 4,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2155,7 +2155,7 @@
    "published": "2026-12-12",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/BYK_kxSUsYc/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2596,7 +2596,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/UWr6N9wbeUw/mqdefault.jpg",
-   "views": 29,
+   "views": 28,
    "likes": 0,
    "comments": 0,
    "watch_min": 5,
@@ -3058,7 +3058,7 @@
    "published": "2026-12-11",
    "seconds": 31779,
    "thumb": "https://i.ytimg.com/vi/qKCdiSmOIjU/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3163,7 +3163,7 @@
    "published": "2026-12-11",
    "seconds": 41178,
    "thumb": "https://i.ytimg.com/vi/uf9XmEIAV4w/mqdefault.jpg",
-   "views": 1,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3296,7 +3296,7 @@
    "published": "2026-12-11",
    "seconds": 17704,
    "thumb": "https://i.ytimg.com/vi/4S3XCukSF8c/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -3366,7 +3366,7 @@
    "published": "2026-12-11",
    "seconds": 19076,
    "thumb": "https://i.ytimg.com/vi/oLYIi7aiD7A/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3527,7 +3527,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Gv4YlXvcipU/mqdefault.jpg",
-   "views": 24,
+   "views": 25,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -3667,7 +3667,7 @@
    "published": "2026-12-11",
    "seconds": 6407,
    "thumb": "https://i.ytimg.com/vi/ghngRQvRQeM/mqdefault.jpg",
-   "views": 2,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3772,7 +3772,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/I8bliAyPiV0/mqdefault.jpg",
-   "views": 20,
+   "views": 21,
    "likes": 0,
    "comments": 0,
    "watch_min": 4,
@@ -5102,7 +5102,7 @@
    "published": "2026-12-10",
    "seconds": 15350,
    "thumb": "https://i.ytimg.com/vi/FxNp1q-XM8Q/mqdefault.jpg",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "comments": 0,
    "watch_min": 256,
@@ -5388,13 +5388,6 @@
   }
  ],
  "daily": [
-  {
-   "date": "2026-09-19",
-   "views": 0,
-   "watch_min": 0,
-   "subs": 0,
-   "lost": 0
-  },
   {
    "date": "2026-09-20",
    "views": 0,
@@ -6181,12 +6174,12 @@
    "watch_min": 2
   },
   {
-   "term": "count of monte cristo",
+   "term": "gulliver's travels by jonathan swift",
    "views": 4,
    "watch_min": 0
   },
   {
-   "term": "gulliver's travels by jonathan swift",
+   "term": "jane eyre",
    "views": 4,
    "watch_min": 0
   },
@@ -6634,5 +6627,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-18T21:24:33Z"
+ "data_updated": "2026-12-19T00:38:32Z"
 }
