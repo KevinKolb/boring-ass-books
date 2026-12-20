@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:31:41Z",
+ "updated": "2026-12-20T08:13:58Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -153,7 +153,7 @@
    "published": "2026-12-17",
    "seconds": 16764,
    "thumb": "https://i.ytimg.com/vi/od2WrIOH028/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3121,7 +3121,7 @@
    "published": "2026-12-11",
    "seconds": 15597,
    "thumb": "https://i.ytimg.com/vi/fSxyQ-e08js/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -3156,7 +3156,7 @@
    "published": "2026-12-11",
    "seconds": 31779,
    "thumb": "https://i.ytimg.com/vi/qKCdiSmOIjU/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -4787,7 +4787,7 @@
    "published": "2026-12-10",
    "seconds": 40521,
    "thumb": "https://i.ytimg.com/vi/Rufw_AYvlVU/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -6305,12 +6305,12 @@
    "watch_min": 0
   },
   {
-   "term": "gulliver's travels by jonathan swift",
+   "term": "jane eyre",
    "views": 4,
    "watch_min": 0
   },
   {
-   "term": "jane eyre",
+   "term": "kalevala",
    "views": 4,
    "watch_min": 0
   }
@@ -6825,5 +6825,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-20T06:31:41Z"
+ "data_updated": "2026-12-20T08:13:58Z"
 }
