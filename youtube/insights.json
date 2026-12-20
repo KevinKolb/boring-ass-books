@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:13:58Z",
+ "updated": "2026-12-20T09:24:53Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -3313,9 +3313,9 @@
    "views": 19,
    "likes": 2,
    "comments": 0,
-   "watch_min": 313,
-   "avg_sec": 1706,
-   "avg_pct": 7.4,
+   "watch_min": 437,
+   "avg_sec": 2385,
+   "avg_pct": 10.3,
    "subs": 0,
    "shares": 0,
    "views28": 18,
@@ -4787,7 +4787,7 @@
    "published": "2026-12-10",
    "seconds": 40521,
    "thumb": "https://i.ytimg.com/vi/Rufw_AYvlVU/mqdefault.jpg",
-   "views": 4,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -6305,12 +6305,12 @@
    "watch_min": 0
   },
   {
-   "term": "jane eyre",
+   "term": "gulliver's travels by jonathan swift",
    "views": 4,
    "watch_min": 0
   },
   {
-   "term": "kalevala",
+   "term": "jane eyre",
    "views": 4,
    "watch_min": 0
   }
@@ -6723,16 +6723,82 @@
    "thumb": "https://i.ytimg.com/vi/QWnFSfZkbi8/mqdefault.jpg"
   },
   {
+   "id": "PLaQDFQRlh4gs",
+   "title": "The Bhagavad Gita",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/YAHKqw6v684/mqdefault.jpg"
+  },
+  {
+   "id": "PLeX7GCnwSKec",
+   "title": "The Book of Tea",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/OVgE1K-_RPY/mqdefault.jpg"
+  },
+  {
+   "id": "PLPPJgWrwsp4o",
+   "title": "The Call of the Wild",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/s9BqYv41y0E/mqdefault.jpg"
+  },
+  {
+   "id": "PLBwsR-iW75k8",
+   "title": "The Chemical History of a Candle",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/ZjKFFkkjIYQ/mqdefault.jpg"
+  },
+  {
+   "id": "PLN5J6VA2cCj4",
+   "title": "The Chimes",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/OGecG5UVLA8/mqdefault.jpg"
+  },
+  {
+   "id": "PLInvlN4nKOds",
+   "title": "The Compleat Angler",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/hwg4rMoizRE/mqdefault.jpg"
+  },
+  {
+   "id": "PLPSSUCS5tQjc",
+   "title": "The Consolation of Philosophy",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/zPJ83350ems/mqdefault.jpg"
+  },
+  {
    "id": "PLF8Qw8op4zZk",
    "title": "The Count of Monte Cristo",
    "count": 7,
    "thumb": "https://i.ytimg.com/vi/VuOBPOkfomY/mqdefault.jpg"
   },
   {
+   "id": "PLYos5ih41jG4",
+   "title": "The Cricket on the Hearth",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/_djcBiXktY0/mqdefault.jpg"
+  },
+  {
+   "id": "PLWhHKbbeHzpY",
+   "title": "The Crowd",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/47I4qVP_lvo/mqdefault.jpg"
+  },
+  {
    "id": "PLcgfceCxp648",
    "title": "The Diary of Samuel Pepys",
    "count": 15,
    "thumb": "https://i.ytimg.com/vi/a6-lZ4qM3cI/mqdefault.jpg"
+  },
+  {
+   "id": "PLFmhJkzUwAqU",
+   "title": "The Gift of the Magi and Other Stories",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/I7ZSD4SnRHc/mqdefault.jpg"
+  },
+  {
+   "id": "PLRYni7RNi6V4",
+   "title": "The Great Gatsby",
+   "count": 1,
+   "thumb": "https://i.ytimg.com/vi/OQ1QDSGQ_Pk/mqdefault.jpg"
   },
   {
    "id": "PLejcdMJKENIk",
@@ -6825,5 +6891,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-20T08:13:58Z"
+ "data_updated": "2026-12-20T09:24:53Z"
 }
