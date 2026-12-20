@@ -1,12 +1,44 @@
 BORING ASS BOOKS: COVERS TO MAKE NOW
-Updated 2026-12-19. Rules every cover follows: https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/RULES.txt
+Updated 2026-12-20. Rules every cover follows: https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/RULES.txt
 To ChatGPT: make each cover below as its own separate image, one at a time, 2:3 portrait 1024x1536. Never put two covers in one image.
 
 PART 1: BOOKS ON THE SITE WAITING FOR A COVER (0)
 None right now.
 
 
-PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (0)
-None right now.
+PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (5)
 
-No new covers needed today.
+--- Suggested cover 1 of 5 (2026-12-20) ---
+SAVE AS: covers/inbox/sense-and-sensibility.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: Sense and Sensibility by Jane Austen.
+Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
+
+--- Suggested cover 2 of 5 (2026-12-20) ---
+SAVE AS: covers/inbox/essays-first-series.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: Essays, First Series by Ralph Waldo Emerson.
+Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
+
+--- Suggested cover 3 of 5 (2026-12-20) ---
+SAVE AS: covers/inbox/the-red-house-mystery.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Red House Mystery by A. A. Milne.
+Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
+
+--- Suggested cover 4 of 5 (2026-12-20) ---
+SAVE AS: covers/inbox/the-children-of-odin.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Children of Odin by Padraic Colum.
+Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
+
+--- Suggested cover 5 of 5 (2026-12-20) ---
+SAVE AS: covers/inbox/the-innocents-abroad.png
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Innocents Abroad by Mark Twain.
+Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
