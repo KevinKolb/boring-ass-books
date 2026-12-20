@@ -65,11 +65,30 @@ jobs:
       # artifact didn't help (#2002 stalled twice, 20 minutes) and held up the next publish.
       # The farms commit every few minutes, so a newer run is nearly always waiting and will
       # publish everything this one had. Fail the run only when nothing newer is waiting.
+      # A different failure is a quick server error from GitHub ("Failed to create deployment
+      # (status: 502)", run #4236 on 2026-12-20) that fails in seconds. Those are worth one more
+      # try a minute later. Stalls that hit the 10-minute cap are not retried (see above).
+      - name: Note start time
+        run: echo "DEPLOY_START=$(date +%s)" >> "$GITHUB_ENV"
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
-      - name: Fail only if no newer publish is waiting
+      - name: Retry a quick failure once
+        id: quick
         if: steps.deployment.outcome == 'failure'
+        run: |
+          took=$(( $(date +%s) - DEPLOY_START ))
+          echo "First deploy failed after ${took}s."
+          if [ "$took" -lt 180 ]; then
+            sleep 60
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+      - id: deployment2
+        if: steps.quick.outputs.retry == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Fail only if no newer publish is waiting
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome != 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -80,7 +99,7 @@ jobs:
             newer=$((newer + n))
           done
           if [ "$newer" -gt 0 ]; then
-            echo "::warning::Deploy timed out on GitHub's side; a newer publish run is waiting and will put the site live."
+            echo "::warning::Deploy failed on GitHub's side; a newer publish run is waiting and will put the site live."
           else
             echo "::error::Deploy failed and no newer publish run is waiting. Re-run this workflow."
             exit 1
