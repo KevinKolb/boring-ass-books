@@ -21960,11 +21960,16 @@
     "r": "audio/emma/009.mp3",
     "d": 1321.763,
     "t": "Chapter X"
+   },
+   {
+    "r": "audio/emma/010.mp3",
+    "d": 1103.577,
+    "t": "Chapter XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 175.7,
-  "note": "About 19% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
+  "size_mb": 189.0,
+  "note": "About 21% of the book is recorded so far (through Chapter XI). One more chapter is added every 12 hours."
  }
 }
