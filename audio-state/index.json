@@ -21872,11 +21872,16 @@
     "r": "audio/the-story-of-doctor-dolittle/014.mp3",
     "d": 630.633,
     "t": "Chapter XV"
+   },
+   {
+    "r": "audio/the-story-of-doctor-dolittle/015.mp3",
+    "d": 481.465,
+    "t": "Chapter XVI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 107.3,
-  "note": "About 71% of the book is recorded so far (through Chapter XV). One more chapter is added every 12 hours."
+  "size_mb": 113.2,
+  "note": "About 75% of the book is recorded so far (through Chapter XVI). One more chapter is added every 12 hours."
  }
 }
