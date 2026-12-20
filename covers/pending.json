@@ -1,5 +1,60 @@
 [
  {
+  "t": "Sense and Sensibility",
+  "a": "Jane Austen",
+  "slug": "sense-and-sensibility",
+  "info": "1811. Novel",
+  "pitch": "Two sisters, one sensible and one extremely not, lose their house and then spend several hundred pages waiting politely for men to explain themselves. Austen's first novel, and nobody raises their voice.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Sense-and-Sensibility_161/master/161.txt",
+  "scene": "",
+  "date": "2026-12-20",
+  "status": "suggested"
+ },
+ {
+  "t": "Essays, First Series",
+  "a": "Ralph Waldo Emerson",
+  "slug": "essays-first-series",
+  "info": "1841. Essays, philosophy",
+  "pitch": "Twelve long essays on self-reliance, friendship and the Over-Soul, by a man who believed you should trust yourself and then wrote a whole book telling you how. Each sentence is a fine place to stop.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Essays---First-Series_2944/master/2944.txt",
+  "scene": "",
+  "date": "2026-12-20",
+  "status": "suggested"
+ },
+ {
+  "t": "The Red House Mystery",
+  "a": "A. A. Milne",
+  "slug": "the-red-house-mystery",
+  "info": "1922. Mystery",
+  "pitch": "Before Winnie-the-Pooh, Milne wrote one country-house murder, solved by a cheerful amateur who mostly strolls around the garden thinking. It's the least frightening crime in English literature.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Red-House-Mystery_1872/master/1872.txt",
+  "scene": "",
+  "date": "2026-12-20",
+  "status": "suggested"
+ },
+ {
+  "t": "The Children of Odin",
+  "a": "Padraic Colum",
+  "slug": "the-children-of-odin",
+  "info": "1920. Myth and folklore",
+  "pitch": "The Norse myths retold for young readers: giants, dwarves, a very long winter and Thor losing his hammer again. The world ends at the back of the book, but gently.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Children-of-Odin--The-Book-of-Northern-Myths_24737/master/24737.txt",
+  "scene": "",
+  "date": "2026-12-20",
+  "status": "suggested"
+ },
+ {
+  "t": "The Innocents Abroad",
+  "a": "Mark Twain",
+  "slug": "the-innocents-abroad",
+  "info": "1869. Travel, humor",
+  "pitch": "Twain joins a steamship tour of Europe and the Holy Land and complains about all of it, at great length, to the delight of everyone back home. His best-selling book in his lifetime.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Innocents-Abroad_3176/master/3176.txt",
+  "scene": "",
+  "date": "2026-12-20",
+  "status": "suggested"
+ },
+ {
   "t": "Middlemarch",
   "a": "George Eliot",
   "slug": "middlemarch",
