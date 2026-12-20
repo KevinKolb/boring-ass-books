@@ -67,18 +67,6 @@
   "art": "covers/waiting/middlemarch.jpg"
  },
  {
-  "t": "Leaves of Grass",
-  "a": "Walt Whitman",
-  "slug": "leaves-of-grass",
-  "info": "1855, final edition 1892. Poetry",
-  "pitch": "A man lies in the grass and lists everything in America, lovingly, one long line at a time. Perfect for drifting off somewhere around the fortieth noun.",
-  "src": "https://raw.githubusercontent.com/GITenberg/Leaves-of-Grass_1322/master/1322.txt",
-  "scene": "",
-  "date": "2026-12-19",
-  "status": "approved",
-  "art": "covers/waiting/leaves-of-grass.jpg"
- },
- {
   "t": "Two Years Before the Mast",
   "a": "Richard Henry Dana Jr.",
   "slug": "two-years-before-the-mast",
@@ -101,18 +89,6 @@
   "date": "2026-12-19",
   "status": "suggested",
   "art": "covers/waiting/the-age-of-fable.jpg"
- },
- {
-  "t": "The Story of Doctor Dolittle",
-  "a": "Hugh Lofting",
-  "slug": "the-story-of-doctor-dolittle",
-  "info": "1920. Children's",
-  "pitch": "A country doctor loses all his human patients because his house is full of animals, so his parrot teaches him to talk to them instead. Then he sails to Africa, very politely.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Story-of-Doctor-Dolittle_501/master/501.txt",
-  "scene": "",
-  "date": "2026-12-19",
-  "status": "approved",
-  "art": "covers/waiting/the-story-of-doctor-dolittle.jpg"
  },
  {
   "t": "The Analects of Confucius",
