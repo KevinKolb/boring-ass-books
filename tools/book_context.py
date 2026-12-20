@@ -291,4 +291,6 @@ CONTEXT = {
  'Emma': [('Published 1815', [('Britain', 'The Battle of Waterloo was fought in June 1815, six months before Emma came out.'), ('United States', 'The War of 1812 ended with the Battle of New Orleans in January 1815.')])],
  'The Woman in White': [('Serialized 1859 to 1860', [('Britain', "Charles Darwin's On the Origin of Species was published in November 1859."), ('United States', 'Abraham Lincoln was elected president in November 1860.')])],
  'Relativity: The Special and General Theory': [('Written 1916, translated 1920', [('Europe', 'The First World War was in its third year; the Battle of Verdun was fought through most of 1916.'), ('United States', 'In 1920 women voted in a presidential election across the country for the first time.')])],
+ 'Leaves of Grass': [('First edition 1855, final edition 1892', [('Crimea', 'British and French troops were besieging Sevastopol; it fell in September 1855.'), ('United States', 'Ellis Island opened to immigrants on January 1, 1892, less than three months before Whitman died.')])],
+ 'The Story of Doctor Dolittle': [('Published 1920', [('United States', 'Women voted in a presidential election across the country for the first time.'), ('Britain', 'The Unknown Warrior was buried in Westminster Abbey in November.')])],
 }
