@@ -22463,11 +22463,16 @@
     "r": "audio/the-woman-in-white/052.mp3",
     "d": 529.203,
     "t": "The Third Epoch, The Story Continued by Walter Hartright, Chapter I"
+   },
+   {
+    "r": "audio/the-woman-in-white/053.mp3",
+    "d": 3228.354,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 985.3,
-  "note": "About 70% of the book is recorded so far (through The Third Epoch, The Story Continued by Walter Hartright, Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 1024.1,
+  "note": "About 71% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  }
 }
