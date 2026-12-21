@@ -293,4 +293,6 @@ CONTEXT = {
  'Relativity: The Special and General Theory': [('Written 1916, translated 1920', [('Europe', 'The First World War was in its third year; the Battle of Verdun was fought through most of 1916.'), ('United States', 'In 1920 women voted in a presidential election across the country for the first time.')])],
  'Leaves of Grass': [('First edition 1855, final edition 1892', [('Crimea', 'British and French troops were besieging Sevastopol; it fell in September 1855.'), ('United States', 'Ellis Island opened to immigrants on January 1, 1892, less than three months before Whitman died.')])],
  'The Story of Doctor Dolittle': [('Published 1920', [('United States', 'Women voted in a presidential election across the country for the first time.'), ('Britain', 'The Unknown Warrior was buried in Westminster Abbey in November.')])],
+ "A Child's Garden of Verses": [('Published 1885', [('Britain', 'General Gordon was killed at Khartoum in January 1885.'), ('United States', 'The Washington Monument was dedicated in February 1885.')])],
+ 'Sense and Sensibility': [('Published 1811', [('Britain', 'The Prince of Wales became Prince Regent in February 1811, giving the Regency its name.'), ('United States', 'The Battle of Tippecanoe was fought in Indiana Territory in November 1811.')])],
 }

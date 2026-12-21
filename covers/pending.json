@@ -55,18 +55,6 @@
   "status": "suggested"
  },
  {
-  "t": "Sense and Sensibility",
-  "a": "Jane Austen",
-  "slug": "sense-and-sensibility",
-  "info": "1811. Novel",
-  "pitch": "Two sisters, one sensible and one extremely not, lose their house and then spend several hundred pages waiting politely for men to explain themselves. Austen's first novel, and nobody raises their voice.",
-  "src": "https://raw.githubusercontent.com/GITenberg/Sense-and-Sensibility_161/master/161.txt",
-  "scene": "",
-  "date": "2026-12-20",
-  "status": "approved",
-  "art": "covers/waiting/sense-and-sensibility.jpg"
- },
- {
   "t": "Essays, First Series",
   "a": "Ralph Waldo Emerson",
   "slug": "essays-first-series",
@@ -221,17 +209,5 @@
   "date": "2026-12-17",
   "status": "suggested",
   "art": "covers/waiting/japanese-fairy-tales.jpg"
- },
- {
-  "t": "A Child's Garden of Verses",
-  "a": "Robert Louis Stevenson",
-  "slug": "a-child-s-garden-of-verses",
-  "info": "1885. Poetry, children's",
-  "pitch": "Little poems about having to go to bed while it's still light out, sailing your bed through the night, and the lamplighter. Written for children, read by tired adults.",
-  "src": "",
-  "scene": "Night in the back garden of a Victorian house, from the poem \"Escape at Bedtime\". The lights from the parlour and kitchen shine out through the blinds and the window bars, laying warm stripes across the dark grass. A small child of about six, who has slipped outside at bedtime, stands barefoot on the lawn in a long white nightgown, seen from behind, head tipped all the way back to look up. The poem does not describe the child: give the child short, tousled, pale-blond hair. Overhead the sky is crowded with thousands of glittering stars, with the Plough, Orion the Hunter, the bright Dog Star and reddish Mars among them. By the garden wall a tin pail stands half full of water, with stars reflected in it. Wide framing, the child small, the sky taking most of the picture. Palette: deep indigo and silver starlight, warm yellow window light. Quiet wonder.",
-  "date": "2026-12-17",
-  "status": "approved",
-  "art": "covers/waiting/a-child-s-garden-of-verses.jpg"
  }
 ]
