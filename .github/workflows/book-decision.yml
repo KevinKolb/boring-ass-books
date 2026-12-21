@@ -13,8 +13,10 @@ on:
         required: true
 permissions:
   contents: write
+# One queue per book: a shared queue keeps only ONE waiting run, so quick taps on several books
+# cancelled each other (2026-12-21, The Federalist Papers' Approve was lost). Pushes retry below.
 concurrency:
-  group: book-decision
+  group: book-decision-${{ inputs.book }}
   cancel-in-progress: false
 jobs:
   decide:
