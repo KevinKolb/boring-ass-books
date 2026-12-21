@@ -2511,7 +2511,7 @@
    "the-story-of-doctor-dolittle.mp4"
   ],
   "made": "2026-12-20",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-story-of-doctor-dolittle.mp4": {
     "title": "The Story of Doctor Dolittle by Hugh Lofting | Full Audiobook for Sleep | Fireplace | Black Screen",
@@ -2519,11 +2519,12 @@
     "tags": "The Story of Doctor Dolittle, Hugh Lofting, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, children, animals, adventure"
    }
   },
-  "download": {
-   "the-story-of-doctor-dolittle.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-doctor-dolittle/the-story-of-doctor-dolittle.mp4",
-   "The-Story-of-Doctor-Dolittle.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-story-of-doctor-dolittle/The-Story-of-Doctor-Dolittle.jpg"
+  "thumbnail": "The-Story-of-Doctor-Dolittle.jpg",
+  "youtube_ids": {
+   "the-story-of-doctor-dolittle.mp4": "8HbP-CRwJ9w"
   },
-  "thumbnail": "The-Story-of-Doctor-Dolittle.jpg"
+  "uploaded_on": "2026-12-21",
+  "private": true
  },
  "the-story-of-the-other-wise-man": {
   "computer": "KevinsSurface",
