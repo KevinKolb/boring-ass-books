@@ -22368,11 +22368,16 @@
     "r": "audio/the-woman-in-white/033.mp3",
     "d": 1478.265,
     "t": "Chapter VI (continued)"
+   },
+   {
+    "r": "audio/the-woman-in-white/034.mp3",
+    "d": 2901.806,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 683.3,
-  "note": "About 46% of the book is recorded so far (through Chapter VI (continued)). One more chapter is added every 12 hours."
+  "size_mb": 718.2,
+  "note": "About 49% of the book is recorded so far (through Chapter VII). One more chapter is added every 12 hours."
  }
 }
