@@ -22528,11 +22528,16 @@
     "r": "audio/the-woman-in-white/065.mp3",
     "d": 2608.957,
     "t": "The Story Continued by Mrs. Catherick"
+   },
+   {
+    "r": "audio/the-woman-in-white/066.mp3",
+    "d": 740.675,
+    "t": "The Story Continued by Walter Hartright, Chapter I"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 1297.5,
-  "note": "About 88% of the book is recorded so far (through The Story Continued by Mrs. Catherick). One more chapter is added every 12 hours."
+  "size_mb": 1306.5,
+  "note": "About 89% of the book is recorded so far (through The Story Continued by Walter Hartright, Chapter I). One more chapter is added every 12 hours."
  }
 }
