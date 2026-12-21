@@ -144,12 +144,22 @@ def post(slug):
     d = reels.load()
     v = d[slug]
     uid = me()["user_id"]
-    # 1. a container for the Reel, uploaded by us (resumable), not fetched from a link
-    c = call("POST", G + "/%s/media" % uid, {"media_type": "REELS", "upload_type": "resumable", "caption": v["caption"],
-                                              "share_to_feed": "true", "access_token": tok()})
-    cid, uri = c["id"], c["uri"]
+    # 1. a container for the Reel: upload the video ourselves (resumable); if Instagram refuses the upload,
+    #    let it fetch the video from the release's direct (signed) download link instead
+    base = {"media_type": "REELS", "caption": v["caption"], "share_to_feed": "true", "access_token": tok()}
     vid = urllib.request.urlopen(v["download"], timeout=300).read()
-    call("POST", uri, data=vid, headers={"Authorization": "OAuth " + tok(), "offset": "0", "file_size": str(len(vid))})
+    try:
+        c = call("POST", G + "/%s/media" % uid, dict(base, upload_type="resumable"))
+        cid = c["id"]
+        print("container", cid, "uploading", len(vid), "bytes", flush=True)
+        call("POST", c["uri"], data=vid, headers={"Authorization": "OAuth " + tok(), "offset": "0",
+                                                  "file_size": str(len(vid)), "Content-Type": "application/octet-stream"})
+    except SystemExit as e:
+        print("upload refused (%s); trying the video link instead" % e, flush=True)
+        with urllib.request.urlopen(v["download"], timeout=60) as r:
+            direct = r.geturl()            # GitHub redirects to a signed link that works for 30 minutes
+        cid = call("POST", G + "/%s/media" % uid, dict(base, video_url=direct))["id"]
+        print("container", cid, "from link", flush=True)
     # 2. wait for Instagram to finish processing it
     for _ in range(60):
         st = call("GET", G + "/" + cid, {"fields": "status_code,status", "access_token": tok()})
