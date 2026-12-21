@@ -22448,11 +22448,16 @@
     "r": "audio/the-woman-in-white/049.mp3",
     "d": 67.87,
     "t": "3. The Narrative of Jane Gould"
+   },
+   {
+    "r": "audio/the-woman-in-white/050.mp3",
+    "d": 45.011,
+    "t": "4. The Narrative of the Tombstone"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 966.2,
-  "note": "About 68% of the book is recorded so far (through 3. The Narrative of Jane Gould). One more chapter is added every 12 hours."
+  "size_mb": 966.8,
+  "note": "About 68% of the book is recorded so far (through 4. The Narrative of the Tombstone). One more chapter is added every 12 hours."
  }
 }
