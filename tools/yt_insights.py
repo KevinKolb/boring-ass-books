@@ -184,6 +184,23 @@ def main():
         out['data_error'] = str(e)[:400]
         out['data_quota'] = 'quota' in str(e).lower()
         print('Data API:', e)
+    # ---- Public subscribers (Kevin 2026-12-21: wants their names). The Data API lists only people who made their
+    # subscriptions public; everyone else is just a number. One quota unit per 50 names.
+    try:
+        subs = []
+        for it in pages('subscriptions', {'part': 'subscriberSnippet,snippet', 'mySubscribers': 'true', 'order': 'relevance'}):
+            ss, sn = it.get('subscriberSnippet') or {}, it.get('snippet') or {}
+            th = (ss.get('thumbnails') or {})
+            subs.append({'name': ss.get('title') or '', 'id': ss.get('channelId') or '',
+                         'thumb': ((th.get('default') or th.get('medium') or {}).get('url') or ''),
+                         'since': (sn.get('publishedAt') or '')[:10]})
+        out['subscriber_list'] = sorted(subs, key=lambda x: x['since'], reverse=True)
+    except Exception as e:
+        prev = json.load(open(a.prev, encoding='utf-8')) if os.path.exists(a.prev) else {}
+        if prev.get('subscriber_list') is not None:
+            out['subscriber_list'] = prev['subscriber_list']
+        out['subscriber_error'] = str(e)[:300]
+        print('Subscribers:', e)
     # ---- Analytics (optional) ----
     start = out['channel'].get('started') or '2020-01-01'
     end = today.isoformat()

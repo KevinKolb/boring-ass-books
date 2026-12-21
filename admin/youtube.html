@@ -7,7 +7,7 @@
 @media(max-width:600px){.ytb{grid-template-columns:repeat(3,minmax(0,1fr))}.yb b{font-size:24px}.yb{padding:12px}}
 .yb{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;color:inherit;text-align:left}
 .yb b{display:block;font:500 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}.yb span{color:var(--mute);font-size:13px}
-button.yb{cursor:pointer;width:100%}a.yb{text-decoration:none}a.yb:hover{border-color:#f2d08c88}button.yb:hover{border-color:#f2d08c88}button.yb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.yb[aria-pressed=true] span{color:var(--gold)}
+button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}button.yb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.yb[aria-pressed=true] span{color:var(--gold)}
 .list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .v{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.v:first-child{border-top:0}.v:hover{background:#8f9bff12}.v:hover b{color:var(--gold)}
 .v img{width:96px;height:54px;object-fit:cover;border-radius:6px;background:var(--deep);flex:none}.v.sh img{width:40px;height:54px}
@@ -29,14 +29,14 @@ var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',F='
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return Number(n||0).toLocaleString()}
-var V=[],PL=[];
+var V=[],PL=[],SU=null,SUN=0,SUE='';
 fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(function(r){return r.json()}).then(function(Y){
-  var ch=Y.channel||{};PL=Y.playlists||[];V=(Y.videos||[]).slice();
+  var ch=Y.channel||{};PL=Y.playlists||[];SU=Y.subscriber_list||null;SUN=ch.subscribers||0;SUE=Y.subscriber_error||'';V=(Y.videos||[]).slice();
   var nv=V.filter(function(x){return x.kind!=='short'}).length,ns=V.length-nv;
   $('badges').innerHTML='<button class="yb" data-f="video" aria-pressed="false"><b>'+fmt(nv)+'</b><span>Videos</span></button>'
     +'<button class="yb" data-f="short" aria-pressed="false"><b>'+fmt(ns)+'</b><span>Shorts</span></button>'
     +'<button class="yb" data-f="pl" aria-pressed="false"><b>'+(Y.playlists?fmt(PL.length):'…')+'</b><span>Playlists</span></button>'
-    +'<div class="yb"><b>'+fmt(ch.views)+'</b><span>Views</span></div><a class="yb" href="https://studio.youtube.com/channel/UCsevdCJ7hG1p_exXjerfqgA" target="_blank" rel="noopener" title="Studio dashboard: Recent subscribers, See all"><b>'+fmt(ch.subscribers)+'</b><span>Subscribers ↗</span></a>';
+    +'<div class="yb"><b>'+fmt(ch.views)+'</b><span>Views</span></div><button class="yb" data-f="subs" aria-pressed="false"><b>'+fmt(ch.subscribers)+'</b><span>Subscribers</span></button>';
   // Kevin: badges are filters.
   document.querySelectorAll('button.yb').forEach(function(b){b.onclick=function(){F=F===b.dataset.f?'':b.dataset.f;draw()}});
   $('upd').textContent='Analytics as of '+(Y.updated?new Date(Y.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'the last check')+'. Refreshed every 3 hours.';
@@ -50,6 +50,13 @@ function srt(L,views,date){var t=function(x){return String(x.title||'')};return 
   return(views(b)||0)-(views(a)||0)})}
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
+  // Kevin: subscriber names. YouTube only shares the ones who made their subscriptions public.
+  if(F==='subs'){var S=srt((SU||[]).map(function(x){return{title:x.name,published:x.since,id:x.id,thumb:x.thumb}}),function(){return 0},function(x){return x.published});
+    var hid=Math.max(0,SUN-S.length),note=SU==null?'The names fill in at the next YouTube check (every 3 hours).'+(SUE?' <span class="small">'+esc(SUE)+'</span>':''):
+      (hid?fmt(hid)+' of your '+fmt(SUN)+' subscribers keep their subscriptions private, so YouTube never shares their names.':'');
+    $('list').innerHTML=S.map(function(x){return'<a class="v sh" href="https://www.youtube.com/channel/'+esc(x.id)+'" target="_blank" rel="noopener">'+(x.thumb?'<img loading="lazy" src="'+esc(x.thumb)+'" alt="" style="width:40px;height:40px;border-radius:50%">':'')
+      +'<div class="t"><b>'+esc(x.title)+'</b><span>'+(x.published?'Subscribed '+esc(x.published):'Subscriber')+'</span></div></a>'}).join('')
+      +(note?'<p class="sub" style="padding:12px;margin:0">'+note+'</p>':'');return}
   if(F==='pl'){$('list').innerHTML=srt(PL,function(p){return p.count},function(p){return p.published}).map(function(p){return'<a class="v" href="https://www.youtube.com/playlist?list='+esc(p.id)+'" target="_blank" rel="noopener">'+(p.thumb?'<img loading="lazy" src="'+esc(p.thumb)+'" alt="">':'')+'<div class="t"><b>'+esc(p.title)+'</b><span>Playlist</span></div><div class="n">'+fmt(p.count)+'<small>videos</small></div></a>'}).join('')||'<p class="sub" style="padding:12px">The playlist list fills in at the next YouTube check (every 3 hours).</p>';return}
   var L=srt(V.filter(function(x){return!F||(F==='short'?x.kind==='short':x.kind!=='short')}),function(x){return x.views},function(x){return x.published});
   $('list').innerHTML=L.map(function(x){var sh=x.kind==='short',u=sh?'https://www.youtube.com/shorts/'+x.id:'https://youtu.be/'+x.id;
