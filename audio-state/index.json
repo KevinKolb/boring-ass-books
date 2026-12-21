@@ -22408,11 +22408,16 @@
     "r": "audio/the-woman-in-white/041.mp3",
     "d": 763.021,
     "t": "The Story Continued by Frederick Fairlie, Esq., of Limmeridge House (continued)"
+   },
+   {
+    "r": "audio/the-woman-in-white/042.mp3",
+    "d": 10.067,
+    "t": "The Story Continued by Eliza Michelson"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 847.7,
-  "note": "About 60% of the book is recorded so far (through The Story Continued by Frederick Fairlie, Esq., of Limmeridge House (continued)). One more chapter is added every 12 hours."
+  "size_mb": 847.9,
+  "note": "About 60% of the book is recorded so far (through The Story Continued by Eliza Michelson). One more chapter is added every 12 hours."
  }
 }
