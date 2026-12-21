@@ -22,7 +22,6 @@ button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}butto
 <p class="sub">Every book to read: EPUB, PDF, the eBook for sale, paperback and hardcover. Tap a badge to see only those books; tap again for all. Tap a book to open its page.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div class="ab" id="badges"></div>
-<h2 id="lh">Every book</h2>
 <div class="list" id="list"></div>
 </main>
 <script>
@@ -43,7 +42,7 @@ fetch(RAW+'index.html?v='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(fu
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
-  var lab={};K.forEach(function(k){lab[k[0]]=k[1]});$('lh').textContent=F?lab[F]:'Every book';
+  // Kevin: no heading over the list; the highlighted badge is the heading.
   var R=L.filter(function(x){return!F||x.has[F]}).sort(function(a,b){return a.b.t.localeCompare(b.b.t)});
   $('list').innerHTML=R.map(function(x){return'<a class="v" href="/books/'+encodeURIComponent(x.s)+'/" target="_blank" rel="noopener">'+(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'')
     +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div><div class="n">'

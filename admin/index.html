@@ -182,11 +182,11 @@ function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OP
     rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':FILTER==='work'?(r.dataset.st==='approved'||r.dataset.ap==='1'):FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
     var show=!FILTER||n>0;d.style.display=show?'':'none';d.open=FILTER?show:OPEN0[st];
     var c=d.querySelector('.n');if(c)c.textContent=n;var e=d.querySelector('.empty');if(e)e.style.display=FILTER?'none':'';
-    // Filtered: one heading named after the badge (Kevin: "Published", not the stage names), stage headings hidden.
+    // Filtered: stage headings hidden; the highlighted badge is the heading (Kevin 2026-12-21).
     var sm=d.querySelector('summary');if(sm)sm.style.display=FILTER?'none':'';d.style.marginBottom=FILTER?'8px':''});
   var tot=0;document.querySelectorAll('#stages .bk').forEach(function(r){if(r.style.display!=='none')tot++});
   var B0=FILTER&&document.querySelector('#badges0 button[data-f="'+FILTER+'"] span'),fh=$('fh');
-  fh.style.display=FILTER?'':'none';if(FILTER){fh.querySelector('h2').textContent=(B0?B0.textContent:'').split(' · ')[0];fh.querySelector('.n').textContent=tot}}
+  fh.style.display='none';/* Kevin 2026-12-21: no heading over the list; the highlighted badge is the heading */if(FILTER){fh.querySelector('h2').textContent=(B0?B0.textContent:'').split(' · ')[0];fh.querySelector('.n').textContent=tot}}
 function sugRow(x){var b=x.sug,ap=x.st==='approved',no=x.st==='rejected';
   return'<div class="bk sg" data-st="'+esc(x.st)+'" data-slug="'+esc(b.slug)+'"><div class="row">'+(b.art?'<a href="'+RAW+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art from ChatGPT, full size"><img loading="lazy" src="'+RAW+esc(b.art)+'" alt="'+esc(b.t)+' cover art"></a>':'<i class="noimg"></i>')+'<div class="t"><b>'+esc(b.t)+'</b>'
     +'<span>'+esc([b.a,b.info].filter(Boolean).join(' · '))+(b.date?' · suggested '+esc(b.date):'')+'</span>'

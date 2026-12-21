@@ -20,7 +20,6 @@ button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}butto
 <p class="sub">Every book's narration. Tap Recorded, Recording or Not started to see only those; tap again for all. Tap a book for its steps and Redo. The computers doing the reading are on <a href="/admin/farms.html">Farms</a>.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div class="ab" id="badges"></div>
-<h2 id="lh">Every book</h2>
 <div class="list" id="list"></div>
 </main>
 <script>
@@ -44,7 +43,6 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json')]).then(fu
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
-  $('lh').textContent={done:'Recorded',rec:'Recording',none:'Not started'}[F]||'Every book';
   var R=L.filter(function(x){return!F||x.st===F}).sort(function(a,b){var o={rec:0,none:1,done:2};return o[a.st]-o[b.st]||b.P-a.P||a.b.t.localeCompare(b.b.t)});
   $('list').innerHTML=R.map(function(x){return'<a class="v" href="/admin/book.html?b='+encodeURIComponent(x.s)+'">'+(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'')
     +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span></div>'
