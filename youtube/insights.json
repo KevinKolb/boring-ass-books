@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-21T06:41:46Z",
+ "updated": "2026-12-21T08:18:20Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 9,
-  "views": 2054,
+  "views": 2118,
   "videos": 289
  },
  "videos": [
@@ -90,7 +90,7 @@
    "published": "2026-12-17",
    "seconds": 41054,
    "thumb": "https://i.ytimg.com/vi/LTQG03KfdI8/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1420,7 +1420,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/N1ToeSQtEwI/mqdefault.jpg",
-   "views": 18,
+   "views": 19,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -5305,7 +5305,7 @@
    "published": "2026-12-10",
    "seconds": 15350,
    "thumb": "https://i.ytimg.com/vi/FxNp1q-XM8Q/mqdefault.jpg",
-   "views": 30,
+   "views": 28,
    "likes": 0,
    "comments": 0,
    "watch_min": 256,
@@ -6968,5 +6968,5 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-21T06:41:46Z"
+ "data_updated": "2026-12-21T08:18:20Z"
 }
