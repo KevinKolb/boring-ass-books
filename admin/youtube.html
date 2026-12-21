@@ -20,7 +20,7 @@ button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}butto
 <p class="sub status" id="upd">Loading…</p>
 <p><a class="btn" href="https://studio.youtube.com/channel/UCsevdCJ7hG1p_exXjerfqgA/analytics/hub_overview" target="_blank" rel="noopener">YouTube Analytics</a></p>
 <div class="ytb" id="badges"></div>
-<h2 id="lh">Everything on the channel</h2>
+<h2 id="lh" hidden></h2>
 <div class="list" id="list"></div>
 </main>
 <script>
@@ -43,7 +43,7 @@ fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
-  $('lh').textContent=F==='video'?'Videos':F==='short'?'Shorts':F==='pl'?'Playlists':'Everything on the channel';
+  $('lh').textContent=F==='video'?'Videos':F==='short'?'Shorts':F==='pl'?'Playlists':'';$('lh').hidden=!F;
   if(F==='pl'){$('list').innerHTML=PL.map(function(p){return'<a class="v" href="https://www.youtube.com/playlist?list='+esc(p.id)+'" target="_blank" rel="noopener">'+(p.thumb?'<img loading="lazy" src="'+esc(p.thumb)+'" alt="">':'')+'<div class="t"><b>'+esc(p.title)+'</b><span>Playlist</span></div><div class="n">'+fmt(p.count)+'<small>videos</small></div></a>'}).join('')||'<p class="sub" style="padding:12px">The playlist list fills in at the next YouTube check (every 3 hours).</p>';return}
   var L=V.filter(function(x){return!F||(F==='short'?x.kind==='short':x.kind!=='short')});
   $('list').innerHTML=L.map(function(x){var sh=x.kind==='short',u=sh?'https://www.youtube.com/shorts/'+x.id:'https://youtu.be/'+x.id;
