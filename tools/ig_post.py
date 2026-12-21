@@ -66,19 +66,28 @@ def me():
     """The Instagram account id. A Facebook key reaches it through the Facebook Page it is linked to."""
     if not fb_key():
         return call("GET", G + "/me", {"fields": "user_id,username", "access_token": tok()})
-    if os.environ.get("IG_USER_ID"):
-        return {"user_id": os.environ["IG_USER_ID"]}
+    fixed = os.environ.get("IG_USER_ID", "").strip()
+    if not fixed:   # instagram/account.json {"id": "...", "username": "boringassbooks"}: the account id is not a secret
+        try:
+            fixed = str(json.load(open(os.path.join(ROOT, "instagram", "account.json"))).get("id") or "")
+        except (OSError, ValueError):
+            fixed = ""
+    if fixed:
+        return {"user_id": fixed}
     # The key's own grants name the Instagram account it may post to (works with only instagram_* permissions).
     dbg = call("GET", G + "/debug_token", {"input_token": tok(), "access_token": tok()}).get("data", {})
     for g in dbg.get("granular_scopes", []):
         if g.get("scope") in ("instagram_content_publish", "instagram_basic") and g.get("target_ids"):
             u = call("GET", G + "/" + g["target_ids"][0], {"fields": "username", "access_token": tok()})
             return {"user_id": g["target_ids"][0], "username": u.get("username")}
-    pages = call("GET", G + "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "access_token": tok()})
+    try:
+        pages = call("GET", G + "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "access_token": tok()})
+    except SystemExit as e:
+        sys.exit("The key is fine but can't list Pages (%s). Put the Instagram account id in instagram/account.json." % e)
     igs = [p["instagram_business_account"] for p in pages.get("data", []) if p.get("instagram_business_account")]
     want = [a for a in igs if a.get("username") == "boringassbooks"] or igs
     if not want:
-        sys.exit("This Facebook key reaches no Instagram account: link @boringassbooks to the Facebook Page first.")
+        sys.exit("No Instagram account found through the key's Pages. Put the Instagram account id in instagram/account.json.")
     return {"user_id": want[0]["id"], "username": want[0].get("username")}
 
 
