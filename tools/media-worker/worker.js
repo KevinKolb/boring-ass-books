@@ -829,7 +829,7 @@ async function catalog() {
     for (const b of list) {
       const slug = (b.cover || '').split('/')[1];
       const parts = ((idx[slug] || {}).parts || []).filter((p) => /^audio\/[a-z0-9-]+\/[0-9]{3}\.mp3$/.test(p.r || ''));
-      if (!slug || b.needsCover || !parts.length) continue;   // the same books the site shows (Kevin: unpublished until it has audio and his cover)
+      if (!slug || b.needsCover || b.holdForVideo || !b.yt || !parts.length) continue;   // the same books the site shows (Kevin 2026-12-21: published only when fully done, i.e. its YouTube video is public)
       books.push({ slug, title: b.t, author: b.a, cover: b.cover, parts, complete: /complete/i.test((idx[slug] || {}).note || '') });
     }
     if (books.length) catalogCache = { at: Date.now(), books };

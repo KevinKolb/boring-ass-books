@@ -90,7 +90,7 @@ def members(f):
     out = []
     for b in books():
         sl = slug(b['t'])
-        if b.get('needsCover') or b.get('holdForVideo') or not os.path.isfile(os.path.join(ROOT, b['cover'])):
+        if b.get('needsCover') or b.get('holdForVideo') or not b.get('yt') or not os.path.isfile(os.path.join(ROOT, b['cover'])):
             continue
         if b.get('needsAudio') and sl not in rec:  # not on the site yet
             continue
