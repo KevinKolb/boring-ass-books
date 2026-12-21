@@ -1,5 +1,60 @@
 [
  {
+  "t": "The Phantom of the Opera",
+  "a": "Gaston Leroux",
+  "slug": "the-phantom-of-the-opera",
+  "info": "1910, translated by Alexander Teixeira de Mattos, 1911. Gothic novel, mystery",
+  "pitch": "A masked man lives under the Paris Opera, falls for a singer and is extremely particular about his box seat. Mostly people tiptoeing through cellars and having long conversations about it afterward.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Phantom-of-the-Opera_175/master/175.txt",
+  "scene": "",
+  "date": "2026-12-21",
+  "status": "suggested"
+ },
+ {
+  "t": "Wake-Robin",
+  "a": "John Burroughs",
+  "slug": "wake-robin",
+  "info": "1871. Nature",
+  "pitch": "America's favorite birdwatcher wanders the woods of New York and writes down every warbler he hears. The birds stay put and so, soon enough, will you.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Wake-Robin_4203/master/4203.txt",
+  "scene": "",
+  "date": "2026-12-21",
+  "status": "suggested"
+ },
+ {
+  "t": "The Dhammapada",
+  "a": "Anonymous",
+  "slug": "the-dhammapada",
+  "info": "traditional, translated by F. Max Müller, 1881. Religion, philosophy",
+  "pitch": "Twenty-six short chapters of the Buddha's sayings on calm, patience and not getting worked up about things. It's essentially a bedtime manual that's been in print for two thousand years.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Dhammapada-a-Collection-of-Verses--Being-One-of-the-Canonical-Books-of-the-Buddhists_2017/master/2017.txt",
+  "scene": "",
+  "date": "2026-12-21",
+  "status": "suggested"
+ },
+ {
+  "t": "Letters of a Woman Homesteader",
+  "a": "Elinore Pruitt Stewart",
+  "slug": "letters-of-a-woman-homesteader",
+  "info": "1914. Letters",
+  "pitch": "A widow moves to Wyoming to keep house for a rancher and writes cheerful letters home about snow, cattle, neighbors and pie. The frontier, but cozy.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Letters-of-a-Woman-Homesteader_16623/master/16623.txt",
+  "scene": "",
+  "date": "2026-12-21",
+  "status": "suggested"
+ },
+ {
+  "t": "The Federalist Papers",
+  "a": "Alexander Hamilton, James Madison and John Jay",
+  "slug": "the-federalist-papers",
+  "info": "1787-1788. History, politics",
+  "pitch": "Eighty-five newspaper essays arguing, very patiently, that the Constitution is a reasonable idea. Famous, important, and possibly the most reliably sleep-inducing document in American history.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Federalist-Papers_1404/master/1404.txt",
+  "scene": "",
+  "date": "2026-12-21",
+  "status": "suggested"
+ },
+ {
   "t": "Sense and Sensibility",
   "a": "Jane Austen",
   "slug": "sense-and-sensibility",
