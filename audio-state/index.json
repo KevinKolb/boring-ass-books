@@ -22523,11 +22523,16 @@
     "r": "audio/the-woman-in-white/064.mp3",
     "d": 1552.841,
     "t": "Chapter XI"
+   },
+   {
+    "r": "audio/the-woman-in-white/065.mp3",
+    "d": 2608.957,
+    "t": "The Story Continued by Mrs. Catherick"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 1266.1,
-  "note": "About 87% of the book is recorded so far (through Chapter XI). One more chapter is added every 12 hours."
+  "size_mb": 1297.5,
+  "note": "About 88% of the book is recorded so far (through The Story Continued by Mrs. Catherick). One more chapter is added every 12 hours."
  }
 }
