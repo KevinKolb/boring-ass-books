@@ -6,23 +6,16 @@ PART 1: BOOKS ON THE SITE WAITING FOR A COVER (0)
 None right now.
 
 
-PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (3)
+PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (2)
 
---- Suggested cover 1 of 3 (2026-12-21) ---
-SAVE AS: covers/inbox/the-dhammapada.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: The Dhammapada by Anonymous.
-Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
-
---- Suggested cover 2 of 3 (2026-12-21) ---
+--- Suggested cover 1 of 2 (2026-12-21) ---
 SAVE AS: covers/inbox/letters-of-a-woman-homesteader.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
 Book: Letters of a Woman Homesteader by Elinore Pruitt Stewart.
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 3 of 3 (2026-12-21) ---
+--- Suggested cover 2 of 2 (2026-12-21) ---
 SAVE AS: covers/inbox/the-federalist-papers.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
