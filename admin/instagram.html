@@ -12,7 +12,7 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Instagram</h1>
-<p class="sub">Reels to post on <a href="https://www.instagram.com/boringbooksforsleep/" target="_blank" rel="noopener">@boringbooksforsleep</a>: the book's YouTube Short, with an end card that says "Tap the link in our bio".</p>
+<p class="sub">Reels to post on <a href="https://www.instagram.com/boringassbooks/" target="_blank" rel="noopener">@boringassbooks</a>: the book's YouTube Short, with an end card that says "Tap the link in our bio".</p>
 <p class="sub status" id="status"></p>
 
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Posted button needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off" id="keyin"><button class="btn" id="keysave">Save key</button></div></div>
@@ -30,8 +30,8 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <details id="setup" style="margin-top:12px"><summary>Set it up (once, about 10 minutes, easiest on the Mac)</summary>
 <ol class="steps">
 <li>Go to <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a> (log in with your Facebook), tap <b>Create app</b>, name it "BAB poster", and pick the use case <b>Manage messaging and content on Instagram</b>. Finish creating it.</li>
-<li>In the app: <b>App roles → Roles → Add people → Instagram Tester</b>, type <b>boringbooksforsleep</b>. Then in the Instagram app on your phone: Settings → Website permissions → Apps and websites → Tester invites → Accept.</li>
-<li>Back in the app: <b>Instagram → API setup with Instagram login → Generate access tokens → Add account</b>, log in as @boringbooksforsleep, then tap <b>Generate token</b> and copy it.</li>
+<li>In the app: <b>App roles → Roles → Add people → Instagram Tester</b>, type <b>boringassbooks</b>. Then in the Instagram app on your phone: Settings → Website permissions → Apps and websites → Tester invites → Accept.</li>
+<li>Back in the app: <b>Instagram → API setup with Instagram login → Generate access tokens → Add account</b>, log in as @boringassbooks, then tap <b>Generate token</b> and copy it.</li>
 <li>Open <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions/new" target="_blank" rel="noopener">this GitHub page</a>, Name: <b>IG_TOKEN</b>, Secret: paste the token, <b>Add secret</b>.</li>
 <li>Tap <b>Test the key</b> above. In a minute or two this box says it's on.</li>
 </ol>
