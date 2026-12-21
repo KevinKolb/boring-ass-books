@@ -200,18 +200,30 @@ def chapter_name(label):
     return ", ".join(segs)
 
 
+def video_title(b, gi, ngroups, complete, amb):
+    """The YouTube title, at most 100 characters (YouTube's limit). A whole book in one video always says
+    "Full Audiobook" (Kevin, 2026-12-21); when the title is too long, the extras go first: "Black Screen",
+    then the author, then the sound. Parts of a split book and unfinished books say just "Audiobook"."""
+    t, a, sound = b["t"], b["a"], AMBIENCE[amb]
+    if ngroups > 1:
+        t = "%s (Part %d of %d)" % (t, gi, ngroups)
+    kind = "Full Audiobook for Sleep" if complete and ngroups == 1 else "Audiobook for Sleep"
+    tries = ["%s by %s | %s | %s | Black Screen" % (t, a, kind, sound),
+             "%s by %s | %s | %s" % (t, a, kind, sound),
+             "%s | %s | %s" % (t, kind, sound),
+             "%s | %s" % (t, kind)]
+    if ngroups > 1:           # parts never had "Black Screen"
+        tries = tries[1:]
+    for x in tries:
+        if len(x) <= 100:
+            return x
+    return tries[-1][:100]
+
+
 def write_text(b, slug, g, gi, ngroups, total, complete, amb, path):
     """Title, description with chapters, tags, ready to paste into YouTube."""
     # Title, description with chapters, tags.
-    title = "%s by %s | Full Audiobook for Sleep | %s | Black Screen" % (b["t"], b["a"], AMBIENCE[amb])
-    if ngroups > 1:
-        title = "%s (Part %d of %d) by %s | Audiobook for Sleep | %s" % (b["t"], gi, ngroups, b["a"], AMBIENCE[amb])
-    if not complete:
-        title = title.replace("Full Audiobook", "Audiobook")
-    if len(title) > 100:
-        # Too long: drop the author, but never the part number, or parts share one title.
-        part = " (Part %d of %d)" % (gi, ngroups) if ngroups > 1 else ""
-        title = "%s%s | Audiobook for Sleep | %s" % (b["t"], part, AMBIENCE[amb])
+    title = video_title(b, gi, ngroups, complete, amb)
     page = "https://boringassbooks.com/books/%s/" % slug
     lines = [title, "", "--- DESCRIPTION ---", "",
              "Listen, read, or get the book: " + page,
