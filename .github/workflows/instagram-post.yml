@@ -1,0 +1,60 @@
+# Instagram auto-post: posts the next Reel by itself every evening (tools/ig_post.py).
+# Needs the secret IG_TOKEN (steps on /admin/instagram.html). Without it the nightly run just says so and stops.
+# Actions -> "Instagram auto-post" -> Run workflow: Next (how many) / Book (that book now) / Check key.
+name: Instagram auto-post
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        default: Next
+        options: [Next, Book, Check key]
+      book:
+        description: 'Book (with Book)'
+        required: false
+      count:
+        description: 'How many (with Next)'
+        required: false
+        default: '1'
+  schedule:
+    - cron: '30 2 * * *'   # every evening, ~8:30 PM US Central
+permissions:
+  contents: write
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          ACTION: ${{ inputs.action || 'Next' }}
+          BOOK: ${{ inputs.book }}
+          COUNT: ${{ inputs.count || '1' }}
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "No IG_TOKEN secret yet (see /admin/instagram.html). Nothing posted."; exit 0; fi
+          git config user.name "Instagram auto-post"; git config user.email "audio@boringassbooks.com"
+          rc=0
+          case "$ACTION" in
+            "Check key") python3 tools/ig_post.py check || rc=$? ;;
+            Book) python3 tools/ig_post.py book "$BOOK" || rc=$? ;;
+            *) python3 tools/ig_post.py next "$COUNT" || rc=$? ;;
+          esac
+          # keep what this run changed on top of the newest main (a farm or the Reels workflow may have pushed meanwhile)
+          cp instagram/reels.json /tmp/ours.json; cp instagram/key.json /tmp/key.json 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/ig_post.py merge /tmp/ours.json
+            [ -f /tmp/key.json ] && cp /tmp/key.json instagram/key.json
+            git add instagram/reels.json instagram/key.json 2>/dev/null
+            git diff --cached --quiet && exit $rc
+            git commit -qm "Instagram auto-post" && git push -q origin HEAD:main && exit $rc
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1
