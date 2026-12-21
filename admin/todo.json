@@ -6,9 +6,9 @@
    "name": "Site",
    "items": [
     {
-     "id": "ig1",
-     "t": "Finish Instagram auto-posting (on the laptop, in Chrome).",
-     "n": "developers.facebook.com/apps → BAB poster → Use cases → Customize → API setup with Unified login → section 2 Add account → Continue → log in as boringassbooks → Generate token → add GitHub secret IG_TOKEN (github.com/KevinKolb/boring-ass-books/settings/secrets/actions/new). On iPhone, Continue never opens the login."
+     "id": "ig2",
+     "t": "Make a new Instagram key before Feb 19, 2027 (the current one runs out then).",
+     "n": "Same as last time, on the laptop in Chrome: Graph API Explorer → app BAB Poster 2 → Generate → extend in Access Token Debugger → update GitHub secret IG_TOKEN → Test the key on /admin/instagram.html."
     },
     {
      "id": "l30",
