@@ -22438,11 +22438,16 @@
     "r": "audio/the-woman-in-white/047.mp3",
     "d": 1174.494,
     "t": "The Story Continued in Several Narratives, 1. The Narrative of Hester Pinhorn, Cook in the Service of Count Fosco"
+   },
+   {
+    "r": "audio/the-woman-in-white/048.mp3",
+    "d": 60.515,
+    "t": "2. The Narrative of the Doctor"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 964.5,
-  "note": "About 68% of the book is recorded so far (through The Story Continued in Several Narratives, 1. The Narrative of Hester Pinhorn, Cook in the Service of Count Fosco). One more chapter is added every 12 hours."
+  "size_mb": 965.3,
+  "note": "About 68% of the book is recorded so far (through 2. The Narrative of the Doctor). One more chapter is added every 12 hours."
  }
 }
