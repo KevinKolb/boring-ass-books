@@ -12,6 +12,8 @@
                         covers/inbox/ (those are left out of new.txt). status = "suggested" (waiting for Kevin on /admin/), "approved"
                         (the nightly run brings it in) or "rejected" (kept for the "Said no"
                         list on /admin/, never brought in or suggested again).
+  covers/texts/<slug>.txt  opening chapters of each pending book (tools/suggestion_texts.py), linked
+                        as "text" in pending.json and from new.txt so covers come from the book itself
   covers/decisions.json Kevin's Approve/Reject taps on /admin/ (tools/book_decision.py)
 
 python3 tools/cover_prompts.py          rebuild new.txt and all.txt
@@ -62,6 +64,7 @@ def decisions():
 
 NOSCENE = ("Pick one calm, specific scene from this book's own text, with its people and places "
            "exactly as the author describes them.")
+TEXTNOTE = "Book text (read it first and take the scene and people's looks from it): "
 
 
 def inbox_art(slug):
@@ -104,6 +107,8 @@ def pending(B, today):
                         'info': (m.group(3) + ('. ' + g if g else '')).strip(), 'pitch': ' '.join(pitch), 'src': src,
                         'scene': scenes.get(k) or next((v for kk, v in scenes.items() if kk.startswith(k) or k.startswith(kk)), ''),
                         'date': date, 'status': d or 'suggested'})
+            if (COV / 'texts' / (slug + '.txt')).exists():
+                out[-1]['text'] = 'covers/texts/' + slug + '.txt'
             if inbox_art(slug):
                 out[-1]['art'] = 'covers/waiting/' + slug + '.jpg'
     # A rejected book whose suggestion file is gone still stays on the "Said no" list.
@@ -160,7 +165,9 @@ def main():
     for i, x in enumerate(pend, 1):
         out += ['', '--- Suggested cover ' + str(i) + ' of ' + str(len(pend)) + (' (' + x['date'] + ')' if x['date'] else '') + ' ---',
                 save_as(slugify(x['t'])),
-                data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\nScene: ' + (x['scene'] or NOSCENE)]
+                data['header'] + '\n\nBook: ' + x['t'] + (' by ' + x['a'] if x['a'] else '') + '.\n'
+                + (TEXTNOTE + RAW + x['text'] + '\n' if x.get('text') else '')
+                + 'Scene: ' + (x['scene'] or NOSCENE)]
     if not need and not pend:
         out += ['', 'No new covers needed today.']
     (COV / 'new.txt').write_text('\n'.join(out) + '\n')

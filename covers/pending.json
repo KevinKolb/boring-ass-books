@@ -9,6 +9,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "approved",
+  "text": "covers/texts/the-phantom-of-the-opera.txt",
   "art": "covers/waiting/the-phantom-of-the-opera.jpg"
  },
  {
@@ -21,6 +22,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
+  "text": "covers/texts/wake-robin.txt",
   "art": "covers/waiting/wake-robin.jpg"
  },
  {
@@ -33,6 +35,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "suggested",
+  "text": "covers/texts/the-dhammapada.txt",
   "art": "covers/waiting/the-dhammapada.jpg"
  },
  {
@@ -45,6 +48,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
+  "text": "covers/texts/letters-of-a-woman-homesteader.txt",
   "art": "covers/waiting/letters-of-a-woman-homesteader.jpg"
  },
  {
@@ -57,6 +61,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "approved",
+  "text": "covers/texts/the-federalist-papers.txt",
   "art": "covers/waiting/the-federalist-papers.jpg"
  },
  {
@@ -69,6 +74,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
+  "text": "covers/texts/essays-first-series.txt",
   "art": "covers/waiting/essays-first-series.jpg"
  },
  {
@@ -81,6 +87,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "approved",
+  "text": "covers/texts/the-red-house-mystery.txt",
   "art": "covers/waiting/the-red-house-mystery.jpg"
  },
  {
@@ -93,6 +100,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "suggested",
+  "text": "covers/texts/the-children-of-odin.txt",
   "art": "covers/waiting/the-children-of-odin.jpg"
  },
  {
@@ -105,6 +113,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "suggested",
+  "text": "covers/texts/the-innocents-abroad.txt",
   "art": "covers/waiting/the-innocents-abroad.jpg"
  },
  {
@@ -117,6 +126,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "suggested",
+  "text": "covers/texts/middlemarch.txt",
   "art": "covers/waiting/middlemarch.jpg"
  },
  {
@@ -129,6 +139,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "suggested",
+  "text": "covers/texts/two-years-before-the-mast.txt",
   "art": "covers/waiting/two-years-before-the-mast.jpg"
  },
  {
@@ -141,6 +152,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "suggested",
+  "text": "covers/texts/the-age-of-fable.txt",
   "art": "covers/waiting/the-age-of-fable.jpg"
  },
  {
@@ -153,6 +165,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "suggested",
+  "text": "covers/texts/the-analects-of-confucius.txt",
   "art": "covers/waiting/the-analects-of-confucius.jpg"
  },
  {
@@ -165,6 +178,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "suggested",
+  "text": "covers/texts/at-the-back-of-the-north-wind.txt",
   "art": "covers/waiting/at-the-back-of-the-north-wind.jpg"
  },
  {
@@ -177,6 +191,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "suggested",
+  "text": "covers/texts/idylls-of-the-king.txt",
   "art": "covers/waiting/idylls-of-the-king.jpg"
  },
  {
