@@ -1,0 +1,43 @@
+# Run by the "Add a to-do" box on /admin/todo.html (see tools/todo_add.py).
+name: To-do add
+on:
+  workflow_dispatch:
+    inputs:
+      section:
+        description: 'Section name, e.g. Ideas for later'
+        required: true
+        default: 'Ideas for later'
+      text:
+        description: 'The to-do'
+        required: true
+      note:
+        description: 'Optional smaller note under it'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: todo-add-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add and commit
+        env:
+          SECTION: ${{ inputs.section }}
+          TEXT: ${{ inputs.text }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          git config user.name "To-do add"; git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/todo_add.py "$SECTION" "$TEXT" "$NOTE"
+            git add admin/todo.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "To-do: add item"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

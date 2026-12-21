@@ -1,0 +1,136 @@
+{
+ "note": "To-do list for /admin/todo.html. The page adds items through the \"To-do add\" workflow (tools/todo_add.py). Item ids never change, so checkmarks saved in a browser stay on the right item.",
+ "sections": [
+  {
+   "id": "l3",
+   "name": "Site",
+   "items": [
+    {
+     "id": "l30",
+     "t": "Decide: require an email or login before download, or a password gate?"
+    },
+    {
+     "id": "l31",
+     "t": "Test the iPhone background-sound volume on a real iPhone.",
+     "n": "Fix is in, not tested on a device."
+    },
+    {
+     "id": "l32",
+     "t": "Say the word to remove the dead popup code."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "name": "Amazon and KDP",
+   "items": [
+    {
+     "id": "l20",
+     "t": "Run the first few wraps through KDP's previewer and check the spine width against KDP's cover calculator.",
+     "n": "Hardcover spine numbers came from third-party sources."
+    },
+    {
+     "id": "l21",
+     "t": "Once books are live, add the real Amazon, paperback and hardcover links to each book in index.html.",
+     "n": "Fields: buy.amazon, buy.paperback, buy.hardcover."
+    },
+    {
+     "id": "l22",
+     "t": "Front art on the print covers is upscaled from 1024x1536. Send the original full-size art for sharper print covers.",
+     "n": "The three newest books already have bigger art."
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "name": "Hardcover",
+   "items": [
+    {
+     "id": "l10",
+     "t": "Struwwelpeter is only 18 pages. KDP hardcovers need at least 75. Pad it, or fold it into a combined edition."
+    },
+    {
+     "id": "l11",
+     "t": "Six books are over KDP's hardcover page limit (about 550 pages): Moby-Dick (660), Crime and Punishment (578), Don Quixote (1,092), The Count of Monte Cristo (1,438), War and Peace (1,824), Les Misérables (1,898).",
+     "n": "Decide: split into volumes, or skip hardcover for these."
+    },
+    {
+     "id": "l12",
+     "t": "Read the back-cover blurbs I drafted for the other 41 books and fix anything wrong.",
+     "n": "Text is in tools/blurbs.py."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "name": "Audiobooks",
+   "items": [
+    {
+     "id": "l40",
+     "t": "Work on audio storage solutions.",
+     "n": "The repo is holding every audio section, and a full novel is hundreds of MB. Options to look at: an outside file host, GitHub releases (blocked from Claude sessions), or shorter books first."
+    },
+    {
+     "id": "l41",
+     "t": "Check the repo size now and then. Keep it well under a few GB."
+    },
+    {
+     "id": "l42",
+     "t": "The audiobook automation is the scheduled task \"BAB Audiobook Creation\" (every 12 hours, one chapter per run). Find it in your scheduled tasks list.",
+     "n": "Its instructions and progress live in CONTEXT.md, tools/make_book_audio.py and audio-state/index.json."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "name": "Ideas for later",
+   "items": [
+    {
+     "id": "l50",
+     "t": "Add to Alexa"
+    },
+    {
+     "id": "l51",
+     "t": "Generate Podcast",
+     "n": "Built 2026-12-17: feed at boringassbooks.com/podcast.xml, host Lionel Nodsworth gets ready for bed. Left for you: redeploy the media Worker, then submit the feed to Apple Podcasts and Spotify."
+    },
+    {
+     "id": "l52",
+     "t": "Allow others to contribute"
+    },
+    {
+     "id": "l53",
+     "t": "Add background audio"
+    },
+    {
+     "id": "l54",
+     "t": "Add to Amazon"
+    },
+    {
+     "id": "l55",
+     "t": "Ads before podcast"
+    },
+    {
+     "id": "l56",
+     "t": "Add words before each book"
+    },
+    {
+     "id": "l57",
+     "t": "Make videos of other adaptations of our books, for sale, if they'd turn a profit."
+    },
+    {
+     "id": "l58",
+     "t": "Create a Boring Books blanket for sale."
+    },
+    {
+     "id": "l59",
+     "t": "Sell sleep masks that are also Bluetooth speakers."
+    },
+    {
+     "id": "l510",
+     "t": "Sell under-pillow speakers."
+    }
+   ]
+  }
+ ]
+}
