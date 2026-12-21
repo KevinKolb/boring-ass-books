@@ -146,6 +146,7 @@ def run(dry):
 
     want = {}            # playlist title -> (description, [video ids in order])
     retitle = []         # (video id, right title)
+    full_check = []      # (video id, right title) of whole books, to check for the old title without "Full"
     learned = []         # ids of hand-uploaded videos and Shorts, written back so the admin page can link them
     book_pl = {}         # book playlist title -> (slug, parts, parts found on YouTube)
     pl_done = []         # books whose playlist holds every part: videos.json "playlist": true (dashboard)
@@ -174,10 +175,9 @@ def run(dry):
                 # Whole books that lost "Full Audiobook" (and the author) to the old length rule (Kevin,
                 # 2026-12-21). Old titles were "<Book> | Audiobook for Sleep | <Sound>", maybe cut at 100;
                 # again only while YouTube still has that, never a title Kevin typed.
-                cur = on_yt.get(vid) or ''
-                if (len(files) == 1 and 'Full Audiobook' in p['title'] and cur != p['title']
-                        and norm(cur).startswith(norm(book_title(p['title'])) + ' | audiobook for sleep')):
-                    retitle.append((vid, p['title']))
+                # The uploads list can leave a video out, so its live title is read below with videos.list.
+                if len(files) == 1 and 'Full Audiobook' in p['title']:
+                    full_check.append((vid, p['title']))
         if not found:
             continue
         sound = AMBIENCE[v['ambience']]
@@ -211,6 +211,16 @@ def run(dry):
     for vid, t in list(on_yt.items()):          # Shorts uploaded by hand, not in shorts.json (Kevin, 2026-12-10)
         if '#shorts' in t.lower():
             add(SHORTS_PLAYLIST, SHORTS_DESC, vid)
+
+    for i in range(0, len(full_check), 50):
+        chunk = dict(full_check[i:i + 50])
+        for it in call('GET', 'videos', {'part': 'snippet', 'id': ','.join(chunk)}).get('items', []):
+            cur, title = it['snippet'].get('title', ''), chunk[it['id']]
+            if cur != title and norm(cur).startswith(norm(book_title(title)) + ' | audiobook for sleep'):
+                on_yt[it['id']] = cur
+                retitle.append((it['id'], title))
+            elif cur != title:
+                print('title left alone (edited by hand?): %s | ours: %s' % (cur, title))
 
     for vid, title in retitle:
         print('retitle: %s -> %s' % (on_yt[vid], title))
