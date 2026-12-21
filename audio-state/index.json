@@ -22196,5 +22196,18 @@
   "sd": 300,
   "size_mb": 970.5,
   "note": "Complete recording."
+ },
+ "the-woman-in-white": {
+  "parts": [
+   {
+    "r": "audio/the-woman-in-white/000.mp3",
+    "d": 187.622,
+    "t": "The First Epoch, The Story Begun by Walter Hartright"
+   }
+  ],
+  "sample": true,
+  "sd": 188,
+  "size_mb": 2.3,
+  "note": "About 1% of the book is recorded so far (through The First Epoch, The Story Begun by Walter Hartright). One more chapter is added every 12 hours."
  }
 }
