@@ -22278,11 +22278,16 @@
     "r": "audio/the-woman-in-white/015.mp3",
     "d": 2344.869,
     "t": "Chapter XV"
+   },
+   {
+    "r": "audio/the-woman-in-white/016.mp3",
+    "d": 9.619,
+    "t": "The Story Continued by Vincent Gilmore"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 289.4,
-  "note": "About 19% of the book is recorded so far (through Chapter XV). One more chapter is added every 12 hours."
+  "size_mb": 289.6,
+  "note": "About 19% of the book is recorded so far (through The Story Continued by Vincent Gilmore). One more chapter is added every 12 hours."
  }
 }
