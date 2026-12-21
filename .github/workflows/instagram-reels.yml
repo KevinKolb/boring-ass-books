@@ -5,6 +5,7 @@
 #   Make + book              just that book (makes it again if it already has one)
 #   Remake all               every book again (after a change to how Reels look or sound)
 #   Mark posted + book       after posting it on Instagram: marks it (it goes to the top of /ig/) and deletes its download
+#   Story posted + book      after posting its Story with the Link sticker (the admin page then counts it as done)
 # Also runs every night (Make). Each Reel (<book>-reel.mp4) goes on the release "reels" and into
 # instagram/reels.json; /admin/instagram.html shows them with Download, Copy caption and Posted buttons.
 name: Instagram Reels
@@ -15,7 +16,7 @@ on:
         description: 'What to do'
         type: choice
         default: Make
-        options: [Make, Remake all, Mark posted]
+        options: [Make, Remake all, Mark posted, Story posted]
       book:
         description: 'Book (name or title). Empty with Make = every book that has no Reel yet'
         required: false
@@ -33,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install
-        if: inputs.action != 'Mark posted'
+        if: inputs.action != 'Mark posted' && inputs.action != 'Story posted'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pillow==13.0.0
       - name: Run
         env:
@@ -54,6 +55,12 @@ jobs:
             done
             return 1
           }
+          if [ "$ACTION" = "Story posted" ]; then
+            [ -n "$BOOK" ] || { echo "Type the book"; exit 1; }
+            python3 tools/reels.py story "$BOOK"
+            commit "Instagram Story posted: $BOOK" 'python3 tools/reels.py story "$BOOK"'
+            exit 0
+          fi
           if [ "$ACTION" = "Mark posted" ]; then
             [ -n "$BOOK" ] || { echo "Type the book"; exit 1; }
             python3 tools/reels.py posted "$BOOK"
