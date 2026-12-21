@@ -1307,7 +1307,9 @@
   "uploaded": true,
   "youtube_id": "EefvRJMRPww",
   "uploaded_on": "2026-12-21",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-21"
  },
  "the-story-of-the-other-wise-man": {
   "made": "2026-12-15",
