@@ -34,6 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           ACTION: ${{ inputs.action || 'Next' }}
           BOOK: ${{ inputs.book }}
           COUNT: ${{ inputs.count || '1' }}
