@@ -23,7 +23,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reels                         # noqa: E402
 
 ROOT = reels.ROOT
-G = "https://graph.instagram.com/v23.0"
+IGG = "https://graph.instagram.com/v23.0"     # keys from Instagram login / Unified login (start with "IG")
+FBG = "https://graph.facebook.com/v23.0"      # keys from Facebook login (start with "EAA")
+
+
+def fb_key():
+    return tok().startswith("EAA")
+
+
+class _G:
+    def __radd__(self, other):
+        return (FBG if fb_key() else IGG) + other
+
+    def __add__(self, other):
+        return (FBG if fb_key() else IGG) + other
+
+
+G = _G()
 KEY_FILE = os.path.join(ROOT, "instagram", "key.json")
 
 
@@ -47,11 +63,23 @@ def call(method, url, params=None, data=None, headers=None):
 
 
 def me():
-    return call("GET", G + "/me", {"fields": "user_id,username", "access_token": tok()})
+    """The Instagram account id. A Facebook key reaches it through the Facebook Page it is linked to."""
+    if not fb_key():
+        return call("GET", G + "/me", {"fields": "user_id,username", "access_token": tok()})
+    pages = call("GET", G + "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "access_token": tok()})
+    igs = [p["instagram_business_account"] for p in pages.get("data", []) if p.get("instagram_business_account")]
+    want = [a for a in igs if a.get("username") == "boringassbooks"] or igs
+    if not want:
+        sys.exit("This Facebook key reaches no Instagram account: link @boringassbooks to the Facebook Page first.")
+    return {"user_id": want[0]["id"], "username": want[0].get("username")}
 
 
 def renew():
     """Long-lived keys last 60 days; renewing (allowed once the key is a day old) pushes that back to 60."""
+    if fb_key():   # Facebook keys can't be renewed without the app secret; note when it was last seen working
+        me()
+        json.dump({"checked": time.strftime("%Y-%m-%d %H:%M"), "kind": "facebook"}, open(KEY_FILE, "w"), indent=1)
+        return
     try:
         r = call("GET", "https://graph.instagram.com/refresh_access_token",
                  {"grant_type": "ig_refresh_token", "access_token": tok()})
