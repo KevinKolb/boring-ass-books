@@ -22398,11 +22398,16 @@
     "r": "audio/the-woman-in-white/039.mp3",
     "d": 332.857,
     "t": "Postscript by a Sincere Friend"
+   },
+   {
+    "r": "audio/the-woman-in-white/040.mp3",
+    "d": 3126.477,
+    "t": "The Story Continued by Frederick Fairlie, Esq., of Limmeridge House"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 800.9,
-  "note": "About 57% of the book is recorded so far (through Postscript by a Sincere Friend). One more chapter is added every 12 hours."
+  "size_mb": 838.5,
+  "note": "About 60% of the book is recorded so far (through The Story Continued by Frederick Fairlie, Esq., of Limmeridge House). One more chapter is added every 12 hours."
  }
 }
