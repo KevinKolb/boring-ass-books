@@ -22453,11 +22453,16 @@
     "r": "audio/the-woman-in-white/050.mp3",
     "d": 45.011,
     "t": "4. The Narrative of the Tombstone"
+   },
+   {
+    "r": "audio/the-woman-in-white/051.mp3",
+    "d": 998.259,
+    "t": "5. The Narrative of Walter Hartright"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 966.8,
-  "note": "About 68% of the book is recorded so far (through 4. The Narrative of the Tombstone). One more chapter is added every 12 hours."
+  "size_mb": 978.9,
+  "note": "About 69% of the book is recorded so far (through 5. The Narrative of Walter Hartright). One more chapter is added every 12 hours."
  }
 }
