@@ -62,7 +62,20 @@ def call(method, url, params=None, data=None, headers=None):
         raise SystemExit("Instagram said %s: %s" % (e.code, body[:600]))
 
 
+ACCOUNT = "boringassbooks"   # the only account this may ever post to (the key also reaches Kevin's other accounts)
+
+
 def me():
+    """The Instagram account to post to, checked by name: refuses anything that isn't @boringassbooks."""
+    m = _me()
+    name = m.get("username") or call("GET", G + "/" + m["user_id"], {"fields": "username", "access_token": tok()}).get("username")
+    if name != ACCOUNT:
+        sys.exit("Refusing: the key points at @%s, not @%s. Nothing posted." % (name, ACCOUNT))
+    m["username"] = name
+    return m
+
+
+def _me():
     """The Instagram account id. A Facebook key reaches it through the Facebook Page it is linked to."""
     if not fb_key():
         return call("GET", G + "/me", {"fields": "user_id,username", "access_token": tok()})
@@ -78,14 +91,16 @@ def me():
     dbg = call("GET", G + "/debug_token", {"input_token": tok(), "access_token": tok()}).get("data", {})
     for g in dbg.get("granular_scopes", []):
         if g.get("scope") in ("instagram_content_publish", "instagram_basic") and g.get("target_ids"):
-            u = call("GET", G + "/" + g["target_ids"][0], {"fields": "username", "access_token": tok()})
-            return {"user_id": g["target_ids"][0], "username": u.get("username")}
+            for t in g["target_ids"]:
+                u = call("GET", G + "/" + t, {"fields": "username", "access_token": tok()})
+                if u.get("username") == ACCOUNT:
+                    return {"user_id": t, "username": ACCOUNT}
     try:
         pages = call("GET", G + "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "access_token": tok()})
     except SystemExit as e:
         sys.exit("The key is fine but can't list Pages (%s). Put the Instagram account id in instagram/account.json." % e)
     igs = [p["instagram_business_account"] for p in pages.get("data", []) if p.get("instagram_business_account")]
-    want = [a for a in igs if a.get("username") == "boringassbooks"] or igs
+    want = [a for a in igs if a.get("username") == ACCOUNT]   # never fall back to another account
     if not want:
         sys.exit("No Instagram account found through the key's Pages. Put the Instagram account id in instagram/account.json.")
     return {"user_id": want[0]["id"], "username": want[0].get("username")}
