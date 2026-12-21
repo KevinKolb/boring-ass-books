@@ -20,17 +20,17 @@ button.yb{cursor:pointer;width:100%}button.yb:hover{border-color:#f2d08c88}butto
 <p class="sub status" id="upd">Loading…</p>
 <p><a class="btn" href="https://studio.youtube.com/channel/UCsevdCJ7hG1p_exXjerfqgA/analytics/hub_overview" target="_blank" rel="noopener">YouTube Analytics</a></p>
 <div class="ytb" id="badges"></div>
-<h2 id="lh" hidden></h2>
+<div class="filters" id="sorts"><span class="small">Sort:</span><button data-s="views" aria-pressed="true">Most viewed</button><button data-s="new" aria-pressed="false">Newest</button><button data-s="old" aria-pressed="false">Oldest</button><button data-s="az" aria-pressed="false">A–Z</button></div>
 <div class="list" id="list"></div>
 </main>
 <script>
-var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',F='';
+var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',F='',S='views';
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return Number(n||0).toLocaleString()}
 var V=[],PL=[];
 fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(function(r){return r.json()}).then(function(Y){
-  var ch=Y.channel||{};PL=Y.playlists||[];V=(Y.videos||[]).slice().sort(function(a,b){return(b.views||0)-(a.views||0)});
+  var ch=Y.channel||{};PL=Y.playlists||[];V=(Y.videos||[]).slice();
   var nv=V.filter(function(x){return x.kind!=='short'}).length,ns=V.length-nv;
   $('badges').innerHTML='<button class="yb" data-f="video" aria-pressed="false"><b>'+fmt(nv)+'</b><span>Videos</span></button>'
     +'<button class="yb" data-f="short" aria-pressed="false"><b>'+fmt(ns)+'</b><span>Shorts</span></button>'
@@ -41,11 +41,16 @@ fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store
   $('upd').textContent='Analytics as of '+(Y.updated?new Date(Y.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'the last check')+'. Refreshed every 3 hours.';
   draw();
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
+// Kevin: badges filter, plus a sort for what's showing.
+document.querySelectorAll('#sorts button').forEach(function(b){b.onclick=function(){S=b.dataset.s;document.querySelectorAll('#sorts button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
+function srt(L,views,date){var t=function(x){return String(x.title||'')};return L.slice().sort(function(a,b){
+  if(S==='az')return t(a).localeCompare(t(b),undefined,{numeric:true,sensitivity:'base'});
+  if(S==='new'||S==='old'){var r=String(date(a)||'').localeCompare(String(date(b)||''));return S==='new'?-r:r}
+  return(views(b)||0)-(views(a)||0)})}
 function draw(){
   document.querySelectorAll('button.yb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===F)});
-  $('lh').textContent=F==='video'?'Videos':F==='short'?'Shorts':F==='pl'?'Playlists':'';$('lh').hidden=!F;
-  if(F==='pl'){$('list').innerHTML=PL.map(function(p){return'<a class="v" href="https://www.youtube.com/playlist?list='+esc(p.id)+'" target="_blank" rel="noopener">'+(p.thumb?'<img loading="lazy" src="'+esc(p.thumb)+'" alt="">':'')+'<div class="t"><b>'+esc(p.title)+'</b><span>Playlist</span></div><div class="n">'+fmt(p.count)+'<small>videos</small></div></a>'}).join('')||'<p class="sub" style="padding:12px">The playlist list fills in at the next YouTube check (every 3 hours).</p>';return}
-  var L=V.filter(function(x){return!F||(F==='short'?x.kind==='short':x.kind!=='short')});
+  if(F==='pl'){$('list').innerHTML=srt(PL,function(p){return p.count},function(p){return p.published}).map(function(p){return'<a class="v" href="https://www.youtube.com/playlist?list='+esc(p.id)+'" target="_blank" rel="noopener">'+(p.thumb?'<img loading="lazy" src="'+esc(p.thumb)+'" alt="">':'')+'<div class="t"><b>'+esc(p.title)+'</b><span>Playlist</span></div><div class="n">'+fmt(p.count)+'<small>videos</small></div></a>'}).join('')||'<p class="sub" style="padding:12px">The playlist list fills in at the next YouTube check (every 3 hours).</p>';return}
+  var L=srt(V.filter(function(x){return!F||(F==='short'?x.kind==='short':x.kind!=='short')}),function(x){return x.views},function(x){return x.published});
   $('list').innerHTML=L.map(function(x){var sh=x.kind==='short',u=sh?'https://www.youtube.com/shorts/'+x.id:'https://youtu.be/'+x.id;
     return'<a class="v'+(sh?' sh':'')+'" href="'+u+'" target="_blank" rel="noopener">'+(x.thumb?'<img loading="lazy" src="'+esc(x.thumb)+'" alt="">':'')
       +'<div class="t"><b>'+esc(x.title||'')+'</b><span>'+(sh?'Short':'Video')+(x.published?' · '+esc(x.published):'')+(x.privacy&&x.privacy!=='public'?' · <span class="priv">'+esc(x.privacy)+'</span>':'')+'</span></div>'
