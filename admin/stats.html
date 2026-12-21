@@ -29,7 +29,7 @@ td img.cv{width:34px;aspect-ratio:2/3}
 </style></head><body><main class="wide">
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>Stats</h1>
-<p class="sub">Books, the website, plays in the site’s player and the YouTube channel, every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
+<p class="sub">Only numbers not shown on the other admin pages. Every table sortable: tap a column heading, tap again to flip. <button class="btn" id="refresh" title="Pull fresh numbers now">Refresh numbers</button> <span id="rmsg" class="small"></span></p>
 <div class="tiles" id="toptiles"></div>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Refresh button starts a job on GitHub, so it needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 
@@ -37,10 +37,9 @@ td img.cv{width:34px;aspect-ratio:2/3}
 <p class="sub" id="bsub">Loading…</p>
 <div class="tiles" id="btiles"></div>
 <h2>Every book</h2>
-<p class="small">Live means it's playable on the site (it has audio and your cover). YouTube views add up every video and Short made from the book. Site visits count visits to the book's own page (boringassbooks.com/books/…) in the last 30 days, blank until Cloudflare has seen any.</p>
+<p class="small">YouTube views add up every video and Short made from the book. Site visits count visits to the book's own page (boringassbooks.com/books/…) in the last 30 days, blank until Cloudflare has seen any. Audio is on <a href="/admin/listen.html">Listen</a>, eBooks and print on <a href="/admin/read.html">Read</a>, each book's stage on <a href="/admin/">BAB Admin</a>.</p>
 <div class="filters">
   <input id="bq" type="search" placeholder="Search title or author">
-  <button data-bf="all" aria-pressed="true">All</button><button data-bf="live">Live</button><button data-bf="wait">Not live yet</button><button data-bf="rec">Audio recording</button><button data-bf="noyt">No video yet</button><button data-bf="sale">eBook for sale</button>
 </div>
 <div class="tw" id="bt"></div>
 
@@ -69,7 +68,7 @@ td img.cv{width:34px;aspect-ratio:2/3}
 </div>
 
 <h2 class="big" id="youtube">YouTube</h2>
-<p class="sub"><span id="sub">Loading…</span></p>
+<p class="sub"><span id="sub">Loading…</span> Subscribers, views, the video and Short counts and the full upload list are on <a href="/admin/youtube.html">YouTube</a>.</p>
 <div id="note"></div>
 <div class="tiles" id="tiles"></div>
 
@@ -161,14 +160,14 @@ function drawVideos(){if(!D)return;var q=Q.toLowerCase();
   VT.set(D.videos.filter(function(v){return(KIND==='all'||v.kind===KIND)&&(PRIV==='all'||v.privacy===PRIV)&&(!q||(v.title+' '+bookName(v.book)+' '+(v.book||'')).toLowerCase().indexOf(q)>=0)}))}
 
 function render(){var c=D.channel||{},V=D.videos||[];
-  $('sub').innerHTML=(c.handle?'<a href="https://www.youtube.com/'+esc(c.handle)+'" target="_blank" rel="noopener">'+esc(c.handle)+'</a> · ':'')+'Numbers from YouTube, updated '+esc(ago(D.updated))+' (every 3 hours).';
+  $('sub').innerHTML=(c.handle?'<a href="https://www.youtube.com/'+esc(c.handle)+'" target="_blank" rel="noopener">'+esc(c.handle)+'</a> · ':'')+'Analytics per video and per day.';
   var now=Date.now();V.forEach(function(v){var t=Date.parse(v.published);v.vpd=isNaN(t)||v.views==null?null:v.views/Math.max(1,(now-t)/864e5)});
   VMAX=Math.max.apply(null,V.map(function(v){return v.views}).concat(0));
   var pub=V.filter(function(v){return v.privacy==='public'}).length,sh=V.filter(function(v){return v.kind==='short'}).length;
   var wm=V.reduce(function(a,v){return a+(v.watch_min||0)},0),v28=V.reduce(function(a,v){return a+(v.views28||0)},0);
   var dd=D.daily||[],s28=dd.slice(-28).reduce(function(a,r){return a+r.subs-r.lost},0);
   var tv=c.views!=null?c.views:V.reduce(function(a,v){return a+(v.views||0)},0);
-  var tiles=[[c.subscribers!=null?fmt(c.subscribers):'…','Subscribers'],[fmt(tv),'Total views'],[fmt(V.length-sh)+' / '+fmt(sh),'Videos / Shorts'],[fmt(pub)+' of '+fmt(V.length),'Public']];
+  var tiles=[[fmt(pub)+' of '+fmt(V.length),'Public']];
   if(!D.analytics_error)tiles.push([hrs(wm),'Watch hours (all time)'],[fmt(v28),'Views, last 28 days'],[(s28>0?'+':'')+fmt(s28),'Subscribers, last 28 days']);
   $('tiles').innerHTML=tiles.map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   var dn=D.data_error?'<div class="hint"><b>'+(D.data_quota?'YouTube’s daily API allowance is used up by the uploads':'YouTube’s video list could not be read')+'</b>, so titles, privacy, likes and comments are '+(D.data_updated?'from '+esc(ago(D.data_updated)):'not in yet (views come from Analytics)')+'. '+(D.data_quota?'It resets at 2 AM Central, and the job runs right after.':'<span class="small">'+esc(D.data_error)+'</span>')+'</div>':'';
@@ -201,7 +200,7 @@ function renderW(){var e=W.error;
   var d=W.daily||[];d.forEach(function(r){r.date=String(r.date).slice(0,10)});WMAX=Math.max.apply(null,d.map(function(r){return r.visits}).concat(0));
   var tv=d.reduce(function(a,r){return a+r.visits},0),tp=d.reduce(function(a,r){return a+r.views},0),l7=d.slice(-7).reduce(function(a,r){return a+r.visits},0);
   var top=(W.pages||[])[0];
-  $('wtiles').innerHTML=e?'':[[fmt(tv),'Visits, '+W.days+' days'],[fmt(tp),'Page views, '+W.days+' days'],[fmt(l7),'Visits, last 7 days'],[tv?fmt(tp/tv,1):'–','Pages per visit'],[top?esc(top.requestPath):'–','Top page']]
+  $('wtiles').innerHTML=e?'':[[fmt(tp),'Page views, '+W.days+' days'],[fmt(l7),'Visits, last 7 days'],[tv?fmt(tp/tv,1):'–','Pages per visit'],[top?esc(top.requestPath):'–','Top page']]
     .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
   WDT.set(d);WPT.set(wshare((W.pages||[]).slice()));WRT.set(wshare((W.referrers||[]).map(function(r){return{refererHost:r.refererHost||'Direct / none',visits:r.visits,views:r.views}})));
   WCT.set(wshare((W.countries||[]).slice()));WDV.set(wshare((W.devices||[]).slice()));WBR.set(wshare((W.browsers||[]).slice()))}
@@ -216,21 +215,16 @@ var BT=new Table($('bt'),[
   {k:'cover',label:'',val:function(r){return r.n},fmt:function(r){return'<img class="cv" loading="lazy" src="/'+esc(r.cover)+'" alt="">'}},
   {k:'t',label:'Book',cls:'t',fmt:function(r){return'<a href="/books/'+esc(r.slug)+'/">'+esc(r.t)+'</a><br><span class="small">'+esc(r.a)+(r.y?', '+r.y:'')+'</span>'}},
   {k:'cat',label:'Shelf'},
-  {k:'live',label:'Live',val:function(r){return r.live?1:0},fmt:function(r){return r.live?'<span class="ok">Live</span>':'<span class="no">'+(r.needsCover?'Needs cover':'Needs audio')+'</span>'}},
-  num('pct','Audio',function(r){return r.pct?r.pct+'%':'<span class="no">–</span>'}),
-  num('hours','Audio hours',function(r){return r.hours?fmt(r.hours,1):''}),
   num('vids','Videos',function(r){return r.vids?fmt(r.vids):'<span class="no">–</span>'}),
   num('shorts','Shorts',function(r){return r.shorts?fmt(r.shorts):'<span class="no">–</span>'}),
   barCol('ytv','YouTube views',function(){return BMAX}),
   num('visits','Site visits',function(r){return r.visits==null?'':fmt(r.visits)}),
-  num('plays','Plays 30d',function(r){return r.plays==null?'':fmt(r.plays)}),
-  {k:'ebook',label:'eBook',val:function(r){return r.ebook?1:0},fmt:function(r){return yes(r.ebook,'For sale')}},
-  {k:'print',label:'Print',val:function(r){return r.print?1:0},fmt:function(r){return yes(r.print,'Listed')}}
+  num('plays','Plays 30d',function(r){return r.plays==null?'':fmt(r.plays)})
 ],'n',false,function(rows){var s=function(k){return rows.reduce(function(a,r){return a+(r[k]||0)},0)},c=function(k){return rows.filter(function(r){return r[k]}).length};
-  return'<td></td><td>'+rows.length+' shown</td><td></td><td>'+c('live')+' live</td><td></td><td class="n">'+fmt(s('hours'),1)+'</td><td class="n">'+fmt(s('vids'))+'</td><td class="n">'+fmt(s('shorts'))+'</td><td class="n">'+fmt(s('ytv'))+'</td><td class="n">'+(rows.some(function(r){return r.visits!=null})?fmt(s('visits')):'')+'</td><td class="n">'+(rows.some(function(r){return r.plays!=null})?fmt(s('plays')):'')+'</td><td>'+c('ebook')+'</td><td>'+c('print')+'</td>'});
+  return'<td></td><td>'+rows.length+' shown</td><td></td><td class="n">'+fmt(s('vids'))+'</td><td class="n">'+fmt(s('shorts'))+'</td><td class="n">'+fmt(s('ytv'))+'</td><td class="n">'+(rows.some(function(r){return r.visits!=null})?fmt(s('visits')):'')+'</td><td class="n">'+(rows.some(function(r){return r.plays!=null})?fmt(s('plays')):'')+'</td>'});
 var BMAX=0;
 function drawBooks(){var q=BQ.toLowerCase();
-  BT.set(BK.filter(function(r){return(BF==='all'||(BF==='live'&&r.live)||(BF==='wait'&&!r.live)||(BF==='rec'&&r.pct>0&&r.pct<100)||(BF==='noyt'&&!r.vids)||(BF==='sale'&&r.ebook))&&(!q||(r.t+' '+r.a).toLowerCase().indexOf(q)>=0)}))}
+  BT.set(BK.filter(function(r){return(!q||(r.t+' '+r.a).toLowerCase().indexOf(q)>=0)}))}
 function renderB(books,ix,yt,web){
   var V=(yt&&yt.videos)||[],pages={};((web&&web.pages)||[]).forEach(function(p){var m=/^\/books\/([^/]+)/.exec(p.requestPath||'');if(m)pages[m[1]]=(pages[m[1]]||0)+(p.visits||0)});
   var hasPages=Object.keys(pages).length>0;   // the site is one page, so book pages only show up once visitors open /books/<slug>/ links
@@ -242,16 +236,15 @@ function renderB(books,ix,yt,web){
       ytv:mine.reduce(function(a,v){return a+(v.views||0)},0),visits:hasPages?(pages[slug]||0):null,plays:PB?(PB[slug]||0):null,
       ebook:!!(bu.pdf||bu.epub),print:!!(bu.paperback||bu.hardcover||bu.amazon)}});
   BMAX=Math.max.apply(null,BK.map(function(r){return r.ytv}).concat(0));
-  var c=function(f){return BK.filter(f).length},hrsT=BK.reduce(function(a,r){return a+r.hours},0);
-  $('btiles').innerHTML=[[fmt(BK.length),'Books'],[fmt(c(function(r){return r.live})),'Live on the site'],[fmt(c(function(r){return r.pct===100})),'Audio complete'],[fmt(hrsT,0),'Hours of audio'],[fmt(c(function(r){return r.vids})),'With a full video'],[fmt(c(function(r){return r.shorts})),'With a Short'],[fmt(c(function(r){return r.ebook})),'eBook for sale'],[fmt(c(function(r){return r.print})),'In print']]
+  var c=function(f){return BK.filter(f).length};
+  $('btiles').innerHTML=[[fmt(c(function(r){return r.vids})),'With a full video'],[fmt(c(function(r){return r.shorts})),'With a Short']]
     .map(function(t){return'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
-  $('bsub').textContent='From the site’s book list, the recordings and YouTube. Live as of this page load.';
+  $('bsub').textContent='How each book does on YouTube, on its site page and in the site’s player.';
   drawBooks()}
 function getJ(u){return fetch(RAW+u+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return u.slice(-5)==='.json'?r.json():r.text()})}
 function loadB(){return Promise.all([getJ('index.html'),getJ('audio-state/index.json').catch(function(){return{}}),getJ('youtube/insights.json').catch(function(){return null}),getJ('stats/website.json').catch(function(){return null})])
   .then(function(r){var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]);renderB(m?JSON.parse(m[1]):[],r[1],r[2],r[3])},function(){$('bsub').textContent='Could not load the book list. Try reloading.'})}
 $('bq').oninput=function(){BQ=this.value;drawBooks()};
-document.querySelectorAll('[data-bf]').forEach(function(b){b.onclick=function(){BF=b.dataset.bf;document.querySelectorAll('[data-bf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawBooks()}});
 
 $('q').oninput=function(){Q=this.value;drawVideos()};
 document.querySelectorAll('[data-k]').forEach(function(b){if(b.tagName!=='BUTTON')return;b.onclick=function(){KIND=b.dataset.k;document.querySelectorAll('button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawVideos()}});
