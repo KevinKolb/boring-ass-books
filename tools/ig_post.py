@@ -162,6 +162,18 @@ def main():
     if a[0] == "merge":
         merge(a[1]); return
     if a[0] == "check":
+        if fb_key():   # say what the key can see (no secrets), to help when it reaches no account
+            d = call("GET", G + "/debug_token", {"input_token": tok(), "access_token": tok()}).get("data", {})
+            print("key type:", d.get("type"), "| valid:", d.get("is_valid"), "| app:", d.get("application"),
+                  "| expires:", d.get("expires_at"), "| scopes:", d.get("scopes"))
+            for g in d.get("granular_scopes", []):
+                print("  grant", g.get("scope"), "->", g.get("target_ids"))
+            try:
+                pg = call("GET", G + "/me/accounts", {"fields": "name,instagram_business_account{id,username}", "access_token": tok()})
+                for p in pg.get("data", []):
+                    print("  page", p.get("name"), "->", p.get("instagram_business_account"))
+            except SystemExit as e:
+                print("  pages:", e)
         print(me()); renew(); return
     renew()
     if a[0] == "book":
