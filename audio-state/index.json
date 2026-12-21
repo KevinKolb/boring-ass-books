@@ -22443,11 +22443,16 @@
     "r": "audio/the-woman-in-white/048.mp3",
     "d": 60.515,
     "t": "2. The Narrative of the Doctor"
+   },
+   {
+    "r": "audio/the-woman-in-white/049.mp3",
+    "d": 67.87,
+    "t": "3. The Narrative of Jane Gould"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 965.3,
-  "note": "About 68% of the book is recorded so far (through 2. The Narrative of the Doctor). One more chapter is added every 12 hours."
+  "size_mb": 966.2,
+  "note": "About 68% of the book is recorded so far (through 3. The Narrative of Jane Gould). One more chapter is added every 12 hours."
  }
 }
