@@ -133,7 +133,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     G[st==='rejected'?'no':'sug'].push({sug:b,st:st,b:{t:b.t,a:b.a},d:'',u:'',n:st==='suggested'?['Approve or reject']:[]})});
   BOOKS.forEach(function(b){
     var mm=/books\/([^/]+)\//.exec(b.cover||''),s=mm?mm[1]:'',P=pct(s),n=parts(s).length,v=V[s],sh=SH[s],st,d='',nd=needs(s);
-    hrs+=hours(s);if(!b.needsCover&&n)live++;if((b.buy||{}).pdf)ebook++;if((b.buy||{}).paperback||(b.buy||{}).hardcover)print++;
+    hrs+=hours(s);var pub=!b.needsCover&&!b.holdForVideo&&!!b.yt;if(pub)live++;if((b.buy||{}).pdf)ebook++;if((b.buy||{}).paperback||(b.buy||{}).hardcover)print++;
     if(b.needsCover){st='cover';d=n?P+'% recorded':'';nd=['Make the cover art'].concat(nd)}
     else if(!n&&P<100){st='wait'}
     else if(P<100){st='rec';d=P+'%'+(rec[s]?' · '+esc(rec[s]):'')+'<div class="bar"><i style="width:'+P+'%"></i></div>'}
@@ -147,8 +147,8 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     if(sn.length&&st==='done'){st='shorts';d=sdb;u=sh.youtube_id?'https://studio.youtube.com/video/'+sh.youtube_id+'/edit':u}
     else if(sn.length)d+=(d?' ':'')+sdb;
     // Kevin (2026-12-21): "Working" = every approved book that isn't published yet, with its Steps (Redo cover etc.).
-    var ap=!(!b.needsCover&&n);if(ap)d='<span class="apr">Approved</span>'+d;
-    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:!b.needsCover&&n>0,ap:ap,f:[v&&v.uploaded?'vid':'',sh&&sh.uploaded?'sh':'',(b.buy||{}).pdf?'eb':'',((b.buy||{}).paperback||(b.buy||{}).hardcover)?'pr':''].filter(Boolean).join(' ')});
+    var ap=!pub;if(ap)d='<span class="apr">Approved</span>'+d;
+    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:pub,ap:ap,f:[v&&v.uploaded?'vid':'',sh&&sh.uploaded?'sh':'',(b.buy||{}).pdf?'eb':'',((b.buy||{}).paperback||(b.buy||{}).hardcover)?'pr':''].filter(Boolean).join(' ')});
   });
   function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
