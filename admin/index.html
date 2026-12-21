@@ -39,6 +39,7 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .bk.sg{display:block;padding:12px}.bk.sg:hover{background:none}.bk.sg:hover b{color:inherit}
 .sg .row{display:flex;align-items:flex-start;gap:12px}.sg .p{color:var(--ink,#e9e6f5);opacity:.85;font-size:13.5px;margin:4px 0 0;white-space:normal}
 .sg .t b{white-space:normal}.sg .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0 44px}
+.apr{display:inline-block;background:#8fd19e22;color:var(--good,#8fd19e);border:1px solid #8fd19e66;font:600 11px/1 var(--sans);border-radius:999px;padding:4px 9px;margin:0 6px 2px 0}
 .sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 .sg .row a{flex:none;display:block}.sg .row img{width:64px;height:96px;border-radius:6px}
 .bk .steps{flex:none;font:500 12px var(--sans);color:var(--gold);border:1px solid #f2d08c55;border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}.bk .steps:hover{background:#f2d08c1a;border-color:var(--gold)}
@@ -68,7 +69,7 @@ function opt(p){return p.catch(function(){return{}})}
 
 // The stages, in order. A book sits in the first one it hasn't finished.
 var STAGES=[
- ['sug','Suggested','Picked by the nightly run. Nothing comes into the site until you tap Approve. Approved books come in that night, still hidden until they have your cover and audio.',1],
+ ['sug','Suggested','Picked by the nightly run. Nothing comes into the site until you tap Approve. Approved books come in that night and stay under the Suggested badge until they are published.',1],
  ['cover','Needs your cover','Make the art in ChatGPT and drop it in covers/inbox.',1],
  ['wait','Waiting to record','Text is in. A farm picks it up next.'],
  ['rec','Recording audio','Farms are reading it aloud.'],
@@ -85,7 +86,7 @@ var QUIET=90,RELDONE={},SDONE={};try{RELDONE=JSON.parse(localStorage.getItem('ba
 
 Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(RAW+'youtube/videos.json')),opt(get(RAW+'youtube/shorts.json')),
   opt(get(RAW+'stats/audio-snapshots.json')),opt(get(RAW+'stats/website.json')),opt(get(RAW+'youtube/insights.json')),
-  opt(get(RAW+'covers/pending.json')),opt(get(RAW+'stats/money.json')),
+  opt(get(RAW+'covers/pending.json')),opt(get(RAW+'stats/money.json')),opt(get(RAW+'covers/decisions.json')),
   fetch('https://api.github.com/repos/'+REPO+'/commits?sha=main&per_page=100').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
   // Idle farms push alive/<name> every 10 minutes (farm.py heartbeat); its commit time = last check-in.
   fetch('https://api.github.com/repos/'+REPO+'/git/matching-refs/heads/alive').then(function(r){return r.ok?r.json():[]}).then(function(refs){
@@ -93,7 +94,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
       return c&&{who:c.commit.message.split(' is idle')[0],t:+new Date(c.commit.committer.date)}}).catch(function(){return null})}))}).then(function(a){return a.filter(Boolean)}).catch(function(){return[]})])
 .then(function(r){
   var m=/const BOOKS=(\[[\s\S]*?\]);\n/.exec(r[0]),BOOKS=m?JSON.parse(m[1]):[],IX=r[1],V=r[2]||{},SH=r[3]||{},SN=(r[4].snapshots||[]),W=r[5]||{},YT=r[6]||{},
-      PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},COM=r[9],ALIVE=r[10]||[],PRIV={};
+      PEND=Array.isArray(r[7])?r[7]:[],MON=r[8]||{},DECS=r[9]||{},COM=r[10],ALIVE=r[11]||[],PRIV={};
   (YT.videos||[]).forEach(function(x){PRIV[x.id]=x.privacy});
   Object.keys(SH).forEach(function(k){if(SH[k].remake)delete SH[k]});
   // The video (or first part) still to make public: its YouTube id, if the nightly upload has put it up.
@@ -145,12 +146,14 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     var sn=nd.filter(function(x){return/Short/.test(x)}),sdb='<button class="sdone" data-s="'+esc(s)+'" title="Related video set and Short public">Done</button>';
     if(sn.length&&st==='done'){st='shorts';d=sdb;u=sh.youtube_id?'https://studio.youtube.com/video/'+sh.youtube_id+'/edit':u}
     else if(sn.length)d+=(d?' ':'')+sdb;
-    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:!b.needsCover&&n>0,f:[v&&v.uploaded?'vid':'',sh&&sh.uploaded?'sh':'',(b.buy||{}).pdf?'eb':'',((b.buy||{}).paperback||(b.buy||{}).hardcover)?'pr':''].filter(Boolean).join(' ')});
+    // Kevin (2026-12-21): an approved book stays under Suggested until it is published, with its Steps (Redo cover etc.).
+    var ap=!(!b.needsCover&&n)&&(DECS[s]||{}).d==='approved';if(ap)d='<span class="apr">Approved</span>'+d;
+    G[st].push({b:b,s:s,d:d,P:P,u:u,n:nd,live:!b.needsCover&&n>0,ap:ap,f:[v&&v.uploaded?'vid':'',sh&&sh.uploaded?'sh':'',(b.buy||{}).pdf?'eb':'',((b.buy||{}).paperback||(b.buy||{}).hardcover)?'pr':''].filter(Boolean).join(' ')});
   });
   function money(x,f){return x==null?'–':f(x)}
   var vUp=Object.keys(V).filter(function(k){return V[k].uploaded}).length,sUp=Object.keys(SH).filter(function(k){return SH[k].uploaded}).length,
       visits=(W.daily||[]).reduce(function(a,x){return a+(x.visits||0)},0),ch=YT.channel||{},nf=Object.keys(farms).length,nb=nf-quiet.filter(function(w){return farms[w]}).length;   // busy = farms with a job that aren't quiet (a quiet idle farm isn't one of nf)
-  var nSug=G.sug.filter(function(x){return x.st==='suggested'}).length,nNo=G.no.length;
+  var nSug=G.sug.filter(function(x){return x.st!=='rejected'}).length+STAGES.reduce(function(a,st){return a+G[st[0]].filter(function(x){return x.ap}).length},0),nNo=G.no.length;
   var B=[[live,'Published'+(BOOKS.length>live?' · '+(BOOKS.length-live)+' not live yet':'')],[nSug,'Suggested'],[nNo,'Rejected']];   // Kevin: farm, YouTube, audio, read, visits and money badges live on their own pages
   function badge(x){if(x[4])return'<button class="badge" data-f="'+x[4]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>';var t=x[2]?'a href="'+x[2]+'"':'div';return'<'+t+' class="badge'+(x[3]?' '+x[3]:'')+'"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></'+(x[2]?'a':'div')+'>'}
   $('badges0').innerHTML=B.slice(0,3).map(function(x,i){return'<button class="badge" data-f="'+['pub','sug','no'][i]+'" title="Show only these books (tap again for all)"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></button>'}).join('');$('badges').innerHTML=B.slice(3).map(badge).join('');$('badges').style.display=B.length<=3?'none':'';   // Kevin: Published, Suggested, Rejected on their own full-width row
@@ -159,7 +162,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
     L.sort(function(a,b){return(b.n.length?1:0)-(a.n.length?1:0)});
     return'<details data-stage="'+st[0]+'" class="stage'+(st[3]?' you':'')+'"'+(st[0]!=='no'&&L.length>=1&&L.length<=10?' open':'')+'><summary class="sh"><h2>'+st[1]+'</h2><span class="n">'+L.length+'</span><span class="why">'+st[2]+'</span></summary>'
       +'<div class="books">'+(L.length?L.map(function(x){if(x.sug)return sugRow(x);var ext=x.u.charAt(0)!=='/';
-        return'<a class="bk"'+(x.live?' data-live="1"':'')+' data-f="'+(x.f||'')+'"'+' href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
+        return'<a class="bk"'+(x.live?' data-live="1"':'')+(x.ap?' data-ap="1"':'')+' data-f="'+(x.f||'')+'"'+' href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
         +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
         +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
         +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div>'+(x.s?'<span class="steps" role="link" tabindex="0" data-s="'+esc(x.s)+'" title="Every step for this book, with Redo">Steps ›</span>':'')+'</a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
@@ -171,12 +174,12 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
 
 // ---- Shorts "Done": starts the "YouTube Shorts" workflow (Mark done), with the same GitHub key as the other admin pages ----
 // ---- Suggested books: Approve / Reject (workflow "Book decision", tools/book_decision.py) ----
-// Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Suggested = books waiting for Approve/Reject, Rejected = turned down.
+// Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Suggested = books waiting for Approve/Reject plus approved books not published yet, Rejected = turned down.
 var FILTER='pub',OPEN0=null;   // Kevin: show published books by default
 function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OPEN0){OPEN0={};D.forEach(function(d){OPEN0[d.dataset.stage]=d.open})}
   document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===FILTER)});
   D.forEach(function(d){var st=d.dataset.stage,rows=d.querySelectorAll('.bk'),n=0;
-    rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
+    rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?(r.dataset.st==='suggested'||r.dataset.st==='approved'||r.dataset.ap==='1'):FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
     var show=!FILTER||n>0;d.style.display=show?'':'none';d.open=FILTER?show:OPEN0[st];
     var c=d.querySelector('.n');if(c)c.textContent=n;var e=d.querySelector('.empty');if(e)e.style.display=FILTER?'none':'';
     // Filtered: one heading named after the badge (Kevin: "Published", not the stage names), stage headings hidden.
@@ -189,7 +192,7 @@ function sugRow(x){var b=x.sug,ap=x.st==='approved',no=x.st==='rejected';
     +'<span>'+esc([b.a,b.info].filter(Boolean).join(' · '))+(b.date?' · suggested '+esc(b.date):'')+'</span>'
     +(b.pitch?'<p class="p">'+esc(b.pitch)+'</p>':'')+(b.src?'<p class="p"><a href="'+esc(b.src)+'" target="_blank" rel="noopener">The text</a></p>':'')+'</div>'
     +'<div class="d">'+(ap||no?'':'<span class="need">Needs you</span>')+'</div></div>'
-    +'<div class="acts">'+(no?'<button class="btn" data-dec="approve">Approve after all</button><button class="btn" data-dec="undo">Back to suggested</button>':ap?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio).</span><button class="btn" data-dec="undo">Undo</button>'
+    +'<div class="acts">'+(no?'<button class="btn" data-dec="approve">Approve after all</button><button class="btn" data-dec="undo">Back to suggested</button>':ap?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio). Then Steps opens here, with Redo.</span><a class="btn" href="/admin/images.html">Cover ›</a><button class="btn" data-dec="undo">Undo</button>'
       :'<button class="btn primary" data-dec="approve">Approve</button><button class="btn" data-dec="reject">Reject</button>')
     +'<span class="msg"></span></div></div>'}
 function bindSug(){document.querySelectorAll('.sg [data-dec]').forEach(function(btn){btn.onclick=function(){
