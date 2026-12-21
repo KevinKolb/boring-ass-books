@@ -4,6 +4,7 @@
   python3 tools/reels.py publish DIR     put each DIR/<slug>-reel.mp4 on the GitHub release "reels" (a temporary
                                          download, phone friendly) and record it in instagram/reels.json
   (each Reel also gets <slug>-story.jpg, a Story picture to post with a Link sticker to the book's page)
+  python3 tools/reels.py story BOOK      Kevin posted BOOK's Story with the Link sticker (admin then shows it as done)
   python3 tools/reels.py posted BOOK     Kevin posted BOOK's Reel on Instagram: records the date (the bio-link
                                          page boringassbooks.com/ig/ puts it first) and deletes the download
 
@@ -56,8 +57,9 @@ def publish(folder):
                    "link": "https://boringassbooks.com/books/%s/" % slug}
         if os.path.exists(story):
             d[slug]["story"] = "https://github.com/%s/releases/download/%s/%s-story.jpg" % (REPO, TAG, slug)
-        if old.get("posted_on"):
-            d[slug]["posted_on"] = old["posted_on"]     # a remake: the earlier Reel is still up
+        for k in ("posted_on", "ig_id", "ig_link", "story_on"):   # a remake: the earlier Reel (and Story) is still up
+            if old.get(k):
+                d[slug][k] = old[k]
         print("published", slug, flush=True)
     save(d)
 
@@ -73,7 +75,16 @@ def posted(want):
     print("marked posted:", s)
 
 
+def story(want):
+    """Kevin posted BOOK's Story (with the Link sticker): only then does the admin page count it as posted."""
+    d = load()
+    s = shorts.find(d, want)
+    d[s]["story_on"] = time.strftime("%Y-%m-%d %H:%M")
+    save(d)
+    print("story posted:", s)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("publish", "posted"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("publish", "posted", "story"):
         sys.exit(__doc__)
-    {"publish": publish, "posted": posted}[sys.argv[1]](" ".join(sys.argv[2:]).strip())
+    {"publish": publish, "posted": posted, "story": story}[sys.argv[1]](" ".join(sys.argv[2:]).strip())

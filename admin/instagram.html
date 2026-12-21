@@ -19,6 +19,7 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 
 <div class="tiles">
 <div class="tile"><b id="tTo">…</b><span>Ready to post</span></div>
+<div class="tile"><b id="tStory">…</b><span>Story needed</span></div>
 <div class="tile"><b id="tDone">…</b><span>Posted</span></div>
 </div>
 
@@ -44,18 +45,23 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <li>Tap <b>Copy caption</b>.</li>
 <li>In Instagram: + → Reel → pick the video → paste the caption → Share. Turn on "Also share to Facebook" if you like.</li>
 <li>Story: on your new Reel tap the paper plane → Add to story. Tap <b>Copy link</b> here, then in the Story tap the sticker button → Link → paste → Your story. (Or use <b>Story picture</b> instead of the Reel: it has a spot that says "Tap the link below".)</li>
-<li>Back here, tap <b>Posted</b>. The book moves to the top of the bio link page, <a href="/ig/" target="_blank">boringassbooks.com/ig/</a>.</li>
+<li>Back here, tap <b>Reel posted</b>, then <b>Story posted</b>. The book moves to the top of the bio link page, <a href="/ig/" target="_blank">boringassbooks.com/ig/</a>.</li>
 </ol>
 <p class="sub">Your Instagram bio link should be <b>boringassbooks.com/ig/</b>. New Reels are made every night for books that don't have one yet.</p>
 
+<h2>Story needed</h2>
+<p class="sub">The Reel is up. Post its Story: tap <b>Open Reel</b>, then in Instagram the paper plane → Add to story. Tap <b>Copy link</b> here, then in the Story the sticker button → Link → paste → Your story. Back here, tap <b>Story posted</b>.</p>
+<div id="story"><p class="sub">Loading…</p></div>
+
 <h2>Ready to post</h2>
 <div id="todo"><p class="sub">Loading…</p></div>
-<details><summary>Posted</summary><div id="done"></div></details>
+<details><summary>Posted (Reel and Story)</summary><div id="done"></div></details>
 </main>
 <script>
 var REPO='KevinKolb/boring-ass-books',$=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var MINE={};try{MINE=JSON.parse(localStorage.getItem('bab_igposted')||'{}')}catch(e){}   // Posted taps not yet on GitHub
+var MINES={};try{MINES=JSON.parse(localStorage.getItem('bab_igstory')||'{}')}catch(e){}   // Story taps not yet on GitHub
 var D={};
 function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
 function dispatch(wf,inputs){
@@ -66,34 +72,50 @@ var KEYNEXT=null;
 function withKey(fn){if(ghTok())return fn();KEYNEXT=fn;$('keybox').hidden=false;$('keyin').focus()}
 $('keysave').onclick=function(){var v=$('keyin').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
 function thumb(c){return'/'+String(c||'').replace(/-cover-with-words\.jpg$/,'-thumb.jpg')}
+function up(s){return!!(D[s].posted||MINE[s])}
+function storyDone(s){return!!(D[s].story_on||MINES[s])}
 function card(s,v,todo){
+  if(todo==='story')return'<div class="card reel" data-s="'+esc(s)+'"><img src="'+esc(thumb(v.cover))+'" alt="" loading="lazy"><div class="t"><b>'+esc(v.t)+'</b>'
+    +'<span class="small dim">'+esc(v.a)+(v.posted_on?' · Reel posted '+esc(v.posted_on):'')+'</span><div class="acts">'
+    +(v.ig_link?'<a class="btn primary" href="'+esc(v.ig_link)+'" target="_blank" rel="noopener">Open Reel</a>':'')
+    +'<button class="btn" data-link>Copy link</button>'+(v.story?'<a class="btn" href="'+esc(v.story)+'">Story picture</a>':'')
+    +'<button class="btn" data-story>Story posted</button><span class="small msg"></span></div></div></div>';
   return'<div class="card reel" data-s="'+esc(s)+'"><img src="'+esc(thumb(v.cover))+'" alt="" loading="lazy"><div class="t"><b>'+esc(v.t)+'</b>'
     +'<span class="small dim">'+esc(v.a)+' · made '+esc(v.made)+(v.posted_on?' · posted '+esc(v.posted_on):'')+'</span>'
     +(todo?'<div class="acts">'+(v.download?'<a class="btn primary" href="'+esc(v.download)+'">Download</a>':'')
       +'<button class="btn" data-copy>Copy caption</button>'
-      +(v.story?'<a class="btn" href="'+esc(v.story)+'">Story picture</a>':'')+'<button class="btn" data-link>Copy link</button><button class="btn" data-posted>Posted</button><span class="small msg"></span></div>'
+      +(v.story?'<a class="btn" href="'+esc(v.story)+'">Story picture</a>':'')+'<button class="btn" data-link>Copy link</button><button class="btn" data-posted>Reel posted</button><span class="small msg"></span></div>'
       +'<details><summary class="small">Caption</summary><pre>'+esc(v.caption)+'</pre></details>':'')
     +'</div></div>'}
 function draw(){
   var keys=Object.keys(D).sort(function(a,b){return D[a].t.localeCompare(D[b].t)});
-  var todo=keys.filter(function(s){return!D[s].posted&&!MINE[s]}),done=keys.filter(function(s){return D[s].posted||MINE[s]});
-  $('tTo').textContent=todo.length;$('tDone').textContent=done.length;
+  var todo=keys.filter(function(s){return!up(s)}),done=keys.filter(function(s){return up(s)&&storyDone(s)});
+  var story=keys.filter(function(s){return up(s)&&!storyDone(s)}).sort(function(a,b){return String(D[b].posted_on||'').localeCompare(String(D[a].posted_on||''))});
+  $('tTo').textContent=todo.length;$('tStory').textContent=story.length;$('tDone').textContent=done.length;
+  $('story').innerHTML=story.length?story.map(function(s){return card(s,D[s],'story')}).join(''):'<p class="sub">No Stories waiting.</p>';
   $('todo').innerHTML=todo.length?todo.map(function(s){return card(s,D[s],true)}).join(''):'<p class="sub">Nothing waiting. New Reels are made every night.</p>';
   $('done').innerHTML=done.map(function(s){return card(s,D[s],false)}).join('')||'<p class="sub">None yet.</p>';
   document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var s=b.closest('.reel').dataset.s;
     navigator.clipboard.writeText(D[s].caption).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Copy failed'})}});
   document.querySelectorAll('[data-link]').forEach(function(b){b.onclick=function(){var s=b.closest('.reel').dataset.s;
     navigator.clipboard.writeText(D[s].link||('https://boringassbooks.com/books/'+s+'/')).then(function(){b.textContent='Link copied ✓'},function(){b.textContent='Copy failed'})}});
+  document.querySelectorAll('[data-story]').forEach(function(b){b.onclick=function(){var row=b.closest('.reel'),s=row.dataset.s,msg=row.querySelector('.msg');
+    withKey(function(){b.disabled=true;msg.textContent='Marking it…';
+      dispatch('instagram-reels.yml',{action:'Story posted',book:s}).then(function(){
+        MINES[s]=Date.now();try{localStorage.setItem('bab_igstory',JSON.stringify(MINES))}catch(x){}
+        b.textContent='Story posted ✓';msg.textContent='Saved.';setTimeout(draw,900)},
+      function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
+        else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}});
   document.querySelectorAll('[data-posted]').forEach(function(b){b.onclick=function(){var row=b.closest('.reel'),s=row.dataset.s,msg=row.querySelector('.msg');
     withKey(function(){b.disabled=true;msg.textContent='Marking it…';
       dispatch('instagram-reels.yml',{action:'Mark posted',book:s}).then(function(){
         MINE[s]=Date.now();try{localStorage.setItem('bab_igposted',JSON.stringify(MINE))}catch(x){}
-        b.textContent='Posted ✓';msg.textContent='Saved. It goes to the top of /ig/ in a few minutes.';setTimeout(function(){row.style.opacity='.35'},400)},
+        b.textContent='Reel posted ✓';msg.textContent='Saved. Now post its Story (it moved up to Story needed).';setTimeout(draw,1500)},
       function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
         else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
 function auto(){
   fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/key.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(k){
-    $('autoState').innerHTML='<b>On.</b> One Reel posts itself every evening around 8:30 PM. '+(k.runs_out?'The key runs out '+esc(k.runs_out)+(k.same_key===false?' and needs pasting again before then (see the steps below).':' but renews itself each night.'):'Key last checked '+esc(k.checked)+'.');
+    $('autoState').innerHTML='<b>On.</b> One Reel posts itself every evening around 8:30 PM, then waits under Story needed. '+(k.runs_out?'The key runs out '+esc(k.runs_out)+(k.same_key===false?' and needs pasting again before then (see the steps below).':' but renews itself each night.'):'Key last checked '+esc(k.checked)+'.');
   },function(){$('autoState').innerHTML='<b>Not set up yet.</b> Do the steps below once and Reels post themselves every evening.';$('setup').open=true});
   var next=Object.keys(D).filter(function(s){return!D[s].posted_on&&!MINE[s]}).length;
   $('autoNext').textContent=next+' Reels still to post.';
@@ -104,6 +126,7 @@ autoBtn('postNow',{action:'Next',count:'1'},'Posting. It shows on Instagram in a
 autoBtn('testKey',{action:'Check key'},'Checking. Reload this page in a minute or two.');
 fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/reels.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
   D=d;Object.keys(MINE).forEach(function(s){if(D[s]&&D[s].posted)delete MINE[s]});try{localStorage.setItem('bab_igposted',JSON.stringify(MINE))}catch(x){}
+  Object.keys(MINES).forEach(function(s){if(!D[s]||D[s].story_on)delete MINES[s]});try{localStorage.setItem('bab_igstory',JSON.stringify(MINES))}catch(x){}
   draw();auto();$('status').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.'})
   .catch(function(e){$('status').textContent='Could not load: '+e.message});
 </script>
