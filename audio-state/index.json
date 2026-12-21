@@ -22005,11 +22005,16 @@
     "r": "audio/emma/018.mp3",
     "d": 1444.353,
     "t": "Volume II, Chapter I"
+   },
+   {
+    "r": "audio/emma/019.mp3",
+    "d": 1273.859,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 313.6,
-  "note": "About 33% of the book is recorded so far (through Volume II, Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 329.0,
+  "note": "About 33% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  }
 }
