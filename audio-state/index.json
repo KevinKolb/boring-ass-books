@@ -22393,11 +22393,16 @@
     "r": "audio/the-woman-in-white/038.mp3",
     "d": 379.646,
     "t": "Chapter X"
+   },
+   {
+    "r": "audio/the-woman-in-white/039.mp3",
+    "d": 332.857,
+    "t": "Postscript by a Sincere Friend"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 796.8,
-  "note": "About 56% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
+  "size_mb": 800.9,
+  "note": "About 57% of the book is recorded so far (through Postscript by a Sincere Friend). One more chapter is added every 12 hours."
  }
 }
