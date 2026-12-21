@@ -38,7 +38,7 @@ fetch(RAW+'youtube/insights.json?v='+Math.floor(Date.now()/6e4),{cache:'no-store
     +'<div class="yb"><b>'+fmt(ch.views)+'</b><span>Views</span></div><div class="yb"><b>'+fmt(ch.subscribers)+'</b><span>Subscribers</span></div>';
   // Kevin: badges are filters.
   document.querySelectorAll('button.yb').forEach(function(b){b.onclick=function(){F=F===b.dataset.f?'':b.dataset.f;draw()}});
-  $('upd').textContent='YouTube numbers from '+(Y.updated?new Date(Y.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'the last check')+'. They refresh every 3 hours.';
+  $('upd').textContent='Analytics as of '+(Y.updated?new Date(Y.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'the last check')+'. Refreshed every 3 hours.';
   draw();
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 function draw(){
