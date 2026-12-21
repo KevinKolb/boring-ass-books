@@ -417,6 +417,35 @@
   "private": true,
   "playlist": true
  },
+ "emma": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\emma",
+  "ambience": "outerspace",
+  "files": [
+   "emma-part1.mp4",
+   "emma-part2.mp4"
+  ],
+  "made": "2026-12-21",
+  "uploaded": false,
+  "paste": {
+   "emma-part1.mp4": {
+    "title": "Emma (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Outer Space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/emma/\nMore sleepy books: https://boringassbooks.com\n\nEmma by Jane Austen (1815), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA rich young woman with nothing to do decides to arrange everyone's love life in her village. It goes wrong slowly and politely for about 400 pages.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/emma/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Volume I, Chapter I\n27:08 Chapter II\n42:16 Chapter III\n58:34 Chapter IV\n1:27:31 Chapter V\n1:43:40 Chapter VI\n2:06:21 Chapter VII\n2:26:09 Chapter VIII\n3:01:25 Chapter IX\n3:40:55 Chapter X\n4:02:57 Chapter XI\n4:21:20 Chapter XII\n4:48:16 Chapter XIII\n5:13:48 Chapter XIV\n5:33:40 Chapter XV\n6:01:47 Chapter XVI\n6:18:03 Chapter XVII\n6:28:31 Chapter XVIII\n6:49:26 Volume II, Chapter I\n7:13:30 Chapter II\n7:34:44 Chapter III\n8:06:43 Chapter IV\n8:21:15 Chapter V\n8:48:52 Chapter VI\n9:14:11 Chapter VII\n9:33:18 Chapter VIII\n10:27:31 Chapter IX\n10:53:04 Chapter X",
+    "tags": "Emma, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, romance, regency, comedy"
+   },
+   "emma-part2.mp4": {
+    "title": "Emma (Part 2 of 2) by Jane Austen | Audiobook for Sleep | Outer Space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/emma/\nMore sleepy books: https://boringassbooks.com\n\nEmma by Jane Austen (1815), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA rich young woman with nothing to do decides to arrange everyone's love life in her village. It goes wrong slowly and politely for about 400 pages.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/emma/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XI\n27:14 Chapter XII\n45:26 Chapter XIII\n1:02:14 Chapter XIV\n1:33:56 Chapter XV\n1:59:41 Chapter XVI\n2:26:04 Chapter XVII\n2:44:07 Chapter XVIII\n3:07:36 Volume III, Chapter I\n3:18:14 Chapter II\n3:55:58 Chapter III\n4:10:25 Chapter IV\n4:27:40 Chapter V\n4:52:47 Chapter VI\n5:36:01 Chapter VII\n6:04:01 Chapter VIII\n6:26:55 Chapter IX\n6:47:54 Chapter X\n7:14:32 Chapter XI\n7:50:43 Chapter XII\n8:15:57 Chapter XIII\n8:44:42 Chapter XIV\n9:15:05 Chapter XV\n9:35:11 Chapter XVI\n10:03:10 Chapter XVII\n10:28:48 Chapter XVIII\n10:59:45 Chapter XIX",
+    "tags": "Emma, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, romance, regency, comedy"
+   }
+  },
+  "download": {
+   "emma-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/emma-part1.mp4",
+   "emma-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/emma-part2.mp4",
+   "Emma.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/Emma.jpg"
+  },
+  "thumbnail": "Emma.jpg"
+ },
  "far-from-the-madding-crowd": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\far-from-the-madding-crowd",
