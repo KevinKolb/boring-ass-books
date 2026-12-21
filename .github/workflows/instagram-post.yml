@@ -52,7 +52,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             python3 tools/ig_post.py merge /tmp/ours.json
             [ -f /tmp/key.json ] && cp /tmp/key.json instagram/key.json
-            git add instagram/reels.json instagram/key.json 2>/dev/null
+            git add instagram/reels.json; [ -f instagram/key.json ] && git add instagram/key.json
             git diff --cached --quiet && exit $rc
             git commit -qm "Instagram auto-post" && git push -q origin HEAD:main && exit $rc
             sleep $((RANDOM % 8 + 2))
