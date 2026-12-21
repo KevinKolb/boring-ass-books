@@ -52,14 +52,23 @@ ul.notes{margin:0;padding-left:20px;color:#d8d6ea}ul.notes li{margin:0 0 8px}
 <li><b>Instagram</b><span class="tag auto">Auto</span><br>Every night at 1:17 AM each Short is also remade as an Instagram Reel ("Tap the link in our bio"). See <a href="/admin/instagram.html">Instagram</a>.</li>
 </ol></div>
 
-<h2 class="sec">The nightly schedule</h2>
+<h2 class="sec">The schedule</h2>
+<p class="small" style="margin:0 0 8px">Everything that runs by itself and touches YouTube. Times are US Central.</p>
 <div class="howbox" style="padding:6px 10px"><table class="sched">
-<tr><td>Any time</td><td>Farms make a video as soon as a book's audio is finished (renders can take hours).</td></tr>
-<tr><td>12:47 AM</td><td>Shorts made for new books.</td></tr>
-<tr><td>1:17 AM</td><td>Instagram Reels made from the Shorts.</td></tr>
-<tr><td>2:03 AM</td><td>Numbers on this page refresh, right after YouTube's daily allowance resets.</td></tr>
-<tr><td>2:17 AM</td><td>Upload (private), then playlists, then delete the temporary downloads, then add YouTube links to the site for videos you made public.</td></tr>
-<tr><td>Every 3 hours</td><td>Views, subscribers and playlists on this page refresh.</td></tr>
+<tr><td colspan="2" class="small" style="color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase">Every night (GitHub)</td></tr>
+<tr><td>12:47 AM</td><td><b>YouTube Shorts</b>: makes a Short for every new book with a cover and audio.</td></tr>
+<tr><td>1:17 AM</td><td><b>Instagram Reels</b>: remakes new Shorts as Reels.</td></tr>
+<tr><td>2:03 AM</td><td><b>Stats</b>: refreshes this page right after YouTube's daily allowance resets.</td></tr>
+<tr><td>2:17 AM</td><td><b>YouTube upload (private)</b>: uploads, then playlists, then deletes the temporary downloads, then adds YouTube links to the site for videos you made public.</td></tr>
+<tr><td>4:41 AM</td><td><b>Background sounds</b>: checks the sounds the videos use are full 15-minute loops (all are now, so it usually does nothing).</td></tr>
+<tr><td colspan="2" class="small" style="color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase">All day</td></tr>
+<tr><td>Every 10 min</td><td><b>Farms</b>: an idle farm looks for a finished book with no video and makes it before recording anything new (renders take hours). A video a farm started but didn't finish within 12 hours is picked up by another farm.</td></tr>
+<tr><td>Every 3 hours</td><td><b>Stats</b>: views, subscribers and playlists on this page.</td></tr>
+<tr><td>Every 3 hours</td><td><b>Alexa audio</b>: bakes each new chapter's YouTube background sound into its Alexa copy.</td></tr>
+<tr><td>On a change</td><td><b>YouTube video uploaded</b> and <b>YouTube thumbnails</b> run whenever the video list changes, to mark uploads and tidy the temporary downloads. <b>Admin redo</b> and the Shorts Done button run when you tap them.</td></tr>
+<tr><td colspan="2" class="small" style="color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase">Claude scheduled tasks</td></tr>
+<tr><td>1:30 AM daily</td><td><b>5 book suggestions</b> + bringing in the books you approved. That's where every video starts.</td></tr>
+<tr><td>Dec 23, 3:30 AM</td><td><b>Check book playlists finished</b> (one time): checks every book has its own playlist, since YouTube only lets about 12 be made a day.</td></tr>
 </table></div>
 
 <h2 class="sec">Good to know</h2>
