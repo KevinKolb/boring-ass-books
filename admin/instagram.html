@@ -29,11 +29,11 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn primary" id="postNow">Post the next one now</button><button class="btn" id="testKey">Test the key</button><span class="small" id="autoMsg"></span></div>
 <details id="setup" style="margin-top:12px"><summary>Set it up (once, about 10 minutes, on the laptop in Chrome: it does not work on the iPhone)</summary>
 <ol class="steps">
-<li>Go to <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a> (log in with your Facebook), tap <b>Create app</b>, name it "BAB poster", and pick the use case <b>Manage messaging and content on Instagram</b>. Finish creating it.</li>
-<li>In the app: <b>App roles → Roles → Add people → Instagram Tester</b>, type <b>boringassbooks</b>. Then in the Instagram app on your phone: Settings → Website permissions → Apps and websites → Tester invites → Accept.</li>
-<li>Back in the app: <b>Instagram → API setup with Instagram login → Generate access tokens → Add account</b>, log in as @boringassbooks, then tap <b>Generate token</b> and copy it.</li>
-<li>Open <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions/new" target="_blank" rel="noopener">this GitHub page</a>, Name: <b>IG_TOKEN</b>, Secret: paste the token, <b>Add secret</b>.</li>
-<li>Tap <b>Test the key</b> above. In a minute or two this box says it's on.</li>
+<li>Go to <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a>, click <b>Create app</b>, name it "BAB poster", pick the use case <b>Manage messaging and content on Instagram</b>, and finish.</li>
+<li>Open <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Graph API Explorer</a>. Set Meta App to <b>BAB poster</b>, add the permissions <b>instagram_basic</b> and <b>instagram_content_publish</b>, then <b>Generate Access Token</b>. In the Facebook window pick the Boring Ass Books Page and <b>@boringassbooks</b> (the Page must already be connected to @boringassbooks).</li>
+<li>Copy the token, paste it into the <a href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">Access Token Debugger</a>, click <b>Debug</b>, then <b>Extend Access Token</b> at the bottom, and copy the long token.</li>
+<li>On <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions" target="_blank" rel="noopener">GitHub secrets</a>, add or update <b>IG_TOKEN</b> with the long token.</li>
+<li>Tap <b>Test the key</b> above. Nightly posting starts only after the key passes.</li>
 </ol>
 <p class="small dim">After that, one Reel posts itself every evening around 8:30 PM (Christmas books first until Dec 25, then the most popular books first), and it goes to the top of the bio link page. The key renews itself each night.</p></details>
 </div>

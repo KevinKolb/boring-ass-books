@@ -39,6 +39,8 @@ jobs:
           COUNT: ${{ inputs.count || '1' }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "No IG_TOKEN secret yet (see /admin/instagram.html). Nothing posted."; exit 0; fi
+          # The nightly run waits until a key has passed "Check key" once (that writes instagram/key.json)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f instagram/key.json ]; then echo "Key not checked yet. Nothing posted."; exit 0; fi
           git config user.name "Instagram auto-post"; git config user.email "audio@boringassbooks.com"
           rc=0
           case "$ACTION" in
