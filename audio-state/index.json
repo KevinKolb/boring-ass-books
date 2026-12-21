@@ -22095,11 +22095,16 @@
     "r": "audio/emma/036.mp3",
     "d": 1409.065,
     "t": "Chapter XVIII"
+   },
+   {
+    "r": "audio/emma/037.mp3",
+    "d": 638.339,
+    "t": "Volume III, Chapter I"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 620.8,
-  "note": "About 66% of the book is recorded so far (through Chapter XVIII). One more chapter is added every 12 hours."
+  "size_mb": 628.6,
+  "note": "About 67% of the book is recorded so far (through Volume III, Chapter I). One more chapter is added every 12 hours."
  }
 }
