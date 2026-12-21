@@ -105,6 +105,7 @@ def read_data_api(out, vids, books):
     # The channel's playlists, for the YouTube admin page's Playlists badge (Kevin, 2026-12-18).
     out['playlists'] = sorted(({'id': p['id'], 'title': p['snippet'].get('title', ''),
                                 'count': int(p.get('contentDetails', {}).get('itemCount', 0)),
+                                'published': (p['snippet'].get('publishedAt') or '')[:10],
                                 'thumb': ((p['snippet'].get('thumbnails') or {}).get('medium') or {}).get('url', '')}
                                for p in pages('playlists', {'part': 'snippet,contentDetails', 'mine': 'true'})),
                               key=lambda p: p['title'].lower())
