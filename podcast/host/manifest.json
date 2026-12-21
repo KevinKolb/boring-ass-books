@@ -120,6 +120,14 @@
    "d": 5.616,
    "b": 67392
   },
+  "book/emma-first.mp3": {
+   "d": 60.72,
+   "b": 728640
+  },
+  "book/emma-more.mp3": {
+   "d": 5.256,
+   "b": 63072
+  },
   "book/far-from-the-madding-crowd-first.mp3": {
    "d": 60.504,
    "b": 726048
@@ -687,6 +695,14 @@
   "book/the-secret-garden-more.mp3": {
    "d": 6.888,
    "b": 82656
+  },
+  "book/the-story-of-doctor-dolittle-first.mp3": {
+   "d": 65.256,
+   "b": 783072
+  },
+  "book/the-story-of-doctor-dolittle-more.mp3": {
+   "d": 6.864,
+   "b": 82368
   },
   "book/the-story-of-the-other-wise-man-first.mp3": {
    "d": 62.568,
