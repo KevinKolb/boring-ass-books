@@ -22323,11 +22323,16 @@
     "r": "audio/the-woman-in-white/024.mp3",
     "d": 212.825,
     "t": "Chapter II (continued)"
+   },
+   {
+    "r": "audio/the-woman-in-white/025.mp3",
+    "d": 2968.494,
+    "t": "The Second Epoch, The Story Continued by Marian Halcombe, Chapter I"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 456.0,
-  "note": "About 30% of the book is recorded so far (through Chapter II (continued)). One more chapter is added every 12 hours."
+  "size_mb": 491.7,
+  "note": "About 32% of the book is recorded so far (through The Second Epoch, The Story Continued by Marian Halcombe, Chapter I). One more chapter is added every 12 hours."
  }
 }
