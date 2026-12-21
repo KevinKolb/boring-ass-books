@@ -14,6 +14,21 @@ button.yb{cursor:pointer;width:100%}a.yb{text-decoration:none}a.yb:hover{border-
 .v .t{flex:1;min-width:0}.v .t b{display:block;font:500 15px/1.3 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v .t span{color:var(--mute);font-size:12.5px}
 .v .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.v .n small{display:block;color:var(--mute);font-size:12px}
 .priv{color:#ff9b9b}
+/* How YouTube works (bottom of page) */
+ol.how{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.how li{position:relative;padding:4px 0 18px 46px;color:#d8d6ea}
+ol.how li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);background:var(--card2);border:1px solid var(--line2);color:var(--mute)}
+ol.how li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:1px;background:var(--line)}
+ol.how li:last-child::after{display:none}
+ol.how li.y::before{background:var(--gold);border-color:var(--gold);color:#1a1405}
+ol.how b{color:var(--ink);font:500 18px var(--serif)}
+.tag{display:inline-block;font:600 11px/1.6 var(--sans);letter-spacing:.04em;padding:1px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.tag.auto{background:#7fd6a81a;color:var(--good);border:1px solid #7fd6a844}.tag.you{background:#f2d08c1f;color:var(--gold);border:1px solid #f2d08c55}
+.howbox{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 8px;box-shadow:var(--shadow);margin-top:8px}
+table.sched{width:100%;border-collapse:collapse;font-size:14px}
+table.sched td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}table.sched tr:first-child td{border-top:0}
+table.sched td:first-child{white-space:nowrap;color:var(--gold);font-variant-numeric:tabular-nums;width:1%}
+ul.notes{margin:0;padding-left:20px;color:#d8d6ea}ul.notes li{margin:0 0 8px}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>YouTube Analytics</h1>
@@ -22,6 +37,38 @@ button.yb{cursor:pointer;width:100%}a.yb{text-decoration:none}a.yb:hover{border-
 <div class="ytb" id="badges"></div>
 <div class="filters" id="sorts"><span class="small">Sort:</span><button data-s="views" aria-pressed="true">Most viewed</button><button data-s="new" aria-pressed="false">Newest</button><button data-s="old" aria-pressed="false">Oldest</button><button data-s="az" aria-pressed="false">A–Z</button></div>
 <div class="list" id="list"></div>
+
+<!-- Kevin (2026-12-21): explain the YouTube process and its schedule at the bottom of this page. Keep it current when a YouTube step or time changes. -->
+<h2 class="big" id="how">How YouTube works</h2>
+<p class="sub">Every finished book becomes one long sleep video and one Short. Almost all of it runs by itself. Times are US Central. <span class="tag auto">Auto</span> runs by itself. <span class="tag you">You</span> needs you.</p>
+<div class="howbox"><ol class="how">
+<li><b>Audio finishes</b><span class="tag auto">Auto</span><br>The farm computers read the whole book aloud. Nothing happens on YouTube until every chapter is recorded.</li>
+<li><b>Sleep video</b><span class="tag auto">Auto</span><br>A farm makes the video before it records anything new: the cover for 45 seconds, a slow fade to black, then the whole book over a random background sound, set quieter than the voice and leveled so YouTube ads don't jolt anyone awake. Books longer than 11½ hours are split into parts. The farm also writes the title (with "Full Audiobook"), the description with chapter times and links to the book page and the website, tags, and the thumbnail. It puts the finished files in a temporary download on GitHub.</li>
+<li><b>Short</b><span class="tag auto">Auto</span><br>Every night at 12:47 AM a 1-minute vertical Short is made for each book with a cover and audio that doesn't have one yet: the opening read slowly over the same background sound as its video, with text pointing to the full book and the website.</li>
+<li><b>Upload</b><span class="tag auto">Auto</span><br>Every night at 2:17 AM new videos and Shorts go up to YouTube as <b style="font:inherit;color:#ff9b9b">private</b>, up to 6 books a night (YouTube's daily limit). Shorts go first, and a Short only goes up once its book's full video is up. Each upload gets language English (US), the AI label set to No, and its thumbnail.</li>
+<li><b>Playlists</b><span class="tag auto">Auto</span><br>Right after the uploads, each video goes into its background sound's playlist ("Rain Ambience" and so on) and its book's own playlist, and every Short goes into "Can't Sleep? Try a Boring Book". YouTube only allows about 12 new playlists a day, so a few may wait a night. Then the temporary downloads are deleted.</li>
+<li class="y"><b>Make it public</b><span class="tag you">You</span><br>In <a href="https://studio.youtube.com/channel/UCsevdCJ7hG1p_exXjerfqgA/videos/upload" target="_blank" rel="noopener">YouTube Studio</a>, switch the video (every part) to Public. For the Short, set its Related video to the full video (Part 1 for books in parts), then make it Public too, and tap the Short's Done on <a href="/admin/">BAB Admin</a>. Private uploads show in red in the list above.</li>
+<li><b>Book goes live on the site</b><span class="tag auto">Auto</span><br>At the end of the next nightly upload run, every video that turned public gets its YouTube link on its book page. That is the last step: a book only shows on the website once its cover, all its audio and its public YouTube video are done.</li>
+<li><b>Instagram</b><span class="tag auto">Auto</span><br>Every night at 1:17 AM each Short is also remade as an Instagram Reel ("Tap the link in our bio"). See <a href="/admin/instagram.html">Instagram</a>.</li>
+</ol></div>
+
+<h2 class="sec">The nightly schedule</h2>
+<div class="howbox" style="padding:6px 10px"><table class="sched">
+<tr><td>Any time</td><td>Farms make a video as soon as a book's audio is finished (renders can take hours).</td></tr>
+<tr><td>12:47 AM</td><td>Shorts made for new books.</td></tr>
+<tr><td>1:17 AM</td><td>Instagram Reels made from the Shorts.</td></tr>
+<tr><td>2:03 AM</td><td>Numbers on this page refresh, right after YouTube's daily allowance resets.</td></tr>
+<tr><td>2:17 AM</td><td>Upload (private), then playlists, then delete the temporary downloads, then add YouTube links to the site for videos you made public.</td></tr>
+<tr><td>Every 3 hours</td><td>Views, subscribers and playlists on this page refresh.</td></tr>
+</table></div>
+
+<h2 class="sec">Good to know</h2>
+<ul class="notes">
+<li><b>Waiting on YouTube's limit.</b> When a run says the day's limit is used up, the rest go up the next night. Ask Claude to "upload some more" for an extra run during the day.</li>
+<li><b>Redoing a video or Short.</b> Tap <b>Steps ›</b> on the book on <a href="/admin/">BAB Admin</a> and use Redo. A farm remakes it with the same background sound. If the old one is already on YouTube, BAB Admin shows a red "Needs you" reminder to delete the old copy in Studio.</li>
+<li><b>What needs you right now</b> is always the red "Needs you" pill on BAB Admin: make public, set a Short's Related video, or delete an old copy.</li>
+<li>Uploads run on the Boring Books Google account (@boringbooks), not your personal one. Its YouTube connection is saved in GitHub, so nothing needs signing in.</li>
+</ul>
 </main>
 <script>
 var RAW='https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/',F='',S='views';
