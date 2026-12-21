@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Post Instagram Reels by themselves (Kevin, 2026-12-21: "There must be a way to do the Instagram via iPhone easier").
+Run by the workflow "Instagram auto-post" every evening. Uses the Instagram API with Instagram Login.
+
+  python3 tools/ig_post.py next [N]       post the next N Reels not posted yet (default 1)
+  python3 tools/ig_post.py book BOOK      post this book's Reel now
+  python3 tools/ig_post.py merge FILE     (workflow) put the posts recorded in FILE into the newest reels.json
+  python3 tools/ig_post.py check          is the key working? (prints the account name and when the key runs out)
+
+Order: Christmas books first between Nov 15 and Dec 25, then by POP in index.html (most popular in the USA first).
+After a post: instagram/reels.json gets posted, posted_on, ig_id, ig_link (tools/reels.posted, which also deletes the
+download), so the bio-link page /ig/ puts it first. Each run also renews the key and writes instagram/key.json
+(when it runs out), which /admin/instagram.html shows.
+
+Needs the secret IG_TOKEN: a long-lived Instagram user token (Meta developer app -> Instagram -> API setup with
+Instagram login -> Generate token) with instagram_business_basic and instagram_business_content_publish.
+The Reel's video goes up straight from the GitHub release "reels" (resumable upload), so no public video link is needed.
+Link stickers can't be added through the API: Stories with a link stay a phone job.
+"""
+import datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reels                         # noqa: E402
+
+ROOT = reels.ROOT
+G = "https://graph.instagram.com/v23.0"
+KEY_FILE = os.path.join(ROOT, "instagram", "key.json")
+
+
+def tok():
+    t = os.environ.get("IG_TOKEN", "").strip()
+    if not t:
+        sys.exit("No IG_TOKEN secret yet: see the steps on /admin/instagram.html (Automatic posting).")
+    return t
+
+
+def call(method, url, params=None, data=None, headers=None):
+    if params:
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        raise SystemExit("Instagram said %s: %s" % (e.code, body[:600]))
+
+
+def me():
+    return call("GET", G + "/me", {"fields": "user_id,username", "access_token": tok()})
+
+
+def renew():
+    """Long-lived keys last 60 days; renewing (allowed once the key is a day old) pushes that back to 60."""
+    try:
+        r = call("GET", "https://graph.instagram.com/refresh_access_token",
+                 {"grant_type": "ig_refresh_token", "access_token": tok()})
+    except SystemExit as e:
+        print("could not renew the key:", e)
+        return
+    ends = (datetime.datetime.utcnow() + datetime.timedelta(seconds=int(r.get("expires_in", 0)))).strftime("%Y-%m-%d")
+    same = r.get("access_token") == tok()
+    info = {"checked": time.strftime("%Y-%m-%d %H:%M"), "runs_out": ends, "same_key": same}
+    if not same:
+        print("::warning::Instagram gave a new key. It runs out %s; paste it as the IG_TOKEN secret before then." % ends)
+    json.dump(info, open(KEY_FILE, "w"), indent=1)
+    print("key runs out", ends)
+
+
+def order(d):
+    h = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    pop = json.loads(re.search(r"const POP=(\[.*?\]);\n", h, re.S).group(1))
+    books = json.loads(re.search(r"const BOOKS=(\[.*?\]);\n", h, re.S).group(1))
+    tags = {b["t"]: b.get("tags") or [] for b in books}
+    today = datetime.date.today()
+    season = (today.month == 11 and today.day >= 15) or (today.month == 12 and today.day <= 25)
+    rank = {t: i for i, t in enumerate(pop)}
+    todo = [s for s, v in d.items() if not v.get("posted_on") and v.get("download")]
+    return sorted(todo, key=lambda s: (not (season and "Christmas" in tags.get(d[s]["t"], [])),
+                                       rank.get(d[s]["t"], 9999), d[s]["t"]))
+
+
+def post(slug):
+    d = reels.load()
+    v = d[slug]
+    uid = me()["user_id"]
+    # 1. a container for the Reel, uploaded by us (resumable), not fetched from a link
+    c = call("POST", G + "/%s/media" % uid, {"media_type": "REELS", "upload_type": "resumable", "caption": v["caption"],
+                                              "share_to_feed": "true", "access_token": tok()})
+    cid, uri = c["id"], c["uri"]
+    vid = urllib.request.urlopen(v["download"], timeout=300).read()
+    call("POST", uri, data=vid, headers={"Authorization": "OAuth " + tok(), "offset": "0", "file_size": str(len(vid))})
+    # 2. wait for Instagram to finish processing it
+    for _ in range(60):
+        st = call("GET", G + "/" + cid, {"fields": "status_code,status", "access_token": tok()})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise SystemExit("Instagram could not process %s: %s" % (slug, st))
+        time.sleep(10)
+    else:
+        raise SystemExit("Instagram was still processing %s after 10 minutes" % slug)
+    # 3. publish
+    m = call("POST", G + "/%s/media_publish" % uid, {"creation_id": cid, "access_token": tok()})
+    link = call("GET", G + "/" + m["id"], {"fields": "permalink", "access_token": tok()}).get("permalink", "")
+    reels.posted(slug)
+    d = reels.load()
+    d[slug]["ig_id"], d[slug]["ig_link"] = m["id"], link
+    reels.save(d)
+    print("posted", slug, link, flush=True)
+
+
+def merge(ours_file):
+    """Put this run's posts (from a saved copy of reels.json) into the newest reels.json."""
+    ours, d = json.load(open(ours_file, encoding="utf-8")), reels.load()
+    for s, v in ours.items():
+        if v.get("ig_id") and s in d and d[s].get("ig_id") != v["ig_id"]:
+            for k in ("posted", "posted_on", "ig_id", "ig_link"):
+                d[s][k] = v.get(k)
+            d[s].pop("download", None)
+    reels.save(d)
+
+
+def main():
+    a = sys.argv[1:] or ["next"]
+    if a[0] == "merge":
+        merge(a[1]); return
+    if a[0] == "check":
+        print(me()); renew(); return
+    renew()
+    if a[0] == "book":
+        post(reels.shorts.find(reels.load(), " ".join(a[1:])))
+        return
+    n = int(a[1]) if len(a) > 1 else 1
+    for s in order(reels.load())[:n]:
+        post(s)
+
+
+if __name__ == "__main__":
+    main()

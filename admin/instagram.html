@@ -22,7 +22,23 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <div class="tile"><b id="tDone">…</b><span>Posted</span></div>
 </div>
 
-<h2>How to post one (on your phone)</h2>
+<h2>Automatic posting</h2>
+<div class="card" style="padding:14px">
+<p class="sub" id="autoState" style="margin:0 0 8px">Checking…</p>
+<p class="small dim" id="autoNext" style="margin:0 0 10px"></p>
+<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn primary" id="postNow">Post the next one now</button><button class="btn" id="testKey">Test the key</button><span class="small" id="autoMsg"></span></div>
+<details id="setup" style="margin-top:12px"><summary>Set it up (once, about 10 minutes, easiest on the Mac)</summary>
+<ol class="steps">
+<li>Go to <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a> (log in with your Facebook), tap <b>Create app</b>, name it "BAB poster", and pick the use case <b>Manage messaging and content on Instagram</b>. Finish creating it.</li>
+<li>In the app: <b>App roles → Roles → Add people → Instagram Tester</b>, type <b>boringbooksforsleep</b>. Then in the Instagram app on your phone: Settings → Website permissions → Apps and websites → Tester invites → Accept.</li>
+<li>Back in the app: <b>Instagram → API setup with Instagram login → Generate access tokens → Add account</b>, log in as @boringbooksforsleep, then tap <b>Generate token</b> and copy it.</li>
+<li>Open <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions/new" target="_blank" rel="noopener">this GitHub page</a>, Name: <b>IG_TOKEN</b>, Secret: paste the token, <b>Add secret</b>.</li>
+<li>Tap <b>Test the key</b> above. In a minute or two this box says it's on.</li>
+</ol>
+<p class="small dim">After that, one Reel posts itself every evening around 8:30 PM (Christmas books first until Dec 25, then the most popular books first), and it goes to the top of the bio link page. The key renews itself each night.</p></details>
+</div>
+
+<h2>How to post one yourself (on your phone)</h2>
 <ol class="steps">
 <li>Tap <b>Download</b>, then save the video to your phone.</li>
 <li>Tap <b>Copy caption</b>.</li>
@@ -75,9 +91,20 @@ function draw(){
         b.textContent='Posted ✓';msg.textContent='Saved. It goes to the top of /ig/ in a few minutes.';setTimeout(function(){row.style.opacity='.35'},400)},
       function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
         else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
+function auto(){
+  fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/key.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(k){
+    $('autoState').innerHTML='<b>On.</b> One Reel posts itself every evening around 8:30 PM. The key runs out '+esc(k.runs_out)+(k.same_key===false?' and needs pasting again before then (see the steps below).':' but renews itself each night.');
+  },function(){$('autoState').innerHTML='<b>Not set up yet.</b> Do the steps below once and Reels post themselves every evening.';$('setup').open=true});
+  var next=Object.keys(D).filter(function(s){return!D[s].posted_on&&!MINE[s]}).length;
+  $('autoNext').textContent=next+' Reels still to post.';
+}
+function autoBtn(id,inputs,ok){$(id).onclick=function(){var b=$(id);withKey(function(){b.disabled=true;$('autoMsg').textContent='Starting…';
+  dispatch('instagram-post.yml',inputs).then(function(){$('autoMsg').textContent=ok},function(e){b.disabled=false;$('autoMsg').textContent=(e.status===401||e.status===403||e.status===404)?'That GitHub key did not work. Paste a new one in the box at the top.':'Could not reach GitHub. Try again in a moment.';if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}$('keybox').hidden=false}})})}}
+autoBtn('postNow',{action:'Next',count:'1'},'Posting. It shows on Instagram in about 5 minutes.');
+autoBtn('testKey',{action:'Check key'},'Checking. Reload this page in a minute or two.');
 fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/reels.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
   D=d;Object.keys(MINE).forEach(function(s){if(D[s]&&D[s].posted)delete MINE[s]});try{localStorage.setItem('bab_igposted',JSON.stringify(MINE))}catch(x){}
-  draw();$('status').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.'})
+  draw();auto();$('status').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.'})
   .catch(function(e){$('status').textContent='Could not load: '+e.message});
 </script>
 </body></html>
