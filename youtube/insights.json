@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:59:42Z",
+ "updated": "2026-12-21T18:27:39Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -19,7 +19,7 @@
    "privacy": "private",
    "published": "2026-12-21",
    "seconds": 12118,
-   "thumb": "https://i9.ytimg.com/vi/8HbP-CRwJ9w/mqdefault.jpg?sqp=CNSXpdkG&rs=AOn4CLDpF1MCLQo_7zF8eP15KMEWk6va3Q",
+   "thumb": "https://i9.ytimg.com/vi/8HbP-CRwJ9w/mqdefault.jpg?sqp=CPzdpdkG&rs=AOn4CLDl670Xx3vsOeKsM3PZFL2gfVvvow",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -76,7 +76,7 @@
    "published": "2026-12-17",
    "seconds": 41014,
    "thumb": "https://i.ytimg.com/vi/DFHmCuw5jPg/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -775,7 +775,7 @@
   },
   {
    "id": "CQYYPtl4Ny8",
-   "title": "The Innocence of Father Brown | Audiobook for Sleep | Thunderstorm",
+   "title": "The Innocence of Father Brown by G. K. Chesterton | Full Audiobook for Sleep | Thunderstorm",
    "book": "the-innocence-of-father-brown",
    "kind": "video",
    "part": null,
@@ -951,7 +951,7 @@
    "published": "2026-12-14",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/PW3HdsXRn9U/mqdefault.jpg",
-   "views": 14,
+   "views": 15,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -1602,7 +1602,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/O6KlTkgPrbw/mqdefault.jpg",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3134,7 +3134,7 @@
   },
   {
    "id": "rkqo9kz8EW8",
-   "title": "The Wind in the Willows | Audiobook for Sleep | Rain on a tin roof",
+   "title": "The Wind in the Willows by Kenneth Grahame | Full Audiobook for Sleep | Rain on a tin roof",
    "book": "the-wind-in-the-willows",
    "kind": "video",
    "part": null,
@@ -3316,7 +3316,7 @@
   },
   {
    "id": "-iiZ7gNE784",
-   "title": "The Hound of the Baskervilles | Audiobook for Sleep | Fan",
+   "title": "The Hound of the Baskervilles by Sir Arthur Conan Doyle | Full Audiobook for Sleep | Fan",
    "book": "the-hound-of-the-baskervilles",
    "kind": "video",
    "part": null,
@@ -3351,7 +3351,7 @@
   },
   {
    "id": "SmPjquq7qCQ",
-   "title": "A Lady's Life in the Rocky Mountains | Audiobook for Sleep | Deep hum",
+   "title": "A Lady's Life in the Rocky Mountains by Isabella L. Bird | Full Audiobook for Sleep | Deep hum",
    "book": "a-lady-s-life-in-the-rocky-mountains",
    "kind": "video",
    "part": null,
@@ -3407,7 +3407,7 @@
   },
   {
    "id": "Xu7eWy6IT04",
-   "title": "The Mysterious Affair at Styles | Audiobook for Sleep | Night crickets",
+   "title": "The Mysterious Affair at Styles by Agatha Christie | Full Audiobook for Sleep | Night crickets",
    "book": "the-mysterious-affair-at-styles",
    "kind": "video",
    "part": null,
@@ -3463,7 +3463,7 @@
   },
   {
    "id": "4S3XCukSF8c",
-   "title": "Travels with a Donkey in the Cevennes | Audiobook for Sleep | Deep hum",
+   "title": "Travels with a Donkey in the Cevennes | Full Audiobook for Sleep | Deep hum",
    "book": "travels-with-a-donkey-in-the-cevennes",
    "kind": "video",
    "part": null,
@@ -3526,7 +3526,7 @@
   },
   {
    "id": "EaAtC-wxRTc",
-   "title": "The Strange Case of Dr Jekyll and Mr Hyde | Audiobook for Sleep | Deep hum",
+   "title": "The Strange Case of Dr Jekyll and Mr Hyde | Full Audiobook for Sleep | Deep hum",
    "book": "the-strange-case-of-dr-jekyll-and-mr-hyde",
    "kind": "video",
    "part": null,
@@ -3652,7 +3652,7 @@
   },
   {
    "id": "SWxG73G-7d0",
-   "title": "The Science of Getting Rich | Audiobook for Sleep | Rain on a tin roof",
+   "title": "The Science of Getting Rich by Wallace D. Wattles | Full Audiobook for Sleep | Rain on a tin roof",
    "book": "the-science-of-getting-rich",
    "kind": "video",
    "part": null,
@@ -3758,7 +3758,7 @@
    "published": "2026-12-11",
    "seconds": 38596,
    "thumb": "https://i.ytimg.com/vi/L3Vcl8gmkV8/mqdefault.jpg",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3792,7 +3792,7 @@
   },
   {
    "id": "QWnFSfZkbi8",
-   "title": "The Autobiography of Benjamin Franklin | Audiobook for Sleep | Night crickets",
+   "title": "The Autobiography of Benjamin Franklin | Full Audiobook for Sleep | Night crickets",
    "book": "the-autobiography-of-benjamin-franklin",
    "kind": "video",
    "part": null,
@@ -4058,7 +4058,7 @@
   },
   {
    "id": "I7ZSD4SnRHc",
-   "title": "The Gift of the Magi and Other Stories | Audiobook for Sleep | Night crickets",
+   "title": "The Gift of the Magi and Other Stories by O. Henry | Full Audiobook for Sleep | Night crickets",
    "book": "the-gift-of-the-magi-and-other-stories",
    "kind": "video",
    "part": null,
@@ -4261,7 +4261,7 @@
   },
   {
    "id": "kN3EKW5Qp78",
-   "title": "The Legend of Sleepy Hollow | Audiobook for Sleep | Ocean waves",
+   "title": "The Legend of Sleepy Hollow by Washington Irving | Full Audiobook for Sleep | Ocean waves",
    "book": "the-legend-of-sleepy-hollow",
    "kind": "video",
    "part": null,
@@ -4275,7 +4275,7 @@
   },
   {
    "id": "xLoISo8RukU",
-   "title": "The Rime of the Ancient Mariner | Audiobook for Sleep | Rain on a tin roof",
+   "title": "The Rime of the Ancient Mariner | Full Audiobook for Sleep | Rain on a tin roof",
    "book": "the-rime-of-the-ancient-mariner",
    "kind": "video",
    "part": null,
@@ -4409,7 +4409,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/tDvXywsDavQ/mqdefault.jpg",
-   "views": 75,
+   "views": 76,
    "likes": 0,
    "comments": 0,
    "watch_min": 3,
@@ -4493,7 +4493,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/gQwEHUznqtA/mqdefault.jpg",
-   "views": 27,
+   "views": 26,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -4758,7 +4758,7 @@
   },
   {
    "id": "ZjKFFkkjIYQ",
-   "title": "The Chemical History of a Candle | Audiobook for Sleep | Downpour",
+   "title": "The Chemical History of a Candle by Michael Faraday | Full Audiobook for Sleep | Downpour",
    "book": "the-chemical-history-of-a-candle",
    "kind": "video",
    "part": null,
@@ -4772,7 +4772,7 @@
   },
   {
    "id": "_djcBiXktY0",
-   "title": "The Cricket on the Hearth | Audiobook for Sleep | Night crickets",
+   "title": "The Cricket on the Hearth by Charles Dickens | Full Audiobook for Sleep | Night crickets",
    "book": "the-cricket-on-the-hearth",
    "kind": "video",
    "part": null,
@@ -5290,7 +5290,7 @@
   },
   {
    "id": "vrtHBb_WxxQ",
-   "title": "The Haunted Man and the Ghost's Bargain | Audiobook for Sleep | Wind",
+   "title": "The Haunted Man and the Ghost's Bargain by Charles Dickens | Full Audiobook for Sleep | Wind",
    "book": "the-haunted-man-and-the-ghost-s-bargain",
    "kind": "video",
    "part": null,
@@ -5311,7 +5311,7 @@
   },
   {
    "id": "FxNp1q-XM8Q",
-   "title": "The Life and Adventures of Santa Claus | Audiobook for Sleep | Rain",
+   "title": "The Life and Adventures of Santa Claus by L. Frank Baum | Full Audiobook for Sleep | Rain",
    "book": "the-life-and-adventures-of-santa-claus",
    "kind": "video",
    "part": null,
@@ -7099,6 +7099,13 @@
    "thumb": "https://i.ytimg.com/vi/Y6xtgERoEIs/mqdefault.jpg"
   },
   {
+   "id": "PLMIaCUILITRE",
+   "title": "The Prince",
+   "count": 1,
+   "published": "2026-12-21",
+   "thumb": "https://i.ytimg.com/vi/OTPy2aUvBLg/mqdefault.jpg"
+  },
+  {
    "id": "PLb9eKBKpEytc",
    "title": "The Scarlet Letter",
    "count": 2,
@@ -7162,7 +7169,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-21T15:59:42Z",
+ "data_updated": "2026-12-21T18:27:39Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
