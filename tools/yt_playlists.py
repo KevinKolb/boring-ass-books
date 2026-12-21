@@ -171,6 +171,13 @@ def run(dry):
                 bare = re.sub(r' \(Part \d+ of \d+\)', '', p['title'])
                 if len(files) > 1 and bare != p['title'] and on_yt.get(vid) == bare:
                     retitle.append((vid, p['title']))
+                # Whole books that lost "Full Audiobook" (and the author) to the old length rule (Kevin,
+                # 2026-12-21). Old titles were "<Book> | Audiobook for Sleep | <Sound>", maybe cut at 100;
+                # again only while YouTube still has that, never a title Kevin typed.
+                cur = on_yt.get(vid) or ''
+                if (len(files) == 1 and 'Full Audiobook' in p['title'] and cur != p['title']
+                        and norm(cur).startswith(norm(book_title(p['title'])) + ' | audiobook for sleep')):
+                    retitle.append((vid, p['title']))
         if not found:
             continue
         sound = AMBIENCE[v['ambience']]
