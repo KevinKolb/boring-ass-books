@@ -189,7 +189,14 @@ def main():
     # subscriptions public; everyone else is just a number. One quota unit per 50 names.
     try:
         subs = []
-        for it in pages('subscriptions', {'part': 'subscriberSnippet,snippet', 'mySubscribers': 'true', 'order': 'relevance'}):
+        got = list(pages('subscriptions', {'part': 'subscriberSnippet,snippet', 'mySubscribers': 'true'}))
+        if not got:     # 2026-12-21 this came back empty with 9 subscribers; the older filter sometimes lists more
+            try:
+                got = list(pages('subscriptions', {'part': 'subscriberSnippet,snippet', 'myRecentSubscribers': 'true'}))
+            except Exception as e:
+                print('myRecentSubscribers:', e)
+        out['subscriber_lookup'] = len(got)
+        for it in got:
             ss, sn = it.get('subscriberSnippet') or {}, it.get('snippet') or {}
             th = (ss.get('thumbnails') or {})
             subs.append({'name': ss.get('title') or '', 'id': ss.get('channelId') or '',
