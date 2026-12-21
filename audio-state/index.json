@@ -22413,11 +22413,16 @@
     "r": "audio/the-woman-in-white/042.mp3",
     "d": 10.067,
     "t": "The Story Continued by Eliza Michelson"
+   },
+   {
+    "r": "audio/the-woman-in-white/043.mp3",
+    "d": 3151.39,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 847.9,
-  "note": "About 60% of the book is recorded so far (through The Story Continued by Eliza Michelson). One more chapter is added every 12 hours."
+  "size_mb": 885.8,
+  "note": "About 62% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  }
 }
