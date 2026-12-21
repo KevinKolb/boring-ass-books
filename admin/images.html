@@ -152,7 +152,7 @@ function render(){
       '<span class="tag need">'+(b.status==='rejected'?'Rejected'+(b.date?' (suggested '+fmtDate(b.date)+')':'')+'. Never suggested again; Approve after all on <a href="/admin/">BAB Admin</a>':b.status==='approved'?'Approved, comes into the site tonight':'Suggested'+(b.date?' '+fmtDate(b.date):'')+', waiting for your Approve on <a href="/admin/">BAB Admin</a>')+'</span>'+
       (b.art?'<span class="tag used" style="margin-left:6px">Cover art made, goes on when the book comes in</span>':'')+'</div>'+
       '<button class="btn" data-pend="'+i+'">Copy prompt</button></div>'+
-      '<p class="pr">'+esc(b.scene)+'</p><p class="pl">+ the standard opening above. Copy prompt copies the whole prompt.</p></div></div>';
+      '<p class="pr">'+esc(b.scene)+'</p><p class="pl">+ the standard opening above. Copy prompt copies the whole prompt.'+(b.text?' <a href="'+RAWFULL+esc(b.text)+'" target="_blank" rel="noopener">Book text</a>':'')+'</p></div></div>';
   });
   h=ph+h;
   if(nc)h+='<details class="grp" id="hascov"'+(q||localStorage.getItem('bab_img_open')==='1'?' open':'')+'><summary>Books with covers <span class="n">'+nc+'</span></summary>'+hc+'</details>';
@@ -160,7 +160,7 @@ function render(){
   var g=document.getElementById('hascov');if(g)g.ontoggle=function(){if(!q)try{localStorage.setItem('bab_img_open',g.open?'1':'0')}catch(e){}};
 }
 document.getElementById('list').onclick=function(e){var b=e.target.closest('[data-redo]');if(b)return copy(full(b.getAttribute('data-redo')),b,'Redo');
-  b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\nScene: '+x.scene,b,'Copy prompt')}};
+  b=e.target.closest('[data-pend]');if(b){var x=PEND[+b.getAttribute('data-pend')];copy(P.header+'\n\nBook: '+x.t+(x.a?' by '+x.a:'')+'.\n'+(x.text?'Book text (read it first and take the scene and people\u2019s looks from it): '+RAWFULL+x.text+'\n':'')+'Scene: '+x.scene,b,'Copy prompt')}};
 document.getElementById('q').oninput=render;
 document.querySelectorAll('#t-covers .filters button').forEach(function(b){b.onclick=function(){F=b.getAttribute('data-f');document.querySelectorAll('#t-covers .filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()}});
 Promise.all([get(RAW+'index.html'),get(RAW+'covers/prompts.json',true),get(RAW+'covers/pending.json',true).catch(function(){return[]}),get(RAW+'covers/dates.json',true).catch(function(){return{}})]).then(function(r){PEND=(r[2]||[]).map(function(x){if(!x.scene)x.scene=NOSCENE;return x});REJ=PEND.filter(function(x){return x.status==='rejected'});D=r[3]||{};

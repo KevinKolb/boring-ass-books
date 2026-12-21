@@ -5,7 +5,7 @@ name: Cover prompts
 on:
   push:
     branches: [main]
-    paths: ['covers/inbox/**', 'books/*/*-original-art.png', 'books/*/*-cover-with-words.jpg', 'covers/prompts.json', 'covers/suggestions/**', 'index.html', 'tools/cover_prompts.py']
+    paths: ['covers/inbox/**', 'books/*/*-original-art.png', 'books/*/*-cover-with-words.jpg', 'covers/prompts.json', 'covers/suggestions/**', 'index.html', 'tools/cover_prompts.py', 'tools/suggestion_texts.py']
   schedule:
     - cron: '17 11 * * *'
   workflow_dispatch:
@@ -23,6 +23,8 @@ jobs:
           fetch-depth: 0       # history for cover dates; blob:none keeps it small
           filter: blob:none
       - run: python3 tools/cover_prompts.py
+      - name: Opening chapters of each suggested book (covers/texts/), then link them
+        run: python3 tools/suggestion_texts.py && python3 tools/cover_prompts.py
       - name: When each cover was added (admin/covers.html sorts newest first)
         run: python3 tools/cover_dates.py
       - name: Thumbnails of the original cover art (for admin/covers.html)
@@ -39,10 +41,10 @@ jobs:
             if [ "$i" -gt 1 ]; then
               sleep 5
               git fetch -q origin main && git reset -q --hard origin/main || continue
-              python3 tools/cover_prompts.py && python3 tools/cover_dates.py && python3 tools/make_art_thumbs.py || exit 1
+              python3 tools/cover_prompts.py && python3 tools/suggestion_texts.py && python3 tools/cover_prompts.py && python3 tools/cover_dates.py && python3 tools/make_art_thumbs.py || exit 1
             fi
             git add covers/new.txt covers/all.txt covers/pending.json covers/dates.json covers/existing.txt books/*/*-art-thumb.jpg
-            git add -A covers/waiting 2>/dev/null || true
+            git add -A covers/waiting covers/texts 2>/dev/null || true
             if git diff --cached --quiet; then echo "no change"; exit 0; fi
             git commit -q -m "Cover prompts: rebuild new.txt, all.txt and art thumbs"
             git push -q origin HEAD:main && exit 0

@@ -190,7 +190,7 @@ function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OP
 function sugRow(x){var b=x.sug,ap=x.st==='approved',no=x.st==='rejected';
   return'<div class="bk sg" data-st="'+esc(x.st)+'" data-slug="'+esc(b.slug)+'"><div class="row">'+(b.art?'<a href="'+RAW+'covers/inbox/'+esc(b.slug)+'.png" target="_blank" rel="noopener" title="Cover art from ChatGPT, full size"><img loading="lazy" src="'+RAW+esc(b.art)+'" alt="'+esc(b.t)+' cover art"></a>':'<i class="noimg"></i>')+'<div class="t"><b>'+esc(b.t)+'</b>'
     +'<span>'+esc([b.a,b.info].filter(Boolean).join(' · '))+(b.date?' · suggested '+esc(b.date):'')+'</span>'
-    +(b.pitch?'<p class="p">'+esc(b.pitch)+'</p>':'')+(b.src?'<p class="p"><a href="'+esc(b.src)+'" target="_blank" rel="noopener">The text</a></p>':'')+'</div>'
+    +(b.pitch?'<p class="p">'+esc(b.pitch)+'</p>':'')+(b.text||b.src?'<p class="p"><a href="'+(b.text?RAW+esc(b.text):esc(b.src))+'" target="_blank" rel="noopener">The text</a></p>':'')+'</div>'
     +'<div class="d">'+(ap||no?'':'<span class="need">Needs you</span>')+'</div></div>'
     +'<div class="acts">'+(no?'<button class="btn" data-dec="approve">Approve after all</button><button class="btn" data-dec="undo">Back to suggested</button>':ap?'<span class="ok">Approved ✓ It comes into the site tonight (hidden until it has your cover and audio). Then Steps opens here, with Redo.</span><a class="btn" href="/admin/images.html">Cover ›</a><button class="btn" data-dec="undo">Undo</button>'
       :'<button class="btn primary" data-dec="approve">Approve</button><button class="btn" data-dec="reject">Reject</button>')
