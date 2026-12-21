@@ -36,7 +36,7 @@ ol.steps{margin:0 0 6px;padding-left:20px}ol.steps li{margin:4px 0}
 <li>On <a href="https://github.com/KevinKolb/boring-ass-books/settings/secrets/actions" target="_blank" rel="noopener">GitHub secrets</a>, add or update <b>IG_TOKEN</b> with the long token.</li>
 <li>Tap <b>Test the key</b> above. Nightly posting starts only after the key passes.</li>
 </ol>
-<p class="small dim">After that, one Reel posts itself every evening around 8:30 PM (Christmas books first until Dec 25, then the most popular books first), and it goes to the top of the bio link page. The key renews itself each night.</p></details>
+<p class="small dim">After that, three Reels post themselves every day, around noon, 5 PM and 8:30 PM (Christmas books first until Dec 25, then the most popular books first), and it goes to the top of the bio link page. The key renews itself each night.</p></details>
 </div>
 
 <h2>How to post one yourself (on your phone)</h2>
@@ -115,7 +115,7 @@ function draw(){
         else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
 function auto(){
   fetch('https://raw.githubusercontent.com/'+REPO+'/main/instagram/key.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(k){
-    $('autoState').innerHTML='<b>On.</b> One Reel posts itself every evening around 8:30 PM, then waits under Story needed. '+(k.runs_out?'The key runs out '+esc(k.runs_out)+(k.same_key===false?' and needs pasting again before then (see the steps below).':' but renews itself each night.'):'Key last checked '+esc(k.checked)+'.');
+    $('autoState').innerHTML='<b>On.</b> Three Reels post themselves every day, around noon, 5 PM and 8:30 PM. Each then waits under Story needed. '+(k.runs_out?'The key runs out '+esc(k.runs_out)+(k.same_key===false?' and needs pasting again before then (see the steps below).':' but renews itself each night.'):'Key last checked '+esc(k.checked)+'.');
   },function(){$('autoState').innerHTML='<b>Not set up yet.</b> Do the steps below once and Reels post themselves every evening.';$('setup').open=true});
   var next=Object.keys(D).filter(function(s){return!D[s].posted_on&&!MINE[s]}).length;
   $('autoNext').textContent=next+' Reels still to post.';

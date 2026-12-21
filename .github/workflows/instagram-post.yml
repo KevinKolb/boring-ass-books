@@ -18,7 +18,9 @@ on:
         required: false
         default: '1'
   schedule:
-    - cron: '30 2 * * *'   # every evening, ~8:30 PM US Central
+    - cron: '0 18 * * *'   # 3 Reels a day (Kevin 2026-12-21): ~noon US Central
+    - cron: '0 23 * * *'   # ~5 PM US Central
+    - cron: '30 2 * * *'   # ~8:30 PM US Central
 permissions:
   contents: write
 concurrency:
