@@ -8,53 +8,58 @@ label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;margin:0 0 
 label input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--gold)}input:checked+span{opacity:.45;text-decoration:line-through}
 label small{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
+.addbox{margin:0 0 22px;padding:14px 16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px}
+.addbox input,.addbox select{min-height:42px;padding:6px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--deep);color:inherit;font:inherit;width:100%;box-sizing:border-box}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.addrow input{flex:2 1 200px;width:auto}.addrow select{flex:1 1 150px;width:auto}
+.addbox .msg{margin:8px 0 0;color:var(--mute);font-size:13.5px}.addbox .msg:empty{display:none}
+label input[disabled]{opacity:.4}
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
 <h1>To-do</h1>
-<p class="sub">Things only you can do, then ideas for later. Checkmarks are saved in this browser only. This page is public, so keep secrets out.</p>
-<h2 class="sec">Site</h2>
-<div id="l3"></div>
-<h2 class="sec">Amazon and KDP</h2>
-<div id="l2"></div>
-<h2 class="sec">Hardcover</h2>
-<div id="l1"></div>
-<h2 class="sec">Audiobooks</h2>
-<div id="l4"></div>
-<h2 class="sec">Ideas for later</h2>
-<div id="l5"></div>
+<p class="sub">Things only you can do, then ideas for later. Add a to-do in the box below. Checkmarks are saved in this browser only. This page is public, so keep secrets out.</p>
+<form id="add" class="addbox" autocomplete="off">
+<input id="addt" type="text" placeholder="Add a to-do…" maxlength="500" required>
+<div class="addrow"><input id="addn" type="text" placeholder="Note (optional)" maxlength="1000"><select id="adds"></select><button class="btn" type="submit">Add</button></div>
+<p id="addmsg" class="msg"></p>
+</form>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Adding a to-do starts a job on GitHub, so it needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn" type="button">Save key</button></div></div>
+<div id="lists"></div>
 <h2 class="sec">Handy links</h2>
 <div class="tools"><a class="btn" href="https://github.com/KevinKolb/boring-ass-books/tree/main/books">Book folders (print files end in -kdp)</a><a class="btn" href="https://kdp.amazon.com/">Amazon KDP</a><a class="btn" href="https://github.com/KevinKolb/boring-ass-books/blob/main/audio-state/index.json">Audiobook progress</a><a class="btn" href="https://github.com/KevinKolb/boring-ass-books/blob/main/tools/make_book_audio.py">Audiobook script</a></div>
 <script>
-var L={l1:[
-["Struwwelpeter is only 18 pages. KDP hardcovers need at least 75. Pad it, or fold it into a combined edition.",""],
-["Six books are over KDP's hardcover page limit (about 550 pages): Moby-Dick (660), Crime and Punishment (578), Don Quixote (1,092), The Count of Monte Cristo (1,438), War and Peace (1,824), Les Misérables (1,898).","Decide: split into volumes, or skip hardcover for these."],
-["Read the back-cover blurbs I drafted for the other 41 books and fix anything wrong.","Text is in tools/blurbs.py."]],
-l2:[
-["Run the first few wraps through KDP's previewer and check the spine width against KDP's cover calculator.","Hardcover spine numbers came from third-party sources."],
-["Once books are live, add the real Amazon, paperback and hardcover links to each book in index.html.","Fields: buy.amazon, buy.paperback, buy.hardcover."],
-["Front art on the print covers is upscaled from 1024x1536. Send the original full-size art for sharper print covers.","The three newest books already have bigger art."]],
-l3:[
-["Decide: require an email or login before download, or a password gate?",""],
-["Test the iPhone background-sound volume on a real iPhone.","Fix is in, not tested on a device."],
-["Say the word to remove the dead popup code.",""]]};
-L.l5=[
-["Add to Alexa",""],
-["Generate Podcast","Built 2026-12-17: feed at boringassbooks.com/podcast.xml, host Lionel Nodsworth gets ready for bed. Left for you: redeploy the media Worker, then submit the feed to Apple Podcasts and Spotify."],
-["Allow others to contribute",""],
-["Add background audio",""],
-["Add to Amazon",""],
-["Ads before podcast",""],
-["Add words before each book",""],
-["Make videos of other adaptations of our books, for sale, if they'd turn a profit.",""],
-["Create a Boring Books blanket for sale.",""],
-["Sell sleep masks that are also Bluetooth speakers.",""],
-["Sell under-pillow speakers.",""]];
-L.l4=[
-["Work on audio storage solutions.","The repo is holding every audio section, and a full novel is hundreds of MB. Options to look at: an outside file host, GitHub releases (blocked from Claude sessions), or shorter books first."],
-["Check the repo size now and then. Keep it well under a few GB.",""],
-["The audiobook automation is the scheduled task \"BAB Audiobook Creation\" (every 12 hours, one chapter per run). Find it in your scheduled tasks list.","Its instructions and progress live in CONTEXT.md, tools/make_book_audio.py and audio-state/index.json."]];
-Object.keys(L).forEach(function(k){var el=document.getElementById(k);L[k].forEach(function(it,i){var id=k+i,on=0;try{on=localStorage.getItem('adm_'+id)}catch(e){}
-var lb=document.createElement('label');lb.innerHTML='<input type="checkbox"'+(on?' checked':'')+'><span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span>';
-lb.firstChild.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}};el.appendChild(lb)})});
+var REPO='KevinKolb/boring-ass-books',$=function(i){return document.getElementById(i)},PEND=[];
+try{PEND=JSON.parse(localStorage.getItem('bab_todo_pending')||'[]')}catch(e){}
+function savePend(){try{localStorage.setItem('bab_todo_pending',JSON.stringify(PEND))}catch(e){}}
+function item(id,t,n,wait){var lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span'),on=0;
+  cb.type='checkbox';if(id){try{on=localStorage.getItem('adm_'+id)}catch(e){}cb.checked=!!on;
+    cb.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}}}else cb.disabled=true;
+  sp.textContent=t;if(n||wait){var sm=document.createElement('small');sm.textContent=(n||'')+(wait?(n?' · ':'')+'Saving… shows on every device in a minute or two.':'');sp.appendChild(sm)}
+  lb.appendChild(cb);lb.appendChild(sp);return lb}
+function draw(D){var box=$('lists');box.innerHTML='';var sel=$('adds'),cur=sel.value;sel.innerHTML='';
+  var have={};D.sections.forEach(function(s){s.items.forEach(function(it){have[s.name+'\n'+it.t]=1})});
+  PEND=PEND.filter(function(p){return !have[p.s+'\n'+p.t]&&Date.now()-p.at<864e5});savePend();
+  D.sections.forEach(function(s){var o=document.createElement('option');o.textContent=s.name;sel.appendChild(o);
+    var h2=document.createElement('h2');h2.className='sec';h2.textContent=s.name;box.appendChild(h2);
+    var d=document.createElement('div');s.items.forEach(function(it){d.appendChild(item(it.id,it.t,it.n))});
+    PEND.forEach(function(p){if(p.s===s.name)d.appendChild(item('',p.t,p.n,1))});box.appendChild(d)});
+  sel.value=cur||'Ideas for later'}
+var DATA=null;
+fetch('/admin/todo.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(D){DATA=D;draw(D)},
+  function(){$('lists').textContent='Could not load the list. Reload the page.'});
+function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
+function dispatch(wf,inputs){
+  return fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/'+wf+'/dispatches',{method:'POST',
+    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:inputs})})
+    .then(function(r){if(!r.ok){var e=new Error('GitHub '+r.status);e.status=r.status;throw e}})}
+var KEYNEXT=null;
+function withKey(fn){if(ghTok())return fn();KEYNEXT=fn;var k=$('keybox');k.hidden=false;k.querySelector('input').focus()}
+$('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;var f=KEYNEXT;KEYNEXT=null;if(f)f()};
+$('add').onsubmit=function(ev){ev.preventDefault();var t=$('addt').value.trim().replace(/\s+/g,' '),n=$('addn').value.trim().replace(/\s+/g,' '),s=$('adds').value,msg=$('addmsg'),btn=this.querySelector('button[type=submit]');
+  if(!t||!DATA)return;
+  withKey(function(){btn.disabled=true;msg.textContent='Adding…';
+    dispatch('todo-add.yml',{section:s,text:t,note:n}).then(function(){btn.disabled=false;
+      PEND.push({s:s,t:t,n:n,at:Date.now()});savePend();$('addt').value='';$('addn').value='';msg.textContent='Added to '+s+'.';draw(DATA)},
+    function(e){btn.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box above.';$('keybox').hidden=false}
+      else msg.textContent='Could not reach GitHub. Try again in a moment.'})})};
 </script>
 </main></body></html>
