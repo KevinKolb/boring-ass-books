@@ -23307,11 +23307,16 @@
     "r": "audio/a-child-s-garden-of-verses/059.mp3",
     "d": 55.95,
     "t": "Envoys, To Willie and Henrietta"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/060.mp3",
+    "d": 17.534,
+    "t": "To My Mother"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 51.2,
-  "note": "About 94% of the book is recorded so far (through Envoys, To Willie and Henrietta). One more chapter is added every 12 hours."
+  "size_mb": 51.5,
+  "note": "About 95% of the book is recorded so far (through To My Mother). One more chapter is added every 12 hours."
  }
 }
