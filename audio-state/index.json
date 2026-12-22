@@ -23202,11 +23202,16 @@
     "r": "audio/a-child-s-garden-of-verses/038.mp3",
     "d": 70.851,
     "t": "Winter-Time"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/039.mp3",
+    "d": 54.985,
+    "t": "The Hayloft"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 27.9,
-  "note": "About 49% of the book is recorded so far (through Winter-Time). One more chapter is added every 12 hours."
+  "size_mb": 28.7,
+  "note": "About 51% of the book is recorded so far (through The Hayloft). One more chapter is added every 12 hours."
  }
 }
