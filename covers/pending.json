@@ -1,18 +1,5 @@
 [
  {
-  "t": "The Phantom of the Opera",
-  "a": "Gaston Leroux",
-  "slug": "the-phantom-of-the-opera",
-  "info": "1910, translated by Alexander Teixeira de Mattos, 1911. Gothic novel, mystery",
-  "pitch": "A masked man lives under the Paris Opera, falls for a singer and is extremely particular about his box seat. Mostly people tiptoeing through cellars and having long conversations about it afterward.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Phantom-of-the-Opera_175/master/175.txt",
-  "scene": "",
-  "date": "2026-12-21",
-  "status": "approved",
-  "text": "covers/texts/the-phantom-of-the-opera.txt",
-  "art": "covers/waiting/the-phantom-of-the-opera.jpg"
- },
- {
   "t": "Wake-Robin",
   "a": "John Burroughs",
   "slug": "wake-robin",
@@ -52,19 +39,6 @@
   "art": "covers/waiting/letters-of-a-woman-homesteader.jpg"
  },
  {
-  "t": "The Federalist Papers",
-  "a": "Alexander Hamilton, James Madison and John Jay",
-  "slug": "the-federalist-papers",
-  "info": "1787-1788. History, politics",
-  "pitch": "Eighty-five newspaper essays arguing, very patiently, that the Constitution is a reasonable idea. Famous, important, and possibly the most reliably sleep-inducing document in American history.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Federalist-Papers_1404/master/1404.txt",
-  "scene": "",
-  "date": "2026-12-21",
-  "status": "approved",
-  "text": "covers/texts/the-federalist-papers.txt",
-  "art": "covers/waiting/the-federalist-papers.jpg"
- },
- {
   "t": "Essays, First Series",
   "a": "Ralph Waldo Emerson",
   "slug": "essays-first-series",
@@ -76,19 +50,6 @@
   "status": "rejected",
   "text": "covers/texts/essays-first-series.txt",
   "art": "covers/waiting/essays-first-series.jpg"
- },
- {
-  "t": "The Red House Mystery",
-  "a": "A. A. Milne",
-  "slug": "the-red-house-mystery",
-  "info": "1922. Mystery",
-  "pitch": "Before Winnie-the-Pooh, Milne wrote one country-house murder, solved by a cheerful amateur who mostly strolls around the garden thinking. It's the least frightening crime in English literature.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Red-House-Mystery_1872/master/1872.txt",
-  "scene": "",
-  "date": "2026-12-20",
-  "status": "approved",
-  "text": "covers/texts/the-red-house-mystery.txt",
-  "art": "covers/waiting/the-red-house-mystery.jpg"
  },
  {
   "t": "The Children of Odin",

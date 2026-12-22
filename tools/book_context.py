@@ -295,4 +295,7 @@ CONTEXT = {
  'The Story of Doctor Dolittle': [('Published 1920', [('United States', 'Women voted in a presidential election across the country for the first time.'), ('Britain', 'The Unknown Warrior was buried in Westminster Abbey in November.')])],
  "A Child's Garden of Verses": [('Published 1885', [('Britain', 'General Gordon was killed at Khartoum in January 1885.'), ('United States', 'The Washington Monument was dedicated in February 1885.')])],
  'Sense and Sensibility': [('Published 1811', [('Britain', 'The Prince of Wales became Prince Regent in February 1811, giving the Regency its name.'), ('United States', 'The Battle of Tippecanoe was fought in Indiana Territory in November 1811.')])],
+ 'The Phantom of the Opera': [('Published 1910', [('France', 'The Seine flooded Paris in January 1910, filling streets and cellars.'), ('Britain', 'King Edward VII died in May 1910 and George V became king.')])],
+ 'The Federalist Papers': [('Published 1788', [('United States', 'New Hampshire became the ninth state to approve the Constitution in June 1788, which put it into effect.'), ('France', 'Louis XVI agreed in August 1788 to call the Estates-General for the following year.')])],
+ 'The Red House Mystery': [('Published 1922', [('Britain', 'The British Broadcasting Company was formed in October 1922.'), ('Egypt', "Howard Carter found the steps to Tutankhamun's tomb in November 1922.")])],
 }
