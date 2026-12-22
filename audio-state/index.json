@@ -23137,11 +23137,16 @@
     "r": "audio/a-child-s-garden-of-verses/025.mp3",
     "d": 66.142,
     "t": "The Wind"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/026.mp3",
+    "d": 105.401,
+    "t": "Keepsake Mill"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 17.7,
-  "note": "About 31% of the book is recorded so far (through The Wind). One more chapter is added every 12 hours."
+  "size_mb": 19.1,
+  "note": "About 33% of the book is recorded so far (through Keepsake Mill). One more chapter is added every 12 hours."
  }
 }
