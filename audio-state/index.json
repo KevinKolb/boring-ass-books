@@ -23277,11 +23277,16 @@
     "r": "audio/a-child-s-garden-of-verses/053.mp3",
     "d": 54.867,
     "t": "The Flowers"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/054.mp3",
+    "d": 73.267,
+    "t": "Summer Sun"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 45.7,
-  "note": "About 83% of the book is recorded so far (through The Flowers). One more chapter is added every 12 hours."
+  "size_mb": 46.7,
+  "note": "About 84% of the book is recorded so far (through Summer Sun). One more chapter is added every 12 hours."
  }
 }
