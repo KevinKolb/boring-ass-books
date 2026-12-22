@@ -22834,11 +22834,16 @@
     "r": "audio/leaves-of-grass/006.mp3",
     "d": 2803.239,
     "t": "Book IV: Children of Adam"
+   },
+   {
+    "r": "audio/leaves-of-grass/007.mp3",
+    "d": 2684.819,
+    "t": "Book V: Calamus"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 175.4,
-  "note": "About 24% of the book is recorded so far (through Book IV: Children of Adam). One more chapter is added every 12 hours."
+  "size_mb": 207.7,
+  "note": "About 27% of the book is recorded so far (through Book V: Calamus). One more chapter is added every 12 hours."
  }
 }
