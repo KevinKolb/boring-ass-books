@@ -23032,11 +23032,16 @@
     "r": "audio/a-child-s-garden-of-verses/004.mp3",
     "d": 56.265,
     "t": "Young Night-Thought"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/005.mp3",
+    "d": 17.337,
+    "t": "Whole Duty of Children"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 3.1,
-  "note": "About 6% of the book is recorded so far (through Young Night-Thought). One more chapter is added every 12 hours."
+  "size_mb": 3.4,
+  "note": "About 7% of the book is recorded so far (through Whole Duty of Children). One more chapter is added every 12 hours."
  }
 }
