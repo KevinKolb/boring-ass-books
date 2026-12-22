@@ -23132,11 +23132,16 @@
     "r": "audio/a-child-s-garden-of-verses/024.mp3",
     "d": 12.798,
     "t": "Happy Thought"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/025.mp3",
+    "d": 66.142,
+    "t": "The Wind"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 16.8,
-  "note": "About 29% of the book is recorded so far (through Happy Thought). One more chapter is added every 12 hours."
+  "size_mb": 17.7,
+  "note": "About 31% of the book is recorded so far (through The Wind). One more chapter is added every 12 hours."
  }
 }
