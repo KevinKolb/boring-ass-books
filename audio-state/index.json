@@ -23257,11 +23257,16 @@
     "r": "audio/a-child-s-garden-of-verses/049.mp3",
     "d": 68.51,
     "t": "Armies in the Fire"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/050.mp3",
+    "d": 177.038,
+    "t": "The Little Land"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 40.1,
-  "note": "About 72% of the book is recorded so far (through Armies in the Fire). One more chapter is added every 12 hours."
+  "size_mb": 42.3,
+  "note": "About 74% of the book is recorded so far (through The Little Land). One more chapter is added every 12 hours."
  }
 }
