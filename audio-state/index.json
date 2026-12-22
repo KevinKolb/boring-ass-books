@@ -23267,11 +23267,16 @@
     "r": "audio/a-child-s-garden-of-verses/051.mp3",
     "d": 126.558,
     "t": "Garden Days, Night and Day"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/052.mp3",
+    "d": 76.297,
+    "t": "Nest Eggs"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 43.9,
-  "note": "About 78% of the book is recorded so far (through Garden Days, Night and Day). One more chapter is added every 12 hours."
+  "size_mb": 44.9,
+  "note": "About 81% of the book is recorded so far (through Nest Eggs). One more chapter is added every 12 hours."
  }
 }
