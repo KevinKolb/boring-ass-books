@@ -426,7 +426,7 @@
    "emma-part2.mp4"
   ],
   "made": "2026-12-21",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "emma-part1.mp4": {
     "title": "Emma (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Outer Space",
@@ -439,15 +439,13 @@
     "tags": "Emma, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, romance, regency, comedy"
    }
   },
-  "download": {
-   "emma-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/emma-part1.mp4",
-   "emma-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/emma-part2.mp4",
-   "Emma.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/Emma.jpg"
-  },
   "thumbnail": "Emma.jpg",
   "youtube_ids": {
-   "emma-part1.mp4": "95ZUutYmpKk"
-  }
+   "emma-part1.mp4": "95ZUutYmpKk",
+   "emma-part2.mp4": "UqvVTIkTYcY"
+  },
+  "uploaded_on": "2026-12-22",
+  "private": true
  },
  "far-from-the-madding-crowd": {
   "computer": "KevinsSurface",
