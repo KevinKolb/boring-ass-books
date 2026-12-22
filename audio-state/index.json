@@ -23227,11 +23227,16 @@
     "r": "audio/a-child-s-garden-of-verses/043.mp3",
     "d": 75.721,
     "t": "My Ship and I"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/044.mp3",
+    "d": 92.489,
+    "t": "My Kingdom"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 33.7,
-  "note": "About 60% of the book is recorded so far (through My Ship and I). One more chapter is added every 12 hours."
+  "size_mb": 34.9,
+  "note": "About 62% of the book is recorded so far (through My Kingdom). One more chapter is added every 12 hours."
  }
 }
