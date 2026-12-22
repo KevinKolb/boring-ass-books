@@ -23182,11 +23182,16 @@
     "r": "audio/a-child-s-garden-of-verses/034.mp3",
     "d": 16.249,
     "t": "Time to Rise"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/035.mp3",
+    "d": 67.785,
+    "t": "Looking-Glass River"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 24.7,
-  "note": "About 44% of the book is recorded so far (through Time to Rise). One more chapter is added every 12 hours."
+  "size_mb": 25.6,
+  "note": "About 46% of the book is recorded so far (through Looking-Glass River). One more chapter is added every 12 hours."
  }
 }
