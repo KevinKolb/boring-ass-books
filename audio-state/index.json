@@ -23017,11 +23017,16 @@
     "r": "audio/a-child-s-garden-of-verses/001.mp3",
     "d": 41.475,
     "t": "Bed in Summer"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/002.mp3",
+    "d": 16.297,
+    "t": "A Thought"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 1.6,
-  "note": "About 3% of the book is recorded so far (through Bed in Summer). One more chapter is added every 12 hours."
+  "size_mb": 1.9,
+  "note": "About 4% of the book is recorded so far (through A Thought). One more chapter is added every 12 hours."
  }
 }
