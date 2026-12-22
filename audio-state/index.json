@@ -23152,11 +23152,16 @@
     "r": "audio/a-child-s-garden-of-verses/028.mp3",
     "d": 60.27,
     "t": "Foreign Children"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/029.mp3",
+    "d": 42.622,
+    "t": "The Sun Travels"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 20.9,
-  "note": "About 36% of the book is recorded so far (through Foreign Children). One more chapter is added every 12 hours."
+  "size_mb": 21.5,
+  "note": "About 38% of the book is recorded so far (through The Sun Travels). One more chapter is added every 12 hours."
  }
 }
