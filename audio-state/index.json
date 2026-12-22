@@ -22706,11 +22706,16 @@
     "r": "audio/relativity-the-special-and-general-theory/022.mp3",
     "d": 430.749,
     "t": "Section XIX"
+   },
+   {
+    "r": "audio/relativity-the-special-and-general-theory/023.mp3",
+    "d": 687.603,
+    "t": "Section XX"
    }
   ],
   "sample": true,
   "sd": 152,
-  "size_mb": 101.6,
-  "note": "About 45% of the book is recorded so far (through Section XIX). One more chapter is added every 12 hours."
+  "size_mb": 109.9,
+  "note": "About 47% of the book is recorded so far (through Section XX). One more chapter is added every 12 hours."
  }
 }
