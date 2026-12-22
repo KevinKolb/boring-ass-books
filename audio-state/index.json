@@ -22786,11 +22786,16 @@
     "r": "audio/relativity-the-special-and-general-theory/038.mp3",
     "d": 234.963,
     "t": "Appendix II"
+   },
+   {
+    "r": "audio/relativity-the-special-and-general-theory/039.mp3",
+    "d": 1537.475,
+    "t": "Appendix III"
    }
   ],
   "sample": true,
   "sd": 152,
-  "size_mb": 192.8,
-  "note": "About 90% of the book is recorded so far (through Appendix II). One more chapter is added every 12 hours."
+  "size_mb": 211.3,
+  "note": "Complete recording."
  }
 }
