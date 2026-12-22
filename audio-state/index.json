@@ -23217,11 +23217,16 @@
     "r": "audio/a-child-s-garden-of-verses/041.mp3",
     "d": 156.867,
     "t": "North-West Passage"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/042.mp3",
+    "d": 90.691,
+    "t": "The Child Alone, The Unseen Playmate"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 31.5,
-  "note": "About 57% of the book is recorded so far (through North-West Passage). One more chapter is added every 12 hours."
+  "size_mb": 32.7,
+  "note": "About 59% of the book is recorded so far (through The Child Alone, The Unseen Playmate). One more chapter is added every 12 hours."
  }
 }
