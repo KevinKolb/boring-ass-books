@@ -23207,11 +23207,16 @@
     "r": "audio/a-child-s-garden-of-verses/039.mp3",
     "d": 54.985,
     "t": "The Hayloft"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/040.mp3",
+    "d": 58.974,
+    "t": "Farewell to the Farm"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 28.7,
-  "note": "About 51% of the book is recorded so far (through The Hayloft). One more chapter is added every 12 hours."
+  "size_mb": 29.5,
+  "note": "About 53% of the book is recorded so far (through Farewell to the Farm). One more chapter is added every 12 hours."
  }
 }
