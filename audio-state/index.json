@@ -22589,5 +22589,18 @@
   "sd": 188,
   "size_mb": 1513.6,
   "note": "Complete recording."
+ },
+ "relativity-the-special-and-general-theory": {
+  "parts": [
+   {
+    "r": "audio/relativity-the-special-and-general-theory/000.mp3",
+    "d": 151.835,
+    "t": "Preface"
+   }
+  ],
+  "sample": true,
+  "sd": 152,
+  "size_mb": 1.9,
+  "note": "About 1% of the book is recorded so far (through Preface). One more chapter is added every 12 hours."
  }
 }
