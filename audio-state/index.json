@@ -23012,11 +23012,16 @@
     "r": "audio/a-child-s-garden-of-verses/000.mp3",
     "d": 76.166,
     "t": "To Alison Cunningham"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/001.mp3",
+    "d": 41.475,
+    "t": "Bed in Summer"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 1.0,
-  "note": "About 2% of the book is recorded so far (through To Alison Cunningham). One more chapter is added every 12 hours."
+  "size_mb": 1.6,
+  "note": "About 3% of the book is recorded so far (through Bed in Summer). One more chapter is added every 12 hours."
  }
 }
