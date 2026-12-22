@@ -23042,11 +23042,16 @@
     "r": "audio/a-child-s-garden-of-verses/006.mp3",
     "d": 16.489,
     "t": "Rain"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/007.mp3",
+    "d": 62.153,
+    "t": "Pirate Story"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 3.7,
-  "note": "About 8% of the book is recorded so far (through Rain). One more chapter is added every 12 hours."
+  "size_mb": 4.6,
+  "note": "About 9% of the book is recorded so far (through Pirate Story). One more chapter is added every 12 hours."
  }
 }
