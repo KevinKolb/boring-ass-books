@@ -22989,11 +22989,16 @@
     "r": "audio/leaves-of-grass/037.mp3",
     "d": 2104.854,
     "t": "Book XXXIII: Songs of Parting"
+   },
+   {
+    "r": "audio/leaves-of-grass/038.mp3",
+    "d": 3228.506,
+    "t": "Book XXXIV: Sands at Seventy"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 756.6,
-  "note": "About 92% of the book is recorded so far (through Book XXXIII: Songs of Parting). One more chapter is added every 12 hours."
+  "size_mb": 795.5,
+  "note": "About 97% of the book is recorded so far (through Book XXXIV: Sands at Seventy). One more chapter is added every 12 hours."
  }
 }
