@@ -22979,11 +22979,16 @@
     "r": "audio/leaves-of-grass/035.mp3",
     "d": 898.241,
     "t": "Book XXXI"
+   },
+   {
+    "r": "audio/leaves-of-grass/036.mp3",
+    "d": 3046.138,
+    "t": "Book XXXII: From Noon to Starry Night"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 694.5,
-  "note": "About 85% of the book is recorded so far (through Book XXXI). One more chapter is added every 12 hours."
+  "size_mb": 731.2,
+  "note": "About 89% of the book is recorded so far (through Book XXXII: From Noon to Starry Night). One more chapter is added every 12 hours."
  }
 }
