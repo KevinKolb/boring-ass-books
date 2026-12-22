@@ -22904,11 +22904,16 @@
     "r": "audio/leaves-of-grass/020.mp3",
     "d": 526.291,
     "t": "Book XVIII"
+   },
+   {
+    "r": "audio/leaves-of-grass/021.mp3",
+    "d": 2109.905,
+    "t": "Book XIX: Sea-Drift"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 384.2,
-  "note": "About 46% of the book is recorded so far (through Book XVIII). One more chapter is added every 12 hours."
+  "size_mb": 409.6,
+  "note": "About 49% of the book is recorded so far (through Book XIX: Sea-Drift). One more chapter is added every 12 hours."
  }
 }
