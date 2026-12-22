@@ -444,7 +444,10 @@
    "emma-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/emma-part2.mp4",
    "Emma.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-emma/Emma.jpg"
   },
-  "thumbnail": "Emma.jpg"
+  "thumbnail": "Emma.jpg",
+  "youtube_ids": {
+   "emma-part1.mp4": "95ZUutYmpKk"
+  }
  },
  "far-from-the-madding-crowd": {
   "computer": "KevinsSurface",
