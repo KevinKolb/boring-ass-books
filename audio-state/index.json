@@ -23297,11 +23297,16 @@
     "r": "audio/a-child-s-garden-of-verses/057.mp3",
     "d": 71.209,
     "t": "The Gardener"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/058.mp3",
+    "d": 61.273,
+    "t": "Historical Associations"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 49.6,
-  "note": "About 91% of the book is recorded so far (through The Gardener). One more chapter is added every 12 hours."
+  "size_mb": 50.4,
+  "note": "About 92% of the book is recorded so far (through Historical Associations). One more chapter is added every 12 hours."
  }
 }
