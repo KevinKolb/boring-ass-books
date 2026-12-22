@@ -23157,11 +23157,16 @@
     "r": "audio/a-child-s-garden-of-verses/029.mp3",
     "d": 42.622,
     "t": "The Sun Travels"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/030.mp3",
+    "d": 67.902,
+    "t": "The Lamplighter"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 21.5,
-  "note": "About 38% of the book is recorded so far (through The Sun Travels). One more chapter is added every 12 hours."
+  "size_mb": 22.4,
+  "note": "About 39% of the book is recorded so far (through The Lamplighter). One more chapter is added every 12 hours."
  }
 }
