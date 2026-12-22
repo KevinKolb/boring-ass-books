@@ -2786,7 +2786,10 @@
    "the-woman-in-white-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/the-woman-in-white-part4.mp4",
    "The-Woman-in-White.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/The-Woman-in-White.jpg"
   },
-  "thumbnail": "The-Woman-in-White.jpg"
+  "thumbnail": "The-Woman-in-White.jpg",
+  "youtube_ids": {
+   "the-woman-in-white-part1.mp4": "bYS0d-wluHA"
+  }
  },
  "the-wonderful-adventures-of-nils": {
   "computer": "HP_840_G10",
