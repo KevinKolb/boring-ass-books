@@ -22939,11 +22939,16 @@
     "r": "audio/leaves-of-grass/027.mp3",
     "d": 3457.806,
     "t": "Book XXIV: Autumn Rivulets"
+   },
+   {
+    "r": "audio/leaves-of-grass/028.mp3",
+    "d": 2098.443,
+    "t": "Book XXIV: Autumn Rivulets (continued)"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 584.5,
-  "note": "About 71% of the book is recorded so far (through Book XXIV: Autumn Rivulets). One more chapter is added every 12 hours."
+  "size_mb": 609.8,
+  "note": "About 74% of the book is recorded so far (through Book XXIV: Autumn Rivulets (continued)). One more chapter is added every 12 hours."
  }
 }
