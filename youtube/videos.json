@@ -790,6 +790,35 @@
   "private": true,
   "playlist": true
  },
+ "leaves-of-grass": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\leaves-of-grass",
+  "ambience": "fan",
+  "files": [
+   "leaves-of-grass-part1.mp4",
+   "leaves-of-grass-part2.mp4"
+  ],
+  "made": "2026-12-22",
+  "uploaded": false,
+  "paste": {
+   "leaves-of-grass-part1.mp4": {
+    "title": "Leaves of Grass (Part 1 of 2) by Walt Whitman | Audiobook for Sleep | Fan",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/leaves-of-grass/\nMore sleepy books: https://boringassbooks.com\n\nLeaves of Grass by Walt Whitman (1855), read slowly by a quiet voice with fan softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man lies in the grass and lists everything in America, lovingly, one long line at a time. Perfect for drifting off somewhere around the fortieth noun.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/leaves-of-grass/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Opening\n0:46 Book I: Inscriptions\n25:20 Book II\n54:50 Book III\n3:15:37 Book IV: Children of Adam\n4:02:21 Book V: Calamus\n4:47:06 Book VI\n5:12:16 Book VII\n5:36:55 Book VIII\n5:52:10 Book IX\n6:03:08 Book X\n6:17:27 Book XI\n6:34:58 Book XII\n7:01:57 Book XIII\n7:25:17 Book XIV\n7:35:44 Book XV\n7:54:24 Book XVI\n8:08:44 Book XVII: Birds of Passage\n8:41:37 Book XVIII\n8:50:23 Book XIX: Sea-Drift\n9:25:33 Book XX: By the Roadside\n9:50:02 Book XXI: Drum-Taps",
+    "tags": "Leaves of Grass, Walt Whitman, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, poetry, classic, nature"
+   },
+   "leaves-of-grass-part2.mp4": {
+    "title": "Leaves of Grass (Part 2 of 2) by Walt Whitman | Audiobook for Sleep | Fan",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/leaves-of-grass/\nMore sleepy books: https://boringassbooks.com\n\nLeaves of Grass by Walt Whitman (1855), read slowly by a quiet voice with fan softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA man lies in the grass and lists everything in America, lovingly, one long line at a time. Perfect for drifting off somewhere around the fortieth noun.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/leaves-of-grass/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book XXII: Memories of President Lincoln\n22:56 Book XXIII\n1:00:32 Book XXIV: Autumn Rivulets\n2:33:08 Book XXV\n2:48:11 Book XXVI\n3:10:16 Book XXVII\n3:15:45 Book XXVIII\n3:36:45 Book XXIX\n3:50:50 Book XXX: Whispers of Heavenly Death\n4:14:41 Book XXXI\n4:29:39 Book XXXII: From Noon to Starry Night\n5:20:25 Book XXXIII: Songs of Parting\n5:55:30 Book XXXIV: Sands at Seventy\n6:49:19 Book XXXV: Good-Bye My Fancy",
+    "tags": "Leaves of Grass, Walt Whitman, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, poetry, classic, nature"
+   }
+  },
+  "download": {
+   "leaves-of-grass-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/leaves-of-grass-part1.mp4",
+   "leaves-of-grass-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/leaves-of-grass-part2.mp4",
+   "Leaves-of-Grass.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/Leaves-of-Grass.jpg"
+  },
+  "thumbnail": "Leaves-of-Grass.jpg"
+ },
  "les-mis-rables": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\les-mis-rables",
