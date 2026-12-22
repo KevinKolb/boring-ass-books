@@ -23082,11 +23082,16 @@
     "r": "audio/a-child-s-garden-of-verses/014.mp3",
     "d": 42.846,
     "t": "Where Go the Boats?"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/015.mp3",
+    "d": 17.107,
+    "t": "Auntie's Skirts"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 9.8,
-  "note": "About 17% of the book is recorded so far (through Where Go the Boats?). One more chapter is added every 12 hours."
+  "size_mb": 10.1,
+  "note": "About 17% of the book is recorded so far (through Auntie's Skirts). One more chapter is added every 12 hours."
  }
 }
