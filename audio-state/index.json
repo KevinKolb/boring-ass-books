@@ -23027,11 +23027,16 @@
     "r": "audio/a-child-s-garden-of-verses/003.mp3",
     "d": 21.822,
     "t": "At the Sea-Side"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/004.mp3",
+    "d": 56.265,
+    "t": "Young Night-Thought"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 2.3,
-  "note": "About 5% of the book is recorded so far (through At the Sea-Side). One more chapter is added every 12 hours."
+  "size_mb": 3.1,
+  "note": "About 6% of the book is recorded so far (through Young Night-Thought). One more chapter is added every 12 hours."
  }
 }
