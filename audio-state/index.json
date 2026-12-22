@@ -23162,11 +23162,16 @@
     "r": "audio/a-child-s-garden-of-verses/030.mp3",
     "d": 67.902,
     "t": "The Lamplighter"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/031.mp3",
+    "d": 53.278,
+    "t": "My Bed is a Boat"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 22.4,
-  "note": "About 39% of the book is recorded so far (through The Lamplighter). One more chapter is added every 12 hours."
+  "size_mb": 23.1,
+  "note": "About 41% of the book is recorded so far (through My Bed is a Boat). One more chapter is added every 12 hours."
  }
 }
