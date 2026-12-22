@@ -22573,11 +22573,16 @@
     "r": "audio/the-woman-in-white/074.mp3",
     "d": 1552.249,
     "t": "The Story Concluded by Walter Hartright, Chapter I"
+   },
+   {
+    "r": "audio/the-woman-in-white/075.mp3",
+    "d": 881.71,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 1497.9,
-  "note": "About 99% of the book is recorded so far (through The Story Concluded by Walter Hartright, Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 1508.6,
+  "note": "About 100% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  }
 }
