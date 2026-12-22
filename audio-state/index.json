@@ -22974,11 +22974,16 @@
     "r": "audio/leaves-of-grass/034.mp3",
     "d": 1431.093,
     "t": "Book XXX: Whispers of Heavenly Death"
+   },
+   {
+    "r": "audio/leaves-of-grass/035.mp3",
+    "d": 898.241,
+    "t": "Book XXXI"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 683.6,
-  "note": "About 84% of the book is recorded so far (through Book XXX: Whispers of Heavenly Death). One more chapter is added every 12 hours."
+  "size_mb": 694.5,
+  "note": "About 85% of the book is recorded so far (through Book XXXI). One more chapter is added every 12 hours."
  }
 }
