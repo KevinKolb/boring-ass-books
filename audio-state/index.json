@@ -22894,11 +22894,16 @@
     "r": "audio/leaves-of-grass/018.mp3",
     "d": 860.113,
     "t": "Book XVI"
+   },
+   {
+    "r": "audio/leaves-of-grass/019.mp3",
+    "d": 1972.917,
+    "t": "Book XVII: Birds of Passage"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 354.0,
-  "note": "About 42% of the book is recorded so far (through Book XVI). One more chapter is added every 12 hours."
+  "size_mb": 377.8,
+  "note": "About 46% of the book is recorded so far (through Book XVII: Birds of Passage). One more chapter is added every 12 hours."
  }
 }
