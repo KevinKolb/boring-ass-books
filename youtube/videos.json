@@ -1103,7 +1103,7 @@
    "relativity-the-special-and-general-theory.mp4"
   ],
   "made": "2026-12-22",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "relativity-the-special-and-general-theory.mp4": {
     "title": "Relativity: The Special and General Theory | Full Audiobook for Sleep | Night crickets",
@@ -1111,11 +1111,12 @@
     "tags": "Relativity: The Special and General Theory, Albert Einstein, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, science, philosophy, short"
    }
   },
-  "download": {
-   "relativity-the-special-and-general-theory.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-relativity-the-special-and-general-theory/relativity-the-special-and-general-theory.mp4",
-   "Relativity-The-Special-and-General-Theory.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-relativity-the-special-and-general-theory/Relativity-The-Special-and-General-Theory.jpg"
+  "thumbnail": "Relativity-The-Special-and-General-Theory.jpg",
+  "youtube_ids": {
+   "relativity-the-special-and-general-theory.mp4": "Fn1_2fUVCOw"
   },
-  "thumbnail": "Relativity-The-Special-and-General-Theory.jpg"
+  "uploaded_on": "2026-12-22",
+  "private": true
  },
  "robinson-crusoe": {
   "computer": "HP_840_G10",
