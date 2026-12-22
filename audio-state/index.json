@@ -23037,11 +23037,16 @@
     "r": "audio/a-child-s-garden-of-verses/005.mp3",
     "d": 17.337,
     "t": "Whole Duty of Children"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/006.mp3",
+    "d": 16.489,
+    "t": "Rain"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 3.4,
-  "note": "About 7% of the book is recorded so far (through Whole Duty of Children). One more chapter is added every 12 hours."
+  "size_mb": 3.7,
+  "note": "About 8% of the book is recorded so far (through Rain). One more chapter is added every 12 hours."
  }
 }
