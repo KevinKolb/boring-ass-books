@@ -73,7 +73,14 @@
    "title": "Every video has its cover as the thumbnail",
    "total": 192,
    "unit": "videos",
-   "problems": []
+   "problems": [
+    {
+     "text": "The thumbnail does not look like the book's cover.",
+     "who": "claude",
+     "url": "https://studio.youtube.com/video/YAHKqw6v684/edit",
+     "book": "The Bhagavad Gita"
+    }
+   ]
   },
   {
    "key": "v_dupes",
@@ -316,7 +323,7 @@
    "title": "Can't sleep? The Story of Doctor Dolittle by Hugh Lofting, read slowly #shorts"
   }
  },
- "checked": "2026-12-22T15:39:02Z",
- "tried": "2026-12-22T15:39:02Z",
+ "checked": "2026-12-22T15:41:17Z",
+ "tried": "2026-12-22T15:41:17Z",
  "error": null
 }
