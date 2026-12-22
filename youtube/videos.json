@@ -2756,7 +2756,7 @@
    "the-woman-in-white-part4.mp4"
   ],
   "made": "2026-12-21",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-woman-in-white-part1.mp4": {
     "title": "The Woman in White (Part 1 of 4) by Wilkie Collins | Audiobook for Sleep | Downpour",
@@ -2779,19 +2779,15 @@
     "tags": "The Woman in White, Wilkie Collins, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, mystery, victorian, long"
    }
   },
-  "download": {
-   "the-woman-in-white-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/the-woman-in-white-part1.mp4",
-   "the-woman-in-white-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/the-woman-in-white-part2.mp4",
-   "the-woman-in-white-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/the-woman-in-white-part3.mp4",
-   "the-woman-in-white-part4.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/the-woman-in-white-part4.mp4",
-   "The-Woman-in-White.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-woman-in-white/The-Woman-in-White.jpg"
-  },
   "thumbnail": "The-Woman-in-White.jpg",
   "youtube_ids": {
    "the-woman-in-white-part1.mp4": "bYS0d-wluHA",
    "the-woman-in-white-part2.mp4": "lX8i6khb-u0",
-   "the-woman-in-white-part3.mp4": "Ikcv8_IzWQw"
-  }
+   "the-woman-in-white-part3.mp4": "Ikcv8_IzWQw",
+   "the-woman-in-white-part4.mp4": "Asq9a6Z12v0"
+  },
+  "uploaded_on": "2026-12-22",
+  "private": true
  },
  "the-wonderful-adventures-of-nils": {
   "computer": "HP_840_G10",
