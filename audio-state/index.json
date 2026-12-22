@@ -23177,11 +23177,16 @@
     "r": "audio/a-child-s-garden-of-verses/033.mp3",
     "d": 40.878,
     "t": "The Swing"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/034.mp3",
+    "d": 16.249,
+    "t": "Time to Rise"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 24.4,
-  "note": "About 43% of the book is recorded so far (through The Swing). One more chapter is added every 12 hours."
+  "size_mb": 24.7,
+  "note": "About 44% of the book is recorded so far (through Time to Rise). One more chapter is added every 12 hours."
  }
 }
