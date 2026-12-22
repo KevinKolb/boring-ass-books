@@ -28,7 +28,7 @@ from yt_site_links import books, first_id
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STUDIO = 'https://studio.youtube.com/video/%s/edit'
-THUMB_MAX = 22      # average color difference (0-255) between YouTube's thumbnail and our cover picture
+THUMB_MAX = 6       # average color difference (0-255) from our cover picture; matching ones measured 1.3 or less (2026-12-22)
 
 
 def load(rel):
