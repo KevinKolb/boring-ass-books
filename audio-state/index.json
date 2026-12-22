@@ -23005,5 +23005,18 @@
   "sd": 47,
   "size_mb": 819.7,
   "note": "Complete recording."
+ },
+ "a-child-s-garden-of-verses": {
+  "parts": [
+   {
+    "r": "audio/a-child-s-garden-of-verses/000.mp3",
+    "d": 76.166,
+    "t": "To Alison Cunningham"
+   }
+  ],
+  "sample": true,
+  "sd": 76,
+  "size_mb": 1.0,
+  "note": "About 2% of the book is recorded so far (through To Alison Cunningham). One more chapter is added every 12 hours."
  }
 }
