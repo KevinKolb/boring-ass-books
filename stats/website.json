@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:27:00Z",
+ "updated": "2026-12-22T06:33:38Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -97,13 +97,13 @@
  ],
  "devices": [
   {
-   "deviceType": "desktop",
-   "views": 410,
-   "visits": 170
+   "deviceType": "mobile",
+   "views": 210,
+   "visits": 140
   },
   {
-   "deviceType": "mobile",
-   "views": 260,
+   "deviceType": "desktop",
+   "views": 450,
    "visits": 120
   }
  ],
