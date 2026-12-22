@@ -23435,11 +23435,16 @@
     "r": "audio/sense-and-sensibility/018.mp3",
     "d": 1479.73,
     "t": "Chapter XIX"
+   },
+   {
+    "r": "audio/sense-and-sensibility/019.mp3",
+    "d": 1176.185,
+    "t": "Chapter XX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 207.0,
-  "note": "About 30% of the book is recorded so far (through Chapter XIX). One more chapter is added every 12 hours."
+  "size_mb": 221.2,
+  "note": "About 34% of the book is recorded so far (through Chapter XX). One more chapter is added every 12 hours."
  }
 }
