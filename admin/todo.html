@@ -30,17 +30,20 @@ label input[disabled]{opacity:.4}
 var REPO='KevinKolb/boring-ass-books',$=function(i){return document.getElementById(i)},PEND=[];
 try{PEND=JSON.parse(localStorage.getItem('bab_todo_pending')||'[]')}catch(e){}
 function savePend(){try{localStorage.setItem('bab_todo_pending',JSON.stringify(PEND))}catch(e){}}
-function item(id,t,n,wait){var lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span'),on=0;
-  cb.type='checkbox';if(id){try{on=localStorage.getItem('adm_'+id)}catch(e){}cb.checked=!!on;
-    cb.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,1):localStorage.removeItem('adm_'+id)}catch(e){}}}else cb.disabled=true;
+function item(id,t,n,wait,url,every){var lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span'),on=0;
+  cb.type='checkbox';if(id){try{on=localStorage.getItem('adm_'+id)}catch(e){}
+    if(on&&every&&Date.now()-on>every*864e5)on=0;   // a repeating to-do comes back after "every" days
+    cb.checked=!!on;
+    cb.onchange=function(){try{this.checked?localStorage.setItem('adm_'+id,every?Date.now():1):localStorage.removeItem('adm_'+id)}catch(e){}}}else cb.disabled=true;
   sp.textContent=t;if(n||wait){var sm=document.createElement('small');sm.textContent=(n||'')+(wait?(n?' · ':'')+'Saving… shows on every device in a minute or two.':'');sp.appendChild(sm)}
+  if(url){var a=document.createElement('a');a.href=url;a.textContent='Open';a.style.marginLeft='8px';sp.insertBefore(a,sp.childNodes[1]||null)}
   lb.appendChild(cb);lb.appendChild(sp);return lb}
 function draw(D){var box=$('lists');box.innerHTML='';var sel=$('adds'),cur=sel.value;sel.innerHTML='';
   var have={};D.sections.forEach(function(s){s.items.forEach(function(it){have[s.name+'\n'+it.t]=1})});
   PEND=PEND.filter(function(p){return !have[p.s+'\n'+p.t]&&Date.now()-p.at<864e5});savePend();
   D.sections.forEach(function(s){var o=document.createElement('option');o.textContent=s.name;sel.appendChild(o);
     var h2=document.createElement('h2');h2.className='sec';h2.textContent=s.name;box.appendChild(h2);
-    var d=document.createElement('div');s.items.forEach(function(it){d.appendChild(item(it.id,it.t,it.n))});
+    var d=document.createElement('div');s.items.forEach(function(it){d.appendChild(item(it.id,it.t,it.n,0,it.url,it.every))});
     PEND.forEach(function(p){if(p.s===s.name)d.appendChild(item('',p.t,p.n,1))});box.appendChild(d)});
   sel.value=cur||'Ideas for later'}
 var DATA=null;

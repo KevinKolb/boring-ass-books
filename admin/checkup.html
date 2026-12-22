@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>YouTube Checklist · BAB Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 8px}
+.run .btn{padding:10px 24px;font-size:16px}
+.ck{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.ck>*{border-top:1px solid var(--line)}.ck>*:first-child{border-top:0}
+.row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px}
+summary.row{list-style:none}summary.row::-webkit-details-marker{display:none}summary.row:hover{background:#8f9bff12}
+.row .i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);border:1px solid var(--line2);color:var(--mute)}
+.row .i.ok{border-color:#7fd6a866;color:var(--good)}.row .i.you{border-color:var(--red);color:var(--red)}.row .i.wait{border-color:var(--gold);color:var(--gold)}
+.row .t{flex:1;min-width:0}.row .t small{display:block;color:var(--mute);font-size:13px}
+.row .n{flex:none;color:var(--mute);font-size:13px;white-space:nowrap;padding-top:2px}.row .n.you{color:var(--red)}.row .n.wait{color:var(--gold)}
+.row input{width:24px;height:24px;margin:0;accent-color:var(--gold);flex:none}
+label.row{cursor:pointer}
+ul.p{list-style:none;margin:0;padding:0 14px 12px 50px}
+ul.p li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}ul.p b{font-weight:600}
+.who{font-size:12.5px;color:var(--mute);margin-left:4px}.who.you{color:var(--red)}.who.auto{color:var(--gold)}
+@media(max-width:600px){ul.p{padding-left:14px}}
+</style></head><body><main>
+<nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a href="/admin/">← BAB Admin</a></nav>
+<h1>YouTube Checklist</h1>
+<p class="sub">Checks that every video, Short and playlist is in order. Run it once a week. It only looks and changes nothing.</p>
+<div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> The Run button starts a job on GitHub, so it needs a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off" aria-label="GitHub key"><button class="btn">Save key</button></div></div>
+<div class="run"><button class="btn primary" id="run">Run checklist</button><span class="small" id="msg" role="status"></span></div>
+<p class="sub status" id="upd" style="margin:0 0 18px">Loading…</p>
+<div class="err" id="err"></div>
+<div id="out"></div>
+<h2 class="sec">By hand</h2>
+<p class="small" style="margin:0 0 8px">YouTube doesn't report these, so look yourself and tick them off. The ticks clear after each new run.</p>
+<div class="ck" id="hand"></div>
+</main>
+<script>
+var REPO='KevinKolb/boring-ass-books',RAW='https://raw.githubusercontent.com/'+REPO+'/main/',CH='https://studio.youtube.com/channel/UCsevdCJ7hG1p_exXjerfqgA/',D=null,OPEN={};
+var WHO={you:'Needs you',auto:'Fixes itself',claude:'Ask Claude'};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function when(t){return new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function load(){return fetch(RAW+'youtube/checkup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function draw(){
+  var C=D.checks||[],you=0,auto=0,h='',g='',n=0;
+  C.forEach(function(c){c.problems.forEach(function(p){if(p.who==='auto')auto++;else you++})});
+  $('upd').textContent=D.checked?'Last run '+when(D.checked)+'. '+(you?you+(you===1?' thing needs':' things need')+' fixing':'Nothing needs you')+(auto?', '+auto+(auto===1?' fixes itself.':' fix themselves.'):'.'):'Not run yet.';
+  $('err').textContent=D.error||'';
+  C.forEach(function(c){
+    if(c.group!==g){h+=(g?'</div>':'')+'<h2 class="sec">'+esc(c.group)+'</h2><div class="ck">';g=c.group}
+    n++;var P=c.problems,bad=P.some(function(p){return p.who!=='auto'}),k=!P.length?'ok':bad?'you':'wait';
+    var row='<span class="i '+k+'" aria-hidden="true">'+(k==='ok'?'✓':k==='you'?'!':'…')+'</span><span class="t">'+n+'. '+esc(c.title)+'<small>'+Number(c.total).toLocaleString()+' '+esc(c.unit)+' checked</small></span><span class="n '+k+'">'+(P.length?P.length+(bad?' to fix':' waiting'):'All good')+'</span>';
+    h+=P.length?'<details data-k="'+esc(c.key)+'"'+((c.key in OPEN?OPEN[c.key]:bad)?' open':'')+'><summary class="row">'+row+'</summary><ul class="p">'+P.map(function(p){
+      return'<li>'+(p.url?'<a href="'+esc(p.url)+'"'+(p.url[0]==='/'?'':' target="_blank" rel="noopener"')+'>'+esc(p.book)+'</a>':'<b>'+esc(p.book)+'</b>')+': '+esc(p.text)+' <span class="who '+p.who+'">'+WHO[p.who]+'</span></li>'}).join('')+'</ul></details>':'<div class="row">'+row+'</div>'});
+  $('out').innerHTML=h+(g?'</div>':'');
+  document.querySelectorAll('details[data-k]').forEach(function(d){d.ontoggle=function(){OPEN[d.dataset.k]=d.open}});
+  var N=D.newest||{},H=[['claims','No copyright claims','In Studio, look for "Copyright" in the Restrictions column.',CH+'videos/upload'],
+    ['plays','The newest video plays',N.video&&N.video.title,N.video&&'https://youtu.be/'+N.video.id],
+    ['related','The newest Short\'s Related video opens the right book',N.short&&N.short.title,N.short&&'https://www.youtube.com/shorts/'+N.short.id]],T={};
+  try{T=JSON.parse(localStorage.getItem('bab_checkup')||'{}')}catch(e){}if(T.run!==D.checked)T={run:D.checked};
+  $('hand').innerHTML=H.map(function(x){n++;return'<label class="row"><input type="checkbox" data-h="'+x[0]+'"'+(T[x[0]]?' checked':'')+'><span class="t">'+n+'. '+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span>'+(x[3]?'<a class="n" style="color:var(--gold)" href="'+esc(x[3])+'" target="_blank" rel="noopener">Open ↗</a>':'')+'</label>'}).join('');
+  document.querySelectorAll('[data-h]').forEach(function(b){b.onchange=function(){T[b.dataset.h]=b.checked;try{localStorage.setItem('bab_checkup',JSON.stringify(T))}catch(e){}}});
+}
+load().then(function(d){D=d;draw()}).catch(function(){$('upd').textContent='Could not load the last results. Reload the page to try again.'});
+
+// Run: starts the "YouTube checkup" workflow with the GitHub key saved on this device (same key on every admin page).
+function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
+function run(){var b=$('run'),m=$('msg'),was=D&&D.tried;b.disabled=true;m.textContent='Starting…';
+  fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/youtube-checkup.yml/dispatches',{method:'POST',
+    headers:{'Authorization':'Bearer '+ghTok(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:'main'})})
+  .then(function(r){if(!r.ok){var e=new Error(r.status);e.status=r.status;throw e}
+    m.textContent='Checking the channel. This takes a couple of minutes.';var n=0,t=setInterval(function(){n++;
+      load().then(function(d){if(d.tried!==was){clearInterval(t);D=d;OPEN={};draw();b.disabled=false;m.textContent=d.error?'':'Done ✓'}}).catch(function(){});
+      if(n>=40){clearInterval(t);b.disabled=false;m.textContent='Still working. Reload the page in a few minutes.'}},10000)})
+  .catch(function(e){b.disabled=false;if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}m.textContent='That GitHub key did not work. Paste a new one.';$('keybox').hidden=false}else m.textContent='Could not reach GitHub. Try again in a moment.'})}
+$('run').onclick=function(){if(ghTok())run();else{$('keybox').hidden=false;$('keybox').querySelector('input').focus()}};
+$('keybox').querySelector('button').onclick=function(){var v=$('keybox').querySelector('input').value.trim();if(!v)return;try{localStorage.setItem('bab_gh',v)}catch(x){}$('keybox').hidden=true;run()};
+</script>
+</body></html>

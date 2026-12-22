@@ -1,0 +1,45 @@
+# Looks over every video, Short and playlist on the channel and writes the result to youtube/checkup.json
+# (tools/yt_checkup.py). Only looks, changes nothing on YouTube. Runs only when asked: the Run checkup
+# button on admin/checkup.html, or Actions -> "YouTube checkup" -> Run workflow.
+# Uses the same secrets as "YouTube upload (private)": YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+name: YouTube checkup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: youtube-checkup
+  cancel-in-progress: false
+jobs:
+  checkup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /youtube/
+            /index.html
+            /audio-state/index.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Check the channel and save the result
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git config user.name "YouTube checkup"; git config user.email "audio@boringassbooks.com"
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+          python3 tools/yt_checkup.py --out /tmp/checkup.json
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            cp /tmp/checkup.json youtube/checkup.json
+            git add youtube/checkup.json
+            git commit -q -m "YouTube checkup"
+            if git push -q origin HEAD:main; then [ ! -f /tmp/checkup.json.failed ]; exit; fi
+            echo "push raced another commit, retrying"; sleep $((i * 7))
+          done
+          exit 1
