@@ -23107,11 +23107,16 @@
     "r": "audio/a-child-s-garden-of-verses/019.mp3",
     "d": 30.675,
     "t": "System"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/020.mp3",
+    "d": 61.801,
+    "t": "A Good Boy"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 13.4,
-  "note": "About 23% of the book is recorded so far (through System). One more chapter is added every 12 hours."
+  "size_mb": 14.2,
+  "note": "About 25% of the book is recorded so far (through A Good Boy). One more chapter is added every 12 hours."
  }
 }
