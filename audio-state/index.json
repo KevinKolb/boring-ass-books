@@ -23092,11 +23092,16 @@
     "r": "audio/a-child-s-garden-of-verses/016.mp3",
     "d": 60.041,
     "t": "The Land of Counterpane"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/017.mp3",
+    "d": 57.657,
+    "t": "The Land of Nod"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 10.9,
-  "note": "About 19% of the book is recorded so far (through The Land of Counterpane). One more chapter is added every 12 hours."
+  "size_mb": 11.7,
+  "note": "About 21% of the book is recorded so far (through The Land of Nod). One more chapter is added every 12 hours."
  }
 }
