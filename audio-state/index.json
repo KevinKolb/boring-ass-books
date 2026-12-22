@@ -23097,11 +23097,16 @@
     "r": "audio/a-child-s-garden-of-verses/017.mp3",
     "d": 57.657,
     "t": "The Land of Nod"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/018.mp3",
+    "d": 88.921,
+    "t": "My Shadow"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 11.7,
-  "note": "About 21% of the book is recorded so far (through The Land of Nod). One more chapter is added every 12 hours."
+  "size_mb": 12.9,
+  "note": "About 22% of the book is recorded so far (through My Shadow). One more chapter is added every 12 hours."
  }
 }
