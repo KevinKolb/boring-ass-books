@@ -23282,11 +23282,16 @@
     "r": "audio/a-child-s-garden-of-verses/054.mp3",
     "d": 73.267,
     "t": "Summer Sun"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/055.mp3",
+    "d": 108.467,
+    "t": "The Dumb Soldier"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 46.7,
-  "note": "About 84% of the book is recorded so far (through Summer Sun). One more chapter is added every 12 hours."
+  "size_mb": 48.1,
+  "note": "About 88% of the book is recorded so far (through The Dumb Soldier). One more chapter is added every 12 hours."
  }
 }
