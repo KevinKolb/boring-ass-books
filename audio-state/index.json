@@ -22601,11 +22601,16 @@
     "r": "audio/relativity-the-special-and-general-theory/001.mp3",
     "d": 37.369,
     "t": "Note to the Third Edition"
+   },
+   {
+    "r": "audio/relativity-the-special-and-general-theory/002.mp3",
+    "d": 8.382,
+    "t": "Part I"
    }
   ],
   "sample": true,
   "sd": 152,
-  "size_mb": 2.4,
-  "note": "About 1% of the book is recorded so far (through Note to the Third Edition). One more chapter is added every 12 hours."
+  "size_mb": 2.6,
+  "note": "About 1% of the book is recorded so far (through Part I). One more chapter is added every 12 hours."
  }
 }
