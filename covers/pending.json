@@ -1,5 +1,65 @@
 [
  {
+  "t": "The Lost World",
+  "a": "Arthur Conan Doyle",
+  "slug": "the-lost-world",
+  "info": "1912. Adventure novel",
+  "pitch": "A very loud professor insists there are dinosaurs on a plateau in South America, and four men go to check. There are, but first comes a long, soothing trip up the Amazon.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Lost-World_139/master/139.txt",
+  "scene": "",
+  "date": "2026-12-22",
+  "status": "suggested",
+  "text": "covers/texts/the-lost-world.txt"
+ },
+ {
+  "t": "The Tale of Genji",
+  "a": "Murasaki Shikibu",
+  "slug": "the-tale-of-genji",
+  "info": "c. 1010, translated by Arthur Waley, 1925. Novel, Japan",
+  "pitch": "A handsome prince drifts around the Japanese court a thousand years ago, falling in love and exchanging tasteful poems about it. This is the first part, and nobody in it is in any hurry.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Tale-of-Genji_66057/master/66057-0.txt",
+  "scene": "",
+  "date": "2026-12-22",
+  "status": "suggested",
+  "text": "covers/texts/the-tale-of-genji.txt"
+ },
+ {
+  "t": "On the Origin of Species",
+  "a": "Charles Darwin",
+  "slug": "on-the-origin-of-species",
+  "info": "1859. Science, nature",
+  "pitch": "The book that changed how we see all of life, and it opens with a great deal about pigeons. Darwin is calm, thorough and never skips an example.",
+  "src": "https://raw.githubusercontent.com/GITenberg/On-the-Origin-of-Species-By-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Rac__1228/master/1228.txt",
+  "scene": "",
+  "date": "2026-12-22",
+  "status": "suggested",
+  "text": "covers/texts/on-the-origin-of-species.txt"
+ },
+ {
+  "t": "The Secret Adversary",
+  "a": "Agatha Christie",
+  "slug": "the-secret-adversary",
+  "info": "1922. Mystery",
+  "pitch": "Tommy and Tuppence are young, broke and bored, so they advertise themselves as adventurers for hire. Spies turn up, and so does quite a lot of tea.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Secret-Adversary_1155/master/1155.txt",
+  "scene": "",
+  "date": "2026-12-22",
+  "status": "suggested",
+  "text": "covers/texts/the-secret-adversary.txt"
+ },
+ {
+  "t": "Farthest North",
+  "a": "Fridtjof Nansen",
+  "slug": "farthest-north",
+  "info": "1897. Travel, diary",
+  "pitch": "A Norwegian explorer freezes his ship into the Arctic ice on purpose and waits to see where it drifts. This first volume is mostly snow, northern lights and dinner.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Farthest-North--13-Vol.-I_30197/master/30197.txt",
+  "scene": "",
+  "date": "2026-12-22",
+  "status": "suggested",
+  "text": "covers/texts/farthest-north.txt"
+ },
+ {
   "t": "Wake-Robin",
   "a": "John Burroughs",
   "slug": "wake-robin",
