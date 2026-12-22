@@ -1,6 +1,19 @@
 {
- "note": "To-do list for /admin/todo.html. The page adds items through the \"To-do add\" workflow (tools/todo_add.py). Item ids never change, so checkmarks saved in a browser stay on the right item.",
+ "note": "To-do list for /admin/todo.html. The page adds items through the \"To-do add\" workflow (tools/todo_add.py). Item ids never change, so checkmarks saved in a browser stay on the right item. An item with \"every\" (days) unticks itself that many days after it was ticked; \"url\" adds an Open link.",
  "sections": [
+  {
+   "id": "w1",
+   "name": "Every week",
+   "items": [
+    {
+     "id": "w10",
+     "t": "Run YouTube Checklist",
+     "n": "Tap Run, then fix anything marked \"Needs you\". Unticks itself after a week.",
+     "url": "/admin/checkup.html",
+     "every": 7
+    }
+   ]
+  },
   {
    "id": "l3",
    "name": "Site",
