@@ -23212,11 +23212,16 @@
     "r": "audio/a-child-s-garden-of-verses/040.mp3",
     "d": 58.974,
     "t": "Farewell to the Farm"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/041.mp3",
+    "d": 156.867,
+    "t": "North-West Passage"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 29.5,
-  "note": "About 53% of the book is recorded so far (through Farewell to the Farm). One more chapter is added every 12 hours."
+  "size_mb": 31.5,
+  "note": "About 57% of the book is recorded so far (through North-West Passage). One more chapter is added every 12 hours."
  }
 }
