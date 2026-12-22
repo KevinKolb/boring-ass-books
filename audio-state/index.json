@@ -23187,11 +23187,16 @@
     "r": "audio/a-child-s-garden-of-verses/035.mp3",
     "d": 67.785,
     "t": "Looking-Glass River"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/036.mp3",
+    "d": 24.174,
+    "t": "Fairy Bread"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 25.6,
-  "note": "About 46% of the book is recorded so far (through Looking-Glass River). One more chapter is added every 12 hours."
+  "size_mb": 26.0,
+  "note": "About 47% of the book is recorded so far (through Fairy Bread). One more chapter is added every 12 hours."
  }
 }
