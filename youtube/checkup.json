@@ -1,0 +1,322 @@
+{
+ "checks": [
+  {
+   "key": "v_up",
+   "group": "Videos",
+   "title": "Every finished book is on YouTube, with all its parts",
+   "total": 109,
+   "unit": "books",
+   "problems": [
+    {
+     "text": "Fully recorded, but its video is not made yet. A farm makes it.",
+     "who": "auto",
+     "url": "/admin/farms.html",
+     "book": "Leaves of Grass"
+    }
+   ]
+  },
+  {
+   "key": "v_public",
+   "group": "Videos",
+   "title": "Every video is public",
+   "total": 192,
+   "unit": "videos",
+   "problems": []
+  },
+  {
+   "key": "v_ok",
+   "group": "Videos",
+   "title": "Every video processed properly, is full length and is not blocked or age-restricted",
+   "total": 192,
+   "unit": "videos",
+   "problems": []
+  },
+  {
+   "key": "v_title",
+   "group": "Videos",
+   "title": "Titles are right (\"Full Audiobook\", or \"Part 1 of 2\")",
+   "total": 192,
+   "unit": "videos",
+   "problems": [
+    {
+     "text": "Title does not say \"Full Audiobook\": \"Alice's Adventures in Wonderland by Lewis Carroll | Audiobook for Sleep | Thunderstorm | Blk Scrn\"",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/cUei16DsH4M/edit",
+     "book": "Alice’s Adventures in Wonderland"
+    },
+    {
+     "text": "Title does not say \"Full Audiobook\": \"The Night Before Christmas and Other Popular Stories for Children | Audiobk for Sleep | Brown noise\"",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/zb5r-4VqkJo/edit",
+     "book": "The Night Before Christmas and Other Popular Stories for Children"
+    }
+   ]
+  },
+  {
+   "key": "v_desc",
+   "group": "Videos",
+   "title": "Descriptions link to the book's page and never say \"free\"",
+   "total": 192,
+   "unit": "videos",
+   "problems": [
+    {
+     "text": "No link to the book's page in the description.",
+     "who": "claude",
+     "url": "https://studio.youtube.com/video/WPuSN4nkKoY/edit",
+     "book": "Anne of Green Gables, part 2"
+    }
+   ]
+  },
+  {
+   "key": "v_thumb",
+   "group": "Videos",
+   "title": "Every video has its cover as the thumbnail",
+   "total": 192,
+   "unit": "videos",
+   "problems": []
+  },
+  {
+   "key": "v_dupes",
+   "group": "Videos",
+   "title": "No duplicates or old copies on the channel",
+   "total": 300,
+   "unit": "uploads",
+   "problems": [
+    {
+     "text": "Not the current upload of any book, so probably an old copy. Delete it if you don't want it.",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/wyWkvRqdAQM/edit",
+     "book": "The Story of the Other Wise Man | Audiobook for Sleep | Deep hum"
+    }
+   ]
+  },
+  {
+   "key": "s_up",
+   "group": "Shorts",
+   "title": "Every book with a video has its Short",
+   "total": 108,
+   "unit": "books",
+   "problems": [
+    {
+     "text": "Its Short is made but not on YouTube yet. It goes up in a nightly run.",
+     "who": "auto",
+     "url": "",
+     "book": "Relativity: The Special and General Theory"
+    }
+   ]
+  },
+  {
+   "key": "s_public",
+   "group": "Shorts",
+   "title": "Every Short is public",
+   "total": 107,
+   "unit": "Shorts",
+   "problems": [
+    {
+     "text": "Still private. Set its Related video first, then make it Public.",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/_BLHadjhx1k/edit",
+     "book": "Emma"
+    },
+    {
+     "text": "Still private. Set its Related video first, then make it Public.",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/0KIexXHoxwk/edit",
+     "book": "The Woman in White"
+    }
+   ]
+  },
+  {
+   "key": "s_related",
+   "group": "Shorts",
+   "title": "Every Short has its Related video set (from our records)",
+   "total": 107,
+   "unit": "Shorts",
+   "problems": [
+    {
+     "text": "Set Related video to the full book (Part 1), then tap Done on BAB Admin.",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/_BLHadjhx1k/edit",
+     "book": "Emma"
+    },
+    {
+     "text": "Set Related video to the full book (Part 1), then tap Done on BAB Admin.",
+     "who": "you",
+     "url": "https://studio.youtube.com/video/0KIexXHoxwk/edit",
+     "book": "The Woman in White"
+    }
+   ]
+  },
+  {
+   "key": "s_sound",
+   "group": "Shorts",
+   "title": "Every Short uses the same background sound as its video",
+   "total": 107,
+   "unit": "Shorts",
+   "problems": []
+  },
+  {
+   "key": "s_text",
+   "group": "Shorts",
+   "title": "Every Short links to the website and never says \"free\"",
+   "total": 107,
+   "unit": "Shorts",
+   "problems": []
+  },
+  {
+   "key": "p_sound",
+   "group": "Playlists",
+   "title": "Every video is in its background sound's playlist",
+   "total": 192,
+   "unit": "videos",
+   "problems": []
+  },
+  {
+   "key": "p_book",
+   "group": "Playlists",
+   "title": "Every book has its own playlist, with its parts in order",
+   "total": 108,
+   "unit": "books",
+   "problems": [
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "The Velveteen Rabbit"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "The War of the Worlds"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "The Wind in the Willows"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "The Woman in White"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "The Wonderful Wizard of Oz"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "Three Men in a Boat"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "Through the Looking-Glass"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "Travels with a Donkey in the Cevennes"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "Treasure Island"
+    },
+    {
+     "text": "No playlist yet. The nightly run makes it (YouTube allows about 12 new ones a day).",
+     "who": "auto",
+     "url": "",
+     "book": "Winnie-the-Pooh"
+    }
+   ]
+  },
+  {
+   "key": "p_shorts",
+   "group": "Playlists",
+   "title": "Every Short is in \"Can't Sleep? Try a Boring Book\"",
+   "total": 107,
+   "unit": "Shorts",
+   "problems": []
+  },
+  {
+   "key": "p_clean",
+   "group": "Playlists",
+   "title": "Nothing is listed twice, deleted or in the wrong playlist",
+   "total": 481,
+   "unit": "playlist entries",
+   "problems": [
+    {
+     "text": "3 entries for videos that were deleted. Viewers don't see them.",
+     "who": "claude",
+     "url": "https://www.youtube.com/playlist?list=PLTMIkXvKyebw",
+     "book": "Can't Sleep? Try a Boring Book"
+    }
+   ]
+  },
+  {
+   "key": "p_public",
+   "group": "Playlists",
+   "title": "Every playlist is public, has videos and never says \"free\"",
+   "total": 114,
+   "unit": "playlists",
+   "problems": []
+  },
+  {
+   "key": "x_lang",
+   "group": "Settings and website",
+   "title": "Language is English (US), not \"made for kids\", AI-use label answered",
+   "total": 299,
+   "unit": "videos and Shorts",
+   "problems": []
+  },
+  {
+   "key": "x_site",
+   "group": "Settings and website",
+   "title": "Every public video is linked from its book page, and the link goes to the right video",
+   "total": 108,
+   "unit": "books",
+   "problems": [
+    {
+     "text": "Public, but not on the book page yet. The nightly run adds the link.",
+     "who": "auto",
+     "url": "https://boringassbooks.com/books/the-woman-in-white/",
+     "book": "The Woman in White"
+    },
+    {
+     "text": "Public, but not on the book page yet. The nightly run adds the link.",
+     "who": "auto",
+     "url": "https://boringassbooks.com/books/relativity-the-special-and-general-theory/",
+     "book": "Relativity: The Special and General Theory"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "videos": 192,
+  "shorts": 107,
+  "playlists": 114
+ },
+ "newest": {
+  "video": {
+   "id": "UqvVTIkTYcY",
+   "title": "Emma (Part 2 of 2) by Jane Austen | Audiobook for Sleep | Outer Space"
+  },
+  "short": {
+   "id": "EefvRJMRPww",
+   "title": "Can't sleep? The Story of Doctor Dolittle by Hugh Lofting, read slowly #shorts"
+  }
+ },
+ "checked": "2026-12-22T15:39:02Z",
+ "tried": "2026-12-22T15:39:02Z",
+ "error": null
+}
