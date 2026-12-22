@@ -23062,11 +23062,16 @@
     "r": "audio/a-child-s-garden-of-verses/010.mp3",
     "d": 131.078,
     "t": "Travel"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/011.mp3",
+    "d": 27.513,
+    "t": "Singing"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 7.8,
-  "note": "About 12% of the book is recorded so far (through Travel). One more chapter is added every 12 hours."
+  "size_mb": 8.2,
+  "note": "About 13% of the book is recorded so far (through Singing). One more chapter is added every 12 hours."
  }
 }
