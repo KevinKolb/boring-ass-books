@@ -22869,11 +22869,16 @@
     "r": "audio/leaves-of-grass/013.mp3",
     "d": 1051.718,
     "t": "Book XI"
+   },
+   {
+    "r": "audio/leaves-of-grass/014.mp3",
+    "d": 1618.446,
+    "t": "Book XII"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 286.0,
-  "note": "About 35% of the book is recorded so far (through Book XI). One more chapter is added every 12 hours."
+  "size_mb": 305.5,
+  "note": "About 37% of the book is recorded so far (through Book XII). One more chapter is added every 12 hours."
  }
 }
