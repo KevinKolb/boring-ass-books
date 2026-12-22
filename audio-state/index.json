@@ -23197,11 +23197,16 @@
     "r": "audio/a-child-s-garden-of-verses/037.mp3",
     "d": 63.769,
     "t": "From a Railway Carriage"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/038.mp3",
+    "d": 70.851,
+    "t": "Winter-Time"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 26.9,
-  "note": "About 47% of the book is recorded so far (through From a Railway Carriage). One more chapter is added every 12 hours."
+  "size_mb": 27.9,
+  "note": "About 49% of the book is recorded so far (through Winter-Time). One more chapter is added every 12 hours."
  }
 }
