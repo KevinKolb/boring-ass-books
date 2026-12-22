@@ -23312,11 +23312,16 @@
     "r": "audio/a-child-s-garden-of-verses/060.mp3",
     "d": 17.534,
     "t": "To My Mother"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/061.mp3",
+    "d": 17.763,
+    "t": "To Auntie"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 51.5,
-  "note": "About 95% of the book is recorded so far (through To My Mother). One more chapter is added every 12 hours."
+  "size_mb": 51.8,
+  "note": "About 96% of the book is recorded so far (through To Auntie). One more chapter is added every 12 hours."
  }
 }
