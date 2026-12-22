@@ -23167,11 +23167,16 @@
     "r": "audio/a-child-s-garden-of-verses/031.mp3",
     "d": 53.278,
     "t": "My Bed is a Boat"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/032.mp3",
+    "d": 52.201,
+    "t": "The Moon"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 23.1,
-  "note": "About 41% of the book is recorded so far (through My Bed is a Boat). One more chapter is added every 12 hours."
+  "size_mb": 23.8,
+  "note": "About 42% of the book is recorded so far (through The Moon). One more chapter is added every 12 hours."
  }
 }
