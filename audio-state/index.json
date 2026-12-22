@@ -23102,11 +23102,16 @@
     "r": "audio/a-child-s-garden-of-verses/018.mp3",
     "d": 88.921,
     "t": "My Shadow"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/019.mp3",
+    "d": 30.675,
+    "t": "System"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 12.9,
-  "note": "About 22% of the book is recorded so far (through My Shadow). One more chapter is added every 12 hours."
+  "size_mb": 13.4,
+  "note": "About 23% of the book is recorded so far (through System). One more chapter is added every 12 hours."
  }
 }
