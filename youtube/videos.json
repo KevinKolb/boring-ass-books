@@ -1116,7 +1116,8 @@
    "relativity-the-special-and-general-theory.mp4": "Fn1_2fUVCOw"
   },
   "uploaded_on": "2026-12-22",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "robinson-crusoe": {
   "computer": "HP_840_G10",
@@ -2446,7 +2447,8 @@
    "the-prophet.mp4": "-7cdkVhvq_g"
   },
   "uploaded_on": "2026-12-15",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-railway-children": {
   "computer": "HP_840_G10",
@@ -2469,7 +2471,8 @@
    "the-railway-children.mp4": "6gGsib0RutU"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-rime-of-the-ancient-mariner": {
   "computer": "HP_840_G10",
@@ -2492,7 +2495,8 @@
    "the-rime-of-the-ancient-mariner.mp4": "xLoISo8RukU"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-scarlet-letter": {
   "computer": "HP_840_G10",
@@ -2546,7 +2550,8 @@
    "the-science-of-getting-rich.mp4": "SWxG73G-7d0"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-secret-garden": {
   "computer": "HP_840_G10",
@@ -2569,7 +2574,8 @@
    "the-secret-garden.mp4": "p5Z8mDcIGoo"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-story-of-doctor-dolittle": {
   "computer": "KevinsSurface",
@@ -2592,7 +2598,8 @@
    "the-story-of-doctor-dolittle.mp4": "8HbP-CRwJ9w"
   },
   "uploaded_on": "2026-12-21",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-story-of-the-other-wise-man": {
   "computer": "KevinsSurface",
@@ -2615,7 +2622,8 @@
    "the-story-of-the-other-wise-man.mp4": "YPAOBMcyd4o"
   },
   "uploaded_on": "2026-12-16",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-strange-case-of-dr-jekyll-and-mr-hyde": {
   "computer": "elitebook0001",
@@ -2638,7 +2646,8 @@
    "the-strange-case-of-dr-jekyll-and-mr-hyde.mp4": "EaAtC-wxRTc"
   },
   "uploaded_on": "2026-12-11",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-time-machine": {
   "computer": "elitebook0001",
@@ -2660,7 +2669,8 @@
   "uploaded_on": "2026-12-10",
   "youtube_ids": {
    "the-time-machine.mp4": "UVOx_bP-1yc"
-  }
+  },
+  "playlist": true
  },
  "the-velveteen-rabbit": {
   "computer": "KevinsSurface",
