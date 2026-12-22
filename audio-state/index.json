@@ -22954,11 +22954,16 @@
     "r": "audio/leaves-of-grass/030.mp3",
     "d": 1325.522,
     "t": "Book XXVI"
+   },
+   {
+    "r": "audio/leaves-of-grass/031.mp3",
+    "d": 328.734,
+    "t": "Book XXVII"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 636.7,
-  "note": "About 77% of the book is recorded so far (through Book XXVI). One more chapter is added every 12 hours."
+  "size_mb": 640.8,
+  "note": "About 77% of the book is recorded so far (through Book XXVII). One more chapter is added every 12 hours."
  }
 }
