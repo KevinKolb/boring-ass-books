@@ -22914,11 +22914,16 @@
     "r": "audio/leaves-of-grass/022.mp3",
     "d": 1469.571,
     "t": "Book XX: By the Roadside"
+   },
+   {
+    "r": "audio/leaves-of-grass/023.mp3",
+    "d": 3277.435,
+    "t": "Book XXI: Drum-Taps"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 427.3,
-  "note": "About 53% of the book is recorded so far (through Book XX: By the Roadside). One more chapter is added every 12 hours."
+  "size_mb": 466.7,
+  "note": "About 56% of the book is recorded so far (through Book XXI: Drum-Taps). One more chapter is added every 12 hours."
  }
 }
