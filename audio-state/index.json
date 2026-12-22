@@ -23112,11 +23112,16 @@
     "r": "audio/a-child-s-garden-of-verses/020.mp3",
     "d": 61.801,
     "t": "A Good Boy"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/021.mp3",
+    "d": 70.702,
+    "t": "Escape at Bedtime"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 14.2,
-  "note": "About 25% of the book is recorded so far (through A Good Boy). One more chapter is added every 12 hours."
+  "size_mb": 15.2,
+  "note": "About 26% of the book is recorded so far (through Escape at Bedtime). One more chapter is added every 12 hours."
  }
 }
