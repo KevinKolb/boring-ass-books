@@ -23172,11 +23172,16 @@
     "r": "audio/a-child-s-garden-of-verses/032.mp3",
     "d": 52.201,
     "t": "The Moon"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/033.mp3",
+    "d": 40.878,
+    "t": "The Swing"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 23.8,
-  "note": "About 42% of the book is recorded so far (through The Moon). One more chapter is added every 12 hours."
+  "size_mb": 24.4,
+  "note": "About 43% of the book is recorded so far (through The Swing). One more chapter is added every 12 hours."
  }
 }
