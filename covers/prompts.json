@@ -777,6 +777,27 @@
    "scene": "Barton Cottage in Devonshire at dusk in early September, as Jane Austen describes it on the day the Dashwoods arrive: a small, compact, regular house, not many years built and in good repair, with a tiled roof; as the text says, its window shutters are NOT painted green and its walls are NOT covered with honeysuckle. A plain central entrance with a sitting-room window on each side. High hills rise immediately behind and close on each side, some open grassy downs, others cultivated and wooded; in front the land falls away into a long, wide valley reaching into the country beyond. No people: one window glows softly where the family has just lit a candle. Calm, hopeful, a little wistful. Palette: soft blue-grey dusk, muted greens, a band of pale rose light along the far hills.",
    "src": "new",
    "date": "2026-12-21"
+  },
+  "the-phantom-of-the-opera": {
+   "t": "The Phantom of the Opera",
+   "a": "Gaston Leroux",
+   "scene": "The underground lake far below the Paris Opera, as Christine describes it: leaden water stretching away into the darkness under great stone vaults and pillars, a faint bluish light, and one small empty rowing boat tied to an iron ring at the stone wharf. A few lamps glow on the walls and lie in long reflections on the still water. No people. Palette: deep teal and black, warm amber lamplight. Hushed, mysterious, not frightening.",
+   "src": "new",
+   "date": "2026-12-22"
+  },
+  "the-federalist-papers": {
+   "t": "The Federalist Papers",
+   "a": "Alexander Hamilton, James Madison and John Jay",
+   "scene": "An American merchant sailing ship of the 1780s at dusk, from Federalist No. 11, which argues for the Union's commerce and a navy: a wooden two-masted trading vessel with bales on deck, sails catching the last light, leaving a calm harbor between low rocky headlands, with one more sail far off on the horizon. No people, no flags. Palette: slate-blue evening sky, a band of orange and rose at the horizon, dark still water.",
+   "src": "new",
+   "date": "2026-12-22"
+  },
+  "the-red-house-mystery": {
+   "t": "The Red House Mystery",
+   "a": "A. A. Milne",
+   "scene": "The bowling-green behind the Red House at nightfall: a smooth square of close-cut grass, set round with a low bank and thick shrubs in flower, with part of the old red-brick house, its chimneys and one window showing above the bushes. No people. Palette: violet-blue dusk sky with a little rose near the horizon, deep greens, soft light lingering on the grass. Quiet, a little secretive.",
+   "src": "new",
+   "date": "2026-12-22"
   }
  }
 }
