@@ -22568,11 +22568,16 @@
     "r": "audio/the-woman-in-white/073.mp3",
     "d": 3153.086,
     "t": "The Story Continued by Isidor, Ottavio, Baldassare Fosco"
+   },
+   {
+    "r": "audio/the-woman-in-white/074.mp3",
+    "d": 1552.249,
+    "t": "The Story Concluded by Walter Hartright, Chapter I"
    }
   ],
   "sample": true,
   "sd": 188,
-  "size_mb": 1479.2,
-  "note": "About 98% of the book is recorded so far (through The Story Continued by Isidor, Ottavio, Baldassare Fosco). One more chapter is added every 12 hours."
+  "size_mb": 1497.9,
+  "note": "About 99% of the book is recorded so far (through The Story Concluded by Walter Hartright, Chapter I). One more chapter is added every 12 hours."
  }
 }
