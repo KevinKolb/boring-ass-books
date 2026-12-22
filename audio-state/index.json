@@ -23237,11 +23237,16 @@
     "r": "audio/a-child-s-garden-of-verses/045.mp3",
     "d": 63.694,
     "t": "Picture-Books in Winter"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/046.mp3",
+    "d": 77.011,
+    "t": "My Treasures"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 35.8,
-  "note": "About 64% of the book is recorded so far (through Picture-Books in Winter). One more chapter is added every 12 hours."
+  "size_mb": 36.8,
+  "note": "About 66% of the book is recorded so far (through My Treasures). One more chapter is added every 12 hours."
  }
 }
