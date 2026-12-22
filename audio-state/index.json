@@ -23252,11 +23252,16 @@
     "r": "audio/a-child-s-garden-of-verses/048.mp3",
     "d": 83.577,
     "t": "The Land of Story-Books"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/049.mp3",
+    "d": 68.51,
+    "t": "Armies in the Fire"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 39.2,
-  "note": "About 70% of the book is recorded so far (through The Land of Story-Books). One more chapter is added every 12 hours."
+  "size_mb": 40.1,
+  "note": "About 72% of the book is recorded so far (through Armies in the Fire). One more chapter is added every 12 hours."
  }
 }
