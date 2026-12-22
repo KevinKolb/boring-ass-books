@@ -23272,11 +23272,16 @@
     "r": "audio/a-child-s-garden-of-verses/052.mp3",
     "d": 76.297,
     "t": "Nest Eggs"
+   },
+   {
+    "r": "audio/a-child-s-garden-of-verses/053.mp3",
+    "d": 54.867,
+    "t": "The Flowers"
    }
   ],
   "sample": true,
   "sd": 76,
-  "size_mb": 44.9,
-  "note": "About 81% of the book is recorded so far (through Nest Eggs). One more chapter is added every 12 hours."
+  "size_mb": 45.7,
+  "note": "About 83% of the book is recorded so far (through The Flowers). One more chapter is added every 12 hours."
  }
 }
