@@ -22924,11 +22924,16 @@
     "r": "audio/leaves-of-grass/024.mp3",
     "d": 2688.995,
     "t": "Book XXI: Drum-Taps (continued)"
+   },
+   {
+    "r": "audio/leaves-of-grass/025.mp3",
+    "d": 1376.833,
+    "t": "Book XXII: Memories of President Lincoln"
    }
   ],
   "sample": true,
   "sd": 47,
-  "size_mb": 499.1,
-  "note": "About 60% of the book is recorded so far (through Book XXI: Drum-Taps (continued)). One more chapter is added every 12 hours."
+  "size_mb": 515.7,
+  "note": "About 62% of the book is recorded so far (through Book XXII: Memories of President Lincoln). One more chapter is added every 12 hours."
  }
 }
