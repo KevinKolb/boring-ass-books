@@ -23911,11 +23911,16 @@
     "r": "audio/the-federalist-papers/031.mp3",
     "d": 862.169,
     "t": "Federalist No. 32"
+   },
+   {
+    "r": "audio/the-federalist-papers/032.mp3",
+    "d": 958.297,
+    "t": "Federalist No. 33"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 438.4,
-  "note": "About 36% of the book is recorded so far (through Federalist No. 32). One more chapter is added every 12 hours."
+  "size_mb": 450.0,
+  "note": "About 37% of the book is recorded so far (through Federalist No. 33). One more chapter is added every 12 hours."
  }
 }
