@@ -298,4 +298,5 @@ CONTEXT = {
  'The Phantom of the Opera': [('Published 1910', [('France', 'The Seine flooded Paris in January 1910, filling streets and cellars.'), ('Britain', 'King Edward VII died in May 1910 and George V became king.')])],
  'The Federalist Papers': [('Published 1788', [('United States', 'New Hampshire became the ninth state to approve the Constitution in June 1788, which put it into effect.'), ('France', 'Louis XVI agreed in August 1788 to call the Estates-General for the following year.')])],
  'The Red House Mystery': [('Published 1922', [('Britain', 'The British Broadcasting Company was formed in October 1922.'), ('Egypt', "Howard Carter found the steps to Tutankhamun's tomb in November 1922.")])],
+ "Norman's New Orleans and Environs": [('Published 1845', [('United States', 'Florida became a state in March 1845, and Texas was admitted in December.'), ('Ireland', 'The potato blight arrived in the autumn of 1845, the start of the Great Famine.')])],
 }
