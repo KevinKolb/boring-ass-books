@@ -840,7 +840,10 @@
    "leaves-of-grass-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/leaves-of-grass-part2.mp4",
    "Leaves-of-Grass.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/Leaves-of-Grass.jpg"
   },
-  "thumbnail": "Leaves-of-Grass.jpg"
+  "thumbnail": "Leaves-of-Grass.jpg",
+  "youtube_ids": {
+   "leaves-of-grass-part1.mp4": "gbw6t-GcLDc"
+  }
  },
  "les-mis-rables": {
   "computer": "elitebook0001",
