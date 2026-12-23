@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T03:27:40Z",
+ "updated": "2026-12-23T06:33:59Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 9,
-  "views": 2253,
+  "views": 2334,
   "videos": 299
  },
  "videos": [
@@ -20,8 +20,8 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/0KIexXHoxwk/mqdefault.jpg",
-   "views": 8,
-   "likes": 0,
+   "views": 10,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -34,7 +34,7 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/_BLHadjhx1k/mqdefault.jpg",
-   "views": 20,
+   "views": 24,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "published": "2026-12-22",
    "seconds": 2841,
    "thumb": "https://i.ytimg.com/vi/Asq9a6Z12v0/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -146,7 +146,7 @@
    "published": "2026-12-21",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/EefvRJMRPww/mqdefault.jpg",
-   "views": 31,
+   "views": 36,
    "likes": 0,
    "comments": 0
   },
@@ -4297,7 +4297,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/SragRsLbyEY/mqdefault.jpg",
-   "views": 19,
+   "views": 20,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4339,7 +4339,7 @@
    "published": "2026-12-11",
    "seconds": 41215,
    "thumb": "https://i.ytimg.com/vi/n4ArpOMH4Qg/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4822,7 +4822,7 @@
    "published": "2026-12-10",
    "seconds": 16201,
    "thumb": "https://i.ytimg.com/vi/_djcBiXktY0/mqdefault.jpg",
-   "views": 5,
+   "views": 6,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -4920,7 +4920,7 @@
    "published": "2026-12-10",
    "seconds": 15350,
    "thumb": "https://i.ytimg.com/vi/FxNp1q-XM8Q/mqdefault.jpg",
-   "views": 40,
+   "views": 43,
    "likes": 0,
    "comments": 0,
    "watch_min": 259,
@@ -7435,7 +7435,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-23T03:27:40Z",
+ "data_updated": "2026-12-23T06:33:59Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
