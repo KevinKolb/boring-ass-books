@@ -1,62 +1,12 @@
 {
- "updated": "2026-12-23T09:25:53Z",
+ "updated": "2026-12-23T12:30:03Z",
  "days": 30,
  "error": null,
  "daily": [
   {
    "date": "2026-12-11",
-   "views": 350,
-   "visits": 80
-  },
-  {
-   "date": "2026-12-12",
-   "views": 40,
-   "visits": 20
-  },
-  {
-   "date": "2026-12-13",
-   "views": 20,
-   "visits": 10
-  },
-  {
-   "date": "2026-12-14",
-   "views": 40,
-   "visits": 40
-  },
-  {
-   "date": "2026-12-15",
-   "views": 70,
-   "visits": 30
-  },
-  {
-   "date": "2026-12-16",
-   "views": 70,
-   "visits": 60
-  },
-  {
-   "date": "2026-12-17",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "date": "2026-12-18",
-   "views": 10,
+   "views": 1000,
    "visits": 0
-  },
-  {
-   "date": "2026-12-19",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "date": "2026-12-21",
-   "views": 50,
-   "visits": 30
-  },
-  {
-   "date": "2026-12-22",
-   "views": 20,
-   "visits": 10
   }
  ],
  "pages": [
@@ -108,13 +58,13 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 420,
-   "visits": 180
+   "views": 300,
+   "visits": 200
   },
   {
    "deviceType": "mobile",
-   "views": 270,
-   "visits": 120
+   "views": 200,
+   "visits": 100
   }
  ],
  "browsers": [
