@@ -805,6 +805,20 @@
    "scene": "The Place d'Armes in New Orleans in 1845 at dusk, as the book describes it: an open parade ground with a few fine large trees, and behind it the old Cathedral, its plastered front with a wide semi-circular arched door in the middle and a smaller door on each side, a round window above, a six-sided tower at each front corner crowned by a low spire, and a taller belfry turret rising in the center. Part of an arcaded two-story public building stands on either side of it. No people, no flags. Palette: deep violet-blue evening sky with a last band of amber behind the towers, warm lamplight in the doorway, soft shadows on the grass. Quiet, old, a little humid.",
    "src": "new",
    "date": "2026-12-23"
+  },
+  "the-times-picayune-guide-to-new-orleans": {
+   "t": "The Times-Picayune Guide to New Orleans",
+   "a": "The Times-Picayune",
+   "scene": "The Prismatic Fountain at West End, on the shore of Lake Pontchartrain, New Orleans, in 1918 at dusk, as the book describes it: a wide illuminated fountain, a glittering mass of falling water lit from within in many soft colors, with small bridges leading to a dim grotto beneath it, set among level new lawns with young trees, paved drives and a few plain concrete seats, a long seawall and the wide still lake behind it. No people, no boats close by. Palette: deep blue evening sky with a thin rose line over the water, muted green, amber and violet light in the spray, dark grass in the foreground. Quiet, warm, a little misty.",
+   "src": "new",
+   "date": "2026-12-23"
+  },
+  "soards-guide-book-of-new-orleans": {
+   "t": "Soards' Guide Book of New Orleans",
+   "a": "L. Soards",
+   "scene": "Jackson Square, New Orleans, in 1885 at dusk, as the book describes it: a bronze equestrian statue of a general lifting his military hat in salute, on a huge block of granite inside a tasteful iron railing, standing on slightly raised ground in the center of a public garden. Neat walks lead away from it in all directions, bordered with flowers, vines and evergreens. Beyond the trees, the dim front of the old Cathedral. No people. Palette: deep plum and slate-blue evening sky, soft warm lamplight along the walks, soft muted reds and creams in the flower borders. Still and quiet.",
+   "src": "new",
+   "date": "2026-12-23"
   }
  }
 }
