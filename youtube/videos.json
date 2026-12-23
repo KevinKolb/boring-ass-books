@@ -1243,7 +1243,7 @@
    "sense-and-sensibility-part2.mp4"
   ],
   "made": "2026-12-22",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "sense-and-sensibility-part1.mp4": {
     "title": "Sense and Sensibility (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Purring cat",
@@ -1256,15 +1256,13 @@
     "tags": "Sense and Sensibility, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, classic, romance, regency"
    }
   },
-  "download": {
-   "sense-and-sensibility-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/sense-and-sensibility-part1.mp4",
-   "sense-and-sensibility-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/sense-and-sensibility-part2.mp4",
-   "Sense-and-Sensibility.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/Sense-and-Sensibility.jpg"
-  },
   "thumbnail": "Sense-and-Sensibility.jpg",
   "youtube_ids": {
-   "sense-and-sensibility-part1.mp4": "JIankqMeXKI"
-  }
+   "sense-and-sensibility-part1.mp4": "JIankqMeXKI",
+   "sense-and-sensibility-part2.mp4": "TQVMDoXzw5s"
+  },
+  "uploaded_on": "2026-12-23",
+  "private": true
  },
  "siddhartha": {
   "computer": "HP_840_G10",
