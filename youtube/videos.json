@@ -822,7 +822,7 @@
    "leaves-of-grass-part2.mp4"
   ],
   "made": "2026-12-22",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "leaves-of-grass-part1.mp4": {
     "title": "Leaves of Grass (Part 1 of 2) by Walt Whitman | Audiobook for Sleep | Fan",
@@ -835,15 +835,13 @@
     "tags": "Leaves of Grass, Walt Whitman, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, poetry, classic, nature"
    }
   },
-  "download": {
-   "leaves-of-grass-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/leaves-of-grass-part1.mp4",
-   "leaves-of-grass-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/leaves-of-grass-part2.mp4",
-   "Leaves-of-Grass.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-leaves-of-grass/Leaves-of-Grass.jpg"
-  },
   "thumbnail": "Leaves-of-Grass.jpg",
   "youtube_ids": {
-   "leaves-of-grass-part1.mp4": "gbw6t-GcLDc"
-  }
+   "leaves-of-grass-part1.mp4": "gbw6t-GcLDc",
+   "leaves-of-grass-part2.mp4": "IUy5Bi2T6mo"
+  },
+  "uploaded_on": "2026-12-23",
+  "private": true
  },
  "les-mis-rables": {
   "computer": "elitebook0001",
