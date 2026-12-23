@@ -24051,11 +24051,16 @@
     "r": "audio/the-federalist-papers/059.mp3",
     "d": 1237.662,
     "t": "Federalist No. 60"
+   },
+   {
+    "r": "audio/the-federalist-papers/060.mp3",
+    "d": 836.621,
+    "t": "Federalist No. 61"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 886.5,
-  "note": "About 70% of the book is recorded so far (through Federalist No. 60). One more chapter is added every 12 hours."
+  "size_mb": 896.6,
+  "note": "About 71% of the book is recorded so far (through Federalist No. 61). One more chapter is added every 12 hours."
  }
 }
