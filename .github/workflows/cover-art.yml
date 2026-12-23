@@ -1,0 +1,57 @@
+# Makes the cover art listed in covers/new.txt with OpenAI's image API (tools/make_cover_art.py),
+# so Working on and Suggested books get art every night without waiting on Kevin's ChatGPT task.
+# Runs at 2:10 AM Central, right after the 1:30 AM suggestions and book imports, and again in
+# the afternoon for anything added during the day. Needs the secret OPENAI_API_KEY.
+# Pushes made with GITHUB_TOKEN don't start other workflows, so this starts
+# "Apply new covers", "Cover prompts" and "Publish site" itself after adding art.
+name: Cover art
+on:
+  schedule:
+    - cron: '10 8 * * *'
+    - cron: '10 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: cover-art
+  cancel-in-progress: false
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            covers
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -q pillow
+      - name: Make missing cover art
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          COVER_MODELS: ${{ vars.COVER_MODELS }}
+          COVER_QUALITY: ${{ vars.COVER_QUALITY }}
+          COVER_MAX: ${{ vars.COVER_MAX }}
+        run: python3 tools/make_cover_art.py | tee /tmp/art.log
+      - name: Commit and start the cover workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add covers/inbox
+          if git diff --cached --quiet; then echo "no new art"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Cover art:$(grep '^MADE:' /tmp/art.log | cut -d: -f2)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done
+          gh workflow run apply-covers.yml --ref main
+          gh workflow run cover-prompts.yml --ref main
+          sleep 240
+          gh workflow run pages.yml --ref main
