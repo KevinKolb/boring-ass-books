@@ -1,5 +1,65 @@
 [
  {
+  "t": "The Enchanted April",
+  "a": "Elizabeth von Arnim",
+  "slug": "the-enchanted-april",
+  "info": "1922. Novel",
+  "pitch": "Four women who barely know each other rent a small castle in Italy to get away from the rain and their husbands. Then they sit in the garden, and that is more or less the plot.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Enchanted-April_16389/master/16389.txt",
+  "scene": "",
+  "date": "2026-12-23",
+  "status": "suggested",
+  "text": "covers/texts/the-enchanted-april.txt"
+ },
+ {
+  "t": "Aesop's Fables",
+  "a": "Aesop",
+  "slug": "aesop-s-fables",
+  "info": "c. 600 BC, translated by V. S. Vernon Jones, 1912. Fables, children's",
+  "pitch": "Foxes, crows and one very smug tortoise teach lessons you already know. Each one lasts about a minute, so nobody will notice if you miss a few dozen.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Aesop-s-Fables--a-new-translation_11339/master/11339.txt",
+  "scene": "",
+  "date": "2026-12-23",
+  "status": "suggested",
+  "text": "covers/texts/aesop-s-fables.txt"
+ },
+ {
+  "t": "The Man Who Was Thursday",
+  "a": "G. K. Chesterton",
+  "slug": "the-man-who-was-thursday",
+  "info": "1908. Mystery",
+  "pitch": "A poet turned policeman joins a secret council of anarchists who are all named after days of the week. It gets stranger from there, politely, like a dream you are already having.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Man-Who-Was-Thursday--A-Nightmare_1695/master/1695.txt",
+  "scene": "",
+  "date": "2026-12-23",
+  "status": "suggested",
+  "text": "covers/texts/the-man-who-was-thursday.txt"
+ },
+ {
+  "t": "Spoon River Anthology",
+  "a": "Edgar Lee Masters",
+  "slug": "spoon-river-anthology",
+  "info": "1915. Poetry",
+  "pitch": "The residents of a small Illinois cemetery take turns explaining how their lives went. They are in no rush, being dead.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Spoon-River-Anthology_1280/master/1280.txt",
+  "scene": "",
+  "date": "2026-12-23",
+  "status": "suggested",
+  "text": "covers/texts/spoon-river-anthology.txt"
+ },
+ {
+  "t": "Life on the Mississippi",
+  "a": "Mark Twain",
+  "slug": "life-on-the-mississippi",
+  "info": "1883. Memoir, travel",
+  "pitch": "Twain learns to pilot a steamboat by memorizing every bend, sandbar and snag of a very long river, and then tells you about them. The river keeps moving, so you don't have to.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Life-on-the-Mississippi_245/master/245.txt",
+  "scene": "",
+  "date": "2026-12-23",
+  "status": "suggested",
+  "text": "covers/texts/life-on-the-mississippi.txt"
+ },
+ {
   "t": "The Lost World",
   "a": "Arthur Conan Doyle",
   "slug": "the-lost-world",
