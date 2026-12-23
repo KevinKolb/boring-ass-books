@@ -2441,6 +2441,35 @@
   "private": true,
   "playlist": true
  },
+ "the-phantom-of-the-opera": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-phantom-of-the-opera",
+  "ambience": "outerspace",
+  "files": [
+   "the-phantom-of-the-opera-part1.mp4",
+   "the-phantom-of-the-opera-part2.mp4"
+  ],
+  "made": "2026-12-23",
+  "uploaded": false,
+  "paste": {
+   "the-phantom-of-the-opera-part1.mp4": {
+    "title": "The Phantom of the Opera (Part 1 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-phantom-of-the-opera/\nMore sleepy books: https://boringassbooks.com\n\nThe Phantom of the Opera by Gaston Leroux (1910), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA masked man lives under the Paris Opera, falls for a singer and is extremely particular about his box seat. Mostly people tiptoeing through cellars and having long conversations about it afterward.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-phantom-of-the-opera/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Prologue\n15:11 Chapter I\n41:59 Chapter II\n1:08:52 Chapter III\n1:31:11 Chapter IV\n2:07:14 Chapter V\n2:53:37 Chapter VI\n3:01:37 Chapter VII\n3:38:10 Chapter VIII\n4:00:24 Chapter IX\n4:28:05 Chapter X\n4:42:41 Chapter XI\n5:03:54 Chapter XII\n6:01:15 Chapter XIII\n6:31:04 Chapter XIV\n6:47:22 Chapter XV\n6:58:34 Chapter XVI\n7:29:58 Chapter XVII\n7:47:00 Chapter XVIII\n8:01:29 Chapter XIX\n8:18:12 Chapter XX\n8:59:54 Chapter XXI\n9:37:18 Chapter XXII\n9:54:40 Chapter XXIII\n10:11:11 Chapter XXIV\n10:41:42 Chapter XXV\n11:02:27 Chapter XXVI",
+    "tags": "The Phantom of the Opera, Gaston Leroux, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, gothic, romance, mystery"
+   },
+   "the-phantom-of-the-opera-part2.mp4": {
+    "title": "The Phantom of the Opera (Part 2 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-phantom-of-the-opera/\nMore sleepy books: https://boringassbooks.com\n\nThe Phantom of the Opera by Gaston Leroux (1910), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA masked man lives under the Paris Opera, falls for a singer and is extremely particular about his box seat. Mostly people tiptoeing through cellars and having long conversations about it afterward.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-phantom-of-the-opera/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Epilogue",
+    "tags": "The Phantom of the Opera, Gaston Leroux, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, gothic, romance, mystery"
+   }
+  },
+  "download": {
+   "the-phantom-of-the-opera-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/the-phantom-of-the-opera-part1.mp4",
+   "the-phantom-of-the-opera-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/the-phantom-of-the-opera-part2.mp4",
+   "The-Phantom-of-the-Opera.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/The-Phantom-of-the-Opera.jpg"
+  },
+  "thumbnail": "The-Phantom-of-the-Opera.jpg"
+ },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-picture-of-dorian-gray",
