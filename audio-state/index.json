@@ -23688,11 +23688,16 @@
     "r": "audio/the-phantom-of-the-opera/017.mp3",
     "d": 1883.716,
     "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/the-phantom-of-the-opera/018.mp3",
+    "d": 1022.497,
+    "t": "Chapter XVII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 325.3,
-  "note": "About 62% of the book is recorded so far (through Chapter XVI). One more chapter is added every 12 hours."
+  "size_mb": 337.6,
+  "note": "About 66% of the book is recorded so far (through Chapter XVII). One more chapter is added every 12 hours."
  }
 }
