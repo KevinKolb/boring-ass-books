@@ -7,7 +7,7 @@
    "a-child-s-garden-of-verses.mp4"
   ],
   "made": "2026-12-22",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-child-s-garden-of-verses.mp4": {
     "title": "A Child's Garden of Verses by Robert Louis Stevenson | Full Audiobook for Sleep | Rain",
@@ -15,11 +15,12 @@
     "tags": "A Child's Garden of Verses, Robert Louis Stevenson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, poetry, children, short"
    }
   },
-  "download": {
-   "a-child-s-garden-of-verses.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-child-s-garden-of-verses/a-child-s-garden-of-verses.mp4",
-   "A-Child-s-Garden-of-Verses.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-child-s-garden-of-verses/A-Child-s-Garden-of-Verses.jpg"
+  "thumbnail": "A-Child-s-Garden-of-Verses.jpg",
+  "youtube_ids": {
+   "a-child-s-garden-of-verses.mp4": "hCc9mZ9LvU8"
   },
-  "thumbnail": "A-Child-s-Garden-of-Verses.jpg"
+  "uploaded_on": "2026-12-23",
+  "private": true
  },
  "a-christmas-carol": {
   "computer": "HP_840_G10",
