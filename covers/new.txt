@@ -2,43 +2,13 @@ BORING ASS BOOKS: COVERS TO MAKE NOW
 Updated 2026-12-23. Rules every cover follows: https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/RULES.txt
 To ChatGPT: make each cover below as its own separate image, one at a time, 2:3 portrait 1024x1536. Never put two covers in one image.
 
-PART 1: BOOKS ON THE SITE WAITING FOR A COVER (1)
-
---- Cover 1 of 1 ---
-SAVE AS: covers/inbox/norman-s-new-orleans-and-environs.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: Norman's New Orleans and Environs by Benjamin Moore Norman.
-Scene: The Place d'Armes in New Orleans in 1845 at dusk, as the book describes it: an open parade ground with a few fine large trees, and behind it the old Cathedral, its plastered front with a wide semi-circular arched door in the middle and a smaller door on each side, a round window above, a six-sided tower at each front corner crowned by a low spire, and a taller belfry turret rising in the center. Part of an arcaded two-story public building stands on either side of it. No people, no flags. Palette: deep violet-blue evening sky with a last band of amber behind the towers, warm lamplight in the doorway, soft shadows on the grass. Quiet, old, a little humid.
+PART 1: BOOKS ON THE SITE WAITING FOR A COVER (0)
+None right now.
 
 
-PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (10)
+PART 2: SUGGESTED AND REJECTED BOOKS NOT ON THE SITE YET (7)
 
---- Suggested cover 1 of 10 (2026-12-23) ---
-SAVE AS: covers/inbox/the-enchanted-april.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: The Enchanted April by Elizabeth von Arnim.
-Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/the-enchanted-april.txt
-Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
-
---- Suggested cover 2 of 10 (2026-12-23) ---
-SAVE AS: covers/inbox/aesop-s-fables.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: Aesop's Fables by Aesop.
-Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/aesop-s-fables.txt
-Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
-
---- Suggested cover 3 of 10 (2026-12-23) ---
-SAVE AS: covers/inbox/the-man-who-was-thursday.png
-Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
-
-Book: The Man Who Was Thursday by G. K. Chesterton.
-Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/the-man-who-was-thursday.txt
-Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
-
---- Suggested cover 4 of 10 (2026-12-23) ---
+--- Suggested cover 1 of 7 (2026-12-23) ---
 SAVE AS: covers/inbox/spoon-river-anthology.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -46,7 +16,7 @@ Book: Spoon River Anthology by Edgar Lee Masters.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/spoon-river-anthology.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 5 of 10 (2026-12-23) ---
+--- Suggested cover 2 of 7 (2026-12-23) ---
 SAVE AS: covers/inbox/life-on-the-mississippi.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -54,7 +24,7 @@ Book: Life on the Mississippi by Mark Twain.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/life-on-the-mississippi.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 6 of 10 (2026-12-22) ---
+--- Suggested cover 3 of 7 (2026-12-22) ---
 SAVE AS: covers/inbox/the-lost-world.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -62,7 +32,7 @@ Book: The Lost World by Arthur Conan Doyle.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/the-lost-world.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 7 of 10 (2026-12-22) ---
+--- Suggested cover 4 of 7 (2026-12-22) ---
 SAVE AS: covers/inbox/the-tale-of-genji.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -70,7 +40,7 @@ Book: The Tale of Genji by Murasaki Shikibu.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/the-tale-of-genji.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 8 of 10 (2026-12-22) ---
+--- Suggested cover 5 of 7 (2026-12-22) ---
 SAVE AS: covers/inbox/on-the-origin-of-species.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -78,7 +48,7 @@ Book: On the Origin of Species by Charles Darwin.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/on-the-origin-of-species.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 9 of 10 (2026-12-22) ---
+--- Suggested cover 6 of 7 (2026-12-22) ---
 SAVE AS: covers/inbox/the-secret-adversary.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 
@@ -86,7 +56,7 @@ Book: The Secret Adversary by Agatha Christie.
 Book text (read it first and take the scene and people's looks from it): https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/covers/texts/the-secret-adversary.txt
 Scene: Pick one calm, specific scene from this book's own text, with its people and places exactly as the author describes them.
 
---- Suggested cover 10 of 10 (2026-12-22) ---
+--- Suggested cover 7 of 7 (2026-12-22) ---
 SAVE AS: covers/inbox/farthest-north.png
 Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
 

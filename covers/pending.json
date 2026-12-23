@@ -9,7 +9,8 @@
   "scene": "",
   "date": "2026-12-23",
   "status": "approved",
-  "text": "covers/texts/the-enchanted-april.txt"
+  "text": "covers/texts/the-enchanted-april.txt",
+  "art": "covers/waiting/the-enchanted-april.jpg"
  },
  {
   "t": "Aesop's Fables",
@@ -21,7 +22,8 @@
   "scene": "",
   "date": "2026-12-23",
   "status": "approved",
-  "text": "covers/texts/aesop-s-fables.txt"
+  "text": "covers/texts/aesop-s-fables.txt",
+  "art": "covers/waiting/aesop-s-fables.jpg"
  },
  {
   "t": "The Man Who Was Thursday",
@@ -33,7 +35,8 @@
   "scene": "",
   "date": "2026-12-23",
   "status": "approved",
-  "text": "covers/texts/the-man-who-was-thursday.txt"
+  "text": "covers/texts/the-man-who-was-thursday.txt",
+  "art": "covers/waiting/the-man-who-was-thursday.jpg"
  },
  {
   "t": "Spoon River Anthology",
