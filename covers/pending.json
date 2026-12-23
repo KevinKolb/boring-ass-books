@@ -48,7 +48,8 @@
   "scene": "",
   "date": "2026-12-23",
   "status": "approved",
-  "text": "covers/texts/spoon-river-anthology.txt"
+  "text": "covers/texts/spoon-river-anthology.txt",
+  "art": "covers/waiting/spoon-river-anthology.jpg"
  },
  {
   "t": "Life on the Mississippi",
@@ -60,7 +61,8 @@
   "scene": "",
   "date": "2026-12-23",
   "status": "approved",
-  "text": "covers/texts/life-on-the-mississippi.txt"
+  "text": "covers/texts/life-on-the-mississippi.txt",
+  "art": "covers/waiting/life-on-the-mississippi.jpg"
  },
  {
   "t": "The Lost World",
@@ -72,7 +74,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "approved",
-  "text": "covers/texts/the-lost-world.txt"
+  "text": "covers/texts/the-lost-world.txt",
+  "art": "covers/waiting/the-lost-world.jpg"
  },
  {
   "t": "The Tale of Genji",
@@ -84,7 +87,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-tale-of-genji.txt"
+  "text": "covers/texts/the-tale-of-genji.txt",
+  "art": "covers/waiting/the-tale-of-genji.jpg"
  },
  {
   "t": "On the Origin of Species",
