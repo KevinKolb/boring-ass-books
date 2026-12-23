@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:33:59Z",
+ "updated": "2026-12-23T08:15:44Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -34,7 +34,7 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/_BLHadjhx1k/mqdefault.jpg",
-   "views": 24,
+   "views": 30,
    "likes": 0,
    "comments": 0
   },
@@ -5102,7 +5102,7 @@
    "published": "2026-12-10",
    "seconds": 39561,
    "thumb": "https://i.ytimg.com/vi/Hfokfy_pdmQ/mqdefault.jpg",
-   "views": 27,
+   "views": 28,
    "likes": 0,
    "comments": 0,
    "watch_min": 7,
@@ -7435,7 +7435,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-23T06:33:59Z",
+ "data_updated": "2026-12-23T08:15:44Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
