@@ -23966,11 +23966,16 @@
     "r": "audio/the-federalist-papers/042.mp3",
     "d": 1981.159,
     "t": "Federalist No. 43"
+   },
+   {
+    "r": "audio/the-federalist-papers/043.mp3",
+    "d": 1670.835,
+    "t": "Federalist No. 44"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 645.7,
-  "note": "About 51% of the book is recorded so far (through Federalist No. 43). One more chapter is added every 12 hours."
+  "size_mb": 665.8,
+  "note": "About 53% of the book is recorded so far (through Federalist No. 44). One more chapter is added every 12 hours."
  }
 }
