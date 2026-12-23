@@ -1232,6 +1232,35 @@
   "uploaded_on": "2026-12-11",
   "playlist": true
  },
+ "sense-and-sensibility": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\sense-and-sensibility",
+  "ambience": "cat_purr",
+  "files": [
+   "sense-and-sensibility-part1.mp4",
+   "sense-and-sensibility-part2.mp4"
+  ],
+  "made": "2026-12-22",
+  "uploaded": false,
+  "paste": {
+   "sense-and-sensibility-part1.mp4": {
+    "title": "Sense and Sensibility (Part 1 of 2) by Jane Austen | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/sense-and-sensibility/\nMore sleepy books: https://boringassbooks.com\n\nSense and Sensibility by Jane Austen (1811), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwo sisters, one sensible and one extremely not, lose their house and then spend several hundred pages waiting politely for men to explain themselves. Austen's first novel, and nobody raises their voice.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/sense-and-sensibility/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n13:49 Chapter II\n30:02 Chapter III\n43:30 Chapter IV\n1:00:24 Chapter V\n1:09:14 Chapter VI\n1:20:41 Chapter VII\n1:32:01 Chapter VIII\n1:42:41 Chapter IX\n1:58:40 Chapter X\n2:17:11 Chapter XI\n2:30:11 Chapter XII\n2:44:09 Chapter XIII\n3:01:37 Chapter XIV\n3:14:20 Chapter XV\n3:36:00 Chapter XVI\n3:53:25 Chapter XVII\n4:07:36 Chapter XVIII\n4:21:00 Chapter XIX\n4:45:40 Chapter XX\n5:05:16 Chapter XXI\n5:30:22 Chapter XXII\n5:54:20 Chapter XXIII\n6:15:14 Chapter XXIV\n6:32:52 Chapter XXV\n6:49:01 Chapter XXVI\n7:10:44 Chapter XXVII\n7:32:33 Chapter XXVIII\n7:45:14 Chapter XXIX\n8:17:34 Chapter XXX\n8:42:20 Chapter XXXI\n9:14:48 Chapter XXXII\n9:36:44 Chapter XXXIII\n10:02:18 Chapter XXXIV\n10:25:31 Chapter XXXV\n10:45:20 Chapter XXXVI",
+    "tags": "Sense and Sensibility, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, classic, romance, regency"
+   },
+   "sense-and-sensibility-part2.mp4": {
+    "title": "Sense and Sensibility (Part 2 of 2) by Jane Austen | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/sense-and-sensibility/\nMore sleepy books: https://boringassbooks.com\n\nSense and Sensibility by Jane Austen (1811), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwo sisters, one sensible and one extremely not, lose their house and then spend several hundred pages waiting politely for men to explain themselves. Austen's first novel, and nobody raises their voice.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/sense-and-sensibility/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXXVII\n37:13 Chapter XXXVIII\n1:02:03 Chapter XXXIX\n1:19:00 Chapter XL\n1:40:36 Chapter XLI\n2:02:42 Chapter XLII\n2:18:35 Chapter XLIII\n2:48:57 Chapter XLIV\n3:35:23 Chapter XLV\n3:53:57 Chapter XLVI\n4:19:15 Chapter XLVII\n4:39:44 Chapter XLVIII\n4:51:01 Chapter XLIX\n5:27:08 Chapter L",
+    "tags": "Sense and Sensibility, Jane Austen, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, classic, romance, regency"
+   }
+  },
+  "download": {
+   "sense-and-sensibility-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/sense-and-sensibility-part1.mp4",
+   "sense-and-sensibility-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/sense-and-sensibility-part2.mp4",
+   "Sense-and-Sensibility.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/Sense-and-Sensibility.jpg"
+  },
+  "thumbnail": "Sense-and-Sensibility.jpg"
+ },
  "siddhartha": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\siddhartha",
