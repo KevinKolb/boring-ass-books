@@ -1261,7 +1261,10 @@
    "sense-and-sensibility-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/sense-and-sensibility-part2.mp4",
    "Sense-and-Sensibility.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-sense-and-sensibility/Sense-and-Sensibility.jpg"
   },
-  "thumbnail": "Sense-and-Sensibility.jpg"
+  "thumbnail": "Sense-and-Sensibility.jpg",
+  "youtube_ids": {
+   "sense-and-sensibility-part1.mp4": "JIankqMeXKI"
+  }
  },
  "siddhartha": {
   "computer": "HP_840_G10",
