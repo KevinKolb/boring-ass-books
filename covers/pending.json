@@ -100,7 +100,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "approved",
-  "text": "covers/texts/on-the-origin-of-species.txt"
+  "text": "covers/texts/on-the-origin-of-species.txt",
+  "art": "covers/waiting/on-the-origin-of-species.jpg"
  },
  {
   "t": "The Secret Adversary",
@@ -112,7 +113,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-secret-adversary.txt"
+  "text": "covers/texts/the-secret-adversary.txt",
+  "art": "covers/waiting/the-secret-adversary.jpg"
  },
  {
   "t": "Farthest North",
@@ -124,7 +126,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/farthest-north.txt"
+  "text": "covers/texts/farthest-north.txt",
+  "art": "covers/waiting/farthest-north.jpg"
  },
  {
   "t": "Wake-Robin",
