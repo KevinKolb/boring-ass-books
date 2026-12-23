@@ -23723,11 +23723,16 @@
     "r": "audio/the-phantom-of-the-opera/024.mp3",
     "d": 991.84,
     "t": "Chapter XXIII"
+   },
+   {
+    "r": "audio/the-phantom-of-the-opera/025.mp3",
+    "d": 1830.225,
+    "t": "Chapter XXIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 441.9,
-  "note": "About 90% of the book is recorded so far (through Chapter XXIII). One more chapter is added every 12 hours."
+  "size_mb": 463.9,
+  "note": "About 93% of the book is recorded so far (through Chapter XXIV). One more chapter is added every 12 hours."
  }
 }
