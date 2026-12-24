@@ -24495,11 +24495,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/018.mp3",
     "d": 1098.585,
     "t": "Churches"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/019.mp3",
+    "d": 1248.43,
+    "t": "Hospitals and Homes"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 253.5,
-  "note": "About 63% of the book is recorded so far (through Churches). One more chapter is added every 12 hours."
+  "size_mb": 268.5,
+  "note": "About 67% of the book is recorded so far (through Hospitals and Homes). One more chapter is added every 12 hours."
  }
 }
