@@ -1018,6 +1018,28 @@
   "private": true,
   "playlist": true
  },
+ "norman-s-new-orleans-and-environs": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\norman-s-new-orleans-and-environs",
+  "ambience": "ocean_waves",
+  "files": [
+   "norman-s-new-orleans-and-environs.mp4"
+  ],
+  "made": "2026-12-24",
+  "uploaded": false,
+  "paste": {
+   "norman-s-new-orleans-and-environs.mp4": {
+    "title": "Norman's New Orleans and Environs by Benjamin Moore Norman | Full Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/norman-s-new-orleans-and-environs/\nMore sleepy books: https://boringassbooks.com\n\nNorman's New Orleans and Environs by Benjamin Moore Norman (1845), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nAn 1845 tourist guide to New Orleans that lists every bank, church, cemetery and cotton press, with prices. It ends by naming the steamboat stops all the way to New York, one at a time.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/norman-s-new-orleans-and-environs/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 A Note Before You Start\n1:01 Preface\n3:19 The Discovery and Territorial History of Louisiana\n47:31 The State of Louisiana\n1:51:24 New Orleans\n2:59:59 Public Buildings\n3:42:30 Charitable Institutions\n3:55:53 Hospitals\n4:18:43 Public Buildings, Continued\n5:03:29 Manufactures\n5:49:51 Amusements\n5:59:09 The Public Squares\n6:04:14 The Olden Time\n6:10:45 Excursions\n6:30:19 Travelling Routes",
+    "tags": "Norman's New Orleans and Environs, Benjamin Moore Norman, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, travel, historical, river"
+   }
+  },
+  "download": {
+   "norman-s-new-orleans-and-environs.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-norman-s-new-orleans-and-environs/norman-s-new-orleans-and-environs.mp4",
+   "Norman-s-New-Orleans-and-Environs.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-norman-s-new-orleans-and-environs/Norman-s-New-Orleans-and-Environs.jpg"
+  },
+  "thumbnail": "Norman-s-New-Orleans-and-Environs.jpg"
+ },
  "old-christmas": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\old-christmas",
