@@ -24387,11 +24387,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/015.mp3",
     "d": 1174.777,
     "t": "Excursions"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/016.mp3",
+    "d": 1492.782,
+    "t": "Travelling Routes"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 283.2,
-  "note": "About 92% of the book is recorded so far (through Excursions). One more chapter is added every 12 hours."
+  "size_mb": 301.2,
+  "note": "Complete recording."
  }
 }
