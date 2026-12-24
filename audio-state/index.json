@@ -24435,11 +24435,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/006.mp3",
     "d": 871.811,
     "t": "New Orleans Today and Tomorrow"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/007.mp3",
+    "d": 548.014,
+    "t": "Mardi Gras"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 53.2,
-  "note": "About 16% of the book is recorded so far (through New Orleans Today and Tomorrow). One more chapter is added every 12 hours."
+  "size_mb": 59.8,
+  "note": "About 18% of the book is recorded so far (through Mardi Gras). One more chapter is added every 12 hours."
  }
 }
