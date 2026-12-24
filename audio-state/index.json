@@ -24553,11 +24553,16 @@
     "r": "audio/soards-guide-book-of-new-orleans/001.mp3",
     "d": 1824.617,
     "t": "Places of Interest for Visitors to See"
+   },
+   {
+    "r": "audio/soards-guide-book-of-new-orleans/002.mp3",
+    "d": 247.662,
+    "t": "Principal Halls and Buildings"
    }
   ],
   "sample": true,
   "sd": 72,
-  "size_mb": 22.8,
-  "note": "About 8% of the book is recorded so far (through Places of Interest for Visitors to See). One more chapter is added every 12 hours."
+  "size_mb": 25.8,
+  "note": "About 9% of the book is recorded so far (through Principal Halls and Buildings). One more chapter is added every 12 hours."
  }
 }
