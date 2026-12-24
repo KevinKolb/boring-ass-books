@@ -24430,11 +24430,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/005.mp3",
     "d": 1835.155,
     "t": "In the Beginning"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/006.mp3",
+    "d": 871.811,
+    "t": "New Orleans Today and Tomorrow"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 42.7,
-  "note": "About 13% of the book is recorded so far (through In the Beginning). One more chapter is added every 12 hours."
+  "size_mb": 53.2,
+  "note": "About 16% of the book is recorded so far (through New Orleans Today and Tomorrow). One more chapter is added every 12 hours."
  }
 }
