@@ -24510,11 +24510,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/021.mp3",
     "d": 1679.737,
     "t": "The Monuments"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/022.mp3",
+    "d": 1452.611,
+    "t": "Avenues, Parks and Stations"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 292.6,
-  "note": "About 72% of the book is recorded so far (through The Monuments). One more chapter is added every 12 hours."
+  "size_mb": 310.1,
+  "note": "About 76% of the book is recorded so far (through Avenues, Parks and Stations). One more chapter is added every 12 hours."
  }
 }
