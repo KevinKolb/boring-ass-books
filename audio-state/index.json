@@ -24352,11 +24352,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/008.mp3",
     "d": 802.974,
     "t": "Charitable Institutions"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/009.mp3",
+    "d": 1370.078,
+    "t": "Hospitals"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 171.1,
-  "note": "About 48% of the book is recorded so far (through Charitable Institutions). One more chapter is added every 12 hours."
+  "size_mb": 187.7,
+  "note": "About 57% of the book is recorded so far (through Hospitals). One more chapter is added every 12 hours."
  }
 }
