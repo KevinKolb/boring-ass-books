@@ -2487,7 +2487,7 @@
    "the-phantom-of-the-opera-part2.mp4"
   ],
   "made": "2026-12-23",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-phantom-of-the-opera-part1.mp4": {
     "title": "The Phantom of the Opera (Part 1 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
@@ -2500,15 +2500,13 @@
     "tags": "The Phantom of the Opera, Gaston Leroux, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, gothic, romance, mystery"
    }
   },
-  "download": {
-   "the-phantom-of-the-opera-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/the-phantom-of-the-opera-part1.mp4",
-   "the-phantom-of-the-opera-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/the-phantom-of-the-opera-part2.mp4",
-   "The-Phantom-of-the-Opera.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-phantom-of-the-opera/The-Phantom-of-the-Opera.jpg"
-  },
   "thumbnail": "The-Phantom-of-the-Opera.jpg",
   "youtube_ids": {
-   "the-phantom-of-the-opera-part1.mp4": "PryCBfcwvCk"
-  }
+   "the-phantom-of-the-opera-part1.mp4": "PryCBfcwvCk",
+   "the-phantom-of-the-opera-part2.mp4": "Jj6VWADYCXM"
+  },
+  "uploaded_on": "2026-12-24",
+  "private": true
  },
  "the-picture-of-dorian-gray": {
   "computer": "elitebook0001",
