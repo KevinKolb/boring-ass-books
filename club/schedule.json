@@ -1,0 +1,50 @@
+{
+  "about": "The Sleep Book Club. One book a week, seven nights, starting on the Sunday in \"start\". Each night lists the sections it plays, as positions in that book's \"parts\" in audio-state/index.json (0 is the first). \"recap\" is shown the next morning. After the last week the list starts over, so add new weeks at the end before then.",
+  "start": "2026-12-27",
+  "weeks": [
+    {"slug": "the-chemical-history-of-a-candle", "title": "The Chemical History of a Candle", "author": "Michael Faraday",
+     "pitch": "Seven lectures about one candle.",
+     "nights": [
+      {"name": "Lecture I", "parts": [0, 1], "recap": "Faraday explained how candles are made, including ones from whale oil and Irish bogs. Then he used a column of salt to show how wax climbs a wick. He ran out of time and apologized."},
+      {"name": "Lecture II", "parts": [2], "recap": "A flame turns out to be burning vapor, and the bright part is tiny bits of glowing carbon. The big finish: a cold dish held over a candle gets damp."},
+      {"name": "Lecture III", "parts": [3], "recap": "The damp was water. A burning candle makes water. Faraday then pulled hydrogen out of some of it, and nobody blew up."},
+      {"name": "Lecture IV", "parts": [4], "recap": "The other half of water is oxygen, which makes everything burn better. He set fire to iron, then to soap bubbles."},
+      {"name": "Lecture V", "parts": [5], "recap": "Air is heavy. The air in his lecture hall weighed over a ton. He proved some of this with a popgun and a slice of potato."},
+      {"name": "Lecture VI", "parts": [6], "recap": "You are a candle. You breathe in oxygen, burn carbon, and stay warm. Faraday hopes you will shine. You were snoring."},
+      {"name": "The bonus lecture on platinum", "parts": [7, 8], "recap": "The candle was finished, so he did platinum. It is very hard to melt. He melted some, then wondered out loud if it was time to retire."}
+     ]},
+    {"slug": "the-book-of-tea", "title": "The Book of Tea", "author": "Kakuzo Okakura",
+     "pitch": "Seven chapters about a hot drink.",
+     "nights": [
+      {"name": "The Cup of Humanity", "parts": [0], "recap": "Tea started as medicine and became a way of life. The West drinks it without paying attention. The chapter ended with a sip of tea."},
+      {"name": "The Schools of Tea", "parts": [1], "recap": "There are three ways to make it: boil it, whip it, or steep it. A poet drank seven cups and thought he might float away."},
+      {"name": "Taoism and Zennism", "parts": [2], "recap": "Three wise men tasted vinegar and disagreed about it. Paring a turnip can be a spiritual act, if you do it properly."},
+      {"name": "The Tea-Room", "parts": [3], "recap": "The room is small, plain and spotless. You crawl in through a door three feet high so you remember to be humble."},
+      {"name": "Art Appreciation", "parts": [4], "recap": "A magic harp ignored every musician but one, because he let the harp pick the song. That is how you should look at paintings."},
+      {"name": "Flowers", "parts": [5], "recap": "He apologized to flowers for what people do to them. A tea-master grew a whole garden of morning glories, then showed his guest exactly one."},
+      {"name": "Tea-Masters", "parts": [6], "recap": "The tea-masters changed how Japan builds, cooks and dresses. It ends with one last tea ceremony, and it's a sad one. You did well to miss it."}
+     ]},
+    {"slug": "the-wind-in-the-willows", "title": "The Wind in the Willows", "author": "Kenneth Grahame",
+     "pitch": "Small animals, boats and lunch.",
+     "nights": [
+      {"name": "The River Bank", "parts": [0], "recap": "Mole gave up on spring cleaning, met Rat, had a picnic, grabbed the oars and tipped the boat over. Rat took him home anyway."},
+      {"name": "The Open Road", "parts": [1], "recap": "Toad talked everyone into a caravan trip. A motor-car ran them off the road, and Toad fell in love with it. He has ordered one."},
+      {"name": "The Wild Wood", "parts": [2], "recap": "Mole got lost in the woods in the snow. Rat came to find him, and they found a door-scraper, which meant there was a door."},
+      {"name": "Mr. Badger", "parts": [3], "recap": "The door was Badger's. He gave them dressing-gowns, slippers, supper and beds that smelled of lavender. Nothing else needed to happen."},
+      {"name": "Dulce Domum", "parts": [4, 5], "recap": "Mole smelled his old house and cried. Rat turned around and helped him find it, and field-mice came to sing carols."},
+      {"name": "Mr. Toad", "parts": [6], "recap": "Toad's friends locked him in his room over the car problem. He climbed out on knotted sheets, stole a car, and got twenty years."},
+      {"name": "The Piper at the Gates of Dawn", "parts": [7], "recap": "Rat and Mole rowed all night looking for a lost baby otter, and found him at sunrise. Then Rat fell asleep too."}
+     ]},
+    {"slug": "walden", "title": "Walden", "author": "Henry David Thoreau",
+     "pitch": "A man and a pond. We skipped the chapter on his expenses.",
+     "nights": [
+      {"name": "Where I Lived, and What I Lived For", "parts": [6], "recap": "Thoreau nearly bought a farm, but the owner's wife changed her mind. He moved to a pond instead and admired a mosquito."},
+      {"name": "Reading", "parts": [7], "recap": "He thinks you should read Homer in Greek. He is disappointed in Concord, and probably in you."},
+      {"name": "Sounds", "parts": [8], "recap": "He listened to a train, some owls, a cow and a great many bullfrogs. That was the whole chapter."},
+      {"name": "Solitude", "parts": [9], "recap": "He is alone and it is fine. He got lonely once, then it rained and he felt better."},
+      {"name": "Visitors", "parts": [10], "recap": "He owns three chairs: one for solitude, two for friendship, three for society. When more people came, they stood."},
+      {"name": "The Bean-Field", "parts": [11], "recap": "He planted seven miles of beans and hoed them. He was at war with the weeds. The beans did all right."},
+      {"name": "The Village", "parts": [12], "recap": "He walked to town for gossip, walked home in the dark, and once got put in jail over a tax. Then he went back to the pond."}
+     ]}
+  ]
+}

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boring Ass Books//Sleep Book Club//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sleep-book-club-lights-out@boringassbooks.com
+DTSTAMP:20261224T000000Z
+DTSTART:20261227T220000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY:Lights out: The Sleep Book Club
+DESCRIPTION:Tonight's chapter starts at 10. https://boringassbooks.com/club/?
+ from=nightcap
+URL:https://boringassbooks.com/club/?from=nightcap
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lights out
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

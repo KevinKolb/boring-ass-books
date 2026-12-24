@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f18">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<title>The Sleep Book Club · Boring Ass Books</title>
+<meta name="description" content="One book, one bedtime, everybody. For readers of The Nightcap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- The Sleep Book Club. Kevin 2026-12-24: "Make book club but it's only available through newsletter."
+     Nothing on the site links here, and it's noindex. The Nightcap links to /club/?from=nightcap, which opens the club and remembers
+     it on this device. Anyone else sees the newsletter sign-up, and signing up opens the club. This is a front door, not a lock:
+     a forwarded link works, and the repo is public.
+     Books, chapters and recaps: club/schedule.json. Lights out is 10 PM on the visitor's own clock.
+     To see it at another time, add ?at=2026-12-27T22:06 (visitor's local time). -->
+<style>
+:root{--bg:#080f18;--ink:#f5efdf;--soft:#d3d8df;--mute:#b5bdc8;--gold:#ead3a2;--dark:#101722;--card:#141c26;--line:#ffffff26}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px 64px}
+a{color:var(--gold)}
+[hidden]{display:none!important}
+h1,h2,h3,.f{font-family:Fraunces,Georgia,serif;font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,10vw,50px);line-height:1.06;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.2}
+p{margin:0}
+.home{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px}
+.name{color:var(--gold);font-weight:600;font-size:15px;margin:18px 0 12px}
+.lede{font-size:17px;color:var(--soft);margin-top:12px}
+.mute{color:var(--mute)}
+section{margin-top:40px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:10px 18px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:600 16px Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.go{background:var(--gold);color:var(--dark);font-weight:700;font-size:17px}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:default}
+.btn.small{display:inline-flex;width:auto;min-height:46px;font-size:15px}
+.stack{display:grid;gap:10px;margin-top:20px}
+:focus-visible{outline:2px solid #b6c8df;outline-offset:3px}
+.book{display:flex;gap:16px;align-items:center;margin-top:26px}
+.book img{flex:none;width:88px;height:132px;object-fit:cover;border-radius:8px;background:var(--card)}
+.book .f{font-size:21px;line-height:1.2}.book p{margin-top:6px;color:var(--mute);white-space:pre-line}
+.count{margin-top:24px;font-size:24px;line-height:1.25;color:var(--gold)}
+ul,ol{list-style:none;margin:12px 0 0;padding:0}
+.wave li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 14px;border-radius:10px}
+.wave b{font-weight:600}.wave time{font-variant-numeric:tabular-nums}.wave span{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.wave .you{background:var(--gold);color:var(--dark)}.wave .you span{color:#3a3323}
+.week li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}
+.week .now{color:var(--gold);font-weight:600}.week .past{color:var(--mute)}
+.next{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px;border-radius:12px;background:var(--card)}
+.next img{flex:none;width:52px;height:78px;object-fit:cover;border-radius:6px}
+.ans{display:grid;gap:10px;margin-top:18px}.ans .btn{justify-content:flex-start;min-height:52px}
+.ans .btn[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+.reply{margin-top:12px;color:var(--gold)}
+.recap{margin-top:24px;padding:20px;border-radius:16px;background:#1b2430}.recap p{margin:10px 0 16px;color:var(--soft)}
+form{margin-top:22px}label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=email],select{width:100%;min-height:54px;padding:0 16px;border-radius:12px;border:1px solid #ffffff40;background:var(--card);color:var(--ink);font:400 16px Inter,system-ui,sans-serif}
+form .btn{margin-top:10px}.msg{margin-top:12px;color:var(--gold);min-height:24px}
+.hp{position:absolute;left:-9999px}
+.how li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}.how b{color:var(--ink);font-weight:600}
+/* In bed */
+#bed{position:relative;min-height:100vh;overflow:hidden;text-align:center}
+#bed .art{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.32);transform:scale(1.1)}
+#bed .in{position:relative;max-width:440px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 22px 56px}
+#bed .name{margin:14px 0 6px}#bed h1{font-size:27px;line-height:1.2;letter-spacing:-.01em}
+#bed .cov{display:block;margin:20px auto 18px;width:min(176px,26vh);aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 18px 50px #0009}
+#bed .ch{font-size:21px;line-height:1.25}
+.bar{height:4px;margin:20px 0 8px;border-radius:4px;background:#ffffff2e;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.times{display:flex;justify-content:space-between;font-size:14px;color:#c3cad3;font-variant-numeric:tabular-nums}
+.play{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;margin:14px 0 16px;border:0;border-radius:50%;background:var(--gold);color:var(--dark);cursor:pointer}
+.play svg{width:36px;height:36px}
+#note{max-width:330px;margin:0 auto 18px;color:var(--soft);text-wrap:balance}
+#bed .sound{margin-top:26px;text-align:left}
+.sound label{font-weight:500;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<main id="door" hidden>
+  <a class="home" href="/">&larr; Boring Ass Books</a>
+  <p class="name">The Sleep Book Club</p>
+  <h1>We should sleep together.</h1>
+  <p class="lede">One book, one bedtime, everybody. It&rsquo;s only for readers of The Nightcap, our weekly email about boring books.</p>
+  <form id="join" novalidate>
+    <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <label for="em">Your email</label>
+    <input id="em" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <button class="btn go" type="submit">Join the club</button>
+    <p class="msg" id="joinmsg" role="status"></p>
+  </form>
+  <section>
+    <h2>How it works</h2>
+    <ul class="how">
+      <li><b>Every night at 10.</b> The same chapter for everyone, at 10 PM wherever you are.</li>
+      <li><b>Come in late.</b> You land right where the club is in the book.</li>
+      <li><b>The morning after.</b> We tell you what you slept through.</li>
+    </ul>
+    <p class="mute">Already get The Nightcap? Open the club from the link in your email. Unsubscribe any time.</p>
+  </section>
+</main>
+
+<main id="club" hidden>
+  <a class="home" href="/">&larr; Boring Ass Books</a>
+  <div id="slotA"></div>
+  <div id="tonight">
+    <p class="name">The Sleep Book Club</p>
+    <h1 id="hh"></h1>
+    <p class="lede">Same book. Same chapter. Separate beds.</p>
+    <div class="book"><img id="tcov" alt="" width="88" height="132"><div><p class="f" id="ttitle" style="margin:0;color:var(--ink)"></p><p id="tch"></p></div></div>
+    <p class="count f" id="count" role="timer"></p>
+    <div class="stack">
+      <button class="btn go" id="early" type="button">Get in bed early</button>
+      <a class="btn" href="lights-out.ics">Remind me at 10 every night</a>
+    </div>
+  </div>
+  <div id="slotB"></div>
+  <section><h2 id="waveh">10 PM is on its way to you</h2><p class="mute" style="margin-top:6px">It takes all night to put everyone to bed.</p><ul class="wave" id="wave"></ul></section>
+  <section><h2 id="weekh">This week in bed</h2><ol class="week" id="week"></ol><div class="next" id="next"></div></section>
+</main>
+
+<div id="after" hidden>
+  <p class="name">The Sleep Book Club</p>
+  <h1 id="ah">The morning after</h1>
+  <p class="lede">So. How was it for you?</p>
+  <div class="ans" id="ans"></div>
+  <p class="reply" id="reply" role="status"></p>
+  <div class="recap"><h2>What you slept through</h2><p id="recap"></p><a class="btn small" id="readit">Read the part you missed</a></div>
+</div>
+
+<div id="bed" hidden>
+  <div class="art" id="art"></div>
+  <div class="in">
+    <p class="name" id="bname">Lights out</p>
+    <h1 id="bline"></h1>
+    <img class="cov" id="bcov" alt="">
+    <p class="ch f" id="bch"></p>
+    <div class="bar" id="bar" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div class="times"><span id="cur">0:00</span><span id="dur"></span></div>
+    <button class="play" id="play" type="button" aria-label="Play"></button>
+    <p id="note"></p>
+    <button class="btn small" id="sync" type="button"></button>
+    <div class="sound"><label for="amb">Background sound</label><select id="amb"></select></div>
+    <p style="margin-top:22px"><a class="home" href="#" id="up">Get out of bed</a></p>
+  </div>
+</div>
+
+<main id="oops" hidden><a class="home" href="/">&larr; Boring Ass Books</a><p class="name">The Sleep Book Club</p><h1>We can&rsquo;t find the book.</h1><p class="lede">Check your connection and try again.</p><div class="stack"><button class="btn go" type="button" onclick="location.reload()">Try again</button></div></main>
+
+<audio id="pa" preload="none" playsinline></audio>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),MEDIA="https://media.boringassbooks.com",DAY=864e5,LIGHTS=22,DAWN=5;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const q=new URLSearchParams(location.search);
+
+/* ---------- The door ---------- */
+if(q.get("from")==="nightcap"){ls.set("bab_club","1");q.delete("from");var opened=true;const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:""))}
+if(opened||ls.get("bab_club")||ls.get("bab_nl"))start();else $("door").hidden=false;
+$("join").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,m=$("joinmsg"),b=f.querySelector("button"),email=f.email.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="That email doesn’t look right.";f.email.focus();return}
+  b.disabled=true;m.textContent="Fluffing a pillow…";
+  try{
+    const r=await fetch(MEDIA+"/newsletter",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email,website:f.website.value,from:"/club/"})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===400&&j.error||"");
+    ls.set("bab_nl","1");ls.set("bab_club","1");$("door").hidden=true;scrollTo(0,0);start();
+  }catch(err){m.textContent=err.message&&!/fetch|load|network/i.test(err.message)?err.message:"Couldn’t sign you up just now. Please try again in a bit."}
+  b.disabled=false;
+});
+
+/* ---------- The clock. ?at= shows the page at another time. ---------- */
+const at=q.get("at")&&new Date(q.get("at")),shift=at&&!isNaN(at)?at-Date.now():0,now=()=>new Date(Date.now()+shift);
+const noon=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); /* a calendar day as a number, safe across clock changes */
+let S,A,mode="",playing=false,N;
+async function start(){
+  try{[S,A]=await Promise.all(["schedule.json","/audio-state/index.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  catch(e){$("oops").hidden=false;return}
+  route();setInterval(tick,1000);
+}
+/* The night with this number (0 = the first Sunday): its book, chapter and audio. */
+function night(n){
+  if(n<0)return null;const w=S.weeks[Math.floor(n/7)%S.weeks.length],x=w.nights[n%7],P=(A[w.slug]||{}).parts||[];
+  const parts=x.parts.map(i=>P[i]).filter(p=>p&&p.r).map(p=>({u:MEDIA+"/"+p.r,d:p.d}));
+  return{n,w,x,parts,len:parts.reduce((s,p)=>s+p.d,0)};
+}
+function clock(){
+  const t=now(),h=t.getHours(),dark=h>=LIGHTS||h<DAWN,today=Math.round((noon(t)-Date.parse(S.start+"T00:00:00Z"))/DAY),n=h<DAWN?today-1:today;
+  const since=((h-LIGHTS+24)%24)*3600+t.getMinutes()*60+t.getSeconds();
+  return{t,h,dark,n,since,today};
+}
+const cover=w=>"/books/"+w.slug+"/"+w.title.replace(/[^A-Za-z0-9]+/g,"-")+"-cover-with-words.jpg",thumb=w=>"/books/"+w.slug+"/"+w.title.replace(/[^A-Za-z0-9]+/g,"-")+"-thumb.jpg";
+const mins=s=>Math.max(1,Math.round(s/60)),pl=(n,w)=>n+" "+w+(n===1?"":"s"),hm=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?pl(h,"hour")+(m?" "+pl(m,"minute"):""):pl(Math.max(1,m),"minute")};
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
+
+function route(){
+  const c=clock(),want=c.dark&&c.n>=0?"bed":"day";
+  if(want==="bed")openBed(false);else openDay();
+}
+let lastMin=-1;
+function tick(){
+  if(playing){return}
+  const c=clock(),bed=c.dark&&c.n>=0;
+  if(mode==="day"){if(bed&&!stayUp){openBed(false);return}if(c.t.getMinutes()!==lastMin)openDay()}
+  else if(mode==="bed"&&!c.dark&&(!early||done))openDay(); /* morning came */
+  else if(mode==="bed"&&!early&&!started)paint();
+}
+
+/* ---------- Daytime: tonight's chapter, where 10 PM is now, last night's recap ---------- */
+let stayUp=false,ansFor=-1;
+function openDay(){
+  const c=clock();mode="day";lastMin=c.t.getMinutes();$("bed").hidden=true;$("club").hidden=false;
+  const before=c.n<0,cur=night(before?0:c.n),over=c.dark&&!before;
+  $("hh").textContent=before?"Soon, we’ll all sleep together.":"We’re all sleeping together tonight.";
+  $("tcov").src=thumb(cur.w);$("tcov").alt="Cover of "+cur.w.title+" by "+cur.w.author;
+  $("ttitle").textContent=cur.w.title;$("tch").textContent=cur.x.name+(cur.len?"\n"+pl(mins(cur.len),"minute")+". You’ll last six.":"");
+  $("count").textContent=before?(c.today===-1&&c.h>=DAWN?"First lights out: tomorrow at 10 PM":"First lights out: "+new Date(S.start+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+", 10 PM"):over?"Lights are out":"Lights out in "+(86400-c.since>10800?pl(Math.round((86400-c.since)/3600),"hour"):hm(86400-c.since));
+  $("early").textContent=over?"Get back in bed":"Get in bed early";$("early").hidden=before;
+  $("waveh").textContent=c.dark?"10 PM has been and gone":"10 PM is on its way to you";wave(c);week(c,cur,before);
+  const last=!before&&!c.dark?night(c.n-1):null,box=$("after");
+  box.hidden=!last;
+  if(last){
+    (c.h<12?$("slotA"):$("slotB")).appendChild(box);
+    $("ah").textContent=c.h<12?"The morning after":"About last night";
+    $("ah").style.fontSize=c.h<12?"":"30px";box.style.marginTop=c.h<12?"0":"48px";box.querySelector(".name").hidden=c.h>=12;
+    $("tonight").style.marginTop=c.h<12?"56px":"0";
+    $("recap").textContent=last.x.recap;$("readit").href="/#read/"+last.w.slug;
+    if(ansFor!==last.n){ansFor=last.n;answers(last.n)}
+  }else $("tonight").style.marginTop="0";
+}
+function answers(n){
+  const A2=[["Out cold in minutes","That’s the best review a book can get."],["Made it halfway","Respectable. Tonight, aim for less."],["Heard the whole thing","We’re so sorry. We’ll be more boring tonight."],["I wasn’t there","We noticed. Same time tonight?"]];
+  const el=$("ans"),key="bab_club_a"+n;el.textContent="";$("reply").textContent="";
+  const pick=i=>{[...el.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));$("reply").textContent=A2[i][1]};
+  A2.forEach(([t],i)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;b.setAttribute("aria-pressed","false");b.onclick=()=>{pick(i);ls.set(key,i)};el.appendChild(b)});
+  const was=ls.get(key);if(was!==null&&A2[+was])pick(+was);
+}
+/* Where it's 10 PM. Real clocks only, and never a claim about how many people are listening. */
+const CITY=[["Auckland","Pacific/Auckland"],["Sydney","Australia/Sydney"],["Tokyo","Asia/Tokyo"],["Singapore","Asia/Singapore"],["Bangkok","Asia/Bangkok"],["Mumbai","Asia/Kolkata"],["Dubai","Asia/Dubai"],["Istanbul","Europe/Istanbul"],["Cairo","Africa/Cairo"],["Paris","Europe/Paris"],["London","Europe/London"],["Reykjavik","Atlantic/Reykjavik"],["São Paulo","America/Sao_Paulo"],["Halifax","America/Halifax"],["New York","America/New_York"],["New Orleans","America/Chicago"],["Denver","America/Denver"],["Los Angeles","America/Los_Angeles"],["Anchorage","America/Anchorage"],["Honolulu","Pacific/Honolulu"]];
+function wave(c){
+  const local=tz=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(c.t),g=k=>+p.find(x=>x.type===k).value;return g("hour")*60+g("minute")};
+  const me=c.h*60+c.t.getMinutes(),rows=[];
+  CITY.forEach(([name,tz])=>{try{const m=local(tz);let ahead=((m-me)%1440+1440)%1440;if(ahead>720)ahead-=1440;if(ahead)rows.push({name,m,ahead})}catch(e){}});
+  rows.sort((a,b)=>b.ahead-a.ahead);
+  const east=rows.filter(r=>r.ahead>0),west=rows.filter(r=>r.ahead<0);
+  const far=(l,near)=>{const o=[];l.forEach(r=>{if(!o.length||Math.abs(o[o.length-1].ahead-r.ahead)>=60)o.push(r)});return o};
+  const E=far(east.slice().reverse()),W=far(west),pickE=[E[Math.min(3,E.length-1)],E[0]].filter((r,i,a)=>r&&a.indexOf(r)===i),pickW=[W[0],W[1],W[Math.min(4,W.length-1)]].filter((r,i,a)=>r&&a.indexOf(r)===i);
+  const say=(m,you)=>{const s=((m-LIGHTS*60)+1440)%1440,u=1440-s,h=Math.floor(m/60);
+    if(s<420)return s<1?"Lights out right now":you?"Lights are out. Go to bed.":s<60?"Lights out "+pl(s,"minute")+" ago":"Lights out "+pl(Math.floor(s/60),"hour")+" ago";
+    if(you)return u<=60?"That’s you. Brush your teeth.":"That’s you. "+(u>180?pl(Math.round(u/60),"hour"):hm(u*60))+" to go.";
+    if(u<=60)return "Looking for the other sock";if(u<=120)return "One more episode";if(u<=240)return "Still at dinner";
+    return h<9?"Making coffee":h<12?"Pretending to work":h<14?"At lunch. Leave them alone.":"Counting the hours"};
+  const t12=m=>{const h=Math.floor(m/60);return(h%12||12)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM")};
+  const ul=$("wave");ul.textContent="";
+  [...pickE,{name:"You",m:me,you:1},...pickW].forEach(r=>{const li=document.createElement("li"),b=document.createElement("b"),t=document.createElement("time"),s=document.createElement("span");if(r.you)li.className="you";b.textContent=r.name;t.textContent=t12(r.m);s.textContent=say(r.m,r.you);li.append(b,t,s);ul.appendChild(li)});
+}
+function week(c,cur,before){
+  const D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],i=cur.n%7,ol=$("week");ol.textContent="";
+  $("weekh").textContent=before?"The first week in bed":"This week in bed";
+  cur.w.nights.forEach((x,j)=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span"),on=!before&&j===i;li.className=on?"now":!before&&j<i?"past":"";a.textContent=D[j];b.textContent=(on?"Tonight: ":"")+x.name;li.append(a,b);ol.appendChild(li)});
+  const nx=night((Math.floor(cur.n/7)+1)*7).w,el=$("next");el.textContent="";
+  const im=new Image();im.src=thumb(nx);im.alt="";const p=document.createElement("p"),i2=document.createElement("i"),s=document.createElement("span");i2.textContent=nx.title;s.className="mute";s.textContent=nx.pitch;p.append(before?"The Sunday after: ":"New book Sunday: ",i2,".",document.createElement("br"),s);el.append(im,p);
+}
+
+/* ---------- In bed: the player ---------- */
+const PA=$("pa"),IC={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
+let early=false,started=false,synced=true,k=0,off=0,done=false;
+function openBed(isEarly){
+  const c=clock();mode="bed";early=isEarly;started=false;done=false;k=0;off=0;N=night(c.n);synced=!early&&c.since<N.len;
+  $("club").hidden=true;$("bed").hidden=false;scrollTo(0,0);
+  $("art").style.backgroundImage='url("'+thumb(N.w)+'")';$("bcov").src=cover(N.w);$("bcov").alt="Cover of "+N.w.title+" by "+N.w.author;
+  $("bch").textContent=N.x.name;$("dur").textContent=fmt(N.len);paint();
+}
+const pos=()=>started?off+(PA.currentTime||0):synced?clock().since:0;
+function paint(){
+  const c=clock(),p=Math.min(pos(),N.len),m=Math.floor(c.since/60),gone=!early&&c.since>=N.len;
+  if(!started&&synced&&gone)synced=false;
+  const pc=N.len?Math.round(p/N.len*100):0;$("bar").firstElementChild.style.width=pc+"%";$("bar").setAttribute("aria-valuenow",pc);$("cur").textContent=fmt(p);
+  $("play").innerHTML=playing?IC.pause:IC.play;$("play").setAttribute("aria-label",playing?"Pause":started?"Play":synced?"Join the club":"Play from the beginning");
+  $("bname").textContent=early?"Early to bed":"Lights out";
+  let line,note,btn="";
+  if(!N.len){line="Tonight’s book is missing.";note="Try again in a few minutes, or pick your own book."}
+  else if(done){line="That’s the end.";note="If you’re reading this, we failed you.";btn="Hear it again"}
+  else if(early){line="You’re early. Nobody minds.";note="Tonight’s chapter, from the beginning. It stops by itself at the end."}
+  else if(started){line=synced?"You’re with the club.":"Taking it from the top.";note="It stops by itself at the end of the chapter. You won’t.";btn=synced?"Start from the beginning":!gone?"Catch up with the club":""}
+  else if(synced){line=m<1?"Right on time. Scoot over.":"You’re "+pl(m,"minute")+" late. We saved you a spot.";note=m<1?"The chapter starts now.":"This is the club’s place in the book right now. Press play and you land right here.";btn=m<1?"":"Start from the beginning"}
+  else{line="Everyone’s asleep. Come in quietly.";note="Tonight’s chapter is over, but you can still hear it from the beginning."}
+  $("bline").textContent=line;$("note").textContent=note;$("sync").textContent=btn;$("sync").hidden=!btn;$("play").hidden=!N.len;
+}
+/* Play from a place in the chapter, which can be more than one file. */
+function go(t){
+  k=0;off=0;while(k<N.parts.length-1&&t>=off+N.parts[k].d)off+=N.parts[k++].d;
+  const l=Math.max(0,t-off);started=true;done=false;PA.src=N.parts[k].u;
+  if(l>1)PA.addEventListener("loadedmetadata",()=>{PA.currentTime=Math.min(l,(PA.duration||l+1)-1)},{once:true});
+  run();
+}
+function run(){const p=PA.play();if(p&&p.catch)p.catch(e=>{if(e.name!=="AbortError")fail()})}
+function fail(){playing=false;amb.stop();started=false;paint();$("note").textContent="The audio wouldn’t start. Check your connection and press play again."}
+$("play").onclick=()=>{if(playing)PA.pause();else if(started&&!done)run();else go(done?0:synced?clock().since:0)};
+$("sync").onclick=()=>{if(done||synced){synced=false;go(0)}else{synced=true;go(clock().since)}};
+$("early").onclick=()=>{const c=clock();stayUp=false;openBed(!c.dark)};
+$("up").onclick=e=>{e.preventDefault();PA.pause();PA.removeAttribute("src");stayUp=true;started=false;openDay();scrollTo(0,0)};
+PA.addEventListener("play",()=>{playing=true;amb.start();ping("start");media();paint()});
+PA.addEventListener("pause",()=>{playing=false;if(!PA.ended)amb.stop();if(mode==="bed")paint()});
+PA.addEventListener("ended",()=>{
+  if(k<N.parts.length-1){off+=N.parts[k++].d;PA.src=N.parts[k].u;run();return}
+  playing=false;amb.stop();done=true;off=0;paint();$("bar").firstElementChild.style.width="100%";$("cur").textContent=fmt(N.len);
+});
+PA.addEventListener("error",()=>{if(started&&PA.getAttribute("src"))fail()});
+let lastT=0,heard=0;
+PA.addEventListener("timeupdate",()=>{const t=PA.currentTime,d=t-lastT;lastT=t;if(d>0&&d<1.5){heard+=d;if(heard>=600)ping("10m");if(heard>=1800)ping("30m")}if(mode==="bed"&&!done)paint()});
+/* Counted with the site's other plays (see the play counter in index.html). Kevin's own devices aren't counted. */
+const sent={};function ping(e){const id=N.w.slug+e;if(sent[id]||shift||ls.get("bab_gh")||ls.get("bab_noplay"))return;sent[id]=1;try{navigator.sendBeacon(MEDIA+"/play?b="+N.w.slug+"&e="+e)}catch(x){}}
+function media(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:N.x.name,artist:N.w.title,album:"The Sleep Book Club",artwork:[{src:location.origin+thumb(N.w),sizes:"400x600",type:"image/jpeg"}]});navigator.mediaSession.setActionHandler("play",run);navigator.mediaSession.setActionHandler("pause",()=>PA.pause())}catch(e){}}
+
+/* ---------- Background sound: the site's own loops, and the same saved choice as the main player ---------- */
+const amb=(function(){
+  const L=[["none","Off"],["rain_gentle","Rain"],["rain_heavy","Downpour"],["rain_tin_roof","Tin roof"],["thunderstorm","Storm"],["ocean_waves","Ocean"],["creek","Creek"],["wind","Wind"],["fireplace","Fire"],["night_crickets","Crickets"],["night_train","Night train"],["cat_purr","Purring cat"],["fan","Fan"],["brown_noise","Brown noise"],["deep_drone","Deep hum"],["outerspace","Outer Space"]];
+  /* iPhones ignore volume set by a page, so they play copies made at each of the five levels. */
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),el=new Audio();el.loop=true;el.preload="none";
+  let sv={};try{sv=JSON.parse(ls.get("bab_amb")||"{}")||{}}catch(e){}
+  let cur=L.some(x=>x[0]===sv.cur)?sv.cur:"none";const lv=[0,1,2,3,4].includes(sv.lv)?sv.lv:2,sel=$("amb");
+  L.forEach(([v,t])=>sel.add(new Option(t,v,false,v===cur)));
+  function start(){if(cur==="none"){el.pause();return}const f="/audio/ambience/"+cur+(ios?["_w","_s","_q","_m",""][lv]:"")+".mp3";if(el.dataset.f!==f){el.src=f;el.dataset.f=f}if(!ios)el.volume=[.03,.06,.12,.32,.65][lv];const p=el.play();if(p&&p.catch)p.catch(()=>{})}
+  sel.onchange=()=>{cur=sel.value;sv.cur=cur;sv.lv=lv;ls.set("bab_amb",JSON.stringify(sv));if(playing)start()};
+  return{start,stop:()=>el.pause()};
+})();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S)tick()});
+})();
+</script>
+<!-- Cloudflare Web Analytics (visitor counts for admin/stats.html; no cookies) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "61f591e573ad45a4885bb138bbe418fb", "spa": true}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
