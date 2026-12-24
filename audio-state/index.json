@@ -24578,11 +24578,16 @@
     "r": "audio/soards-guide-book-of-new-orleans/006.mp3",
     "d": 147.779,
     "t": "How the People Live"
+   },
+   {
+    "r": "audio/soards-guide-book-of-new-orleans/007.mp3",
+    "d": 976.766,
+    "t": "The City Street Car System"
    }
   ],
   "sample": true,
   "sd": 72,
-  "size_mb": 38.9,
-  "note": "About 12% of the book is recorded so far (through How the People Live). One more chapter is added every 12 hours."
+  "size_mb": 50.7,
+  "note": "About 16% of the book is recorded so far (through The City Street Car System). One more chapter is added every 12 hours."
  }
 }
