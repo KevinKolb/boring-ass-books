@@ -24676,11 +24676,16 @@
     "r": "audio/the-enchanted-april/006.mp3",
     "d": 1382.729,
     "t": "Chapter 7"
+   },
+   {
+    "r": "audio/the-enchanted-april/007.mp3",
+    "d": 2557.397,
+    "t": "Chapter 8"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 146.4,
-  "note": "About 27% of the book is recorded so far (through Chapter 7). One more chapter is added every 12 hours."
+  "size_mb": 177.2,
+  "note": "About 33% of the book is recorded so far (through Chapter 8). One more chapter is added every 12 hours."
  }
 }
