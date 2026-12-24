@@ -24415,11 +24415,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/002.mp3",
     "d": 419.561,
     "t": "The Hotels"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/003.mp3",
+    "d": 297.726,
+    "t": "The Restaurants"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 14.0,
-  "note": "About 7% of the book is recorded so far (through The Hotels). One more chapter is added every 12 hours."
+  "size_mb": 17.6,
+  "note": "About 8% of the book is recorded so far (through The Restaurants). One more chapter is added every 12 hours."
  }
 }
