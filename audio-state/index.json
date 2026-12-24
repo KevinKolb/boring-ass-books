@@ -24530,11 +24530,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/025.mp3",
     "d": 1050.594,
     "t": "Old Creole Stories (continued)"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/026.mp3",
+    "d": 849.657,
+    "t": "The Street Car Lines"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 387.1,
-  "note": "About 97% of the book is recorded so far (through Old Creole Stories (continued)). One more chapter is added every 12 hours."
+  "size_mb": 397.3,
+  "note": "Complete recording."
  }
 }
