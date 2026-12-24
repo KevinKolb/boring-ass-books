@@ -819,6 +819,55 @@
    "scene": "Jackson Square, New Orleans, in 1885 at dusk, as the book describes it: a bronze equestrian statue of a general lifting his military hat in salute, on a huge block of granite inside a tasteful iron railing, standing on slightly raised ground in the center of a public garden. Neat walks lead away from it in all directions, bordered with flowers, vines and evergreens. Beyond the trees, the dim front of the old Cathedral. No people. Palette: deep plum and slate-blue evening sky, soft warm lamplight along the walks, soft muted reds and creams in the flower borders. Still and quiet.",
    "src": "new",
    "date": "2026-12-23"
+  },
+  "the-enchanted-april": {
+   "t": "The Enchanted April",
+   "a": "Elizabeth von Arnim",
+   "scene": "Mrs. Wilkins at the window of her women's club in London on the wet February afternoon when the book begins, as the text describes: she has read the advertisement for a small medieval Italian castle in The Times and gone over to stare out drearily at the dripping street. Seen from behind, a small woman in a plain brown hat and coat; the folded newspaper lies on a table beside her; outside, rain, umbrellas and omnibuses blurred by the wet glass. Palette: violet-grey dusk, deep plum shadows, one warm lamp. Wistful and quiet.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "aesop-s-fables": {
+   "t": "Aesop's Fables",
+   "a": "Aesop",
+   "scene": "The Fox and the Grapes, the first fable: a hungry fox under a high trellis at dusk, looking back over its shoulder at fine bunches of ripe grapes hanging from the vine, just out of reach, as it walks away with an air of dignity and unconcern. No people. Palette: mauve and rose evening sky, deep greens, russet fur. Gentle, a little funny.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "the-man-who-was-thursday": {
+   "t": "The Man Who Was Thursday",
+   "a": "G. K. Chesterton",
+   "scene": "Saffron Park at nightfall, from the opening chapter: a street of quaint red-brick houses with a fantastic skyline, partly Elizabethan and partly Queen Anne, their little gardens lit by big Chinese lanterns glowing in the dwarfish trees like fierce and monstrous fruit. No people. Palette: deep blue evening sky with a band of rose, warm red brick, orange lantern light. Dreamlike, festive and slightly strange.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "spoon-river-anthology": {
+   "t": "Spoon River Anthology",
+   "a": "Edgar Lee Masters",
+   "scene": "The hill of the opening poem, where all the people of the town are sleeping: a small country graveyard on a grassy Illinois slope at dusk, a few plain weathered headstones without lettering scattered wide apart, one broad tree, low prairie beyond. No people. Palette: slate-blue sky, a thin band of gold at the horizon, muted greens. Still, peaceful, not frightening.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "life-on-the-mississippi": {
+   "t": "Life on the Mississippi",
+   "a": "Mark Twain",
+   "scene": "The Mississippi at evening as seen from a wooded bluff: the great river, wide and smooth, winding away between forested banks past a pale sandbar and an island, with one small white steamboat far off, a thread of smoke above it. No people. Palette: deep blue water, lilac and rose sky, dark green trees. Broad, calm, unhurried.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "the-lost-world": {
+   "t": "The Lost World",
+   "a": "Sir Arthur Conan Doyle",
+   "scene": "Gladys in the first chapter, as Malone describes her while he works up the courage to propose: she sits with her proud, delicate profile outlined against a red curtain, with delicately bronzed skin, raven hair, large liquid eyes and full lips, composed and aloof; 1912 dress, a high-necked cream blouse; soft lamplight. Palette: deep crimson, warm gold, ivory. Still and expectant.",
+   "src": "new",
+   "date": "2026-12-24"
+  },
+  "on-the-origin-of-species": {
+   "t": "On the Origin of Species",
+   "a": "Charles Darwin",
+   "scene": "H.M.S. Beagle, named in the book's first line, off the coast of South America at dusk: a small wooden sailing ship lying quiet on dark water beneath high, bare, layered cliffs like the ones whose geology the book discusses. No people, no flags. Palette: slate-grey sky, a band of apricot light, dark blue-green sea. Calm, thoughtful, immense.",
+   "src": "new",
+   "date": "2026-12-24"
   }
  }
 }
