@@ -1949,7 +1949,10 @@
    "the-federalist-papers-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/the-federalist-papers-part3.mp4",
    "The-Federalist-Papers.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/The-Federalist-Papers.jpg"
   },
-  "thumbnail": "The-Federalist-Papers.jpg"
+  "thumbnail": "The-Federalist-Papers.jpg",
+  "youtube_ids": {
+   "the-federalist-papers-part1.mp4": "qcB4reugWlg"
+  }
  },
  "the-gift-of-the-magi-and-other-stories": {
   "computer": "elitebook0001",
