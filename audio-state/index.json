@@ -24563,11 +24563,16 @@
     "r": "audio/soards-guide-book-of-new-orleans/003.mp3",
     "d": 333.913,
     "t": "Public Squares"
+   },
+   {
+    "r": "audio/soards-guide-book-of-new-orleans/004.mp3",
+    "d": 267.187,
+    "t": "Drives"
    }
   ],
   "sample": true,
   "sd": 72,
-  "size_mb": 29.9,
-  "note": "About 10% of the book is recorded so far (through Public Squares). One more chapter is added every 12 hours."
+  "size_mb": 33.2,
+  "note": "About 11% of the book is recorded so far (through Drives). One more chapter is added every 12 hours."
  }
 }
