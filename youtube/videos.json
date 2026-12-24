@@ -1925,7 +1925,7 @@
    "the-federalist-papers-part3.mp4"
   ],
   "made": "2026-12-23",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-federalist-papers-part1.mp4": {
     "title": "The Federalist Papers (Part 1 of 3) | Audiobook for Sleep | Downpour",
@@ -1943,17 +1943,14 @@
     "tags": "The Federalist Papers, Alexander Hamilton, James Madison and John Jay, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, downpour, public domain, boring books for sleep, historical, philosophy, long"
    }
   },
-  "download": {
-   "the-federalist-papers-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/the-federalist-papers-part1.mp4",
-   "the-federalist-papers-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/the-federalist-papers-part2.mp4",
-   "the-federalist-papers-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/the-federalist-papers-part3.mp4",
-   "The-Federalist-Papers.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-federalist-papers/The-Federalist-Papers.jpg"
-  },
   "thumbnail": "The-Federalist-Papers.jpg",
   "youtube_ids": {
    "the-federalist-papers-part1.mp4": "qcB4reugWlg",
-   "the-federalist-papers-part2.mp4": "AD7KLfBhXxg"
-  }
+   "the-federalist-papers-part2.mp4": "AD7KLfBhXxg",
+   "the-federalist-papers-part3.mp4": "HgiozN0tkCw"
+  },
+  "uploaded_on": "2026-12-24",
+  "private": true
  },
  "the-gift-of-the-magi-and-other-stories": {
   "computer": "elitebook0001",
