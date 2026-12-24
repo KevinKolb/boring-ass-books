@@ -24322,11 +24322,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/002.mp3",
     "d": 2651.859,
     "t": "The Discovery and Territorial History of Louisiana"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/003.mp3",
+    "d": 3448.023,
+    "t": "The State of Louisiana"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 34.7,
-  "note": "About 8% of the book is recorded so far (through The Discovery and Territorial History of Louisiana). One more chapter is added every 12 hours."
+  "size_mb": 76.2,
+  "note": "About 17% of the book is recorded so far (through The State of Louisiana). One more chapter is added every 12 hours."
  }
 }
