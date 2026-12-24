@@ -24440,11 +24440,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/007.mp3",
     "d": 548.014,
     "t": "Mardi Gras"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/008.mp3",
+    "d": 856.199,
+    "t": "Canal Street"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 59.8,
-  "note": "About 18% of the book is recorded so far (through Mardi Gras). One more chapter is added every 12 hours."
+  "size_mb": 70.1,
+  "note": "About 20% of the book is recorded so far (through Canal Street). One more chapter is added every 12 hours."
  }
 }
