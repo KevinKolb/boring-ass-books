@@ -24480,11 +24480,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/015.mp3",
     "d": 2470.03,
     "t": "Exchanges and Clubs"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/016.mp3",
+    "d": 2292.67,
+    "t": "Schools and Universities"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 200.1,
-  "note": "About 50% of the book is recorded so far (through Exchanges and Clubs). One more chapter is added every 12 hours."
+  "size_mb": 227.7,
+  "note": "About 56% of the book is recorded so far (through Schools and Universities). One more chapter is added every 12 hours."
  }
 }
