@@ -24475,11 +24475,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/014.mp3",
     "d": 2317.849,
     "t": "Public Buildings and the Port"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/015.mp3",
+    "d": 2470.03,
+    "t": "Exchanges and Clubs"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 170.4,
-  "note": "About 42% of the book is recorded so far (through Public Buildings and the Port). One more chapter is added every 12 hours."
+  "size_mb": 200.1,
+  "note": "About 50% of the book is recorded so far (through Exchanges and Clubs). One more chapter is added every 12 hours."
  }
 }
