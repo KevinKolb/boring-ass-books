@@ -24269,11 +24269,16 @@
     "r": "audio/the-red-house-mystery/016.mp3",
     "d": 1476.035,
     "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/the-red-house-mystery/017.mp3",
+    "d": 2226.894,
+    "t": "Chapter XVII"
    }
   ],
   "sample": true,
   "sd": 40,
-  "size_mb": 265.2,
-  "note": "About 73% of the book is recorded so far (through Chapter XVI). One more chapter is added every 12 hours."
+  "size_mb": 292.0,
+  "note": "About 81% of the book is recorded so far (through Chapter XVII). One more chapter is added every 12 hours."
  }
 }
