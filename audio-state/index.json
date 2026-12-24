@@ -24362,11 +24362,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/010.mp3",
     "d": 2686.206,
     "t": "Public Buildings, Continued"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/011.mp3",
+    "d": 2782.098,
+    "t": "Manufactures"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 220.1,
-  "note": "About 68% of the book is recorded so far (through Public Buildings, Continued). One more chapter is added every 12 hours."
+  "size_mb": 253.6,
+  "note": "About 82% of the book is recorded so far (through Manufactures). One more chapter is added every 12 hours."
  }
 }
