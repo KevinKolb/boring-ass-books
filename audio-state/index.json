@@ -24357,11 +24357,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/009.mp3",
     "d": 1370.078,
     "t": "Hospitals"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/010.mp3",
+    "d": 2686.206,
+    "t": "Public Buildings, Continued"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 187.7,
-  "note": "About 57% of the book is recorded so far (through Hospitals). One more chapter is added every 12 hours."
+  "size_mb": 220.1,
+  "note": "About 68% of the book is recorded so far (through Public Buildings, Continued). One more chapter is added every 12 hours."
  }
 }
