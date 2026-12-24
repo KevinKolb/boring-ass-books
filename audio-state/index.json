@@ -24332,11 +24332,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/004.mp3",
     "d": 385.785,
     "t": "The State of Louisiana (continued)"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/005.mp3",
+    "d": 3793.378,
+    "t": "New Orleans"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 81.0,
-  "note": "About 18% of the book is recorded so far (through The State of Louisiana (continued)). One more chapter is added every 12 hours."
+  "size_mb": 126.6,
+  "note": "About 30% of the book is recorded so far (through New Orleans). One more chapter is added every 12 hours."
  }
 }
