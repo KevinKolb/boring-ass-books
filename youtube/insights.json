@@ -1,15 +1,57 @@
 {
- "updated": "2026-12-24T09:26:27Z",
+ "updated": "2026-12-24T12:29:49Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
-  "subscribers": 10,
+  "subscribers": 11,
   "views": 2491,
-  "videos": 307
+  "videos": 310
  },
  "videos": [
+  {
+   "id": "8Fy3iSsaKMQ",
+   "title": "Can't sleep? Leaves of Grass by Walt Whitman, read slowly #shorts",
+   "book": "leaves-of-grass",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-24",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "PdiCGtMVPvE",
+   "title": "The Red House Mystery by A. A. Milne | Full Audiobook for Sleep | Purring cat | Black Screen",
+   "book": "the-red-house-mystery",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-24",
+   "seconds": 30906,
+   "thumb": "https://i.ytimg.com/vi/PdiCGtMVPvE/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Jj6VWADYCXM",
+   "title": "The Phantom of the Opera (Part 2 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
+   "book": "the-phantom-of-the-opera",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-24",
+   "seconds": 1576,
+   "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "HQKKyeOEKnY",
    "title": "Can't sleep? A Child's Garden of Verses by Robert Louis Stevenson, read slowly #shorts",
@@ -20,7 +62,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/HQKKyeOEKnY/mqdefault.jpg",
-   "views": 0,
+   "views": 4,
    "likes": 0,
    "comments": 0
   },
@@ -34,35 +76,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/z6Ot3xuHGl8/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "PdiCGtMVPvE",
-   "title": "The Red House Mystery by A. A. Milne | Full Audiobook for Sleep | Purring cat | Black Screen",
-   "book": "the-red-house-mystery",
-   "kind": "video",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 30906,
-   "thumb": "https://i9.ytimg.com/vi/PdiCGtMVPvE/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLAvK-E8Qu5FZ6Ti2SSiiZQk2YasgA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "Jj6VWADYCXM",
-   "title": "The Phantom of the Opera (Part 2 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
-   "book": "the-phantom-of-the-opera",
-   "kind": "video",
-   "part": 2,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 1576,
-   "thumb": "https://i9.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLDMirFSI4PJjsV1vMnyg0lxOiEYxg",
-   "views": 0,
+   "views": 5,
    "likes": 0,
    "comments": 0
   },
@@ -75,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-24",
    "seconds": 41315,
-   "thumb": "https://i9.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLCviTNO9ggI1jiEpRN4UrMe5YF7uQ",
+   "thumb": "https://i9.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg?sqp=CJyetNkG&rs=AOn4CLBh8Ue3InwA_CyNDDg0jdA3GA2nZg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -89,7 +103,7 @@
    "privacy": "private",
    "published": "2026-12-24",
    "seconds": 24820,
-   "thumb": "https://i9.ytimg.com/vi/HgiozN0tkCw/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLCk_XhqYZnY5lQ49pSn5LNj0l0t8Q",
+   "thumb": "https://i9.ytimg.com/vi/HgiozN0tkCw/mqdefault.jpg?sqp=CJyetNkG&rs=AOn4CLBnfKc6bDhzjsWaDJ_TPeeGmZY5kg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -103,7 +117,7 @@
    "privacy": "private",
    "published": "2026-12-24",
    "seconds": 40712,
-   "thumb": "https://i9.ytimg.com/vi/AD7KLfBhXxg/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLDDNI_WlNRYPyl6w2Q00Dll4nzTxA",
+   "thumb": "https://i9.ytimg.com/vi/AD7KLfBhXxg/mqdefault.jpg?sqp=CJyetNkG&rs=AOn4CLDpxZmNaW6tklZHSNeej51dw9Rc4Q",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -117,21 +131,7 @@
    "privacy": "private",
    "published": "2026-12-24",
    "seconds": 41223,
-   "thumb": "https://i9.ytimg.com/vi/qcB4reugWlg/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLB7_l45bFcUR5FHJ54cH8YMQtlslw",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "8Fy3iSsaKMQ",
-   "title": "Can't sleep? Leaves of Grass by Walt Whitman, read slowly #shorts",
-   "book": "leaves-of-grass",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg?sqp=COzJs9kG&rs=AOn4CLDGTogpHkv2H9a32kUdyoIrbiEvcQ",
+   "thumb": "https://i9.ytimg.com/vi/qcB4reugWlg/mqdefault.jpg?sqp=CJyetNkG&rs=AOn4CLDVMMj3ebUChS-ZLrDI92okDwI3-A",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -146,8 +146,8 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/WGPjBHK0Gwg/mqdefault.jpg",
-   "views": 3,
-   "likes": 0,
+   "views": 16,
+   "likes": 1,
    "comments": 0
   },
   {
@@ -230,7 +230,7 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/0KIexXHoxwk/mqdefault.jpg",
-   "views": 29,
+   "views": 33,
    "likes": 0,
    "comments": 0
   },
@@ -244,7 +244,7 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/_BLHadjhx1k/mqdefault.jpg",
-   "views": 54,
+   "views": 55,
    "likes": 0,
    "comments": 0
   },
@@ -356,7 +356,7 @@
    "published": "2026-12-21",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/EefvRJMRPww/mqdefault.jpg",
-   "views": 60,
+   "views": 66,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -1245,7 +1245,7 @@
    "published": "2026-12-15",
    "seconds": 9307,
    "thumb": "https://i.ytimg.com/vi/JGr5hjm-3gw/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2463,7 +2463,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/N1ToeSQtEwI/mqdefault.jpg",
-   "views": 25,
+   "views": 26,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2792,7 +2792,7 @@
    "published": "2026-12-12",
    "seconds": 40746,
    "thumb": "https://i.ytimg.com/vi/sdz3F6D-PO8/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 18,
@@ -3023,7 +3023,7 @@
    "published": "2026-12-12",
    "seconds": 22760,
    "thumb": "https://i.ytimg.com/vi/yNxyzs21h-w/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -5844,7 +5844,7 @@
    "published": "2026-12-09",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/cSrRCHcLBpM/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -6963,7 +6963,7 @@
    "title": "Can't Sleep? Try a Boring Book",
    "count": 114,
    "published": "2026-12-07",
-   "thumb": "https://i.ytimg.com/vi/HQKKyeOEKnY/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg"
   },
   {
    "id": "PLVm6UeBWLnsM",
@@ -7208,7 +7208,7 @@
    "title": "Outer Space Ambience",
    "count": 13,
    "published": "2026-12-07",
-   "thumb": "https://i.ytimg.com/vi/UqvVTIkTYcY/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg"
   },
   {
    "id": "PLex_BEcRJ_tk",
@@ -7243,7 +7243,7 @@
    "title": "Purring Cat Ambience",
    "count": 10,
    "published": "2026-12-07",
-   "thumb": "https://i.ytimg.com/vi/JIankqMeXKI/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/PdiCGtMVPvE/mqdefault.jpg"
   },
   {
    "id": "PLJpL22ErUbMo",
@@ -7572,7 +7572,7 @@
    "title": "The Phantom of the Opera",
    "count": 2,
    "published": "2026-12-24",
-   "thumb": "https://i.ytimg.com/img/no_thumbnail.jpg"
+   "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg"
   },
   {
    "id": "PLWSBTZ-Xa95s",
@@ -7614,7 +7614,7 @@
    "title": "The Red House Mystery",
    "count": 1,
    "published": "2026-12-24",
-   "thumb": "https://i.ytimg.com/img/no_thumbnail.jpg"
+   "thumb": "https://i.ytimg.com/vi/PdiCGtMVPvE/mqdefault.jpg"
   },
   {
    "id": "PLc7MEhbA5x7E",
@@ -7799,7 +7799,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-24T09:26:27Z",
+ "data_updated": "2026-12-24T12:29:49Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }

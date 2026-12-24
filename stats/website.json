@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:26:35Z",
+ "updated": "2026-12-24T12:29:57Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -86,23 +86,8 @@
  "countries": [
   {
    "countryName": "US",
-   "views": 660,
-   "visits": 280
-  },
-  {
-   "countryName": "DK",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "countryName": "IE",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "countryName": "SE",
-   "views": 10,
-   "visits": 0
+   "views": 500,
+   "visits": 300
   }
  ],
  "devices": [
