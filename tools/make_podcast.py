@@ -26,6 +26,9 @@ MEDIA = 'https://media.boringassbooks.com'
 FEED = f'{SITE}/podcast.xml'
 DATES = os.path.join(ROOT, 'podcast', 'dates.json')
 MAX_EPISODES = 2000
+# Off for now (2026-12-24): Kevin will record Lionel himself, so no feed is published until his recordings are in
+# podcast/host/. Set True here and PODCAST_LIVE = true in tools/media-worker/worker.js (then redeploy it) to go live.
+LIVE = False
 OWNER_EMAIL = ''           # Kevin: the address Apple/Spotify send the "is this your show?" code to. Empty = left out.
 TITLE = f'{SHOW}: Classic Audiobooks for Sleep'
 SUMMARY = ("Great old books, read slowly in a calm, quiet voice so you can fall asleep. Every night your host, "
@@ -158,6 +161,9 @@ def main():
     a = ap.parse_args()
     if a.stamp:
         return stamp()
+    if not LIVE:
+        print('Podcast is switched off (LIVE = False in tools/make_podcast.py): no feed written.')
+        return
     x = feed()
     open(a.out, 'w', encoding='utf-8').write(x)
     print(f'{a.out}: {x.count("<item>")} episodes, {len(x) // 1024} KB')

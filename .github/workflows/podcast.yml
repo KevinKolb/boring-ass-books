@@ -4,9 +4,9 @@
 #   3. commits podcast/; "Publish site" then rebuilds https://boringassbooks.com/podcast.xml from it.
 # The episodes themselves are joined on the fly by the media Worker (/podcast/<slug>/<NNN>.mp3).
 name: Podcast
+# Schedule paused 2026-12-24 while the podcast is switched off (Kevin will record Lionel himself; see LIVE in
+# tools/make_podcast.py). Put the schedule back (cron '41 */6 * * *') when it goes live.
 on:
-  schedule:
-    - cron: '41 */6 * * *'
   workflow_dispatch:
     inputs:
       book:

@@ -588,7 +588,7 @@ export default {
     }
 
     m = path.match(/^\/podcast\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
-    if (m) return podcastEpisode(env, req, m[1], parseInt(m[2], 10));
+    if (m) return PODCAST_LIVE ? podcastEpisode(env, req, m[1], parseInt(m[2], 10)) : json({ error: 'not found' }, 404);
 
     m = path.match(/^\/alexa\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) return serve(env, req, `alexa/${m[1]}/${m[2]}.mp3`, 'public, max-age=86400', false);
@@ -604,6 +604,9 @@ export default {
 // and behind the chapter's MP3 frames (its ID3 tag and cover picture skipped). Range requests work across the join,
 // which podcast apps need for seeking. If a chapter is in some other format, or a clip can't be fetched, the episode is
 // served with whatever pieces fit, so it always plays.
+// Off for now (2026-12-24): Kevin will record Lionel himself, so the computer-voiced host stays unpublished.
+// Set true (and LIVE = True in tools/make_podcast.py) once his recordings are in podcast/host/.
+const PODCAST_LIVE = false;
 const POD_RAW = 'https://raw.githubusercontent.com/KevinKolb/boring-ass-books/main/podcast/host/';
 
 async function podClip(name) {
