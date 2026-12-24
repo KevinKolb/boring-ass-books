@@ -2625,6 +2625,28 @@
   "private": true,
   "playlist": true
  },
+ "the-red-house-mystery": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-red-house-mystery",
+  "ambience": "cat_purr",
+  "files": [
+   "the-red-house-mystery.mp4"
+  ],
+  "made": "2026-12-23",
+  "uploaded": false,
+  "paste": {
+   "the-red-house-mystery.mp4": {
+    "title": "The Red House Mystery by A. A. Milne | Full Audiobook for Sleep | Purring cat | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-red-house-mystery/\nMore sleepy books: https://boringassbooks.com\n\nThe Red House Mystery by A. A. Milne (1922), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nBefore Winnie-the-Pooh, Milne wrote one country-house murder, solved by a cheerful amateur who mostly strolls around the garden thinking. It's the least frightening crime in English literature.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-red-house-mystery/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Dedication\n0:40 A. A. M, Chapter I\n21:25 Chapter II\n46:26 Chapter III\n1:09:21 Chapter IV\n1:32:22 Chapter V\n1:56:28 Chapter VI\n2:16:26 Chapter VII\n2:36:41 Chapter VIII\n3:04:11 Chapter IX\n3:29:45 Chapter X\n3:52:30 Chapter XI\n4:13:55 Chapter XII\n4:33:03 Chapter XIII\n4:55:25 Chapter XIV\n5:17:14 Chapter XV\n5:41:28 Chapter XVI\n6:06:04 Chapter XVII\n6:43:10 Chapter XVIII\n7:02:56 Chapter XIX\n7:29:11 Chapter XX\n7:45:02 Chapter XXI\n8:16:39 Chapter XXII",
+    "tags": "The Red House Mystery, A. A. Milne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, mystery, detectives, country house"
+   }
+  },
+  "download": {
+   "the-red-house-mystery.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-red-house-mystery/the-red-house-mystery.mp4",
+   "The-Red-House-Mystery.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-red-house-mystery/The-Red-House-Mystery.jpg"
+  },
+  "thumbnail": "The-Red-House-Mystery.jpg"
+ },
  "the-rime-of-the-ancient-mariner": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-rime-of-the-ancient-mariner",
