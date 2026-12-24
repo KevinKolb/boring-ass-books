@@ -24623,11 +24623,16 @@
     "r": "audio/soards-guide-book-of-new-orleans/015.mp3",
     "d": 1098.425,
     "t": "The Streets, N to P"
+   },
+   {
+    "r": "audio/soards-guide-book-of-new-orleans/016.mp3",
+    "d": 1211.742,
+    "t": "The Streets, R to S"
    }
   ],
   "sample": true,
   "sd": 72,
-  "size_mb": 134.8,
-  "note": "About 82% of the book is recorded so far (through The Streets, N to P). One more chapter is added every 12 hours."
+  "size_mb": 149.4,
+  "note": "About 92% of the book is recorded so far (through The Streets, R to S). One more chapter is added every 12 hours."
  }
 }
