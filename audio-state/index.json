@@ -24372,11 +24372,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/012.mp3",
     "d": 557.539,
     "t": "Amusements"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/013.mp3",
+    "d": 304.91,
+    "t": "The Public Squares"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 260.4,
-  "note": "About 85% of the book is recorded so far (through Amusements). One more chapter is added every 12 hours."
+  "size_mb": 264.2,
+  "note": "About 86% of the book is recorded so far (through The Public Squares). One more chapter is added every 12 hours."
  }
 }
