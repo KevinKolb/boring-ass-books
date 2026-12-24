@@ -24470,11 +24470,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/013.mp3",
     "d": 679.939,
     "t": "The Barracks and the Battlefield"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/014.mp3",
+    "d": 2317.849,
+    "t": "Public Buildings and the Port"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 142.5,
-  "note": "About 35% of the book is recorded so far (through The Barracks and the Battlefield). One more chapter is added every 12 hours."
+  "size_mb": 170.4,
+  "note": "About 42% of the book is recorded so far (through Public Buildings and the Port). One more chapter is added every 12 hours."
  }
 }
