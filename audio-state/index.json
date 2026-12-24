@@ -24234,11 +24234,16 @@
     "r": "audio/the-red-house-mystery/009.mp3",
     "d": 1533.923,
     "t": "Chapter IX"
+   },
+   {
+    "r": "audio/the-red-house-mystery/010.mp3",
+    "d": 1364.894,
+    "t": "Chapter X"
    }
   ],
   "sample": true,
   "sd": 40,
-  "size_mb": 152.0,
-  "note": "About 40% of the book is recorded so far (through Chapter IX). One more chapter is added every 12 hours."
+  "size_mb": 168.5,
+  "note": "About 45% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
  }
 }
