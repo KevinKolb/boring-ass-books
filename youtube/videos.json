@@ -2635,7 +2635,7 @@
    "the-red-house-mystery.mp4"
   ],
   "made": "2026-12-23",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-red-house-mystery.mp4": {
     "title": "The Red House Mystery by A. A. Milne | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -2643,11 +2643,12 @@
     "tags": "The Red House Mystery, A. A. Milne, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, mystery, detectives, country house"
    }
   },
-  "download": {
-   "the-red-house-mystery.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-red-house-mystery/the-red-house-mystery.mp4",
-   "The-Red-House-Mystery.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-red-house-mystery/The-Red-House-Mystery.jpg"
+  "thumbnail": "The-Red-House-Mystery.jpg",
+  "youtube_ids": {
+   "the-red-house-mystery.mp4": "PdiCGtMVPvE"
   },
-  "thumbnail": "The-Red-House-Mystery.jpg"
+  "uploaded_on": "2026-12-24",
+  "private": true
  },
  "the-rime-of-the-ancient-mariner": {
   "computer": "HP_840_G10",
