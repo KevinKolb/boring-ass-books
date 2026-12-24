@@ -24189,11 +24189,16 @@
     "r": "audio/the-red-house-mystery/000.mp3",
     "d": 40.102,
     "t": "Dedication"
+   },
+   {
+    "r": "audio/the-red-house-mystery/001.mp3",
+    "d": 1245.651,
+    "t": "A. A. M, Chapter I"
    }
   ],
   "sample": true,
   "sd": 40,
-  "size_mb": 0.6,
-  "note": "About 1% of the book is recorded so far (through Dedication). One more chapter is added every 12 hours."
+  "size_mb": 15.6,
+  "note": "About 4% of the book is recorded so far (through A. A. M, Chapter I). One more chapter is added every 12 hours."
  }
 }
