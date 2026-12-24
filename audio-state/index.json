@@ -24583,11 +24583,16 @@
     "r": "audio/soards-guide-book-of-new-orleans/007.mp3",
     "d": 976.766,
     "t": "The City Street Car System"
+   },
+   {
+    "r": "audio/soards-guide-book-of-new-orleans/008.mp3",
+    "d": 593.971,
+    "t": "The Fire Alarm Boxes"
    }
   ],
   "sample": true,
   "sd": 72,
-  "size_mb": 50.7,
-  "note": "About 16% of the book is recorded so far (through The City Street Car System). One more chapter is added every 12 hours."
+  "size_mb": 57.9,
+  "note": "About 25% of the book is recorded so far (through The Fire Alarm Boxes). One more chapter is added every 12 hours."
  }
 }
