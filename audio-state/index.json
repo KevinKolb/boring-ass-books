@@ -24520,11 +24520,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/023.mp3",
     "d": 1912.286,
     "t": "The City's Vacation Places"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/024.mp3",
+    "d": 3439.945,
+    "t": "Old Creole Stories"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 333.1,
-  "note": "About 82% of the book is recorded so far (through The City's Vacation Places). One more chapter is added every 12 hours."
+  "size_mb": 374.4,
+  "note": "About 93% of the book is recorded so far (through Old Creole Stories). One more chapter is added every 12 hours."
  }
 }
