@@ -1,5 +1,65 @@
 [
  {
+  "t": "A Room with a View",
+  "a": "E. M. Forster",
+  "slug": "a-room-with-a-view",
+  "info": "1908. Novel",
+  "pitch": "A young Englishwoman goes to Florence, is given the wrong hotel room, and thinks about it for the rest of the book. There is also some kissing in a field of violets, handled with great concern.",
+  "src": "https://raw.githubusercontent.com/GITenberg/A-Room-with-a-View_2641/master/2641.txt",
+  "scene": "",
+  "date": "2026-12-24",
+  "status": "suggested",
+  "text": "covers/texts/a-room-with-a-view.txt"
+ },
+ {
+  "t": "The Canterville Ghost",
+  "a": "Oscar Wilde",
+  "slug": "the-canterville-ghost",
+  "info": "1887. Ghost story, comedy",
+  "pitch": "A ghost with three hundred years of experience tries to scare an American family, who offer him oil for his chains. He becomes very tired, and so will you.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Canterville-Ghost_14522/master/14522.txt",
+  "scene": "",
+  "date": "2026-12-24",
+  "status": "suggested",
+  "text": "covers/texts/the-canterville-ghost.txt"
+ },
+ {
+  "t": "South!",
+  "a": "Ernest Shackleton",
+  "slug": "south",
+  "info": "1919. Exploration, memoir",
+  "pitch": "A ship gets stuck in Antarctic ice, and stays stuck, and everyone waits. It is an astonishing true story of survival, told by a man who also wants you to know the temperature.",
+  "src": "https://raw.githubusercontent.com/GITenberg/South--The-Story-of-Shackleton-s-Last-Expedition-1914-1917--Includes-both-text-and-audio-files_5199/master/5199.txt",
+  "scene": "",
+  "date": "2026-12-24",
+  "status": "suggested",
+  "text": "covers/texts/south.txt"
+ },
+ {
+  "t": "The Golden Bough",
+  "a": "James George Frazer",
+  "slug": "the-golden-bough",
+  "info": "1922 abridged edition. Myth, folklore",
+  "pitch": "Frazer sets out to explain one odd rule about a priest in an Italian wood, and needs sixty-nine chapters of magic, harvests and sacred trees to do it. Nobody has ever been awake for all of them.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Golden-Bough-A-Study-of-Magic-and-Religion_3623/master/3623-8.txt",
+  "scene": "",
+  "date": "2026-12-24",
+  "status": "suggested",
+  "text": "covers/texts/the-golden-bough.txt"
+ },
+ {
+  "t": "The Diary of a Nobody",
+  "a": "George and Weedon Grossmith",
+  "slug": "the-diary-of-a-nobody",
+  "info": "1892. Humor, fictional diary",
+  "pitch": "Mr. Pooter, a London clerk, writes down everything that happens to him, which is mostly tradesmen, small jokes and a boot-scraper. He considers it all very important.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Diary-of-a-Nobody_1026/master/1026-0.txt",
+  "scene": "",
+  "date": "2026-12-24",
+  "status": "suggested",
+  "text": "covers/texts/the-diary-of-a-nobody.txt"
+ },
+ {
   "t": "The Enchanted April",
   "a": "Elizabeth von Arnim",
   "slug": "the-enchanted-april",
