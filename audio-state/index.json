@@ -24410,11 +24410,16 @@
     "r": "audio/the-times-picayune-guide-to-new-orleans/001.mp3",
     "d": 655.603,
     "t": "In the French Quarter"
+   },
+   {
+    "r": "audio/the-times-picayune-guide-to-new-orleans/002.mp3",
+    "d": 419.561,
+    "t": "The Hotels"
    }
   ],
   "sample": true,
   "sd": 79,
-  "size_mb": 8.9,
-  "note": "About 5% of the book is recorded so far (through In the French Quarter). One more chapter is added every 12 hours."
+  "size_mb": 14.0,
+  "note": "About 7% of the book is recorded so far (through The Hotels). One more chapter is added every 12 hours."
  }
 }
