@@ -24367,11 +24367,16 @@
     "r": "audio/norman-s-new-orleans-and-environs/011.mp3",
     "d": 2782.098,
     "t": "Manufactures"
+   },
+   {
+    "r": "audio/norman-s-new-orleans-and-environs/012.mp3",
+    "d": 557.539,
+    "t": "Amusements"
    }
   ],
   "sample": true,
   "sd": 62,
-  "size_mb": 253.6,
-  "note": "About 82% of the book is recorded so far (through Manufactures). One more chapter is added every 12 hours."
+  "size_mb": 260.4,
+  "note": "About 85% of the book is recorded so far (through Amusements). One more chapter is added every 12 hours."
  }
 }
