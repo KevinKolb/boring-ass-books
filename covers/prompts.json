@@ -868,6 +868,34 @@
    "scene": "H.M.S. Beagle, named in the book's first line, off the coast of South America at dusk: a small wooden sailing ship lying quiet on dark water beneath high, bare, layered cliffs like the ones whose geology the book discusses. No people, no flags. Palette: slate-grey sky, a band of apricot light, dark blue-green sea. Calm, thoughtful, immense.",
    "src": "new",
    "date": "2026-12-24"
+  },
+  "a-room-with-a-view": {
+   "t": "A Room with a View",
+   "a": "E. M. Forster",
+   "scene": "The view of the first chapter, when Lucy leans out of her window at night in Florence: open wooden shutters framing the River Arno with lights dancing on the water, the tower and houses along the far bank, the cypresses of San Miniato on its hill, and the foot-hills of the Apennines black against the rising moon. No people. Palette: deep blue night, gold lamplight. Calm and hopeful.",
+   "src": "new",
+   "date": "2026-12-25"
+  },
+  "the-canterville-ghost": {
+   "t": "The Canterville Ghost",
+   "a": "Oscar Wilde",
+   "scene": "The library at Canterville Chase on the evening the Otis family arrives: a long, low room paneled in black oak, with a large stained glass window at the far end, tea laid out on a table, a log fire, and a dull red stain on the floor just by the fireplace. No people and no ghost. Palette: near-black oak, ember orange, dull crimson. Cozy and slightly wrong.",
+   "src": "new",
+   "date": "2026-12-25"
+  },
+  "south": {
+   "t": "South!",
+   "a": "Sir Ernest Shackleton",
+   "scene": "The 'Endurance', a small three-masted wooden ship with a funnel, making her way through loose floes in the Weddell Sea at dusk beneath a high barrier of ice, a dark mountain half lost in mist beyond. No people, no flags. Palette: slate blue, pale violet, cold white. Vast, quiet, patient.",
+   "src": "new",
+   "date": "2026-12-25"
+  },
+  "the-diary-of-a-nobody": {
+   "t": "The Diary of a Nobody",
+   "a": "George and Weedon Grossmith",
+   "scene": "The Laurels, Brickfield Terrace, Holloway, at dusk, as Mr. Pooter describes it: a modest brick house with a little front garden, a flight of ten steps up to the front door, a breakfast-parlour window lit from inside, and the little side entrance that all the friends really use, with its boot scraper. No people. Palette: mauve evening sky, brown brick, warm lamplight. Respectable and still.",
+   "src": "new",
+   "date": "2026-12-25"
   }
  }
 }
