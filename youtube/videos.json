@@ -2905,7 +2905,7 @@
    "the-times-picayune-guide-to-new-orleans.mp4"
   ],
   "made": "2026-12-24",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-times-picayune-guide-to-new-orleans.mp4": {
     "title": "The Times-Picayune Guide to New Orleans by The Times-Picayune | Full Audiobook for Sleep | Fireplace",
@@ -2913,11 +2913,12 @@
     "tags": "The Times-Picayune Guide to New Orleans, The Times-Picayune, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, travel, historical, river"
    }
   },
-  "download": {
-   "the-times-picayune-guide-to-new-orleans.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-times-picayune-guide-to-new-orleans/the-times-picayune-guide-to-new-orleans.mp4",
-   "The-Times-Picayune-Guide-to-New-Orleans.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-times-picayune-guide-to-new-orleans/The-Times-Picayune-Guide-to-New-Orleans.jpg"
+  "thumbnail": "The-Times-Picayune-Guide-to-New-Orleans.jpg",
+  "youtube_ids": {
+   "the-times-picayune-guide-to-new-orleans.mp4": "kn2xeaKY2FQ"
   },
-  "thumbnail": "The-Times-Picayune-Guide-to-New-Orleans.jpg"
+  "uploaded_on": "2026-12-25",
+  "private": true
  },
  "the-velveteen-rabbit": {
   "computer": "KevinsSurface",
