@@ -1,5 +1,65 @@
 [
  {
+  "t": "The Murder of Roger Ackroyd",
+  "a": "Agatha Christie",
+  "slug": "the-murder-of-roger-ackroyd",
+  "info": "1926. Mystery",
+  "pitch": "Hercule Poirot retires to a quiet village to grow vegetable marrows, and somebody is murdered anyway. The local doctor writes it all down, very calmly, over many cups of tea.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-murder-of-Roger-Ackroyd_69087/master/69087-0.txt",
+  "scene": "",
+  "date": "2026-12-25",
+  "status": "suggested",
+  "text": "covers/texts/the-murder-of-roger-ackroyd.txt"
+ },
+ {
+  "t": "A Journey into the Interior of the Earth",
+  "a": "Jules Verne",
+  "slug": "a-journey-into-the-interior-of-the-earth",
+  "info": "1864, translated by Frederick Amadeus Malleson, 1877. Adventure, science fiction",
+  "pitch": "A professor, his nervous nephew and a very quiet Icelander climb down a volcano to see what is at the bottom. Mostly it is rocks, and the professor will tell you about each of them.",
+  "src": "https://raw.githubusercontent.com/GITenberg/A-Journey-into-the-Interior-of-the-Earth_3748/master/3748.txt",
+  "scene": "",
+  "date": "2026-12-25",
+  "status": "suggested",
+  "text": "covers/texts/a-journey-into-the-interior-of-the-earth.txt"
+ },
+ {
+  "t": "The Iliad",
+  "a": "Homer",
+  "slug": "the-iliad",
+  "info": "c. 750 BC, translated by Samuel Butler, 1898. Myth, epic",
+  "pitch": "Nine years into a war, the best soldier has an argument with his boss and goes to sit in his tent. Includes a complete list of the ships, which beats counting sheep.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Iliad_2199/master/2199.txt",
+  "scene": "",
+  "date": "2026-12-25",
+  "status": "suggested",
+  "text": "covers/texts/the-iliad.txt"
+ },
+ {
+  "t": "Mrs. Dalloway",
+  "a": "Virginia Woolf",
+  "slug": "mrs-dalloway",
+  "info": "1925. Novel",
+  "pitch": "A woman in London buys flowers and gives a party, and it takes the whole day. The sentences drift from one person's thoughts to the next, much as yours are about to.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Mrs-Dalloway_71865/master/71865-0.txt",
+  "scene": "",
+  "date": "2026-12-25",
+  "status": "suggested",
+  "text": "covers/texts/mrs-dalloway.txt"
+ },
+ {
+  "t": "The Elements of Style",
+  "a": "William Strunk Jr.",
+  "slug": "the-elements-of-style",
+  "info": "1918. Language, reference",
+  "pitch": "A Cornell professor explains where the commas go, and he is not open to discussion. A short, famous book that is entirely about grammar, so you have about four minutes.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Elements-of-Style_37134/master/37134.txt",
+  "scene": "",
+  "date": "2026-12-25",
+  "status": "suggested",
+  "text": "covers/texts/the-elements-of-style.txt"
+ },
+ {
   "t": "A Room with a View",
   "a": "E. M. Forster",
   "slug": "a-room-with-a-view",
