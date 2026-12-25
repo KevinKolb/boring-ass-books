@@ -48,7 +48,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "suggested",
-  "text": "covers/texts/mrs-dalloway.txt"
+  "text": "covers/texts/mrs-dalloway.txt",
+  "art": "covers/waiting/mrs-dalloway.jpg"
  },
  {
   "t": "The Elements of Style",
