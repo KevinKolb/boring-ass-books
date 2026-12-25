@@ -1039,7 +1039,8 @@
    "norman-s-new-orleans-and-environs.mp4": "6ea397Mw-eo"
   },
   "uploaded_on": "2026-12-25",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "old-christmas": {
   "computer": "elitebook0001",
@@ -1335,7 +1336,8 @@
    "soards-guide-book-of-new-orleans.mp4": "_MtET88kSVM"
   },
   "uploaded_on": "2026-12-25",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
@@ -2918,7 +2920,8 @@
    "the-times-picayune-guide-to-new-orleans.mp4": "kn2xeaKY2FQ"
   },
   "uploaded_on": "2026-12-25",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-velveteen-rabbit": {
   "computer": "KevinsSurface",
