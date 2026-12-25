@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Synthesize seamless-looping sleep ambience beds (rain, thunder, waves, fire...) with numpy/scipy.
 Usage: python3 tools/make_ambience.py OUT_DIR [track ...] [--loop SECONDS] [--variants]   (needs ffmpeg)
-Every track is LOOP seconds long (default 900 = 15 minutes) and loops with no audible seam: the
-generator makes XF seconds extra and crossfades that tail into the head, so the last sample flows
-straight into the first. Each written file is decoded back and checked for exact length and a clean seam.
+Every track is LOOP seconds long (default 900 = 15 minutes) and loops with no audible seam: most sounds
+are built on a circle (everything wraps around), the others make XF seconds extra and crossfade that tail
+into the head, so the last sample flows straight into the first. Each written file is decoded back and checked for exact length and a clean seam.
 --variants also writes NAME_m.mp3, NAME_q.mp3, NAME_s.mp3 and NAME_w.mp3, the pre-attenuated
 Medium/Low/Soft/Faint copies (_m/_q/_s/_w) the site player uses on iPhone/iPad (where web volume control is ignored).
 Loudness: each file is levelled to the value in tools/ambience_levels.json (measured from the original
@@ -55,76 +55,212 @@ def stereo(make):
 def seamless(x):
     """Fold the extra tail onto the head with an equal-power crossfade -> perfectly loopable."""
     x = np.asarray(x)
+    if len(x) == N: return x                          # built on a circle, already loops
     xf = XF * SR
     t = np.linspace(0, np.pi / 2, xf)[:, None]
     out = x[:N].copy()
     out[:xf] = out[:xf] * np.sin(t) + x[N:N + xf] * np.cos(t)
     return out
 
-# ---------------------------------------------------------------- tracks
-def rain_bed(bright=1.0, low=0.5, drops=0.0):
-    def one():
-        w = noise(color='white')
-        body = bp(w, 700, 7500 * bright) * 0.9 + bp(noise(color='pink'), 120, 700) * low
-        hiss = hp(noise(), 6000, 1) * 0.12 * bright
-        x = (body + hiss) * slow(9, 0.18)
-        if drops:
-            d = impulses(drops * 40)
-            x = x + bp(d * 6, 2500, 6500) * 0.5
-        return x
-    return stereo(one)
+# ---------------------------------------------------------------- building blocks for the realistic sounds
+# These work on a circle of exactly N samples: noise, slow changes and single events all wrap around, so the
+# end runs into the start by construction and no crossfade is needed.
+def shaped(curve, r):
+    """Noise with the spectrum curve(f) (amplitude against frequency), level 1."""
+    f = np.fft.rfftfreq(N, 1 / SR); f[0] = f[1]
+    spec = (r.standard_normal(len(f)) + 1j * r.standard_normal(len(f))) * curve(f)
+    spec[0] = 0
+    out = np.fft.irfft(spec, N)
+    return out / out.std()
 
-def rain_gentle(): return rain_bed(bright=0.85, low=0.35, drops=0.4)
-def rain_heavy(): return rain_bed(bright=1.0, low=1.1, drops=0.9)
+def band(lo, hi, tilt=0.5, steep=2):
+    """Spectrum curve: 1/f**tilt between lo and hi with soft edges."""
+    return lambda f: f ** -tilt / np.sqrt((1 + (lo / f) ** (2 * steep)) * (1 + (f / hi) ** (2 * steep)))
 
-def rain_tin_roof():
-    def one():
-        base = bp(noise(), 1500, 6500) * 0.5 * slow(11, 0.15)
-        hits = impulses(260, amp_spread=1.5)
-        ring = bp(hits * 40, 2800, 3600, 3) + bp(hits * 30, 1100, 1500, 3) * 0.6
-        return base + ring + lp(noise(color='brown'), 300) * 0.25
-    return stereo(one)
+def drift(period, r):
+    """Smooth random movement in 0..1 that changes about every `period` seconds."""
+    k = max(4, int(round(LOOP / period)))
+    pts = r.random(k); pts = np.append(pts, pts[0])
+    pos = np.arange(N) * (k / N); i = pos.astype(np.int64); u = pos - i
+    u = u * u * (3 - 2 * u)
+    return pts[i] * (1 - u) + pts[i + 1] * u
 
-def thunderstorm():
-    rain = rain_heavy() * 0.9
-    out = rain.copy()
-    t = np.arange(M) / SR
-    # Thunder about every 25-50 s at irregular times (the 3-minute loop had five fixed claps), each a
-    # different strength so no single clap stands out as "that one again".
-    starts, s = [], rng.uniform(10, 18)
-    while s < LOOP - 6:
-        starts.append(s); s += rng.uniform(25, 50)
-    for chan in range(2):
-        rumble = np.zeros(M)
-        for start in starts:
-            s = start + rng.uniform(-3, 3)
-            length = rng.uniform(7, 12)
-            idx = (t >= s) & (t < s + length)
-            tt = t[idx] - s
-            env = (1 - np.exp(-tt * 2.5)) * np.exp(-tt / rng.uniform(2.2, 3.4)) * rng.uniform(0.55, 1.0)
-            env *= 0.6 + 0.4 * slow(0.7, 1.0, n=len(tt))
-            rumble[idx] += env * lp(noise(len(tt), 'brown'), rng.uniform(90, 160), 3)
-        out[:, chan] += rumble / (np.abs(rumble).max() + 1e-9) * 3.5
+def scatter(out, bank, times, amps, pans, r):
+    """Place one randomly chosen grain from the bank at each time, panned left (0) to right (1)."""
+    pans = np.clip(np.broadcast_to(pans, len(times)), 0, 1)
+    left, right = np.cos(pans * np.pi / 2) * amps, np.sin(pans * np.pi / 2) * amps
+    which = r.integers(0, len(bank), len(times))
+    at = (np.asarray(times) * SR).astype(np.int64) % N
+    for i, g, a, b in zip(at, which, left, right):
+        sig = bank[g]; e = i + len(sig)
+        if e <= N:
+            out[i:e, 0] += sig * a; out[i:e, 1] += sig * b
+        else:
+            k = N - i
+            out[i:, 0] += sig[:k] * a; out[i:, 1] += sig[:k] * b
+            out[:e - N, 0] += sig[k:] * a; out[:e - N, 1] += sig[k:] * b
     return out
 
+def wander_times(rate, r, liveliness=None):
+    """Random event times averaging `rate` a second, denser where liveliness (0..1 over the loop) is high."""
+    t = np.sort(r.uniform(0, LOOP, int(rate * LOOP)))
+    if liveliness is None: return t
+    keep = liveliness[(t * SR).astype(np.int64) % N]
+    return t[r.random(len(t)) < keep]
+
+def space(x, seconds, cutoff, wet, r):
+    """The place around a sound: soft diffuse echoes, different in each ear."""
+    k = int(seconds * 4 * SR); tail = np.exp(-np.arange(k) / (seconds * SR))
+    out = np.empty_like(x)
+    for c in range(2):
+        ir = lp(r.standard_normal(k) * tail, cutoff, 1); ir /= np.sqrt((ir ** 2).sum())
+        out[:, c] = x[:, c] + wet * np.fft.irfft(np.fft.rfft(x[:, c]) * np.fft.rfft(ir, N), N)
+    return out
+
+def wide(curve, r, shared=0.5):
+    """Stereo noise with part of it common to both ears, so it is spread out but still in front of you."""
+    c = shaped(curve, r)
+    return np.stack([c * np.sqrt(shared) + shaped(curve, r) * np.sqrt(1 - shared) for _ in range(2)], axis=1)
+
+def tick(r, lo, hi, ms):
+    """A drop landing on something solid: a few milliseconds of soft noise with a little pitch."""
+    d = r.uniform(*ms) / 1000; k = int(SR * d * 6) + 8; t = np.arange(k) / SR
+    f = np.exp(r.uniform(np.log(lo), np.log(hi)))
+    x = lp(r.standard_normal(k), min(9000, f * 2.2), 1) * 0.9 + np.sin(2 * np.pi * f * t + r.uniform(0, 6.28)) * 0.5
+    return x * np.exp(-t / d) * (1 - np.exp(-t / 0.0003))
+
+def bubble(r, lo, hi):
+    """A drop into water or a bubble in a stream: a small ringing air pocket whose pitch rises as it closes.
+    Big bubbles are low and ring longer, small ones are high and brief."""
+    f = np.exp(r.uniform(np.log(lo), np.log(hi)))
+    d = min(0.05, max(0.004, 9 / f))
+    k = int(SR * d * 6); t = np.arange(k) / SR
+    rise = r.uniform(0.0, 0.10) / d
+    return np.sin(2 * np.pi * f * (t + rise * t ** 2 / 2)) * np.exp(-t / d) * (1 - np.exp(-t / 0.001))
+
+def loud(n, spread, r):
+    """Loudness of many similar small events: mostly faint and far, a few close."""
+    return np.minimum(3.5, np.exp(r.normal(0, spread, n) - spread ** 2 / 2))
+
+# ---------------------------------------------------------------- tracks
+def rain(r, wash, drops, close, drips, trickle):
+    """Rain heard from a porch: thousands of far drops blended into a soft wash, nearer drops you can pick out
+    on leaves and stone, and drips falling from the eaves, each at its own unhurried pace."""
+    swell = 0.8 + 0.2 * drift(11, r)
+    out = wide(band(350, 5200, 0.55), r, 0.3) * wash * swell[:, None]
+    leaves = [tick(r, 900, 4200, (0.8, 3.5)) for _ in range(2500)]
+    t = wander_times(drops, r, swell)
+    scatter(out, leaves, t, close * loud(len(t), 0.9, r), r.uniform(0.02, 0.98, len(t)), r)
+    plinks = [bubble(r, 700, 2600) for _ in range(60)]
+    for _ in range(drips):                                            # each drip has its own spot, pace and pitch
+        every = r.uniform(1.6, 5.5); n = int(LOOP / every)
+        t = (np.arange(n) + r.normal(0, 0.07, n) + r.random()) * (LOOP / n)
+        own = [plinks[r.integers(len(plinks))] for _ in range(4)]
+        scatter(out, own, t, r.uniform(0.35, 1.0) * close * loud(n, 0.35, r) * 2.2, r.uniform(0.1, 0.9), r)
+    if trickle:                                                       # water running in the gutter
+        t = wander_times(70, r, 0.3 + 0.7 * drift(3, r))
+        scatter(out, [bubble(r, 450, 2200) for _ in range(1200)], t, trickle * loud(len(t), 0.7, r), 0.75 + r.normal(0, 0.05, len(t)), r)
+    return out
+
+def rain_gentle():
+    r = np.random.default_rng(101)
+    x = rain(r, wash=0.17, drops=110, close=0.30, drips=5, trickle=0)
+    return space(x, 0.09, 3500, 0.25, r)
+
+def rain_heavy():
+    r = np.random.default_rng(102)
+    x = rain(r, wash=0.55, drops=420, close=0.34, drips=4, trickle=0.16)
+    x += wide(band(90, 700, 0.7), r, 0.5) * 0.24 * (0.6 + 0.4 * drift(8, r))[:, None]      # the low roar of a downpour
+    return space(x, 0.09, 3500, 0.25, r)
+
+def rain_tin_roof():
+    """Rain on a metal roof heard from inside: every drop makes the sheet it lands on ring briefly."""
+    r = np.random.default_rng(103)
+    def ping(sheet):
+        d = r.uniform(0.005, 0.016); k = int(SR * d * 7); t = np.arange(k) / SR
+        x = lp(r.standard_normal(k), 6000, 1) * np.exp(-t / 0.0015) * 1.3
+        for m, f in enumerate(sheet):
+            x += np.sin(2 * np.pi * f * r.uniform(0.985, 1.015) * t + r.uniform(0, 6.28)) * np.exp(-t / (d / (1 + 0.35 * m))) * r.uniform(0.2, 1) / (1 + 0.2 * m)
+        return x * (1 - np.exp(-t / 0.0004))
+    gust = 0.35 + 0.65 * drift(9, r)
+    out = wide(band(250, 3000, 0.7), r, 0.4) * 0.16 * (0.7 + 0.3 * gust)[:, None]             # rain outside, through the walls
+    for pan in (0.08, 0.27, 0.42, 0.58, 0.73, 0.92):                   # six roof sheets, each with its own ring
+        base = r.uniform(330, 560)
+        sheet = [base * q * r.uniform(0.96, 1.04) for q in (1, 1.63, 2.41, 3.37, 4.6, 6.2)]
+        t = wander_times(75, r, gust * (0.6 + 0.4 * drift(2.5, r)))
+        scatter(out, [ping(sheet) for _ in range(80)], t, 0.42 * loud(len(t), 0.95, r), pan + r.normal(0, 0.05, len(t)), r)
+    return space(out, 0.12, 2200, 0.45, r)
+
+def thunderstorm():
+    """Steady rain with thunder rolling around in the distance: each roll is many overlapping booms arriving
+    one after another from along the lightning's path, so it grumbles, swells and dies away."""
+    r = np.random.default_rng(104)
+    out = rain(r, wash=0.42, drops=260, close=0.28, drips=4, trickle=0.12)
+    out = space(out, 0.09, 3500, 0.25, r)
+    sky = np.zeros((N, 2))
+    s = r.uniform(8, 16)
+    while s < LOOP - 14:
+        far = r.uniform(0, 1); pan = r.uniform(0.25, 0.75); size = r.uniform(0.5, 1.0) * (1.15 - 0.5 * far)
+        length = r.uniform(4, 9) + 3 * far
+        for _ in range(int(r.integers(14, 30))):
+            late = min(r.exponential(length * 0.38), length)           # most of the booms come early, stragglers follow
+            d = r.uniform(0.25, 0.9); k = int(SR * d * 5); tt = np.arange(k) / SR
+            boom = lp(np.cumsum(r.standard_normal(k)) * 0.02, r.uniform(55, 120) + 110 * (1 - far) * np.exp(-late / 1.5), 2)
+            boom = hp(boom, 28, 2) * np.exp(-tt / d) * (1 - np.exp(-tt / (0.12 + 0.25 * far)))
+            boom /= np.sqrt((boom ** 2).mean()) + 1e-9
+            boom[-2000:] *= np.linspace(1, 0, 2000)
+            scatter(sky, [boom], [s + late], size * np.exp(-late / (length * 0.45)) * min(1, 0.3 + 0.5 * late) * r.uniform(0.3, 1), pan + r.normal(0, 0.12), r)
+        s += r.uniform(22, 60)
+    sky = np.tanh(sky / 2.2) * 2.2                                     # no single clap should startle a sleeper
+    return out + space(sky, 0.5, 180, 0.6, r) * 0.32
+
 def ocean():
-    def one():
-        n = M
-        swell = slow(5.5, 1.0, seed=int(rng.integers(1e6))) ** 1.8
-        hissy = hp(noise(color='pink'), 400, 1) * 0.5
-        body = lp(noise(color='pink'), 900, 2)
-        x = body * (0.3 + 0.9 * swell) + hissy * swell ** 1.4
-        return x + lp(noise(color='brown'), 200) * 0.5
-    return stereo(one)
+    """Waves on a sandy beach: each one gathers, breaks along the shore, then hisses up the sand and drains back."""
+    r = np.random.default_rng(105)
+    t = np.arange(N) / SR
+    gather, crash, wash, fizz = (np.zeros((N, 2)) for _ in range(4))
+    def add(env, start, shape, amp, pan):
+        i = int(start * SR) % N; idx = (i + np.arange(len(shape))) % N
+        env[idx, 0] += shape * amp * np.cos(pan * np.pi / 2) * 1.41; env[idx, 1] += shape * amp * np.sin(pan * np.pi / 2) * 1.41
+    def hump(up, hold, down):
+        a = np.sin(np.linspace(0, np.pi / 2, int(up * SR))) ** 2
+        tt = np.arange(int(down * 5 * SR)) / SR
+        return np.concatenate([a, np.ones(int(hold * SR)), np.exp(-tt / down) * np.linspace(1, 0, len(tt)) ** 0.5])
+    s = 0.0
+    while s < LOOP - 5:
+        size = r.uniform(0.45, 1.0); pan = r.uniform(0.3, 0.7); run = r.uniform(-0.18, 0.18)
+        add(gather, s, hump(r.uniform(2.5, 4), 0.3, 1.6), size, pan)
+        brk = s + r.uniform(2.6, 3.6)
+        for j in range(r.integers(2, 5)):                             # the break runs along the beach in stages
+            add(crash, brk + j * r.uniform(0.25, 0.6), hump(r.uniform(0.25, 0.6), 0.1, r.uniform(0.6, 1.1)), size * r.uniform(0.4, 0.8), pan + run * j / 2)
+        add(wash, brk + 0.9, hump(1.2, 0.5, r.uniform(1.6, 2.6)), size ** 1.3, pan + run)
+        add(fizz, brk + 1.8, hump(1.4, 0.4, r.uniform(1.8, 3.0)), size ** 1.6, pan + run)
+        s += r.uniform(6.5, 12.5)
+    x = wide(band(40, 220, 0.8), r, 0.6) * (0.16 + 0.55 * gather)
+    x += wide(band(130, 1500, 0.6), r, 0.4) * (0.05 + 0.62 * crash)
+    x += wide(band(500, 3800, 0.5), r, 0.3) * (0.02 + 0.26 * wash)
+    x += wide(band(2200, 7500, 0.3), r, 0.2) * (0.004 + 0.075 * fizz) * (0.75 + 0.5 * drift(0.05, r))[:, None]
+    x += wide(band(60, 600, 0.9), r, 0.3) * 0.13 * (0.7 + 0.3 * drift(9, r))[:, None]          # surf further down the beach
+    return x
 
 def wind():
-    def one():
-        cut = slow(7, 1.0, seed=int(rng.integers(1e6)))
-        x = noise(color='pink')
-        lo, hi = bp(x, 150, 500, 2), bp(x, 500, 1600, 2)
-        out = lo * (0.5 + 0.4 * cut) + hi * (cut ** 2.2) * 1.3
-        return out * slow(13, 0.6)
-    return stereo(one)
+    """Wind around a house at night: gusts that grow brighter as they grow stronger, a low moan at the eaves,
+    and leaves stirring only when a gust is strong enough."""
+    r = np.random.default_rng(106)
+    gust = 0.55 * drift(9, r) + 0.3 * drift(3.5, r) + 0.15 * drift(1.1, r)
+    gust = np.clip((gust - 0.2) / 0.6, 0, 1)
+    out = np.zeros((N, 2))
+    late = np.stack([gust, np.roll(gust, int(0.35 * SR))], axis=1)     # a gust reaches one ear just before the other
+    pitch = np.log2(140) + 2.1 * late                                 # where the wind's energy sits: 140 Hz calm, about 600 Hz in a gust
+    for c in np.arange(np.log2(70), np.log2(2600), 0.5):
+        lo, hi = 2 ** (c - 0.25), 2 ** (c + 0.25)
+        weight = np.exp(-((c - pitch) / 1.15) ** 2 / 2)
+        out += wide(band(lo, hi, 0.0, 3), r, 0.45) * weight * (0.12 + 0.6 * late ** 1.6)
+    for f, pan in ((310, 0.3), (415, 0.72)):                          # the moan: air whistling past an edge, never a pure note
+        moan = shaped(lambda q: np.exp(-((q - f) / (f * 0.045)) ** 2 / 2), r) * np.clip(np.roll(gust, int(pan * SR)) - 0.35, 0, 1) ** 1.5
+        out += moan[:, None] * np.array([1 - pan, pan]) * 0.30
+    rustle = wide(band(1800, 6000, 0.3), r, 0.2) * (np.clip(late - 0.4, 0, 1) ** 1.6) * (0.4 + 0.6 * drift(0.09, r))[:, None]
+    return out + rustle * 0.16
 
 def fireplace():
     """A log fire heard from an armchair: a low, breathing flame rumble, crackles that come in little flurries
@@ -200,21 +336,33 @@ def fireplace():
     return fire + np.stack([centre * 0.7 + flames() * 0.7 for _ in range(2)], axis=1)
 
 def crickets():
-    def one():
-        out = np.zeros(M)
-        t = np.arange(M) / SR
-        for _ in range(7):
-            f = rng.uniform(4200, 5400)
-            pulse = round(rng.uniform(26, 36) * LOOP) / LOOP  # chirps per second (whole cycles per loop)
-            chirp_every = LOOP / round(LOOP / rng.uniform(0.9, 1.6))
-            phase = rng.uniform(0, 1)
-            gate = (((t / chirp_every + phase) % 1) < rng.uniform(0.35, 0.55)).astype(float)
-            gate = lp(gate, 12, 1)
-            trill = (np.sin(2 * np.pi * pulse * t + rng.uniform(0, 6)) > 0.2).astype(float)
-            trill = lp(trill, 160, 1)
-            out += np.sin(2 * np.pi * f * t) * gate * trill * rng.uniform(0.08, 0.22) * slow(15, 0.8)
-        return out * 1.0 + lp(noise(color='pink'), 700) * 0.12 + bp(noise(), 2000, 6000) * 0.02
-    return stereo(one)
+    """A summer night: a handful of crickets nearby, each chirping three to five quick pulses at its own pitch
+    and pace and going quiet now and then, over a far-off chorus and still night air."""
+    r = np.random.default_rng(107)
+    near = np.zeros((N, 2))
+    for i in range(9):
+        f = r.uniform(3700, 4700); dist = r.uniform(0.25, 1.0); pan = r.uniform(0.03, 0.97)
+        gap = r.uniform(0.026, 0.034); pulses = int(r.integers(3, 6)); every = r.uniform(0.55, 1.15)
+        n_c = int(LOOP / every)
+        bank = []
+        for _ in range(12):                                            # no two chirps exactly alike
+            k = int(SR * (gap * pulses + 0.02)); t = np.arange(k) / SR; x = np.zeros(k)
+            for p in range(pulses):
+                u = np.clip((t - p * gap) / (gap * 0.62), 0, 1)       # one wing stroke
+                fp = f * (1 + r.normal(0, 0.002))
+                x += np.sin(2 * np.pi * fp * (t - 0.6 * (t - p * gap) ** 2)) * np.sin(np.pi * u) ** 1.2 * (0.55 + 0.45 * min(1, p / 1.5))
+            bank.append(x)
+        t = (np.arange(n_c) + r.normal(0, 0.05, n_c)) * (LOOP / n_c)
+        awake = drift(24, r)[(t * SR).astype(np.int64) % N] > r.uniform(0.2, 0.42)
+        t = t[awake]
+        scatter(near, bank, t, 0.13 / (0.5 + 1.8 * dist) * loud(len(t), 0.12, r), pan, r)
+    near = space(near, 0.22, 5000, 0.35, r)
+    chorus = np.zeros((N, 2))
+    for f, pan in ((3150, 0.2), (3420, 0.8), (3900, 0.5)):             # many far crickets melt into a shimmer
+        c = shaped(lambda q: np.exp(-((q - f) / 75) ** 2 / 2), r) * (0.5 + 0.5 * drift(14, r))
+        chorus += c[:, None] * np.array([np.cos(pan * 1.57), np.sin(pan * 1.57)]) * 0.011
+    air = wide(band(120, 600, 0.9), r, 0.3) * 0.024 * (0.6 + 0.4 * drift(10, r))[:, None]
+    return near + chorus + air + wide(band(1200, 5000, 0.8), r, 0.1) * 0.004
 
 def brown_noise():
     return stereo(lambda: hp(lp(noise(color='brown'), 1800, 1), 45, 2) + lp(noise(color='pink'), 2500, 1) * 0.35)
@@ -266,63 +414,89 @@ def outerspace():
 
 
 def fan():
-    """Box fan on low: steady airy whoosh, a soft motor hum and a faint blade flutter."""
-    t = np.arange(M) / SR
+    """Box fan on low, a few feet away: rushing air coloured by the plastic housing, the blades' soft beat and motor hum."""
+    r = np.random.default_rng(108)
+    t = np.arange(N) / SR
     def snap(f): return round(f * LOOP) / LOOP
-    def one(ch):
-        air = lp(noise(color='pink'), 2200, 2) * 0.8 + bp(noise(), 300, 1200) * 0.15
-        flutter = 1 + 0.06 * np.sin(2 * np.pi * snap(14.2 + 0.1 * ch) * t)          # blade pass
-        hum = np.sin(2 * np.pi * snap(60) * t) * 0.05 + np.sin(2 * np.pi * snap(120) * t) * 0.025
-        return air * flutter * slow(20, 0.06) + hum + hp(lp(noise(color='brown'), 120), 35, 2) * 0.3
-    return np.stack([one(0), one(1)], axis=1)
+    housing = lambda f: band(70, 2300, 0.75)(f) * (1 + 0.9 * np.exp(-((f - 235) / 60) ** 2) + 0.6 * np.exp(-((f - 610) / 130) ** 2) + 0.35 * np.exp(-((f - 1250) / 260) ** 2))
+    turn = snap(14.6); sway = 0.8 * np.sin(2 * np.pi * snap(0.07) * t) + 0.5 * np.sin(2 * np.pi * snap(0.19) * t)   # speed is never perfectly even
+    ph = 2 * np.pi * turn * t + sway
+    beat = 1 + 0.05 * np.sin(5 * ph) + 0.035 * np.sin(ph)             # five blades, one of them slightly off
+    air = wide(housing, r, 0.45) * beat[:, None] * (0.95 + 0.05 * drift(6, r))[:, None]
+    hum = 0.055 * np.sin(5 * ph) + 0.03 * np.sin(10 * ph + 1) + 0.05 * np.sin(2 * np.pi * 120 * t) + 0.014 * np.sin(2 * np.pi * 240 * t + 2)
+    return air + hum[:, None] * np.array([1.0, 0.85])
 
 def creek():
-    """Small stream over stones: a bed of water noise plus lots of tiny bubbling resonances."""
-    def one():
-        bed = bp(noise(color='pink'), 250, 3500) * 0.5 * slow(4, 0.25)
-        out = bed + lp(noise(color='brown'), 250) * 0.25
-        # bubbles: short sine blips with a rising pitch, the sound of water dripping and gurgling
-        n_b = int(LOOP * 30)
-        for _ in range(n_b):
-            at = int(rng.uniform(0, LOOP + XF - 0.1) * SR)
-            dur = rng.uniform(0.012, 0.05); k = int(dur * SR)
-            f0 = rng.uniform(350, 1400); f = f0 * (1 + np.linspace(0, rng.uniform(0.3, 1.2), k))
-            env = np.exp(-np.arange(k) / (k / 4)) * (1 - np.exp(-np.arange(k) / 30))
-            if at + k < M: out[at:at + k] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env * rng.uniform(0.05, 0.25)
-        return out
-    return stereo(one)
+    """A small stream over stones: the babble is thousands of bubbles, gathered at a few spots where the water
+    drops over a rock, each spot with its own pitch and its own changing flow."""
+    r = np.random.default_rng(109)
+    out = wide(band(300, 2600, 0.75), r, 0.25) * 0.085 * (0.8 + 0.2 * drift(5, r))[:, None]
+    for pan, lo, hi, rate, amp in ((0.15, 700, 2800, 150, 0.15), (0.38, 380, 1300, 90, 0.24), (0.55, 900, 3600, 170, 0.11),
+                                   (0.72, 260, 800, 38, 0.32), (0.9, 600, 2200, 120, 0.15)):
+        flow = np.clip(0.25 + 0.45 * drift(0.35, r) + 0.45 * drift(2.2, r), 0, 1)
+        t = wander_times(rate, r, flow)
+        scatter(out, [bubble(r, lo, hi) for _ in range(1200)], t, amp * loud(len(t), 0.75, r), pan + r.normal(0, 0.05, len(t)), r)
+    return space(out, 0.07, 3500, 0.3, r)
 
 def night_train():
-    """Sleeper car at night: deep rolling rumble, gentle sway, and a soft clack-clack over each rail joint."""
-    t = np.arange(M) / SR
-    def one(ch):
-        rumble = hp(lp(noise(color='brown'), 160, 3), 35, 2) * 1.0 * (0.85 + 0.15 * np.sin(2 * np.pi * (1 / 9) * t + ch))
-        body = bp(noise(color='pink'), 120, 600) * 0.25 * slow(6, 0.3)
-        clacks = np.zeros(M)
-        period = LOOP / round(LOOP / 1.9)                                # one rail joint every ~1.9 s (divides the loop)
-        for k in range(int((LOOP + XF) / period)):
-            for off in (0.0, 0.13, 1.05, 1.18):                           # two axles per joint pair
-                at = max(0, int((k * period + off + rng.uniform(-0.01, 0.01)) * SR))
-                n = int(0.09 * SR)
-                if at + n < M:
-                    env = np.exp(-np.arange(n) / (0.018 * SR))
-                    clacks[at:at + n] += env * rng.uniform(0.7, 1.0)
-        clack = bp(lfilter([1], [1, -0.97], clacks), 80, 900, 2) * 0.12
-        return rumble + body + clack
-    return np.stack([one(0), one(1)], axis=1)
+    """Lying in a sleeper car: the deep roll of the wheels through the floor, the car swaying, and the soft
+    da-dum of the wheels over each rail joint, answered by the wheels at the far end of the car."""
+    r = np.random.default_rng(110)
+    t = np.arange(N) / SR
+    speed = 1 + 0.05 * np.sin(2 * np.pi * 2 * t / LOOP + 1) + 0.03 * np.sin(2 * np.pi * 5 * t / LOOP)      # eases and gathers over minutes
+    joints = int(LOOP / 1.45)
+    where = np.cumsum(speed); where *= joints / where[-1]              # joints passed so far; a whole number per loop
+    when = lambda q: np.interp(np.asarray(q) % joints, where, t)
+    def clunk(low):
+        k = int(SR * 0.22); tt = np.arange(k) / SR; x = np.zeros(k)
+        for f, d, a in ((r.uniform(58, 72), 0.045, 1.0), (r.uniform(118, 150), 0.028, 0.7), (r.uniform(270, 340), 0.014, 0.45), (r.uniform(560, 760), 0.008, 0.22)):
+            x += np.sin(2 * np.pi * f * tt + r.uniform(0, 0.6)) * np.exp(-tt / d) * a
+        x += lp(r.standard_normal(k), 900, 2) * np.exp(-tt / 0.010) * 0.5
+        return lp(x * (1 - np.exp(-tt / 0.0015)), low, 1)
+    hits = np.zeros((N, 2)); q = np.arange(joints)
+    for off, amp, pan, low in ((0.0, 1.0, 0.42, 900), (0.105, 0.85, 0.44, 900), (0.62, 0.38, 0.66, 420), (0.725, 0.33, 0.67, 420)):
+        scatter(hits, [clunk(low) for _ in range(60)], when(q + off + r.normal(0, 0.004, joints)), amp * loud(joints, 0.22, r), pan, r)
+    hits = space(hits, 0.10, 700, 0.35, r)
+    sway = 0.85 + 0.15 * np.sin(2 * np.pi * round(LOOP / 4.3) / LOOP * t)
+    roll = wide(band(34, 130, 0.9), r, 0.7) * 0.19 * (sway * (0.75 + 0.25 * drift(3, r)))[:, None]
+    steel = wide(band(160, 850, 0.9), r, 0.4) * 0.12 * (0.55 + 0.45 * drift(5, r))[:, None]        # wheels on steel, muffled by the walls
+    air = wide(band(500, 2500, 0.8), r, 0.2) * 0.016
+    creaks = np.zeros((N, 2))
+    s = r.uniform(5, 20)
+    while s < LOOP - 3:                                               # the wooden panelling, now and then
+        k = int(SR * r.uniform(0.12, 0.35)); tt = np.arange(k) / SR; f = r.uniform(260, 480)
+        x = np.sin(2 * np.pi * f * (tt + 0.25 * tt ** 2)) * (np.sin(2 * np.pi * r.uniform(28, 45) * tt) > 0.3) * np.sin(np.pi * tt / tt[-1]) ** 2
+        scatter(creaks, [lp(x, 900, 2)], [s], r.uniform(0.02, 0.05), r.uniform(0.1, 0.9), r)
+        s += r.uniform(12, 45)
+    return roll + steel + air + hits * 1.15 + space(creaks, 0.1, 900, 0.4, r)
 
 def cat_purr():
-    """A cat purring on the bed: a ~26 Hz buzzy rumble that swells with each slow breath."""
-    t = np.arange(M) / SR
-    def one(ch):
-        breath_p = LOOP / round(LOOP / 2.6)                  # ~2.6 s, a whole number of breaths per loop
-        ph = (t / breath_p) % 1
-        breath = np.where(ph < 0.45, np.sin(np.pi * ph / 0.45), 0.55 * np.sin(np.pi * (ph - 0.45) / 0.55)) ** 1.5
-        pulses = (np.sin(2 * np.pi * 26 * t) > 0.6).astype(float)
-        pulses = lp(pulses, 300, 2)
-        purr = bp(noise(color='pink') * pulses, 60, 900, 2) * breath
-        return purr * 1.2 + lp(noise(color='brown'), 200) * 0.05
-    return np.stack([one(0), one(1)], axis=1)
+    """A cat purring against you: about 25 soft throat pulses a second, slightly deeper breathing out than in,
+    with the tiny catch between breaths and a breath of air from the nose."""
+    r = np.random.default_rng(111)
+    def pulse(shift):
+        k = int(SR * 0.075); tt = np.arange(k) / SR; x = np.zeros(k)
+        for f, d, a in ((52, 0.020, 0.3), (98, 0.016, 0.65), (178, 0.011, 0.95), (300, 0.007, 0.7), (520, 0.004, 0.35)):
+            x += np.sin(2 * np.pi * f * shift * r.uniform(0.86, 1.14) * tt + r.uniform(-0.4, 0.4)) * np.exp(-tt / d) * a
+        x += lp(r.standard_normal(k), 750, 1) * np.exp(-tt / 0.006) * 0.35
+        return x * (1 - np.exp(-tt / 0.0015))
+    body = np.zeros((N, 2)); nose = np.zeros(N)
+    n = int(LOOP / 2.9); edges = (np.arange(n) + r.normal(0, 0.045, n)) * (LOOP / n)
+    edges = np.append(edges, edges[0] + LOOP)
+    banks = {0: [pulse(0.94) for _ in range(80)], 1: [pulse(1.06) for _ in range(80)]}
+    for b in range(n):
+        start, length = edges[b], edges[b + 1] - edges[b]; split = r.uniform(0.52, 0.58); deep = r.uniform(0.8, 1.1)
+        for half, (a, z, rate, amp) in enumerate(((0.0, split - 0.02, 23.5, 1.0), (split + 0.02, 0.975, 26.5, 0.72))):
+            t0, t1 = start + a * length, start + z * length
+            times = np.arange(t0, t1, 1 / (rate * r.uniform(0.97, 1.03)))
+            times = times + r.normal(0, 0.0012, len(times))
+            u = (times - t0) / (t1 - t0)
+            env = np.clip(np.minimum(u / 0.18, (1 - u) / 0.3), 0, 1) ** 0.8
+            scatter(body, banks[half], times, env * amp * deep * loud(len(times), 0.13, r), 0.5 + 0.04 * (half - 0.5), r)
+            i = int(t0 * SR); k = int((t1 - t0) * SR)
+            nose[(i + np.arange(k)) % N] += np.sin(np.pi * np.arange(k) / k) ** 2 * (0.8 if half else 1.0)
+    body = space(body, 0.03, 900, 0.3, r)
+    return body * 0.5 + wide(band(500, 2600, 0.6), r, 0.6) * nose[:, None] * 0.018 + wide(band(50, 300, 1.0), r, 0.3) * 0.012
 
 TRACKS = dict(rain_gentle=rain_gentle, rain_heavy=rain_heavy, rain_tin_roof=rain_tin_roof, thunderstorm=thunderstorm,
               ocean_waves=ocean, wind=wind, fireplace=fireplace, night_crickets=crickets,
