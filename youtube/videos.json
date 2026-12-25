@@ -1322,7 +1322,7 @@
    "soards-guide-book-of-new-orleans.mp4"
   ],
   "made": "2026-12-24",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "soards-guide-book-of-new-orleans.mp4": {
     "title": "Soards' Guide Book of New Orleans by L. Soards | Full Audiobook for Sleep | Wind | Black Screen",
@@ -1330,11 +1330,12 @@
     "tags": "Soards' Guide Book of New Orleans, L. Soards, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, wind, public domain, boring books for sleep, travel, historical, river"
    }
   },
-  "download": {
-   "soards-guide-book-of-new-orleans.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-soards-guide-book-of-new-orleans/soards-guide-book-of-new-orleans.mp4",
-   "Soards-Guide-Book-of-New-Orleans.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-soards-guide-book-of-new-orleans/Soards-Guide-Book-of-New-Orleans.jpg"
+  "thumbnail": "Soards-Guide-Book-of-New-Orleans.jpg",
+  "youtube_ids": {
+   "soards-guide-book-of-new-orleans.mp4": "_MtET88kSVM"
   },
-  "thumbnail": "Soards-Guide-Book-of-New-Orleans.jpg"
+  "uploaded_on": "2026-12-25",
+  "private": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
