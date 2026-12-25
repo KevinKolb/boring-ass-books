@@ -31,9 +31,6 @@ import make_share as share         # noqa: E402  (fonts, wrapping, colors)
 ROOT = yt.ROOT
 W, H = 1080, 1920
 FPS = 30
-# Background sound in a Short sits 8 dB below the long videos' level: on a phone speaker, with no time to
-# drift off, the voice has to carry (Kevin, 2026-12-07: "the ambience is too loud on all shorts").
-SHORT_AMB = 0.4
 END = 7                            # seconds of end card
 SITE = "boringassbooks.com"
 # YouTube's buttons cover the right edge and the bottom (title, channel, comments), and the
@@ -298,7 +295,7 @@ def make(sl, b, st, out, amb, seconds, tmp):
     mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
            "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
            "[2:a]volume=%s,afade=t=in:d=2[b];"
-           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.MEDIUM * yt.AMB_TRIM.get(amb, 1.0) * SHORT_AMB))
+           "[n][b]amix=inputs=2:duration=first:normalize=0" % (yt.VIDEO_AMB * yt.AMB_TRIM.get(amb, 1.0)))
     gain = yt.loudness_gain(alist, ambwav, mix, seconds)
     af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                 "afade=t=out:st=%.2f:d=3[o]" % (gain, seconds - 3))

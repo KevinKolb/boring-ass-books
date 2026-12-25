@@ -10,7 +10,7 @@ Loudness: each file is levelled to the value in tools/ambience_levels.json (meas
 3-minute tracks), so longer loops sound exactly as loud as the ones they replace."""
 import sys, os, json, subprocess, tempfile
 import numpy as np
-from scipy.signal import butter, sosfilt, lfilter
+from scipy.signal import butter, sosfilt, lfilter, fftconvolve
 
 SR = 44100
 LOOP = 900            # seconds per loop (15 minutes; the first tracks were 180)
@@ -127,15 +127,77 @@ def wind():
     return stereo(one)
 
 def fireplace():
-    def one():
-        bed = lp(noise(color='brown'), 500, 2) * 0.6 + bp(noise(color='pink'), 300, 1500) * 0.07 * slow(3, 0.8)
-        cr = impulses(55, amp_spread=2.5)
-        cr = lfilter([1], [1, -0.985], cr)          # short decaying tick tails
-        crackle = hp(bp(cr * 9, 1500, 9000), 1000, 1) * 0.5
-        pops = impulses(1.6, amp_spread=0.5)
-        pops = bp(lfilter([1], [1, -0.995], pops) * 12, 200, 1800, 2) * 1.2
-        return bed + crackle + pops
-    return stereo(one)
+    """A log fire heard from an armchair: a low, breathing flame rumble, crackles that come in little flurries
+    with quiet stretches between, and now and then a woody log pop that sets off a scatter of small snaps.
+    (The first version was an even stream of identical ticks, which sounded like static or light rain.)"""
+    r = np.random.default_rng(41)
+    fire = np.zeros((M, 2))
+
+    def put(at, sig, pan):
+        """Add one sound at sample `at`, placed left (0) to right (1)."""
+        sig = sig[:max(0, M - at)]
+        fire[at:at + len(sig), 0] += sig * np.cos(pan * np.pi / 2)
+        fire[at:at + len(sig), 1] += sig * np.sin(pan * np.pi / 2)
+
+    def snap(f, ms, amp):
+        """One crackle: a tiny burst of noise ringing at the pitch of the splitting wood."""
+        k = int(SR * ms / 1000 * 7)
+        tt = np.arange(k) / SR
+        ring = np.sin(2 * np.pi * f * tt + r.uniform(0, 6.28)) + 0.6 * np.sin(2 * np.pi * f * r.uniform(1.4, 1.9) * tt)
+        grain = np.convolve(r.standard_normal(k), np.ones(4) / 2, 'same')      # softened so it ticks, not hisses
+        return (ring * 0.5 + grain * 0.7) * np.exp(-tt / (ms / 1000)) * (1 - np.exp(-tt / 0.0002)) * amp
+
+    def pop(amp):
+        """A log pop: a dull wooden knock under a sharper crack."""
+        k = int(SR * 0.16); tt = np.arange(k) / SR
+        f = r.uniform(170, 380)
+        knock = np.sin(2 * np.pi * f * (tt - 0.25 * tt ** 2)) * np.exp(-tt / r.uniform(0.012, 0.028)) * (1 - np.exp(-tt / 0.0008))
+        knock += 0.4 * np.sin(2 * np.pi * f * 2.3 * tt) * np.exp(-tt / 0.009)
+        crack = snap(r.uniform(900, 2000), r.uniform(2.5, 5), 0.6)
+        knock[:len(crack)] += crack[:k]
+        return knock * amp
+
+    # Crackles: flurries at random times, each a fast start that thins out, over a sparse trickle of single ticks.
+    mood = slow(20, 0.75, seed=43)                                    # the fire is livelier at some times than others
+    events, s = [], 0.0
+    while s < LOOP + XF - 1:
+        s += r.exponential(0.9) / mood[min(M - 1, int(s * SR))]
+        centre, size = r.uniform(0.25, 0.75), 1 + r.geometric(0.16)
+        at = s
+        for _ in range(size):
+            events.append((at, min(0.32, 0.045 * (1 + r.pareto(1.8))), centre + r.uniform(-0.12, 0.12)))
+            at += r.exponential(0.055) + 0.004
+    for s in r.uniform(0, LOOP + XF - 1, int((LOOP + XF) * 2.5)):
+        events.append((s, r.uniform(0.02, 0.06), r.uniform(0.15, 0.85)))
+    # Log pops every 6 to 22 seconds, most with a scatter of snaps right after.
+    s = r.uniform(3, 8)
+    while s < LOOP + XF - 2:
+        pan = r.uniform(0.3, 0.7)
+        put(int(s * SR), pop(r.uniform(0.12, 0.26)), pan)
+        for _ in range(r.integers(0, 9)):
+            events.append((s + 0.02 + r.exponential(0.18), r.uniform(0.05, 0.22), pan + r.uniform(-0.15, 0.15)))
+        s += r.uniform(6, 22)
+    for s, amp, pan in events:
+        at = int(s * SR)
+        if at < M:
+            # quieter crackles are the smaller, higher ones
+            put(at, snap(float(np.clip(r.lognormal(np.log(2300 - 1200 * amp), 0.4), 600, 6000)), r.uniform(0.8, 3.0), amp), min(1, max(0, pan)))
+
+    # A little room around the crackles, so they sit in front of you rather than inside the headphones.
+    k = int(0.3 * SR); tail = np.exp(-np.arange(k) / (0.06 * SR))
+    room = np.stack([lp(r.standard_normal(k) * tail, 2600, 1) for _ in range(2)], axis=1)
+    room /= np.sqrt((room ** 2).sum(axis=0))
+    wet = np.stack([fftconvolve(fire[:, c], room[:, c])[:M] for c in range(2)], axis=1)
+    fire = lp(fire.T, 7000, 1).T + wet * 0.22
+    fire = np.tanh(fire / 0.16) * 0.16                                # rounds off the loudest pops: nothing should startle a sleeper
+
+    # Flames: a low rumble that flutters as the flames lick, plus a faint warm breath of air.
+    def flames():
+        flutter = 0.55 + 0.45 * slow(0.16, 1.0)
+        return (hp(lp(noise(color='brown'), 260), 45) * 0.085 * flutter * slow(5, 0.45)
+                + bp(noise(color='pink'), 180, 900) * 0.022 * slow(0.5, 0.6) * slow(7, 0.5))
+    centre = flames()                                                 # shared by both ears, so the fire has a place
+    return fire + np.stack([centre * 0.7 + flames() * 0.7 for _ in range(2)], axis=1)
 
 def crickets():
     def one():
