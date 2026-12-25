@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:26:51Z",
+ "updated": "2026-12-25T21:25:08Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -33,7 +33,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CPzputkG&rs=AOn4CLDxG0xanVw9LbqdkM6lZRk3_WJ4nQ",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CKy-u9kG&rs=AOn4CLBgTqKc-itAhHWAETJDYzxPEXnsyQ",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -47,7 +47,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CPzputkG&rs=AOn4CLBvTwKuiqoqq7vlLy3Mz0u0WdfeSQ",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CKy-u9kG&rs=AOn4CLC2Ul51V82CaiZhBzjzv9TtM-mDOQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -61,7 +61,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg?sqp=CPzputkG&rs=AOn4CLDg4UUHrYd06O7cAiLByi66RuoV_Q",
+   "thumb": "https://i9.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg?sqp=CKy-u9kG&rs=AOn4CLDRCFeuYrf478ykpIe5cYC_SscghA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -75,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg?sqp=CPzputkG&rs=AOn4CLByypmOcUYhBqbu8YBy-2wgNBKZKg",
+   "thumb": "https://i9.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg?sqp=CKy-u9kG&rs=AOn4CLAWReIeoEwBWZcZdIB7HqCzeJmKeQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -89,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg?sqp=CPzputkG&rs=AOn4CLB1V18kjNKoY27Elads2VXjx83uFg",
+   "thumb": "https://i9.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg?sqp=CKy-u9kG&rs=AOn4CLBAFX7XO_EyYtyxScApWHop3rziDQ",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -146,7 +146,7 @@
    "published": "2026-12-25",
    "seconds": 41315,
    "thumb": "https://i.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -160,7 +160,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
-   "views": 53,
+   "views": 56,
    "likes": 0,
    "comments": 0
   },
@@ -188,7 +188,7 @@
    "published": "2026-12-24",
    "seconds": 1576,
    "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -216,7 +216,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/z6Ot3xuHGl8/mqdefault.jpg",
-   "views": 31,
+   "views": 33,
    "likes": 0,
    "comments": 0
   },
@@ -230,7 +230,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/WGPjBHK0Gwg/mqdefault.jpg",
-   "views": 71,
+   "views": 77,
    "likes": 2,
    "comments": 0
   },
@@ -317,13 +317,13 @@
    "views": 34,
    "likes": 0,
    "comments": 0,
-   "watch_min": 1,
-   "avg_sec": 23,
-   "avg_pct": 39.7,
+   "watch_min": 2,
+   "avg_sec": 22,
+   "avg_pct": 37.8,
    "subs": 0,
    "shares": 0,
-   "views28": 13,
-   "watch28_min": 1
+   "views28": 33,
+   "watch28_min": 2
   },
   {
    "id": "_BLHadjhx1k",
@@ -338,13 +338,13 @@
    "views": 61,
    "likes": 0,
    "comments": 0,
-   "watch_min": 3,
-   "avg_sec": 17,
-   "avg_pct": 29.6,
+   "watch_min": 4,
+   "avg_sec": 18,
+   "avg_pct": 30.2,
    "subs": 0,
    "shares": 0,
-   "views28": 32,
-   "watch28_min": 3
+   "views28": 55,
+   "watch28_min": 4
   },
   {
    "id": "Asq9a6Z12v0",
@@ -464,13 +464,13 @@
    "views": 67,
    "likes": 0,
    "comments": 0,
-   "watch_min": 3,
-   "avg_sec": 31,
-   "avg_pct": 52.0,
+   "watch_min": 4,
+   "avg_sec": 22,
+   "avg_pct": 38.2,
    "subs": 0,
    "shares": 0,
-   "views28": 46,
-   "watch28_min": 3
+   "views28": 66,
+   "watch28_min": 4
   },
   {
    "id": "8HbP-CRwJ9w",
@@ -693,7 +693,7 @@
    "avg_pct": 18.0,
    "subs": 0,
    "shares": 0,
-   "views28": 9,
+   "views28": 10,
    "watch28_min": 0
   },
   {
@@ -750,7 +750,14 @@
    "thumb": "https://i.ytimg.com/vi/VerJG7KOwJY/mqdefault.jpg",
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "rergJO5IaMw",
@@ -778,7 +785,14 @@
    "thumb": "https://i.ytimg.com/vi/fRAZGROIBwA/mqdefault.jpg",
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "SjeF4TUwwAc",
@@ -798,7 +812,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -827,7 +841,14 @@
    "thumb": "https://i.ytimg.com/vi/dtJQh92Otx4/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "XEKWVoN3fBQ",
@@ -855,7 +876,14 @@
    "thumb": "https://i.ytimg.com/vi/LDq7MOTX0MU/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "gF14LzePVKc",
@@ -890,7 +918,14 @@
    "thumb": "https://i.ytimg.com/vi/lheVtykcG_8/mqdefault.jpg",
    "views": 3,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 3,
+   "watch28_min": 0
   },
   {
    "id": "ICg60Cg0Jys",
@@ -910,7 +945,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 4,
    "watch28_min": 0
   },
   {
@@ -927,11 +962,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 4,
+   "avg_sec": 3,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -961,13 +996,13 @@
    "views": 31,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 16,
-   "avg_pct": 27.1,
+   "watch_min": 1,
+   "avg_sec": 13,
+   "avg_pct": 21.9,
    "subs": 0,
    "shares": 0,
-   "views28": 22,
-   "watch28_min": 0
+   "views28": 25,
+   "watch28_min": 1
   },
   {
    "id": "yZ66xUpRZX0",
@@ -1008,7 +1043,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 7,
+   "views28": 8,
    "watch28_min": 0
   },
   {
@@ -1065,7 +1100,14 @@
    "thumb": "https://i.ytimg.com/vi/HyX-TVGKQIQ/mqdefault.jpg",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
   },
   {
    "id": "USoHeNYboXs",
@@ -1123,11 +1165,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 5,
+   "avg_sec": 6,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -1182,7 +1224,7 @@
    "published": "2026-12-16",
    "seconds": 4517,
    "thumb": "https://i.ytimg.com/vi/YPAOBMcyd4o/mqdefault.jpg",
-   "views": 10,
+   "views": 12,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1190,7 +1232,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 8,
+   "views28": 9,
    "watch28_min": 0
   },
   {
@@ -1211,7 +1253,7 @@
    "avg_pct": 23.1,
    "subs": 0,
    "shares": 0,
-   "views28": 15,
+   "views28": 16,
    "watch28_min": 0
   },
   {
@@ -1269,13 +1311,13 @@
    "views": 4,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 11,
+   "watch_min": 1,
+   "avg_sec": 15,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
-   "watch28_min": 0
+   "views28": 4,
+   "watch28_min": 1
   },
   {
    "id": "CQCRjO61Smo",
@@ -1309,7 +1351,7 @@
    "avg_pct": 43.3,
    "subs": 0,
    "shares": 0,
-   "views28": 29,
+   "views28": 30,
    "watch28_min": 2
   },
   {
@@ -1410,11 +1452,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 7,
-   "avg_pct": 13.3,
+   "avg_sec": 6,
+   "avg_pct": 11.1,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -1430,13 +1472,13 @@
    "views": 22,
    "likes": 0,
    "comments": 0,
-   "watch_min": 9,
-   "avg_sec": 47,
+   "watch_min": 11,
+   "avg_sec": 49,
    "avg_pct": 0.4,
    "subs": 0,
    "shares": 2,
-   "views28": 20,
-   "watch28_min": 9
+   "views28": 21,
+   "watch28_min": 11
   },
   {
    "id": "PW3HdsXRn9U",
@@ -1508,11 +1550,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
-   "avg_sec": 48,
+   "avg_sec": 40,
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
+   "views28": 6,
    "watch28_min": 2
   },
   {
@@ -1595,7 +1637,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/f85_foVKuEQ/mqdefault.jpg",
-   "views": 25,
+   "views": 26,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -1851,11 +1893,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
+   "avg_sec": 5,
+   "avg_pct": 8.5,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -2039,13 +2081,13 @@
    "views": 4,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
+   "watch_min": 1,
+   "avg_sec": 59,
+   "avg_pct": 98.3,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
-   "watch28_min": 0
+   "views28": 4,
+   "watch28_min": 1
   },
   {
    "id": "csCMq8eetv8",
@@ -2149,7 +2191,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -2369,11 +2411,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
-   "avg_sec": 6,
+   "avg_sec": 7,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 1
   },
   {
@@ -2485,7 +2527,7 @@
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 2,
+   "views28": 3,
    "watch28_min": 0
   },
   {
@@ -2523,11 +2565,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 2,
+   "avg_sec": 5,
    "avg_pct": 0.0,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -2604,7 +2646,7 @@
    "avg_pct": 12.3,
    "subs": 0,
    "shares": 0,
-   "views28": 25,
+   "views28": 26,
    "watch28_min": 0
   },
   {
@@ -2642,11 +2684,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
+   "avg_sec": 6,
+   "avg_pct": 10.3,
    "subs": 0,
    "shares": 0,
-   "views28": 7,
+   "views28": 8,
    "watch28_min": 0
   },
   {
@@ -2790,10 +2832,10 @@
    "comments": 0,
    "watch_min": 1,
    "avg_sec": 24,
-   "avg_pct": 41.6,
+   "avg_pct": 41.2,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 1
   },
   {
@@ -2984,13 +3026,13 @@
    "views": 7,
    "likes": 0,
    "comments": 0,
-   "watch_min": 18,
-   "avg_sec": 561,
-   "avg_pct": 1.4,
+   "watch_min": 19,
+   "avg_sec": 378,
+   "avg_pct": 0.9,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
-   "watch28_min": 18
+   "views28": 7,
+   "watch28_min": 19
   },
   {
    "id": "JGZ1kpnCh0s",
@@ -3122,7 +3164,7 @@
    "avg_pct": 0,
    "subs": 0,
    "shares": 0,
-   "views28": 1,
+   "views28": 2,
    "watch28_min": 0
   },
   {
@@ -3362,13 +3404,13 @@
    "views": 21,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
+   "watch_min": 1,
    "avg_sec": 7,
    "avg_pct": 12.9,
    "subs": 0,
    "shares": 0,
-   "views28": 12,
-   "watch28_min": 0
+   "views28": 21,
+   "watch28_min": 1
   },
   {
    "id": "KKxbrRFKXac",
@@ -3430,7 +3472,7 @@
    "avg_pct": 44.7,
    "subs": 0,
    "shares": 0,
-   "views28": 11,
+   "views28": 12,
    "watch28_min": 2
   },
   {
@@ -3680,7 +3722,7 @@
    "avg_pct": 13.5,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
+   "views28": 6,
    "watch28_min": 0
   },
   {
@@ -3785,7 +3827,7 @@
    "avg_pct": 17.6,
    "subs": 0,
    "shares": 0,
-   "views28": 13,
+   "views28": 14,
    "watch28_min": 367
   },
   {
@@ -4022,7 +4064,7 @@
    "published": "2026-12-11",
    "seconds": 20160,
    "thumb": "https://i.ytimg.com/vi/NI49CzLwhtg/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4107,7 +4149,7 @@
    "avg_pct": 2.5,
    "subs": 0,
    "shares": 0,
-   "views28": 3,
+   "views28": 4,
    "watch28_min": 5
   },
   {
@@ -4128,7 +4170,7 @@
    "avg_pct": 0.2,
    "subs": 0,
    "shares": 0,
-   "views28": 4,
+   "views28": 5,
    "watch28_min": 0
   },
   {
@@ -4347,13 +4389,13 @@
    "views": 10,
    "likes": 0,
    "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 16,
-   "avg_pct": 0.2,
+   "watch_min": 3,
+   "avg_sec": 39,
+   "avg_pct": 0.4,
    "subs": 0,
    "shares": 0,
-   "views28": 5,
-   "watch28_min": 0
+   "views28": 8,
+   "watch28_min": 3
   },
   {
    "id": "SWxG73G-7d0",
@@ -4499,7 +4541,7 @@
    "avg_pct": 31.4,
    "subs": 0,
    "shares": 0,
-   "views28": 40,
+   "views28": 42,
    "watch28_min": 2
   },
   {
@@ -4557,13 +4599,13 @@
    "views": 9,
    "likes": 0,
    "comments": 0,
-   "watch_min": 1,
+   "watch_min": 2,
    "avg_sec": 46,
    "avg_pct": 0.1,
    "subs": 0,
    "shares": 0,
-   "views28": 8,
-   "watch28_min": 1
+   "views28": 9,
+   "watch28_min": 2
   },
   {
    "id": "ghngRQvRQeM",
@@ -4701,8 +4743,8 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/ujxHa9q_-fE/mqdefault.jpg",
-   "views": 24,
-   "likes": 0,
+   "views": 26,
+   "likes": 1,
    "comments": 0,
    "watch_min": 1,
    "avg_sec": 9,
@@ -4726,11 +4768,11 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 11,
-   "avg_pct": 18.5,
+   "avg_sec": 7,
+   "avg_pct": 12.3,
    "subs": 0,
    "shares": 0,
-   "views28": 20,
+   "views28": 22,
    "watch28_min": 0
   },
   {
@@ -4893,13 +4935,13 @@
    "views": 28,
    "likes": 2,
    "comments": 0,
-   "watch_min": 450,
-   "avg_sec": 1930,
-   "avg_pct": 8.3,
+   "watch_min": 775,
+   "avg_sec": 3098,
+   "avg_pct": 13.4,
    "subs": 2,
    "shares": 2,
-   "views28": 24,
-   "watch28_min": 450
+   "views28": 27,
+   "watch28_min": 775
   },
   {
    "id": "83Nzyxm9o-I",
@@ -4974,7 +5016,7 @@
    "published": "2026-12-11",
    "seconds": 35334,
    "thumb": "https://i.ytimg.com/vi/XwWOuiXrxgs/mqdefault.jpg",
-   "views": 12,
+   "views": 13,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -5495,13 +5537,13 @@
    "views": 52,
    "likes": 0,
    "comments": 0,
-   "watch_min": 261,
-   "avg_sec": 1200,
-   "avg_pct": 7.8,
+   "watch_min": 262,
+   "avg_sec": 1042,
+   "avg_pct": 6.8,
    "subs": 0,
    "shares": 0,
-   "views28": 43,
-   "watch28_min": 261
+   "views28": 48,
+   "watch28_min": 262
   },
   {
    "id": "5giyNNgVJIQ",
@@ -5677,13 +5719,13 @@
    "views": 32,
    "likes": 0,
    "comments": 0,
-   "watch_min": 162,
-   "avg_sec": 811,
-   "avg_pct": 2.0,
+   "watch_min": 164,
+   "avg_sec": 755,
+   "avg_pct": 1.9,
    "subs": 0,
    "shares": 0,
-   "views28": 29,
-   "watch28_min": 162
+   "views28": 33,
+   "watch28_min": 164
   },
   {
    "id": "xmTgpX4dz34",
@@ -5922,13 +5964,13 @@
    "views": 22,
    "likes": 0,
    "comments": 0,
-   "watch_min": 133,
-   "avg_sec": 1605,
-   "avg_pct": 9.6,
+   "watch_min": 134,
+   "avg_sec": 1340,
+   "avg_pct": 8.0,
    "subs": 0,
    "shares": 0,
-   "views28": 20,
-   "watch28_min": 133
+   "views28": 21,
+   "watch28_min": 134
   },
   {
    "id": "r1hqQ9ZD4Yw",
@@ -6011,7 +6053,7 @@
    "avg_pct": 9.0,
    "subs": 0,
    "shares": 0,
-   "views28": 8,
+   "views28": 9,
    "watch28_min": 0
   },
   {
@@ -6116,7 +6158,7 @@
    "avg_pct": 42.5,
    "subs": 0,
    "shares": 4,
-   "views28": 70,
+   "views28": 71,
    "watch28_min": 8
   },
   {
@@ -6192,16 +6234,16 @@
    "published": "2026-12-06",
    "seconds": 14673,
    "thumb": "https://i.ytimg.com/vi/pqhghlHBoSc/mqdefault.jpg",
-   "views": 96,
+   "views": 97,
    "likes": 2,
    "comments": 0,
-   "watch_min": 395,
-   "avg_sec": 622,
-   "avg_pct": 4.2,
+   "watch_min": 396,
+   "avg_sec": 606,
+   "avg_pct": 4.1,
    "subs": 1,
    "shares": 0,
-   "views28": 94,
-   "watch28_min": 395
+   "views28": 95,
+   "watch28_min": 396
   }
  ],
  "daily": [
@@ -6820,28 +6862,35 @@
    "watch_min": 203,
    "subs": 0,
    "lost": 0
+  },
+  {
+   "date": "2026-12-23",
+   "views": 148,
+   "watch_min": 338,
+   "subs": 1,
+   "lost": 0
   }
  ],
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 1737,
-   "watch_min": 2703
+   "views": 1866,
+   "watch_min": 2715
   },
   {
    "source": "SUBSCRIBER",
-   "views": 254,
-   "watch_min": 146
+   "views": 263,
+   "watch_min": 148
   },
   {
    "source": "SHORTS",
-   "views": 237,
+   "views": 242,
    "watch_min": 24
   },
   {
    "source": "RELATED_VIDEO",
-   "views": 78,
-   "watch_min": 1475
+   "views": 79,
+   "watch_min": 1799
   },
   {
    "source": "YT_CHANNEL",
@@ -6855,13 +6904,13 @@
   },
   {
    "source": "YT_OTHER_PAGE",
-   "views": 22,
+   "views": 24,
    "watch_min": 11
   },
   {
    "source": "NO_LINK_OTHER",
-   "views": 19,
-   "watch_min": 549
+   "views": 21,
+   "watch_min": 550
   },
   {
    "source": "PLAYLIST",
@@ -6882,8 +6931,8 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 264,
-   "watch_min": 17
+   "views": 309,
+   "watch_min": 19
   },
   {
    "term": "agatha christie audiobook",
@@ -6892,7 +6941,7 @@
   },
   {
    "term": "the life and adventures of santa claus",
-   "views": 23,
+   "views": 25,
    "watch_min": 3
   },
   {
@@ -6902,7 +6951,7 @@
   },
   {
    "term": "black screen audiobook",
-   "views": 15,
+   "views": 16,
    "watch_min": 0
   },
   {
@@ -6926,6 +6975,11 @@
    "watch_min": 1
   },
   {
+   "term": "full length audiobooks",
+   "views": 10,
+   "watch_min": 0
+  },
+  {
    "term": "audiobook",
    "views": 9,
    "watch_min": 2
@@ -6936,13 +6990,18 @@
    "watch_min": 0
   },
   {
-   "term": "full length audiobooks",
+   "term": "sherlock holmes",
    "views": 9,
    "watch_min": 0
   },
   {
-   "term": "sherlock holmes",
-   "views": 9,
+   "term": "dark screen audiobook",
+   "views": 7,
+   "watch_min": 0
+  },
+  {
+   "term": "life and adventures of santa claus",
+   "views": 7,
    "watch_min": 0
   },
   {
@@ -6961,14 +7020,19 @@
    "watch_min": 0
   },
   {
-   "term": "dark screen audiobook",
+   "term": "robinson crusoe",
+   "views": 6,
+   "watch_min": 2
+  },
+  {
+   "term": "the other wise man by henry van dyke",
    "views": 6,
    "watch_min": 0
   },
   {
-   "term": "robinson crusoe",
-   "views": 6,
-   "watch_min": 2
+   "term": "don quixote audiobook",
+   "views": 5,
+   "watch_min": 0
   },
   {
    "term": "gustave le bon",
@@ -6981,27 +7045,12 @@
    "watch_min": 0
   },
   {
-   "term": "life and adventures of santa claus",
-   "views": 5,
-   "watch_min": 0
-  },
-  {
    "term": "little women",
    "views": 5,
    "watch_min": 0
   },
   {
    "term": "the adventures of tom sawyer",
-   "views": 5,
-   "watch_min": 0
-  },
-  {
-   "term": "the haunted man",
-   "views": 5,
-   "watch_min": 2
-  },
-  {
-   "term": "the scarlet letter",
    "views": 5,
    "watch_min": 0
   }
@@ -7031,23 +7080,23 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 1606,
-   "watch_min": 3086
+   "views": 1706,
+   "watch_min": 3415
   },
   {
    "device": "DESKTOP",
-   "views": 532,
-   "watch_min": 799
+   "views": 570,
+   "watch_min": 804
   },
   {
    "device": "TV",
-   "views": 198,
-   "watch_min": 1012
+   "views": 205,
+   "watch_min": 1013
   },
   {
    "device": "TABLET",
-   "views": 98,
-   "watch_min": 394
+   "views": 101,
+   "watch_min": 397
   }
  ],
  "analytics_error": null,
@@ -7984,7 +8033,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-25T18:26:51Z",
+ "data_updated": "2026-12-25T21:25:08Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
