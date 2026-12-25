@@ -1,0 +1,46 @@
+# Run by the Edit button on a book on /admin/ (see tools/book_overview.py).
+# Saves the new overview in index.html, then refreshes the book's share page and publishes the site.
+name: Book overview
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book slug, e.g. frankenstein'
+        required: true
+      text:
+        description: 'The new overview'
+        required: true
+permissions:
+  contents: write
+  actions: write
+# One queue per book, so quick edits on several books never cancel each other. The newest edit of a book wins.
+concurrency:
+  group: book-overview-${{ inputs.book }}
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save and commit
+        env:
+          BOOK: ${{ inputs.book }}
+          TEXT: ${{ inputs.text }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Book overview"; git config user.email "audio@boringassbooks.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/book_overview.py "$BOOK" "$TEXT"
+            git add index.html
+            git diff --cached --quiet && exit 0
+            git commit -qm "Overview edited: $BOOK"
+            if git push -q origin HEAD:main; then
+              # A push made by a workflow doesn't start other workflows, so start them here.
+              gh workflow run share-previews.yml --ref main
+              gh workflow run pages.yml --ref main
+              exit 0
+            fi
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

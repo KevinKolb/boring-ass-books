@@ -44,6 +44,13 @@ a.badge{color:inherit;text-decoration:none}a.badge:hover{border-color:#f2d08c88}
 .sg .ok{color:var(--good,#8fd19e);font-size:13.5px}.sg .msg{color:var(--mute);font-size:12.5px}
 .sg .row a{flex:none;display:block}.sg .row img{width:64px;height:96px;border-radius:6px}
 .bk .steps{flex:none;font:500 12px var(--sans);color:var(--gold);border:1px solid #f2d08c55;border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}.bk .steps:hover{background:#f2d08c1a;border-color:var(--gold)}
+.bk .pills{flex:none;display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:center}
+.ove{padding:12px;border-top:1px solid var(--line);background:var(--deep)}
+.ove label{display:block;color:var(--mute);font-size:13px;margin:0 0 6px}
+.ove textarea{display:block;width:100%;min-height:104px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:16px/1.5 var(--sans)}
+.ove textarea:focus{outline:none;border-color:var(--gold)}
+.ove .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.ove .cnt{margin-left:auto;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.ove .msg{color:var(--mute);font-size:13px;margin:8px 0 0}.ove .msg:empty{display:none}
 .badges.top{grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%;margin-bottom:12px}.badges.top .badge{padding:16px 18px}.badges.top .badge b{font-size:36px}@media(max-width:600px){.badges.top{gap:6px}.badges.top .badge{padding:10px 8px}.badges.top .badge b{font-size:24px}}
 button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}button.badge:hover{border-color:#f2d08c88}button.badge[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}button.badge[aria-pressed=true] span{color:var(--gold)}
 .crumbs span.sep{display:block;width:1px;height:24px;background:var(--line2);margin:0 4px;flex:none}
@@ -51,7 +58,7 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100
 </style></head><body><main>
 <nav class="crumbs"><a href="/">Boring Ass Books</a><span>·</span><a class="farmlink" href="/admin/farms.html">Farms</a><span>·</span><a href="/admin/listen.html">Listen</a><span>·</span><a href="/admin/read.html">Read</a><span>·</span><a href="/admin/newsletter.html">Newsletter</a><span>·</span><a href="/admin/images.html">Images</a><span>·</span><a href="/admin/todo.html">To-do</a><span>·</span><a href="/admin/stats.html">Stats</a><span>·</span><a href="/admin/about.html">About</a><span class="sep" aria-hidden="true"></span><a href="/admin/youtube.html">YouTube</a><span>·</span><a href="/admin/instagram.html">Instagram</a></nav>
 <h1>BAB Admin</h1>
-<p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Steps</b> on a book for all its steps and Redo.</p>
+<p class="sub">Every number on top, then every book once, under the stage it's in right now. Tap <b>Edit</b> on a book to change its overview, or <b>Steps</b> for all its steps and Redo.</p>
 <p class="sub status" id="upd">Loading…</p>
 <div id="keybox" class="hint" hidden><p style="margin:0 0 8px"><b>One-time setup on this device.</b> Buttons here start jobs on GitHub, so they need a GitHub key. It's the same key on every admin page: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a GitHub key</a>, pick Only select repositories: boring-ass-books, and Permissions: Actions, Read and write. Then paste it here.</p><div class="keyrow"><input type="password" placeholder="github_pat_..." autocomplete="off"><button class="btn">Save key</button></div></div>
 <div class="badges top" id="badges0"></div>
@@ -166,10 +173,10 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
         return'<a class="bk"'+(x.live?' data-live="1"':'')+(x.ap?' data-ap="1"':'')+' data-f="'+(x.f||'')+'"'+' href="'+esc(x.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' title="'+(/studio\.youtube\.com\/channel/.test(x.u)?'Open your private videos in YouTube Studio':/studio\.youtube/.test(x.u)?'Open it in YouTube Studio':/youtu/.test(x.u)?'Open on YouTube':ext?'Open on the website':x.u.indexOf('images')>0?'Open Images':'Open the Farms page')+'">'
         +(x.b.cover?'<img loading="lazy" src="'+IMG+esc(x.b.cover)+'" alt="">':'<i class="noimg"></i>')
         +'<div class="t"><b>'+esc(x.b.t)+'</b><span>'+esc(x.b.a||'')+'</span>'+(x.n.length?'<em class="why2">'+esc(x.n.join(' · '))+'</em>':'')+'</div>'
-        +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div>'+(x.s?'<span class="steps" role="link" tabindex="0" data-s="'+esc(x.s)+'" title="Every step for this book, with Redo">Steps ›</span>':'')+'</a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
-  bindDone();bindSug();
+        +'<div class="d">'+(x.n.length?'<span class="need" title="'+esc(x.n.join(', '))+'">Needs you</span>':'')+x.d+'</div>'+(x.s?'<span class="pills"><span class="steps edit" role="button" tabindex="0" data-s="'+esc(x.s)+'" title="Edit this book’s overview">Edit</span><span class="steps go" role="link" tabindex="0" data-s="'+esc(x.s)+'" title="Every step for this book, with Redo">Steps ›</span></span>':'')+'</a>'}).join(''):'<div class="empty">Nothing here right now.</div>')+'</div></details>'}).join('');
+  bindDone();bindSug();bindEdit(BOOKS);
   document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.onclick=function(){FILTER=FILTER===b.dataset.f?'':b.dataset.f;applyFilter()}});applyFilter();
-  document.querySelectorAll('.bk .steps').forEach(function(e){e.onclick=function(ev){ev.preventDefault();ev.stopPropagation();location.href='/admin/book.html?b='+encodeURIComponent(e.dataset.s)}});
+  document.querySelectorAll('.bk .steps.go').forEach(function(e){e.onclick=function(ev){ev.preventDefault();ev.stopPropagation();location.href='/admin/book.html?b='+encodeURIComponent(e.dataset.s)}});
   $('upd').textContent='Updated '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
 }).catch(function(e){$('upd').textContent='Could not load: '+e.message});
 
@@ -177,7 +184,7 @@ Promise.all([get(RAW+'index.html',1),get(RAW+'audio-state/index.json'),opt(get(R
 // ---- Suggested books: Approve / Reject (workflow "Book decision", tools/book_decision.py) ----
 // Kevin: badges are filters. Any badge that counts books filters the list; tap again for all. Top row: Published = live books, Working = approved books not published yet, Suggested = books waiting for Approve/Reject, Rejected = turned down.
 var FILTER='pub',OPEN0=null;   // Kevin: show published books by default
-function applyFilter(){var D=document.querySelectorAll('#stages details');if(!OPEN0){OPEN0={};D.forEach(function(d){OPEN0[d.dataset.stage]=d.open})}
+function applyFilter(){closeEdit();var D=document.querySelectorAll('#stages details');if(!OPEN0){OPEN0={};D.forEach(function(d){OPEN0[d.dataset.stage]=d.open})}
   document.querySelectorAll('#badges0 button,#badges button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===FILTER)});
   D.forEach(function(d){var st=d.dataset.stage,rows=d.querySelectorAll('.bk'),n=0;
     rows.forEach(function(r){var ok=!FILTER||(FILTER==='pub'?r.dataset.live==='1':FILTER==='sug'?r.dataset.st==='suggested':FILTER==='work'?(r.dataset.st==='approved'||r.dataset.ap==='1'):FILTER==='no'?st==='no':(' '+(r.dataset.f||'')+' ').indexOf(' '+FILTER+' ')>=0);r.style.display=ok?'':'none';if(ok)n++});
@@ -205,6 +212,35 @@ function bindSug(){document.querySelectorAll('.sg [data-dec]').forEach(function(
     function(e){row.querySelectorAll('button').forEach(function(x){x.disabled=false});
       if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top.';$('keybox').hidden=false}
       else msg.textContent='Could not reach GitHub. Try again in a moment.'})})}})}
+// ---- Edit a book's overview, the line under its title on the site (workflow "Book overview", tools/book_overview.py) ----
+var OVMAX=400,OV={};try{OV=JSON.parse(localStorage.getItem('bab_overview')||'{}')}catch(e){}   // saved here, maybe not on GitHub yet
+function closeEdit(){document.querySelectorAll('.ove').forEach(function(x){x.remove()})}
+function bindEdit(BOOKS){
+  var H={};BOOKS.forEach(function(b){var m=/books\/([^/]+)\//.exec(b.cover||'');if(m)H[m[1]]={t:b.t,h:b.h||''}});
+  Object.keys(OV).forEach(function(s){if(!H[s])return;if(Date.now()-OV[s].at<15*6e4)H[s].h=OV[s].h;else delete OV[s]});
+  document.querySelectorAll('.bk .steps.edit').forEach(function(e){
+    function open(ev){ev.preventDefault();ev.stopPropagation();
+      var row=e.closest('.bk'),was=row.nextElementSibling&&row.nextElementSibling.classList.contains('ove');
+      closeEdit();if(!was)openEdit(row,e.dataset.s,H[e.dataset.s])}
+    e.onclick=open;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' ')open(ev)}})}
+function openEdit(row,s,bk){
+  var box=document.createElement('div');box.className='ove';
+  box.innerHTML='<label for="ovt">Overview of '+esc(bk.t)+', the line under its title on the site</label><textarea id="ovt" maxlength="'+OVMAX+'"></textarea>'
+    +'<div class="acts"><button class="btn primary">Save</button><button class="btn">Cancel</button><span class="cnt"></span></div><p class="msg" role="status"></p>';
+  row.after(box);
+  var ta=box.querySelector('textarea'),bs=box.querySelectorAll('button'),msg=box.querySelector('.msg');
+  function clean(){return ta.value.replace(/\s+/g,' ').trim()}
+  function upd(){var n=clean();box.querySelector('.cnt').textContent=n.length+' of '+OVMAX;bs[0].disabled=!n||n===bk.h}
+  ta.value=bk.h;ta.oninput=upd;upd();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+  bs[1].onclick=closeEdit;
+  bs[0].onclick=function(){var h=clean();withKey(function(){
+    bs[0].disabled=ta.disabled=true;msg.textContent='Saving…';
+    dispatch('book-overview.yml',{book:s,text:h}).then(function(){
+      bk.h=h;OV[s]={h:h,at:Date.now()};try{localStorage.setItem('bab_overview',JSON.stringify(OV))}catch(x){}
+      ta.disabled=false;ta.value=h;upd();bs[1].textContent='Close';msg.textContent='Saved ✓ It shows on the site in about 5 to 10 minutes.'},
+    function(e){ta.disabled=false;upd();
+      if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('bab_gh')}catch(x){}msg.textContent='That GitHub key did not work. Paste a new one in the box at the top. Your text is still here.';$('keybox').hidden=false}
+      else msg.textContent='Could not reach GitHub. Your text is still here, try again in a moment.'})})}}
 function ghTok(){try{return localStorage.getItem('bab_gh')||''}catch(e){return''}}
 function dispatch(wf,inputs){
   return fetch('https://api.github.com/repos/'+REPO+'/actions/workflows/'+wf+'/dispatches',{method:'POST',
