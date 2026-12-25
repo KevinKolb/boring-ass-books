@@ -1,15 +1,71 @@
 {
- "updated": "2026-12-25T03:28:31Z",
+ "updated": "2026-12-25T06:34:25Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 12,
-  "views": 2551,
-  "videos": 310
+  "views": 2688,
+  "videos": 314
  },
  "videos": [
+  {
+   "id": "HgiozN0tkCw",
+   "title": "The Federalist Papers (Part 3 of 3) | Audiobook for Sleep | Downpour",
+   "book": "the-federalist-papers",
+   "kind": "video",
+   "part": 3,
+   "privacy": "public",
+   "published": "2026-12-25",
+   "seconds": 24820,
+   "thumb": "https://i.ytimg.com/vi/HgiozN0tkCw/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "AD7KLfBhXxg",
+   "title": "The Federalist Papers (Part 2 of 3) | Audiobook for Sleep | Downpour",
+   "book": "the-federalist-papers",
+   "kind": "video",
+   "part": 2,
+   "privacy": "public",
+   "published": "2026-12-25",
+   "seconds": 40712,
+   "thumb": "https://i.ytimg.com/vi/AD7KLfBhXxg/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "qcB4reugWlg",
+   "title": "The Federalist Papers (Part 1 of 3) | Audiobook for Sleep | Downpour",
+   "book": "the-federalist-papers",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-25",
+   "seconds": 41223,
+   "thumb": "https://i.ytimg.com/vi/qcB4reugWlg/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "PryCBfcwvCk",
+   "title": "The Phantom of the Opera (Part 1 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
+   "book": "the-phantom-of-the-opera",
+   "kind": "video",
+   "part": 1,
+   "privacy": "public",
+   "published": "2026-12-25",
+   "seconds": 41315,
+   "thumb": "https://i.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "8Fy3iSsaKMQ",
    "title": "Can't sleep? Leaves of Grass by Walt Whitman, read slowly #shorts",
@@ -20,7 +76,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
-   "views": 26,
+   "views": 35,
    "likes": 0,
    "comments": 0
   },
@@ -62,7 +118,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/HQKKyeOEKnY/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0
   },
@@ -76,63 +132,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/z6Ot3xuHGl8/mqdefault.jpg",
-   "views": 18,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "PryCBfcwvCk",
-   "title": "The Phantom of the Opera (Part 1 of 2) by Gaston Leroux | Audiobook for Sleep | Outer Space",
-   "book": "the-phantom-of-the-opera",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 41315,
-   "thumb": "https://i9.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg?sqp=CIzEt9kG&rs=AOn4CLD-2rgZEuseyphy2lqxwFF1Ifxo5Q",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "HgiozN0tkCw",
-   "title": "The Federalist Papers (Part 3 of 3) | Audiobook for Sleep | Downpour",
-   "book": "the-federalist-papers",
-   "kind": "video",
-   "part": 3,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 24820,
-   "thumb": "https://i9.ytimg.com/vi/HgiozN0tkCw/mqdefault.jpg?sqp=CIzEt9kG&rs=AOn4CLDl0v4JTjumJKKiV1COtApQZ5o7RQ",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "AD7KLfBhXxg",
-   "title": "The Federalist Papers (Part 2 of 3) | Audiobook for Sleep | Downpour",
-   "book": "the-federalist-papers",
-   "kind": "video",
-   "part": 2,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 40712,
-   "thumb": "https://i9.ytimg.com/vi/AD7KLfBhXxg/mqdefault.jpg?sqp=CIzEt9kG&rs=AOn4CLCnzKcWtiGnxTBKbLJv77NQksPtPQ",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "qcB4reugWlg",
-   "title": "The Federalist Papers (Part 1 of 3) | Audiobook for Sleep | Downpour",
-   "book": "the-federalist-papers",
-   "kind": "video",
-   "part": 1,
-   "privacy": "private",
-   "published": "2026-12-24",
-   "seconds": 41223,
-   "thumb": "https://i9.ytimg.com/vi/qcB4reugWlg/mqdefault.jpg?sqp=CIzEt9kG&rs=AOn4CLAbnhyBYetnoXg8B3N8P4Pk6pRi8g",
-   "views": 0,
+   "views": 21,
    "likes": 0,
    "comments": 0
   },
@@ -146,8 +146,8 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/WGPjBHK0Gwg/mqdefault.jpg",
-   "views": 55,
-   "likes": 1,
+   "views": 65,
+   "likes": 2,
    "comments": 0
   },
   {
@@ -188,7 +188,7 @@
    "published": "2026-12-24",
    "seconds": 41370,
    "thumb": "https://i.ytimg.com/vi/gbw6t-GcLDc/mqdefault.jpg",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -202,7 +202,7 @@
    "published": "2026-12-24",
    "seconds": 40310,
    "thumb": "https://i.ytimg.com/vi/JIankqMeXKI/mqdefault.jpg",
-   "views": 0,
+   "views": 3,
    "likes": 0,
    "comments": 0
   },
@@ -251,7 +251,7 @@
    "published": "2026-12-22",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/_BLHadjhx1k/mqdefault.jpg",
-   "views": 57,
+   "views": 58,
    "likes": 0,
    "comments": 0,
    "watch_min": 3,
@@ -601,7 +601,7 @@
    "published": "2026-12-17",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Tda0gi0RGIs/mqdefault.jpg",
-   "views": 10,
+   "views": 11,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1322,7 +1322,7 @@
    "published": "2026-12-14",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/jcPxA7ePqcA/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2190,7 +2190,7 @@
    "published": "2026-12-13",
    "seconds": 7010,
    "thumb": "https://i.ytimg.com/vi/-d6tGG2UVNM/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -2491,7 +2491,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/O6KlTkgPrbw/mqdefault.jpg",
-   "views": 18,
+   "views": 19,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -2575,7 +2575,7 @@
    "published": "2026-12-13",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/B0Tlb2xmlwE/mqdefault.jpg",
-   "views": 17,
+   "views": 18,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -3497,7 +3497,7 @@
    "published": "2026-12-11",
    "seconds": 38895,
    "thumb": "https://i.ytimg.com/vi/JfS0_6SXizc/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -4582,7 +4582,7 @@
    "published": "2026-12-11",
    "seconds": 41215,
    "thumb": "https://i.ytimg.com/vi/n4ArpOMH4Qg/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4624,7 +4624,7 @@
    "published": "2026-12-11",
    "seconds": 27276,
    "thumb": "https://i.ytimg.com/vi/I7ZSD4SnRHc/mqdefault.jpg",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "watch_min": 7,
@@ -4785,7 +4785,7 @@
    "published": "2026-12-11",
    "seconds": 41178,
    "thumb": "https://i.ytimg.com/vi/uf9XmEIAV4w/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 34,
@@ -4848,7 +4848,7 @@
    "published": "2026-12-11",
    "seconds": 10042,
    "thumb": "https://i.ytimg.com/vi/OVgE1K-_RPY/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4869,7 +4869,7 @@
    "published": "2026-12-11",
    "seconds": 35334,
    "thumb": "https://i.ytimg.com/vi/XwWOuiXrxgs/mqdefault.jpg",
-   "views": 10,
+   "views": 12,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -4890,7 +4890,7 @@
    "published": "2026-12-11",
    "seconds": 30527,
    "thumb": "https://i.ytimg.com/vi/Xu7eWy6IT04/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -4981,7 +4981,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/SragRsLbyEY/mqdefault.jpg",
-   "views": 23,
+   "views": 24,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -6741,12 +6741,12 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 1740,
-   "watch_min": 2704
+   "views": 1737,
+   "watch_min": 2703
   },
   {
    "source": "SUBSCRIBER",
-   "views": 255,
+   "views": 254,
    "watch_min": 146
   },
   {
@@ -6798,7 +6798,7 @@
  "search": [
   {
    "term": "audiobooks full length",
-   "views": 265,
+   "views": 264,
    "watch_min": 17
   },
   {
@@ -6947,13 +6947,13 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 1607,
+   "views": 1606,
    "watch_min": 3086
   },
   {
    "device": "DESKTOP",
-   "views": 535,
-   "watch_min": 800
+   "views": 532,
+   "watch_min": 799
   },
   {
    "device": "TV",
@@ -7288,7 +7288,7 @@
    "title": "Outer Space Ambience",
    "count": 13,
    "published": "2026-12-07",
-   "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg"
   },
   {
    "id": "PLex_BEcRJ_tk",
@@ -7512,7 +7512,7 @@
    "title": "The Federalist Papers",
    "count": 3,
    "published": "2026-12-24",
-   "thumb": "https://i.ytimg.com/img/no_thumbnail.jpg"
+   "thumb": "https://i.ytimg.com/vi/qcB4reugWlg/mqdefault.jpg"
   },
   {
    "id": "PLFmhJkzUwAqU",
@@ -7652,7 +7652,7 @@
    "title": "The Phantom of the Opera",
    "count": 2,
    "published": "2026-12-24",
-   "thumb": "https://i.ytimg.com/vi/Jj6VWADYCXM/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/PryCBfcwvCk/mqdefault.jpg"
   },
   {
    "id": "PLWSBTZ-Xa95s",
@@ -7879,7 +7879,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-25T03:28:31Z",
+ "data_updated": "2026-12-25T06:34:25Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
