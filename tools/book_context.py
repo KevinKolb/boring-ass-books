@@ -308,4 +308,8 @@ CONTEXT = {
  'Life on the Mississippi': [('Published 1883', [('United States', 'The Brooklyn Bridge opened in May 1883, and the railroads adopted standard time zones that November.')])],
  'The Lost World': [('Published 1912', [('Antarctica', "Captain Scott's party reached the South Pole in January 1912, a month after Amundsen."), ('United States', 'New Mexico became the forty-seventh state in January 1912.')])],
  'On the Origin of Species': [('Published 1859', [('Britain', 'The great clock at Westminster, home of Big Ben, began keeping time in May 1859.'), ('United States', 'Edwin Drake struck oil at Titusville, Pennsylvania, in August 1859.')])],
+ 'A Room with a View': [('Published 1908', [('Italy', 'The Messina earthquake struck Sicily and Calabria in December 1908.'), ('Britain', 'The Wind in the Willows came out the same year.')])],
+ 'The Canterville Ghost': [('Published 1887', [('Britain', 'Queen Victoria marked fifty years on the throne in June 1887, and the first Sherlock Holmes story appeared at the end of the year.')])],
+ 'South!': [('Published 1919', [('France', 'The Treaty of Versailles was signed in June 1919.'), ('At sea', 'Alcock and Brown made the first nonstop flight across the Atlantic in June 1919.')])],
+ 'The Diary of a Nobody': [('Published 1892', [('United States', 'The immigration station on Ellis Island opened in January 1892.'), ('Britain', 'The Adventures of Sherlock Holmes came out as a book in October 1892.')])],
 }

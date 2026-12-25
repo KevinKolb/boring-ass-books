@@ -743,3 +743,27 @@ Create ONE standalone book cover image: painterly realistic book cover art, 2:3 
 
 Book: On the Origin of Species by Charles Darwin.
 Scene: H.M.S. Beagle, named in the book's first line, off the coast of South America at dusk: a small wooden sailing ship lying quiet on dark water beneath high, bare, layered cliffs like the ones whose geology the book discusses. No people, no flags. Palette: slate-grey sky, a band of apricot light, dark blue-green sea. Calm, thoughtful, immense.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: A Room with a View by E. M. Forster.
+Scene: The view of the first chapter, when Lucy leans out of her window at night in Florence: open wooden shutters framing the River Arno with lights dancing on the water, the tower and houses along the far bank, the cypresses of San Miniato on its hill, and the foot-hills of the Apennines black against the rising moon. No people. Palette: deep blue night, gold lamplight. Calm and hopeful.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Canterville Ghost by Oscar Wilde.
+Scene: The library at Canterville Chase on the evening the Otis family arrives: a long, low room paneled in black oak, with a large stained glass window at the far end, tea laid out on a table, a log fire, and a dull red stain on the floor just by the fireplace. No people and no ghost. Palette: near-black oak, ember orange, dull crimson. Cozy and slightly wrong.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: South! by Sir Ernest Shackleton.
+Scene: The 'Endurance', a small three-masted wooden ship with a funnel, making her way through loose floes in the Weddell Sea at dusk beneath a high barrier of ice, a dark mountain half lost in mist beyond. No people, no flags. Palette: slate blue, pale violet, cold white. Vast, quiet, patient.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Diary of a Nobody by George and Weedon Grossmith.
+Scene: The Laurels, Brickfield Terrace, Holloway, at dusk, as Mr. Pooter describes it: a modest brick house with a little front garden, a flight of ten steps up to the front door, a breakfast-parlour window lit from inside, and the little side entrance that all the friends really use, with its boot scraper. No people. Palette: mauve evening sky, brown brick, warm lamplight. Respectable and still.
