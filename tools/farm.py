@@ -339,6 +339,66 @@ def publish_video(slug, entry):
     return False
 
 
+COVERS_DIR = os.environ.get('BAB_COVERS') or os.path.join(os.path.expanduser('~'), 'Pictures', 'boring-ass-books-covers')
+
+
+def cover_ready(path):
+    """A finished 1024x1536 PNG that nothing is still writing."""
+    if time.time() - os.path.getmtime(path) < 60 or os.path.getsize(path) < 1000:
+        return False
+    with open(path, 'rb') as f:
+        head = f.read(24)
+        f.seek(-12, os.SEEK_END)
+        end = f.read()
+    return (head[:8] == b'\x89PNG\r\n\x1a\n' and end[4:8] == b'IEND'
+            and int.from_bytes(head[16:20], 'big') == 1024 and int.from_bytes(head[20:24], 'big') == 1536)
+
+
+def send_covers():
+    """Send cover art that Kevin's nightly ChatGPT task saved on this computer (2026-12-25).
+    That task can make the pictures but may not upload to GitHub unattended, so it saves <slug>.png in
+    Pictures/boring-ass-books-covers and the farm commits it to covers/inbox/. Only covers that covers/new.txt
+    asks for are sent, and nothing already in the inbox is replaced. Handled files move to the sent folder.
+    Never stops the farm: a problem is logged and tried again next time round."""
+    import shutil, tempfile
+    try:
+        if not os.path.isdir(COVERS_DIR):
+            return
+        found = {f[:-4]: os.path.join(COVERS_DIR, f) for f in sorted(os.listdir(COVERS_DIR))
+                 if re.fullmatch(r'[a-z0-9-]+\.png', f)}
+        found = {s: p for s, p in found.items() if cover_ready(p)}
+        if not found:
+            return
+        for attempt in range(4):
+            tmp = tempfile.mkdtemp(prefix='bab-cover-')
+            try:
+                A.clone(tmp)
+                g = ['git', '-C', tmp, '-c', 'user.name=Book farm', '-c', 'user.email=farm@boringassbooks.com']
+                show = lambda *a: subprocess.run(g + list(a), check=True, capture_output=True, text=True, encoding='utf-8').stdout
+                asked = set(re.findall(r'^SAVE AS: covers/inbox/([a-z0-9-]+)\.png', show('show', 'HEAD:covers/new.txt'), re.M))
+                there = set(show('ls-tree', '--name-only', 'HEAD', 'covers/inbox/').split())
+                send = [s for s in found if s in asked and f'covers/inbox/{s}.png' not in there]
+                if send:
+                    os.makedirs(os.path.join(tmp, 'covers', 'inbox'), exist_ok=True)
+                    for s in send:
+                        shutil.copyfile(found[s], os.path.join(tmp, 'covers', 'inbox', s + '.png'))
+                    subprocess.run(g + ['add', '--sparse'] + [f'covers/inbox/{s}.png' for s in send], check=True)
+                    subprocess.run(g + ['commit', '-q', '-m', 'Cover art: ' + ', '.join(send)], check=True)
+                    if subprocess.run(g + ['push', '-q', 'origin', 'HEAD:main']).returncode:
+                        time.sleep(5); continue
+                    log('sent cover art:', ', '.join(send))
+                done = os.path.join(COVERS_DIR, 'sent')
+                os.makedirs(done, exist_ok=True)
+                for p in found.values():
+                    os.replace(p, os.path.join(done, os.path.basename(p)))
+                return
+            finally:
+                A.rmtree(tmp)
+        log('could not send the cover art; trying again later')
+    except Exception as e:
+        log(f'cover art: {e}; trying again later')
+
+
 def paste_texts(out, files):
     """Title, description and tags of each video file, read from the .txt make_youtube.py wrote next to it,
     so the stats page (admin/book.html) can offer them with copy buttons."""
@@ -855,6 +915,7 @@ def pinned(slug, once=False):
                 refresh()
                 if self_changed(start_hash):
                     log('farm script updated, restarting'); sys.exit(RESTART_CODE)
+                if not once: send_covers()
                 if ix and index().get(slug, {}).get('note', '').startswith('Complete'):
                     log(f'{title} is complete.'); return 'complete'
                 if not held:
@@ -944,6 +1005,7 @@ def main():
                 log('farm script updated, restarting'); sys.exit(RESTART_CODE)
             update_launchers()
             if not once:
+                send_covers()
                 rename_thumbs(vrenamed)
             if not once and upload_pending(vtried):
                 continue
