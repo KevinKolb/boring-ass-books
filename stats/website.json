@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:24:36Z",
+ "updated": "2026-12-25T18:26:59Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -60,14 +60,14 @@
   },
   {
    "date": "2026-12-25",
-   "views": 10,
+   "views": 20,
    "visits": 10
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 700,
+   "views": 710,
    "visits": 310
   }
  ],
@@ -84,14 +84,14 @@
   },
   {
    "refererHost": "boringassbooks.com",
-   "views": 390,
+   "views": 400,
    "visits": 0
   }
  ],
  "countries": [
   {
    "countryName": "US",
-   "views": 670,
+   "views": 680,
    "visits": 290
   },
   {
@@ -113,7 +113,7 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 420,
+   "views": 430,
    "visits": 180
   },
   {
@@ -125,7 +125,7 @@
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 370,
+   "views": 380,
    "visits": 160
   },
   {
