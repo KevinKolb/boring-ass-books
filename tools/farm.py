@@ -339,12 +339,16 @@ def publish_video(slug, entry):
     return False
 
 
-COVERS_DIR = os.environ.get('BAB_COVERS') or os.path.join(os.path.expanduser('~'), 'Pictures', 'boring-ass-books-covers')
+# Where ChatGPT's scheduled tasks may save files on this computer: Documents/Codex/<date>/<run>/outputs/
+COVERS_GLOB = os.environ.get('BAB_COVERS') or os.path.join(os.path.expanduser('~'), 'Documents', 'Codex', '*', '*', 'outputs', '*.png')
+COVERS_HOURS = 20                                        # older pictures are left alone, so an old one never comes back
+COVERS_SEEN = set()                                      # files already dealt with since the farm started
 
 
 def cover_ready(path):
     """A finished 1024x1536 PNG that nothing is still writing."""
-    if time.time() - os.path.getmtime(path) < 60 or os.path.getsize(path) < 1000:
+    age = time.time() - os.path.getmtime(path)
+    if age < 60 or age > COVERS_HOURS * 3600 or os.path.getsize(path) < 1000:
         return False
     with open(path, 'rb') as f:
         head = f.read(24)
@@ -356,17 +360,16 @@ def cover_ready(path):
 
 def send_covers():
     """Send cover art that Kevin's nightly ChatGPT task saved on this computer (2026-12-25).
-    That task can make the pictures but may not upload to GitHub unattended, so it saves <slug>.png in
-    Pictures/boring-ass-books-covers and the farm commits it to covers/inbox/. Only covers that covers/new.txt
-    asks for are sent, and nothing already in the inbox is replaced. Handled files move to the sent folder.
+    That task can make the pictures but may not upload to GitHub unattended (and may only write to its own
+    outputs folder), so it saves <slug>.png there and the farm commits it to covers/inbox/. Only covers that
+    covers/new.txt asks for are sent, and nothing already in the inbox is replaced.
     Never stops the farm: a problem is logged and tried again next time round."""
-    import shutil, tempfile
+    import glob, shutil, tempfile
     try:
-        if not os.path.isdir(COVERS_DIR):
-            return
-        found = {f[:-4]: os.path.join(COVERS_DIR, f) for f in sorted(os.listdir(COVERS_DIR))
-                 if re.fullmatch(r'[a-z0-9-]+\.png', f)}
-        found = {s: p for s, p in found.items() if cover_ready(p)}
+        found = {}
+        for p in sorted(glob.glob(COVERS_GLOB), key=os.path.getmtime):      # the newest picture of a book wins
+            if p not in COVERS_SEEN and re.fullmatch(r'[a-z0-9-]+\.png', os.path.basename(p)) and cover_ready(p):
+                found[os.path.basename(p)[:-4]] = p
         if not found:
             return
         for attempt in range(4):
@@ -387,10 +390,7 @@ def send_covers():
                     if subprocess.run(g + ['push', '-q', 'origin', 'HEAD:main']).returncode:
                         time.sleep(5); continue
                     log('sent cover art:', ', '.join(send))
-                done = os.path.join(COVERS_DIR, 'sent')
-                os.makedirs(done, exist_ok=True)
-                for p in found.values():
-                    os.replace(p, os.path.join(done, os.path.basename(p)))
+                COVERS_SEEN.update(found.values())
                 return
             finally:
                 A.rmtree(tmp)
