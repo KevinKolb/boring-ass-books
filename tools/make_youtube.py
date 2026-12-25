@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a YouTube sleep video for one book: the whole recorded audiobook, a random
-background sound under it at the site's "Medium" level, and the cover on screen that
+background sound faintly under it, and the cover on screen that
 slowly fades to black.
 
 Usage:
@@ -34,7 +34,11 @@ AMBIENCE = {
     "brown_noise": "Brown noise", "deep_drone": "Deep hum", "outerspace": "Outer Space",
 }
 TARGET_LUFS = -14.0    # YouTube's playback reference; ads play at about this level, so no jump when one comes on
-MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html)
+MEDIUM = 0.32          # the site player's "Medium" background level (ambLevel()[1] in index.html); the Alexa audio uses it
+# Background level in the videos and Shorts: about 17 dB under the voice, rain about 23 dB under. At Medium,
+# used until 2026-12-25, most sounds were only 3 dB under it (rain 8), nearly as loud as the narration
+# (Kevin, 2026-12-25: "background noises are still too loud on youtube videos").
+VIDEO_AMB = 0.06
 # Rain is broadband hiss: at the same measured loudness it sounds much louder under a voice than crickets
 # or a fire, so it sits 6 dB lower (Kevin, 2026-12-07: "the rain in Winnie the Pooh is too loud").
 AMB_TRIM = {"rain_gentle": 0.5, "rain_heavy": 0.5, "rain_tin_roof": 0.5, "thunderstorm": 0.5}
@@ -332,13 +336,13 @@ def main():
             f.write("file '%s'\n" % cpath(intro))
             f.write(("file '%s'\n" % cpath(black)) * n_black)
         fade_out = max(0, total - 15)
-        # Voice lightly compressed, background at Medium under it, then the whole mix raised together
+        # Voice lightly compressed, background faintly under it, then the whole mix raised together
         # (so the background stays the same amount quieter than the voice) to YouTube's -14 LUFS,
         # with a limiter so nothing peaks above -2 dB.
         mix = ("[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
                "acompressor=threshold=0.03:ratio=3:attack=5:release=150[n];"
                "[2:a]volume=%s,afade=t=in:d=8[b];"
-               "[n][b]amix=inputs=2:duration=first:normalize=0" % (MEDIUM * AMB_TRIM.get(amb, 1.0)))
+               "[n][b]amix=inputs=2:duration=first:normalize=0" % (VIDEO_AMB * AMB_TRIM.get(amb, 1.0)))
         gain = loudness_gain(alist, ambwav, mix, min(total, 900))
         af = mix + (",volume=%.2fdB,alimiter=limit=0.79:attack=5:release=100:level=false,"
                     "afade=t=out:st=%.2f:d=15[o]" % (gain, fade_out))
