@@ -40,7 +40,7 @@ BOOKS = {
                'then recoils in horror and runs from what he has made. Abandoned and alone, the creature learns to speak, to read, and to hate.',
                'Mary Shelley began the story at eighteen, during a rainy summer by Lake Geneva. It has been retold ever since, '
                'but the original is stranger, sadder, and far more interesting than the movies.',
-               'This edition sets the 1818 text for comfortable reading.'],
+               'First published in 1818. This edition sets the text Mary Shelley revised in 1831, for comfortable reading.'],
         # printed on the back cover under the blurb; the code itself is only inside the book
         back_note='<b>Listen to it, too.</b> There’s a code inside this book for the whole story read aloud, '
                   'with soft background sounds and a sleep timer. Enter it at <b>boringassbooks.com/bedtime</b>.',

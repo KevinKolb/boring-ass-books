@@ -1389,10 +1389,11 @@ def fix_nobody(ps):
         out += _split_long(_join_hyphens(p))
     return out
 
+from frankenstein_fixes import fix_frankenstein
 BOOKS = [
  dict(src='pride.txt', cover=ASSETS / 'pride-and-prejudice-cover.jpg', title='Pride and Prejudice', author='Jane Austen', start=lambda ps: ps.index('Chapter 1')),
  dict(src='frank.txt', title='Frankenstein', author='Mary Wollstonecraft Shelley', cover=ASSETS / 'frankenstein-cover.jpg',
-      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Letter 1'][-1]),
+      start=lambda ps: [i for i, p in enumerate(ps) if p == 'Letter 1'][-1], fix=fix_frankenstein),
  dict(src='drac.txt', cover=ASSETS / 'dracula-cover.jpg', title='Dracula', author='Bram Stoker',
       start=lambda ps: [i for i, p in enumerate(ps) if p == 'CHAPTER I'][-1]),
  dict(src='moby.txt', cover=ASSETS / 'moby-dick-cover.jpg', title='Moby-Dick', author='Herman Melville', start=lambda ps: ps.index('ETYMOLOGY.')),
