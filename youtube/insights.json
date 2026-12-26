@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:40:30Z",
+ "updated": "2026-12-26T03:26:22Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -7,9 +7,51 @@
   "started": "2022-12-08",
   "subscribers": 12,
   "views": 2785,
-  "videos": 315
+  "videos": 318
  },
  "videos": [
+  {
+   "id": "FGG7mL4WaMQ",
+   "title": "Can't sleep? The Phantom of the Opera by Gaston Leroux, read slowly #shorts",
+   "book": "the-phantom-of-the-opera",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-26",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Dfp8wvaHJA0",
+   "title": "Can't sleep? The Red House Mystery by A. A. Milne, read slowly #shorts",
+   "book": "the-red-house-mystery",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-26",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "4e6CQb1v1Zo",
+   "title": "Can't sleep? The Federalist Papers, read slowly #shorts",
+   "book": "the-federalist-papers",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-26",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "_MtET88kSVM",
    "title": "Soards' Guide Book of New Orleans by L. Soards | Full Audiobook for Sleep | Wind | Black Screen",
@@ -33,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=COCZvNkG&rs=AOn4CLBQgzDM1xsSGToxGw6iUa2Jauc-qQ",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CIznvNkG&rs=AOn4CLAIgTJXAxrZwLnXw9XHmWlU9An7AQ",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -47,49 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=COCZvNkG&rs=AOn4CLBE1uXsfBKp37tHHuMl-k6zW67yMQ",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "Dfp8wvaHJA0",
-   "title": "Can't sleep? The Red House Mystery by A. A. Milne, read slowly #shorts",
-   "book": "the-red-house-mystery",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-25",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg?sqp=COCZvNkG&rs=AOn4CLBQWTuziCKqSVeLno8tJm9swgxeRA",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "4e6CQb1v1Zo",
-   "title": "Can't sleep? The Federalist Papers, read slowly #shorts",
-   "book": "the-federalist-papers",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-25",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg?sqp=COCZvNkG&rs=AOn4CLD05wPWYZuvJNeV3_mcH744fpcKAw",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "FGG7mL4WaMQ",
-   "title": "Can't sleep? The Phantom of the Opera by Gaston Leroux, read slowly #shorts",
-   "book": "the-phantom-of-the-opera",
-   "kind": "short",
-   "part": null,
-   "privacy": "private",
-   "published": "2026-12-25",
-   "seconds": 60,
-   "thumb": "https://i9.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg?sqp=COCZvNkG&rs=AOn4CLANQmNjRg8ZbBVcKXxYVE_74WHRwg",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CIznvNkG&rs=AOn4CLBnow8KGZ5GY80rKR_v11X6CVoVbg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -160,7 +160,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
-   "views": 60,
+   "views": 64,
    "likes": 0,
    "comments": 0
   },
@@ -202,7 +202,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/HQKKyeOEKnY/mqdefault.jpg",
-   "views": 12,
+   "views": 14,
    "likes": 0,
    "comments": 0
   },
@@ -216,7 +216,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/z6Ot3xuHGl8/mqdefault.jpg",
-   "views": 37,
+   "views": 39,
    "likes": 0,
    "comments": 0
   },
@@ -230,7 +230,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/WGPjBHK0Gwg/mqdefault.jpg",
-   "views": 79,
+   "views": 80,
    "likes": 2,
    "comments": 0
   },
@@ -1788,8 +1788,8 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
-   "avg_sec": 10,
-   "avg_pct": 17.8,
+   "avg_sec": 0,
+   "avg_pct": 0,
    "subs": 0,
    "shares": 0,
    "views28": 7,
@@ -2463,7 +2463,7 @@
    "published": "2026-12-13",
    "seconds": 40915,
    "thumb": "https://i.ytimg.com/vi/gDoGQuF-Xe8/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -7169,7 +7169,7 @@
    "title": "Can't Sleep? Try a Boring Book",
    "count": 117,
    "published": "2026-12-07",
-   "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg"
+   "thumb": "https://i.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg"
   },
   {
    "id": "PLVm6UeBWLnsM",
@@ -8026,7 +8026,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-26T00:40:30Z",
+ "data_updated": "2026-12-26T03:26:22Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
