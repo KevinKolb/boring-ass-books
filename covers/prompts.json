@@ -896,6 +896,20 @@
    "scene": "The Laurels, Brickfield Terrace, Holloway, at dusk, as Mr. Pooter describes it: a modest brick house with a little front garden, a flight of ten steps up to the front door, a breakfast-parlour window lit from inside, and the little side entrance that all the friends really use, with its boot scraper. No people. Palette: mauve evening sky, brown brick, warm lamplight. Respectable and still.",
    "src": "new",
    "date": "2026-12-25"
+  },
+  "the-iliad": {
+   "t": "The Iliad",
+   "a": "Homer",
+   "scene": "The Achaean camp on the shore below Troy in the evening: one of the long, curved wooden ships drawn up on the sand, its sail furled and its oars resting against the side, a few tents behind it on the dark beach, and the sounding sea going out to a low red sunset. No people. Palette: violet dusk, ember orange, near-black sand. Wide, quiet, waiting.",
+   "src": "new",
+   "date": "2026-12-26"
+  },
+  "the-elements-of-style": {
+   "t": "The Elements of Style",
+   "a": "William Strunk Jr.",
+   "scene": "A letter waiting to be written properly, for a book whose rules are all about putting words on paper: a sheet of heavy cream paper folded once, an opened envelope and a plain wooden dip pen on a dark polished desk, in low lamplight. No people and no writing on the paper. Palette: deep brown, cream, a little amber. Orderly and hushed.",
+   "src": "new",
+   "date": "2026-12-26"
   }
  }
 }
