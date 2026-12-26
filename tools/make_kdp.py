@@ -41,6 +41,9 @@ BOOKS = {
                'Mary Shelley began the story at eighteen, during a rainy summer by Lake Geneva. It has been retold ever since, '
                'but the original is stranger, sadder, and far more interesting than the movies.',
                'This edition sets the 1818 text for comfortable reading.'],
+        # printed on the back cover under the blurb; the code itself is only inside the book
+        back_note='<b>Listen to it, too.</b> There’s a code inside this book for the whole story read aloud, '
+                  'with soft background sounds and a sleep timer. Enter it at <b>boringassbooks.com/bedtime</b>.',
     ),
 }
 
@@ -153,6 +156,14 @@ def interior(key, out_path, pad_to_even=False):
     return doc.page
 
 
+def draw_back_note(c, note, x, y, width, size, leading, color):
+    """The bedtime-code note on a back cover, set off by a thin rule. y is the bottom of the blurb."""
+    y -= 0.12 * inch
+    c.setStrokeColor(color); c.setLineWidth(0.6); c.line(x + width / 2 - 0.5 * inch, y, x + width / 2 + 0.5 * inch, y)
+    st = ParagraphStyle('note', fontName='Crimson', fontSize=size, leading=leading, alignment=TA_CENTER, textColor=color)
+    p = Paragraph(note, st); w, h = p.wrap(width, 2 * inch); p.drawOn(c, x, y - 0.2 * inch - h)
+
+
 def cover(key, pages, out_path):
     m = BOOKS[key]
     spine = pages * 0.0025 * inch          # cream paper
@@ -195,6 +206,7 @@ def cover(key, pages, out_path):
     bs = ParagraphStyle('bk', fontName='Crimson', fontSize=11, leading=15.4, alignment=TA_JUSTIFY, textColor=cream, spaceAfter=8)
     for t in m['blurb']:
         p = Paragraph(esc(t), bs); w, h = p.wrap(bw, 4 * inch); p.drawOn(c, bx0, y - h); y -= h + 9
+    if m.get('back_note'): draw_back_note(c, m['back_note'], bx0, y, bw, 11.5, 16, cream)
     # barcode box (KDP places the barcode here); keep it blank white
     c.setFillColorRGB(1, 1, 1)
     c.rect(bleed + TRIM_W - 0.25 * inch - 2 * inch, bleed + 0.25 * inch, 2 * inch, 1.2 * inch, stroke=0, fill=1)
