@@ -69,7 +69,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/the-murder-of-roger-ackroyd.txt"
+  "text": "covers/texts/the-murder-of-roger-ackroyd.txt",
+  "art": "covers/waiting/the-murder-of-roger-ackroyd.jpg"
  },
  {
   "t": "A Journey into the Interior of the Earth",
@@ -81,7 +82,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/a-journey-into-the-interior-of-the-earth.txt"
+  "text": "covers/texts/a-journey-into-the-interior-of-the-earth.txt",
+  "art": "covers/waiting/a-journey-into-the-interior-of-the-earth.jpg"
  },
  {
   "t": "The Iliad",
@@ -93,7 +95,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "approved",
-  "text": "covers/texts/the-iliad.txt"
+  "text": "covers/texts/the-iliad.txt",
+  "art": "covers/waiting/the-iliad.jpg"
  },
  {
   "t": "Mrs. Dalloway",
@@ -105,7 +108,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/mrs-dalloway.txt"
+  "text": "covers/texts/mrs-dalloway.txt",
+  "art": "covers/waiting/mrs-dalloway.jpg"
  },
  {
   "t": "The Elements of Style",
@@ -117,7 +121,8 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "approved",
-  "text": "covers/texts/the-elements-of-style.txt"
+  "text": "covers/texts/the-elements-of-style.txt",
+  "art": "covers/waiting/the-elements-of-style.jpg"
  },
  {
   "t": "The Golden Bough",
@@ -129,7 +134,8 @@
   "scene": "",
   "date": "2026-12-24",
   "status": "rejected",
-  "text": "covers/texts/the-golden-bough.txt"
+  "text": "covers/texts/the-golden-bough.txt",
+  "art": "covers/waiting/the-golden-bough.jpg"
  },
  {
   "t": "The Tale of Genji",
@@ -141,7 +147,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-tale-of-genji.txt"
+  "text": "covers/texts/the-tale-of-genji.txt",
+  "art": "covers/waiting/the-tale-of-genji.jpg"
  },
  {
   "t": "The Secret Adversary",
@@ -153,7 +160,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-secret-adversary.txt"
+  "text": "covers/texts/the-secret-adversary.txt",
+  "art": "covers/waiting/the-secret-adversary.jpg"
  },
  {
   "t": "Farthest North",
@@ -165,7 +173,8 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/farthest-north.txt"
+  "text": "covers/texts/farthest-north.txt",
+  "art": "covers/waiting/farthest-north.jpg"
  },
  {
   "t": "Wake-Robin",
@@ -177,7 +186,8 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/wake-robin.txt"
+  "text": "covers/texts/wake-robin.txt",
+  "art": "covers/waiting/wake-robin.jpg"
  },
  {
   "t": "The Dhammapada",
@@ -189,7 +199,8 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/the-dhammapada.txt"
+  "text": "covers/texts/the-dhammapada.txt",
+  "art": "covers/waiting/the-dhammapada.jpg"
  },
  {
   "t": "Letters of a Woman Homesteader",
@@ -201,7 +212,8 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/letters-of-a-woman-homesteader.txt"
+  "text": "covers/texts/letters-of-a-woman-homesteader.txt",
+  "art": "covers/waiting/letters-of-a-woman-homesteader.jpg"
  },
  {
   "t": "Essays, First Series",
@@ -213,7 +225,8 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/essays-first-series.txt"
+  "text": "covers/texts/essays-first-series.txt",
+  "art": "covers/waiting/essays-first-series.jpg"
  },
  {
   "t": "The Children of Odin",
@@ -225,7 +238,8 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/the-children-of-odin.txt"
+  "text": "covers/texts/the-children-of-odin.txt",
+  "art": "covers/waiting/the-children-of-odin.jpg"
  },
  {
   "t": "The Innocents Abroad",
@@ -237,7 +251,8 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/the-innocents-abroad.txt"
+  "text": "covers/texts/the-innocents-abroad.txt",
+  "art": "covers/waiting/the-innocents-abroad.jpg"
  },
  {
   "t": "Middlemarch",
@@ -249,7 +264,8 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/middlemarch.txt"
+  "text": "covers/texts/middlemarch.txt",
+  "art": "covers/waiting/middlemarch.jpg"
  },
  {
   "t": "Two Years Before the Mast",
@@ -261,7 +277,8 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/two-years-before-the-mast.txt"
+  "text": "covers/texts/two-years-before-the-mast.txt",
+  "art": "covers/waiting/two-years-before-the-mast.jpg"
  },
  {
   "t": "The Age of Fable",
@@ -273,7 +290,8 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/the-age-of-fable.txt"
+  "text": "covers/texts/the-age-of-fable.txt",
+  "art": "covers/waiting/the-age-of-fable.jpg"
  },
  {
   "t": "The Analects of Confucius",
@@ -285,7 +303,8 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/the-analects-of-confucius.txt"
+  "text": "covers/texts/the-analects-of-confucius.txt",
+  "art": "covers/waiting/the-analects-of-confucius.jpg"
  },
  {
   "t": "At the Back of the North Wind",
@@ -297,7 +316,8 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/at-the-back-of-the-north-wind.txt"
+  "text": "covers/texts/at-the-back-of-the-north-wind.txt",
+  "art": "covers/waiting/at-the-back-of-the-north-wind.jpg"
  },
  {
   "t": "Idylls of the King",
@@ -309,7 +329,8 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/idylls-of-the-king.txt"
+  "text": "covers/texts/idylls-of-the-king.txt",
+  "art": "covers/waiting/idylls-of-the-king.jpg"
  },
  {
   "t": "Silas Marner",
@@ -320,7 +341,8 @@
   "src": "",
   "scene": "New Year's Eve night inside a lonely stone cottage near some old stone-pits outside an English village in the early 1800s. On the brick floor before a low hearth, where a fire of logs and sticks has just been pushed together and is flaring up, an old sack (a man's greatcoat) lies spread out to dry, and on it a toddler of about two lies fast asleep: a round, fair little thing with soft yellow curls all over its head, eyes closed, in shabby clothes, an old grimy shawl trailing from it and a queer little bonnet hanging at its back. Kneeling beside the child and bending his head down low to look at it in utter amazement is Silas Marner, the weaver: a man not yet forty who looks much older, thin, shrunken and bent, with withered, sallow, yellowish skin and large, prominent, short-sighted brown eyes. The book does not describe his hair: give him thin, lank, receding dull-brown hair and a clean-shaven, hollow-cheeked face, in a plain worn shirt and waistcoat. Behind him in the shadows stands his wooden hand loom; through the small window, snow on the ground under parting clouds. Low, close framing at floor level. Palette: ember red and gold firelight against cold blue snow-light at the window. Quiet wonder.",
   "date": "2026-12-17",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/silas-marner.jpg"
  },
  {
   "t": "The Turn of the Screw",
@@ -331,7 +353,8 @@
   "src": "",
   "scene": "The end of a long June day at a large old English country house. The sky is clear gold, rooks wheel over old trees, and the light is fading. At one end of the house rises a square, crenelated tower with battlements. At the very top, leaning at the battlements and looking down, stands a man with no hat: tall, erect, with very red, close-curling hair, a pale, long face with straight features, little rather queer whiskers as red as his hair, darker, arched eyebrows, small, sharp, fixed eyes and a wide, thin-lipped mouth, otherwise clean-shaven. He is small in the picture but clearly seen against the gold sky. In the foreground, seen from behind, a young governess of about twenty, a poor country parson's daughter, has just stepped out of a plantation of trees onto the lawn and stopped short. The book does not describe her looks: give her plain brown hair pinned in a low bun and a simple dark dress. Wide framing, the lawn between them. Palette: gold sky turning grey-violet, dark green lawn and trees, black tower. A hushed, uneasy stillness, no horror.",
   "date": "2026-12-17",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/the-turn-of-the-screw.jpg"
  },
  {
   "t": "Japanese Fairy Tales",
@@ -342,7 +365,8 @@
   "src": "",
   "scene": "The beach of a little fishing village on the coast of old Japan at dusk, from the story of Urashima Taro. Urashima, a strong young Japanese fisherman of twenty-four, sun-browned, sits alone on the sand at the water's edge, seen from the side in full figure. The book does not describe his face, hair or clothes: give him a broad, open face, short black hair tied back, and a plain, faded indigo fisherman's jacket and trousers, bare feet. In his hands is a beautiful lacquer box; its silken cord with tassels of red silk has just been untied and hangs loose, and he is slowly lifting the lid. Out of the box rises a beautiful little purple cloud in three soft wisps, curling over his face and beginning to float away like vapour over the calm sea. Medium-wide framing, figure in the lower middle, wide quiet sea behind. Palette: soft violet and rose dusk, deep black-red lacquer, pale sand. Gentle, wistful.",
   "date": "2026-12-17",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/japanese-fairy-tales.jpg"
  },
  {
   "t": "Norman's New Orleans and Environs",
@@ -352,7 +376,8 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/norman-s-new-orleans-and-environs.jpg"
  },
  {
   "t": "Soards' Guide Book of New Orleans",
@@ -362,7 +387,8 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/soards-guide-book-of-new-orleans.jpg"
  },
  {
   "t": "The Times-Picayune Guide to New Orleans",
@@ -372,6 +398,7 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected"
+  "status": "rejected",
+  "art": "covers/waiting/the-times-picayune-guide-to-new-orleans.jpg"
  }
 ]
