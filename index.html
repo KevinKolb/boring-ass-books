@@ -437,9 +437,11 @@ var HP={"monte":{"phone":{"x":0.5,"y":0.391,"z":1},"desktop":{"x":0.5,"y":0.63,"
 </div></header>
 
 <button type="button" class="navshare" id="shareBtn" aria-label="Share Boring Ass Books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span id="shareLbl">Share</span></button>
+<!-- Membership button hidden for now (Kevin, 2026-12-25). To bring it back, remove this line and the closing one below.
 <a class="navmember" id="memberBtn" href="/members/" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><span class="l" id="memberLbl">Become a member</span><span class="s" id="memberLblS">Join</span></a>
 <script>try{if(localStorage.getItem("bab_member_s")){document.getElementById("memberLbl").textContent="Member";document.getElementById("memberLblS").textContent="Member"}}catch(e){}
 fetch("https://media.boringassbooks.com/members/ping").then(function(r){return r.ok&&r.json()}).then(function(j){if(j&&j.ok)document.getElementById("memberBtn").hidden=false}).catch(function(){});</script>
+-->
 <main id="top">
 <section class="hero has-photo"><div class="hero-sky" aria-hidden="true"><i class="meteor" style="top:10%;left:52%;--t:23s;--d:4s"></i><i class="meteor" style="top:20%;left:18%;--t:31s;--d:16s"></i><i class="meteor" style="top:7%;left:74%;--t:41s;--d:28s"></i></div><div class="wrap">
   <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="cm"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="40" r="36" fill="#000"/></mask></defs><circle cx="46" cy="50" r="38" fill="#f4e6bf" mask="url(#cm)"/><circle cx="30" cy="42" r="4" fill="#e3d1a1" mask="url(#cm)"/><circle cx="36" cy="64" r="6" fill="#e3d1a1" mask="url(#cm)"/></svg>
