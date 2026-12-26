@@ -8,7 +8,7 @@
    },
    {
     "r": "audio/frankenstein/001.mp3",
-    "d": 705.081,
+    "d": 704.094,
     "t": "Letter 2"
    },
    {
@@ -147,8 +147,8 @@
     "t": "Chapter 24 (continued)"
    }
   ],
-  "size_mb": 484.6,
-  "note": "About 2% of the book is recorded so far (through Chapter 24 (continued)). One more chapter is added every 12 hours.",
+  "size_mb": 493.1,
+  "note": "About 3% of the book is recorded so far (through Chapter 24 (continued)). One more chapter is added every 12 hours.",
   "sample": true,
   "sd": 300,
   "redo": true
