@@ -24698,5 +24698,18 @@
   "sd": 300,
   "size_mb": 218.9,
   "note": "About 41% of the book is recorded so far (through Chapter 10). One more chapter is added every 12 hours."
+ },
+ "aesop-s-fables": {
+  "parts": [
+   {
+    "r": "audio/aesop-s-fables/000.mp3",
+    "d": 1269.665,
+    "t": "Fables 1 to 20"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 15.3,
+  "note": "About 7% of the book is recorded so far (through Fables 1 to 20). One more chapter is added every 12 hours."
  }
 }
