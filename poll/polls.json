@@ -1,0 +1,7 @@
+{
+  "cold-compress": {
+    "q": "Have you ever put a cold compress on your head to fall asleep?",
+    "a": ["Yes, and it worked", "Yes, and it didn't", "No, never", "What's a compress?"],
+    "issue": "2026-12-27"
+  }
+}

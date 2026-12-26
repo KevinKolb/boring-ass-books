@@ -15,6 +15,8 @@
 //   GET  /newsletter/list                admin    subscribers for admin/newsletter.html; needs  Authorization: Bearer <Kevin's GitHub key>
 //   POST /play?b=<slug>&e=start|10m|30m  site     counts a listen (the site player sends it); see the Play counter section below
 //   GET  /plays?days=30                  public   play counts per day and per book, for admin/stats.html
+//   POST /poll/vote {p, a, v}            site     a newsletter poll vote from boringassbooks.com/poll/; see the Polls section below
+//   GET  /poll/results?p=<id>            public   vote counts for one poll
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   Binding  MEDIA          R2 bucket  bab-media
@@ -504,6 +506,39 @@ async function plays(env, url) {
   return new Response(body, { headers: { ...CORS, 'content-type': 'application/json' } });
 }
 
+// ───────────────────────────── Polls ─────────────────────────────
+// Newsletter polls (Kevin, 2026-12-24). Each answer in the email links to boringassbooks.com/poll/?p=<id>&a=<n>.
+// That page sends the vote from the browser (POST, only from the site's own origin, with a random id kept on the
+// device), so mail scanners that only fetch the link don't count. One vote per device per poll; voting again
+// changes the answer. Each vote is one empty R2 object, polls/<id>/<voter hash>.<answer>, so votes never race.
+const POLL_ID = /^[a-z0-9-]{1,60}$/;
+async function pollVote(env, req) {
+  if (!PLAY_ORIGINS.test(req.headers.get('origin') || '')) return json({ error: 'forbidden' }, 403);
+  const b = await req.json().catch(() => ({}));
+  const p = String(b.p || ''), a = parseInt(b.a, 10), v = String(b.v || '');
+  if (!POLL_ID.test(p) || !(a >= 0 && a <= 9) || !/^[a-z0-9]{12,64}$/i.test(v)) return json({ error: 'bad vote' }, 400);
+  const who = (await sha('poll|' + p + '|' + v)).slice(0, 32);
+  const old = await env.MEDIA.list({ prefix: `polls/${p}/${who}.` });
+  await Promise.all(old.objects.map((o) => env.MEDIA.delete(o.key)));
+  await env.MEDIA.put(`polls/${p}/${who}.${a}`, '');
+  return pollResults(env, null, p, true);
+}
+async function pollResults(env, url, id, fresh) {
+  const p = id || (url && url.searchParams.get('p')) || '';
+  if (!POLL_ID.test(p)) return json({ error: 'bad poll' }, 400);
+  const cacheKey = new Request(`https://polls.cache/${p}`);
+  if (!fresh) { const hit = await caches.default.match(cacheKey); if (hit) return new Response(hit.body, { headers: { ...CORS, 'content-type': 'application/json' } }); }
+  const counts = {}; let total = 0, cursor, n = 0;
+  do {
+    const l = await env.MEDIA.list({ prefix: `polls/${p}/`, cursor, limit: 1000 });
+    for (const o of l.objects) { const a = o.key.split('.').pop(); counts[a] = (counts[a] || 0) + 1; total++; }
+    cursor = l.truncated ? l.cursor : null;
+  } while (cursor && ++n < 50);
+  const body = JSON.stringify({ poll: p, total, counts });
+  await caches.default.put(cacheKey, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=60' } }));
+  return new Response(body, { headers: { ...CORS, 'content-type': 'application/json' } });
+}
+
 // Free for now (2026-12-04): anyone can stream full chapters without a code. Downloads (?dl=1) still need one. Set false to require codes again.
 const FREE_STREAMING = true;
 // No code for downloads either, for now (Kevin, 2026-12-11: "remove the bedtime code for now"). Set false to require a code for ?dl=1 again.
@@ -566,6 +601,9 @@ export default {
     if (req.method === 'POST' && path === '/newsletter') {
       try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
     }
+
+    if (req.method === 'POST' && path === '/poll/vote') { try { return await pollVote(env, req); } catch (e) { return json({ error: 'not counted' }, 502); } }
+    if (req.method === 'GET' && path === '/poll/results') { try { return await pollResults(env, url); } catch (e) { return json({ error: String(e.message || e) }, 502); } }
 
     if (req.method === 'POST' && path === '/play') { try { return await playPing(env, req, url); } catch (e) { return json({ error: 'not counted' }, 502); } }
     if (req.method === 'GET' && path === '/plays') { try { return await plays(env, url); } catch (e) { return json({ error: String(e.message || e) }, 502); } }

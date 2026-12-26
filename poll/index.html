@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Nightcap poll · Boring Ass Books</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1d;--line:rgba(255,255,255,.1);--ink:#eceaf7;--mute:#9a9cc0;--gold:#f2d08c;--peri:#8f9bff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#141a44,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:40px 20px 60px}
+.kick{color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;line-height:1.25;margin:0 0 24px}
+.opt{position:relative;display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.opt .bar{position:absolute;inset:0 auto 0 0;width:0;background:rgba(143,155,255,.18);transition:width .6s ease}
+.opt .t{position:relative;display:flex;justify-content:space-between;gap:12px}
+.opt .pc{color:var(--mute);font-variant-numeric:tabular-nums}
+.opt.mine{border-color:var(--gold)}
+.opt.mine .bar{background:rgba(242,208,140,.22)}
+.note{color:var(--mute);font-size:14px;min-height:1.5em;margin:16px 0 28px}
+a{color:var(--gold)}
+.foot{border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="kick">The Nightcap poll</p>
+  <h1 id="q">Loading the question…</h1>
+  <div id="opts"></div>
+  <p class="note" id="note"></p>
+  <p class="foot">While you're here, <a href="/">find something boring to listen to</a>.<br>Sleep well. The opossum</p>
+</main>
+<script>
+(function(){
+  const API='https://media.boringassbooks.com';
+  const qs=new URLSearchParams(location.search), id=(qs.get('p')||'').toLowerCase(), pick=qs.get('a');
+  const $=s=>document.querySelector(s), note=t=>$('#note').textContent=t;
+  let vid=localStorage.getItem('bab_vid');
+  if(!vid){vid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('bab_vid',vid)}
+  const mineKey='bab_poll_'+id;
+  let poll=null;
+  function draw(res){
+    const mine=localStorage.getItem(mineKey), total=res?res.total:0;
+    $('#opts').innerHTML=poll.a.map((t,i)=>{
+      const n=res&&res.counts[i]||0, pc=total?Math.round(100*n/total):0;
+      return `<button class="opt${String(i)===mine?' mine':''}" data-a="${i}"><span class="bar" style="width:${res?pc:0}%"></span><span class="t"><span></span><span class="pc">${res?pc+'%':''}</span></span></button>`}).join('');
+    $('#opts').querySelectorAll('.opt').forEach((b,i)=>b.querySelector('.t span').textContent=poll.a[i]);
+    if(!res&&!$('#note').textContent)note('Tap an answer to vote.');
+    if(res)note(mine!==null?`Thanks. ${total} ${total===1?'vote':'votes'} so far. Tap another answer to change yours.`:`${total} ${total===1?'vote':'votes'} so far. Tap an answer to vote.`);
+  }
+  function vote(a){
+    note('Counting your vote…');
+    fetch(API+'/poll/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:id,a:+a,v:vid})})
+      .then(r=>r.ok?r.json():Promise.reject()).then(res=>{localStorage.setItem(mineKey,String(a));draw(res)})
+      .catch(()=>note("Couldn't count that just now. Try tapping your answer again."));
+  }
+  function results(){fetch(API+'/poll/results?p='+encodeURIComponent(id)).then(r=>r.ok?r.json():null).then(res=>draw(res)).catch(()=>draw(null))}
+  fetch('/poll/polls.json',{cache:'no-cache'}).then(r=>r.json()).then(all=>{
+    poll=all[id];
+    if(!poll){$('#q').textContent="We couldn't find that poll.";return}
+    $('#q').textContent=poll.q; document.title=poll.q+' · The Nightcap';
+    $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)vote(b.dataset.a)});
+    draw(null);
+    const valid=pick!==null&&/^\d$/.test(pick)&&+pick<poll.a.length;
+    // Count the emailed answer only once a person is actually looking at the page (mail scanners rarely run it).
+    if(valid&&localStorage.getItem(mineKey)!==pick){
+      const go=()=>setTimeout(()=>{if(document.visibilityState==='visible')vote(pick);else results()},600);
+      document.visibilityState==='visible'?go():document.addEventListener('visibilitychange',function f(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',f);go()}});
+    } else results();
+  }).catch(()=>{$('#q').textContent="We couldn't load the poll."});
+})();
+</script>
+</body>
+</html>
