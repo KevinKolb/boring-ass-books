@@ -41,10 +41,10 @@ button:disabled{opacity:.6;cursor:default}
 <main>
 <a class="home" href="../">&larr; Boring Ass Books</a>
 <h1>Enter your bedtime code</h1>
-<p>The code is in every copy of the book, print or ebook. It unlocks the whole audiobook on this device.</p>
+<p>The code is in every copy of the book, print or ebook. It takes you straight to your book’s audio.</p>
 <form id="f" autocomplete="off">
 <input id="c" type="text" placeholder="Bedtime code" aria-label="Bedtime code" autocapitalize="characters" spellcheck="false">
-<button id="b" type="submit">Unlock</button>
+<button id="b" type="submit">Listen</button>
 </form>
 <div id="msg" aria-live="polite"></div>
 <section class="get" id="get">
@@ -55,7 +55,7 @@ button:disabled{opacity:.6;cursor:default}
 <li>Pick any version: hardcover, paperback, or ebook.</li>
 <li>Type the code from the front of the book here.</li>
 </ol>
-<p>One code unlocks the whole audiobook for that title, with background sounds and a sleep timer. Everyone can listen to the first 5 minutes.</p>
+<p>Your code opens that book’s audio, with background sounds and a sleep timer.</p>
 <div class="btns"><a class="btn" id="thisbook" href="../#library" hidden>Get this book</a><a class="btn alt" href="../#library">Browse the library</a></div>
 </section>
 </main>
@@ -71,7 +71,7 @@ f.addEventListener("submit",e=>{
   fetch(MEDIA+"/unlock?c="+encodeURIComponent(c)).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!j.slug){msg.textContent="That code didn’t match a book. Check the spelling.";btn.disabled=false;return}
     try{localStorage.setItem("bab_ent_"+j.slug,c)}catch(e){}
-    msg.textContent="Unlocked. Opening your book…";
+    msg.textContent="Found it. Opening your book…";
     location.href="../#listen/"+j.slug;
   }).catch(()=>{msg.textContent="Couldn’t check the code. Try again in a moment.";btn.disabled=false});
 });
