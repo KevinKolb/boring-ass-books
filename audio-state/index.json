@@ -24762,5 +24762,18 @@
   "sd": 44,
   "size_mb": 0.6,
   "note": "About 1% of the book is recorded so far (through Foreword). One more chapter is added every 12 hours."
+ },
+ "on-the-origin-of-species": {
+  "parts": [
+   {
+    "r": "audio/on-the-origin-of-species/000.mp3",
+    "d": 987.941,
+    "t": "Introduction"
+   }
+  ],
+  "sample": true,
+  "sd": 300,
+  "size_mb": 11.9,
+  "note": "About 1% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours."
  }
 }
