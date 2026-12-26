@@ -4,10 +4,11 @@
   python3 tools/yt_site_links.py [--dry-run]
 
 Uploads go up private (tools/yt_api_upload.py) and Kevin makes them public in YouTube Studio.
-This checks every uploaded video that has a YouTube id but no "yt" link in its BOOKS entry yet:
+This checks every uploaded video whose YouTube id is not the "yt" link in its BOOKS entry yet:
 when YouTube's public oEmbed page answers for it (public or unlisted; private ones answer 401),
 it adds "yt":"https://youtu.be/<id>" (part 1 for books in parts) to the entry in index.html and
-pushes. No API key needed. Run nightly by the "YouTube upload (private)" workflow.
+pushes. A book whose video was made again keeps its old link until the new video is public; then the link
+is switched, so the old video can be deleted without the site ever pointing at nothing. No API key needed. Run nightly by the "YouTube upload (private)" workflow.
 """
 import json, os, re, subprocess, sys, time, urllib.request, urllib.error
 
@@ -49,7 +50,7 @@ def todo():
     for slug, v in vids.items():
         b = have.get(slug)
         vid = first_id(v)
-        if b and vid and not b.get('yt') and v.get('uploaded') and not v.get('remake'):
+        if b and vid and vid not in (b.get('yt') or '') and v.get('uploaded') and not v.get('remake'):
             out.append((slug, vid))
     return out
 
@@ -70,11 +71,17 @@ def edit_entry(slug, fn):
     open(p, 'w', encoding='utf-8').write(s[:i] + line[:a] + fn(line[a:e + 1]) + line[e + 1:] + s[j:])
 
 
+def set_link(entry, vid):
+    """The entry with its "yt" link pointing at vid, and no longer held back for a video."""
+    entry = re.sub(r',\s*"holdForVideo":\s*true|"holdForVideo":\s*true,\s*', '', entry)   # a relaunched book comes back now
+    link = '"yt":"https://youtu.be/%s"' % vid
+    new, n = re.subn(r'"yt":\s*"[^"]*"', link, entry, count=1)      # made again: replace the old video's link
+    return new if n else entry[:-1] + ',' + link + '}'
+
+
 def apply(found):
     for slug, vid in found:
-        if not any(b.get('cover', '').startswith('books/%s/' % slug) and b.get('yt') for b in books()):
-            # A relaunched book waits off the site for its new video ("holdForVideo"): it comes back now.
-            edit_entry(slug, lambda e, vid=vid: re.sub(r',\s*"holdForVideo":\s*true|"holdForVideo":\s*true,\s*', '', e)[:-1] + ',"yt":"https://youtu.be/%s"}' % vid)
+        edit_entry(slug, lambda e, vid=vid: set_link(e, vid))
 
 
 def main():

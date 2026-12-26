@@ -547,7 +547,8 @@
   "youtube_ids": {
    "frankenstein.mp4": "XO-d7HaQAvE"
   },
-  "playlist": true
+  "playlist": true,
+  "remake": true
  },
  "ghost-stories-of-an-antiquary": {
   "computer": "elitebook0001",
