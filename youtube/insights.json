@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-26T15:24:30Z",
+ "updated": "2026-12-26T18:25:27Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 12,
-  "views": 2843,
+  "views": 2901,
   "videos": 318
  },
  "videos": [
@@ -75,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CKC2v9kG&rs=AOn4CLAppPekgzwfX8J1QCulEPXDKhNj3g",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CPyMwNkG&rs=AOn4CLC-NwDejoSxhCCgwCPDRYpscoFzsA",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -89,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CKC2v9kG&rs=AOn4CLDSvSeeWF-hF4wOzoTFZTDVP4qd2A",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CPyMwNkG&rs=AOn4CLBcbvrzuTOVoK76-j__w1j1otja1Q",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -160,7 +160,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
-   "views": 87,
+   "views": 88,
    "likes": 0,
    "comments": 0
   },
@@ -216,7 +216,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/z6Ot3xuHGl8/mqdefault.jpg",
-   "views": 41,
+   "views": 42,
    "likes": 0,
    "comments": 0
   },
@@ -230,7 +230,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/WGPjBHK0Gwg/mqdefault.jpg",
-   "views": 84,
+   "views": 85,
    "likes": 2,
    "comments": 0
   },
@@ -419,7 +419,7 @@
    "published": "2026-12-22",
    "seconds": 40810,
    "thumb": "https://i.ytimg.com/vi/bYS0d-wluHA/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -461,7 +461,7 @@
    "published": "2026-12-21",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/EefvRJMRPww/mqdefault.jpg",
-   "views": 67,
+   "views": 68,
    "likes": 0,
    "comments": 0,
    "watch_min": 4,
@@ -4722,7 +4722,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/I8bliAyPiV0/mqdefault.jpg",
-   "views": 23,
+   "views": 24,
    "likes": 0,
    "comments": 0,
    "watch_min": 4,
@@ -6851,7 +6851,7 @@
   },
   {
    "date": "2026-12-22",
-   "views": 155,
+   "views": 156,
    "watch_min": 203,
    "subs": 0,
    "lost": 0
@@ -8026,7 +8026,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-26T15:24:30Z",
+ "data_updated": "2026-12-26T18:25:27Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
