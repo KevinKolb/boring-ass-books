@@ -187,7 +187,8 @@ function renderRelated(){
   el.querySelectorAll('.reldone').forEach(function(b){b.onclick=function(){RELDONE[b.dataset.s]=Date.now();
     try{localStorage.setItem('bab_related',JSON.stringify(RELDONE))}catch(e){}renderRelated()}});
   el.querySelectorAll('.relcopy').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied ✓';b.classList.add('ok')}})}
-function allSlugs(){var s=BOOKS.map(function(b){return b.slug});Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
+function allSlugs(){var s=BOOKS.map(function(b){return b.slug});if(s.length)return s;  // books taken down keep their recordings in audio-state, but aren't listed
+  Object.keys(IX).concat(Object.keys(VIDS)).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});return s}
 
 // Row progress: the book's pipeline. Dots are finished steps; the line between two dots is the step in progress.
 var STEPS=['Text ready (PDF)','Audio recorded (MP3)','Video made (MP4)','On YouTube','Short made','Short posted'];
