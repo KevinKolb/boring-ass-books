@@ -148,9 +148,10 @@
    }
   ],
   "size_mb": 476.6,
-  "note": "Complete recording.",
+  "note": "Being recorded again from the start. One more chapter is added every 12 hours.",
   "sample": true,
-  "sd": 300
+  "sd": 300,
+  "redo": true
  },
  "dracula": {
   "parts": [
