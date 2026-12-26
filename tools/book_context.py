@@ -13,6 +13,7 @@ CONTEXT = {
                       ('United States', 'James Monroe was president in the so-called Era of Good Feelings, and Illinois became a state in December.')]),
   ('Set in the 1790s (Walton’s letters are dated only “17—”)', [('Europe', 'Revolutionary France went to war with its neighbors, and the Terror followed in 1793–94.'),
                         ('United States', 'George Washington was president, the Bill of Rights was ratified in 1791, and the cotton gin was invented in 1793.')]),
+  ('This text', [('Edition', 'Mary Shelley revised the book in 1831, and this is that version.')]),
  ],
  'Dracula': [
   ('Published 1897', [('England', 'Queen Victoria celebrated her Diamond Jubilee in June, with the empire at its height.'),
