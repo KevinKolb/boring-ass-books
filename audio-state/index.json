@@ -24710,5 +24710,18 @@
   "sd": 300,
   "size_mb": 15.3,
   "note": "About 7% of the book is recorded so far (through Fables 1 to 20). One more chapter is added every 12 hours."
+ },
+ "the-man-who-was-thursday": {
+  "parts": [
+   {
+    "r": "audio/the-man-who-was-thursday/000.mp3",
+    "d": 267.137,
+    "t": "Dedication"
+   }
+  ],
+  "sample": true,
+  "sd": 267,
+  "size_mb": 3.3,
+  "note": "About 1% of the book is recorded so far (through Dedication). One more chapter is added every 12 hours."
  }
 }
