@@ -749,3 +749,15 @@ Create ONE standalone book cover image: painterly realistic book cover art, 2:3 
 
 Book: The Diary of a Nobody by George and Weedon Grossmith.
 Scene: The Laurels, Brickfield Terrace, Holloway, at dusk, as Mr. Pooter describes it: a modest brick house with a little front garden, a flight of ten steps up to the front door, a breakfast-parlour window lit from inside, and the little side entrance that all the friends really use, with its boot scraper. No people. Palette: mauve evening sky, brown brick, warm lamplight. Respectable and still.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Iliad by Homer.
+Scene: The Achaean camp on the shore below Troy in the evening: one of the long, curved wooden ships drawn up on the sand, its sail furled and its oars resting against the side, a few tents behind it on the dark beach, and the sounding sea going out to a low red sunset. No people. Palette: violet dusk, ember orange, near-black sand. Wide, quiet, waiting.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Elements of Style by William Strunk Jr..
+Scene: A letter waiting to be written properly, for a book whose rules are all about putting words on paper: a sheet of heavy cream paper folded once, an opened envelope and a plain wooden dip pen on a dark polished desk, in low lamplight. No people and no writing on the paper. Palette: deep brown, cream, a little amber. Orderly and hushed.

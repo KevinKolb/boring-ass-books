@@ -313,4 +313,6 @@ CONTEXT = {
  'The Canterville Ghost': [('Published 1887', [('Britain', 'Queen Victoria marked fifty years on the throne in June 1887, and the first Sherlock Holmes story appeared at the end of the year.')])],
  'South!': [('Published 1919', [('France', 'The Treaty of Versailles was signed in June 1919.'), ('At sea', 'Alcock and Brown made the first nonstop flight across the Atlantic in June 1919.')])],
  'The Diary of a Nobody': [('Published 1892', [('United States', 'The immigration station on Ellis Island opened in January 1892.'), ('Britain', 'The Adventures of Sherlock Holmes came out as a book in October 1892.')])],
+ 'The Iliad': [('Composed around 750 BC', [('Greece', 'The Olympic Games were young: by tradition, the first were held in 776 BC.'), ('Italy', 'Rome was founded, according to its own legend, in 753 BC.')]), ('Translated 1898', [('United States', 'The Spanish-American War began in April 1898 and was over by August.'), ('Britain', 'The War of the Worlds came out as a book the same year.')])],
+ 'The Elements of Style': [('Published 1918', [('Europe', 'The First World War ended on November 11, 1918, a date Strunk used as an example of where to put the commas.'), ('United States', 'Regular airmail service began in May 1918, between New York, Philadelphia and Washington.')])],
 }
