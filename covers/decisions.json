@@ -89,6 +89,12 @@
   "on": "2026-12-25",
   "t": "Mrs. Dalloway"
  },
+ "norman-s-new-orleans-and-environs": {
+  "a": "Benjamin Moore Norman",
+  "d": "rejected",
+  "on": "2026-12-26",
+  "t": "Norman's New Orleans and Environs"
+ },
  "on-the-origin-of-species": {
   "a": "Charles Darwin",
   "d": "approved",
@@ -112,6 +118,12 @@
   "d": "rejected",
   "on": "2026-12-17",
   "t": "Silas Marner"
+ },
+ "soards-guide-book-of-new-orleans": {
+  "a": "L. Soards",
+  "d": "rejected",
+  "on": "2026-12-26",
+  "t": "Soards' Guide Book of New Orleans"
  },
  "south": {
   "a": "Ernest Shackleton",
@@ -244,6 +256,12 @@
   "d": "rejected",
   "on": "2026-12-23",
   "t": "The Tale of Genji"
+ },
+ "the-times-picayune-guide-to-new-orleans": {
+  "a": "The Times-Picayune",
+  "d": "rejected",
+  "on": "2026-12-26",
+  "t": "The Times-Picayune Guide to New Orleans"
  },
  "the-turn-of-the-screw": {
   "a": "Henry James",

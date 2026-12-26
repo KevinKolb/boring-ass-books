@@ -307,5 +307,38 @@
   "date": "2026-12-17",
   "status": "rejected",
   "art": "covers/waiting/japanese-fairy-tales.jpg"
+ },
+ {
+  "t": "Norman's New Orleans and Environs",
+  "a": "Benjamin Moore Norman",
+  "slug": "norman-s-new-orleans-and-environs",
+  "info": "",
+  "pitch": "",
+  "scene": "",
+  "date": "",
+  "status": "rejected",
+  "art": "covers/waiting/norman-s-new-orleans-and-environs.jpg"
+ },
+ {
+  "t": "Soards' Guide Book of New Orleans",
+  "a": "L. Soards",
+  "slug": "soards-guide-book-of-new-orleans",
+  "info": "",
+  "pitch": "",
+  "scene": "",
+  "date": "",
+  "status": "rejected",
+  "art": "covers/waiting/soards-guide-book-of-new-orleans.jpg"
+ },
+ {
+  "t": "The Times-Picayune Guide to New Orleans",
+  "a": "The Times-Picayune",
+  "slug": "the-times-picayune-guide-to-new-orleans",
+  "info": "",
+  "pitch": "",
+  "scene": "",
+  "date": "",
+  "status": "rejected",
+  "art": "covers/waiting/the-times-picayune-guide-to-new-orleans.jpg"
  }
 ]

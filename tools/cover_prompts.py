@@ -116,6 +116,8 @@ def pending(B, today):
         if x.get('d') == 'rejected' and norm(x['t']) not in seen and norm(x['t']) not in have:
             out.append({'t': x['t'], 'a': x.get('a', ''), 'slug': slug, 'info': '', 'pitch': '', 'scene': '',
                         'date': '', 'status': 'rejected'})
+            if inbox_art(slug):      # e.g. a book taken down after its cover was made: don't draw it again
+                out[-1]['art'] = 'covers/waiting/' + slug + '.jpg'
     return out
 
 
