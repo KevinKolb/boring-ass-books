@@ -1,5 +1,65 @@
 [
  {
+  "t": "The Outermost House",
+  "a": "Henry Beston",
+  "slug": "the-outermost-house",
+  "info": "1928. Nature",
+  "pitch": "A man builds a two-room house on an empty beach on Cape Cod, means to stay two weeks and stays a year. He mostly describes waves, and he does not skip any.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-outermost-house-b-A-year-of-life-on-the-great-beach-of-Cape-Cod_73328/master/73328-0.txt",
+  "scene": "",
+  "date": "2026-12-26",
+  "status": "suggested",
+  "text": "covers/texts/the-outermost-house.txt"
+ },
+ {
+  "t": "A Tale of Two Cities",
+  "a": "Charles Dickens",
+  "slug": "a-tale-of-two-cities",
+  "info": "1859. Novel, history",
+  "pitch": "It was the best of times, it was the worst of times, and that sentence goes on for quite a while. London, Paris, a revolution and a great deal of knitting.",
+  "src": "https://raw.githubusercontent.com/GITenberg/A-Tale-of-Two-Cities_98/master/98-0.txt",
+  "scene": "",
+  "date": "2026-12-26",
+  "status": "suggested",
+  "text": "covers/texts/a-tale-of-two-cities.txt"
+ },
+ {
+  "t": "My Man Jeeves",
+  "a": "P. G. Wodehouse",
+  "slug": "my-man-jeeves",
+  "info": "1919. Humor, short stories",
+  "pitch": "Bertie Wooster has too much money and no ideas, so his valet has the ideas. Eight short stories in which nothing matters and somebody always brings the tea.",
+  "src": "https://raw.githubusercontent.com/GITenberg/My-Man-Jeeves_8164/master/8164.txt",
+  "scene": "",
+  "date": "2026-12-26",
+  "status": "suggested",
+  "text": "covers/texts/my-man-jeeves.txt"
+ },
+ {
+  "t": "The Blue Fairy Book",
+  "a": "Andrew Lang",
+  "slug": "the-blue-fairy-book",
+  "info": "1889. Fairy tales, children's",
+  "pitch": "Cinderella, Aladdin, Sleeping Beauty and a few dozen others, collected by a Scotsman who then did eleven more books in other colors. One heroine sleeps for a hundred years, which is the goal here.",
+  "src": "https://raw.githubusercontent.com/GITenberg/The-Blue-Fairy-Book_503/master/503-0.txt",
+  "scene": "",
+  "date": "2026-12-26",
+  "status": "suggested",
+  "text": "covers/texts/the-blue-fairy-book.txt"
+ },
+ {
+  "t": "The Poems of Emily Dickinson",
+  "a": "Emily Dickinson",
+  "slug": "the-poems-of-emily-dickinson",
+  "info": "1890 to 1896. Poetry",
+  "pitch": "Hundreds of tiny poems about bees, snow, sunsets and the afterlife, by a woman who hardly ever left the house. Most are over before you can roll over.",
+  "src": "https://raw.githubusercontent.com/GITenberg/Poems-by-Emily-Dickinson-Three-Series-Complete_12242/master/12242.txt",
+  "scene": "",
+  "date": "2026-12-26",
+  "status": "suggested",
+  "text": "covers/texts/the-poems-of-emily-dickinson.txt"
+ },
+ {
   "t": "The Murder of Roger Ackroyd",
   "a": "Agatha Christie",
   "slug": "the-murder-of-roger-ackroyd",
@@ -9,8 +69,7 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/the-murder-of-roger-ackroyd.txt",
-  "art": "covers/waiting/the-murder-of-roger-ackroyd.jpg"
+  "text": "covers/texts/the-murder-of-roger-ackroyd.txt"
  },
  {
   "t": "A Journey into the Interior of the Earth",
@@ -22,8 +81,7 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/a-journey-into-the-interior-of-the-earth.txt",
-  "art": "covers/waiting/a-journey-into-the-interior-of-the-earth.jpg"
+  "text": "covers/texts/a-journey-into-the-interior-of-the-earth.txt"
  },
  {
   "t": "The Iliad",
@@ -35,8 +93,7 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "approved",
-  "text": "covers/texts/the-iliad.txt",
-  "art": "covers/waiting/the-iliad.jpg"
+  "text": "covers/texts/the-iliad.txt"
  },
  {
   "t": "Mrs. Dalloway",
@@ -48,8 +105,7 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "rejected",
-  "text": "covers/texts/mrs-dalloway.txt",
-  "art": "covers/waiting/mrs-dalloway.jpg"
+  "text": "covers/texts/mrs-dalloway.txt"
  },
  {
   "t": "The Elements of Style",
@@ -61,8 +117,7 @@
   "scene": "",
   "date": "2026-12-25",
   "status": "approved",
-  "text": "covers/texts/the-elements-of-style.txt",
-  "art": "covers/waiting/the-elements-of-style.jpg"
+  "text": "covers/texts/the-elements-of-style.txt"
  },
  {
   "t": "The Golden Bough",
@@ -74,8 +129,7 @@
   "scene": "",
   "date": "2026-12-24",
   "status": "rejected",
-  "text": "covers/texts/the-golden-bough.txt",
-  "art": "covers/waiting/the-golden-bough.jpg"
+  "text": "covers/texts/the-golden-bough.txt"
  },
  {
   "t": "The Tale of Genji",
@@ -87,8 +141,7 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-tale-of-genji.txt",
-  "art": "covers/waiting/the-tale-of-genji.jpg"
+  "text": "covers/texts/the-tale-of-genji.txt"
  },
  {
   "t": "The Secret Adversary",
@@ -100,8 +153,7 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/the-secret-adversary.txt",
-  "art": "covers/waiting/the-secret-adversary.jpg"
+  "text": "covers/texts/the-secret-adversary.txt"
  },
  {
   "t": "Farthest North",
@@ -113,8 +165,7 @@
   "scene": "",
   "date": "2026-12-22",
   "status": "rejected",
-  "text": "covers/texts/farthest-north.txt",
-  "art": "covers/waiting/farthest-north.jpg"
+  "text": "covers/texts/farthest-north.txt"
  },
  {
   "t": "Wake-Robin",
@@ -126,8 +177,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/wake-robin.txt",
-  "art": "covers/waiting/wake-robin.jpg"
+  "text": "covers/texts/wake-robin.txt"
  },
  {
   "t": "The Dhammapada",
@@ -139,8 +189,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/the-dhammapada.txt",
-  "art": "covers/waiting/the-dhammapada.jpg"
+  "text": "covers/texts/the-dhammapada.txt"
  },
  {
   "t": "Letters of a Woman Homesteader",
@@ -152,8 +201,7 @@
   "scene": "",
   "date": "2026-12-21",
   "status": "rejected",
-  "text": "covers/texts/letters-of-a-woman-homesteader.txt",
-  "art": "covers/waiting/letters-of-a-woman-homesteader.jpg"
+  "text": "covers/texts/letters-of-a-woman-homesteader.txt"
  },
  {
   "t": "Essays, First Series",
@@ -165,8 +213,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/essays-first-series.txt",
-  "art": "covers/waiting/essays-first-series.jpg"
+  "text": "covers/texts/essays-first-series.txt"
  },
  {
   "t": "The Children of Odin",
@@ -178,8 +225,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/the-children-of-odin.txt",
-  "art": "covers/waiting/the-children-of-odin.jpg"
+  "text": "covers/texts/the-children-of-odin.txt"
  },
  {
   "t": "The Innocents Abroad",
@@ -191,8 +237,7 @@
   "scene": "",
   "date": "2026-12-20",
   "status": "rejected",
-  "text": "covers/texts/the-innocents-abroad.txt",
-  "art": "covers/waiting/the-innocents-abroad.jpg"
+  "text": "covers/texts/the-innocents-abroad.txt"
  },
  {
   "t": "Middlemarch",
@@ -204,8 +249,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/middlemarch.txt",
-  "art": "covers/waiting/middlemarch.jpg"
+  "text": "covers/texts/middlemarch.txt"
  },
  {
   "t": "Two Years Before the Mast",
@@ -217,8 +261,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/two-years-before-the-mast.txt",
-  "art": "covers/waiting/two-years-before-the-mast.jpg"
+  "text": "covers/texts/two-years-before-the-mast.txt"
  },
  {
   "t": "The Age of Fable",
@@ -230,8 +273,7 @@
   "scene": "",
   "date": "2026-12-19",
   "status": "rejected",
-  "text": "covers/texts/the-age-of-fable.txt",
-  "art": "covers/waiting/the-age-of-fable.jpg"
+  "text": "covers/texts/the-age-of-fable.txt"
  },
  {
   "t": "The Analects of Confucius",
@@ -243,8 +285,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/the-analects-of-confucius.txt",
-  "art": "covers/waiting/the-analects-of-confucius.jpg"
+  "text": "covers/texts/the-analects-of-confucius.txt"
  },
  {
   "t": "At the Back of the North Wind",
@@ -256,8 +297,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/at-the-back-of-the-north-wind.txt",
-  "art": "covers/waiting/at-the-back-of-the-north-wind.jpg"
+  "text": "covers/texts/at-the-back-of-the-north-wind.txt"
  },
  {
   "t": "Idylls of the King",
@@ -269,8 +309,7 @@
   "scene": "",
   "date": "2026-12-18",
   "status": "rejected",
-  "text": "covers/texts/idylls-of-the-king.txt",
-  "art": "covers/waiting/idylls-of-the-king.jpg"
+  "text": "covers/texts/idylls-of-the-king.txt"
  },
  {
   "t": "Silas Marner",
@@ -281,8 +320,7 @@
   "src": "",
   "scene": "New Year's Eve night inside a lonely stone cottage near some old stone-pits outside an English village in the early 1800s. On the brick floor before a low hearth, where a fire of logs and sticks has just been pushed together and is flaring up, an old sack (a man's greatcoat) lies spread out to dry, and on it a toddler of about two lies fast asleep: a round, fair little thing with soft yellow curls all over its head, eyes closed, in shabby clothes, an old grimy shawl trailing from it and a queer little bonnet hanging at its back. Kneeling beside the child and bending his head down low to look at it in utter amazement is Silas Marner, the weaver: a man not yet forty who looks much older, thin, shrunken and bent, with withered, sallow, yellowish skin and large, prominent, short-sighted brown eyes. The book does not describe his hair: give him thin, lank, receding dull-brown hair and a clean-shaven, hollow-cheeked face, in a plain worn shirt and waistcoat. Behind him in the shadows stands his wooden hand loom; through the small window, snow on the ground under parting clouds. Low, close framing at floor level. Palette: ember red and gold firelight against cold blue snow-light at the window. Quiet wonder.",
   "date": "2026-12-17",
-  "status": "rejected",
-  "art": "covers/waiting/silas-marner.jpg"
+  "status": "rejected"
  },
  {
   "t": "The Turn of the Screw",
@@ -293,8 +331,7 @@
   "src": "",
   "scene": "The end of a long June day at a large old English country house. The sky is clear gold, rooks wheel over old trees, and the light is fading. At one end of the house rises a square, crenelated tower with battlements. At the very top, leaning at the battlements and looking down, stands a man with no hat: tall, erect, with very red, close-curling hair, a pale, long face with straight features, little rather queer whiskers as red as his hair, darker, arched eyebrows, small, sharp, fixed eyes and a wide, thin-lipped mouth, otherwise clean-shaven. He is small in the picture but clearly seen against the gold sky. In the foreground, seen from behind, a young governess of about twenty, a poor country parson's daughter, has just stepped out of a plantation of trees onto the lawn and stopped short. The book does not describe her looks: give her plain brown hair pinned in a low bun and a simple dark dress. Wide framing, the lawn between them. Palette: gold sky turning grey-violet, dark green lawn and trees, black tower. A hushed, uneasy stillness, no horror.",
   "date": "2026-12-17",
-  "status": "rejected",
-  "art": "covers/waiting/the-turn-of-the-screw.jpg"
+  "status": "rejected"
  },
  {
   "t": "Japanese Fairy Tales",
@@ -305,8 +342,7 @@
   "src": "",
   "scene": "The beach of a little fishing village on the coast of old Japan at dusk, from the story of Urashima Taro. Urashima, a strong young Japanese fisherman of twenty-four, sun-browned, sits alone on the sand at the water's edge, seen from the side in full figure. The book does not describe his face, hair or clothes: give him a broad, open face, short black hair tied back, and a plain, faded indigo fisherman's jacket and trousers, bare feet. In his hands is a beautiful lacquer box; its silken cord with tassels of red silk has just been untied and hangs loose, and he is slowly lifting the lid. Out of the box rises a beautiful little purple cloud in three soft wisps, curling over his face and beginning to float away like vapour over the calm sea. Medium-wide framing, figure in the lower middle, wide quiet sea behind. Palette: soft violet and rose dusk, deep black-red lacquer, pale sand. Gentle, wistful.",
   "date": "2026-12-17",
-  "status": "rejected",
-  "art": "covers/waiting/japanese-fairy-tales.jpg"
+  "status": "rejected"
  },
  {
   "t": "Norman's New Orleans and Environs",
@@ -316,8 +352,7 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected",
-  "art": "covers/waiting/norman-s-new-orleans-and-environs.jpg"
+  "status": "rejected"
  },
  {
   "t": "Soards' Guide Book of New Orleans",
@@ -327,8 +362,7 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected",
-  "art": "covers/waiting/soards-guide-book-of-new-orleans.jpg"
+  "status": "rejected"
  },
  {
   "t": "The Times-Picayune Guide to New Orleans",
@@ -338,7 +372,6 @@
   "pitch": "",
   "scene": "",
   "date": "",
-  "status": "rejected",
-  "art": "covers/waiting/the-times-picayune-guide-to-new-orleans.jpg"
+  "status": "rejected"
  }
 ]
