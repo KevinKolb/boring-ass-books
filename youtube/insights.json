@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T08:14:20Z",
+ "updated": "2026-12-27T09:24:49Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -10,6 +10,20 @@
   "videos": 318
  },
  "videos": [
+  {
+   "id": "0Sh9LVLoBSI",
+   "title": "Frankenstein by Mary Shelley | Full Audiobook for Sleep | Brown noise | Black Screen",
+   "book": "frankenstein",
+   "kind": "video",
+   "part": null,
+   "privacy": "private",
+   "published": "2026-12-27",
+   "seconds": 39500,
+   "thumb": "https://i9.ytimg.com/vi/0Sh9LVLoBSI/mqdefault.jpg?sqp=CMCww9kG&rs=AOn4CLD_8nZ_GE0CvJgekHzJwJvdJdU8cQ",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "FGG7mL4WaMQ",
    "title": "Can't sleep? The Phantom of the Opera by Gaston Leroux, read slowly #shorts",
@@ -34,7 +48,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg",
-   "views": 21,
+   "views": 20,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +62,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg",
-   "views": 8,
+   "views": 12,
    "likes": 1,
    "comments": 0
   },
@@ -75,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CNiPw9kG&rs=AOn4CLA-LRNIq5DzRNlD_XXjwXk8cTquRg",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CMCww9kG&rs=AOn4CLA6bV9PrKUwyIl8LreCukitl3i2Eg",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -89,7 +103,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CNiPw9kG&rs=AOn4CLCqrJbjyveKUOOLiBbPZzdUVRqO0g",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CMCww9kG&rs=AOn4CLBODmzD-MubTQokg0OoAgsTirvp7A",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -1630,7 +1644,7 @@
    "published": "2026-12-14",
    "seconds": 40043,
    "thumb": "https://i.ytimg.com/vi/VuOBPOkfomY/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -2153,6 +2167,27 @@
    "watch28_min": 0
   },
   {
+   "id": "h9lZQd3QTTE",
+   "title": "Can't sleep? Moby-Dick by Herman Melville, read slowly #shorts",
+   "book": "moby-dick",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-13",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/h9lZQd3QTTE/mqdefault.jpg",
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 2,
+   "watch28_min": 0
+  },
+  {
    "id": "YdU0kADl-Ck",
    "title": "Can't sleep? The Life of the Spider by J. Henri Fabre, read slowly #shorts",
    "book": "the-life-of-the-spider",
@@ -2421,7 +2456,7 @@
    "published": "2026-12-13",
    "seconds": 40591,
    "thumb": "https://i.ytimg.com/vi/cmqviXSA9c4/mqdefault.jpg",
-   "views": 9,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 100,
@@ -2748,27 +2783,6 @@
    "watch28_min": 0
   },
   {
-   "id": "h9lZQd3QTTE",
-   "title": "Can't sleep? Moby-Dick by Herman Melville, read slowly #shorts",
-   "book": "moby-dick",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-13",
-   "seconds": 60,
-   "thumb": "https://i.ytimg.com/vi/h9lZQd3QTTE/mqdefault.jpg",
-   "views": 2,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
-   "subs": 0,
-   "shares": 0,
-   "views28": 2,
-   "watch28_min": 0
-  },
-  {
    "id": "P51x4_JodBg",
    "title": "Can't sleep? The Consolation of Philosophy by Boethius, read slowly #shorts",
    "book": "the-consolation-of-philosophy",
@@ -2934,27 +2948,6 @@
    "subs": 0,
    "shares": 0,
    "views28": 12,
-   "watch28_min": 1
-  },
-  {
-   "id": "8AOddRzV530",
-   "title": "Can't sleep? Three Men in a Boat by Jerome K. Jerome, read slowly #shorts",
-   "book": "three-men-in-a-boat",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-12",
-   "seconds": 60,
-   "thumb": "https://i.ytimg.com/vi/8AOddRzV530/mqdefault.jpg",
-   "views": 8,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 1,
-   "avg_sec": 110,
-   "avg_pct": 184.1,
-   "subs": 0,
-   "shares": 0,
-   "views28": 8,
    "watch28_min": 1
   },
   {
@@ -3320,6 +3313,27 @@
    "shares": 0,
    "views28": 2,
    "watch28_min": 0
+  },
+  {
+   "id": "8AOddRzV530",
+   "title": "Can't sleep? Three Men in a Boat by Jerome K. Jerome, read slowly #shorts",
+   "book": "three-men-in-a-boat",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-12",
+   "seconds": 60,
+   "thumb": "https://i.ytimg.com/vi/8AOddRzV530/mqdefault.jpg",
+   "views": 8,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 1,
+   "avg_sec": 110,
+   "avg_pct": 184.1,
+   "subs": 0,
+   "shares": 0,
+   "views28": 8,
+   "watch28_min": 1
   },
   {
    "id": "BYK_kxSUsYc",
@@ -4491,7 +4505,7 @@
    "published": "2026-12-11",
    "seconds": 10042,
    "thumb": "https://i.ytimg.com/vi/OVgE1K-_RPY/mqdefault.jpg",
-   "views": 10,
+   "views": 12,
    "likes": 0,
    "comments": 0,
    "watch_min": 3,
@@ -4501,6 +4515,20 @@
    "shares": 0,
    "views28": 9,
    "watch28_min": 3
+  },
+  {
+   "id": "xLoISo8RukU",
+   "title": "The Rime of the Ancient Mariner | Full Audiobook for Sleep | Rain on a tin roof",
+   "book": "the-rime-of-the-ancient-mariner",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 2006,
+   "thumb": "https://i.ytimg.com/vi/xLoISo8RukU/mqdefault.jpg",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "SWxG73G-7d0",
@@ -4711,6 +4739,27 @@
    "shares": 0,
    "views28": 9,
    "watch28_min": 2
+  },
+  {
+   "id": "47I4qVP_lvo",
+   "title": "The Crowd by Gustave Le Bon | Full Audiobook for Sleep | Night train | Black Screen",
+   "book": "the-crowd",
+   "kind": "video",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-11",
+   "seconds": 30175,
+   "thumb": "https://i.ytimg.com/vi/47I4qVP_lvo/mqdefault.jpg",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "watch_min": 0,
+   "avg_sec": 0,
+   "avg_pct": 0,
+   "subs": 0,
+   "shares": 0,
+   "views28": 1,
+   "watch28_min": 0
   },
   {
    "id": "ghngRQvRQeM",
@@ -5091,27 +5140,6 @@
    "watch28_min": 1
   },
   {
-   "id": "47I4qVP_lvo",
-   "title": "The Crowd by Gustave Le Bon | Full Audiobook for Sleep | Night train | Black Screen",
-   "book": "the-crowd",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 30175,
-   "thumb": "https://i.ytimg.com/vi/47I4qVP_lvo/mqdefault.jpg",
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "watch_min": 0,
-   "avg_sec": 0,
-   "avg_pct": 0,
-   "subs": 0,
-   "shares": 0,
-   "views28": 1,
-   "watch28_min": 0
-  },
-  {
    "id": "XwWOuiXrxgs",
    "title": "The Life of the Spider by J. Henri Fabre | Full Audiobook for Sleep | Purring cat | Black Screen",
    "book": "the-life-of-the-spider",
@@ -5163,20 +5191,6 @@
    "published": "2026-12-11",
    "seconds": 28137,
    "thumb": "https://i.ytimg.com/vi/Y6xtgERoEIs/mqdefault.jpg",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "xLoISo8RukU",
-   "title": "The Rime of the Ancient Mariner | Full Audiobook for Sleep | Rain on a tin roof",
-   "book": "the-rime-of-the-ancient-mariner",
-   "kind": "video",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-11",
-   "seconds": 2006,
-   "thumb": "https://i.ytimg.com/vi/xLoISo8RukU/mqdefault.jpg",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -5973,6 +5987,27 @@
    "watch28_min": 1
   },
   {
+   "id": "r1hqQ9ZD4Yw",
+   "title": "Can't sleep? Frankenstein by Mary Shelley, read slowly #shorts",
+   "book": "frankenstein",
+   "kind": "short",
+   "part": null,
+   "privacy": "public",
+   "published": "2026-12-10",
+   "seconds": 59,
+   "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
+   "views": 22,
+   "likes": 1,
+   "comments": 0,
+   "watch_min": 2,
+   "avg_sec": 12,
+   "avg_pct": 20.4,
+   "subs": 1,
+   "shares": 0,
+   "views28": 22,
+   "watch28_min": 2
+  },
+  {
    "id": "Q300wKCKmaw",
    "title": "Can't sleep? Carmilla by J. Sheridan Le Fanu, read slowly #shorts",
    "book": "carmilla",
@@ -6076,27 +6111,6 @@
    "shares": 0,
    "views28": 22,
    "watch28_min": 134
-  },
-  {
-   "id": "r1hqQ9ZD4Yw",
-   "title": "Can't sleep? Frankenstein by Mary Shelley, read slowly #shorts",
-   "book": "frankenstein",
-   "kind": "short",
-   "part": null,
-   "privacy": "public",
-   "published": "2026-12-10",
-   "seconds": 59,
-   "thumb": "https://i.ytimg.com/vi/r1hqQ9ZD4Yw/mqdefault.jpg",
-   "views": 22,
-   "likes": 1,
-   "comments": 0,
-   "watch_min": 2,
-   "avg_sec": 12,
-   "avg_pct": 20.4,
-   "subs": 1,
-   "shares": 0,
-   "views28": 22,
-   "watch28_min": 2
   },
   {
    "id": "xKurfUKCUDQ",
@@ -7384,7 +7398,7 @@
   {
    "id": "PLXWDMwYXn8mk",
    "title": "Frankenstein",
-   "count": 1,
+   "count": 2,
    "published": "2026-12-18",
    "thumb": "https://i.ytimg.com/vi/XO-d7HaQAvE/mqdefault.jpg"
   },
@@ -8131,7 +8145,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-27T08:14:20Z",
+ "data_updated": "2026-12-27T09:24:49Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
