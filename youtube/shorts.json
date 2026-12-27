@@ -1503,7 +1503,9 @@
   "uploaded": true,
   "youtube_id": "Dfp8wvaHJA0",
   "uploaded_on": "2026-12-25",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "the-rime-of-the-ancient-mariner": {
   "made": "2026-12-10",
