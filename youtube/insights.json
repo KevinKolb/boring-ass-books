@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T00:42:51Z",
+ "updated": "2026-12-27T03:28:34Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
   "handle": "@boringbooks",
   "started": "2022-12-08",
   "subscribers": 12,
-  "views": 2901,
+  "views": 2957,
   "videos": 318
  },
  "videos": [
@@ -20,7 +20,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/FGG7mL4WaMQ/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0
   },
@@ -34,7 +34,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg",
-   "views": 13,
+   "views": 16,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/4e6CQb1v1Zo/mqdefault.jpg",
-   "views": 4,
+   "views": 7,
    "likes": 1,
    "comments": 0
   },
@@ -75,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=COC8wdkG&rs=AOn4CLAZ0q3W2zfOU63zh-l8kS6ejkZltw",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CIyKwtkG&rs=AOn4CLDcaBfAQ2sdoG0H1QttvQGgIMImRw",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -89,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=COC8wdkG&rs=AOn4CLCqx4RI04NPsRUr6uRpQ4PdaQmpqw",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CIyKwtkG&rs=AOn4CLDIOaZCmPaOy7HRoWuzzDRNTa2dhA",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -167,7 +167,7 @@
    "published": "2026-12-24",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/8Fy3iSsaKMQ/mqdefault.jpg",
-   "views": 94,
+   "views": 98,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -314,7 +314,7 @@
    "published": "2026-12-24",
    "seconds": 41370,
    "thumb": "https://i.ytimg.com/vi/gbw6t-GcLDc/mqdefault.jpg",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -1578,8 +1578,8 @@
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
-   "avg_sec": 8,
-   "avg_pct": 13.6,
+   "avg_sec": 7,
+   "avg_pct": 11.7,
    "subs": 0,
    "shares": 0,
    "views28": 15,
@@ -3254,7 +3254,7 @@
    "published": "2026-12-12",
    "seconds": 22760,
    "thumb": "https://i.ytimg.com/vi/yNxyzs21h-w/mqdefault.jpg",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -3819,7 +3819,7 @@
    "published": "2026-12-11",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/CBh7dEtKkA4/mqdefault.jpg",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_min": 0,
@@ -6003,7 +6003,7 @@
    "published": "2026-12-10",
    "seconds": 18316,
    "thumb": "https://i.ytimg.com/vi/qQfozWK9DFI/mqdefault.jpg",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "watch_min": 91,
@@ -6972,7 +6972,7 @@
  "traffic": [
   {
    "source": "YT_SEARCH",
-   "views": 2005,
+   "views": 2004,
    "watch_min": 2729
   },
   {
@@ -7053,6 +7053,11 @@
    "watch_min": 0
   },
   {
+   "term": "pepys",
+   "views": 14,
+   "watch_min": 0
+  },
+  {
    "term": "gulliver's travels",
    "views": 13,
    "watch_min": 0
@@ -7123,11 +7128,6 @@
    "watch_min": 2
   },
   {
-   "term": "the other wise man by henry van dyke",
-   "views": 6,
-   "watch_min": 0
-  },
-  {
    "term": "don quixote audiobook",
    "views": 5,
    "watch_min": 0
@@ -7178,7 +7178,7 @@
  "devices": [
   {
    "device": "MOBILE",
-   "views": 1886,
+   "views": 1885,
    "watch_min": 3451
   },
   {
@@ -8131,7 +8131,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-27T00:42:51Z",
+ "data_updated": "2026-12-27T03:28:34Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
