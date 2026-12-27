@@ -24776,12 +24776,17 @@
     "r": "audio/the-lost-world/000.mp3",
     "d": 43.926,
     "t": "Foreword"
+   },
+   {
+    "r": "audio/the-lost-world/001.mp3",
+    "d": 1033.758,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 44,
-  "size_mb": 0.6,
-  "note": "About 1% of the book is recorded so far (through Foreword). One more chapter is added every 12 hours."
+  "size_mb": 13.1,
+  "note": "About 4% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "on-the-origin-of-species": {
   "parts": [
