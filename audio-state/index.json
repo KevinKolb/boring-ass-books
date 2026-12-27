@@ -24866,12 +24866,17 @@
     "r": "audio/the-diary-of-a-nobody/000.mp3",
     "d": 44.545,
     "t": "Introduction by Mr. Pooter"
+   },
+   {
+    "r": "audio/the-diary-of-a-nobody/001.mp3",
+    "d": 575.177,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 45,
-  "size_mb": 0.6,
-  "note": "About 1% of the book is recorded so far (through Introduction by Mr. Pooter). One more chapter is added every 12 hours."
+  "size_mb": 7.6,
+  "note": "About 2% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "the-iliad": {
   "parts": [
