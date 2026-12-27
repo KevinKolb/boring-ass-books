@@ -1076,7 +1076,9 @@
   "uploaded": true,
   "youtube_id": "4e6CQb1v1Zo",
   "uploaded_on": "2026-12-25",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "the-gift-of-the-magi-and-other-stories": {
   "made": "2026-12-10",
