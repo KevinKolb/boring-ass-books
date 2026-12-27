@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:26:02Z",
+ "updated": "2026-12-27T21:24:38Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -62,20 +62,25 @@
    "date": "2026-12-25",
    "views": 20,
    "visits": 10
+  },
+  {
+   "date": "2026-12-27",
+   "views": 10,
+   "visits": 10
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 710,
-   "visits": 310
+   "views": 720,
+   "visits": 320
   }
  ],
  "referrers": [
   {
    "refererHost": "",
-   "views": 300,
-   "visits": 300
+   "views": 310,
+   "visits": 310
   },
   {
    "refererHost": "www.facebook.com",
@@ -91,8 +96,8 @@
  "countries": [
   {
    "countryName": "US",
-   "views": 680,
-   "visits": 290
+   "views": 690,
+   "visits": 300
   },
   {
    "countryName": "DK",
@@ -113,8 +118,8 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 430,
-   "visits": 180
+   "views": 440,
+   "visits": 190
   },
   {
    "deviceType": "mobile",
@@ -135,8 +140,8 @@
   },
   {
    "userAgentBrowser": "Edge",
-   "views": 10,
-   "visits": 10
+   "views": 20,
+   "visits": 20
   },
   {
    "userAgentBrowser": "Unknown",
