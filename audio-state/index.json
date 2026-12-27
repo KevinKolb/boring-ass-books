@@ -24740,12 +24740,17 @@
     "r": "audio/spoon-river-anthology/000.mp3",
     "d": 162.497,
     "t": "The Hill"
+   },
+   {
+    "r": "audio/spoon-river-anthology/001.mp3",
+    "d": 1227.491,
+    "t": "Epitaphs 1 to 20"
    }
   ],
   "sample": true,
   "sd": 162,
-  "size_mb": 2.0,
-  "note": "About 2% of the book is recorded so far (through The Hill). One more chapter is added every 12 hours."
+  "size_mb": 16.8,
+  "note": "About 11% of the book is recorded so far (through Epitaphs 1 to 20). One more chapter is added every 12 hours."
  },
  "life-on-the-mississippi": {
   "parts": [
