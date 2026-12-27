@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:32:06Z",
+ "updated": "2026-12-27T08:14:20Z",
  "channel": {
   "id": "UCsevdCJ7hG1p_exXjerfqgA",
   "title": "Boring Books",
@@ -34,7 +34,7 @@
    "published": "2026-12-26",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/Dfp8wvaHJA0/mqdefault.jpg",
-   "views": 15,
+   "views": 21,
    "likes": 0,
    "comments": 0
   },
@@ -75,7 +75,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 33003,
-   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=COjgwtkG&rs=AOn4CLBDZuGOX9ouVGNS-d4I-83iPwiJeg",
+   "thumb": "https://i9.ytimg.com/vi/kn2xeaKY2FQ/mqdefault.jpg?sqp=CNiPw9kG&rs=AOn4CLA-LRNIq5DzRNlD_XXjwXk8cTquRg",
    "views": 1,
    "likes": 0,
    "comments": 0
@@ -89,7 +89,7 @@
    "privacy": "private",
    "published": "2026-12-25",
    "seconds": 24913,
-   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=COjgwtkG&rs=AOn4CLDjkVEmmca6IO8-KACKh4O5T85saQ",
+   "thumb": "https://i9.ytimg.com/vi/6ea397Mw-eo/mqdefault.jpg?sqp=CNiPw9kG&rs=AOn4CLCqrJbjyveKUOOLiBbPZzdUVRqO0g",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -1630,7 +1630,7 @@
    "published": "2026-12-14",
    "seconds": 40043,
    "thumb": "https://i.ytimg.com/vi/VuOBPOkfomY/mqdefault.jpg",
-   "views": 7,
+   "views": 6,
    "likes": 0,
    "comments": 0,
    "watch_min": 2,
@@ -2421,7 +2421,7 @@
    "published": "2026-12-13",
    "seconds": 40591,
    "thumb": "https://i.ytimg.com/vi/cmqviXSA9c4/mqdefault.jpg",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_min": 100,
@@ -5961,7 +5961,7 @@
    "published": "2026-12-10",
    "seconds": 60,
    "thumb": "https://i.ytimg.com/vi/4pzaGqVgIas/mqdefault.jpg",
-   "views": 17,
+   "views": 18,
    "likes": 0,
    "comments": 0,
    "watch_min": 1,
@@ -8131,7 +8131,7 @@
    "thumb": "https://i.ytimg.com/vi/diNsNxcrUBs/mqdefault.jpg"
   }
  ],
- "data_updated": "2026-12-27T06:32:06Z",
+ "data_updated": "2026-12-27T08:14:20Z",
  "subscriber_lookup": 0,
  "subscriber_list": []
 }
