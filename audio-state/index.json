@@ -25148,12 +25148,17 @@
     "r": "audio/my-man-jeeves/003.mp3",
     "d": 499.977,
     "t": "Jeeves and the Unbidden Guest (continued)"
+   },
+   {
+    "r": "audio/my-man-jeeves/004.mp3",
+    "d": 3071.662,
+    "t": "Jeeves and the Hard-Boiled Egg"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 82.7,
-  "note": "About 25% of the book is recorded so far (through Jeeves and the Unbidden Guest (continued)). One more chapter is added every 12 hours."
+  "size_mb": 119.6,
+  "note": "About 38% of the book is recorded so far (through Jeeves and the Hard-Boiled Egg). One more chapter is added every 12 hours."
  },
  "the-blue-fairy-book": {
   "parts": [
