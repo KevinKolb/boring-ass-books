@@ -11,7 +11,9 @@
   "uploaded": true,
   "youtube_id": "HQKKyeOEKnY",
   "uploaded_on": "2026-12-24",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "a-christmas-carol": {
   "made": "2026-12-07",
