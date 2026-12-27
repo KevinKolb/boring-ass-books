@@ -24758,12 +24758,17 @@
     "r": "audio/life-on-the-mississippi/000.mp3",
     "d": 176.299,
     "t": "The 'Body of the Nation'"
+   },
+   {
+    "r": "audio/life-on-the-mississippi/001.mp3",
+    "d": 1199.854,
+    "t": "Chapter 1"
    }
   ],
   "sample": true,
   "sd": 176,
-  "size_mb": 2.2,
-  "note": "About 1% of the book is recorded so far (through The 'Body of the Nation'). One more chapter is added every 12 hours."
+  "size_mb": 16.7,
+  "note": "About 1% of the book is recorded so far (through Chapter 1). One more chapter is added every 12 hours."
  },
  "the-lost-world": {
   "parts": [
