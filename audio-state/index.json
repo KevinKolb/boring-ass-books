@@ -24724,12 +24724,17 @@
     "r": "audio/aesop-s-fables/004.mp3",
     "d": 1171.833,
     "t": "Fables 81 to 100"
+   },
+   {
+    "r": "audio/aesop-s-fables/005.mp3",
+    "d": 1118.531,
+    "t": "Fables 101 to 120"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 76.7,
-  "note": "About 36% of the book is recorded so far (through Fables 81 to 100). One more chapter is added every 12 hours."
+  "size_mb": 90.2,
+  "note": "About 43% of the book is recorded so far (through Fables 101 to 120). One more chapter is added every 12 hours."
  },
  "the-man-who-was-thursday": {
   "parts": [
