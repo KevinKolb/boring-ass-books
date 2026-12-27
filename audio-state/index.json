@@ -25054,11 +25054,16 @@
     "r": "audio/the-poems-of-emily-dickinson/001.mp3",
     "d": 27.049,
     "t": "This Is My Letter to the World"
+   },
+   {
+    "r": "audio/the-poems-of-emily-dickinson/002.mp3",
+    "d": 918.083,
+    "t": "First Series: Life"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 5.3,
-  "note": "About 1% of the book is recorded so far (through This Is My Letter to the World). One more chapter is added every 12 hours."
+  "size_mb": 16.4,
+  "note": "About 6% of the book is recorded so far (through First Series: Life). One more chapter is added every 12 hours."
  }
 }
