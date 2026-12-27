@@ -466,7 +466,9 @@
   "uploaded": true,
   "youtube_id": "8Fy3iSsaKMQ",
   "uploaded_on": "2026-12-24",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "les-mis-rables": {
   "made": "2026-12-07",
