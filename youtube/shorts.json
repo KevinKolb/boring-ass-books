@@ -686,7 +686,9 @@
   "uploaded": true,
   "youtube_id": "z6Ot3xuHGl8",
   "uploaded_on": "2026-12-24",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "siddhartha": {
   "made": "2026-12-10",
