@@ -25,8 +25,8 @@ ul.links{margin:0;padding-left:18px}ul.links li{margin:4px 0}
 <p class="sub" id="lastErr" hidden></p>
 
 <h2 id="listh">Subscribers</h2>
-<div class="row"><button class="btn" id="copy">Copy these emails</button><span class="sub" id="copied" style="margin:0"></span></div>
-<div class="tw"><table><thead><tr><th>Email</th><th>Signed up</th><th>Welcome sent</th><th>From page</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="sub">Loading…</td></tr></tbody></table></div>
+<div class="row"><button class="btn" id="copy">Copy confirmed emails</button><span class="sub" id="copied" style="margin:0"></span></div>
+<div class="tw"><table><thead><tr><th>Email</th><th>Signed up</th><th>Welcome sent</th><th>Confirmed</th><th>From page</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="sub">Loading…</td></tr></tbody></table></div>
 
 <h2>Sending an issue</h2>
 <p class="sub">Every Saturday around noon Claude drafts the week's issue in a new project thread, with 3 subject lines and a version to paste. You read it, then send it Sunday evening.</p>
@@ -50,7 +50,7 @@ $('keysave').onclick=()=>{const v=$('keyin').value.trim();if(!v)return;try{local
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(emails.join('\n'));$('copied').textContent=emails.length+' copied'}catch(e){$('copied').textContent='Copy failed'}};
 async function load(){
   $('err').hidden=true;
-  if(!key()){$('keybox').hidden=false;$('rows').innerHTML='<tr><td colspan="4" class="sub">Paste your GitHub key above to see subscribers.</td></tr>';return}
+  if(!key()){$('keybox').hidden=false;$('rows').innerHTML='<tr><td colspan="5" class="sub">Paste your GitHub key above to see subscribers.</td></tr>';return}
   let r,j;
   try{r=await fetch(API+'/newsletter/list',{headers:{authorization:'Bearer '+key()}});j=await r.json().catch(()=>({}))}
   catch(e){$('err').hidden=false;$('err').textContent='Could not reach the media Worker.';return}
@@ -67,9 +67,9 @@ async function load(){
   if(j.lastError){$('lastErr').hidden=false;$('lastErr').textContent='Last email problem ('+when(j.lastError.at)+'): '+j.lastError.error}
   draw();
 }
-function draw(){const s=ALL.filter(inF);emails=s.map(x=>x.email);
+function draw(){const s=ALL.filter(inF);emails=s.filter(x=>x.confirmed).map(x=>x.email);   // only people who tapped the confirm link
   $('listh').textContent=F==='all'?'Subscribers':F==='week'?'This week':'Today';
-  $('rows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.email)}</td><td>${when(x.at)}</td><td>${x.welcomed?'<span class="ok">Yes</span>':'<span class="no">Not yet</span>'}</td><td>${esc(x.from||'')}</td></tr>`).join(''):'<tr><td colspan="4" class="sub">No sign-ups yet.</td></tr>';
+  $('rows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.email)}</td><td>${when(x.at)}</td><td>${x.welcomed?'<span class="ok">Yes</span>':'<span class="no">Not yet</span>'}</td><td>${x.confirmed?'<span class="ok">Yes</span>':'<span class="no">No</span>'}</td><td>${esc(x.from||'')}</td></tr>`).join(''):'<tr><td colspan="5" class="sub">No sign-ups yet.</td></tr>';
 }
 load();
 </script>
