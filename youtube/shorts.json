@@ -640,7 +640,9 @@
   "uploaded": true,
   "youtube_id": "WGPjBHK0Gwg",
   "uploaded_on": "2026-12-23",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "robinson-crusoe": {
   "made": "2026-12-07",
