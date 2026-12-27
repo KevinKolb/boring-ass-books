@@ -1411,7 +1411,9 @@
   "uploaded": true,
   "youtube_id": "FGG7mL4WaMQ",
   "uploaded_on": "2026-12-25",
-  "private": true
+  "related": true,
+  "public": true,
+  "done_on": "2026-12-27"
  },
  "the-picture-of-dorian-gray": {
   "made": "2026-12-07",
