@@ -73,58 +73,6 @@
   "art": "covers/waiting/the-outermost-house.jpg"
  },
  {
-  "t": "A Tale of Two Cities",
-  "a": "Charles Dickens",
-  "slug": "a-tale-of-two-cities",
-  "info": "1859. Novel, history",
-  "pitch": "It was the best of times, it was the worst of times, and that sentence goes on for quite a while. London, Paris, a revolution and a great deal of knitting.",
-  "src": "https://raw.githubusercontent.com/GITenberg/A-Tale-of-Two-Cities_98/master/98-0.txt",
-  "scene": "",
-  "date": "2026-12-26",
-  "status": "approved",
-  "text": "covers/texts/a-tale-of-two-cities.txt",
-  "art": "covers/waiting/a-tale-of-two-cities.jpg"
- },
- {
-  "t": "My Man Jeeves",
-  "a": "P. G. Wodehouse",
-  "slug": "my-man-jeeves",
-  "info": "1919. Humor, short stories",
-  "pitch": "Bertie Wooster has too much money and no ideas, so his valet has the ideas. Eight short stories in which nothing matters and somebody always brings the tea.",
-  "src": "https://raw.githubusercontent.com/GITenberg/My-Man-Jeeves_8164/master/8164.txt",
-  "scene": "",
-  "date": "2026-12-26",
-  "status": "approved",
-  "text": "covers/texts/my-man-jeeves.txt",
-  "art": "covers/waiting/my-man-jeeves.jpg"
- },
- {
-  "t": "The Blue Fairy Book",
-  "a": "Andrew Lang",
-  "slug": "the-blue-fairy-book",
-  "info": "1889. Fairy tales, children's",
-  "pitch": "Cinderella, Aladdin, Sleeping Beauty and a few dozen others, collected by a Scotsman who then did eleven more books in other colors. One heroine sleeps for a hundred years, which is the goal here.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Blue-Fairy-Book_503/master/503-0.txt",
-  "scene": "",
-  "date": "2026-12-26",
-  "status": "approved",
-  "text": "covers/texts/the-blue-fairy-book.txt",
-  "art": "covers/waiting/the-blue-fairy-book.jpg"
- },
- {
-  "t": "The Poems of Emily Dickinson",
-  "a": "Emily Dickinson",
-  "slug": "the-poems-of-emily-dickinson",
-  "info": "1890 to 1896. Poetry",
-  "pitch": "Hundreds of tiny poems about bees, snow, sunsets and the afterlife, by a woman who hardly ever left the house. Most are over before you can roll over.",
-  "src": "https://raw.githubusercontent.com/GITenberg/Poems-by-Emily-Dickinson-Three-Series-Complete_12242/master/12242.txt",
-  "scene": "",
-  "date": "2026-12-26",
-  "status": "approved",
-  "text": "covers/texts/the-poems-of-emily-dickinson.txt",
-  "art": "covers/waiting/the-poems-of-emily-dickinson.jpg"
- },
- {
   "t": "The Murder of Roger Ackroyd",
   "a": "Agatha Christie",
   "slug": "the-murder-of-roger-ackroyd",

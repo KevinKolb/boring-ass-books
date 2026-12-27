@@ -761,3 +761,27 @@ Create ONE standalone book cover image: painterly realistic book cover art, 2:3 
 
 Book: The Elements of Style by William Strunk Jr..
 Scene: A letter waiting to be written properly, for a book whose rules are all about putting words on paper: a sheet of heavy cream paper folded once, an opened envelope and a plain wooden dip pen on a dark polished desk, in low lamplight. No people and no writing on the paper. Palette: deep brown, cream, a little amber. Orderly and hushed.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: A Tale of Two Cities by Charles Dickens.
+Scene: The Dover mail coach on Shooter's Hill on a cold November night: the heavy coach stopped in the mud at the left, luggage roped on the roof under a cover, one lit coach-lamp throwing gold on the wheel and the wet road, and the line of horses fading into thick steaming mist. No people. Palette: slate gray, lamp gold, near-black mud.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: My Man Jeeves by P. G. Wodehouse.
+Scene: The check suit from the first story: a gray check three-piece suit on a wooden hanger against a dark paneled wall, with a tall wooden standing mirror beside it showing the suit again, dimly. No people. Palette: warm brown, gray, low lamplight.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Blue Fairy Book by Andrew Lang.
+Scene: The ship from The Bronze Ring, with a hull of gold, masts of silver and sails of brocade, lying still on a calm dark-blue sea at dusk, its gold reflected in long ripples. No people. Palette: deep blue, gold, a thin line of rose at the horizon.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Poems of Emily Dickinson by Emily Dickinson.
+Scene: Wild violets low in long meadow grass at dusk, seen close, with mist lying over the open field behind them and a violet and rose sky. No people. Palette: violet, gray-green, near-black grass.

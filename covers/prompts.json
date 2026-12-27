@@ -910,6 +910,34 @@
    "scene": "A letter waiting to be written properly, for a book whose rules are all about putting words on paper: a sheet of heavy cream paper folded once, an opened envelope and a plain wooden dip pen on a dark polished desk, in low lamplight. No people and no writing on the paper. Palette: deep brown, cream, a little amber. Orderly and hushed.",
    "src": "new",
    "date": "2026-12-26"
+  },
+  "a-tale-of-two-cities": {
+   "t": "A Tale of Two Cities",
+   "a": "Charles Dickens",
+   "scene": "The Dover mail coach on Shooter's Hill on a cold November night: the heavy coach stopped in the mud at the left, luggage roped on the roof under a cover, one lit coach-lamp throwing gold on the wheel and the wet road, and the line of horses fading into thick steaming mist. No people. Palette: slate gray, lamp gold, near-black mud.",
+   "src": "new",
+   "date": "2026-12-27"
+  },
+  "my-man-jeeves": {
+   "t": "My Man Jeeves",
+   "a": "P. G. Wodehouse",
+   "scene": "The check suit from the first story: a gray check three-piece suit on a wooden hanger against a dark paneled wall, with a tall wooden standing mirror beside it showing the suit again, dimly. No people. Palette: warm brown, gray, low lamplight.",
+   "src": "new",
+   "date": "2026-12-27"
+  },
+  "the-blue-fairy-book": {
+   "t": "The Blue Fairy Book",
+   "a": "Andrew Lang",
+   "scene": "The ship from The Bronze Ring, with a hull of gold, masts of silver and sails of brocade, lying still on a calm dark-blue sea at dusk, its gold reflected in long ripples. No people. Palette: deep blue, gold, a thin line of rose at the horizon.",
+   "src": "new",
+   "date": "2026-12-27"
+  },
+  "the-poems-of-emily-dickinson": {
+   "t": "The Poems of Emily Dickinson",
+   "a": "Emily Dickinson",
+   "scene": "Wild violets low in long meadow grass at dusk, seen close, with mist lying over the open field behind them and a violet and rose sky. No people. Palette: violet, gray-green, near-black grass.",
+   "src": "new",
+   "date": "2026-12-27"
   }
  }
 }
