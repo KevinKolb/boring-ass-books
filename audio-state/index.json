@@ -25106,12 +25106,17 @@
     "r": "audio/the-blue-fairy-book/002.mp3",
     "d": 1899.714,
     "t": "East of the Sun and West of the Moon"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/003.mp3",
+    "d": 2907.986,
+    "t": "The Yellow Dwarf"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 60.6,
-  "note": "About 12% of the book is recorded so far (through East of the Sun and West of the Moon). One more chapter is added every 12 hours."
+  "size_mb": 95.6,
+  "note": "About 17% of the book is recorded so far (through The Yellow Dwarf). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
