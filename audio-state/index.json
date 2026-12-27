@@ -24902,11 +24902,16 @@
     "r": "audio/the-elements-of-style/000.mp3",
     "d": 292.315,
     "t": "Chapter I"
+   },
+   {
+    "r": "audio/the-elements-of-style/001.mp3",
+    "d": 1237.614,
+    "t": "Chapter II"
    }
   ],
   "sample": true,
   "sd": 292,
-  "size_mb": 3.6,
-  "note": "About 1% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
+  "size_mb": 18.5,
+  "note": "About 21% of the book is recorded so far (through Chapter II). One more chapter is added every 12 hours."
  }
 }
