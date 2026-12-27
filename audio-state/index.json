@@ -24785,12 +24785,17 @@
     "r": "audio/spoon-river-anthology/003.mp3",
     "d": 1185.207,
     "t": "Epitaphs 41 to 60"
+   },
+   {
+    "r": "audio/spoon-river-anthology/004.mp3",
+    "d": 1288.503,
+    "t": "Epitaphs 61 to 80"
    }
   ],
   "sample": true,
   "sd": 162,
-  "size_mb": 44.5,
-  "note": "About 29% of the book is recorded so far (through Epitaphs 41 to 60). One more chapter is added every 12 hours."
+  "size_mb": 60.0,
+  "note": "About 38% of the book is recorded so far (through Epitaphs 61 to 80). One more chapter is added every 12 hours."
  },
  "life-on-the-mississippi": {
   "parts": [
