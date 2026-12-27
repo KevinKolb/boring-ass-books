@@ -9,7 +9,8 @@
   "scene": "",
   "date": "2026-12-27",
   "status": "suggested",
-  "text": "covers/texts/david-copperfield.txt"
+  "text": "covers/texts/david-copperfield.txt",
+  "art": "covers/waiting/david-copperfield.jpg"
  },
  {
   "t": "The Thirty-Nine Steps",
@@ -21,7 +22,8 @@
   "scene": "",
   "date": "2026-12-27",
   "status": "suggested",
-  "text": "covers/texts/the-thirty-nine-steps.txt"
+  "text": "covers/texts/the-thirty-nine-steps.txt",
+  "art": "covers/waiting/the-thirty-nine-steps.jpg"
  },
  {
   "t": "The Country of the Pointed Firs",
@@ -33,7 +35,8 @@
   "scene": "",
   "date": "2026-12-27",
   "status": "suggested",
-  "text": "covers/texts/the-country-of-the-pointed-firs.txt"
+  "text": "covers/texts/the-country-of-the-pointed-firs.txt",
+  "art": "covers/waiting/the-country-of-the-pointed-firs.jpg"
  },
  {
   "t": "The Worst Journey in the World",
@@ -45,7 +48,8 @@
   "scene": "",
   "date": "2026-12-27",
   "status": "suggested",
-  "text": "covers/texts/the-worst-journey-in-the-world.txt"
+  "text": "covers/texts/the-worst-journey-in-the-world.txt",
+  "art": "covers/waiting/the-worst-journey-in-the-world.jpg"
  },
  {
   "t": "The Celtic Twilight",
@@ -57,7 +61,8 @@
   "scene": "",
   "date": "2026-12-27",
   "status": "suggested",
-  "text": "covers/texts/the-celtic-twilight.txt"
+  "text": "covers/texts/the-celtic-twilight.txt",
+  "art": "covers/waiting/the-celtic-twilight.jpg"
  },
  {
   "t": "The Outermost House",
