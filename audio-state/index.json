@@ -24980,12 +24980,17 @@
     "r": "audio/a-tale-of-two-cities/000.mp3",
     "d": 12.502,
     "t": "Book the First"
+   },
+   {
+    "r": "audio/a-tale-of-two-cities/001.mp3",
+    "d": 551.197,
+    "t": "Chapter I"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 0.2,
-  "note": "About 1% of the book is recorded so far (through Book the First). One more chapter is added every 12 hours."
+  "size_mb": 6.9,
+  "note": "About 1% of the book is recorded so far (through Chapter I). One more chapter is added every 12 hours."
  },
  "my-man-jeeves": {
   "parts": [
