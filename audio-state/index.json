@@ -25218,12 +25218,17 @@
     "r": "audio/my-man-jeeves/004.mp3",
     "d": 3071.662,
     "t": "Jeeves and the Hard-Boiled Egg"
+   },
+   {
+    "r": "audio/my-man-jeeves/005.mp3",
+    "d": 373.944,
+    "t": "Jeeves and the Hard-Boiled Egg (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 119.6,
-  "note": "About 38% of the book is recorded so far (through Jeeves and the Hard-Boiled Egg). One more chapter is added every 12 hours."
+  "size_mb": 124.2,
+  "note": "About 40% of the book is recorded so far (through Jeeves and the Hard-Boiled Egg (continued)). One more chapter is added every 12 hours."
  },
  "the-blue-fairy-book": {
   "parts": [
