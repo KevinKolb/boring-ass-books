@@ -25181,12 +25181,17 @@
     "r": "audio/the-blue-fairy-book/003.mp3",
     "d": 2907.986,
     "t": "The Yellow Dwarf"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/004.mp3",
+    "d": 918.462,
+    "t": "The Yellow Dwarf (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 95.6,
-  "note": "About 17% of the book is recorded so far (through The Yellow Dwarf). One more chapter is added every 12 hours."
+  "size_mb": 106.7,
+  "note": "About 19% of the book is recorded so far (through The Yellow Dwarf (continued)). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
