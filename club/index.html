@@ -165,7 +165,8 @@ $("join").addEventListener("submit",async e=>{
   b.disabled=true;m.textContent="Fluffing a pillow…";
   try{
     const r=await fetch(MEDIA+"/newsletter",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email,website:f.website.value,from:"/club/"})});
-    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===400&&j.error||"");
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((r.status===400||r.status===429)&&j.error||"");
+    if(j.confirm){m.textContent="Almost there. Check your email and tap the button to confirm. It opens the club.";f.reset();b.disabled=false;return}
     ls.set("bab_nl","1");ls.set("bab_club","1");$("door").hidden=true;scrollTo(0,0);start();
   }catch(err){m.textContent=err.message&&!/fetch|load|network/i.test(err.message)?err.message:"Couldn’t sign you up just now. Please try again in a bit."}
   b.disabled=false;

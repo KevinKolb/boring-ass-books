@@ -11,7 +11,8 @@
 //   POST /alexa                          Alexa    the "Boring Books" Alexa skill's endpoint (see the Alexa section at the end of this file)
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
-//   POST /newsletter  {email}            public   newsletter sign-up; see the Newsletter section below
+//   POST /newsletter  {email}            site     newsletter sign-up: emails a confirm link; see the Newsletter section below
+//   GET/POST /newsletter/confirm?k=      public   the page behind that link; its button puts the address on the list
 //   GET  /newsletter/list                admin    subscribers for admin/newsletter.html; needs  Authorization: Bearer <Kevin's GitHub key>
 //   POST /play?b=<slug>&e=start|10m|30m  site     counts a listen (the site player sends it); see the Play counter section below
 //   GET  /plays?days=30                  public   play counts per day and per book, for admin/stats.html
@@ -112,14 +113,15 @@ async function sign(env, email, kind, days) {
   const body = btoa(unescape(encodeURIComponent(`${email}|${Date.now() + days * 864e5}|${kind}`))).replace(/=+$/, '');
   return `${body}.${await hmac(env, body)}`;
 }
-async function verify(env, tok) {
+// kinds: which kinds this caller accepts, so a newsletter link (n, 7 days) can never be used to sign in.
+async function verify(env, tok, kinds = ['l', 's']) {
   const [body, sig] = String(tok || '').split('.');
   if (!body || !sig || sig !== (await hmac(env, body))) return null;
   const [email, exp, kind] = unb64u(body).split('|');
-  return Date.now() < +exp ? { email, kind } : null;
+  return Date.now() < +exp && kinds.includes(kind) ? { email, kind } : null;
 }
 
-const cleanEmail = (e) => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length < 200 ? e : null; };
+const cleanEmail = (e) => { e = String(e || '').trim().toLowerCase(); return /^[^\s@|<>"(),:;\\]+@[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(e) && e.length < 200 ? e : null; };
 async function sha(text) { return b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).slice(0, 32); }
 
 async function sendMail(env, to, subject, text, html) {
@@ -133,6 +135,28 @@ async function sendMail(env, to, subject, text, html) {
   });
   if (!r.ok) throw new Error('Email failed: ' + (await r.text()).slice(0, 200));
 }
+
+// Limits on emails that a stranger can make us send to any address (newsletter confirm, member sign-up and sign-in),
+// added 2026-12-27 after bots fed a list of other people's addresses into the newsletter box.
+// Each try is one empty R2 object under limits/<UTC day>/, so tries never race; earlier days are cleared as we go.
+const LIMIT_IP = 5, LIMIT_EMAIL = 2, LIMIT_ALL = 60;   // emails a day: per visitor, per address, and altogether
+async function overLimit(env, req, email) {
+  const day = new Date().toISOString().slice(0, 10);
+  let ip = req.headers.get('cf-connecting-ip') || 'none';
+  if (ip.includes(':')) ip = ip.split(':').slice(0, 4).join(':');   // one IPv6 home or phone owns a whole /64
+  const hit = async (name, max) => {
+    const prefix = `limits/${day}/${name}/`;
+    await env.MEDIA.put(prefix + crypto.randomUUID(), '');
+    return (await env.MEDIA.list({ prefix, limit: max + 1 })).objects.length > max;
+  };
+  if (await hit('ip-' + (await sha(day + '|ip|' + ip)), LIMIT_IP)) return true;
+  if (await hit('to-' + (await sha(day + '|to|' + email)), LIMIT_EMAIL)) return true;
+  if (await hit('all', LIMIT_ALL)) return true;
+  const old = (await env.MEDIA.list({ prefix: 'limits/', limit: 200 })).objects.map((o) => o.key).filter((k) => k.slice(7, 17) < day);
+  if (old.length) await env.MEDIA.delete(old);
+  return false;
+}
+const tooMany = () => json({ error: 'Too many tries for today. Please try again tomorrow.' }, 429);
 
 async function readJson(req) { try { return await req.json(); } catch (e) { return {}; } }
 
@@ -296,6 +320,7 @@ async function register(env, req) {
   if (b.website) return json({ ok: true });            // hidden field only bots fill in
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  if (await overLimit(env, req, email)) return tooMany();
   const had = await getAccount(env, email);
   await saveAccount(env, email, (a) => { a.wantsNewsletter = !!b.newsletter; if (!a.from) a.from = String(b.from || '').slice(0, 60); });
   await sendLink(env, email, !(had && had.confirmed));
@@ -317,6 +342,7 @@ async function memberSignin(env, req) {
   const b = await readJson(req);
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  if (await overLimit(env, req, email)) return tooMany();
   const had = await getAccount(env, email);
   await sendLink(env, email, !(had && had.confirmed));
   return json({ ok: true });
@@ -360,23 +386,47 @@ async function membersRoute(env, req, url, path) {
 
 // ---------------------------------------------------------------------------------------------
 // Newsletter (2026-12-13): the sign-up box at the bottom of the home page posts {email} here.
-// Every sign-up is kept in R2 under newsletter/<hash>.json (so none are lost), and, when RESEND_KEY is set,
+// Since 2026-12-27 nobody joins until they confirm: the box only sends an email with a signed link (nothing is stored),
+// the link opens /newsletter/confirm, and the button there puts them on the list. It takes a button press because mail
+// scanners open links by themselves. Records made this way have "confirmed"; older ones without it were never checked.
+// Confirmed sign-ups are kept in R2 under newsletter/<hash>.json, and, when RESEND_KEY is set,
 // added to Resend's Contacts, where the newsletter itself is written and sent as a Broadcast
 // (Resend handles the unsubscribe link and keeps unsubscribed people off later sends).
 // A short welcome email goes out on the first sign-up only.
 async function newsletter(env, req) {
+  if (!PLAY_ORIGINS.test(req.headers.get('origin') || '')) return json({ error: 'Please sign up at boringassbooks.com.' }, 403);
   const b = await readJson(req);
   if (b.website) return json({ ok: true });            // hidden field only bots fill in
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email doesn\u2019t look right.' }, 400);
-  await addToNewsletter(env, email, b.from);
-  return json({ ok: true });
+  if (await overLimit(env, req, email)) return tooMany();
+  const from = String(b.from || '').slice(0, 60);
+  const link = `${new URL(req.url).origin}/newsletter/confirm?k=${encodeURIComponent(await sign(env, email, 'n', 7))}&from=${encodeURIComponent(from)}`;
+  const lead = 'Someone, hopefully you, asked to get The Nightcap, the Boring Ass Books newsletter, at this address.';
+  const foot = 'The link works for 7 days. If this wasn\u2019t you, ignore this email and you won\u2019t be added.';
+  await sendMail(env, email, 'Please confirm: The Nightcap', `${lead}\n\nTo confirm, open this link:\n${link}\n\n${foot}`,
+    `<div style="font:16px/1.5 Georgia,serif;color:#222;max-width:480px"><p>${lead}</p>
+<p><a href="${link.replace(/&/g, '&amp;')}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#e6c98a;color:#0a0f26;font-weight:bold;text-decoration:none">Yes, sign me up</a></p>
+<p style="color:#777;font-size:13px">${foot}</p></div>`).catch(async (e) => { await nlError(env, 'confirm: ' + String(e.message || e).slice(0, 300)); throw e; });
+  return json({ ok: true, confirm: true });
 }
+const nlPage = (title, body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0f26;color:#e9e4d6;font:18px/1.6 Georgia,serif;text-align:center}main{max-width:26em;padding:24px}h1{font-size:1.7rem;color:#e6c98a}button,.b{display:inline-block;font:bold 1rem Georgia,serif;padding:14px 24px;border:0;border-radius:10px;background:#e6c98a;color:#0a0f26;text-decoration:none;cursor:pointer}</style></head><body><main><h1>${title}</h1>${body}</main></body></html>`,
+  { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' } });
+async function nlConfirm(env, req, url) {
+  const who = await verify(env, url.searchParams.get('k'), ['n']).catch(() => null);
+  if (!who) return nlPage('This link has run out', '<p>Please sign up again and we\u2019ll send you a new one.</p><p><a class="b" href="https://boringassbooks.com/#newsletter">Back to Boring Ass Books</a></p>', 410);
+  if (req.method !== 'POST') return nlPage('One last tap', '<p>Confirm that you\u2019d like The Nightcap, a short, quiet email about once a week.</p><form method="post"><button>Yes, sign me up</button></form>');
+  await addToNewsletter(env, who.email, url.searchParams.get('from'));
+  return nlPage('You\u2019re on the list', '<p>You\u2019re in the Sleep Book Club too.</p><p><a class="b" href="https://boringassbooks.com/club/?from=nightcap">Open the Sleep Book Club</a></p>');
+}
+// Only for addresses their owner has confirmed (the newsletter link, or a member's own sign-in link).
 async function addToNewsletter(env, email, from) {
   const key = 'newsletter/' + (await sha('nl|' + email)) + '.json';
   const old = await env.MEDIA.get(key);
   const rec = old ? await old.json().catch(() => ({})) : { email, at: new Date().toISOString(), from: String(from || '').slice(0, 60) };
   delete rec.unsubscribed;
+  if (!rec.confirmed) rec.confirmed = new Date().toISOString();
   if (env.RESEND_KEY) {
     const r = await fetch('https://api.resend.com/contacts', {
       method: 'POST',
@@ -448,7 +498,7 @@ async function nlList(env, req) {
   const subs = [];
   for (let i = 0; i < keys.length; i += 50) {
     const part = await Promise.all(keys.slice(i, i + 50).map(async (k) => { const o = await env.MEDIA.get(k); return o ? o.json().catch(() => null) : null; }));
-    for (const r of part) if (r && r.email) subs.push({ email: r.email, at: r.at || '', from: r.from || '', welcomed: r.welcomed || '', unsubscribed: r.unsubscribed || '' });
+    for (const r of part) if (r && r.email) subs.push({ email: r.email, at: r.at || '', from: r.from || '', welcomed: r.welcomed || '', confirmed: r.confirmed || '', unsubscribed: r.unsubscribed || '' });
   }
   subs.sort((a, b) => (b.at > a.at ? 1 : -1));
   const st = await env.MEDIA.get('newsletter-status/last-error.json');
@@ -598,6 +648,9 @@ export default {
 
     if (req.method === 'GET' && path === '/newsletter') return nlStatus(env);
     if (req.method === 'GET' && path === '/newsletter/list') { try { return await nlList(env, req); } catch (e) { return json({ error: String(e.message || e) }, 502); } }   // lets the site show the sign-up box only once this Worker is live
+    if ((req.method === 'GET' || req.method === 'POST') && path === '/newsletter/confirm') {
+      try { return await nlConfirm(env, req, url); } catch (e) { return nlPage('Something went wrong', '<p>Please go back and try again in a bit.</p>', 502); }
+    }
     if (req.method === 'POST' && path === '/newsletter') {
       try { return await newsletter(env, req); } catch (e) { return json({ error: 'Something went wrong. Please try again.' }, 502); }
     }
