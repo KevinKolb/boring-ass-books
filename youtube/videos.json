@@ -1605,7 +1605,8 @@
    "the-canterville-ghost.mp4": "fr4NMUd3A8U"
   },
   "uploaded_on": "2026-12-28",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-chemical-history-of-a-candle": {
   "computer": "HP_840_G10",
@@ -1960,7 +1961,8 @@
    "the-elements-of-style.mp4": "ttlr3ysMYS8"
   },
   "uploaded_on": "2026-12-28",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
