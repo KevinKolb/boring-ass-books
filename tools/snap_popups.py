@@ -6,8 +6,8 @@ like the book's popup on the home page (/#book/<slug>) and change whenever the p
 So instead of redrawing the popup by hand, this opens the real home page in a headless Chrome, opens
 every book's popup with the site's own openBook(), and saves what it shows into
 tools/popup-snapshots.json. tools/make_share.py then builds each book page from that copy, styled
-with the home page's own stylesheet. People who open a book page go straight on to /#book/<slug>;
-only link previews, search engines and browsers without JavaScript see the copy.
+with the home page's own stylesheet. Since 2026-12-28 people stay on that page too (no jump to
+/#book/<slug>); its buttons open the player, reader and menus on the home page.
 
 The "Book share previews" Action runs this before make_share.py, so any change to index.html
 (or the daily run, when a book's audio arrives) refreshes the copies. Needs:
