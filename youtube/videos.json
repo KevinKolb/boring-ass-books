@@ -1938,6 +1938,28 @@
   "private": true,
   "playlist": true
  },
+ "the-elements-of-style": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-elements-of-style",
+  "ambience": "night_crickets",
+  "files": [
+   "the-elements-of-style.mp4"
+  ],
+  "made": "2026-12-27",
+  "uploaded": false,
+  "paste": {
+   "the-elements-of-style.mp4": {
+    "title": "The Elements of Style by William Strunk Jr. | Full Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-elements-of-style/\nMore sleepy books: https://boringassbooks.com\n\nThe Elements of Style by William Strunk Jr. (1918), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA Cornell professor explains where the commas go, and he is not open to discussion. A short, famous book that is entirely about grammar, so you have about four minutes.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-elements-of-style/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n4:52 Chapter II\n25:29 Chapter III\n1:21:25 Chapter IV\n1:30:17 Chapter V\n2:06:21 Chapter VI\n2:09:55 Chapter VII",
+    "tags": "The Elements of Style, William Strunk Jr., audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, short, classic, language"
+   }
+  },
+  "download": {
+   "the-elements-of-style.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-elements-of-style/the-elements-of-style.mp4",
+   "The-Elements-of-Style.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-elements-of-style/The-Elements-of-Style.jpg"
+  },
+  "thumbnail": "The-Elements-of-Style.jpg"
+ },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-federalist-papers",
