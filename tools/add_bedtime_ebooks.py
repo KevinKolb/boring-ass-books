@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / 'tools'))
 from epub_lib import write_epub
 import bedtime_codes as BC
+import add_listen_qr
 import pypdf
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, Frame
@@ -39,6 +40,7 @@ for b in BOOKS:
         w = pypdf.PdfWriter(clone_from=r)
         w.insert_page(pypdf.PdfReader(io.BytesIO(buf.getvalue())).pages[0], 2)
         w.write(pp)
+    add_listen_qr.screen_pdf(pp, b['t'], sl)   # QR code for the audio version, on the same page (the EPUB gets its own in epub_lib)
     # update sizes shown on the site
     k = html.find('{"t":' + json.dumps(b['t'], ensure_ascii=False) + ',')
     assert k >= 0, b['t']

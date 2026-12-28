@@ -1837,8 +1837,10 @@ def make_pdf(b, ps, path):
 def bedtime_page(title):
     # Bedtime Edition note on its own page (owner's wording A); new books get a code automatically
     import bedtime_codes
-    code = bedtime_codes.ensure(bedtime_codes.slug(title))
-    return [Spacer(1, 150), Paragraph(bedtime_codes.note_html(title, code), BEDTIME_STYLE), PageBreak()]
+    import listen_qr  # the QR code and address of the book's home page, for the audio version
+    slug = bedtime_codes.slug(title); code = bedtime_codes.ensure(slug)
+    return [Spacer(1, 90), Paragraph(bedtime_codes.note_html(title, code), BEDTIME_STYLE), Spacer(1, 30),
+            listen_qr.ListenBlock(title, slug, ('Times-Roman', 'Times-Bold')), PageBreak()]
 
 BEDTIME_STYLE = ParagraphStyle('bed', fontName='Times-Roman', fontSize=12, leading=18, alignment=TA_CENTER)
 

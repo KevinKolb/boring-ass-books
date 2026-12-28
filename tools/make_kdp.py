@@ -48,6 +48,7 @@ BOOKS = {
 }
 
 sys.path.insert(0, str(ROOT / 'tools'))
+import listen_qr
 import bedtime_codes  # every printed book gets a code; new books get one automatically
 BEDTIME_CODES = bedtime_codes.load()
 
@@ -71,6 +72,21 @@ class Blank(Flowable):
     """A page with nothing on it (no running head or number)."""
     def wrap(self, aw, ah): return (0, 0)
     def draw(self): self.canv._blank = True
+
+
+def draw_listen(c, W, H, title, slug, inside, outside):
+    """Page 2 of the book: the QR code and address of the book's home page, for the audio version (listen_qr.py)."""
+    w = W - inside - outside
+    listen_qr.draw(c, outside + w / 2, H - 1.9 * inch, w, title, slug, ('Crimson', 'Crimson-Semi'), size=1.6 * inch)
+
+
+class ListenPage(Blank):
+    """The left-hand page after the Boring Ass Books page. No running head or number."""
+    def __init__(self, title, slug): super().__init__(); self.a = (title, slug)
+    def draw(self):
+        super().draw(); c = self.canv; c.saveState()
+        x, y = c.absolutePosition(0, 0); c.translate(-x, -y)
+        draw_listen(c, TRIM_W, TRIM_H, *self.a, INSIDE, OUTSIDE); c.restoreState()
 
 
 class Doc(BaseDocTemplate):
@@ -119,7 +135,7 @@ def interior(key, out_path, pad_to_even=False):
     toc.dotsMinLevel = 0
     toc.tableStyle = TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('FONTNAME', (0, 0), (-1, -1), 'Crimson'), ('TOPPADDING', (0, 0), (-1, -1), 0), ('BOTTOMPADDING', (0, 0), (-1, -1), 0)])  # default table font is Helvetica (not embedded)
     s = []
-    # front matter (owner's order): Boring Ass Books page, blank verso, title page, copyright page, contents, blank
+    # front matter (owner's order): Boring Ass Books page, QR code for the audio version, title page, copyright page, contents, blank
     nm = ParagraphStyle('nm', parent=center, fontName='Crimson-Semi', fontSize=22, leading=26, spaceAfter=26)
     s += [Spacer(1, 1.6 * inch), Paragraph('This public domain work is brought to you by', ParagraphStyle('n2', parent=center, fontSize=11, spaceAfter=6)), Paragraph('BoringAssBooks.com', nm)]
     code = bedtime_codes.ensure(key, BEDTIME_CODES)
@@ -130,7 +146,7 @@ def interior(key, out_path, pad_to_even=False):
     for label, txt in data.get('ctx', []):
         s.append(Paragraph(f'<b>{label.upper()}.</b> {txt}', small))
     s.append(PageBreak())
-    s += [Blank(), Spacer(1, 1), PageBreak()]
+    s += [ListenPage(m['title'], key), Spacer(1, 1), PageBreak()]
     tp = ParagraphStyle('tp', parent=center, fontName='Crimson-Semi', fontSize=34, leading=38, spaceAfter=10)
     s += [Spacer(1, 1.9 * inch), Paragraph(esc(m['title']).upper(), tp)]
     if m.get('subtitle'): s.append(Paragraph(f'<i>{esc(m["subtitle"])}</i>', ParagraphStyle('st', parent=center, fontSize=14, leading=18, spaceAfter=40)))

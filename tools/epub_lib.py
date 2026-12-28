@@ -65,9 +65,12 @@ def write_epub(path, title, author, items, ctx=(), cover=None, subtitle=None, de
     tp.content = (f'<div class="title"><h1>{esc(title).upper()}</h1>' + (f'<p class="sub">{esc(subtitle)}</p>' if subtitle else '')
                   + f'<p class="c">{esc(author)}</p><p class="c" style="margin-top:4em"><i>Boring Ass Books</i><br/>boringassbooks.com</p></div>')
     tp.add_item(css); bk.add_item(tp); front.append(tp)
+    import listen_qr  # QR code and address of the book's home page, for the audio version
     import bedtime_codes  # every ebook carries the Bedtime Edition note and its code (new books get one automatically)
     bd = epub.EpubHtml(title='Bedtime Edition', file_name='bedtime.xhtml', lang='en')
-    bd.content = f'<div style="margin-top:30%;text-align:center"><p class="c">{bedtime_codes.note_html(title, bedtime_codes.ensure(bedtime_codes.slug(title)))}</p></div>'
+    sl = bedtime_codes.slug(title)
+    bd.content = f'<div style="margin-top:30%;text-align:center"><p class="c">{bedtime_codes.note_html(title, bedtime_codes.ensure(sl))}</p></div>' + listen_qr.epub_html(title, sl)
+    bk.add_item(epub.EpubItem(uid='listen-qr', file_name=listen_qr.PNG_NAME, media_type='image/png', content=listen_qr.png(sl)))
     bd.add_item(css); bk.add_item(bd); front.append(bd)
     ab = epub.EpubHtml(title='About this edition', file_name='about.xhtml', lang='en')
     notes = ''.join(f'<p class="note"><b>{l}.</b> {t}</p>' for l, t in ctx)
