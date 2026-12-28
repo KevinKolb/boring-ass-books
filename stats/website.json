@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:26:04Z",
+ "updated": "2026-12-28T18:27:47Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -130,32 +130,27 @@
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 380,
-   "visits": 160
+   "views": 450,
+   "visits": 150
   },
   {
    "userAgentBrowser": "ChromeMobile",
-   "views": 270,
-   "visits": 130
-  },
-  {
-   "userAgentBrowser": "Edge",
-   "views": 20,
-   "visits": 20
+   "views": 200,
+   "visits": 140
   },
   {
    "userAgentBrowser": "Unknown",
-   "views": 20,
+   "views": 100,
+   "visits": 10
+  },
+  {
+   "userAgentBrowser": "Facebook",
+   "views": 10,
    "visits": 10
   },
   {
    "userAgentBrowser": "MobileSafari",
-   "views": 10,
-   "visits": 0
-  },
-  {
-   "userAgentBrowser": "ChromeDerivative",
-   "views": 20,
+   "views": 30,
    "visits": 0
   }
  ]
