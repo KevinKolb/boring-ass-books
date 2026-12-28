@@ -25508,11 +25508,16 @@
     "r": "audio/the-celtic-twilight/003.mp3",
     "d": 319.214,
     "t": "A Teller of Tales"
+   },
+   {
+    "r": "audio/the-celtic-twilight/004.mp3",
+    "d": 266.089,
+    "t": "Belief and Unbelief"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 7.7,
-  "note": "About 5% of the book is recorded so far (through A Teller of Tales). One more chapter is added every 12 hours."
+  "size_mb": 11.0,
+  "note": "About 7% of the book is recorded so far (through Belief and Unbelief). One more chapter is added every 12 hours."
  }
 }
