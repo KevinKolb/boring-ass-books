@@ -25396,12 +25396,17 @@
     "r": "audio/the-blue-fairy-book/006.mp3",
     "d": 1791.939,
     "t": "The Sleeping Beauty in the Wood"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/007.mp3",
+    "d": 1243.145,
+    "t": "Cinderella, or the Little Glass Slipper"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 132.6,
-  "note": "About 24% of the book is recorded so far (through The Sleeping Beauty in the Wood). One more chapter is added every 12 hours."
+  "size_mb": 147.6,
+  "note": "About 27% of the book is recorded so far (through Cinderella, or the Little Glass Slipper). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
