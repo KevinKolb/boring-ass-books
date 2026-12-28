@@ -25523,11 +25523,16 @@
     "r": "audio/the-celtic-twilight/004.mp3",
     "d": 266.089,
     "t": "Belief and Unbelief"
+   },
+   {
+    "r": "audio/the-celtic-twilight/005.mp3",
+    "d": 184.019,
+    "t": "Mortal Help"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 11.0,
-  "note": "About 7% of the book is recorded so far (through Belief and Unbelief). One more chapter is added every 12 hours."
+  "size_mb": 13.3,
+  "note": "About 8% of the book is recorded so far (through Mortal Help). One more chapter is added every 12 hours."
  }
 }
