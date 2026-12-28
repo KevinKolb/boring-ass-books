@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070b1d">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<title>Your downloads · Boring Ass Books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Where a book bundle's buyer lands after paying (?cs=<Stripe session>) and comes back to with the emailed link (#k=<key>).
+     Talks to the media Worker's /store/ calls (tools/media-worker/worker.js, Store section). Keys are kept on this device in bab_bundles. -->
+<style>
+:root{--bg:#070b1d;--ink:#eceaf7;--mute:#9a9cc0;--gold:#ead3a2;--line:#ffffff20;--card:#0d1430}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a2350,var(--bg));color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--gold)}
+.home{font-family:Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;font-size:18px;opacity:.85}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,6vw,46px);line-height:1.1;margin:36px 0 10px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0 0 6px;font-size:24px}
+p{line-height:1.55}
+.lede{color:var(--mute);font-size:18px;margin:0 0 26px}
+.book{display:flex;gap:20px;align-items:flex-start}
+.book img{width:120px;border-radius:8px;box-shadow:0 10px 30px #0009;flex:none}
+.book>div{flex:1;min-width:0}
+.by{color:var(--mute);margin:0 0 14px}
+.files{display:grid;gap:10px}
+.files a{display:block;padding:13px 16px;border-radius:12px;background:var(--gold);color:#0a0f26;text-decoration:none;font-weight:600}
+.files a span{display:block;font-weight:400;font-size:14px;margin-top:2px}
+.files a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:30px}
+.small{color:var(--mute);font-size:14px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+input[type=email]{flex:1 1 240px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0006;color:var(--ink);font:16px Inter,sans-serif}
+button{border:0;border-radius:12px;padding:13px 18px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--gold);color:#0a0f26}
+button:disabled{opacity:.55;cursor:wait}
+.msg{margin:12px 0 0;min-height:20px;color:var(--gold)}
+.hp{position:absolute;left:-9999px}
+#mine li{margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:460px){.book{flex-direction:column;align-items:stretch}.book img{align-self:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">Boring Ass Books</a>
+  <h1 id="h">Your downloads</h1>
+  <p class="lede" id="lede" aria-live="polite">Opening your book…</p>
+
+  <section class="book" id="book" hidden><img id="cover" alt=""><div><h2 id="t"></h2><p class="by" id="by"></p><div class="files" id="files"></div></div></section>
+
+  <section class="box" id="tips" hidden>
+    <h2>How to use them</h2>
+    <p class="small"><b>Audiobook:</b> it’s a big file, so use Wi-Fi. Play it in any audio app; it has chapter marks for apps that show them.</p>
+    <p class="small"><b>PDF:</b> open it and print, or read it on a computer.</p>
+    <p class="small"><b>EPUB:</b> tap it on a phone or tablet and choose your books app. For a Kindle, upload it at <a href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener">amazon.com/sendtokindle</a>.</p>
+  </section>
+
+  <section class="box" id="mineBox" hidden><h2>Your other books on this device</h2><ul id="mine"></ul></section>
+
+  <section class="box">
+    <h2>Lost your link?</h2>
+    <p class="small">Type the email you used when you paid. We’ll send you a link to every book you bought.</p>
+    <form id="f" novalidate><input type="email" name="e" placeholder="you@example.com" autocomplete="email" aria-label="Your email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Email my links</button></form>
+    <p class="msg" id="m" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+const API="https://media.boringassbooks.com/store/",KEY="bab_bundles";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const file=t=>t.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");   // same names as the files under /get/
+const saved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}};
+const size=n=>n>=1073741824?(n/1073741824).toFixed(1)+" GB":Math.round(n/1048576)+" MB";
+const time=s=>{const m=Math.round(s/60);return m<60?m+" minutes":Math.floor(m/60)+" hr "+(m%60)+" min"};
+function others(now){
+  const list=Object.entries(saved()).filter(([s])=>s!==now);
+  $("mineBox").hidden=!list.length;
+  $("mine").innerHTML=list.map(([s,b])=>`<li><a href="#k=${encodeURIComponent(b.k)}">${esc(b.t)}</a></li>`).join("");
+}
+async function open_(path,paid){
+  $("lede").textContent="Opening your book…";$("book").hidden=$("tips").hidden=true;
+  let r,j;
+  try{r=await fetch(API+path);j=await r.json()}catch(e){$("lede").textContent="We couldn’t reach your downloads. Check your connection and reload this page.";return}
+  if(!r.ok){$("lede").textContent=j.error||"Something went wrong. Please reload this page.";others();return}
+  history.replaceState(null,"","/bundle/#k="+encodeURIComponent(j.k));
+  const all=saved();all[j.slug]={t:j.title,k:j.k};try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
+  $("h").textContent=paid?"Thank you. It’s yours.":"Your downloads";
+  $("lede").textContent=paid?(j.mailed?"We’ve emailed you a link to this page, so you can come back any time.":"Bookmark this page so you can come back any time."):"Everything in your bundle is here.";
+  $("cover").src="/"+j.cover;$("cover").alt="Cover of "+j.title;$("t").textContent=j.title;$("by").textContent=j.author;
+  const g=j.files&&"/get/"+j.files+"/"+file(j.title);
+  $("files").innerHTML=`<a href="${esc(j.audio)}">Audiobook (MP3)<span>${time(j.seconds)}, ${size(j.bytes)}, one file</span></a>`
+    +(g?`<a href="${esc(g)}.pdf" download>Print version (PDF)<span>Made for printing at home</span></a><a href="${esc(g)}.epub" download>eReader version (EPUB)<span>Kindle, Apple Books, Kobo and more</span></a>`:"");
+  $("book").hidden=$("tips").hidden=false;others(j.slug);
+}
+function start(){
+  const cs=new URLSearchParams(location.search).get("cs"),k=new URLSearchParams(location.hash.slice(1)).get("k");
+  if(cs)return open_("claim?cs="+encodeURIComponent(cs),true);
+  if(k)return open_("bundle?k="+encodeURIComponent(k));
+  const n=Object.keys(saved()).length;
+  $("lede").textContent=n?"Pick a book below, or ask for your links by email.":"Open the link in the email we sent you, or ask for a new one here.";others();
+}
+window.addEventListener("hashchange",start);
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;$("m").textContent="Sending…";
+  try{
+    const r=await fetch(API+"find",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:f.e.value,website:f.website.value})}),j=await r.json();
+    $("m").textContent=r.ok?"If you bought a book with that email, your links are on the way. Check your spam folder too.":j.error||"That didn’t work. Please try again.";
+  }catch(x){$("m").textContent="We couldn’t send it. Check your connection and try again."}
+  b.disabled=false;
+});
+start();
+</script>
+</body>
+</html>

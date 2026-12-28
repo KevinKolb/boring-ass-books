@@ -11,6 +11,7 @@
 //   POST /alexa                          Alexa    the "Boring Books" Alexa skill's endpoint (see the Alexa section at the end of this file)
 //   PUT  /put/<r2 key>                   farm     upload; needs  Authorization: Bearer <UPLOAD_SECRET>
 //   /members/...                         membership (join, sign in, status, billing); see the Membership section below
+//   /store/...                           the book bundle (checkout, downloads); see the Store section below
 //   POST /newsletter  {email}            site     newsletter sign-up: emails a confirm link; see the Newsletter section below
 //   GET/POST /newsletter/confirm?k=      public   the page behind that link; its button puts the address on the list
 //   GET  /newsletter/list                admin    subscribers for admin/newsletter.html; needs  Authorization: Bearer <Kevin's GitHub key>
@@ -26,6 +27,8 @@
 //   Variable ALEXA_SKILL_ID optional, the skill's ID (amzn1.ask.skill....): when set, requests from any other skill are refused
 //   Secret   STRIPE_KEY     Stripe restricted key (rk_live_...) for memberships: Checkout Sessions write, Customers read,
 //                           Subscriptions read, Customer portal write. Without it the /members/ calls answer 503 and nothing else changes.
+//   Secret   STORE_KEY      Stripe restricted key (rk_live_... or rk_test_...) for the book bundle: Checkout Sessions write.
+//                           Without it the bundle is off. Separate from STRIPE_KEY, so selling books doesn't switch on paid memberships.
 //   Secret   RESEND_KEY     Resend API key (re_...), sends the sign-in email. Variable MAIL_FROM overrides the sender.
 //   Variable TURNSTILE_SITEKEY and Secret TURNSTILE_SECRET  the bot check on the sign-up forms (Cloudflare > Turnstile). The check is
 //                           on only while both are set; remove either one to switch it off.
@@ -412,6 +415,225 @@ async function membersRoute(env, req, url, path) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Store (2026-12-28): one bundle per book = the whole audiobook as one MP3, plus the PDF and EPUB.
+// Settings come from the repo file tools/store.json (read like the codes above, kept 5 minutes), so the price and the
+// on/off switch never need a redeploy:  {"live": false, "bundle_cents": 499, "mp3_downloads_open": true}
+//   live                  the Buy button shows and real sales are taken (also needs a live-mode STORE_KEY)
+//   mp3_downloads_open    false = the chapter downloads (?dl=1) need a code again; streaming stays open
+// With a test-mode STORE_KEY nothing can be charged; the button then shows only at boringassbooks.com/?storetest#book/<slug>.
+//
+//   GET  /store/ping                 {"on","test","cents","mp3_open"}
+//   GET  /store/buy?b=<slug>         sends the buyer to Stripe Checkout (a plain link, so it works on any page)
+//   GET  /store/claim?cs=<session>   right after paying: the book's files and k, the buyer's lasting download key; emails the link once
+//   GET  /store/bundle?k=            the same, for someone coming back with their link
+//   POST /store/find {email}         emails the links to every bundle bought with that address
+//   GET  /store/audio?k=             the whole audiobook as one MP3 with chapter marks
+// Purchases live in Stripe (Checkout Sessions with metadata kind=bundle), so there is no database.
+const storeConfig = () => fetchJson(CODES_BASE + 'store.json');
+const storeStripe = (env, method, path, params) => stripe({ STRIPE_KEY: env.STORE_KEY }, method, path, params);
+const BUNDLE_PAGE = 'https://boringassbooks.com/bundle/';
+async function storeState(env) {
+  const c = await storeConfig(), cents = Number.isInteger(c.bundle_cents) && c.bundle_cents >= 50 ? c.bundle_cents : 0;
+  const key = env.STORE_KEY || '';
+  return { on: c.live === true && !!cents && /^[rs]k_live_/.test(key), test: !!cents && /^[rs]k_test_/.test(key), cents, mp3_open: c.mp3_downloads_open !== false };
+}
+const bundleBook = async (slug) => (await catalog()).find((b) => b.slug === slug && b.complete) || null;   // only finished recordings are sold
+const paidBundle = (s) => s && s.metadata && s.metadata.kind === 'bundle' && s.status === 'complete' && s.payment_status !== 'unpaid';
+
+async function storeBuy(env, req, url) {
+  const oops = (msg, status) => nlPage('Not available', `<p>${msg}</p><p><a href="${SITE}/">Back to the books</a></p>`, status);
+  if (/bot|crawl|spider|slurp|preview/i.test(req.headers.get('user-agent') || '')) return oops('This page is for people.', 403);
+  const st = await storeState(env);
+  if (!st.on && !(st.test && url.searchParams.has('test'))) return oops('The bundle isn’t for sale yet.', 503);
+  const b = await bundleBook(url.searchParams.get('b'));
+  if (!b) return oops('We couldn’t find that book.', 404);
+  const params = {
+    mode: 'payment',
+    line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: st.cents, tax_behavior: 'exclusive',
+      product_data: { name: `${b.title}: audiobook, PDF and EPUB`, description: 'The whole audiobook as one MP3 (read by an AI voice), a PDF to print and an EPUB for your eReader.',
+        tax_code: 'txcd_10302000', images: [`${SITE}/${encodeURI(b.cover)}`], metadata: { kind: 'bundle', slug: b.slug } } } }],
+    metadata: { kind: 'bundle', slug: b.slug },
+    payment_intent_data: { description: `${b.title} bundle`, metadata: { kind: 'bundle', slug: b.slug } },
+    automatic_tax: { enabled: true },
+    success_url: `${BUNDLE_PAGE}?cs={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${SITE}/#book/${b.slug}`,
+  };
+  let s;
+  try { s = await storeStripe(env, 'POST', 'checkout/sessions', params); }
+  catch (e) {
+    if (!/tax/i.test(e.message)) throw e;      // Stripe Tax not set up on this account: sell without automatic tax
+    delete params.automatic_tax;
+    s = await storeStripe(env, 'POST', 'checkout/sessions', params);
+  }
+  return new Response(null, { status: 303, headers: { location: s.url, 'cache-control': 'no-store' } });
+}
+
+// The buyer's key: a signed "slug|expires|b" string (kind b opens this one book's bundle and nothing else).
+const bundleKey = (env, slug) => sign(env, slug, 'b', 3650);
+async function bundleInfo(env, slug, k, mailed) {
+  const b = await bundleBook(slug);
+  if (!b) return json({ error: 'We couldn’t open that book just now. Please try again in a few minutes.' }, 502);
+  const m = await wholeBook(env, b);
+  const files = (await fetchJson(CODES_BASE + 'stripe_tokens.json'))[slug] || null;
+  return json({ k, slug, mailed, title: b.title, author: b.author, cover: b.cover, files, audio: `${MEDIA_URL}/store/audio?k=${encodeURIComponent(k)}`, bytes: m.total, seconds: Math.round(m.ms / 1000) });
+}
+async function mailBundles(env, email, slugs) {
+  const books = (await Promise.all(slugs.map(bundleBook))).filter(Boolean);
+  if (!books.length) return;
+  const items = await Promise.all(books.map(async (b) => ({ t: b.title, u: `${BUNDLE_PAGE}#k=${await bundleKey(env, b.slug)}` })));
+  const h = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const lead = items.length > 1 ? 'Here are your books. Keep this email: the links open your downloads any time.' : 'Here is your book. Keep this email: the link opens your downloads any time.';
+  const text = `${lead}\n\n${items.map((i) => `${i.t}\n${i.u}`).join('\n\n')}\n\nThe audiobook, the PDF and the EPUB are all there.`;
+  const html = `<div style="font:16px/1.5 Georgia,serif;color:#222;max-width:480px"><p>${lead}</p>${items.map((i) => `<p><b>${h(i.t)}</b><br>
+<a href="${i.u}" style="display:inline-block;margin-top:6px;padding:12px 20px;border-radius:10px;background:#e6c98a;color:#0a0f26;font-weight:bold;text-decoration:none">Open my downloads</a></p>`).join('')}
+<p style="color:#777;font-size:13px">The audiobook, the PDF and the EPUB are all there.</p></div>`;
+  await sendMail(env, email, items.length > 1 ? 'Your books from Boring Ass Books' : `Your book: ${items[0].t}`, text, html);
+}
+async function storeClaim(env, url) {
+  const cs = String(url.searchParams.get('cs') || '');
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(cs)) return json({ error: 'Unknown checkout' }, 400);
+  const s = await storeStripe(env, 'GET', `checkout/sessions/${cs}`);
+  if (!paidBundle(s)) return json({ error: 'That payment isn’t finished yet.' }, 402);
+  const slug = s.metadata.slug, email = cleanEmail(s.customer_details && s.customer_details.email);
+  const mark = `store/mailed/${cs}`;
+  let mailed = !!(email && (await env.MEDIA.head(mark)));
+  if (email && !mailed) {
+    try { await mailBundles(env, email, [slug]); await env.MEDIA.put(mark, ''); mailed = true; } catch (e) { /* the page still shows the downloads; /store/find can send it again */ }
+  }
+  return bundleInfo(env, slug, await bundleKey(env, slug), mailed);
+}
+async function storeOpen(env, url) {
+  const k = url.searchParams.get('k'), who = await verify(env, k, ['b']);
+  return who ? bundleInfo(env, who.email, k) : json({ error: 'That link doesn’t work. Type your email below and we’ll send you a new one.' }, 401);
+}
+async function storeFind(env, req) {
+  const b = await readJson(req);
+  if (b.website) return json({ ok: true });            // hidden field only bots fill in
+  const email = cleanEmail(b.email);
+  if (!email) return json({ error: 'That email address doesn’t look right.' }, 400);
+  if (await overLimit(env, req, email)) return tooMany();
+  const slugs = new Set();
+  for (const e of new Set([String(b.email).trim(), email])) {   // Stripe matches the address exactly as it was typed at checkout
+    const l = await storeStripe(env, 'GET', 'checkout/sessions', { customer_details: { email: e }, status: 'complete', limit: 100 });
+    for (const s of l.data) if (paidBundle(s)) slugs.add(s.metadata.slug);
+  }
+  if (slugs.size) await mailBundles(env, email, [...slugs]);
+  return json({ ok: true });                           // the same answer either way, so nobody can test who bought what
+}
+
+// ── The whole audiobook as one MP3 ──
+// Every chapter is the same format (MPEG-2 layer III, 24 kHz mono, 96 kbps, checked 2026-12-28), so the chapters are joined
+// without re-encoding. Dropped from each chapter: its ID3 tag, and the "Info" frame, which would tell players the book is
+// only as long as that chapter. A new tag goes in front with the title, author, cover and chapter marks. The list of pieces
+// and the tag are worked out once per recording and kept in R2 under store/books/.
+const utf8 = (s) => new TextEncoder().encode(s);
+const join8 = (list) => { const out = new Uint8Array(list.reduce((a, x) => a + x.length, 0)); let p = 0; for (const x of list) { out.set(x, p); p += x.length; } return out; };
+const u32 = (n) => new Uint8Array([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+const id3Frame = (id, ...body) => { const b = join8(body); return join8([utf8(id), u32(b.length), new Uint8Array(2), b]); };
+const id3Text = (id, s) => {                           // ID3v2.3 text: UTF-16 with a byte order mark
+  const b = new Uint8Array(3 + s.length * 2); b[0] = 1; b[1] = 0xff; b[2] = 0xfe;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); b[3 + i * 2] = c & 255; b[4 + i * 2] = c >> 8; }
+  return id3Frame(id, b);
+};
+function id3Tag(book, cover, marks) {
+  const frames = [id3Text('TIT2', book.title), id3Text('TPE1', book.author), id3Text('TALB', book.title), id3Text('TCON', 'Audiobook')];
+  if (cover) frames.push(id3Frame('APIC', new Uint8Array([0]), utf8('image/jpeg\0'), new Uint8Array([3, 0]), cover));
+  const none = u32(0xffffffff), name = (i) => utf8(`c${i}\0`);
+  // A contents list holds at most 255 entries; books with more chapters than that go without marks.
+  if (marks.length > 1 && marks.length <= 255) {
+    frames.push(id3Frame('CTOC', utf8('toc\0'), new Uint8Array([3, marks.length]), ...marks.map((_, i) => name(i))));
+    marks.forEach((m, i) => frames.push(id3Frame('CHAP', name(i), u32(m.from), u32(m.to), none, none, id3Text('TIT2', m.t || `Part ${i + 1}`))));
+  }
+  const body = join8(frames), n = body.length;
+  return join8([utf8('ID3'), new Uint8Array([3, 0, 0, (n >> 21) & 127, (n >> 14) & 127, (n >> 7) & 127, n & 127]), body]);
+}
+async function wholeBook(env, book) {
+  const base = `store/books/${book.slug}-${await sha(JSON.stringify([book.title, book.author, book.cover, book.parts.map((p) => [p.r, p.d])]))}`;
+  const kept = await env.MEDIA.get(`${base}.json`);
+  if (kept) return kept.json();
+  const pieces = [];
+  for (let i = 0; i < book.parts.length; i += 6) {     // Workers allow six open connections at a time
+    pieces.push(...await Promise.all(book.parts.slice(i, i + 6).map(async (p) => {
+      const first = await env.MEDIA.get(p.r, { range: { offset: 0, length: 10 } });
+      if (!first) throw new Error(`missing chapter ${p.r}`);
+      const id3 = new Uint8Array(await first.arrayBuffer());
+      let skip = 0;
+      if (id3[0] === 0x49 && id3[1] === 0x44 && id3[2] === 0x33) skip = 10 + ((id3[6] & 127) << 21 | (id3[7] & 127) << 14 | (id3[8] & 127) << 7 | (id3[9] & 127)) + (id3[5] & 0x10 ? 10 : 0);
+      const f = await r2bytes(env, p.r, skip, 64);
+      if (!(f[0] === 0xff && (f[1] & 0xfe) === 0xf2 && (f[2] >> 4) === 10 && ((f[2] >> 2) & 3) === 1 && (f[3] >> 6) === 3)) throw new Error(`unexpected format in ${p.r}`);
+      if (/Info|Xing/.test(String.fromCharCode(...f))) skip += 288;   // one frame at 96 kbps, 24 kHz
+      return { key: p.r, etag: first.etag, off: skip, size: first.size - skip, t: p.t };
+    })));
+  }
+  let ms = 0;
+  const marks = pieces.map((p) => ({ t: p.t, from: Math.round(ms), to: Math.round(ms += p.size / 12) }));   // 96 kbps = 12 bytes a millisecond
+  let cover = null;
+  try { const r = await fetch(`${SITE}/${encodeURI(book.cover)}`); if (r.ok && /jpe?g/.test(r.headers.get('content-type') || '')) cover = new Uint8Array(await r.arrayBuffer()); } catch (e) { /* no cover */ }
+  const tag = id3Tag(book, cover, marks);
+  const m = { tag: `${base}.tag`, tagSize: tag.length, ms, total: tag.length + pieces.reduce((a, p) => a + p.size, 0), pieces: pieces.map(({ key, etag, off, size }) => ({ key, etag, off, size })) };
+  await env.MEDIA.put(m.tag, tag);
+  await env.MEDIA.put(`${base}.json`, JSON.stringify(m), { httpMetadata: { contentType: 'application/json' } });
+  return m;
+}
+async function storeAudio(env, req, url) {
+  const who = await verify(env, url.searchParams.get('k'), ['b']);
+  if (!who) return json({ error: 'That download link doesn’t work.' }, 403);
+  const book = await bundleBook(who.email);
+  if (!book) return json({ error: 'not found' }, 404);
+  const m = await wholeBook(env, book), total = m.total;
+  const h = new Headers(CORS);
+  h.set('content-type', 'audio/mpeg');
+  h.set('accept-ranges', 'bytes');
+  h.set('cache-control', 'private, no-store');
+  h.set('etag', `"${(await sha(m.tag + total)).slice(0, 16)}"`);
+  h.set('content-disposition', `attachment; filename="${book.title.normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')}.mp3"`);
+  let start = 0, end = total - 1, status = 200;
+  const r = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (r && (r[1] !== '' || r[2] !== '')) {
+    if (r[1] === '') start = Math.max(0, total - parseInt(r[2], 10));
+    else { start = parseInt(r[1], 10); if (r[2] !== '') end = Math.min(parseInt(r[2], 10), total - 1); }
+    if (start >= total || start > end) { h.set('content-range', `bytes */${total}`); return new Response(null, { status: 416, headers: h }); }
+    h.set('content-range', `bytes ${start}-${end}/${total}`);
+    status = 206;
+  }
+  h.set('content-length', String(end - start + 1));
+  if (req.method === 'HEAD') return new Response(null, { status, headers: h });
+  const { readable, writable } = new FixedLengthStream(end - start + 1);
+  (async () => {
+    try {
+      let pos = 0;
+      for (const p of [{ key: m.tag, off: 0, size: m.tagSize }, ...m.pieces]) {
+        const a = Math.max(start, pos), b = Math.min(end + 1, pos + p.size);
+        if (a < b) {
+          const o = await env.MEDIA.get(p.key, { range: { offset: p.off + (a - pos), length: b - a }, ...(p.etag ? { onlyIf: { etagMatches: p.etag } } : {}) });
+          if (!o || !o.body) throw new Error(`changed or missing: ${p.key}`);
+          await o.body.pipeTo(writable, { preventClose: true });
+        }
+        pos += p.size;
+      }
+      await writable.close();
+    } catch (e) { try { await writable.abort(e); } catch (x) { /* the listener hung up */ } }
+  })();
+  return new Response(readable, { status, headers: h });
+}
+async function storeRoute(env, req, url, path) {
+  try {
+    if (path === '/store/ping') return json(await storeState(env));
+    const get = req.method === 'GET';
+    if (get && path === '/store/buy') {
+      try { return await storeBuy(env, req, url); }
+      catch (e) { console.log('store: ' + (e.stack || e)); return nlPage('Something went wrong', '<p>You haven’t been charged. Please go back and try again in a minute.</p>', 502); }
+    }
+    if (!env.STORE_KEY) return json({ error: 'The store isn’t switched on yet.' }, 503);
+    if (get && path === '/store/claim') return await storeClaim(env, url);
+    if (get && path === '/store/bundle') return await storeOpen(env, url);
+    if ((get || req.method === 'HEAD') && path === '/store/audio') return await storeAudio(env, req, url);
+    if (req.method === 'POST' && path === '/store/find') return await storeFind(env, req);
+  } catch (e) { console.log('store: ' + (e.stack || e)); return json({ error: 'Something went wrong. Please try again in a minute.' }, 502); }
+  return json({ error: 'not found' }, 404);
+}
+
+// ---------------------------------------------------------------------------------------------
 // Newsletter (2026-12-13): the sign-up box at the bottom of the home page posts {email} here.
 // Since 2026-12-27 nobody joins until they confirm: the box only sends an email with a signed link (nothing is stored),
 // the link opens /newsletter/confirm, and the button there puts them on the list. It takes a button press because mail
@@ -672,6 +894,7 @@ export default {
 
     if (req.method === 'POST' && path === '/alexa') return alexa(req, env);
 
+    if (path.startsWith('/store/')) return storeRoute(env, req, url, path);
     if (path.startsWith('/members/')) return membersRoute(env, req, url, path);
 
     if (req.method === 'GET' && path === '/newsletter') return nlStatus(env);
@@ -702,7 +925,8 @@ export default {
     m = path.match(/^\/audio\/([a-z0-9-]+)\/([0-9]{3})\.mp3$/);
     if (m) {
       const dl = url.searchParams.get('dl') === '1';
-      if ((dl ? !FREE_DOWNLOADS : !FREE_STREAMING) && !(await allowed(env, m[1], url.searchParams.get('t'))) && !(MEMBERS_DOWNLOAD && env.STRIPE_KEY && (await isMember(env, req, url)))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
+      const open = dl ? FREE_DOWNLOADS && (await storeConfig()).mp3_downloads_open !== false : FREE_STREAMING;   // tools/store.json can close downloads
+      if (!open && !(await allowed(env, m[1], url.searchParams.get('t'))) && !(MEMBERS_DOWNLOAD && env.STRIPE_KEY && (await isMember(env, req, url)))) return json({ error: 'The full audiobook needs the code from your book.' }, 403);
       return serve(env, req, `audio/${m[1]}/${m[2]}.mp3`, 'private, no-store', dl);
     }
 

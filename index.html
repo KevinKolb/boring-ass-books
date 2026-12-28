@@ -413,6 +413,7 @@ header.nav{display:none}
 .dlhero .dlfulltx{color:var(--ink);font-size:.95rem;max-width:320px}.dlhero .dlamb2{font-size:.86rem;color:var(--gold)}
 .dlbig.dlbook svg{margin-left:0;width:44px;height:44px}
 .dlnow{font:800 1.15rem Inter,sans-serif;letter-spacing:.16em;color:var(--ink)}.dlamb{font-size:.88rem;line-height:1.35;color:var(--mute);max-width:280px}.dlmore{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 -16px;padding:10px 16px 12px;border-top:1px solid rgba(255,255,255,.1)}.dlmore:empty{display:none}.dlsm{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;font:600 .85rem Inter,sans-serif;color:var(--mute);text-decoration:none;cursor:pointer}.dlsm svg{width:18px;height:18px}.dlsm b{font-weight:800;color:var(--ink)}.dlsm:hover{color:var(--ink)}.dlsm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.dlsm.dlx{opacity:.55}
+.dbundle{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;border-radius:18px;border:2px solid var(--gold);background:rgba(242,208,140,.07);padding:16px 18px}.dbundle h3{margin:0 0 4px;font:700 1.35rem Fraunces,Georgia,serif;color:var(--ink)}.dbundle p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}.dbundle .dbuy{flex:none;padding:14px 20px;border-radius:12px;background:var(--gold);color:#0a0f26;font:700 1rem Inter,sans-serif;text-decoration:none;text-align:center}.dbundle .dbuy:hover{filter:brightness(1.08)}.dbundle .dbuy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media(max-width:700px){.dbundle{flex-direction:column;align-items:stretch}}
 .dadapt{margin:4px 0 0;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:14px 16px 12px}.dadapt h3{margin:0 0 2px;font-size:1.05rem}.dadapt .dasub{margin:0 0 10px;color:var(--mute);font-size:.85rem}.dagrp{margin:10px 0 0}.dagrp h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}.dalist{display:flex;flex-wrap:wrap;gap:8px}.dalist a{display:inline-flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:.88rem;line-height:1.25}.dalist a:hover{background:rgba(255,255,255,.1);border-color:rgba(242,208,140,.5)}.dalist a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dalist a>svg{flex:none;opacity:.7}.dath{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.dath img{width:100%;height:100%;object-fit:cover;border-radius:8px}.dath svg{width:20px;height:20px}.dadisc{margin:12px 0 0;color:var(--mute);font-size:.75rem}
 .dlrows{display:flex;flex-direction:column;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.03);padding:0 16px;overflow:hidden}
 .dlr{display:flex;align-items:center;gap:14px;margin:0 -16px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);text-decoration:none;color:inherit;cursor:pointer}.dlr:hover{background:rgba(255,255,255,.06)}.dlr:hover .dli{filter:brightness(1.15)}.dlr:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.dlh{display:flex;align-items:center;gap:12px;padding:14px 0 10px;color:var(--ink)}.dlh h3{margin:0;font:700 1.75rem Fraunces,Georgia,serif}.dlcard{cursor:pointer;transition:background .15s,border-color .15s}.dlcard:hover{background:rgba(255,255,255,.07);border-color:var(--gold)}.dlcard:hover .dlbig{filter:brightness(1.08)}
@@ -903,7 +904,7 @@ const YIC={yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>'};
 const mmss=d=>{const m=Math.round((d||0)/60);return m<60?m+" min":Math.floor(m/60)+" hr "+(m%60)+" min"};
 async function ytWays(b){const q=c=>ytd.querySelector(c),H=q("#yth"),sub=q(".ytsub"),OW=q(".owl"),YV=q(".ytv"),MV=q(".mpv"),BK=q(".rdback"),END=q(".ytend");
-const v=b&&b.yt,mp=b&&b.parts?b.parts.filter(p=>p.r):[];
+const v=b&&b.yt,mp=b&&b.parts&&(await storeInfo()).mp3_open!==false?b.parts.filter(p=>p.r):[];
 const show=w=>{OW.hidden=w!=="ow";YV.hidden=w!=="yt";MV.hidden=w!=="mp";BK.hidden=w==="ow"||!b;END.hidden=w==="ow";ytd.querySelector(".ytin").scrollTop=0;ytd.scrollTop=0};
 const yt=()=>{H.textContent=b?"YouTube":"Other ways to listen";q(".ytbig").href=v||YT_CH;q(".ytgo").textContent=v?"Listen on YouTube":"Our YouTube channel";
  sub.textContent=v?b.t+" is also on YouTube.":b?b.t+" isn’t on YouTube yet, but other books are.":"Our books are also on YouTube.";show("yt");setTimeout(()=>q(".ytbig").focus(),30)};
@@ -1103,6 +1104,17 @@ async function showAdapt(i,b){const rows=await adaptFor(b);if(dlg.dataset.i!=Str
     +[...ord].filter(k=>grp[k]).map(k=>`<div class="dagrp"><h4>${K[k]}</h4><div class="dalist">${grp[k].map(([l,q,img,rk])=>`<a href="${esc(u(q))}" target="_blank" rel="sponsored noopener">${th(rk,img)}<span>${esc(l)}</span>${ar}</a>`).join("")}</div></div>`).join("")
     +`<p class="dadisc">As an Amazon Associate, Boring Ass Books earns from qualifying purchases.</p></section>`;
   const box=$("#dbody .dopt");if(box&&!box.querySelector(".dadapt"))box.insertAdjacentHTML("beforeend",h)}
+/* The book bundle: the whole audiobook as one MP3, the PDF and the EPUB, sold through Stripe by the media Worker (its Store section).
+   The card shows only once the Worker says it's on sale; price and on/off are in tools/store.json. With a test key it shows only at /?storetest#book/<slug>.
+   The button is a plain link so it also works on the book pages copied from this popup. */
+let STORE=null;
+const storeTest=/[?&]storetest\b/.test(location.search);
+function storeInfo(){return STORE||(STORE=fetch("https://media.boringassbooks.com/store/ping",{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
+async function showBundle(b){
+  const s=await storeInfo(),t=storeTest&&s.test;if(!s.on&&!t)return;
+  const all=dlg.querySelector(".dall");if(!all||BOOKS[dlg.dataset.i]!==b||dlg.querySelector(".dbundle"))return;
+  all.insertAdjacentHTML("afterend",`<section class="dbundle" aria-labelledby="dbunH"><div><h3 id="dbunH">Keep the whole book</h3><p>The full audiobook as one file, a PDF to print, and an EPUB for your eReader. Audio read by an AI voice.</p></div><a class="dbuy" rel="nofollow" href="https://media.boringassbooks.com/store/buy?b=${slug(b.t)}${t?"&test=1":""}">Get all three, $${(s.cents/100).toFixed(2)}</a></section>`);
+}
 function openBook(i,fmt,noPush){
   const b=BOOKS[i], hl=k=>fmt===k?" hl":"";
   const B=(n,d)=>b.buy&&b.buy[n]?`<a class="alt" href="${esc(b.buy[n])}" target="_blank" rel="noopener">${d}</a>`:"";
@@ -1161,7 +1173,7 @@ function openBook(i,fmt,noPush){
   $("#dbody").innerHTML=`<header class="dhead">${b.cover?`<img src="${cov(b)}" alt="Cover of ${esc(b.t)} by ${esc(b.a)}" onerror="this.onerror=null;this.src='${esc(b.cover)}'">`:""}
     <div class="dtxt"><h2 id="dtitle">${esc(b.t)}${WI("b",b.t,"sup")}</h2><p class="by">${esc(b.a)}${WI("a",b.a,"")} <span aria-hidden="true">&middot;</span> ${yl(b.y)}</p><p class="hook">${esc(b.h)}</p><button type="button" class="bshare" aria-label="Share ${esc(b.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div></header>
     ${dopt}`;
-  dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();showAdapt(i,b);
+  dlg.dataset.i=i;wireScreen(i,b);dlg.showModal();showBundle(b);showAdapt(i,b);
   {const sb=dlg.querySelector(".bshare");if(sb)sb.onclick=()=>window.babShare("https://boringassbooks.com/books/"+slug(b.t)+"/",b.t+" by "+b.a,b.h||"",b.t)}
   if(!noPush&&location.hash!==bookHash(i))history.pushState(null,"",bookHash(i));
   const au=dlg.querySelector("audio");
