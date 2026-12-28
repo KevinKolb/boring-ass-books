@@ -1592,7 +1592,7 @@
    "the-canterville-ghost.mp4"
   ],
   "made": "2026-12-27",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-canterville-ghost.mp4": {
     "title": "The Canterville Ghost by Oscar Wilde | Full Audiobook for Sleep | Brown noise | Black Screen",
@@ -1600,11 +1600,12 @@
     "tags": "The Canterville Ghost, Oscar Wilde, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, ghosts, comedy, short"
    }
   },
-  "download": {
-   "the-canterville-ghost.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-canterville-ghost/the-canterville-ghost.mp4",
-   "The-Canterville-Ghost.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-canterville-ghost/The-Canterville-Ghost.jpg"
+  "thumbnail": "The-Canterville-Ghost.jpg",
+  "youtube_ids": {
+   "the-canterville-ghost.mp4": "fr4NMUd3A8U"
   },
-  "thumbnail": "The-Canterville-Ghost.jpg"
+  "uploaded_on": "2026-12-28",
+  "private": true
  },
  "the-chemical-history-of-a-candle": {
   "computer": "HP_840_G10",
