@@ -25331,12 +25331,17 @@
     "r": "audio/the-blue-fairy-book/005.mp3",
     "d": 346.851,
     "t": "Little Red Riding Hood"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/006.mp3",
+    "d": 1791.939,
+    "t": "The Sleeping Beauty in the Wood"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 111.0,
-  "note": "About 21% of the book is recorded so far (through Little Red Riding Hood). One more chapter is added every 12 hours."
+  "size_mb": 132.6,
+  "note": "About 24% of the book is recorded so far (through The Sleeping Beauty in the Wood). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
