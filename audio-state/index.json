@@ -25030,12 +25030,17 @@
     "r": "audio/the-canterville-ghost/005.mp3",
     "d": 760.75,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/the-canterville-ghost/006.mp3",
+    "d": 772.173,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 61.5,
-  "note": "About 85% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 70.9,
+  "note": "Complete recording."
  },
  "south": {
   "parts": [
