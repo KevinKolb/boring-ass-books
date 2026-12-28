@@ -22,6 +22,7 @@ OUT = os.path.join(ROOT, 'tools', 'popup-snapshots.json')
 GRAB = """async () => {
   const out = {};
   await adaptFor(BOOKS[0]);  // load the Amazon "Other adaptations" list once, so each popup can add it
+  await storeInfo();  // and whether the book bundle is on sale, so its card lands too
   for (let i = 0; i < BOOKS.length; i++) {
     const b = BOOKS[i];
     try {
