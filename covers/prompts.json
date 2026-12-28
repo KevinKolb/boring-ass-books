@@ -938,6 +938,27 @@
    "scene": "Wild violets low in long meadow grass at dusk, seen close, with mist lying over the open field behind them and a violet and rose sky. No people. Palette: violet, gray-green, near-black grass.",
    "src": "new",
    "date": "2026-12-27"
+  },
+  "david-copperfield": {
+   "t": "David Copperfield",
+   "a": "Charles Dickens",
+   "scene": "The white gravestone of David's father, alone in the dark churchyard on a still night, as David remembers it from his childhood, with the stone church tower behind it and, far off at the right, one small window of the house warm with fire and candle. No people. Palette: slate blue, near-black green, one point of amber.",
+   "src": "new",
+   "date": "2026-12-28"
+  },
+  "the-worst-journey-in-the-world": {
+   "t": "The Worst Journey in the World",
+   "a": "Apsley Cherry-Garrard",
+   "scene": "Mount Erebus seen across McMurdo Sound from the sea: the broad, restful, snow-covered volcano with its long, nearly level lines, low ice cliffs at its feet, and flat floes drifting on quiet dark water in the dim blue light of the end of the season. No people and no ship. Palette: deep blue, pale ice blue, slate.",
+   "src": "new",
+   "date": "2026-12-28"
+  },
+  "the-celtic-twilight": {
+   "t": "The Celtic Twilight",
+   "a": "W. B. Yeats",
+   "scene": "Paddy Flynn, the little old man who told Yeats many of the tales, asleep under a hedge at dusk and smiling in his sleep: deeply wrinkled, thin gray hair and short gray beard (the book gives only his age, his size and his wrinkled bright eyes), a worn brown wool coat, his head on his hands in the grass. Palette: violet dusk sky, dark green leaves, warm brown.",
+   "src": "new",
+   "date": "2026-12-28"
   }
  }
 }
