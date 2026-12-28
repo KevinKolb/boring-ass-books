@@ -1584,6 +1584,28 @@
   "private": true,
   "playlist": true
  },
+ "the-canterville-ghost": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-canterville-ghost",
+  "ambience": "brown_noise",
+  "files": [
+   "the-canterville-ghost.mp4"
+  ],
+  "made": "2026-12-27",
+  "uploaded": false,
+  "paste": {
+   "the-canterville-ghost.mp4": {
+    "title": "The Canterville Ghost by Oscar Wilde | Full Audiobook for Sleep | Brown noise | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-canterville-ghost/\nMore sleepy books: https://boringassbooks.com\n\nThe Canterville Ghost by Oscar Wilde (1887), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA ghost with three hundred years of experience tries to scare an American family, who offer him oil for his chains. He becomes very tired, and so will you.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-canterville-ghost/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter I\n13:20 Chapter II\n23:41 Chapter III\n43:35 Chapter IV\n58:15 Chapter V\n1:12:03 Chapter VI\n1:24:44 Chapter VII",
+    "tags": "The Canterville Ghost, Oscar Wilde, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, ghosts, comedy, short"
+   }
+  },
+  "download": {
+   "the-canterville-ghost.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-canterville-ghost/the-canterville-ghost.mp4",
+   "The-Canterville-Ghost.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-canterville-ghost/The-Canterville-Ghost.jpg"
+  },
+  "thumbnail": "The-Canterville-Ghost.jpg"
+ },
  "the-chemical-history-of-a-candle": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-chemical-history-of-a-candle",
