@@ -1947,7 +1947,7 @@
    "the-elements-of-style.mp4"
   ],
   "made": "2026-12-27",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-elements-of-style.mp4": {
     "title": "The Elements of Style by William Strunk Jr. | Full Audiobook for Sleep | Night crickets",
@@ -1955,11 +1955,12 @@
     "tags": "The Elements of Style, William Strunk Jr., audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, short, classic, language"
    }
   },
-  "download": {
-   "the-elements-of-style.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-elements-of-style/the-elements-of-style.mp4",
-   "The-Elements-of-Style.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-elements-of-style/The-Elements-of-Style.jpg"
+  "thumbnail": "The-Elements-of-Style.jpg",
+  "youtube_ids": {
+   "the-elements-of-style.mp4": "ttlr3ysMYS8"
   },
-  "thumbnail": "The-Elements-of-Style.jpg"
+  "uploaded_on": "2026-12-28",
+  "private": true
  },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
