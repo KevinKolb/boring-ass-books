@@ -25446,5 +25446,18 @@
   "sd": 300,
   "size_mb": 7.5,
   "note": "About 1% of the book is recorded so far (through Preface). One more chapter is added every 12 hours."
+ },
+ "the-celtic-twilight": {
+  "parts": [
+   {
+    "r": "audio/the-celtic-twilight/000.mp3",
+    "d": 26.785,
+    "t": "Time Drops in Decay"
+   }
+  ],
+  "sample": true,
+  "sd": 27,
+  "size_mb": 0.4,
+  "note": "About 1% of the book is recorded so far (through Time Drops in Decay). One more chapter is added every 12 hours."
  }
 }
