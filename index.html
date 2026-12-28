@@ -1287,6 +1287,10 @@ function routeBook(){
 }
 window.addEventListener("popstate",routeBook);
 routeBook();
+/* A book page (/books/<slug>/) sends its other buttons here as /?do=<data-act>#book/<slug>: press that button in the popup once the audio list is in. */
+(function(){const q=new URLSearchParams(location.search),a=q.get("do");if(!/^[a-z]+$/.test(a||""))return;
+  q.delete("do");const s=q.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);
+  const t0=Date.now(),go=()=>{if(!audioLoaded&&Date.now()-t0<4000){setTimeout(go,60);return}const x=dlg.open&&dlg.querySelector('[data-act="'+a+'"]');if(x)x.click()};go()})();
 /* Audio published by the scheduled task (tools/audio_sync.py) is listed in audio-state/index.json. */
 /* Paid audio: an entry whose parts carry an R2 key (r) is sold. Everyone gets the free 5-minute sample; a buyer's code (kept in this browser, set by a link like /?audio=<book>&t=<code>) unlocks the full chapters through the media gate. Entries whose parts carry a plain path (u) still play as before. */
 const MEDIA="https://media.boringassbooks.com";

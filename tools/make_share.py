@@ -5,9 +5,10 @@ For each book in BOOKS (index.html) this writes two files into books/<slug>/:
   share.jpg    1200 x 630 social card: the cover on its own art, title, author, year,
                the one-line description, and the site's name, tagline and address.
   index.html   the book's page at https://boringassbooks.com/books/<slug>/: Open Graph / X card
-               tags for link previews, plus a readable page with a Listen button into the
-               book popup (/#book/<slug>). Link previews and search engines can't read a #hash
-               URL, so this page is the link the Share button hands out and what Google lists.
+               tags for link previews, plus a full page people can use: a copy of the book's popup
+               whose buttons open the player and reader on the home page. Link previews and search
+               engines can't read a #hash URL, so this page is the link the Share button hands out
+               and what Google lists.
 
 Safe to run any time: files are only rewritten when they change. A GitHub Action
 (.github/workflows/share-previews.yml) runs it on every push that adds or edits a book,
@@ -61,12 +62,14 @@ def snapshots():
 
 
 def site_css():
-    """The home page's own stylesheet, so a book page looks exactly like the popup and follows its changes."""
+    """The home page's own stylesheet, so a book page looks like the popup and follows its changes.
+    On a book page the popup is the page itself (<main id="dlg">), not a dialog."""
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    return re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+    return re.search(r'<style>(.*?)</style>', s, re.S).group(1).replace('dialog#dlg', '#dlg')
 
 
-# Where each popup button goes from a book page (the home page runs these in place).
+# Where each popup button goes from a book page. Listen and Read have their own address; any other
+# button (say "Other ways to read") opens the home page with ?do=<button>, which presses it there.
 ACT_TO = {'listenfull': 'listen', 'listen': 'listen', 'sample': 'listen', 'read': 'read'}
 
 
@@ -79,14 +82,35 @@ def popup_html(snap, sl):
         tag = m.group(0)
         act = re.search(r'data-act="([^"]*)"', tag)
         if act and 'href="#"' in tag:
-            tag = tag.replace('href="#"', f'href="/#{ACT_TO.get(act.group(1), "book")}/{sl}"')
+            tag = tag.replace('href="#"', f'href="{act_url(act.group(1), sl)}"').replace(' role="button"', '')
+        elif act and act.group(1) == 'ytways':  # a plain YouTube link without the script; the same menu as the popup here
+            tag = re.sub(r'href="[^"]*"', f'href="{act_url("ytways", sl)}"', tag).replace(' role="button"', '')
         return tag
+    h = re.sub(r'(<a class="wk [^>]*>)W</a>', r'\1</a>', h)  # drawn by CSS, so the heading reads "Frankenstein", not "FrankensteinW"
+    h = re.sub(r'<h2 id="dtitle">(.*?)</h2>', r'<h1 id="dtitle">\1</h1>', h, count=1, flags=re.S)
     return re.sub(r'<a\b[^>]*>', fix, h)
 
 
-POPUP_CSS = """dialog#dlg[open]{position:relative;inset:auto;display:block;margin:32px auto;max-height:none;overflow:visible;z-index:1}
-@media(max-width:700px){dialog#dlg[open]{margin:0;height:auto;max-height:none;min-height:100vh;min-height:100dvh}}
-a.dx{display:grid;place-items:center;text-decoration:none}
+def analytics():
+    """The home page's visitor counter: people stay on book pages, so their visits have to count here."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"<script[^>]*static\.cloudflareinsights\.com[^>]*></script>", s)
+    return m.group(0) if m else ''
+
+
+def act_url(act, sl):
+    return f'/#{ACT_TO[act]}/{sl}' if act in ACT_TO else f'/?do={act}#book/{sl}'
+
+
+POPUP_CSS = """#dlg{position:relative;inset:auto;display:block;margin:8px auto 40px;max-height:none;overflow:visible;z-index:1}
+@media(max-width:700px){#dlg{margin:0;height:auto;max-height:none}}
+.bnav{display:flex;align-items:center;justify-content:space-between;width:min(900px,calc(100vw - 48px));height:64px;margin:0 auto}
+.bnav a{color:var(--mute);text-decoration:none;font-size:.92rem;padding:10px 0}.bnav a:hover{color:var(--ink)}
+.bnav .bhome{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:1rem}.bnav b{color:var(--gold);font-weight:600}.bnav img{height:30px;width:auto}
+@media(max-width:700px){.bnav{width:auto;padding:0 18px}}
+a.wk:empty::before{content:"W"}
+.dhead h1{font:700 2.3rem/1.1 Fraunces,Georgia,serif;letter-spacing:normal;margin:0 0 8px;color:#fff6e0}
+@media(max-width:700px){.dhead{padding-right:18px}.dhead h1{font-size:1.5rem}}
 .bx{padding:8px 36px 30px;color:#cfd3dc}
 .bx section{padding:22px 0 6px;border-top:1px solid var(--line);margin-top:16px}
 .bx h2{font:700 1.35rem/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:#fff6e0}
@@ -99,6 +123,27 @@ a.dx{display:grid;place-items:center;text-decoration:none}
 .bx .grid small{display:block;color:var(--gold);margin:3px 0}.bx .grid p{margin:0;color:var(--mute);font-size:.84rem;line-height:1.4}
 .bx .about{color:var(--mute);font-size:.85rem}
 @media(max-width:700px){.bx{padding:6px 18px 28px}}"""
+
+# The little that a book page does itself: Share, taps anywhere on a Listen/Read card, and any popup
+# button that isn't a link (pressed on the home page through ?do=, like the links above).
+PAGE_JS = """<script>
+(function(){
+const box=document.getElementById("dbody"),sl="%s",share=box.querySelector(".bshare");
+if(share)share.addEventListener("click",async()=>{
+  const url=document.querySelector("link[rel=canonical]").href,label=share.querySelector("span");
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.querySelector('meta[property="og:title"]').content,url}).catch(()=>{});return}
+  try{await navigator.clipboard.writeText(url);label.textContent="Link copied"}catch(e){prompt("Copy this link:",url)}
+  setTimeout(()=>{label.textContent="Share"},2500);
+});
+box.addEventListener("click",e=>{
+  const act=e.target.closest("button[data-act]");
+  if(act){location.href="/?do="+encodeURIComponent(act.dataset.act)+"#book/"+sl;return}
+  if(e.target.closest("a,button"))return;
+  const card=e.target.closest(".dlcard"),big=card&&card.querySelector("a.dlbig");
+  if(big)big.click();
+});
+})();
+</script>"""
 
 
 def fraunces(size, wght=700, opsz=None):
@@ -241,9 +286,9 @@ def page(b, sl, img_bytes, rec=None):
     """The book's page. Published books get a real page that search engines and AI assistants can read
     (Kevin, 2026-12-11: help people find the site on Google), with a big Listen button into the player.
     Books not on the site yet keep the old tiny page: noindex, and straight on to /#book/<slug>.
-    Kevin (2026-12-17): people go straight on to the book's popup (/#book/<slug>) on every book page; what
-    link previews, search engines and browsers without JavaScript see is a copy of that popup
-    (tools/snap_popups.py), with the chapter list and related books under it."""
+    Kevin (2026-12-28): the page of a published book stays put, for people and Google alike. It used to jump
+    to the home page popup (2026-12-17), which can keep a page out of search results. It is still a copy of
+    that popup (tools/snap_popups.py), with the chapter list and related books under it."""
     rec = seo.audio() if rec is None else rec
     e = lambda s: html.escape(s, quote=True)
     url = f'{SITE}/books/{sl}/'
@@ -343,7 +388,6 @@ def page(b, sl, img_bytes, rec=None):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>location.replace("/#book/{sl}")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Made by tools/make_share.py from the home page's popup (tools/snap_popups.py). Edit those, not this file. -->
 <title>{e(title)}</title>
@@ -356,8 +400,11 @@ def page(b, sl, img_bytes, rec=None):
 {POPUP_CSS}</style>
 </head>
 <body>
-<dialog id="dlg" open aria-labelledby="dtitle"><a class="dx" href="/" aria-label="All books">&times;</a><div id="dbody">{popup_html(snap, sl)}
-<div class="bx">{chapters}{shelf}{more_html}{about}</div></div></dialog>
+<nav class="bnav" aria-label="Site"><a class="bhome" href="/"><img src="/assets/logo.png" alt="" width="30" height="30"><span>Boring Ass <b>Books</b></span></a><a href="/books/">All books</a></nav>
+<main id="dlg" aria-labelledby="dtitle"><div id="dbody">{popup_html(snap, sl)}
+<div class="bx">{chapters}{shelf}{more_html}{about}</div></div></main>
+{PAGE_JS % sl}
+{analytics()}
 </body>
 </html>
 '''
