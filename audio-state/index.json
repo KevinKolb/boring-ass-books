@@ -25432,12 +25432,17 @@
     "r": "audio/david-copperfield/001.mp3",
     "d": 154.435,
     "t": "Preface to the Charles Dickens Edition"
+   },
+   {
+    "r": "audio/david-copperfield/002.mp3",
+    "d": 2339.543,
+    "t": "Chapter 1"
    }
   ],
   "sample": true,
   "sd": 154,
-  "size_mb": 3.8,
-  "note": "About 1% of the book is recorded so far (through Preface to the Charles Dickens Edition). One more chapter is added every 12 hours."
+  "size_mb": 31.9,
+  "note": "About 2% of the book is recorded so far (through Chapter 1). One more chapter is added every 12 hours."
  },
  "the-worst-journey-in-the-world": {
   "parts": [
