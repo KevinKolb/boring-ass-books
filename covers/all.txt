@@ -785,3 +785,21 @@ Create ONE standalone book cover image: painterly realistic book cover art, 2:3 
 
 Book: The Poems of Emily Dickinson by Emily Dickinson.
 Scene: Wild violets low in long meadow grass at dusk, seen close, with mist lying over the open field behind them and a violet and rose sky. No people. Palette: violet, gray-green, near-black grass.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: David Copperfield by Charles Dickens.
+Scene: The white gravestone of David's father, alone in the dark churchyard on a still night, as David remembers it from his childhood, with the stone church tower behind it and, far off at the right, one small window of the house warm with fire and candle. No people. Palette: slate blue, near-black green, one point of amber.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Worst Journey in the World by Apsley Cherry-Garrard.
+Scene: Mount Erebus seen across McMurdo Sound from the sea: the broad, restful, snow-covered volcano with its long, nearly level lines, low ice cliffs at its feet, and flat floes drifting on quiet dark water in the dim blue light of the end of the season. No people and no ship. Palette: deep blue, pale ice blue, slate.
+
+======================================================================
+Create ONE standalone book cover image: painterly realistic book cover art, 2:3 portrait, 1024x1536. Depict characters and places ONLY as described below, which follows the original book's text. Do not use or imitate any film, TV, cartoon, stage or later illustrated version, famous artwork, or any other interpretation, and do not add details that aren't given. Give every person the exact age, build, face and hair described; do not default to a generic handsome or beautiful face. Leave the top quarter as calm, uncluttered sky or background and the bottom eighth darker and simple, for title and author text added later. Calm, cinematic, night and dusk tones. No text, letters or watermarks.
+
+Book: The Celtic Twilight by W. B. Yeats.
+Scene: Paddy Flynn, the little old man who told Yeats many of the tales, asleep under a hedge at dusk and smiling in his sleep: deeply wrinkled, thin gray hair and short gray beard (the book gives only his age, his size and his wrinkled bright eyes), a worn brown wool coat, his head on his hands in the grass. Palette: violet dusk sky, dark green leaves, warm brown.

@@ -1,18 +1,5 @@
 [
  {
-  "t": "David Copperfield",
-  "a": "Charles Dickens",
-  "slug": "david-copperfield",
-  "info": "1850. Novel",
-  "pitch": "A boy is born, is sent to a bad school, washes bottles, walks to Dover, and slowly grows up into a novelist. Mr. Micawber is sure something will turn up, and at this length something always does.",
-  "src": "https://raw.githubusercontent.com/GITenberg/David-Copperfield_766/master/766.txt",
-  "scene": "",
-  "date": "2026-12-27",
-  "status": "approved",
-  "text": "covers/texts/david-copperfield.txt",
-  "art": "covers/waiting/david-copperfield.jpg"
- },
- {
   "t": "The Thirty-Nine Steps",
   "a": "John Buchan",
   "slug": "the-thirty-nine-steps",
@@ -37,32 +24,6 @@
   "status": "rejected",
   "text": "covers/texts/the-country-of-the-pointed-firs.txt",
   "art": "covers/waiting/the-country-of-the-pointed-firs.jpg"
- },
- {
-  "t": "The Worst Journey in the World",
-  "a": "Apsley Cherry-Garrard",
-  "slug": "the-worst-journey-in-the-world",
-  "info": "1922. Antarctic travel",
-  "pitch": "Three men walk through the dark of an Antarctic winter, in the worst cold they have ever met, to collect some penguin eggs. It is best read from under several blankets.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Worst-Journey-in-the-World--13-Antarctic-1910-1913_14363/master/14363.txt",
-  "scene": "",
-  "date": "2026-12-27",
-  "status": "approved",
-  "text": "covers/texts/the-worst-journey-in-the-world.txt",
-  "art": "covers/waiting/the-worst-journey-in-the-world.jpg"
- },
- {
-  "t": "The Celtic Twilight",
-  "a": "W. B. Yeats",
-  "slug": "the-celtic-twilight",
-  "info": "1893, enlarged 1902. Irish folklore",
-  "pitch": "Yeats goes around the west of Ireland asking people about ghosts and faeries, and writes down what they say. Everybody knows somebody who was taken, and they are all very calm about it.",
-  "src": "https://raw.githubusercontent.com/GITenberg/The-Celtic-Twilight_10459/master/10459.txt",
-  "scene": "",
-  "date": "2026-12-27",
-  "status": "approved",
-  "text": "covers/texts/the-celtic-twilight.txt",
-  "art": "covers/waiting/the-celtic-twilight.jpg"
  },
  {
   "t": "The Outermost House",

@@ -319,4 +319,7 @@ CONTEXT = {
  'My Man Jeeves': [('Published 1919', [('United States', 'The amendment that banned alcohol was ratified in January 1919.'), ('Britain', 'Lady Astor took her seat in December 1919, the first woman to sit in the House of Commons.')])],
  'The Blue Fairy Book': [('Published 1889', [('France', 'The Eiffel Tower opened in Paris in 1889.'), ('United States', 'North Dakota, South Dakota, Montana and Washington all became states in November 1889.')])],
  'The Poems of Emily Dickinson': [('Published 1890 to 1896', [('United States', 'Idaho and Wyoming became states in July 1890.'), ('Greece', 'The first modern Olympic Games were held in Athens in April 1896.')])],
+ 'David Copperfield': [('Published 1850', [('United States', 'California became a state in September 1850.'), ('Britain', 'Tennyson was made Poet Laureate in November 1850, the month the last part came out.')])],
+ 'The Worst Journey in the World': [('Published 1922', [('Egypt', 'Howard Carter found the tomb of Tutankhamun in November 1922.'), ('Britain', 'The BBC was formed in October 1922 and began daily broadcasts in November.')])],
+ 'The Celtic Twilight': [('Published 1893', [('United States', 'The first Ferris wheel turned at the World\u2019s Fair in Chicago in 1893.')]), ('Enlarged 1902', [('Britain', 'Edward VII was crowned in August 1902, after an operation on his appendix put it off by six weeks.')])],
 }
