@@ -25455,12 +25455,17 @@
     "r": "audio/the-worst-journey-in-the-world/001.mp3",
     "d": 3378.611,
     "t": "Introduction"
+   },
+   {
+    "r": "audio/the-worst-journey-in-the-world/002.mp3",
+    "d": 3239.933,
+    "t": "Introduction (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 48.1,
-  "note": "About 3% of the book is recorded so far (through Introduction). One more chapter is added every 12 hours."
+  "size_mb": 87.1,
+  "note": "About 5% of the book is recorded so far (through Introduction (continued)). One more chapter is added every 12 hours."
  },
  "the-celtic-twilight": {
   "parts": [
