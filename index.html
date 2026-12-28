@@ -188,6 +188,16 @@ header.nav{display:none}
 .library-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.library .meta{display:none}.library .search{margin-top:24px}
 /* Library spacing: one 24px rhythm. chips -> sort row -> grid. (.meta is hidden, so the sort row owns the gap above the grid.) */.filters{margin:24px 0 24px;gap:10px 8px}.sortbar{margin:0 0 24px}.morewrap{text-align:center;margin:34px 0 8px}.morebtn{font:600 .95rem Inter,system-ui,sans-serif;padding:12px 28px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}.morebtn:hover{background:var(--gold);color:#101722}.morebtn[hidden]{display:none}
 .nowshow{display:inline-block;margin-top:6px;font:500 .85rem Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}.nowshow:hover{border-color:var(--gold)}.nowshow[hidden]{display:none}
+/* Keep listening row (top of the library, only for people with a book in progress) */
+.kl{padding-top:24px}.kl h2{font:500 1.35rem Fraunces,Georgia,serif;margin:0 0 12px}
+.klrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.klc{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .3s,background .3s}
+.klc:hover{border-color:rgba(143,155,255,.45);background:rgba(255,255,255,.065)}.klc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.klc img{flex:none;width:52px;height:78px;border-radius:6px;object-fit:cover}
+.klt{flex:1;min-width:0}.klt b,.klt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.klt b{font:700 1.02rem/1.25 Fraunces,Georgia,serif}.klt span{color:var(--mute);font-size:.82rem;margin-top:3px}
+.klt i{display:block;height:3px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.klt i::after{content:"";display:block;height:100%;width:var(--p);background:var(--gold)}
+.klp{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0a0f26}.klp svg{width:20px;height:20px}
+@media(max-width:900px){.klrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:3px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.klrow::-webkit-scrollbar{display:none}.klc{flex:0 0 min(300px,86%);scroll-snap-align:start}.klc:only-child{flex-basis:100%}}
 
 /* ---------- Audiobook listener ---------- */
 #ply{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#070b1d;color:#e9e4d6;overflow:hidden}
@@ -452,6 +462,7 @@ fetch("https://media.boringassbooks.com/members/ping").then(function(r){return r
 </div></section>
 
 <section class="library" id="library"><div class="wrap">
+  <section class="kl" id="kl" aria-labelledby="klh" hidden><h2 id="klh">Keep listening</h2><div class="klrow" id="klrow"></div></section>
   <h2 class="library-title">Tonight&rsquo;s Reading</h2>
   <label class="search">
     <span class="sr" style="position:absolute;left:-9999px">Search books</span>
@@ -835,7 +846,22 @@ function pSync(){
   ply.querySelector("#pcur").textContent=fmtT(c);ply.querySelector("#pdur").textContent=fmtT(d);pSpdNote();
 }
 function pBtn(){const pl=!PA.paused;const b=ply.querySelector("#pplay");b.innerHTML=pl?IC.pause:IC.play;b.setAttribute("aria-label",pl?"Pause":"Play")}
-function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)))}catch(e){}}}
+function pSave(){const c=pCur();if(P.slug&&isFinite(c)&&c>1){try{localStorage.setItem("bab_apos_"+P.slug,String(Math.floor(c)));const l=klSeen();l[P.slug]=Date.now();localStorage.setItem("bab_alast",JSON.stringify(l))}catch(e){}}}
+/* "Keep listening" row on the home page: the 3 books played most recently that have a saved place (bab_apos_<slug>). bab_alast remembers when each was last played. One tap opens the player and picks up at that spot. */
+function klSeen(){try{const l=JSON.parse(localStorage.getItem("bab_alast"));return l&&typeof l==="object"?l:{}}catch(e){return{}}}
+function klRender(){
+  const seen=klSeen(),L=[];
+  if(audioLoaded)BOOKS.forEach((b,i)=>{
+    if(!live(b)||!b.parts||!b.parts.length)return;
+    const sl=slug(b.t),tot=b.parts.reduce((s,x)=>s+x.d,0);let at=0;try{at=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}
+    if(at<30||at>=tot-30)return; // barely started, or as good as finished
+    let k=0,o=0;while(k<b.parts.length-1&&at>=o+b.parts[k].d)o+=b.parts[k++].d;
+    L.push({b,i,at,tot,ch:b.parts[k].t||"",when:seen[sl]||0})});
+  L.sort((x,y)=>y.when-x.when||popRank(x.b)-popRank(y.b));
+  $("#klrow").innerHTML=L.slice(0,3).map(({b,i,at,tot,ch})=>`<button type="button" class="klc" data-id="${i}" aria-label="Keep listening to ${esc(b.t)}, ${esc(ch?ch+", ":"")}${mmss(tot-at)} left"><img src="${esc(b.cover).replace("-cover-with-words.jpg","-thumb.jpg")}${CV}" alt="" width="52" height="78" decoding="async"><span class="klt"><b>${esc(b.t)}</b><span>${ch?esc(ch):esc(b.a)}</span><span>${mmss(tot-at)} left</span><i style="--p:${(at/tot*100).toFixed(1)}%"></i></span><span class="klp" aria-hidden="true">${IC.play}</span></button>`).join("");
+  $("#kl").hidden=!L.length;
+}
+$("#klrow").addEventListener("click",e=>{const c=e.target.closest(".klc");if(c)openPlayer(+c.dataset.id,false,true)});
 /* Play counter: tells the media Worker (POST /play) once per book per page load when a book starts playing, and again after 10 and 30 minutes actually listened. No cookies. Devices with the admin GitHub key saved (Kevin's) aren't counted; localStorage bab_noplay=1 also turns it off. Numbers show on admin/stats.html. */
 const PC={sent:{},sec:{},last:{}};
 function pcSend(sl,e){const k=sl+"|"+e;if(!sl||PC.sent[k])return;PC.sent[k]=1;try{if(localStorage.getItem("bab_gh")||localStorage.getItem("bab_noplay"))return}catch(x){}try{navigator.sendBeacon(MEDIA+"/play?b="+encodeURIComponent(sl)+"&e="+e)}catch(x){}}
@@ -995,7 +1021,8 @@ function pSpdNote(){
 try{P.spd=+localStorage.getItem("bab_speed")||1}catch(e){}
 pSpeed(P.spd,false);
 ["loadedmetadata","play"].forEach(ev=>PA.addEventListener(ev,()=>{if(PA.playbackRate!==P.spd||PA.defaultPlaybackRate!==P.spd)pSpeed(P.spd,false);else pSpdNote()}));
-function openPlayer(i,noPush){
+/* go: start playing straight away (only from a tap, or browsers refuse). */
+function openPlayer(i,noPush,go){
   const b=BOOKS[i];if(!b.files.mp3)return;
   const sl=slug(b.t);
   if(dlg.open){window.__keepHash=true;dlg.close();window.__keepHash=false}
@@ -1010,15 +1037,15 @@ function openPlayer(i,noPush){
   if(P.slug!==sl){
     PA.pause();slpClear();slp.mins=0;ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));slpLabel("fades out and stops");
     P.slug=sl;P.i=i;P.pi=0;P.off=0;PA.src=url(b,"mp3");
-    PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&p<pTot()-5)pGo(p,false);pSync()},{once:true});
+    PA.addEventListener("loadedmetadata",()=>{let p=0;try{p=+localStorage.getItem("bab_apos_"+sl)||0}catch(e){}if(p>1&&p<pTot()-5)pGo(p,!!go);pSync()},{once:true});
     PA.load();
   }
-  P.i=i;pBtn();pSync();pSpeed(P.spd,false);if(!FREE_LISTEN&&b.audioPaid&&!b.hasFull)pCap();else{const c=ply.querySelector("#pcap");if(c)c.hidden=true}
+  P.i=i;if(go){const q=PA.play();if(q&&q.catch)q.catch(()=>{})}pBtn();pSync();pSpeed(P.spd,false);if(!FREE_LISTEN&&b.audioPaid&&!b.hasFull)pCap();else{const c=ply.querySelector("#pcap");if(c)c.hidden=true}
 }
 function closePlayer(fromPop){
   if(ply.hidden)return;
   retFmt="listen";
-  pSave();PA.pause();amb.want=false;ambStop(false);slpClear();slp.mins=0;ply.hidden=true;document.documentElement.style.overflow="";
+  pSave();PA.pause();klRender();amb.want=false;ambStop(false);slpClear();slp.mins=0;ply.hidden=true;document.documentElement.style.overflow="";
   ply.querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sl==="0"));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#070b1d";
   if(!fromPop){if(history.state&&history.state.p)history.back();else{history.replaceState(null,"","#book/"+P.slug);routeBook()}}
@@ -1251,7 +1278,7 @@ function routeBook(){
   if(rm){const ri=BOOKS.findIndex(b=>slug(b.t)===decodeURIComponent(rm[1]));if(ri>=0&&live(BOOKS[ri])){openReader(ri,true);return}}
   else if(!rdr.hidden)closeReader(true);
   const m=location.hash.match(/^#book\/(.+)$/);
-  if(!m){if(dlg.open){dlg.close()}return}
+  if(!m){retFmt=null;if(dlg.open){dlg.close()}return}
   const i=BOOKS.findIndex(b=>slug(b.t)===decodeURIComponent(m[1]));
   if(i<0||!live(BOOKS[i])){if(dlg.open)dlg.close();return}
   if(dlg.open&&dlg.dataset.i==i)return;
@@ -1272,7 +1299,7 @@ const first=FREE_LISTEN&&Object.values(m).find(a=>a&&a.parts&&a.parts.length&&a.
 return (first?fetch(MEDIA+"/"+first.parts[0].r,{method:"HEAD"}).then(r=>r.ok,()=>false):Promise.resolve(false)).then(open=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
 if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!full;b.hasFull=full;b.parts=full?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+(tok?"?t="+encodeURIComponent(tok):"")})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
 else b.parts=a.parts;
-b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;heroCheck();if(!ch)render();if(ch){render();
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;heroCheck();klRender();if(!ch)render();if(ch){render();
 /* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
 if(!ply.hidden&&PA.paused)P.slug="";/* player opened before the list arrived: reload it with the right audio */
 if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
