@@ -149,6 +149,7 @@ form .btn{margin-top:10px}.msg{margin-top:12px;color:var(--gold);min-height:24px
 <main id="oops" hidden><a class="home" href="/">&larr; Boring Ass Books</a><p class="name">The Sleep Book Club</p><h1>We can&rsquo;t find the book.</h1><p class="lede">Check your connection and try again.</p><div class="stack"><button class="btn go" type="button" onclick="location.reload()">Try again</button></div></main>
 
 <audio id="pa" preload="none" playsinline></audio>
+<script src="/assets/botcheck.js"></script>
 <script>
 (function(){
 "use strict";
@@ -159,16 +160,18 @@ const q=new URLSearchParams(location.search);
 /* ---------- The door ---------- */
 if(q.get("from")==="nightcap"){ls.set("bab_club","1");q.delete("from");var opened=true;const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:""))}
 if(opened||ls.get("bab_club")||ls.get("bab_nl"))start();else $("door").hidden=false;
+const chk=$("door").hidden?null:fetch(MEDIA+"/newsletter").then(r=>r.json()).then(j=>window.babCheck&&babCheck($("join"),j.turnstile)).catch(()=>null);
 $("join").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.target,m=$("joinmsg"),b=f.querySelector("button"),email=f.email.value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="That email doesn’t look right.";f.email.focus();return}
   b.disabled=true;m.textContent="Fluffing a pillow…";
   try{
-    const r=await fetch(MEDIA+"/newsletter",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email,website:f.website.value,from:"/club/"})});
+    const c=await chk,turnstile=c?await c.token():"";
+    const r=await fetch(MEDIA+"/newsletter",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email,turnstile,website:f.website.value,from:"/club/"})});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((r.status===400||r.status===429)&&j.error||"");
     if(j.confirm){m.textContent="Almost there. Check your email and tap the button to confirm. It opens the club.";f.reset();b.disabled=false;return}
     ls.set("bab_nl","1");ls.set("bab_club","1");$("door").hidden=true;scrollTo(0,0);start();
-  }catch(err){m.textContent=err.message&&!/fetch|load|network/i.test(err.message)?err.message:"Couldn’t sign you up just now. Please try again in a bit."}
+  }catch(err){m.textContent=err.message&&!/fetch|\bload|network/i.test(err.message)?err.message:"Couldn’t sign you up just now. Please try again in a bit."}
   b.disabled=false;
 });
 
