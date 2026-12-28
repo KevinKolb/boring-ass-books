@@ -35,7 +35,7 @@ jobs:
       - if: steps.any.outputs.go
         run: |
           sudo apt-get install -y -qq fonts-liberation >/dev/null
-          pip install -q pillow==13.0.0 ebooklib
+          pip install -q pillow==13.0.0 ebooklib reportlab
       - name: Apply covers
         if: steps.any.outputs.go
         run: |
