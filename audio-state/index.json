@@ -25202,12 +25202,17 @@
     "r": "audio/the-elements-of-style/005.mp3",
     "d": 214.237,
     "t": "Chapter VI"
+   },
+   {
+    "r": "audio/the-elements-of-style/006.mp3",
+    "d": 556.377,
+    "t": "Chapter VII"
    }
   ],
   "sample": true,
   "sd": 292,
-  "size_mb": 94.2,
-  "note": "About 94% of the book is recorded so far (through Chapter VI). One more chapter is added every 12 hours."
+  "size_mb": 101.0,
+  "note": "Complete recording."
  },
  "a-tale-of-two-cities": {
   "parts": [
