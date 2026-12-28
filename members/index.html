@@ -105,6 +105,7 @@ form button{margin-top:0}
     <div class="msg" id="supMsg" role="status"></div>
   </section>
 </main>
+<script src="/assets/botcheck.js"></script>
 <script>
 const API = "https://media.boringassbooks.com/members/";
 const KEY = "bab_member_s";
@@ -119,7 +120,7 @@ async function call(path, opts = {}) {
 const authed = (s, extra = {}) => ({ ...extra, headers: { ...(extra.headers || {}), authorization: "Bearer " + s } });
 const post = (body) => ({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-let me = null;
+let me = null, chk = null;
 
 function show(st) {
   me = st;
@@ -151,7 +152,7 @@ async function start() {
     }
     const s = localStorage.getItem(KEY);
     if (s) show(await call("me", authed(s)));
-    else await call("ping");             // the Worker isn't updated yet: say so instead of a broken form
+    else { const p = await call("ping"); chk = window.babCheck && babCheck($("joinForm"), p.turnstile); }   // the Worker isn't updated yet: say so instead of a broken form
   } catch (e) {
     if (e.status === 401) localStorage.removeItem(KEY);
     if (e.status === 404 || e.status === 503) { $("joinForm").querySelector("button").disabled = true; say($("joinMsg"), "Memberships open very soon. Please check back in a little while."); return; }
@@ -166,7 +167,8 @@ $("joinForm").addEventListener("submit", async (ev) => {
   const btn = ev.target.querySelector("button"); btn.disabled = true;
   say($("joinMsg"), "Sending your link\u2026");
   try {
-    await call("register", post({ email, newsletter: $("wantsNl").checked, website: ev.target.website.value, from: document.referrer ? new URL(document.referrer).pathname : "" }));
+    const turnstile = chk ? await chk.token() : "";
+    await call("register", post({ email, turnstile, newsletter: $("wantsNl").checked, website: ev.target.website.value, from: document.referrer ? new URL(document.referrer).pathname : "" }));
     say($("joinMsg"), "Check your email and tap the link to finish. It works for 24 hours.");
   } catch (e) { say($("joinMsg"), e.message, true); }
   btn.disabled = false;

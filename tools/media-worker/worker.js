@@ -27,6 +27,8 @@
 //   Secret   STRIPE_KEY     Stripe restricted key (rk_live_...) for memberships: Checkout Sessions write, Customers read,
 //                           Subscriptions read, Customer portal write. Without it the /members/ calls answer 503 and nothing else changes.
 //   Secret   RESEND_KEY     Resend API key (re_...), sends the sign-in email. Variable MAIL_FROM overrides the sender.
+//   Variable TURNSTILE_SITEKEY and Secret TURNSTILE_SECRET  the bot check on the sign-up forms (Cloudflare > Turnstile). The check is
+//                           on only while both are set; remove either one to switch it off.
 //   Secret   SIGN_SECRET    long random text that signs sign-in links (STRIPE_KEY is used if missing)
 // Uploads over 100 MB are refused by Cloudflare's free plan; one chapter is at most about 40 minutes (30 MB).
 
@@ -156,6 +158,29 @@ async function overLimit(env, req, email) {
   if (old.length) await env.MEDIA.delete(old);
   return false;
 }
+// Bot check (Cloudflare Turnstile, 2026-12-28), done before the limits so bots can't use up the day's emails.
+// Off until both settings exist. If Cloudflare can't answer, or our secret is wrong, people are let through (the limits
+// above still hold) and the problem shows at GET /newsletter, so a setup mistake never shuts real readers out.
+const botKey = (env) => (String(env.TURNSTILE_SECRET || '').trim() && String(env.TURNSTILE_SITEKEY || '').trim()) || null;
+async function looksLikeBot(env, req, b) {
+  if (!botKey(env)) return false;
+  const response = String(b.turnstile || '');
+  if (!response || response.length > 2048) return true;
+  let j;
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({ secret: String(env.TURNSTILE_SECRET).trim(), response, remoteip: req.headers.get('cf-connecting-ip') || undefined }),
+    });
+    j = await r.json();
+  } catch (e) { j = { 'error-codes': ['internal-error'] }; }
+  if (j.success) return false;
+  const ours = (j['error-codes'] || []).filter((c) => ['internal-error', 'missing-input-secret', 'invalid-input-secret'].includes(c));
+  if (!ours.length) return true;
+  await nlError(env, 'bot check: ' + ours.join(', '));
+  return false;
+}
+const botNo = () => json({ error: 'The bot check didn\u2019t go through. Please reload this page and try again.' }, 400);
 const tooMany = () => json({ error: 'Too many tries for today. Please try again tomorrow.' }, 429);
 
 async function readJson(req) { try { return await req.json(); } catch (e) { return {}; } }
@@ -320,6 +345,7 @@ async function register(env, req) {
   if (b.website) return json({ ok: true });            // hidden field only bots fill in
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  if (await looksLikeBot(env, req, b)) return botNo();
   if (await overLimit(env, req, email)) return tooMany();
   const had = await getAccount(env, email);
   await saveAccount(env, email, (a) => { a.wantsNewsletter = !!b.newsletter; if (!a.from) a.from = String(b.from || '').slice(0, 60); });
@@ -342,6 +368,7 @@ async function memberSignin(env, req) {
   const b = await readJson(req);
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email address doesn\u2019t look right.' }, 400);
+  if (await looksLikeBot(env, req, b)) return botNo();
   if (await overLimit(env, req, email)) return tooMany();
   const had = await getAccount(env, email);
   await sendLink(env, email, !(had && had.confirmed));
@@ -371,7 +398,7 @@ async function billing(env, req, url) {
 }
 async function membersRoute(env, req, url, path) {
   try {
-    if (path === '/members/ping') return json({ ok: true, support: !!env.STRIPE_KEY });   // lets the site show member links only once this Worker is live
+    if (path === '/members/ping') return json({ ok: true, support: !!env.STRIPE_KEY, turnstile: botKey(env) });   // lets the site show member links only once this Worker is live
     if (req.method === 'POST' && path === '/members/register') return await register(env, req);
     if (req.method === 'POST' && path === '/members/signin') return await memberSignin(env, req);
     if (req.method === 'GET' && path === '/members/me') return await me(env, req, url);
@@ -399,6 +426,7 @@ async function newsletter(env, req) {
   if (b.website) return json({ ok: true });            // hidden field only bots fill in
   const email = cleanEmail(b.email);
   if (!email) return json({ error: 'That email doesn\u2019t look right.' }, 400);
+  if (await looksLikeBot(env, req, b)) return botNo();
   if (await overLimit(env, req, email)) return tooMany();
   const from = String(b.from || '').slice(0, 60);
   const link = `${new URL(req.url).origin}/newsletter/confirm?k=${encodeURIComponent(await sign(env, email, 'n', 7))}&from=${encodeURIComponent(from)}`;
@@ -506,7 +534,7 @@ async function nlList(env, req) {
 }
 async function nlStatus(env) {
   const o = await env.MEDIA.get('newsletter-status/last-error.json');
-  return json({ ok: true, resend: !!env.RESEND_KEY, cfEmailBinding: !!(env.EMAIL && env.EMAIL.send),
+  return json({ ok: true, turnstile: botKey(env), resend: !!env.RESEND_KEY, cfEmailBinding: !!(env.EMAIL && env.EMAIL.send),
     from: env.MAIL_FROM || 'Boring Ass Books <books@boringassbooks.com>', lastError: o ? await o.json().catch(() => null) : null });
 }
 

@@ -1434,12 +1434,13 @@ window.__heroShow=function(k,s){var HS=window.__HS||{};if(!HS[k])return;var t=wi
 </script>
 <style>#heBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:99999;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#101726;border:1px solid #e0c68a;border-radius:12px;padding:10px 12px;color:#e9e4d6;font:600 .85rem Inter,sans-serif;box-shadow:0 8px 30px #000a;width:max-content;max-width:calc(100vw - 20px)}#heBar .heRow{display:inline-flex;gap:6px;align-items:center}#heBar button,#heBar select{font:600 .85rem Inter,sans-serif;background:#e0c68a;color:#0a0f26;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}#heBar select{background:#222a3d;color:#e9e4d6;max-width:9.5rem}#heBar input[type=range]{width:120px;accent-color:#e0c68a}#heType{color:#e0c68a}#heMsg{font-weight:400;color:#aab0c8}#heHelp{flex-basis:100%;font-weight:400;color:#8a90a8;font-size:.75rem}</style>
 
+<script src="assets/botcheck.js"></script>
 <script>
-(function(){const f=document.getElementById('nlf');if(!f)return;fetch('https://media.boringassbooks.com/newsletter').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok)document.getElementById('newsletter').hidden=false}).catch(()=>{});const m=document.getElementById('nlmsg');
+(function(){const f=document.getElementById('nlf');if(!f)return;let chk;fetch('https://media.boringassbooks.com/newsletter').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){chk=window.babCheck&&babCheck(f,j.turnstile);document.getElementById('newsletter').hidden=false}}).catch(()=>{});const m=document.getElementById('nlmsg');
 f.addEventListener('submit',async e=>{e.preventDefault();const email=f.email.value.trim();
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.className='nlmsg';m.textContent='That email doesn\u2019t look right.';f.email.focus();return}
 const b=f.querySelector('button');b.disabled=true;m.className='nlmsg';m.textContent='Signing you up\u2026';
-try{const r=await fetch('https://media.boringassbooks.com/newsletter',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,website:f.website.value,from:location.pathname+location.search})});
+try{const turnstile=chk?await chk.token():'';const r=await fetch('https://media.boringassbooks.com/newsletter',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,turnstile,website:f.website.value,from:location.pathname+location.search})});
 const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((r.status===400||r.status===429)&&j.error||'');
 m.className='nlmsg ok';if(j.confirm){m.textContent='Almost there. Check your email and tap the button to confirm.';f.reset();return}
 m.innerHTML='You\u2019re on the list, and in the club. <a href="/club/?from=nightcap">Open the Sleep Book Club</a>';f.reset();try{localStorage.setItem('bab_nl','1')}catch(_){}}
