@@ -180,6 +180,16 @@ header.nav{display:none}
 .library-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.library .meta{display:none}.library .search{margin-top:24px}
 /* Library spacing: one 24px rhythm. chips -> sort row -> grid. (.meta is hidden, so the sort row owns the gap above the grid.) */.filters{margin:24px 0 24px;gap:10px 8px}.sortbar{margin:0 0 24px}.morewrap{text-align:center;margin:34px 0 8px}.morebtn{font:600 .95rem Inter,system-ui,sans-serif;padding:12px 28px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}.morebtn:hover{background:var(--gold);color:#101722}.morebtn[hidden]{display:none}
 .nowshow{display:inline-block;margin-top:6px;font:500 .85rem Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}.nowshow:hover{border-color:var(--gold)}.nowshow[hidden]{display:none}
+/* Keep listening row (top of the library, only for people with a book in progress) */
+.kl{padding-top:24px}.kl h2{font:500 1.35rem Fraunces,Georgia,serif;margin:0 0 12px}
+.klrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.klc{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .3s,background .3s}
+.klc:hover{border-color:rgba(143,155,255,.45);background:rgba(255,255,255,.065)}.klc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.klc img{flex:none;width:52px;height:78px;border-radius:6px;object-fit:cover}
+.klt{flex:1;min-width:0}.klt b,.klt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.klt b{font:700 1.02rem/1.25 Fraunces,Georgia,serif}.klt span{color:var(--mute);font-size:.82rem;margin-top:3px}
+.klt i{display:block;height:3px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.klt i::after{content:"";display:block;height:100%;width:var(--p);background:var(--gold)}
+.klp{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0a0f26}.klp svg{width:20px;height:20px}
+@media(max-width:900px){.klrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:3px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.klrow::-webkit-scrollbar{display:none}.klc{flex:0 0 min(300px,86%);scroll-snap-align:start}.klc:only-child{flex-basis:100%}}
 
 /* ---------- Audiobook listener ---------- */
 #ply{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#070b1d;color:#e9e4d6;overflow:hidden}
