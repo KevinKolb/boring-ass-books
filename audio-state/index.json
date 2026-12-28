@@ -25493,11 +25493,16 @@
     "r": "audio/the-celtic-twilight/002.mp3",
     "d": 200.691,
     "t": "This Book"
+   },
+   {
+    "r": "audio/the-celtic-twilight/003.mp3",
+    "d": 319.214,
+    "t": "A Teller of Tales"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 3.8,
-  "note": "About 4% of the book is recorded so far (through This Book). One more chapter is added every 12 hours."
+  "size_mb": 7.7,
+  "note": "About 5% of the book is recorded so far (through A Teller of Tales). One more chapter is added every 12 hours."
  }
 }
