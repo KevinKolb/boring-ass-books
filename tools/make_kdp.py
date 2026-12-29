@@ -47,6 +47,13 @@ BOOKS = {
     ),
 }
 
+# Printed on the page facing the start of the book (otherwise blank, so page count and spine don't change).
+LANGUAGE_NOTES = {
+    'the-worst-journey-in-the-world':
+        'This book was first published in 1922, and its language is of its time. Some words in it, including the name of '
+        'the ship’s cat, are offensive today. They are printed here as the author wrote them.',
+}
+
 sys.path.insert(0, str(ROOT / 'tools'))
 import listen_qr
 import bedtime_codes  # every printed book gets a code; new books get one automatically
@@ -154,7 +161,11 @@ def interior(key, out_path, pad_to_even=False):
     s += [Spacer(1, 3.4 * inch), Paragraph(f'<i>{esc(m["title"])}</i> is in the public domain. This edition is brought to you by BoringAssBooks.com.', small),
           Spacer(1, 8), Paragraph('Printed in the United States by Amazon KDP', small), PageBreak()]
     s += [Paragraph('Contents', ParagraphStyle('contents', parent=head, spaceBefore=30, spaceAfter=18)), toc, PageBreak()]
-    s += [Blank(), Spacer(1, 1), PageBreak()]
+    s += [Blank(), Spacer(1, 1)]
+    if key in LANGUAGE_NOTES:
+        s += [Spacer(1, 2.6 * inch), Paragraph('A note on the language', ParagraphStyle('ln', parent=center, fontName='Crimson-Semi', fontSize=14, leading=18, spaceAfter=10)),
+              Paragraph(LANGUAGE_NOTES[key], ParagraphStyle('lt', parent=center, fontSize=11, leading=15.5))]
+    s.append(PageBreak())
     first_head = True
     nxt_first = False
     for kind, t in data['items']:

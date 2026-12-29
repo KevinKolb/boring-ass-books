@@ -35,6 +35,21 @@ def cover_file():
     im = Image.open('cover_raw.jpg').convert('RGB'); im.thumbnail((600, 900)); im.save('cover.jpg', quality=88)
     return 'cover.jpg'
 
+# Words the narrator does not say: the voice drops out for a moment and picks up after them. The printed and on-screen
+# text keeps them. (Kevin, 2026-12-29: the ship's cat in The Worst Journey in the World.)
+SILENT = {'the-worst-journey-in-the-world': r"\bniggers?\b(?:['\u2019]s?)?"}
+DROP_OUT = 0.6   # seconds of silence in place of the word
+
+def spoken_pieces(s):
+    """The sentence cut at every silent word; None marks a drop out."""
+    if slug not in SILENT: return [s]
+    out = []
+    for i, part in enumerate(re.split(SILENT[slug], s, flags=re.I)):
+        if i: out.append(None)
+        part = part.strip(' ,') if i else part.strip()
+        if re.search(r'\w', part): out.append(part)
+    return out
+
 def worker(shard, n, items, outdir):
     import numpy as np, soundfile as sf, onnxruntime as ort
     from kokoro_onnx import Kokoro
@@ -44,11 +59,16 @@ def worker(shard, n, items, outdir):
     for i, (pi, s) in enumerate(items):
         f = f'{outdir}/{i:04d}_{pi}.wav'
         if i % n != shard or os.path.exists(f): continue
-        try:
-            a, _ = k.create(s, voice='af_nicole', speed=1.0, lang='en-us')
-        except ValueError:                         # nothing speakable, e.g. a divider line of dashes or asterisks
-            a = np.zeros(int(SR * 0.3), dtype=np.float32)
-        sf.write(f, a, SR); print(shard, i, len(items), flush=True)
+        sound = []
+        for piece in spoken_pieces(s):
+            if piece is None:
+                sound.append(np.zeros(int(SR * DROP_OUT), dtype=np.float32)); continue
+            try:
+                a, _ = k.create(piece, voice='af_nicole', speed=1.0, lang='en-us')
+            except ValueError:                     # nothing speakable, e.g. a divider line of dashes or asterisks
+                a = np.zeros(int(SR * 0.3), dtype=np.float32)
+            sound.append(a)
+        sf.write(f, np.concatenate(sound), SR); print(shard, i, len(items), flush=True)
 
 
 MAX_WORDS = 6000   # safety cap: a chapter longer than this is recorded in more than one run ("continued")
