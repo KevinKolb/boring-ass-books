@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:34:33Z",
+ "updated": "2026-12-29T06:34:11Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -72,8 +72,8 @@
  "pages": [
   {
    "requestPath": "/",
-   "views": 720,
-   "visits": 320
+   "views": 600,
+   "visits": 400
   }
  ],
  "referrers": [
