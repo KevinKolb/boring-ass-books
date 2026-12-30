@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:30:35Z",
+ "updated": "2026-12-30T15:26:03Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -72,20 +72,25 @@
    "date": "2026-12-29",
    "views": 10,
    "visits": 0
+  },
+  {
+   "date": "2026-12-30",
+   "views": 10,
+   "visits": 10
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 730,
-   "visits": 320
+   "views": 740,
+   "visits": 330
   }
  ],
  "referrers": [
   {
    "refererHost": "",
-   "views": 310,
-   "visits": 310
+   "views": 320,
+   "visits": 320
   },
   {
    "refererHost": "www.facebook.com",
@@ -105,6 +110,11 @@
    "visits": 300
   },
   {
+   "countryName": "AU",
+   "views": 20,
+   "visits": 10
+  },
+  {
    "countryName": "DK",
    "views": 10,
    "visits": 10
@@ -115,17 +125,23 @@
    "visits": 10
   },
   {
-   "countryName": "AU",
-   "views": 10,
-   "visits": 0
-  },
-  {
    "countryName": "SE",
    "views": 10,
    "visits": 0
   }
  ],
- "devices": [],
+ "devices": [
+  {
+   "deviceType": "desktop",
+   "views": 460,
+   "visits": 200
+  },
+  {
+   "deviceType": "mobile",
+   "views": 280,
+   "visits": 130
+  }
+ ],
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
@@ -143,14 +159,14 @@
    "visits": 20
   },
   {
-   "userAgentBrowser": "Unknown",
+   "userAgentBrowser": "Safari",
    "views": 20,
    "visits": 10
   },
   {
-   "userAgentBrowser": "Safari",
-   "views": 10,
-   "visits": 0
+   "userAgentBrowser": "Unknown",
+   "views": 20,
+   "visits": 10
   },
   {
    "userAgentBrowser": "MobileSafari",
