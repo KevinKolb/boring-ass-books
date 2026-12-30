@@ -2694,6 +2694,28 @@
   "private": true,
   "playlist": true
  },
+ "the-poems-of-emily-dickinson": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-poems-of-emily-dickinson",
+  "ambience": "brown_noise",
+  "files": [
+   "the-poems-of-emily-dickinson.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "the-poems-of-emily-dickinson.mp4": {
+    "title": "The Poems of Emily Dickinson by Emily Dickinson | Full Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-poems-of-emily-dickinson/\nMore sleepy books: https://boringassbooks.com\n\nThe Poems of Emily Dickinson by Emily Dickinson (1890), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nHundreds of tiny poems about bees, snow, sunsets and the afterlife, by a woman who hardly ever left the house. Most are over before you can roll over.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-poems-of-emily-dickinson/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface to the First Series\n6:41 This Is My Letter to the World\n7:08 First Series: Life\n22:26 First Series: Love\n35:39 First Series: Nature\n56:32 First Series: Time and Eternity\n1:20:00 Preface to the Second Series\n1:30:14 Second Series: Life\n2:04:47 Second Series: Love\n2:16:27 Second Series: Nature\n2:55:26 Second Series: Time and Eternity\n3:23:34 Preface to the Third Series\n3:26:20 Third Series: Life\n3:53:40 Third Series: Love\n4:05:19 Third Series: Nature\n4:23:45 Third Series: Time and Eternity",
+    "tags": "The Poems of Emily Dickinson, Emily Dickinson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, poetry, nature, classic"
+   }
+  },
+  "download": {
+   "the-poems-of-emily-dickinson.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-poems-of-emily-dickinson/the-poems-of-emily-dickinson.mp4",
+   "The-Poems-of-Emily-Dickinson.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-poems-of-emily-dickinson/The-Poems-of-Emily-Dickinson.jpg"
+  },
+  "thumbnail": "The-Poems-of-Emily-Dickinson.jpg"
+ },
  "the-prince": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\the-prince",
