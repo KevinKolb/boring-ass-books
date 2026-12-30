@@ -24696,12 +24696,17 @@
     "r": "audio/the-enchanted-april/010.mp3",
     "d": 1485.323,
     "t": "Chapter 11"
+   },
+   {
+    "r": "audio/the-enchanted-april/011.mp3",
+    "d": 2300.375,
+    "t": "Chapter 12"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 236.8,
-  "note": "About 46% of the book is recorded so far (through Chapter 11). One more chapter is added every 12 hours."
+  "size_mb": 264.5,
+  "note": "About 54% of the book is recorded so far (through Chapter 12). One more chapter is added every 12 hours."
  },
  "aesop-s-fables": {
   "parts": [
