@@ -25461,12 +25461,17 @@
     "r": "audio/the-blue-fairy-book/007.mp3",
     "d": 1243.145,
     "t": "Cinderella, or the Little Glass Slipper"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/008.mp3",
+    "d": 2586.793,
+    "t": "Aladdin and the Wonderful Lamp"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 147.6,
-  "note": "About 27% of the book is recorded so far (through Cinderella, or the Little Glass Slipper). One more chapter is added every 12 hours."
+  "size_mb": 178.7,
+  "note": "About 28% of the book is recorded so far (through Aladdin and the Wonderful Lamp). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
