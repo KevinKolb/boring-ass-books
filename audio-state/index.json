@@ -24827,12 +24827,17 @@
     "r": "audio/the-man-who-was-thursday/009.mp3",
     "d": 2701.198,
     "t": "Chapter IX"
+   },
+   {
+    "r": "audio/the-man-who-was-thursday/010.mp3",
+    "d": 2822.475,
+    "t": "Chapter X"
    }
   ],
   "sample": true,
   "sd": 267,
-  "size_mb": 207.5,
-  "note": "About 53% of the book is recorded so far (through Chapter IX). One more chapter is added every 12 hours."
+  "size_mb": 241.5,
+  "note": "About 62% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
  },
  "spoon-river-anthology": {
   "parts": [
