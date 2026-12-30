@@ -25478,12 +25478,17 @@
     "r": "audio/my-man-jeeves/010.mp3",
     "d": 2983.234,
     "t": "The Aunt and the Sluggard"
+   },
+   {
+    "r": "audio/my-man-jeeves/011.mp3",
+    "d": 1550.575,
+    "t": "The Aunt and the Sluggard (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 287.1,
-  "note": "About 95% of the book is recorded so far (through The Aunt and the Sluggard). One more chapter is added every 12 hours."
+  "size_mb": 305.8,
+  "note": "Complete recording."
  },
  "the-blue-fairy-book": {
   "parts": [
