@@ -24890,12 +24890,17 @@
     "r": "audio/spoon-river-anthology/010.mp3",
     "d": 2187.132,
     "t": "Epitaphs 181 to 209"
+   },
+   {
+    "r": "audio/spoon-river-anthology/011.mp3",
+    "d": 1158.093,
+    "t": "The Spooniad"
    }
   ],
   "sample": true,
   "sd": 162,
-  "size_mb": 176.8,
-  "note": "About 97% of the book is recorded so far (through Epitaphs 181 to 209). One more chapter is added every 12 hours."
+  "size_mb": 190.8,
+  "note": "Complete recording."
  },
  "life-on-the-mississippi": {
   "parts": [
