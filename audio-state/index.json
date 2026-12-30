@@ -25668,11 +25668,16 @@
     "r": "audio/the-celtic-twilight/007.mp3",
     "d": 996.595,
     "t": "Village Ghosts"
+   },
+   {
+    "r": "audio/the-celtic-twilight/008.mp3",
+    "d": 1221.361,
+    "t": "\u201cDust Hath Closed Helen\u2019s Eye\u201d"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 32.9,
-  "note": "About 15% of the book is recorded so far (through Village Ghosts). One more chapter is added every 12 hours."
+  "size_mb": 47.6,
+  "note": "About 23% of the book is recorded so far (through \u201cDust Hath Closed Helen\u2019s Eye\u201d). One more chapter is added every 12 hours."
  }
 }
