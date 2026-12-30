@@ -2446,6 +2446,28 @@
   "private": true,
   "playlist": true
  },
+ "the-lost-world": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-lost-world",
+  "ambience": "fan",
+  "files": [
+   "the-lost-world.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "the-lost-world.mp4": {
+    "title": "The Lost World by Sir Arthur Conan Doyle | Full Audiobook for Sleep | Fan | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-lost-world/\nMore sleepy books: https://boringassbooks.com\n\nThe Lost World by Sir Arthur Conan Doyle (1912), read slowly by a quiet voice with fan softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA very loud professor insists there are dinosaurs on a plateau in South America, and four men go to check. There are, but first comes a long, soothing trip up the Amazon.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-lost-world/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Foreword\n0:43 Chapter I\n17:57 Chapter II\n39:03 Chapter III\n59:50 Chapter IV\n1:47:24 Chapter V\n2:27:00 Chapter VI\n2:55:55 Chapter VII\n3:26:42 Chapter VIII\n4:06:06 Chapter IX\n5:15:36 Chapter X\n5:58:19 Chapter XI\n6:46:06 Chapter XII\n7:33:25 Chapter XIII\n8:18:03 Chapter XIV\n9:02:59 Chapter XV\n9:53:21 Chapter XVI",
+    "tags": "The Lost World, Sir Arthur Conan Doyle, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, adventure, science fiction, jungle"
+   }
+  },
+  "download": {
+   "the-lost-world.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-lost-world/the-lost-world.mp4",
+   "The-Lost-World.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-lost-world/The-Lost-World.jpg"
+  },
+  "thumbnail": "The-Lost-World.jpg"
+ },
  "the-moonstone": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-moonstone",
