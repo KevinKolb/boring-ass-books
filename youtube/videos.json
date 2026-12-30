@@ -2468,6 +2468,28 @@
   },
   "thumbnail": "The-Lost-World.jpg"
  },
+ "the-man-who-was-thursday": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-man-who-was-thursday",
+  "ambience": "brown_noise",
+  "files": [
+   "the-man-who-was-thursday.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "the-man-who-was-thursday.mp4": {
+    "title": "The Man Who Was Thursday by G. K. Chesterton | Full Audiobook for Sleep | Brown noise | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-man-who-was-thursday/\nMore sleepy books: https://boringassbooks.com\n\nThe Man Who Was Thursday by G. K. Chesterton (1908), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA poet turned policeman joins a secret council of anarchists who are all named after days of the week. It gets stranger from there, politely, like a dream you are already having.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-man-who-was-thursday/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Dedication\n4:27 Chapter I\n35:37 Chapter II\n1:00:26 Chapter III\n1:33:28 Chapter IV\n2:04:04 Chapter V\n2:31:22 Chapter VI\n2:56:48 Chapter VII\n3:24:28 Chapter VIII\n4:01:22 Chapter IX\n4:46:23 Chapter X\n5:33:26 Chapter XI\n5:59:15 Chapter XII\n6:45:47 Chapter XIII\n7:19:58 Chapter XIV\n7:54:34 Chapter XV",
+    "tags": "The Man Who Was Thursday, G. K. Chesterton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, mystery, satire, detectives"
+   }
+  },
+  "download": {
+   "the-man-who-was-thursday.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-man-who-was-thursday/the-man-who-was-thursday.mp4",
+   "The-Man-Who-Was-Thursday.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-man-who-was-thursday/The-Man-Who-Was-Thursday.jpg"
+  },
+  "thumbnail": "The-Man-Who-Was-Thursday.jpg"
+ },
  "the-moonstone": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-moonstone",
