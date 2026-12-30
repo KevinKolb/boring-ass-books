@@ -25473,12 +25473,17 @@
     "r": "audio/my-man-jeeves/009.mp3",
     "d": 2684.76,
     "t": "Doing Clarence a Bit of Good"
+   },
+   {
+    "r": "audio/my-man-jeeves/010.mp3",
+    "d": 2983.234,
+    "t": "The Aunt and the Sluggard"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 251.2,
-  "note": "About 83% of the book is recorded so far (through Doing Clarence a Bit of Good). One more chapter is added every 12 hours."
+  "size_mb": 287.1,
+  "note": "About 95% of the book is recorded so far (through The Aunt and the Sluggard). One more chapter is added every 12 hours."
  },
  "the-blue-fairy-book": {
   "parts": [
