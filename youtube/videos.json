@@ -1041,6 +1041,28 @@
   "private": true,
   "playlist": true
  },
+ "my-man-jeeves": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\my-man-jeeves",
+  "ambience": "night_train",
+  "files": [
+   "my-man-jeeves.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "my-man-jeeves.mp4": {
+    "title": "My Man Jeeves by P. G. Wodehouse | Full Audiobook for Sleep | Night train | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/my-man-jeeves/\nMore sleepy books: https://boringassbooks.com\n\nMy Man Jeeves by P. G. Wodehouse (1919), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nBertie Wooster has too much money and no ideas, so his valet has the ideas. Eight short stories in which nothing matters and somebody always brings the tea.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/my-man-jeeves/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Leave It to Jeeves\n56:25 Jeeves and the Unbidden Guest\n1:54:26 Jeeves and the Hard-Boiled Egg\n2:51:51 Absent Treatment\n3:31:36 Helping Freddie\n4:14:00 Rallying Round Old George\n5:02:59 Doing Clarence a Bit of Good\n5:47:43 The Aunt and the Sluggard",
+    "tags": "My Man Jeeves, P. G. Wodehouse, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, comedy, short stories, cozy"
+   }
+  },
+  "download": {
+   "my-man-jeeves.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-my-man-jeeves/my-man-jeeves.mp4",
+   "My-Man-Jeeves.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-my-man-jeeves/My-Man-Jeeves.jpg"
+  },
+  "thumbnail": "My-Man-Jeeves.jpg"
+ },
  "old-christmas": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\old-christmas",
