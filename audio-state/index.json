@@ -25679,12 +25679,17 @@
     "r": "audio/the-poems-of-emily-dickinson/011.mp3",
     "d": 165.998,
     "t": "Preface to the Third Series"
+   },
+   {
+    "r": "audio/the-poems-of-emily-dickinson/012.mp3",
+    "d": 1639.289,
+    "t": "Third Series: Life"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 149.7,
-  "note": "About 68% of the book is recorded so far (through Preface to the Third Series). One more chapter is added every 12 hours."
+  "size_mb": 169.5,
+  "note": "About 77% of the book is recorded so far (through Third Series: Life). One more chapter is added every 12 hours."
  },
  "david-copperfield": {
   "parts": [
