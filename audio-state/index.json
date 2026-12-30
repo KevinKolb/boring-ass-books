@@ -25051,12 +25051,17 @@
     "r": "audio/the-lost-world/017.mp3",
     "d": 3247.029,
     "t": "Chapter XVI"
+   },
+   {
+    "r": "audio/the-lost-world/018.mp3",
+    "d": 152.409,
+    "t": "Chapter XVI (continued)"
    }
   ],
   "sample": true,
   "sd": 44,
-  "size_mb": 467.4,
-  "note": "About 99% of the book is recorded so far (through Chapter XVI). One more chapter is added every 12 hours."
+  "size_mb": 469.3,
+  "note": "Complete recording."
  },
  "on-the-origin-of-species": {
   "parts": [
