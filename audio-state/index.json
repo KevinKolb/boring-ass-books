@@ -25408,12 +25408,17 @@
     "r": "audio/my-man-jeeves/007.mp3",
     "d": 2543.391,
     "t": "Helping Freddie"
+   },
+   {
+    "r": "audio/my-man-jeeves/008.mp3",
+    "d": 2939.049,
+    "t": "Rallying Round Old George"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 183.5,
-  "note": "About 58% of the book is recorded so far (through Helping Freddie). One more chapter is added every 12 hours."
+  "size_mb": 218.9,
+  "note": "About 73% of the book is recorded so far (through Rallying Round Old George). One more chapter is added every 12 hours."
  },
  "the-blue-fairy-book": {
   "parts": [
