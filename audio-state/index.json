@@ -25011,12 +25011,17 @@
     "r": "audio/the-lost-world/009.mp3",
     "d": 3082.467,
     "t": "Chapter IX"
+   },
+   {
+    "r": "audio/the-lost-world/010.mp3",
+    "d": 1087.043,
+    "t": "Chapter IX (continued)"
    }
   ],
   "sample": true,
   "sd": 44,
-  "size_mb": 215.0,
-  "note": "About 54% of the book is recorded so far (through Chapter IX). One more chapter is added every 12 hours."
+  "size_mb": 228.1,
+  "note": "About 58% of the book is recorded so far (through Chapter IX (continued)). One more chapter is added every 12 hours."
  },
  "on-the-origin-of-species": {
   "parts": [
