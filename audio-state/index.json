@@ -25217,12 +25217,17 @@
     "r": "audio/a-room-with-a-view/008.mp3",
     "d": 2247.945,
     "t": "Chapter IX"
+   },
+   {
+    "r": "audio/a-room-with-a-view/009.mp3",
+    "d": 1500.222,
+    "t": "Chapter X"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 217.4,
-  "note": "About 49% of the book is recorded so far (through Chapter IX). One more chapter is added every 12 hours."
+  "size_mb": 235.5,
+  "note": "About 53% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
  },
  "the-canterville-ghost": {
   "parts": [
