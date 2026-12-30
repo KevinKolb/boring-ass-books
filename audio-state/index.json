@@ -25669,12 +25669,17 @@
     "r": "audio/the-poems-of-emily-dickinson/009.mp3",
     "d": 2339.299,
     "t": "Second Series: Nature"
+   },
+   {
+    "r": "audio/the-poems-of-emily-dickinson/010.mp3",
+    "d": 1688.542,
+    "t": "Second Series: Time and Eternity"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 127.3,
-  "note": "About 58% of the book is recorded so far (through Second Series: Nature). One more chapter is added every 12 hours."
+  "size_mb": 147.6,
+  "note": "About 67% of the book is recorded so far (through Second Series: Time and Eternity). One more chapter is added every 12 hours."
  },
  "david-copperfield": {
   "parts": [
