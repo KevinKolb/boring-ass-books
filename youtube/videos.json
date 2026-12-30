@@ -125,6 +125,28 @@
   "private": true,
   "playlist": true
  },
+ "aesop-s-fables": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\aesop-s-fables",
+  "ambience": "fireplace",
+  "files": [
+   "aesop-s-fables.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "aesop-s-fables.mp4": {
+    "title": "Aesop's Fables by Aesop | Full Audiobook for Sleep | Fireplace | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/aesop-s-fables/\nMore sleepy books: https://boringassbooks.com\n\nAesop's Fables by Aesop (1912), read slowly by a quiet voice with fireplace softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nFoxes, crows and one very smug tortoise teach lessons you already know. Each one lasts about a minute, so nobody will notice if you miss a few dozen.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/aesop-s-fables/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Fables 1 to 20\n21:09 Fables 21 to 40\n46:37 Fables 41 to 60\n1:08:21 Fables 61 to 80\n1:26:13 Fables 81 to 100\n1:45:45 Fables 101 to 120\n2:04:23 Fables 121 to 140\n2:24:38 Fables 141 to 160\n2:45:42 Fables 161 to 180\n3:08:55 Fables 181 to 200\n3:30:58 Fables 201 to 220\n3:53:36 Fables 221 to 240\n4:13:16 Fables 241 to 260\n4:36:26 Fables 261 to 284",
+    "tags": "Aesop's Fables, Aesop, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, children, animals, short stories"
+   }
+  },
+  "download": {
+   "aesop-s-fables.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-aesop-s-fables/aesop-s-fables.mp4",
+   "Aesop-s-Fables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-aesop-s-fables/Aesop-s-Fables.jpg"
+  },
+  "thumbnail": "Aesop-s-Fables.jpg"
+ },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\alice-s-adventures-in-wonderland",
