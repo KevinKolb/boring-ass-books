@@ -1314,6 +1314,28 @@
   "private": true,
   "playlist": true
  },
+ "spoon-river-anthology": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\spoon-river-anthology",
+  "ambience": "outerspace",
+  "files": [
+   "spoon-river-anthology.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "spoon-river-anthology.mp4": {
+    "title": "Spoon River Anthology by Edgar Lee Masters | Full Audiobook for Sleep | Outer Space | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/spoon-river-anthology/\nMore sleepy books: https://boringassbooks.com\n\nSpoon River Anthology by Edgar Lee Masters (1915), read slowly by a quiet voice with Outer Space softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe residents of a small Illinois cemetery take turns explaining how their lives went. They are in no rush, being dead.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/spoon-river-anthology/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Hill\n2:42 Epitaphs 1 to 20\n23:09 Epitaphs 21 to 40\n41:38 Epitaphs 41 to 60\n1:01:23 Epitaphs 61 to 80\n1:22:52 Epitaphs 81 to 100\n1:43:47 Epitaphs 101 to 120\n2:09:12 Epitaphs 121 to 140\n2:36:27 Epitaphs 141 to 160\n3:00:32 Epitaphs 161 to 180\n3:27:54 Epitaphs 181 to 209\n4:04:21 The Spooniad",
+    "tags": "Spoon River Anthology, Edgar Lee Masters, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, poetry, classic, river"
+   }
+  },
+  "download": {
+   "spoon-river-anthology.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-spoon-river-anthology/spoon-river-anthology.mp4",
+   "Spoon-River-Anthology.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-spoon-river-anthology/Spoon-River-Anthology.jpg"
+  },
+  "thumbnail": "Spoon-River-Anthology.jpg"
+ },
  "struwwelpeter": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\struwwelpeter",
