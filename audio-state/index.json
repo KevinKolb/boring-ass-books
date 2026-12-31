@@ -25456,12 +25456,17 @@
     "r": "audio/the-diary-of-a-nobody/011.mp3",
     "d": 1241.39,
     "t": "Chapter XI"
+   },
+   {
+    "r": "audio/the-diary-of-a-nobody/012.mp3",
+    "d": 659.79,
+    "t": "Chapter XII"
    }
   ],
   "sample": true,
   "sd": 45,
-  "size_mb": 123.3,
-  "note": "About 43% of the book is recorded so far (through Chapter XI). One more chapter is added every 12 hours."
+  "size_mb": 131.3,
+  "note": "About 47% of the book is recorded so far (through Chapter XII). One more chapter is added every 12 hours."
  },
  "the-iliad": {
   "parts": [
