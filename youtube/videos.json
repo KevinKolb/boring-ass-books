@@ -2316,6 +2316,35 @@
   "private": true,
   "playlist": true
  },
+ "the-iliad": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-iliad",
+  "ambience": "ocean_waves",
+  "files": [
+   "the-iliad-part1.mp4",
+   "the-iliad-part2.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "the-iliad-part1.mp4": {
+    "title": "The Iliad (Part 1 of 2) by Homer | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-iliad/\nMore sleepy books: https://boringassbooks.com\n\nThe Iliad by Homer (750 BC), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nNine years into a war, the best soldier has an argument with his boss and goes to sit in his tent. Includes a complete list of the ships, which beats counting sheep.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-iliad/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book I\n47:11 Book II\n1:55:11 Book III\n2:28:55 Book IV\n3:10:49 Book V\n4:22:27 Book VI\n5:03:04 Book VII\n5:39:43 Book VIII\n6:23:48 Book IX\n7:19:14 Book X\n8:03:49 Book XI\n9:14:09 Book XII\n9:52:54 Book XIII",
+    "tags": "The Iliad, Homer, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, mythology, ancient, epic"
+   },
+   "the-iliad-part2.mp4": {
+    "title": "The Iliad (Part 2 of 2) by Homer | Audiobook for Sleep | Ocean waves",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-iliad/\nMore sleepy books: https://boringassbooks.com\n\nThe Iliad by Homer (750 BC), read slowly by a quiet voice with ocean waves softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nNine years into a war, the best soldier has an argument with his boss and goes to sit in his tent. Includes a complete list of the ships, which beats counting sheep.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-iliad/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book XIV\n42:49 Book XV\n1:43:02 Book XVI\n2:56:51 Book XVII\n3:56:57 Book XVIII\n4:45:59 Book XIX\n5:18:36 Book XX\n6:00:10 Book XXI\n6:50:25 Book XXII\n7:33:49 Book XXIII\n8:46:52 Book XXIV",
+    "tags": "The Iliad, Homer, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, ocean waves, public domain, boring books for sleep, mythology, ancient, epic"
+   }
+  },
+  "download": {
+   "the-iliad-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-iliad/the-iliad-part1.mp4",
+   "the-iliad-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-iliad/the-iliad-part2.mp4",
+   "The-Iliad.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-iliad/The-Iliad.jpg"
+  },
+  "thumbnail": "The-Iliad.jpg"
+ },
  "the-innocence-of-father-brown": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-innocence-of-father-brown",
