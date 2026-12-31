@@ -25073,12 +25073,17 @@
     "r": "audio/life-on-the-mississippi/015.mp3",
     "d": 2174.231,
     "t": "Chapter 15"
+   },
+   {
+    "r": "audio/life-on-the-mississippi/016.mp3",
+    "d": 2084.775,
+    "t": "Chapter 16"
    }
   ],
   "sample": true,
   "sd": 176,
-  "size_mb": 241.1,
-  "note": "About 30% of the book is recorded so far (through Chapter 15). One more chapter is added every 12 hours."
+  "size_mb": 266.2,
+  "note": "About 32% of the book is recorded so far (through Chapter 16). One more chapter is added every 12 hours."
  },
  "the-lost-world": {
   "parts": [
