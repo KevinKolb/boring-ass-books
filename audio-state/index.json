@@ -26533,11 +26533,16 @@
     "r": "audio/the-celtic-twilight/018.mp3",
     "d": 198.066,
     "t": "Miraculous Creatures"
+   },
+   {
+    "r": "audio/the-celtic-twilight/019.mp3",
+    "d": 87.939,
+    "t": "Aristotle of the Books"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 107.6,
-  "note": "About 49% of the book is recorded so far (through Miraculous Creatures). One more chapter is added every 12 hours."
+  "size_mb": 108.7,
+  "note": "About 51% of the book is recorded so far (through Aristotle of the Books). One more chapter is added every 12 hours."
  }
 }
