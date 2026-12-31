@@ -25634,12 +25634,17 @@
     "r": "audio/the-iliad/017.mp3",
     "d": 1182.633,
     "t": "Book XIII (continued)"
+   },
+   {
+    "r": "audio/the-iliad/018.mp3",
+    "d": 2569.411,
+    "t": "Book XIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 478.6,
-  "note": "About 54% of the book is recorded so far (through Book XIII (continued)). One more chapter is added every 12 hours."
+  "size_mb": 509.5,
+  "note": "About 58% of the book is recorded so far (through Book XIV). One more chapter is added every 12 hours."
  },
  "the-elements-of-style": {
   "parts": [
