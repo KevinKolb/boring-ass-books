@@ -1624,6 +1624,35 @@
   "private": true,
   "playlist": true
  },
+ "the-blue-fairy-book": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-blue-fairy-book",
+  "ambience": "brown_noise",
+  "files": [
+   "the-blue-fairy-book-part1.mp4",
+   "the-blue-fairy-book-part2.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "the-blue-fairy-book-part1.mp4": {
+    "title": "The Blue Fairy Book (Part 1 of 2) by Andrew Lang | Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-blue-fairy-book/\nMore sleepy books: https://boringassbooks.com\n\nThe Blue Fairy Book by Andrew Lang (1889), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nCinderella, Aladdin, Sleeping Beauty and a few dozen others, collected by a Scotsman who then did eleven more books in other colors. One heroine sleeps for a hundred years, which is the goal here.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-blue-fairy-book/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Bronze Ring\n31:21 Prince Hyacinth and the Dear Little Princess\n52:00 East of the Sun and West of the Moon\n1:23:40 The Yellow Dwarf\n2:27:26 Little Red Riding Hood\n2:33:13 The Sleeping Beauty in the Wood\n3:03:05 Cinderella, or the Little Glass Slipper\n3:23:48 Aladdin and the Wonderful Lamp\n4:06:55 The Tale of a Youth Who Set Out to Learn What Fear Was\n4:35:31 Rumpelstiltzkin\n4:44:11 Beauty and the Beast\n5:41:36 The Master-Maid\n6:26:47 Why the Sea Is Salt\n6:40:08 The Master Cat; or, Puss in Boots\n6:54:27 Felicia and the Pot of Pinks\n7:19:10 The White Cat\n8:09:07 The Water-Lily. The Gold-Spinners\n8:33:11 The Terrible Head\n9:01:50 The Story of Pretty Goldilocks\n9:39:18 The History of Whittington\n10:02:11 The Wonderful Sheep\n10:51:01 Little Thumb",
+    "tags": "The Blue Fairy Book, Andrew Lang, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, fairy tales, children, long"
+   },
+   "the-blue-fairy-book-part2.mp4": {
+    "title": "The Blue Fairy Book (Part 2 of 2) by Andrew Lang | Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-blue-fairy-book/\nMore sleepy books: https://boringassbooks.com\n\nThe Blue Fairy Book by Andrew Lang (1889), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nCinderella, Aladdin, Sleeping Beauty and a few dozen others, collected by a Scotsman who then did eleven more books in other colors. One heroine sleeps for a hundred years, which is the goal here.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-blue-fairy-book/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The Forty Thieves\n29:01 Hansel and Grettel\n51:16 Snow-White and Rose-Red\n1:10:53 The Goose-Girl\n1:28:28 Toads and Diamonds\n1:35:59 Prince Darling\n2:12:41 Blue Beard\n2:28:19 Trusty John\n2:52:27 The Brave Little Tailor\n3:18:08 A Voyage to Lilliput\n4:17:04 The Princess on the Glass Hill\n4:44:54 The Story of Prince Ahmed and the Fairy Paribanou\n6:19:44 The History of Jack the Giant-Killer\n6:34:52 The Black Bull of Norroway\n6:47:56 The Red Etin",
+    "tags": "The Blue Fairy Book, Andrew Lang, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, fairy tales, children, long"
+   }
+  },
+  "download": {
+   "the-blue-fairy-book-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-blue-fairy-book/the-blue-fairy-book-part1.mp4",
+   "the-blue-fairy-book-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-blue-fairy-book/the-blue-fairy-book-part2.mp4",
+   "The-Blue-Fairy-Book.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-blue-fairy-book/The-Blue-Fairy-Book.jpg"
+  },
+  "thumbnail": "The-Blue-Fairy-Book.jpg"
+ },
  "the-book-of-tea": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-book-of-tea",
