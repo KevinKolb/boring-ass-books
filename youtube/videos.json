@@ -1369,7 +1369,7 @@
    "spoon-river-anthology.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "spoon-river-anthology.mp4": {
     "title": "Spoon River Anthology by Edgar Lee Masters | Full Audiobook for Sleep | Outer Space | Black Screen",
@@ -1377,11 +1377,12 @@
     "tags": "Spoon River Anthology, Edgar Lee Masters, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, Outer Space, public domain, boring books for sleep, poetry, classic, river"
    }
   },
-  "download": {
-   "spoon-river-anthology.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-spoon-river-anthology/spoon-river-anthology.mp4",
-   "Spoon-River-Anthology.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-spoon-river-anthology/Spoon-River-Anthology.jpg"
+  "thumbnail": "Spoon-River-Anthology.jpg",
+  "youtube_ids": {
+   "spoon-river-anthology.mp4": "7Pd6r2tyqTU"
   },
-  "thumbnail": "Spoon-River-Anthology.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
