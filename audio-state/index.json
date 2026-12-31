@@ -25789,12 +25789,17 @@
     "r": "audio/the-iliad/031.mp3",
     "d": 1419.587,
     "t": "Book XXIII (continued)"
+   },
+   {
+    "r": "audio/the-iliad/032.mp3",
+    "d": 2966.35,
+    "t": "Book XXIV"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 859.0,
-  "note": "About 95% of the book is recorded so far (through Book XXIII (continued)). One more chapter is added every 12 hours."
+  "size_mb": 894.7,
+  "note": "About 99% of the book is recorded so far (through Book XXIV). One more chapter is added every 12 hours."
  },
  "the-elements-of-style": {
   "parts": [
