@@ -26503,11 +26503,16 @@
     "r": "audio/the-celtic-twilight/012.mp3",
     "d": 109.529,
     "t": "The Devil"
+   },
+   {
+    "r": "audio/the-celtic-twilight/013.mp3",
+    "d": 657.566,
+    "t": "Happy and Unhappy Theologians"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 66.8,
-  "note": "About 30% of the book is recorded so far (through The Devil). One more chapter is added every 12 hours."
+  "size_mb": 74.8,
+  "note": "About 34% of the book is recorded so far (through Happy and Unhappy Theologians). One more chapter is added every 12 hours."
  }
 }
