@@ -967,6 +967,35 @@
   "private": true,
   "playlist": true
  },
+ "life-on-the-mississippi": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\life-on-the-mississippi",
+  "ambience": "night_train",
+  "files": [
+   "life-on-the-mississippi-part1.mp4",
+   "life-on-the-mississippi-part2.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "life-on-the-mississippi-part1.mp4": {
+    "title": "Life on the Mississippi (Part 1 of 2) by Mark Twain | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/life-on-the-mississippi/\nMore sleepy books: https://boringassbooks.com\n\nLife on the Mississippi by Mark Twain (1883), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwain learns to pilot a steamboat by memorizing every bend, sandbar and snag of a very long river, and then tells you about them. The river keeps moving, so you don't have to.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/life-on-the-mississippi/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 The 'Body of the Nation'\n2:56 Chapter 1\n22:56 Chapter 2\n39:53 Chapter 3\n1:26:50 Chapter 4\n1:40:38 Chapter 5\n1:53:38 Chapter 6\n2:15:48 Chapter 7\n2:35:37 Chapter 8\n2:54:19 Chapter 9\n3:14:14 Chapter 10\n3:31:02 Chapter 11\n3:52:00 Chapter 12\n4:10:40 Chapter 13\n4:36:16 Chapter 14\n4:56:01 Chapter 15\n5:32:15 Chapter 16\n6:07:00 Chapter 17\n6:30:51 Chapter 18\n6:47:35 Chapter 19\n6:59:01 Chapter 20\n7:16:28 Chapter 21\n7:18:19 Chapter 22\n7:41:44 Chapter 23\n7:50:38 Chapter 24\n8:07:18 Chapter 25\n8:25:00 Chapter 26\n8:45:35 Chapter 27\n9:01:23 Chapter 28\n9:27:08 Chapter 29\n9:56:01 Chapter 30\n10:19:48 Chapter 31\n11:03:19 Chapter 32\n11:15:25 Chapter 33",
+    "tags": "Life on the Mississippi, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, river, travel, historical"
+   },
+   "life-on-the-mississippi-part2.mp4": {
+    "title": "Life on the Mississippi (Part 2 of 2) by Mark Twain | Audiobook for Sleep | Night train",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/life-on-the-mississippi/\nMore sleepy books: https://boringassbooks.com\n\nLife on the Mississippi by Mark Twain (1883), read slowly by a quiet voice with night train softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nTwain learns to pilot a steamboat by memorizing every bend, sandbar and snag of a very long river, and then tells you about them. The river keeps moving, so you don't have to.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/life-on-the-mississippi/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 34\n5:39 Chapter 35\n29:58 Chapter 36\n48:27 Chapter 37\n50:59 Chapter 38\n1:09:34 Chapter 39\n1:26:50 Chapter 40\n1:37:39 Chapter 41\n1:49:10 Chapter 42\n2:00:44 Chapter 43\n2:11:37 Chapter 44\n2:31:00 Chapter 45\n2:55:01 Chapter 46\n3:07:27 Chapter 47\n3:14:03 Chapter 48\n3:32:55 Chapter 49\n3:49:10 Chapter 50\n4:04:35 Chapter 51\n4:25:14 Chapter 52\n5:00:17 Chapter 53\n5:15:05 Chapter 54\n5:38:43 Chapter 55\n5:55:34 Chapter 56\n6:10:50 Chapter 57\n6:28:36 Chapter 58\n6:47:51 Chapter 59\n7:09:17 Chapter 60\n7:32:37 Appendix A\n8:08:40 Appendix B\n8:22:02 Appendix C\n8:34:29 Appendix D",
+    "tags": "Life on the Mississippi, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, river, travel, historical"
+   }
+  },
+  "download": {
+   "life-on-the-mississippi-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/life-on-the-mississippi-part1.mp4",
+   "life-on-the-mississippi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/life-on-the-mississippi-part2.mp4",
+   "Life-on-the-Mississippi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/Life-on-the-Mississippi.jpg"
+  },
+  "thumbnail": "Life-on-the-Mississippi.jpg"
+ },
  "little-women": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\little-women",
