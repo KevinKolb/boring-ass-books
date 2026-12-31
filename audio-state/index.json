@@ -25891,12 +25891,17 @@
     "r": "audio/the-blue-fairy-book/021.mp3",
     "d": 1718.889,
     "t": "The Terrible Head"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/022.mp3",
+    "d": 2247.533,
+    "t": "The Story of Pretty Goldilocks"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 392.2,
-  "note": "About 55% of the book is recorded so far (through The Terrible Head). One more chapter is added every 12 hours."
+  "size_mb": 419.3,
+  "note": "About 59% of the book is recorded so far (through The Story of Pretty Goldilocks). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
