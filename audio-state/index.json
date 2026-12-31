@@ -26603,11 +26603,16 @@
     "r": "audio/the-celtic-twilight/031.mp3",
     "d": 143.518,
     "t": "The Religion of a Sailor"
+   },
+   {
+    "r": "audio/the-celtic-twilight/032.mp3",
+    "d": 154.515,
+    "t": "Concerning the Nearness Together of Heaven, Earth, and Purgatory"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 158.4,
-  "note": "About 72% of the book is recorded so far (through The Religion of a Sailor). One more chapter is added every 12 hours."
+  "size_mb": 160.3,
+  "note": "About 73% of the book is recorded so far (through Concerning the Nearness Together of Heaven, Earth, and Purgatory). One more chapter is added every 12 hours."
  }
 }
