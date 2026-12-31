@@ -25821,12 +25821,17 @@
     "r": "audio/the-blue-fairy-book/010.mp3",
     "d": 519.737,
     "t": "Rumpelstiltzkin"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/011.mp3",
+    "d": 2906.729,
+    "t": "Beauty and the Beast"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 205.7,
-  "note": "About 29% of the book is recorded so far (through Rumpelstiltzkin). One more chapter is added every 12 hours."
+  "size_mb": 240.7,
+  "note": "About 34% of the book is recorded so far (through Beauty and the Beast). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
