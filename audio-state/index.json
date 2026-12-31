@@ -26618,11 +26618,16 @@
     "r": "audio/the-celtic-twilight/033.mp3",
     "d": 148.926,
     "t": "The Eaters of Precious Stones"
+   },
+   {
+    "r": "audio/the-celtic-twilight/034.mp3",
+    "d": 348.098,
+    "t": "Our Lady of the Hills"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 162.2,
-  "note": "About 74% of the book is recorded so far (through The Eaters of Precious Stones). One more chapter is added every 12 hours."
+  "size_mb": 166.5,
+  "note": "About 75% of the book is recorded so far (through Our Lady of the Hills). One more chapter is added every 12 hours."
  }
 }
