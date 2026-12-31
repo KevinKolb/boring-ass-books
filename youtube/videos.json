@@ -94,6 +94,28 @@
   "private": true,
   "playlist": true
  },
+ "a-room-with-a-view": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\a-room-with-a-view",
+  "ambience": "cat_purr",
+  "files": [
+   "a-room-with-a-view.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "a-room-with-a-view.mp4": {
+    "title": "A Room with a View by E. M. Forster | Full Audiobook for Sleep | Purring cat | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/a-room-with-a-view/\nMore sleepy books: https://boringassbooks.com\n\nA Room with a View by E. M. Forster (1908), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA young Englishwoman goes to Florence, is given the wrong hotel room, and thinks about it for the rest of the book. There is also some kissing in a field of violets, handled with great concern.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/a-room-with-a-view/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Part One, Chapter I\n33:16 Chapter II\n1:16:21 Chapter III\n1:46:11 Chapter IV\n2:04:36 Chapter V\n2:39:12 Chapter VI\n3:11:20 Chapter VII\n3:42:31 Part Two, Chapter VIII\n4:23:28 Chapter IX\n5:00:56 Chapter X\n5:25:56 Chapter XI\n5:41:07 Chapter XII\n6:08:04 Chapter XIII\n6:30:24 Chapter XIV\n6:47:15 Chapter XV\n7:25:09 Chapter XVI\n7:47:30 Chapter XVII\n8:03:55 Chapter XVIII\n8:48:15 Chapter XIX\n9:30:57 Chapter XX",
+    "tags": "A Room with a View, E. M. Forster, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, classic, romance, italy"
+   }
+  },
+  "download": {
+   "a-room-with-a-view.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-room-with-a-view/a-room-with-a-view.mp4",
+   "A-Room-with-a-View.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-room-with-a-view/A-Room-with-a-View.jpg"
+  },
+  "thumbnail": "A-Room-with-a-View.jpg"
+ },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\adventures-of-huckleberry-finn",
