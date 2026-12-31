@@ -26518,11 +26518,16 @@
     "r": "audio/the-celtic-twilight/015.mp3",
     "d": 456.158,
     "t": "Regina, Regina Pigmeorum, Veni"
+   },
+   {
+    "r": "audio/the-celtic-twilight/016.mp3",
+    "d": 327.406,
+    "t": "\u201cAnd Fair, Fierce Women\u201d"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 92.7,
-  "note": "About 43% of the book is recorded so far (through Regina, Regina Pigmeorum, Veni). One more chapter is added every 12 hours."
+  "size_mb": 96.7,
+  "note": "About 44% of the book is recorded so far (through \u201cAnd Fair, Fierce Women\u201d). One more chapter is added every 12 hours."
  }
 }
