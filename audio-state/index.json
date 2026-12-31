@@ -25816,12 +25816,17 @@
     "r": "audio/the-blue-fairy-book/009.mp3",
     "d": 1715.95,
     "t": "The Tale of a Youth Who Set Out to Learn What Fear Was"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/010.mp3",
+    "d": 519.737,
+    "t": "Rumpelstiltzkin"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 199.4,
-  "note": "About 29% of the book is recorded so far (through The Tale of a Youth Who Set Out to Learn What Fear Was). One more chapter is added every 12 hours."
+  "size_mb": 205.7,
+  "note": "About 29% of the book is recorded so far (through Rumpelstiltzkin). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
