@@ -26648,11 +26648,16 @@
     "r": "audio/the-celtic-twilight/038.mp3",
     "d": 726.663,
     "t": "The Queen and the Fool"
+   },
+   {
+    "r": "audio/the-celtic-twilight/039.mp3",
+    "d": 1074.133,
+    "t": "The Friends of the People of Faery"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 187.9,
-  "note": "About 82% of the book is recorded so far (through The Queen and the Fool). One more chapter is added every 12 hours."
+  "size_mb": 200.9,
+  "note": "About 86% of the book is recorded so far (through The Friends of the People of Faery). One more chapter is added every 12 hours."
  }
 }
