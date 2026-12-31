@@ -25573,12 +25573,17 @@
     "r": "audio/south/018.mp3",
     "d": 2389.139,
     "t": "Chapter X"
+   },
+   {
+    "r": "audio/south/019.mp3",
+    "d": 2577.47,
+    "t": "Chapter XI"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 531.5,
-  "note": "About 60% of the book is recorded so far (through Chapter X). One more chapter is added every 12 hours."
+  "size_mb": 562.5,
+  "note": "About 63% of the book is recorded so far (through Chapter XI). One more chapter is added every 12 hours."
  },
  "the-diary-of-a-nobody": {
   "parts": [
