@@ -1906,6 +1906,28 @@
   "private": true,
   "playlist": true
  },
+ "the-diary-of-a-nobody": {
+  "computer": "KevinsSurface",
+  "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-diary-of-a-nobody",
+  "ambience": "brown_noise",
+  "files": [
+   "the-diary-of-a-nobody.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "the-diary-of-a-nobody.mp4": {
+    "title": "The Diary of a Nobody by George and Weedon Grossmith | Full Audiobook for Sleep | Brown noise",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-diary-of-a-nobody/\nMore sleepy books: https://boringassbooks.com\n\nThe Diary of a Nobody by George and Weedon Grossmith (1892), read slowly by a quiet voice with brown noise softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nMr. Pooter, a London clerk, writes down everything that happens to him, which is mostly tradesmen, small jokes and a boot-scraper. He considers it all very important.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-diary-of-a-nobody/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Introduction by Mr. Pooter\n0:44 Chapter I\n10:19 Chapter II\n28:03 Chapter III\n45:44 Chapter IV\n1:01:46 Chapter V\n1:24:39 Chapter VI\n1:38:21 Chapter VII\n1:52:54 Chapter VIII\n2:09:04 Chapter IX\n2:19:03 Chapter X\n2:28:48 Chapter XI\n2:49:30 Chapter XII\n3:00:29 Chapter XIII\n3:17:44 Chapter XIV\n3:38:57 Chapter XV\n3:49:17 Chapter XVI\n3:58:28 Chapter XVII\n4:05:50 Chapter XVIII\n4:28:26 Chapter XIX\n4:41:09 Chapter XX\n4:55:27 Chapter XXI\n5:12:05 Chapter XXII\n5:37:22 Chapter XXIII\n5:53:10 Chapter the Last",
+    "tags": "The Diary of a Nobody, George and Weedon Grossmith, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, comedy, diary, cozy"
+   }
+  },
+  "download": {
+   "the-diary-of-a-nobody.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-a-nobody/the-diary-of-a-nobody.mp4",
+   "The-Diary-of-a-Nobody.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-a-nobody/The-Diary-of-a-Nobody.jpg"
+  },
+  "thumbnail": "The-Diary-of-a-Nobody.jpg"
+ },
  "the-diary-of-samuel-pepys": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-diary-of-samuel-pepys",
