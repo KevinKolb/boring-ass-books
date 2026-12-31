@@ -25719,12 +25719,17 @@
     "r": "audio/the-iliad/026.mp3",
     "d": 1957.017,
     "t": "Book XIX"
+   },
+   {
+    "r": "audio/the-iliad/027.mp3",
+    "d": 2494.359,
+    "t": "Book XX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 708.7,
-  "note": "About 79% of the book is recorded so far (through Book XIX). One more chapter is added every 12 hours."
+  "size_mb": 738.7,
+  "note": "About 83% of the book is recorded so far (through Book XX). One more chapter is added every 12 hours."
  },
  "the-elements-of-style": {
   "parts": [
