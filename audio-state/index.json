@@ -25871,12 +25871,17 @@
     "r": "audio/the-blue-fairy-book/018.mp3",
     "d": 2869.289,
     "t": "The White Cat"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/019.mp3",
+    "d": 127.161,
+    "t": "The White Cat (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 352.5,
-  "note": "About 51% of the book is recorded so far (through The White Cat). One more chapter is added every 12 hours."
+  "size_mb": 354.1,
+  "note": "About 51% of the book is recorded so far (through The White Cat (continued)). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
