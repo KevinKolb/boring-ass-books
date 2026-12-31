@@ -26583,11 +26583,16 @@
     "r": "audio/the-celtic-twilight/027.mp3",
     "d": 143.305,
     "t": "A Coward"
+   },
+   {
+    "r": "audio/the-celtic-twilight/028.mp3",
+    "d": 198.275,
+    "t": "The Three O\u2019Byrnes and the Evil Faeries"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 138.7,
-  "note": "About 62% of the book is recorded so far (through A Coward). One more chapter is added every 12 hours."
+  "size_mb": 141.2,
+  "note": "About 64% of the book is recorded so far (through The Three O\u2019Byrnes and the Evil Faeries). One more chapter is added every 12 hours."
  }
 }
