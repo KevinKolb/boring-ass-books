@@ -26315,12 +26315,17 @@
     "r": "audio/a-tale-of-two-cities/011.mp3",
     "d": 1160.446,
     "t": "Chapter IV"
+   },
+   {
+    "r": "audio/a-tale-of-two-cities/012.mp3",
+    "d": 1125.337,
+    "t": "Chapter V"
    }
   ],
   "sample": true,
   "sd": 13,
-  "size_mb": 184.2,
-  "note": "About 21% of the book is recorded so far (through Chapter IV). One more chapter is added every 12 hours."
+  "size_mb": 197.8,
+  "note": "About 23% of the book is recorded so far (through Chapter V). One more chapter is added every 12 hours."
  },
  "my-man-jeeves": {
   "parts": [
