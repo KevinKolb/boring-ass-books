@@ -25866,12 +25866,17 @@
     "r": "audio/the-blue-fairy-book/017.mp3",
     "d": 1483.017,
     "t": "Felicia and the Pot of Pinks"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/018.mp3",
+    "d": 2869.289,
+    "t": "The White Cat"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 318.0,
-  "note": "About 47% of the book is recorded so far (through Felicia and the Pot of Pinks). One more chapter is added every 12 hours."
+  "size_mb": 352.5,
+  "note": "About 51% of the book is recorded so far (through The White Cat). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
