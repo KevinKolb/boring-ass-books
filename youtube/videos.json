@@ -1947,7 +1947,7 @@
    "the-diary-of-a-nobody.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-diary-of-a-nobody.mp4": {
     "title": "The Diary of a Nobody by George and Weedon Grossmith | Full Audiobook for Sleep | Brown noise",
@@ -1955,11 +1955,12 @@
     "tags": "The Diary of a Nobody, George and Weedon Grossmith, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, comedy, diary, cozy"
    }
   },
-  "download": {
-   "the-diary-of-a-nobody.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-a-nobody/the-diary-of-a-nobody.mp4",
-   "The-Diary-of-a-Nobody.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-diary-of-a-nobody/The-Diary-of-a-Nobody.jpg"
+  "thumbnail": "The-Diary-of-a-Nobody.jpg",
+  "youtube_ids": {
+   "the-diary-of-a-nobody.mp4": "feOX2DqLPGY"
   },
-  "thumbnail": "The-Diary-of-a-Nobody.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "the-diary-of-samuel-pepys": {
   "computer": "HP_840_G10",
