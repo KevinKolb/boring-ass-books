@@ -25986,12 +25986,17 @@
     "r": "audio/the-blue-fairy-book/036.mp3",
     "d": 3076.857,
     "t": "A Voyage to Lilliput"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/037.mp3",
+    "d": 459.475,
+    "t": "A Voyage to Lilliput (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 672.6,
-  "note": "About 88% of the book is recorded so far (through A Voyage to Lilliput). One more chapter is added every 12 hours."
+  "size_mb": 678.2,
+  "note": "About 88% of the book is recorded so far (through A Voyage to Lilliput (continued)). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
