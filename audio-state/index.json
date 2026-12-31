@@ -26493,11 +26493,16 @@
     "r": "audio/the-celtic-twilight/010.mp3",
     "d": 389.907,
     "t": "An Enduring Heart"
+   },
+   {
+    "r": "audio/the-celtic-twilight/011.mp3",
+    "d": 611.426,
+    "t": "The Sorcerers"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 58.0,
-  "note": "About 26% of the book is recorded so far (through An Enduring Heart). One more chapter is added every 12 hours."
+  "size_mb": 65.4,
+  "note": "About 29% of the book is recorded so far (through The Sorcerers). One more chapter is added every 12 hours."
  }
 }
