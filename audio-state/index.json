@@ -26563,11 +26563,16 @@
     "r": "audio/the-celtic-twilight/023.mp3",
     "d": 400.499,
     "t": "The Untiring Ones"
+   },
+   {
+    "r": "audio/the-celtic-twilight/024.mp3",
+    "d": 151.481,
+    "t": "Earth, Fire and Water"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 129.5,
-  "note": "About 58% of the book is recorded so far (through The Untiring Ones). One more chapter is added every 12 hours."
+  "size_mb": 131.4,
+  "note": "About 59% of the book is recorded so far (through Earth, Fire and Water). One more chapter is added every 12 hours."
  }
 }
