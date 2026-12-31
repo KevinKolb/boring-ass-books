@@ -26638,11 +26638,16 @@
     "r": "audio/the-celtic-twilight/037.mp3",
     "d": 243.273,
     "t": "War"
+   },
+   {
+    "r": "audio/the-celtic-twilight/038.mp3",
+    "d": 726.663,
+    "t": "The Queen and the Fool"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 179.1,
-  "note": "About 79% of the book is recorded so far (through War). One more chapter is added every 12 hours."
+  "size_mb": 187.9,
+  "note": "About 82% of the book is recorded so far (through The Queen and the Fool). One more chapter is added every 12 hours."
  }
 }
