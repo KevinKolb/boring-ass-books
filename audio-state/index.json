@@ -25264,12 +25264,17 @@
     "r": "audio/on-the-origin-of-species/021.mp3",
     "d": 3430.749,
     "t": "Chapter 11"
+   },
+   {
+    "r": "audio/on-the-origin-of-species/022.mp3",
+    "d": 3014.205,
+    "t": "Chapter 11 (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 759.0,
-  "note": "About 76% of the book is recorded so far (through Chapter 11). One more chapter is added every 12 hours."
+  "size_mb": 795.3,
+  "note": "About 79% of the book is recorded so far (through Chapter 11 (continued)). One more chapter is added every 12 hours."
  },
  "a-room-with-a-view": {
   "parts": [
