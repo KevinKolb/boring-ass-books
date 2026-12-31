@@ -25911,12 +25911,17 @@
     "r": "audio/the-blue-fairy-book/024.mp3",
     "d": 2921.459,
     "t": "The Wonderful Sheep"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/025.mp3",
+    "d": 8.446,
+    "t": "The Wonderful Sheep (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 471.0,
-  "note": "About 67% of the book is recorded so far (through The Wonderful Sheep). One more chapter is added every 12 hours."
+  "size_mb": 471.2,
+  "note": "About 67% of the book is recorded so far (through The Wonderful Sheep (continued)). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
