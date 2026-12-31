@@ -1073,7 +1073,7 @@
    "my-man-jeeves.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "my-man-jeeves.mp4": {
     "title": "My Man Jeeves by P. G. Wodehouse | Full Audiobook for Sleep | Night train | Black Screen",
@@ -1081,11 +1081,12 @@
     "tags": "My Man Jeeves, P. G. Wodehouse, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, comedy, short stories, cozy"
    }
   },
-  "download": {
-   "my-man-jeeves.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-my-man-jeeves/my-man-jeeves.mp4",
-   "My-Man-Jeeves.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-my-man-jeeves/My-Man-Jeeves.jpg"
+  "thumbnail": "My-Man-Jeeves.jpg",
+  "youtube_ids": {
+   "my-man-jeeves.mp4": "AVrOqIUNykk"
   },
-  "thumbnail": "My-Man-Jeeves.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "old-christmas": {
   "computer": "elitebook0001",
