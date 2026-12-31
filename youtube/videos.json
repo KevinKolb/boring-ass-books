@@ -2116,7 +2116,7 @@
    "the-enchanted-april.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-enchanted-april.mp4": {
     "title": "The Enchanted April by Elizabeth von Arnim | Full Audiobook for Sleep | Rain | Black Screen",
@@ -2124,11 +2124,12 @@
     "tags": "The Enchanted April, Elizabeth von Arnim, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, classic, gardens, cozy"
    }
   },
-  "download": {
-   "the-enchanted-april.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-enchanted-april/the-enchanted-april.mp4",
-   "The-Enchanted-April.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-enchanted-april/The-Enchanted-April.jpg"
+  "thumbnail": "The-Enchanted-April.jpg",
+  "youtube_ids": {
+   "the-enchanted-april.mp4": "kT8uzGIl_no"
   },
-  "thumbnail": "The-Enchanted-April.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
