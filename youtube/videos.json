@@ -1400,6 +1400,35 @@
   "private": true,
   "playlist": true
  },
+ "south": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\south",
+  "ambience": "night_crickets",
+  "files": [
+   "south-part1.mp4",
+   "south-part2.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "south-part1.mp4": {
+    "title": "South! (Part 1 of 2) by Sir Ernest Shackleton | Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/south/\nMore sleepy books: https://boringassbooks.com\n\nSouth! by Sir Ernest Shackleton (1919), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA ship gets stuck in Antarctic ice, and stays stuck, and everyone waits. It is an astonishing true story of survival, told by a man who also wants you to know the temperature.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/south/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Preface\n29:51 Chapter I\n1:32:46 Chapter II\n2:41:28 Chapter III\n4:09:23 Chapter IV\n5:29:10 Chapter V\n6:22:01 Chapter VI\n6:36:58 Chapter VII\n7:11:04 Chapter VIII\n9:23:53 Chapter IX",
+    "tags": "South!, Sir Ernest Shackleton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, adventure, travel, sea"
+   },
+   "south-part2.mp4": {
+    "title": "South! (Part 2 of 2) by Sir Ernest Shackleton | Audiobook for Sleep | Night crickets",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/south/\nMore sleepy books: https://boringassbooks.com\n\nSouth! by Sir Ernest Shackleton (1919), read slowly by a quiet voice with night crickets softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nA ship gets stuck in Antarctic ice, and stays stuck, and everyone waits. It is an astonishing true story of survival, told by a man who also wants you to know the temperature.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/south/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter IX\n31:06 Chapter X\n1:10:55 Chapter XI\n1:53:52 Chapter XII\n2:55:22 Chapter XIII\n4:11:14 Chapter XIV\n4:52:53 Chapter XV\n6:35:44 Chapter XVI\n8:22:27 Chapter XVII\n8:34:02 Chapter XVIII",
+    "tags": "South!, Sir Ernest Shackleton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night crickets, public domain, boring books for sleep, adventure, travel, sea"
+   }
+  },
+  "download": {
+   "south-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-south/south-part1.mp4",
+   "south-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-south/south-part2.mp4",
+   "South.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-south/South.jpg"
+  },
+  "thumbnail": "South.jpg"
+ },
  "spoon-river-anthology": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\spoon-river-anthology",
