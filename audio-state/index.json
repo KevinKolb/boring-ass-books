@@ -25931,12 +25931,17 @@
     "r": "audio/the-blue-fairy-book/027.mp3",
     "d": 1741.619,
     "t": "The Forty Thieves"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/028.mp3",
+    "d": 1335.139,
+    "t": "Hansel and Grettel"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 513.1,
-  "note": "About 72% of the book is recorded so far (through The Forty Thieves). One more chapter is added every 12 hours."
+  "size_mb": 529.2,
+  "note": "About 73% of the book is recorded so far (through Hansel and Grettel). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
