@@ -25674,12 +25674,17 @@
     "r": "audio/the-iliad/023.mp3",
     "d": 2970.717,
     "t": "Book XVII"
+   },
+   {
+    "r": "audio/the-iliad/024.mp3",
+    "d": 634.931,
+    "t": "Book XVII (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 642.0,
-  "note": "About 72% of the book is recorded so far (through Book XVII). One more chapter is added every 12 hours."
+  "size_mb": 649.7,
+  "note": "About 72% of the book is recorded so far (through Book XVII (continued)). One more chapter is added every 12 hours."
  },
  "the-elements-of-style": {
   "parts": [
