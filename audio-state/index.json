@@ -26628,11 +26628,16 @@
     "r": "audio/the-celtic-twilight/035.mp3",
     "d": 213.779,
     "t": "The Golden Age"
+   },
+   {
+    "r": "audio/the-celtic-twilight/036.mp3",
+    "d": 566.275,
+    "t": "A Remonstrance with Scotsmen for Having Soured the Disposition of Their Ghosts and Faeries"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 169.2,
-  "note": "About 76% of the book is recorded so far (through The Golden Age). One more chapter is added every 12 hours."
+  "size_mb": 176.1,
+  "note": "About 78% of the book is recorded so far (through A Remonstrance with Scotsmen for Having Soured the Disposition of Their Ghosts and Faeries). One more chapter is added every 12 hours."
  }
 }
