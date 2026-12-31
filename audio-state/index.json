@@ -26021,12 +26021,17 @@
     "r": "audio/the-blue-fairy-book/041.mp3",
     "d": 908.457,
     "t": "The History of Jack the Giant-Killer"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/042.mp3",
+    "d": 783.315,
+    "t": "The Black Bull of Norroway"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 777.8,
-  "note": "About 98% of the book is recorded so far (through The History of Jack the Giant-Killer). One more chapter is added every 12 hours."
+  "size_mb": 787.3,
+  "note": "About 99% of the book is recorded so far (through The Black Bull of Norroway). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
