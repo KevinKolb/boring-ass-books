@@ -1115,6 +1115,42 @@
   "private": true,
   "playlist": true
  },
+ "on-the-origin-of-species": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\on-the-origin-of-species",
+  "ambience": "cat_purr",
+  "files": [
+   "on-the-origin-of-species-part1.mp4",
+   "on-the-origin-of-species-part2.mp4",
+   "on-the-origin-of-species-part3.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "on-the-origin-of-species-part1.mp4": {
+    "title": "On the Origin of Species (Part 1 of 3) by Charles Darwin | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/on-the-origin-of-species/\nMore sleepy books: https://boringassbooks.com\n\nOn the Origin of Species by Charles Darwin (1859), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe book that changed how we see all of life, and it opens with a great deal about pigeons. Darwin is calm, thorough and never skips an example.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/on-the-origin-of-species/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Introduction\n16:27 Chapter 1\n2:06:13 Chapter 2\n2:53:02 Chapter 3\n3:49:29 Chapter 4\n6:18:49 Chapter 5\n8:12:59 Chapter 6\n9:57:26 Chapter 7",
+    "tags": "On the Origin of Species, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, science, nature, long"
+   },
+   "on-the-origin-of-species-part2.mp4": {
+    "title": "On the Origin of Species (Part 2 of 3) by Charles Darwin | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/on-the-origin-of-species/\nMore sleepy books: https://boringassbooks.com\n\nOn the Origin of Species by Charles Darwin (1859), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe book that changed how we see all of life, and it opens with a great deal about pigeons. Darwin is calm, thorough and never skips an example.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/on-the-origin-of-species/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 7\n52:54 Chapter 8\n2:29:28 Chapter 9\n4:02:53 Chapter 10\n5:40:56 Chapter 11\n7:28:20 Chapter 12\n8:49:00 Chapter 13",
+    "tags": "On the Origin of Species, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, science, nature, long"
+   },
+   "on-the-origin-of-species-part3.mp4": {
+    "title": "On the Origin of Species (Part 3 of 3) by Charles Darwin | Audiobook for Sleep | Purring cat",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/on-the-origin-of-species/\nMore sleepy books: https://boringassbooks.com\n\nOn the Origin of Species by Charles Darwin (1859), read slowly by a quiet voice with purring cat softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nThe book that changed how we see all of life, and it opens with a great deal about pigeons. Darwin is calm, thorough and never skips an example.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/on-the-origin-of-species/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 14",
+    "tags": "On the Origin of Species, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, science, nature, long"
+   }
+  },
+  "download": {
+   "on-the-origin-of-species-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part1.mp4",
+   "on-the-origin-of-species-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part2.mp4",
+   "on-the-origin-of-species-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part3.mp4",
+   "On-the-Origin-of-Species.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/On-the-Origin-of-Species.jpg"
+  },
+  "thumbnail": "On-the-Origin-of-Species.jpg"
+ },
  "persuasion": {
   "computer": "elitebook0001",
   "folder": "C:\\Users\\laptopguest\\Desktop\\bab-farm\\videos\\persuasion",
