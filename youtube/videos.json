@@ -115,7 +115,8 @@
    "a-room-with-a-view.mp4": "O56fu8Om2qo"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
@@ -169,7 +170,8 @@
    "aesop-s-fables.mp4": "ng6KFYoegkI"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
@@ -1086,7 +1088,8 @@
    "my-man-jeeves.mp4": "AVrOqIUNykk"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "old-christmas": {
   "computer": "elitebook0001",
@@ -1382,7 +1385,8 @@
    "spoon-river-anthology.mp4": "7Pd6r2tyqTU"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "struwwelpeter": {
   "computer": "elitebook0001",
@@ -1960,7 +1964,8 @@
    "the-diary-of-a-nobody.mp4": "feOX2DqLPGY"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-diary-of-samuel-pepys": {
   "computer": "HP_840_G10",
@@ -2129,7 +2134,8 @@
    "the-enchanted-april.mp4": "kT8uzGIl_no"
   },
   "uploaded_on": "2026-12-31",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
