@@ -198,6 +198,12 @@ header.nav{display:none}
 .klt i{display:block;height:3px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.klt i::after{content:"";display:block;height:100%;width:var(--p);background:var(--gold)}
 .klp{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0a0f26}.klp svg{width:20px;height:20px}
 @media(max-width:900px){.klrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:3px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.klrow::-webkit-scrollbar{display:none}.klc{flex:0 0 min(300px,86%);scroll-snap-align:start}.klc:only-child{flex-basis:100%}}
+/* "Read the books behind the films" row (FILMS in the script below) */
+.fm{padding-top:32px;scroll-margin-top:12px}.fm h2{font:500 1.6rem/1.2 Fraunces,Georgia,serif;margin:0}.fm>p{margin:8px 0 18px;max-width:66ch;color:var(--mute);line-height:1.55}
+.fmrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
+.fmc{color:var(--ink);text-decoration:none;border-radius:10px}.fmc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);transition:border-color .3s}.fmc:hover img{border-color:var(--gold)}.fmc:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.fmc b{display:block;margin-top:10px;font:700 .95rem/1.25 Fraunces,Georgia,serif}.fmc span{display:block;margin-top:3px;font-size:.82rem;color:var(--mute)}
+@media(max-width:900px){.fmrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.fmrow::-webkit-scrollbar{display:none}.fmc{flex:0 0 132px;scroll-snap-align:start}}
 
 /* ---------- Audiobook listener ---------- */
 #ply{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#070b1d;color:#e9e4d6;overflow:hidden}
@@ -464,6 +470,7 @@ fetch("https://media.boringassbooks.com/members/ping").then(function(r){return r
 
 <section class="library" id="library"><div class="wrap">
   <section class="kl" id="kl" aria-labelledby="klh" hidden><h2 id="klh">Keep listening</h2><div class="klrow" id="klrow"></div></section>
+  <section class="fm" id="films" aria-labelledby="fmh" hidden><h2 id="fmh">Read the books behind the films</h2><p>On January 1, 2027, the 1931 films of Frankenstein, Dracula, and Dr. Jekyll and Mr. Hyde entered the US public domain, joining the older films here. The books were already waiting.</p><div class="fmrow" id="fmrow"></div></section>
   <h2 class="library-title">Tonight&rsquo;s Reading</h2>
   <label class="search">
     <span class="sr" style="position:absolute;left:-9999px">Search books</span>
@@ -863,6 +870,14 @@ function klRender(){
   $("#kl").hidden=!L.length;
 }
 $("#klrow").addEventListener("click",e=>{const c=e.target.closest(".klc");if(c)openPlayer(+c.dataset.id,false,true)});
+/* "Read the books behind the films" row: [book slug, year of the public domain film]. It shows by itself from January 1, 2027 (Eastern time); /#films (and /films/, the link used in social posts) shows it any time. To take it down, empty FILMS. */
+const FILMS=[["frankenstein",1931],["dracula",1931],["the-strange-case-of-dr-jekyll-and-mr-hyde",1931],["the-phantom-of-the-opera",1925],["moby-dick",1930],["twenty-thousand-leagues-under-the-sea",1916],["peter-pan",1924],["tarzan-of-the-apes",1918]];
+function fmRender(){
+  const L=FILMS.map(([s,y])=>({s,y,b:BOOKS.find(b=>slug(b.t)===s)})).filter(x=>x.b&&live(x.b)),go=location.hash==="#films";
+  $("#fmrow").innerHTML=L.map(({s,y,b})=>`<a class="fmc" href="#book/${s}"><img src="${esc(b.cover).replace("-cover-with-words.jpg","-thumb.jpg")}${CV}" alt="" width="200" height="300" loading="lazy" decoding="async"><b>${esc(b.t)}</b><span>${y} film</span></a>`).join("");
+  $("#films").hidden=!L.length||!(go||Date.now()>=Date.parse("2027-01-01T05:00:00Z"));
+  if(go&&L.length)$("#films").scrollIntoView();
+}
 /* Play counter: tells the media Worker (POST /play) once per book per page load when a book starts playing, and again after 10 and 30 minutes actually listened. No cookies. Devices with the admin GitHub key saved (Kevin's) aren't counted; localStorage bab_noplay=1 also turns it off. Numbers show on admin/stats.html. */
 const PC={sent:{},sec:{},last:{}};
 function pcSend(sl,e){const k=sl+"|"+e;if(!sl||PC.sent[k])return;PC.sent[k]=1;try{if(localStorage.getItem("bab_gh")||localStorage.getItem("bab_noplay"))return}catch(x){}try{navigator.sendBeacon(MEDIA+"/play?b="+encodeURIComponent(sl)+"&e="+e)}catch(x){}}
@@ -1315,7 +1330,7 @@ const first=FREE_LISTEN&&Object.values(m).find(a=>a&&a.parts&&a.parts.length&&a.
 return (first?fetch(MEDIA+"/"+first.parts[0].r,{method:"HEAD"}).then(r=>r.ok,()=>false):Promise.resolve(false)).then(open=>{let ch=false;BOOKS.forEach(b=>{const sl=slug(b.t),a=m[sl];if(a&&a.parts&&a.parts.length){
 if(a.parts.every(p=>p.r)){const tok=entTok(sl),full=open||!!tok;b.audioPaid=!full;b.hasFull=full;b.parts=full?a.parts.map(p=>({...p,u:MEDIA+"/"+p.r+(tok?"?t="+encodeURIComponent(tok):"")})):[{u:MEDIA+"/sample/"+sl+".mp3",d:a.sd||300,t:"Free sample"}]}
 else b.parts=a.parts;
-b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;heroCheck();klRender();if(!ch)render();if(ch){render();
+b.files.mp3=a.size_mb+" MB";b.audioNote=a.note;b.audioComplete=/^Complete/.test(a.note||"");ch=true}});audioLoaded=true;heroCheck();klRender();fmRender();if(!ch)render();if(ch){render();
 /* A book popup opened before the audio list arrived still shows "no audio"; redraw it. */
 if(!ply.hidden&&PA.paused)P.slug="";/* player opened before the list arrived: reload it with the right audio */
 if(dlg.open&&location.hash.startsWith("#book/")){const k=+dlg.dataset.i,sm=dlg.showModal;dlg.showModal=()=>{};try{openBook(k,null,true)}finally{dlg.showModal=sm}}else routeBook()}})}).catch(()=>{});
