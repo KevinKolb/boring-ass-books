@@ -25966,12 +25966,17 @@
     "r": "audio/the-blue-fairy-book/033.mp3",
     "d": 937.422,
     "t": "Blue Beard"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/034.mp3",
+    "d": 1448.622,
+    "t": "Trusty John"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 599.5,
-  "note": "About 84% of the book is recorded so far (through Blue Beard). One more chapter is added every 12 hours."
+  "size_mb": 617.0,
+  "note": "About 84% of the book is recorded so far (through Trusty John). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
