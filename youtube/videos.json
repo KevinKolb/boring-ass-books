@@ -102,7 +102,7 @@
    "a-room-with-a-view.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-room-with-a-view.mp4": {
     "title": "A Room with a View by E. M. Forster | Full Audiobook for Sleep | Purring cat | Black Screen",
@@ -110,11 +110,12 @@
     "tags": "A Room with a View, E. M. Forster, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, classic, romance, italy"
    }
   },
-  "download": {
-   "a-room-with-a-view.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-room-with-a-view/a-room-with-a-view.mp4",
-   "A-Room-with-a-View.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-room-with-a-view/A-Room-with-a-View.jpg"
+  "thumbnail": "A-Room-with-a-View.jpg",
+  "youtube_ids": {
+   "a-room-with-a-view.mp4": "O56fu8Om2qo"
   },
-  "thumbnail": "A-Room-with-a-View.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
