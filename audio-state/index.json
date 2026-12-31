@@ -26513,11 +26513,16 @@
     "r": "audio/the-celtic-twilight/014.mp3",
     "d": 1021.006,
     "t": "The Last Gleeman"
+   },
+   {
+    "r": "audio/the-celtic-twilight/015.mp3",
+    "d": 456.158,
+    "t": "Regina, Regina Pigmeorum, Veni"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 87.1,
-  "note": "About 41% of the book is recorded so far (through The Last Gleeman). One more chapter is added every 12 hours."
+  "size_mb": 92.7,
+  "note": "About 43% of the book is recorded so far (through Regina, Regina Pigmeorum, Veni). One more chapter is added every 12 hours."
  }
 }
