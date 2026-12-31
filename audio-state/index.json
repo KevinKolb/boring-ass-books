@@ -25594,12 +25594,17 @@
     "r": "audio/the-iliad/009.mp3",
     "d": 2645.667,
     "t": "Book VIII"
+   },
+   {
+    "r": "audio/the-iliad/010.mp3",
+    "d": 2897.699,
+    "t": "Book IX"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 277.2,
-  "note": "About 35% of the book is recorded so far (through Book VIII). One more chapter is added every 12 hours."
+  "size_mb": 312.0,
+  "note": "About 38% of the book is recorded so far (through Book IX). One more chapter is added every 12 hours."
  },
  "the-elements-of-style": {
   "parts": [
