@@ -25876,12 +25876,17 @@
     "r": "audio/the-blue-fairy-book/019.mp3",
     "d": 127.161,
     "t": "The White Cat (continued)"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/020.mp3",
+    "d": 1444.686,
+    "t": "The Water-Lily. The Gold-Spinners"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 354.1,
-  "note": "About 51% of the book is recorded so far (through The White Cat (continued)). One more chapter is added every 12 hours."
+  "size_mb": 371.5,
+  "note": "About 53% of the book is recorded so far (through The Water-Lily. The Gold-Spinners). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
