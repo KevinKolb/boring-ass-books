@@ -26488,11 +26488,16 @@
     "r": "audio/the-celtic-twilight/009.mp3",
     "d": 458.535,
     "t": "A Knight of the Sheep"
+   },
+   {
+    "r": "audio/the-celtic-twilight/010.mp3",
+    "d": 389.907,
+    "t": "An Enduring Heart"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 53.2,
-  "note": "About 25% of the book is recorded so far (through A Knight of the Sheep). One more chapter is added every 12 hours."
+  "size_mb": 58.0,
+  "note": "About 26% of the book is recorded so far (through An Enduring Heart). One more chapter is added every 12 hours."
  }
 }
