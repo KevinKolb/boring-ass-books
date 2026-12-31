@@ -26588,11 +26588,16 @@
     "r": "audio/the-celtic-twilight/028.mp3",
     "d": 198.275,
     "t": "The Three O\u2019Byrnes and the Evil Faeries"
+   },
+   {
+    "r": "audio/the-celtic-twilight/029.mp3",
+    "d": 1051.214,
+    "t": "Drumcliff and Rosses"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 141.2,
-  "note": "About 64% of the book is recorded so far (through The Three O\u2019Byrnes and the Evil Faeries). One more chapter is added every 12 hours."
+  "size_mb": 153.9,
+  "note": "About 68% of the book is recorded so far (through Drumcliff and Rosses). One more chapter is added every 12 hours."
  }
 }
