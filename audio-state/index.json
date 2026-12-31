@@ -26578,11 +26578,16 @@
     "r": "audio/the-celtic-twilight/026.mp3",
     "d": 158.323,
     "t": "The Man and His Boots"
+   },
+   {
+    "r": "audio/the-celtic-twilight/027.mp3",
+    "d": 143.305,
+    "t": "A Coward"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 136.9,
-  "note": "About 62% of the book is recorded so far (through The Man and His Boots). One more chapter is added every 12 hours."
+  "size_mb": 138.7,
+  "note": "About 62% of the book is recorded so far (through A Coward). One more chapter is added every 12 hours."
  }
 }
