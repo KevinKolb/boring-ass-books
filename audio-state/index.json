@@ -25841,12 +25841,17 @@
     "r": "audio/the-blue-fairy-book/014.mp3",
     "d": 58.051,
     "t": "The Master-Maid (continued)"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/015.mp3",
+    "d": 800.083,
+    "t": "Why the Sea Is Salt"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 280.0,
-  "note": "About 40% of the book is recorded so far (through The Master-Maid (continued)). One more chapter is added every 12 hours."
+  "size_mb": 289.7,
+  "note": "About 41% of the book is recorded so far (through Why the Sea Is Salt). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
