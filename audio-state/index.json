@@ -26548,11 +26548,16 @@
     "r": "audio/the-celtic-twilight/020.mp3",
     "d": 110.707,
     "t": "The Swine of the Gods"
+   },
+   {
+    "r": "audio/the-celtic-twilight/021.mp3",
+    "d": 163.827,
+    "t": "A Voice"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 110.1,
-  "note": "About 52% of the book is recorded so far (through The Swine of the Gods). One more chapter is added every 12 hours."
+  "size_mb": 112.2,
+  "note": "About 53% of the book is recorded so far (through A Voice). One more chapter is added every 12 hours."
  }
 }
