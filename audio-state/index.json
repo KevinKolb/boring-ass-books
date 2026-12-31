@@ -26011,12 +26011,17 @@
     "r": "audio/the-blue-fairy-book/039.mp3",
     "d": 2981.862,
     "t": "The Story of Prince Ahmed and the Fairy Paribanou"
+   },
+   {
+    "r": "audio/the-blue-fairy-book/040.mp3",
+    "d": 2707.838,
+    "t": "The Story of Prince Ahmed and the Fairy Paribanou (continued)"
    }
   ],
   "sample": true,
   "sd": 300,
-  "size_mb": 734.2,
-  "note": "About 93% of the book is recorded so far (through The Story of Prince Ahmed and the Fairy Paribanou). One more chapter is added every 12 hours."
+  "size_mb": 766.8,
+  "note": "About 96% of the book is recorded so far (through The Story of Prince Ahmed and the Fairy Paribanou (continued)). One more chapter is added every 12 hours."
  },
  "the-poems-of-emily-dickinson": {
   "parts": [
