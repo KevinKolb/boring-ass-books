@@ -2030,6 +2030,28 @@
   "private": true,
   "playlist": true
  },
+ "the-enchanted-april": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\the-enchanted-april",
+  "ambience": "rain_gentle",
+  "files": [
+   "the-enchanted-april.mp4"
+  ],
+  "made": "2026-12-30",
+  "uploaded": false,
+  "paste": {
+   "the-enchanted-april.mp4": {
+    "title": "The Enchanted April by Elizabeth von Arnim | Full Audiobook for Sleep | Rain | Black Screen",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/the-enchanted-april/\nMore sleepy books: https://boringassbooks.com\n\nThe Enchanted April by Elizabeth von Arnim (1922), read slowly by a quiet voice with rain softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nFour women who barely know each other rent a small castle in Italy to get away from the rain and their husbands. Then they sit in the garden, and that is more or less the plot.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/the-enchanted-april/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter 1\n43:00 Chapter 2\n1:05:41 Chapter 3\n1:36:10 Chapter 4\n1:53:45 Chapter 5\n2:21:48 Chapter 6\n2:59:09 Chapter 7\n3:22:11 Chapter 8\n4:04:49 Chapter 9\n4:35:18 Chapter 10\n5:02:23 Chapter 11\n5:27:08 Chapter 12\n6:05:29 Chapter 13\n6:51:08 Chapter 14\n7:23:14 Chapter 15\n7:57:42 Chapter 16\n8:31:54 Chapter 17\n8:58:03 Chapter 18\n9:26:35 Chapter 19\n9:59:34 Chapter 20\n10:16:43 Chapter 21\n10:44:41 Chapter 22",
+    "tags": "The Enchanted April, Elizabeth von Arnim, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, rain, public domain, boring books for sleep, classic, gardens, cozy"
+   }
+  },
+  "download": {
+   "the-enchanted-april.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-enchanted-april/the-enchanted-april.mp4",
+   "The-Enchanted-April.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-enchanted-april/The-Enchanted-April.jpg"
+  },
+  "thumbnail": "The-Enchanted-April.jpg"
+ },
  "the-federalist-papers": {
   "computer": "KevinsSurface",
   "folder": "C:\\Users\\kevin\\Desktop\\_audiobook farm\\videos\\the-federalist-papers",
