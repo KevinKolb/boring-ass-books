@@ -156,7 +156,7 @@
    "aesop-s-fables.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "aesop-s-fables.mp4": {
     "title": "Aesop's Fables by Aesop | Full Audiobook for Sleep | Fireplace | Black Screen",
@@ -164,11 +164,12 @@
     "tags": "Aesop's Fables, Aesop, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fireplace, public domain, boring books for sleep, children, animals, short stories"
    }
   },
-  "download": {
-   "aesop-s-fables.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-aesop-s-fables/aesop-s-fables.mp4",
-   "Aesop-s-Fables.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-aesop-s-fables/Aesop-s-Fables.jpg"
+  "thumbnail": "Aesop-s-Fables.jpg",
+  "youtube_ids": {
+   "aesop-s-fables.mp4": "ng6KFYoegkI"
   },
-  "thumbnail": "Aesop-s-Fables.jpg"
+  "uploaded_on": "2026-12-31",
+  "private": true
  },
  "alice-s-adventures-in-wonderland": {
   "computer": "HP_840_G10",
