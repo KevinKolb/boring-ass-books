@@ -25308,12 +25308,17 @@
     "r": "audio/life-on-the-mississippi/062.mp3",
     "d": 801.918,
     "t": "Appendix B"
+   },
+   {
+    "r": "audio/life-on-the-mississippi/063.mp3",
+    "d": 746.803,
+    "t": "Appendix C"
    }
   ],
   "sample": true,
   "sd": 176,
-  "size_mb": 864.7,
-  "note": "About 98% of the book is recorded so far (through Appendix B). One more chapter is added every 12 hours."
+  "size_mb": 873.8,
+  "note": "About 98% of the book is recorded so far (through Appendix C). One more chapter is added every 12 hours."
  },
  "the-lost-world": {
   "parts": [
