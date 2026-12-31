@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:29:55Z",
+ "updated": "2026-12-31T15:25:43Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -111,11 +111,42 @@
  "countries": [
   {
    "countryName": "US",
-   "views": 600,
-   "visits": 400
+   "views": 710,
+   "visits": 300
+  },
+  {
+   "countryName": "AU",
+   "views": 20,
+   "visits": 10
+  },
+  {
+   "countryName": "DK",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "countryName": "IE",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "countryName": "SE",
+   "views": 10,
+   "visits": 0
   }
  ],
- "devices": [],
+ "devices": [
+  {
+   "deviceType": "desktop",
+   "views": 480,
+   "visits": 200
+  },
+  {
+   "deviceType": "mobile",
+   "views": 280,
+   "visits": 130
+  }
+ ],
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
