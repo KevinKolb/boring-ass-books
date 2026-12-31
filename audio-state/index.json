@@ -26573,11 +26573,16 @@
     "r": "audio/the-celtic-twilight/025.mp3",
     "d": 286.27,
     "t": "The Old Town"
+   },
+   {
+    "r": "audio/the-celtic-twilight/026.mp3",
+    "d": 158.323,
+    "t": "The Man and His Boots"
    }
   ],
   "sample": true,
   "sd": 27,
-  "size_mb": 134.9,
-  "note": "About 61% of the book is recorded so far (through The Old Town). One more chapter is added every 12 hours."
+  "size_mb": 136.9,
+  "note": "About 62% of the book is recorded so far (through The Man and His Boots). One more chapter is added every 12 hours."
  }
 }
