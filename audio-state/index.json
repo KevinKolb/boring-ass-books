@@ -27182,12 +27182,17 @@
     "r": "audio/david-copperfield/058.mp3",
     "d": 3109.447,
     "t": "Chapter 36"
+   },
+   {
+    "r": "audio/david-copperfield/059.mp3",
+    "d": 445.129,
+    "t": "Chapter 36 (continued)"
    }
   ],
   "sample": true,
   "sd": 154,
-  "size_mb": 1313.3,
-  "note": "About 60% of the book is recorded so far (through Chapter 36). One more chapter is added every 12 hours."
+  "size_mb": 1318.7,
+  "note": "About 60% of the book is recorded so far (through Chapter 36 (continued)). One more chapter is added every 12 hours."
  },
  "the-worst-journey-in-the-world": {
   "parts": [
