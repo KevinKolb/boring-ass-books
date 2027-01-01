@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:45:34Z",
+ "updated": "2027-01-01T03:30:01Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -82,25 +82,25 @@
    "date": "2026-12-31",
    "views": 30,
    "visits": 10
+  },
+  {
+   "date": "2027-01-01",
+   "views": 20,
+   "visits": 10
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 760,
-   "visits": 330
-  },
-  {
-   "requestPath": "/books/pride-and-prejudice/",
-   "views": 10,
-   "visits": 10
+   "views": 1000,
+   "visits": 0
   }
  ],
  "referrers": [
   {
    "refererHost": "",
-   "views": 330,
-   "visits": 330
+   "views": 340,
+   "visits": 340
   },
   {
    "refererHost": "www.facebook.com",
@@ -109,7 +109,7 @@
   },
   {
    "refererHost": "boringassbooks.com",
-   "views": 430,
+   "views": 440,
    "visits": 0
   }
  ],
@@ -130,6 +130,11 @@
    "visits": 10
   },
   {
+   "countryName": "GB",
+   "views": 10,
+   "visits": 10
+  },
+  {
    "countryName": "DK",
    "views": 10,
    "visits": 10
@@ -140,6 +145,11 @@
    "visits": 10
   },
   {
+   "countryName": "PL",
+   "views": 10,
+   "visits": 0
+  },
+  {
    "countryName": "SE",
    "views": 10,
    "visits": 0
@@ -148,8 +158,8 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 490,
-   "visits": 210
+   "views": 510,
+   "visits": 220
   },
   {
    "deviceType": "mobile",
@@ -160,8 +170,8 @@
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 410,
-   "visits": 170
+   "views": 430,
+   "visits": 180
   },
   {
    "userAgentBrowser": "ChromeMobile",
