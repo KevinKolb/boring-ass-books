@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:30:01Z",
+ "updated": "2027-01-01T06:35:07Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -92,8 +92,13 @@
  "pages": [
   {
    "requestPath": "/",
-   "views": 1000,
-   "visits": 0
+   "views": 780,
+   "visits": 340
+  },
+  {
+   "requestPath": "/books/pride-and-prejudice/",
+   "views": 10,
+   "visits": 10
   }
  ],
  "referrers": [
