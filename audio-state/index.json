@@ -27292,12 +27292,17 @@
     "r": "audio/david-copperfield/080.mp3",
     "d": 2896.809,
     "t": "Chapter 51"
+   },
+   {
+    "r": "audio/david-copperfield/081.mp3",
+    "d": 686.931,
+    "t": "Chapter 51 (continued)"
    }
   ],
   "sample": true,
   "sd": 154,
-  "size_mb": 1812.4,
-  "note": "About 83% of the book is recorded so far (through Chapter 51). One more chapter is added every 12 hours."
+  "size_mb": 1820.7,
+  "note": "About 83% of the book is recorded so far (through Chapter 51 (continued)). One more chapter is added every 12 hours."
  },
  "the-worst-journey-in-the-world": {
   "parts": [
