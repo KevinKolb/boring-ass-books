@@ -80,7 +80,7 @@ def all_books_page(bs):
 
 
 def sitemap(bs):
-    urls = [SITE + '/', SITE + '/books/'] + [f'{SITE}/{k}/' for _, k, _ in shelf_dirs()] + [f'{SITE}/books/{seo.slug(b["t"])}/' for b in bs]
+    urls = [SITE + '/', SITE + '/books/', SITE + '/films/'] + [f'{SITE}/{k}/' for _, k, _ in shelf_dirs()] + [f'{SITE}/books/{seo.slug(b["t"])}/' for b in bs]
     body = ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 

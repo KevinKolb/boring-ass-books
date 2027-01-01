@@ -200,6 +200,7 @@ header.nav{display:none}
 @media(max-width:900px){.klrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:3px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.klrow::-webkit-scrollbar{display:none}.klc{flex:0 0 min(300px,86%);scroll-snap-align:start}.klc:only-child{flex-basis:100%}}
 /* "Read the books behind the films" row (FILMS in the script below) */
 .fm{padding-top:32px;scroll-margin-top:12px}.fm h2{font:500 1.6rem/1.2 Fraunces,Georgia,serif;margin:0}.fm>p{margin:8px 0 18px;max-width:66ch;color:var(--mute);line-height:1.55}
+.fm>p a{color:var(--gold)}
 .fmrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
 .fmc{color:var(--ink);text-decoration:none;border-radius:10px}.fmc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);transition:border-color .3s}.fmc:hover img{border-color:var(--gold)}.fmc:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .fmc b{display:block;margin-top:10px;font:700 .95rem/1.25 Fraunces,Georgia,serif}.fmc span{display:block;margin-top:3px;font-size:.82rem;color:var(--mute)}
@@ -470,7 +471,7 @@ fetch("https://media.boringassbooks.com/members/ping").then(function(r){return r
 
 <section class="library" id="library"><div class="wrap">
   <section class="kl" id="kl" aria-labelledby="klh" hidden><h2 id="klh">Keep listening</h2><div class="klrow" id="klrow"></div></section>
-  <section class="fm" id="films" aria-labelledby="fmh" hidden><h2 id="fmh">Read the books behind the films</h2><p>On January 1, 2027, the 1931 films of Frankenstein, Dracula, and Dr. Jekyll and Mr. Hyde entered the US public domain, joining the older films here. The books were already waiting.</p><div class="fmrow" id="fmrow"></div></section>
+  <section class="fm" id="films" aria-labelledby="fmh" hidden><h2 id="fmh">Read the books behind the films</h2><p>On January 1, 2027, the 1931 films of Frankenstein, Dracula, and Dr. Jekyll and Mr. Hyde entered the US public domain, joining the older films here. The books were already waiting. <a href="/films/">See all 35 books with a public domain film</a></p><div class="fmrow" id="fmrow"></div></section>
   <h2 class="library-title">Tonight&rsquo;s Reading</h2>
   <label class="search">
     <span class="sr" style="position:absolute;left:-9999px">Search books</span>
@@ -870,7 +871,7 @@ function klRender(){
   $("#kl").hidden=!L.length;
 }
 $("#klrow").addEventListener("click",e=>{const c=e.target.closest(".klc");if(c)openPlayer(+c.dataset.id,false,true)});
-/* "Read the books behind the films" row: [book slug, year of the public domain film]. It shows by itself from January 1, 2027 (Eastern time); /#films (and /films/, the link used in social posts) shows it any time. To take it down, empty FILMS. */
+/* "Read the books behind the films" row: [book slug, year of the public domain film]. It shows by itself from January 1, 2027 (Eastern time); /#films shows it any time. /films/ is the full list (tools/make_films.py). To take it down, empty FILMS. */
 const FILMS=[["frankenstein",1931],["dracula",1931],["the-strange-case-of-dr-jekyll-and-mr-hyde",1931],["the-phantom-of-the-opera",1925],["moby-dick",1930],["twenty-thousand-leagues-under-the-sea",1916],["peter-pan",1924],["tarzan-of-the-apes",1918]];
 function fmRender(){
   const L=FILMS.map(([s,y])=>({s,y,b:BOOKS.find(b=>slug(b.t)===s)})).filter(x=>x.b&&live(x.b)),go=location.hash==="#films";
