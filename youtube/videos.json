@@ -118,6 +118,35 @@
   "private": true,
   "playlist": true
  },
+ "a-tale-of-two-cities": {
+  "computer": "HP_840_G10",
+  "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\a-tale-of-two-cities",
+  "ambience": "creek",
+  "files": [
+   "a-tale-of-two-cities-part1.mp4",
+   "a-tale-of-two-cities-part2.mp4"
+  ],
+  "made": "2026-12-31",
+  "uploaded": false,
+  "paste": {
+   "a-tale-of-two-cities-part1.mp4": {
+    "title": "A Tale of Two Cities (Part 1 of 2) by Charles Dickens | Audiobook for Sleep | Creek",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/a-tale-of-two-cities/\nMore sleepy books: https://boringassbooks.com\n\nA Tale of Two Cities by Charles Dickens (1859), read slowly by a quiet voice with creek softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nIt was the best of times, it was the worst of times, and that sentence goes on for quite a while. London, Paris, a revolution and a great deal of knitting.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/a-tale-of-two-cities/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Book the First\n0:12 Chapter I\n9:23 Chapter II\n26:54 Chapter III\n40:59 Chapter IV\n1:19:06 Chapter V\n1:55:47 Chapter VI\n2:30:11 Book the Second\n2:30:18 Chapter I\n2:51:24 Chapter II\n3:12:10 Chapter III\n3:55:16 Chapter IV\n4:14:36 Chapter V\n4:33:22 Chapter VI\n5:13:20 Chapter VII\n5:43:05 Chapter VIII\n5:59:50 Chapter IX\n6:35:39 Chapter X\n7:00:39 Chapter XI\n7:12:19 Chapter XII\n7:34:13 Chapter XIII\n7:49:12 Chapter XIV\n8:23:51 Chapter XV\n9:00:07 Chapter XVI\n9:34:48 Chapter XVII\n9:50:22 Chapter XVIII\n10:10:59 Chapter XIX\n10:34:55 Chapter XX\n10:46:02 Chapter XXI",
+    "tags": "A Tale of Two Cities, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, historical, classic, long"
+   },
+   "a-tale-of-two-cities-part2.mp4": {
+    "title": "A Tale of Two Cities (Part 2 of 2) by Charles Dickens | Audiobook for Sleep | Creek",
+    "description": "Listen, read, or get the book: https://boringassbooks.com/books/a-tale-of-two-cities/\nMore sleepy books: https://boringassbooks.com\n\nA Tale of Two Cities by Charles Dickens (1859), read slowly by a quiet voice with creek softly in the background. The cover fades to black after a minute so the screen stays dark while you fall asleep.\n\nIt was the best of times, it was the worst of times, and that sentence goes on for quite a while. London, Paris, a revolution and a great deal of knitting.\n\nOn the website you can read along, pick your own background sound, set a sleep timer, or order a printed copy: https://boringassbooks.com/books/a-tale-of-two-cities/\n\nThe narration is AI-generated. The text is in the public domain.\n\nChapters:\n0:00 Chapter XXII\n17:55 Chapter XXIII\n41:41 Chapter XXIV\n1:20:28 Book the Third\n1:20:35 Chapter I\n1:58:35 Chapter II\n2:20:00 Chapter III\n2:35:18 Chapter IV\n2:53:41 Chapter V\n3:13:31 Chapter VI\n3:35:37 Chapter VII\n3:51:47 Chapter VIII\n4:32:47 Chapter IX\n5:12:58 Chapter X\n6:00:54 Chapter XI\n6:12:59 Chapter XII\n6:40:25 Chapter XIII\n7:18:46 Chapter XIV\n7:58:21 Chapter XV",
+    "tags": "A Tale of Two Cities, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, historical, classic, long"
+   }
+  },
+  "download": {
+   "a-tale-of-two-cities-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/a-tale-of-two-cities-part1.mp4",
+   "a-tale-of-two-cities-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/a-tale-of-two-cities-part2.mp4",
+   "A-Tale-of-Two-Cities.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/A-Tale-of-Two-Cities.jpg"
+  },
+  "thumbnail": "A-Tale-of-Two-Cities.jpg"
+ },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
   "folder": "C:\\Users\\guest_logon\\Desktop\\bab-farm\\videos\\adventures-of-huckleberry-finn",
