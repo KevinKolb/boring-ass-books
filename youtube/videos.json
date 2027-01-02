@@ -2785,7 +2785,7 @@
    "the-lost-world.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-lost-world.mp4": {
     "title": "The Lost World by Sir Arthur Conan Doyle | Full Audiobook for Sleep | Fan | Black Screen",
@@ -2793,11 +2793,12 @@
     "tags": "The Lost World, Sir Arthur Conan Doyle, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, fan, public domain, boring books for sleep, adventure, science fiction, jungle"
    }
   },
-  "download": {
-   "the-lost-world.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-lost-world/the-lost-world.mp4",
-   "The-Lost-World.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-lost-world/The-Lost-World.jpg"
+  "thumbnail": "The-Lost-World.jpg",
+  "youtube_ids": {
+   "the-lost-world.mp4": "ndRmW47hB_M"
   },
-  "thumbnail": "The-Lost-World.jpg"
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "the-man-who-was-thursday": {
   "computer": "KevinsSurface",
