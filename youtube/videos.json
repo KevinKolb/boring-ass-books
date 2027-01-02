@@ -1235,7 +1235,7 @@
    "on-the-origin-of-species-part3.mp4"
   ],
   "made": "2026-12-31",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "on-the-origin-of-species-part1.mp4": {
     "title": "On the Origin of Species (Part 1 of 3) by Charles Darwin | Audiobook for Sleep | Purring cat",
@@ -1253,17 +1253,14 @@
     "tags": "On the Origin of Species, Charles Darwin, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, purring cat, public domain, boring books for sleep, science, nature, long"
    }
   },
-  "download": {
-   "on-the-origin-of-species-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part1.mp4",
-   "on-the-origin-of-species-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part2.mp4",
-   "on-the-origin-of-species-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part3.mp4",
-   "On-the-Origin-of-Species.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/On-the-Origin-of-Species.jpg"
-  },
   "thumbnail": "On-the-Origin-of-Species.jpg",
   "youtube_ids": {
    "on-the-origin-of-species-part1.mp4": "iAFdzv2xg0k",
-   "on-the-origin-of-species-part2.mp4": "Y5ukMyMFoFk"
-  }
+   "on-the-origin-of-species-part2.mp4": "Y5ukMyMFoFk",
+   "on-the-origin-of-species-part3.mp4": "nvhhp09kfRY"
+  },
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "persuasion": {
   "computer": "elitebook0001",
