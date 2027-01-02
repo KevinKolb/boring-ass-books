@@ -2808,7 +2808,7 @@
    "the-man-who-was-thursday.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-man-who-was-thursday.mp4": {
     "title": "The Man Who Was Thursday by G. K. Chesterton | Full Audiobook for Sleep | Brown noise | Black Screen",
@@ -2816,11 +2816,12 @@
     "tags": "The Man Who Was Thursday, G. K. Chesterton, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, mystery, satire, detectives"
    }
   },
-  "download": {
-   "the-man-who-was-thursday.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-man-who-was-thursday/the-man-who-was-thursday.mp4",
-   "The-Man-Who-Was-Thursday.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-man-who-was-thursday/The-Man-Who-Was-Thursday.jpg"
+  "thumbnail": "The-Man-Who-Was-Thursday.jpg",
+  "youtube_ids": {
+   "the-man-who-was-thursday.mp4": "bAocCs4Ubnk"
   },
-  "thumbnail": "The-Man-Who-Was-Thursday.jpg"
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "the-moonstone": {
   "computer": "KevinsSurface",
