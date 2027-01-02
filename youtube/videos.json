@@ -127,7 +127,7 @@
    "a-tale-of-two-cities-part2.mp4"
   ],
   "made": "2026-12-31",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "a-tale-of-two-cities-part1.mp4": {
     "title": "A Tale of Two Cities (Part 1 of 2) by Charles Dickens | Audiobook for Sleep | Creek",
@@ -140,15 +140,13 @@
     "tags": "A Tale of Two Cities, Charles Dickens, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, creek, public domain, boring books for sleep, historical, classic, long"
    }
   },
-  "download": {
-   "a-tale-of-two-cities-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/a-tale-of-two-cities-part1.mp4",
-   "a-tale-of-two-cities-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/a-tale-of-two-cities-part2.mp4",
-   "A-Tale-of-Two-Cities.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/A-Tale-of-Two-Cities.jpg"
-  },
   "thumbnail": "A-Tale-of-Two-Cities.jpg",
   "youtube_ids": {
-   "a-tale-of-two-cities-part1.mp4": "9Vbr1Czpa5M"
-  }
+   "a-tale-of-two-cities-part1.mp4": "9Vbr1Czpa5M",
+   "a-tale-of-two-cities-part2.mp4": "SYAC7Jf0TIA"
+  },
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
