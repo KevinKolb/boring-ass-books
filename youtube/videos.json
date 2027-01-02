@@ -1259,7 +1259,10 @@
    "on-the-origin-of-species-part3.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/on-the-origin-of-species-part3.mp4",
    "On-the-Origin-of-Species.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-on-the-origin-of-species/On-the-Origin-of-Species.jpg"
   },
-  "thumbnail": "On-the-Origin-of-Species.jpg"
+  "thumbnail": "On-the-Origin-of-Species.jpg",
+  "youtube_ids": {
+   "on-the-origin-of-species-part1.mp4": "iAFdzv2xg0k"
+  }
  },
  "persuasion": {
   "computer": "elitebook0001",
