@@ -1074,7 +1074,10 @@
    "life-on-the-mississippi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/life-on-the-mississippi-part2.mp4",
    "Life-on-the-Mississippi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/Life-on-the-Mississippi.jpg"
   },
-  "thumbnail": "Life-on-the-Mississippi.jpg"
+  "thumbnail": "Life-on-the-Mississippi.jpg",
+  "youtube_ids": {
+   "life-on-the-mississippi-part1.mp4": "OkgyreLsv28"
+  }
  },
  "little-women": {
   "computer": "HP_840_G10",
