@@ -145,7 +145,10 @@
    "a-tale-of-two-cities-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/a-tale-of-two-cities-part2.mp4",
    "A-Tale-of-Two-Cities.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-a-tale-of-two-cities/A-Tale-of-Two-Cities.jpg"
   },
-  "thumbnail": "A-Tale-of-Two-Cities.jpg"
+  "thumbnail": "A-Tale-of-Two-Cities.jpg",
+  "youtube_ids": {
+   "a-tale-of-two-cities-part1.mp4": "9Vbr1Czpa5M"
+  }
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
