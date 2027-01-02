@@ -146,7 +146,8 @@
    "a-tale-of-two-cities-part2.mp4": "SYAC7Jf0TIA"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "adventures-of-huckleberry-finn": {
   "computer": "HP_840_G10",
@@ -1075,7 +1076,8 @@
    "life-on-the-mississippi-part2.mp4": "9UYkMf8lMnk"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "little-women": {
   "computer": "HP_840_G10",
@@ -1260,7 +1262,8 @@
    "on-the-origin-of-species-part3.mp4": "nvhhp09kfRY"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "persuasion": {
   "computer": "elitebook0001",
@@ -2801,7 +2804,8 @@
    "the-lost-world.mp4": "ndRmW47hB_M"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-man-who-was-thursday": {
   "computer": "KevinsSurface",
@@ -2824,7 +2828,8 @@
    "the-man-who-was-thursday.mp4": "bAocCs4Ubnk"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-moonstone": {
   "computer": "KevinsSurface",
@@ -3073,7 +3078,8 @@
    "the-poems-of-emily-dickinson.mp4": "H_TWavJtQMA"
   },
   "uploaded_on": "2027-01-02",
-  "private": true
+  "private": true,
+  "playlist": true
  },
  "the-prince": {
   "computer": "elitebook0001",
