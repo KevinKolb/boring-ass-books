@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:39:26Z",
+ "updated": "2027-01-02T03:27:11Z",
  "days": 30,
  "error": null,
  "daily": [
@@ -87,16 +87,26 @@
    "date": "2027-01-01",
    "views": 20,
    "visits": 10
+  },
+  {
+   "date": "2027-01-02",
+   "views": 40,
+   "visits": 10
   }
  ],
  "pages": [
   {
    "requestPath": "/",
-   "views": 780,
+   "views": 810,
    "visits": 340
   },
   {
    "requestPath": "/books/pride-and-prejudice/",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "requestPath": "/books/alice-s-adventures-in-wonderland/",
    "views": 10,
    "visits": 10
   }
@@ -104,8 +114,8 @@
  "referrers": [
   {
    "refererHost": "",
-   "views": 340,
-   "visits": 340
+   "views": 350,
+   "visits": 350
   },
   {
    "refererHost": "www.facebook.com",
@@ -114,7 +124,7 @@
   },
   {
    "refererHost": "boringassbooks.com",
-   "views": 440,
+   "views": 470,
    "visits": 0
   }
  ],
@@ -150,6 +160,11 @@
    "visits": 10
   },
   {
+   "countryName": "HK",
+   "views": 40,
+   "visits": 10
+  },
+  {
    "countryName": "PL",
    "views": 10,
    "visits": 0
@@ -163,8 +178,8 @@
  "devices": [
   {
    "deviceType": "desktop",
-   "views": 510,
-   "visits": 220
+   "views": 550,
+   "visits": 230
   },
   {
    "deviceType": "mobile",
@@ -175,8 +190,8 @@
  "browsers": [
   {
    "userAgentBrowser": "Chrome",
-   "views": 430,
-   "visits": 180
+   "views": 470,
+   "visits": 190
   },
   {
    "userAgentBrowser": "ChromeMobile",
