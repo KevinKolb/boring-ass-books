@@ -3057,7 +3057,7 @@
    "the-poems-of-emily-dickinson.mp4"
   ],
   "made": "2026-12-30",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "the-poems-of-emily-dickinson.mp4": {
     "title": "The Poems of Emily Dickinson by Emily Dickinson | Full Audiobook for Sleep | Brown noise",
@@ -3065,11 +3065,12 @@
     "tags": "The Poems of Emily Dickinson, Emily Dickinson, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, brown noise, public domain, boring books for sleep, poetry, nature, classic"
    }
   },
-  "download": {
-   "the-poems-of-emily-dickinson.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-poems-of-emily-dickinson/the-poems-of-emily-dickinson.mp4",
-   "The-Poems-of-Emily-Dickinson.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-the-poems-of-emily-dickinson/The-Poems-of-Emily-Dickinson.jpg"
+  "thumbnail": "The-Poems-of-Emily-Dickinson.jpg",
+  "youtube_ids": {
+   "the-poems-of-emily-dickinson.mp4": "H_TWavJtQMA"
   },
-  "thumbnail": "The-Poems-of-Emily-Dickinson.jpg"
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "the-prince": {
   "computer": "elitebook0001",
