@@ -1056,7 +1056,7 @@
    "life-on-the-mississippi-part2.mp4"
   ],
   "made": "2026-12-31",
-  "uploaded": false,
+  "uploaded": true,
   "paste": {
    "life-on-the-mississippi-part1.mp4": {
     "title": "Life on the Mississippi (Part 1 of 2) by Mark Twain | Audiobook for Sleep | Night train",
@@ -1069,15 +1069,13 @@
     "tags": "Life on the Mississippi, Mark Twain, audiobook, sleep audiobook, bedtime story, audiobook for sleep, black screen, night train, public domain, boring books for sleep, river, travel, historical"
    }
   },
-  "download": {
-   "life-on-the-mississippi-part1.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/life-on-the-mississippi-part1.mp4",
-   "life-on-the-mississippi-part2.mp4": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/life-on-the-mississippi-part2.mp4",
-   "Life-on-the-Mississippi.jpg": "https://github.com/KevinKolb/boring-ass-books/releases/download/yt-life-on-the-mississippi/Life-on-the-Mississippi.jpg"
-  },
   "thumbnail": "Life-on-the-Mississippi.jpg",
   "youtube_ids": {
-   "life-on-the-mississippi-part1.mp4": "OkgyreLsv28"
-  }
+   "life-on-the-mississippi-part1.mp4": "OkgyreLsv28",
+   "life-on-the-mississippi-part2.mp4": "9UYkMf8lMnk"
+  },
+  "uploaded_on": "2027-01-02",
+  "private": true
  },
  "little-women": {
   "computer": "HP_840_G10",
